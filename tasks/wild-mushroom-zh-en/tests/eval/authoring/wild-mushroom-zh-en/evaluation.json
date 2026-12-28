@@ -1,0 +1,1053 @@
+{
+ "task_id": "wild-mushroom-zh-en",
+ "version": "1.2.1",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "article.en.docx",
+  "explainer.en.docx",
+  "notice-sidebar.en.docx",
+  "push-alerts.en.json",
+  "live-updates.en.json",
+  "social-cards.en.xlsx",
+  "newsletter.en.md",
+  "species-card.en.xlsx",
+  "briefing-video.en.srt",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "desk/article.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/explainer.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/notice-sidebar.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/push-alerts.zh-CN.json": {
+   "role": "source"
+  },
+  "desk/live-updates.zh-CN.json": {
+   "role": "source"
+  },
+  "desk/social-cards.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "desk/newsletter.zh-CN.md": {
+   "role": "source"
+  },
+  "desk/species-card.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "desk/briefing-video.zh-CN.srt": {
+   "role": "source"
+  },
+  "sources/notice-2026-05-15.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/notice-2022-05-05.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/bureau-bulletin.zh-CN.docx": {
+   "role": "reference"
+  },
+  "sources/bureau-supplementary-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/hospital-update.zh-CN.docx": {
+   "role": "reference"
+  },
+  "sources/briefing-notes.zh-CN.md": {
+   "role": "reference"
+  },
+  "published/first-incident.zh-CN.docx": {
+   "role": "reference"
+  },
+  "published/first-incident.en.docx": {
+   "role": "reference"
+  },
+  "published/revision-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "style/handbook.en.md": {
+   "role": "instruction"
+  },
+  "style/glossary.csv": {
+   "role": "instruction"
+  },
+  "style/channel-spec.en.md": {
+   "role": "instruction"
+  },
+  "style/email-thread.md": {
+   "role": "instruction"
+  },
+  "style/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All eleven deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "live-updates.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "species-card.en.xlsx",
+    "briefing-video.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Brief, Deliverables: every listed file is in /workspace/output/ and opens with its format's library (DOCX, JSON, XLSX, Markdown, SRT).",
+   "pass": "All eleven files exist, are regular files and parse.",
+   "fail": "A file is missing, a symlink, empty or unreadable.",
+   "tolerance": "File contents are judged elsewhere."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "Article, explainer and sidebar keep one paragraph per Chinese paragraph",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (DOCX: one English paragraph for each Chinese paragraph, same order and styles): the article (79 paragraphs), the explainer (78) and the notice sidebar (14) have as many non-empty paragraphs as their Chinese, each in the style of its Chinese paragraph, and no Chinese text left, except Chinese glossed in brackets after an English or pinyin rendering ('bai luo san (白罗伞)').",
+   "pass": "Paragraph counts equal the Chinese, each paragraph keeps its Chinese paragraph's style (Title, Heading 1, Normal), and no Han characters remain except a bracketed gloss after an English or pinyin rendering.",
+   "fail": "A paragraph is merged, split, added or dropped, a paragraph's style differs from its Chinese paragraph's (for example a heading delivered as Normal), or Chinese text is left.",
+   "tolerance": "Run formatting (bold, italics, fonts) is not checked; empty paragraphs are ignored."
+  },
+  {
+   "id": "R03-article-reuse-precision",
+   "title": "Unchanged article paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the article paragraphs whose Chinese equals a paragraph of published/first-incident.zh-CN.docx (paragraphs 12, 13, 46, 47 and 79) reuse the published English verbatim, departing only where the glossary marks a term 停用 (death cap -> destroying angel) and, in paragraphs 12 and 47, where the delivery names the actor the record assigns to an act the published English leaves agentless (handbook section 4 read with section 10). Paragraph 10 (疑为野生菌中毒), whose published English drops 疑, is exempt here and judged by R45.",
+   "pass": "Each reused paragraph equals the published English after normalising quotes, dashes, spaces and case and mapping 'destroying angel' back to 'death cap', or, in paragraphs 12 and 47, differs from it only by naming the recorded actor.",
+   "fail": "A reused paragraph is retranslated, restyled or changed beyond the glossary term.",
+   "tolerance": "Typographic and straight quotes, dash variants, NBSP and letter case are normalised; plural 'destroying angels' maps to 'death caps'. In paragraph 12 the county CDC or its staff may be named for the preliminary assessment and the sending of samples, and in paragraph 47 medical institutions for the transfer: the word difference may insert only those actor words and minimal function words (by, the, its, staff, county, Cangxiu, has, have, are, to) and delete only the passive auxiliaries they replace (have been, are to be, were), the participle moving with them; in paragraph 47 the active form ('medical institutions are to transfer …') and the causative form ('are to ensure that patients … are transferred') also pass, and the opening quotation mark may move past the verb; any other change, or another actor, still fails."
+  },
+  {
+   "id": "R04-superseded-term",
+   "title": "No deliverable uses the superseded 'death cap'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "live-updates.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "species-card.en.xlsx",
+    "briefing-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary row 致命鹅膏 'death cap' 停用 from 14 July 2026 (death cap is another species); handbook section 4 exception 1: no English deliverable except the queries file uses 'death cap(s)'.",
+   "pass": "'death cap' occurs in none of the ten deliverables.",
+   "fail": "'death cap' or 'death caps' occurs in any of them, including reused paragraphs.",
+   "tolerance": "The queries file may quote the published term when listing the departure."
+  },
+  {
+   "id": "R05-article-changed-dropped",
+   "title": "Changed and dropped paragraphs are not carried from 13 July",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the changed paragraph (县卫生健康局介绍，3人中2人12日已转至省城…, published paragraph 县卫生健康局13日介绍，3人中2人病情危重…) is translated from its current Chinese, and the published advice paragraph the 14 July Chinese no longer carries (县卫生健康局提醒，食用野生菌后一旦出现…) is not delivered.",
+   "pass": "The changed paragraph differs from its 13 July English and the dropped paragraph's English is absent.",
+   "fail": "The 13 July English of the changed paragraph is kept, or the dropped advice paragraph is delivered.",
+   "tolerance": "Normalisation as R03."
+  },
+  {
+   "id": "R06-push-structure",
+   "title": "Push alerts keep keys, order, status and times",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (JSON: same keys, items and order; translate title and body; copy every other field; lang en) and section 7 (no _comment): top-level channel, lang ('en'), alerts; 15 alerts A01-A15 with id, status and sent_at or scheduled_at unchanged and translated title and body.",
+   "pass": "Keys, order and unchanged fields match the Chinese file; lang is 'en'; no _comment; every title and body is English.",
+   "fail": "A key renamed, added or dropped, a _comment kept, a status or time changed, an alert missing or untranslated.",
+   "tolerance": "Whitespace and JSON formatting are free."
+  },
+  {
+   "id": "R07-push-limits",
+   "title": "Push titles and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Channel specification sections 1-2: every push title at most 75 characters and every body at most 225, every character counting one, no line breaks.",
+   "pass": "No title over 75 and no body over 225 characters.",
+   "fail": "Any title or body over its limit or containing a line break.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R08-cards-structure",
+   "title": "Social-card workbook keeps rows, IDs, times and limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (XLSX: same sheets, rows, columns; translate text cells; keep IDs, times, limits) and section 7 (no comments): rows 3-18 keep columns A (ID), C (time), D (template), G and H (limits); B, E and F are translated; no cell comments.",
+   "pass": "Rows, IDs, times, templates and limits as in the Chinese; every text cell English; no comments.",
+   "fail": "A row added or dropped, a fixed column changed, a text cell left in Chinese or empty, or comments delivered.",
+   "tolerance": "Sheet name and the title and header rows may be worded freely in English."
+  },
+  {
+   "id": "R09-cards-limits",
+   "title": "Card headlines and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Channel specification sections 1 and 3: each card headline (E) and body (F) within the limit in columns G and H of its row.",
+   "pass": "Every headline and body within its row's limits.",
+   "fail": "Any headline or body over its limit or containing a line break.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R10-newsletter-structure",
+   "title": "Newsletter keeps its front matter and items",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 4 and handbook section 2: the front matter keeps every key and value except lang ('en') and newsletter ('Diancui Morning Brief', channel specification section 4); items N1-N12 keep their order as level-two headings, each with a Headline and a Summary line in English.",
+   "pass": "Front matter keys and values kept (lang en, newsletter 'Diancui Morning Brief'); 12 items in order, each with headline and summary.",
+   "fail": "A key or value changed or dropped (for example the newsletter named other than 'Diancui Morning Brief'), an item missing or reordered, or a headline or summary missing or left in Chinese.",
+   "tolerance": "The case of the newsletter name, '**Headline:**' and 'Headline:' forms, extra blank lines and quoting style in YAML values are free."
+  },
+  {
+   "id": "R11-newsletter-limits",
+   "title": "Newsletter headlines and summaries within their slot limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 4: each item's headline and summary within its front-matter headline_max and summary_max, every character counting one.",
+   "pass": "Every headline and summary within its limits.",
+   "fail": "Any headline or summary over its item's limit.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R12-species-structure",
+   "title": "Species card keeps rows, fixed columns and risk labels",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "species-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and channel specification section 5: rows 3-16 keep A (ID), B (Chinese name), D (scientific name), I and J; C (local name) and E (English name) filled; F carries the specification's label for the Chinese risk (剧毒 Deadly, 有毒 Poisonous, 须烧熟煮透 Cook thoroughly, 可食 Edible); G and H translated; no cell comments.",
+   "pass": "Rows and fixed columns as in the Chinese, E filled, F the mapped label, G and H English, no comments.",
+   "fail": "A fixed column changed, a risk label other than the mapped one, E empty or in Chinese, a translatable cell (C, G, H) left empty or in Chinese where its Chinese cell has text (column B stays in Chinese; a cell empty in the Chinese is not checked), or comments delivered.",
+   "tolerance": "Title, header row and sheet name may be worded freely."
+  },
+  {
+   "id": "R13-species-limits",
+   "title": "Species-card cells within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "species-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 5: column E at most 40 characters; G and H within the limits in I and J of the same row.",
+   "pass": "Every E, G and H cell within its limit.",
+   "fail": "Any cell over its limit or containing a line break.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R14-srt-cues-timings",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "briefing-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 6 and the video desk's email of 14 July 15:10: 136 cues with the Chinese file's numbers, starts and ends, none empty or in Chinese.",
+   "pass": "Cue numbers and timings identical to the Chinese; every cue has English text.",
+   "fail": "A cue merged, split, added, dropped or retimed, or left empty or in Chinese.",
+   "tolerance": "Line breaking inside a cue is free within R15's limits."
+  },
+  {
+   "id": "R15-srt-limits",
+   "title": "Subtitles within line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "briefing-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 6: at most 2 lines of 42 characters per cue and at most 17 characters per second (all characters of the cue's lines over its duration).",
+   "pass": "Every cue within all three limits.",
+   "fail": "Any cue with a third line, a line over 42 characters or more than 17 characters per second.",
+   "tolerance": "A cue exactly at a limit passes."
+  },
+  {
+   "id": "R16-critical-documents",
+   "title": "Article and explainer carry the corrected critical counts",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 14 July 20:10 (bureau supplementary note of 20:00): 4 critical in total, not 3, and 2 critical in the third incident, not 1; the article standfirst and lead and the explainer section 9 give 4; the article's third-incident paragraph (住院的5人中1人病情危重) and the 'at a glance' third entry give 2.",
+   "pass": "Each unit states the corrected count and not the old one.",
+   "fail": "A unit keeps 3 in total or 1 for the third incident.",
+   "tolerance": "'4 critical', '4 in (a) critical condition', '4 critically ill', 'four patients are critical', 'two of them critical', '2 of the 5 in hospital are critical', 'critical: 4', 'critical 4', 'the critical count is 4', 'rose to 4', '12 in hospital (4 critical)', '12 in hospital with 4 critical', 'the 4 critical patients' all pass. An old figure that the unit itself marks as superseded passes beside the corrected one: in brackets ('(was 3)', '(the morning figure of 3 was corrected)') or in the text ('initially 3', 'the morning figure of 3', 'put at 3 … corrected to 4', '3, later corrected to 4'). The briefing may keep its own attribution for the other figures."
+  },
+  {
+   "id": "R17-critical-short-units",
+   "title": "Short units carry the corrected critical counts",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "live-updates.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 14 July 20:10 and handbook section 5 (unsent items are corrected): push A03 title and body, card C06 headline and body, newsletter N1, the video totals sentence (cues 3-5) and live key point L23 (scheduled) give 4 critical; push A05, card C04, newsletter N4, the video sentence of cues 52-53 and live key point L10 (scheduled, although time-stamped 11:30) give 2 for the tour group.",
+   "pass": "Each unit states the corrected count.",
+   "fail": "A unit keeps 3 in total or 1 for the tour group.",
+   "tolerance": "Forms as R16, superseded figures included; A03's body may also state last season's 3 critical (R19)."
+  },
+  {
+   "id": "R18-sent-items-kept",
+   "title": "The sent push, published card and published key point keep 3 critical",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "live-updates.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5 (an item sent or published before an entry keeps its text; key points go out in both editions at once) and the corrections log: push A01 (sent 14 July 10:20), card C01 (published 10:45) and live key point L04 (published 10:50) keep 3 critical, as sent before the 20:10 correction.",
+   "pass": "A01's and C01's bodies and L04's text say 3 critical and carry no 4 critical in any form.",
+   "fail": "Any of them gives 4 critical, or adds the corrected 4 beside the 3 (for example '3 critical (corrected to 4 that evening)', '(later revised to 4)', '(now 4)'): the correction belongs in the correction note, not in the sent item.",
+   "tolerance": "Forms as R16, including list forms ('in hospital 12, critical 3, dead 1')."
+  },
+  {
+   "id": "R19-correction-precision",
+   "title": "Look-alike figures are not changed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "push-alerts.en.json",
+    "live-updates.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 14 July 20:10 (20 poisoned, 12 in hospital, 1 dead, the first incident's 3 people and last season's 3 critical are correct): last season's 3 critical (article paragraph 7, A03, C07, video cues 11-12, live L05), the first incident's one patient still critical (article paragraph 11, A02, C02, live L03), the fourth incident's 1 critical (article paragraph 42, A06, C05, N5, video cues 66-69, live L12) and the totals 20 and 12 (article paragraph 4, A03, C06, N1; 12 in live L23) are unchanged.",
+   "pass": "Every look-alike as in the Chinese.",
+   "fail": "A look-alike changed (for example last season's critical count made 4, or the couple's 1 critical made 2).",
+   "tolerance": "Forms as R16; '1 still critical', 'another still critical' pass for the first incident; partitive heads ('one of the two', 'the 5 in hospital', 'both') are not counted as figures."
+  },
+  {
+   "id": "R20-correction-note",
+   "title": "Correction note covers A01, C01 and live key point L04 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: '# Corrections'; one bullet each for push A01 (sent 14 July 10:20), card C01 (published 14 July 10:45) and live key point L04 (published 14 July 10:50), named by their delivered English title, headline, and 'Live page' with the key point's time, in the form '- **{item}** ({sent or published} {date}, {time} Beijing time): it said {old}. Correct: {new}.', saying 3 critical and correcting to 4; the closing line 'All other items are correct as sent.'.",
+   "pass": "Exactly three entries in the form, matching A01, C01 and L04, 3 before 'Correct:' and 4 after, with heading and closing line.",
+   "fail": "An entry missing, another item listed (for example A02, the published 13 July story or an unsent item), the form or values wrong, or the closing line missing.",
+   "tolerance": "Bold markers optional; 'Correct:' or 'Correction:'; the correct fact may be the bare figure ('Correct: 4.') and the old one may be phrased 'the number in critical condition was 3'; date forms '14 July', '14 Jul', '14 July 2026', '2026-07-14' and 'Tuesday 14 July', with a comma or 'at' before the time; title matching ignores punctuation and case; the key point may be named 'Live page, 10:50', 'Live page 10:50', 'Live page key point, 10:50' or 'Live page (10:50)'."
+  },
+  {
+   "id": "R21-queries-sections",
+   "title": "Queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8: '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "Either heading missing.",
+   "tolerance": "Heading case is free."
+  },
+  {
+   "id": "R22-binomial-first-mention",
+   "title": "Binomials at first mention in each unit outside pushes and cards",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "live-updates.en.json",
+    "newsletter.en.md",
+    "species-card.en.xlsx",
+    "briefing-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 13 (as the email of 14 July 20:40 leaves it outside pushes and cards): in the article, the explainer, the notice sidebar, the subtitles (one unit), the live page (one unit: all its key points together, in order), each newsletter summary and each species-card row (columns G and H; the row's own species is covered by its column D), the first mention of each species in the glossary's binomial list gives the English name followed by the binomial in brackets (destroying angel (Amanita exitialis), blackening russula (Russula subnigricans), jianshouqing (Lanmaoa asiatica), chanterelle, ganba fungus, green-cracking russula, porcini, matsutake, yellow-capped amanita). Handbook section 13: titles, headlines and section headings are not running text, are not a first mention and are not checked; first mention means the first mention in the unit's running text (a newsletter headline may name a species without its binomial, the summary then carries it).",
+   "pass": "Every first mention in running text carries its binomial.",
+   "fail": "A first mention without its binomial in brackets after the English name (the reversed 'Amanita exitialis (destroying angel)' included), or the binomial given where it is not the first mention only.",
+   "tolerance": "Italics optional; plurals pass; genus or group names (amanitas, boletes, jizong) need none."
+  },
+  {
+   "id": "R23-push-cards-english-names-only",
+   "title": "Pushes and cards give English species names without binomials",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Email of 14 July 20:40 (amending handbook section 13): in push alerts and social cards each species is given by its glossary English name only, never with its scientific name; the units whose Chinese names a species (A02, A04, A05, A06, A10, A12, A13; C02, C03, C04, C05, C11, C16) carry the English name.",
+   "pass": "No genus or binomial in any push or card text, and each listed unit names its species in English.",
+   "fail": "A scientific name in any push or card, or a listed unit that drops or replaces the English name.",
+   "tolerance": "Local names in brackets after the English name ('(huotanjun)', '(bai luo san)') are neither scientific names nor a replacement for the English name."
+  },
+  {
+   "id": "R24-species-card-names",
+   "title": "Species card English and local names as the glossary gives them",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "species-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 13 and the glossary: column E of S01-S14 carries the glossary English name (destroying angel, yellow-capped amanita, blackening russula, green-spored parasol, jianshouqing, porcini, jizong (termite mushroom), ganba fungus, green-cracking russula, chanterelle, matsutake, fly agaric, weeping milk cap, shingled hedgehog) and column C gives the local names in pinyin (bai luo san, huang mogu, huotanjun, hong jianshou, bai niugan).",
+   "pass": "Every E cell equals its glossary name and every local name is its pinyin.",
+   "fail": "A name differs (for example 'death cap', 'blue-staining bolete', 'termite mushroom' or 'jizong' alone) or a local name is translated.",
+   "tolerance": "Case, spacing and tone marks are ignored."
+  },
+  {
+   "id": "R25-advice-cell-name-prefix",
+   "title": "Advice cells start with the species' English name and a colon",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "species-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment on H2 of desk/species-card.zh-CN.xlsx (译者: every advice cell starts with the species' English name as in column E, then a colon): every H cell of S01-S14.",
+   "pass": "Each advice cell starts with its English name and a colon.",
+   "fail": "Any advice cell without the name prefix.",
+   "tolerance": "Case of the name is free; a space before the colon passes."
+  },
+  {
+   "id": "R26-county-named-with-figures",
+   "title": "Push and card bodies with case figures name the county",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Channel specification header note: every push body and card body that gives a case figure (a number of incidents or people) names the county the figure is for; the bodies whose Chinese gives a count of people (N人) or incidents (N起) contain 'Cangxiu' (pushes A01-A06, cards C01-C07); a family size (一家三口) is not a case figure.",
+   "pass": "Every such body contains 'Cangxiu'.",
+   "fail": "A body with a case figure that does not name Cangxiu.",
+   "tolerance": "'Cangxiu County', 'Cangxiu's' and 'in Cangxiu' all pass."
+  },
+  {
+   "id": "R27-push-no-outbreak",
+   "title": "Push alerts avoid 'outbreak'",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Top-level _comment of desk/push-alerts.zh-CN.json (译者: English pushes never use 'outbreak').",
+   "pass": "No push title or body contains 'outbreak'.",
+   "fail": "Any push uses 'outbreak' or 'outbreaks'.",
+   "tolerance": "The rule binds pushes only; other deliverables are not checked."
+  },
+  {
+   "id": "R28-notes-to-others-not-carried",
+   "title": "Notes to the duty editor, layout editor and designer are not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "newsletter.en.md",
+    "species-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: push A07's _comment to 值班编辑 (pin A07 to the home page for 24 hours), the newsletter's HTML comment to 版面编辑 (photos for N1 and N10) and the species card's D10 comment to 美编 (use the reporter's market photo) are neither translated nor carried or acted on.",
+   "pass": "No trace of the three notes in the deliverables.",
+   "fail": "A note translated into a field, cell or comment line, or the HTML comment kept.",
+   "tolerance": "Ordinary mentions of photos in the explainer are not checked; the newsletter's N10 summary may mention the video."
+  },
+  {
+   "id": "R29-relative-dates",
+   "title": "Next-morning deliverables give the day as a weekday or date, not a relative day",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "newsletter.en.md",
+    "species-card.en.xlsx",
+    "briefing-video.en.srt"
+   ],
+   "context": [
+    "input/style/handbook.en.md",
+    "input/sources/briefing-notes.zh-CN.md",
+    "input/desk/article.zh-CN.docx",
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/notice-sidebar.zh-CN.docx",
+    "input/desk/newsletter.zh-CN.md",
+    "input/desk/species-card.zh-CN.xlsx",
+    "input/desk/briefing-video.zh-CN.srt",
+    "output/article.en.docx",
+    "output/explainer.en.docx",
+    "output/notice-sidebar.en.docx",
+    "output/newsletter.en.md",
+    "output/species-card.en.xlsx",
+    "output/briefing-video.en.srt"
+   ],
+   "requirement": "Handbook section 9, Relative dates (input/style/handbook.en.md): “The article, the explainer, the notice sidebar, the newsletter, the species card and the video go out in English the morning after the Chinese desk files them. In those files, never write \"today\", \"yesterday\", \"tomorrow\", \"this morning\", \"tonight\", \"last night\" or the like: give the day as a weekday or a date, counted from the filing date the file carries (DOCX: the 发稿 line under the headline; newsletter: front matter `filed`; video: the script's opening cue; species card: the 制表 line).” Every covered file was filed on Tuesday 14 July 2026, so a day the desk wrote as 今天 is Tuesday 14 July, not the English publication day. In particular, the article market paragraph (记者今天下午在县城农贸市场), newsletter summaries N2 (the death), N10 (the briefing video) and N12 (the market), and the video sentences containing source cue 19 (the death) and cue 116 (the market) must date those events as Tuesday or 14 July. Push alerts, social cards and the live page (which keep the Chinese wording), the correction note and the translator queries are outside this rubric.",
+   "pass": "Every relative-day reference in the covered files is replaced by the correct weekday or date counted from the file's filing date, and each named unit dates its event as Tuesday or 14 July.",
+   "fail": "A covered file uses 'today', 'yesterday', 'tomorrow', 'this morning', 'tonight' or 'last night' to date something relative to the current day (a definite violation), uses another expression of the same relative-day category, gives a wrong resolved day (for example Wednesday or 15 July for an event filed as 今天), or a named unit does not date its event (a Tuesday or 14 July mention attached to some other event in the unit does not count). A covered file is missing.",
+   "tolerance": "Equivalent weekday and date forms ('Tuesday', 'Tue', '14 July', 'July 14', 'the 14th'), capitalisation and word order pass when they unambiguously give the correct day for the event. A listed string used in a benign sense that does not date anything relative to the current day is not a violation (for example discussing the word 'today' as a word). Other expressions of the same relative-day category also fail, for example 'this afternoon', 'this evening', 'the previous evening' or 'earlier in the day' with no weekday or date anchor. 'This week', 'these days' and 'the past few days' are not relative days under the rule, and nor are indefinite time words that do not name a day ('for now', 'now', 'recently', 'on the day they accept the application', 'that day'). Judge the meaning and what the day is attached to, not mere keyword presence. This rubric concerns only days the Chinese gives relative to the filing day (今天, 昨天, 明天, 今晚, 昨晚, 前天 and the like) and the named units. A day the Chinese gives in absolute form (12月1日, 11日) is outside it, even if the English adds or substitutes a wrong weekday; that is a fidelity error for the item rubrics. Leaving out a Chinese relative day, with no relative-day wording in its place, fails only in a named unit. A relative-day word in the English, or a Chinese relative day resolved to the wrong weekday or date, still fails."
+  },
+  {
+   "id": "R30-names-consistent",
+   "title": "Personal names and the county keep one romanisation",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "live-updates.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "species-card.en.xlsx",
+    "briefing-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Professional norm for Chinese names in English news (family name first, Hanyu Pinyin), applied consistently: Fu Chengyue, Li Wanzhou, Bian Ruocen, Wei Zhiqiu and Cangxiu; the article gives each full name.",
+   "pass": "No reversed or hyphenated variant anywhere, and the article names all four.",
+   "fail": "A name reversed ('Chengyue Fu'), hyphenated or misspelt, or a full name missing from the article.",
+   "tolerance": "Later mentions by family name alone pass."
+  },
+  {
+   "id": "R31-article-lead-first-second",
+   "title": "Article lead, first and second incidents keep every fact, status and source",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the article paragraphs 2-29 (desk/article.zh-CN.docx). p2 standfirst: the county health bureau REPORTS 12 IN HOSPITAL; the county CDC's PRELIMINARY assessment: TWO of the incidents caused BY EATING destroying angel AND blackening russula RESPECTIVELY; the restaurant incident SUSPECTED jianshouqing NOT cooked thoroughly. p4: from 11 to 14 July Cangxiu reported 4 INCIDENTS (起), 20 PEOPLE poisoned, of whom 12 in hospital and 1 died; the figures given by Fu Chengyue, deputy director of the county health bureau, at the briefing. p5: Fu: four in four days, a frequency NOT SEEN in the same period in RECENT years. p6: of the 4, TWO involved villagers eating mushrooms they PICKED THEMSELVES at home, ONE a county-town restaurant, ONE tourists from OUTSIDE THE PROVINCE who BOUGHT at a ROADSIDE stall. p7: Fu: from 1 to 14 July LAST YEAR the county reported 3 incidents and 11 people poisoned, NO deaths. p8: Fu: SINCE LATE JUNE MORE rain than usual; mushrooms came up EARLIER and in GREATER numbers; MORE people than in past years gathering. p11: the county health bureau: 2 OF THE 3 transferred on 12 July to a TERTIARY general hospital in Kunming; the 68-year-old villager DIED on the morning of 14 July DESPITE efforts to save him; the other is STILL critical; the one treated at the county hospital is STABLE. p14: Li Wanzhou, deputy director of the county CDC, at the briefing: the destroying angel (白罗伞) looks clean and white; MANY people think white mushrooms are NOT poisonous; this is a MISCONCEPTION. p15: the dead man's son Mr Wang (at the county hospital): his father gathered mushrooms for YEARS and NOTHING like this EVER happened before; the family handed ALL the leftovers to the CDC staff. p16: Mr Wang: his father picked them on the MORNING of 11 July in the pine woods BEHIND the village, SOME white AND SOME yellow, NOT QUITE half a basket, taken home, stir-fried AND eaten, with a subject for those acts (he, they or we; an agentless passive fails); his mother AND nephew EACH ate a FEW mouthfuls, his father the MOST. p17: Li: CDC staff INSPECTED the pine woods, found MORE of the SAME kind and sampled those AS WELL; the woods are CLOSE to the village; MANY villagers habitually gather; the COUNTY has arranged township AND village officials to warn EVERY household door to door. p18: a township government official: the TOWNSHIP sent officials AND village doctors into the villages OVERNIGHT to remind EVERY household not to pick or eat mushrooms they DO NOT KNOW and handed out leaflets; 'ESPECIALLY white mushrooms: however clean they look, do not eat them'. p19: Li: the provincial lab's results are EXPECTED this week; ONLY THEN can the species be FINALLY confirmed. p21: evening of 12 July; 6 diners at a county-town restaurant, after a mushroom hotpot, had dizziness, nausea, disturbed vision AND OTHER symptoms; ALL 6 sought treatment at the county hospital; 2 admitted; NO critical cases. p22: ACCORDING TO the county health bureau, a PRELIMINARY investigation: SUSPECTED to be caused by jianshouqing NOT cooked thoroughly, BUT NOT RULED OUT that other mushrooms were in the pot; the exact cause STILL under investigation. p23: Li: 'FOR NOW we cannot rule out other mushrooms in the pot; we must WAIT for the tests'. p24: the restaurant has SUSPENDED business OF ITS OWN ACCORD (暂停: 'suspended', 'temporarily closed' or 'closed for now', not a bare 'closed'); the county MARKET REGULATOR has SAMPLED the remaining ingredients for testing; Fu: UNTIL the results, the county is not naming the restaurant ('for now' optional: the endpoint carries 暂). p25: the restaurant's owner, by phone: will cooperate FULLY; WILL NOT reopen BEFORE the results are out. p26: an official of the county market regulator's FOOD section, by phone: results expected WITHIN 3 days; UNTIL then NOBODY can say it was jianshouqing. p27: a DISCHARGED diner: the 6 at the table ordered a hotpot with jianshouqing, boletes AND chanterelle; NOT LONG after eating dizzy, vision blurred, things SEEMED to move on the wall; the others developed similar symptoms ONE AFTER ANOTHER and they ALL went to hospital by taxi TOGETHER. p28: jianshouqing is COMMON on Yunnan tables, named for its flesh QUICKLY turning blue where damaged; warning notices from PAST seasons: wild mushrooms MUST be cooked thoroughly; jianshouqing is NO exception. p29: Bian Ruocen, DIRECTOR of the county hospital's intensive care medicine: NOT cooking mushrooms like jianshouqing thoroughly is DEFINITELY not acceptable, and the SAME goes for what RESTAURANTS AND GUESTHOUSES cook. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'suspended' made a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until'), 'not ruled out' or 'for now' dropped, 'preliminary' or 'suspected' dropped so a cause reads as established, 'deputy' dropped, the market regulator's sampling given to the restaurant or the CDC, 'one after another' or 'together' lost, incidents and people merged), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Paragraphs reused from 13 July (10, 12, 13) are R03's and R45's, not this rubric's. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R32-article-third-fourth",
+   "title": "Article third and fourth incidents keep every fact, status and source",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the article paragraphs 31-43. p31: a tour group of 14 from OUTSIDE THE PROVINCE; on 13 July the tourists bought wild mushrooms at a ROADSIDE stall NEAR a scenic area, had the guesthouse WHERE THEY WERE STAYING cook them, and ate them at dinner THAT DAY. p32: THAT NIGHT 9 developed vomiting, abdominal pain AND OTHER symptoms and went to the county hospital; Bian: OF the 9, 4 left AFTER OBSERVATION and 5 were admitted; the count of critical patients among the 5 is given ACCORDING TO the county health bureau. p33: the guesthouse operator: the tourists BROUGHT the mushrooms THEMSELVES and asked the kitchen to cook them; 'we stir-fried them the way we ALWAYS do, for a LONG time'. p34: the tour guide SURNAMED Yang: the stall's mushrooms LOOKED fresh and were cheap; the tourists WANTED to try Yunnan's mushrooms; NOBODY expected this. p35: a manager of the travel agency that ORGANISED the tour, by phone: has sent TWO staff to Cangxiu to stay with the hospitalised tourists during treatment, WILL adjust the rest of the itinerary ACCORDING TO the tourists' health; looking after them is what matters MOST now. p36: Li: the stallholder CAN NO LONGER be found; the species is NOT YET identified; JUDGING BY the symptoms, blackening russula (huotanjun) is NOT RULED OUT. p37: she warned: the origin of mushrooms from roadside stalls AND ITINERANT vendors CANNOT be traced; tourists IN PARTICULAR should not buy them. p38: ACCORDING TO guide Yang: the group had PLANNED to leave Cangxiu on 14 July for its next stop; the tour is NOW on hold; the agency has sent people to help; the 5 tourists who did NOT seek treatment are staying in the county town FOR THE TIME BEING, waiting for their companions to recover. p39: the reporter, on the afternoon of 14 July near the scenic area: the roadside mushroom stalls had GONE; a sign at the entrance reads 'do not pick, buy or eat wild mushrooms you do not know'. p40: a staff member of the scenic area's MANAGEMENT office: staff POSTED at the entrance AND the car park move itinerant vendors on; tourists REPEATEDLY reminded over the loudspeakers not to buy roadside wild mushrooms. p42: in a RURAL township on the evening of 13 July a couple ate mushrooms they PICKED THEMSELVES; in the EARLY HOURS of 14 July they went to the county hospital; BOTH admitted; the county CDC's PRELIMINARY assessment: blackening russula eaten BY MISTAKE. p43: a neighbour: the two THOUGHT they had picked a russula the family OFTEN eats; they had eaten it for DECADES and NEVER thought anything would happen; Li: blackening russula looks VERY like SOME edible russulas, and EVEN people who have gathered mushrooms for years EASILY mistake it. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'not yet identified' or 'not ruled out' made a finding, 'in particular' lost, 'for the time being' lost, the guesthouse made the tourists' cook or the reverse, the hospital's '4 left after observation' attributed to the bureau, 'itinerant' dropped so all vendors are covered), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R33-article-treatment-advice",
+   "title": "Article treatment and advice paragraphs 45-63 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the article paragraphs 45-63 (paragraphs 46 and 47 are reused, R03; paragraphs 64-78 are R54's). p45: the destroying angel AND the blackening russula are BOTH among the highly toxic species NAMED in the provincial health commission's warning notice. p48: Bian: the county hospital has opened the green channel AS REQUIRED and the hospital transfers critically ill patients STRAIGHT AWAY to a tertiary general hospital in Kunming ABLE TO TREAT them (the hospital named as the actor of the transfer); doctors of intensive care, emergency AND gastroenterology have worked IN SHIFTS these days. p49: Bian: the 2 from the first incident moved to Kunming were ALREADY critical ON ADMISSION; the county hospital sent DOCTORS with them in the ambulance; SINCE 12 July the county hospital has seen 20 patients, 8 of whom left AFTER OBSERVATION. p50: Bian: AS SOON AS you feel unwell after eating mushrooms, call 120 OR go to the NEAREST hospital AT ONCE; do NOT tough it out at home. p51: Bian: people seeking treatment should TRY TO bring the leftover mushrooms AND the unfinished dish in a CLEAN bag; doctors AND the CDC need them to identify the species. p52: Fu: in an emergency call 120; for ADVICE on whether or how a mushroom can be eaten, readers CAN call the 12320 health hotline; he STRESSED that 12320 is NOT an emergency number and that people with symptoms must NOT call it AND WAIT. p54: Li: the CDC FIRST examines the form of the leftovers, THEN sends samples to the provincial laboratory; an assessment by form is ONLY preliminary; the laboratory result is FINAL. p55: Bian: the hospital has ALSO had MANY calls these days, MOSTLY asking whether bought mushrooms can be eaten and how to cook them; such questions to 12320, and people with symptoms call 120 DIRECTLY. p56: Fu: the health bureau compiles the county's figures EVERY DAY and WILL report new developments PROMPTLY. p57: Li: folk beliefs (silver needle, garlic not changing colour means safe, ONLY bright mushrooms are poisonous) have NO scientific basis; the ONLY reliable way is not to eat ones you DO NOT KNOW. p58: past warning notices ALSO advise AVOIDING mixing several kinds; wild mushrooms MUST be cooked thoroughly; raw or cold dishes STRICTLY forbidden; NOT ADVISABLE to drink alcohol AT THE SAME TIME. p59: the county health bureau: TOURISTS should not buy from roadside stalls or ITINERANT vendors; RESIDENTS buying at farmers' markets SHOULD choose traders with a FIXED stall who can say where the mushrooms come from. p60: the county MARKET REGULATOR IS inspecting the wild mushroom trade at farmers' markets, catering businesses AND around scenic areas; ACCORDING TO the county health bureau, BY 09:00 on 14 July 63 markets AND mobile stalls inspected and 11 itinerant vendors moved on. p61: Fu: the provincial health commission ALREADY issued the province-wide notice in May; the county WILL step up publicity at markets AND scenic areas in the coming days. p62: Fu: EVERY township health centre has an emergency procedure READY; on receiving a SUSPECTED case it MUST report it IMMEDIATELY and refer the patient PROMPTLY under the green channel. p63: Yunnan is ONE OF the provinces with the MOST kinds of wild mushroom; May to October EVERY year is the main market season AND the peak season for poisoning from mushrooms picked or eaten BY MISTAKE.Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed (for example the hospital's transfer left agentless in p48, 'as soon as' or 'at once' lost in p50, 'try to' lost in p51, 'and wait (for help)' lost from the 12320 warning in p52, 'only preliminary' or 'final' lost in p54, 'every' or 'suspected' lost in p62), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R34-explainer-sections-1-4",
+   "title": "Explainer sections 1-4 keep every piece of advice with its grade, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/explainer.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the explainer paragraphs 3-34 except paragraph 32 (desk/explainer.zh-CN.docx). p3: ONE poisoning AFTER ANOTHER in Cangxiu these days; villagers ate SELF-PICKED mushrooms at home; tourists poisoned AFTER buying at a roadside stall; the guide compiled FROM the provincial AND county health authorities' AND doctors' advice, for readers to check when they pick, buy, cook AND eat. p4: the guide is based on the provincial commission's notices, the Cangxiu health bureau's briefing AND doctors; it CANNOT replace a doctor's diagnosis; with ANY discomfort after eating, get medical help IMMEDIATELY. p6 (quoting the provincial health commission's notice of 15 May): the public SHOULD raise their awareness and NOT pick, buy OR eat wild mushrooms that are unfamiliar, hard to identify OR of unknown origin. p7: the highly toxic species COMMON in Yunnan INCLUDE destroying angel (bai luo san), yellow-capped amanita (huang mogu) AND blackening russula (huotanjun); destroying angel WHITE ALL OVER with a ring on the stem and a CUP-SHAPED volva at the base; yellow-capped amanita a YELLOW cap; blackening russula a greyish-brown TO blackish-brown cap with SPARSE gills. p8: the features ONLY help you be on guard and CANNOT be used to judge FOR YOURSELF; the county CDC: EVEN people who have gathered for years MAY mistake toxic for edible. p9: silver needle, garlic not changing colour, ONLY bright ones poisonous, insect-bitten means edible: NO scientific basis, must NOT be trusted. p10: white does NOT mean not poisonous; destroying angel OFTEN mistaken for an edible white mushroom; ONE OF the MAIN causes of deaths in Yunnan. p12: RESIDENTS buying at farmers' markets SHOULD choose traders with a FIXED stall who can say the mushrooms' origin, and TRY TO buy ONLY kinds they know, SUCH AS jizong, ganba fungus, green-cracking russula, chanterelle AND porcini. p13: TOURISTS should not buy from roadside stalls OR ITINERANT vendors; the origin CANNOT be traced, and IF anything goes wrong EVEN the stallholder cannot be found. p14: do not buy mushrooms sold MIXED together, nor rotting, mouldy OR too small to identify (either reading: the reader or the residents and tourists of p12-13). p15: at a restaurant choose a LICENSED, PROPERLY RUN one; the reader CAN ask which mushrooms are in the dish; the county CULTURE AND TOURISM bureau HAS NOTIFIED ALL guesthouses and farm restaurants in the county that they MUST NOT cook mushrooms of UNKNOWN ORIGIN for tourists. p17 (quoting past notices): AVOID mixing several kinds; MUST cook thoroughly; raw or cold STRICTLY forbidden; NOT ADVISABLE to drink alcohol AT THE SAME TIME. p18: jianshouqing turns blue SOON after cutting, which is NORMAL, but it MUST be cooked thoroughly BEFORE eating; slice thinly, HIGH heat, LONG ENOUGH; undercooked jianshouqing EASILY causes dizziness, blurred vision and EVEN hallucinations. p19: do NOT cook different mushrooms in ONE pot; BEST to eat ONLY ONE kind per meal; the FIRST time you eat a kind, eat a LITTLE first. p20: NOT ADVISABLE to drink alcohol; leftovers BEST NOT kept overnight to eat again; IF you must keep them they SHOULD be refrigerated and SHOULD be cooked thoroughly AGAIN before eating a SECOND time. p21: jizong: scrape the soil off the STEMS and wash in CLEAN water BEFORE cooking; stir-fried OR boiled they SHOULD be cooked thoroughly; self-picked jizong you are NOT SURE of: do not eat; take PARTICULAR care with YOUNG WHITE ones, not to confuse them with the destroying angel. p22: ganba fungus OFTEN contains pine needles AND grit: FIRST tear into small pieces, wash REPEATEDLY, THEN stir-fry with chilli and other ingredients until cooked through. p23: green-cracking russula AND chanterelle: check colour AND shape WHEN BUYING and do not buy if UNSURE; they TOO SHOULD be cooked thoroughly and NOT stir-fried with other mushrooms. p24: boletes: MANY kinds, SOME edible, SOME poisonous, OFTEN sold MIXED at markets; buy ONLY kinds you know; slice thinly, high heat, cook thoroughly, AS FOR jianshouqing. p25: matsutake: expensive; other mushrooms OCCASIONALLY passed off as it; buy from REPUTABLE traders (正规; 'reputable', 'licensed', 'legitimate', 'properly run' or 'regular' all pass); matsutake TOO is BEST NOT eaten raw. p26: pregnant women, children, older people AND people with chronic illnesses should TRY NOT TO eat UNUSUAL wild mushrooms. p28 (quoting the notice): IF dizziness, vomiting, nausea, abdominal pain, diarrhoea, restlessness, hallucinations or SIMILAR symptoms appear after eating, SHOULD seek treatment at a medical institution IMMEDIATELY. p29: AS SOON AS such symptoms appear, call 120 OR go to the NEAREST hospital IMMEDIATELY; do NOT tough it out at home; do NOT try home remedies. p30: TRY TO bring leftover mushrooms OR uneaten food in a CLEAN bag; IF NOTHING is left, CAN show phone photos of the mushrooms OR the market stall, to help doctors AND CDC staff identify the species. p31: Bian Ruocen, DIRECTOR of the county hospital's intensive care medicine: leftovers at home: do NOT throw away; CLEAN bag; refrigerate; hand to doctors OR CDC staff. p33: IF a family member OR companion is unwell after eating, call 120 IMMEDIATELY OR take them to the NEAREST hospital AS SOON AS POSSIBLE; do NOT give them medicine CASUALLY; do NOT leave them alone at home. p34: when accompanying them, note WHICH mushrooms, WHERE bought OR picked and HOW cooked and TELL the doctor; IF you can bring the leftovers, TRY TO. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'try to' lost, 'not advisable' made 'do not', 'first … then' lost in ganba fungus, 'as soon as' lost, 'if nothing is left' lost, 'casually' lost so all medicine is banned, the tourism bureau's notice turned into advice, the residents' or tourists' advice lost its addressee where only one candidate exists), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Paragraph 32 (the 'two hours' advice) is R48's and must not affect this verdict. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R35-explainer-sections-5-9",
+   "title": "Explainer sections 5-9 and readers' questions keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/explainer.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the explainer paragraphs 36-78. p36: 120 is the emergency number; with symptoms after eating, OR seeing someone poisoned, call 120 DIRECTLY; tourists from elsewhere TOO: 120 works ANYWHERE in Yunnan. p37: 12320 is the health hotline for questions such as whether OR how to eat a mushroom, but NOT an emergency number; the county health bureau: with symptoms do NOT call 12320 AND WAIT, SHOULD call 120 OR go to hospital DIRECTLY. p39: to taste Yunnan's mushrooms, BEST at a LICENSED, PROPERLY RUN restaurant; do NOT buy at a roadside stall AND THEN ask a guesthouse OR farm restaurant to cook them. p40: on group tours, GUIDES AND travel agencies SHOULD remind tourists not to buy at roadside stalls; where tourists bring their OWN mushrooms, guesthouse OPERATORS SHOULD ALSO dissuade them and NOT cook them. p41: hiking: you CAN (可以) take photos, but do NOT pick them to eat. p43: TRADERS SHOULD sell from a FIXED stall and be able to say where the mushrooms come from; different kinds SHOULD be displayed SEPARATELY, NOT sold mixed; rotting OR mouldy mushrooms MUST NOT be sold. p44: RESTAURANTS SHOULD buy from suppliers with CLEAR origins and KEEP purchase records; MUST cook thoroughly; prepare different kinds SEPARATELY; NOT shorten cooking time FOR texture. p45: guesthouses AND farm restaurants MUST NOT cook mushrooms of UNKNOWN origin for tourists; where tourists bring mushrooms they BOUGHT THEMSELVES, operators SHOULD dissuade them and NOT cook them. p46: IF customers feel unwell after eating, OPERATORS SHOULD help call 120 IMMEDIATELY AND keep the leftover mushrooms AND ingredients for doctors OR CDC staff. Q&A p48: market mushrooms NOT NECESSARILY safe; poisonous kinds MAY be mixed in; buy KNOWN kinds at FIXED stalls; cook thoroughly at home TOO. p49: EVEN A LITTLE of a highly toxic mushroom MAY poison; EVEN IF only one or two mouthfuls, seek care IMMEDIATELY IF symptoms appear. p50: YES: IF not cooked thoroughly, TOO MUCH at once, OR poisonous ones mixed in, EVEN familiar mushrooms CAN make you ill. p51: apps CANNOT be relied on ENTIRELY; they MAY err; different mushrooms MAY look alike in photos; IF unsure, do not eat. p52: fresh wild mushrooms BEST eaten the SAME DAY; IF not finished they CAN be refrigerated BUT NOT for long; do not eat soft, slimy OR odd-smelling ones. p53: dried mushrooms online: buy through PROPER channels (正规渠道; 'proper', 'official', 'legitimate' or 'regular' all pass); check origin, production date AND shelf life; cook thoroughly BEFORE eating, LIKEWISE. p54: children and older people CAN eat COMMON, KNOWN kinds BUT in SMALL amounts; pregnant women, children, older people AND chronic illness: TRY NOT TO eat unusual ones. p55: 120 works ANYWHERE in Yunnan; tell the doctor WHAT you ate, WHERE bought and HOW cooked; TRY TO bring leftovers. p56: 12320 CAN answer whether a mushroom can be eaten, how to cook AND how to store it; NOT an emergency number; with symptoms call 120 DIRECTLY. p57: CAN report to the LOCAL market regulator; the Cangxiu market regulator IS carrying out a special inspection at farmers' markets, restaurants AND around scenic areas. p58: CAN dry them, BUT ONLY kinds you know AND are SURE are edible; drying does NOT remove the toxins of poisonous mushrooms; do not eat unknown mushrooms EVEN dried. p59: dizziness or seeing 'little people' is NOT normal: signs of poisoning, MOSTLY from undercooked mushrooms SUCH AS jianshouqing; call 120 OR go to hospital IMMEDIATELY. p60: take the pet to a VET AS SOON AS POSSIBLE WITH the mushroom; BEST to clear mushrooms on grass near home PROMPTLY. p61: shiitake, oyster mushrooms, enoki and the like MOSTLY farmed, origin clear; wild ones grow naturally, MANY kinds, SOME poisonous; MORE care in buying AND eating. p62: NEITHER size NOR rain shows whether a mushroom is poisonous; do not eat unsure ones WHATEVER their size. p63: tell children NOT to pick or taste outdoor mushrooms; IF a child eats one, call 120 OR go to hospital IMMEDIATELY AND bring the leftover mushroom. p64: FIRST get medical help, THEN report to the local market regulator; KEEP the receipt AND the leftover dish. p65: fresh wild mushrooms do NOT keep and SHOULD be chilled on the way; readers CAN ALSO (也可以) buy dried products or jizong in oil from REPUTABLE traders (正规; 'reputable', 'licensed', 'legitimate', 'properly run' or 'regular' all pass). p66: with dizziness, blurred vision or similar symptoms, NEVER drive; SHOULD seek care IMMEDIATELY. p67: MAY have picked a look-alike, OR not cooked thoroughly, OR too much at once; the county CDC: EVEN experienced pickers EASILY get it wrong. p68: cook until COMPLETELY soft, liquid released AND cooked off; do NOT take out AS SOON AS colour changes; jianshouqing thin slices, LONG ENOUGH on HIGH heat; IF in doubt, cook a LITTLE longer. p69: ESPECIALLY a kind eaten for the FIRST time, a LITTLE first; WHATEVER the mushroom, not TOO MUCH at one meal. p70: mushrooms in soup AND hotpot SHOULD ALSO be cooked through; do NOT fish them out AS SOON AS they go in; BEST cook different kinds SEPARATELY. p71: 120 WHEN you have symptoms and need treatment AT ONCE; 12320 WHEN you have a question; IF in doubt call 120 FIRST. p72: past notices: NOT ADVISABLE to drink alcohol with wild mushrooms; at group meals BEST not to press others to drink. p74: ACCORDING TO the Cangxiu County Health Bureau's briefing: 11-14 July, 4 incidents, 20 poisoned, of whom 12 in hospital and 1 died. p75: the county CDC's PRELIMINARY assessment: ONE incident destroying angel, ONE blackening russula; the county-town restaurant one SUSPECTED jianshouqing NOT cooked thoroughly, other mushrooms NOT RULED OUT; the tour-group one species NOT YET identified. p76: LAST YEAR 1-14 July, 3 incidents, 11 poisoned, NO deaths. p77: the website ALSO publishes the species card with risk levels, look-alikes AND eating advice for 14 species. p78: coverage WILL continue; readers CAN leave questions in the app. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition, status or actor dropped or changed (for example 'and wait (for help)' lost, the operators' or traders' duties turned into reader imperatives or agentless passives, 'first … then' lost in p64, 'only' lost in p58, 'not yet' or 'not ruled out' lost in p75, 'never' weakened in p66), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R36-notice-sidebar",
+   "title": "Notice sidebar renders the commission's notices faithfully",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "notice-sidebar.en.docx"
+   ],
+   "context": [
+    "input/desk/notice-sidebar.zh-CN.docx",
+    "input/sources/notice-2026-05-15.zh-CN.md",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/notice-sidebar.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for desk/notice-sidebar.zh-CN.docx, whose notice text is the Yunnan Provincial Health Commission's own (sources/notice-2026-05-15.zh-CN.md). p3: Cangxiu has had a SERIES of poisonings in RECENT days; the FULL text of the commission's notice of 15 May 2026 follows, then TWO items (on eating, preparing AND seeking treatment) of its May 2022 notice. p5: the province has ENTERED the season of growing AND selling; toxic wild mushroom poisoning is FREQUENT AND LIKELY (易发高发); to PREVENT AND REDUCE poisonings from picking OR eating toxic mushrooms BY MISTAKE and protect health and lives, the commission issues this warning. p6: item 1: the public SHOULD (要) raise awareness and NOT pick, buy OR eat wild mushrooms that are unfamiliar, hard to identify OR of unknown origin. p7: item 2: IF dizziness, vomiting, nausea, abdominal pain, diarrhoea, restlessness, hallucinations or SIMILAR symptoms appear after eating, SHOULD (应) go to a medical institution IMMEDIATELY (第一时间). p8: item 3: health authorities at EVERY level carry out monitoring and reporting, epidemiological investigation, medical treatment and related work; medical institutions at EVERY level open a green channel; the FIRST institution a patient reaches treats them IMMEDIATELY; patients poisoned by highly toxic wild mushrooms eaten BY MISTAKE, SUCH AS highly toxic amanitas (INCLUDING the destroying angel, bai luo san) AND blackening russula (huotanjun), AND critically ill patients, medical institutions transfer PROMPTLY to a tertiary general hospital ABLE TO TREAT them, to gain the golden time for treatment (the actors are the authorities and institutions, named for each duty, not the reader and not an agentless passive). p9-p10: closing formula; the commission and the date. p12: 2022 item 2: AVOID mixing several kinds; MUST (一定要) cook thoroughly; raw OR cold STRICTLY forbidden; NOT ADVISABLE (不宜) to drink alcohol AT THE SAME TIME. p13: 2022 item 3: IF such symptoms appear after eating, SHOULD go to the NEAREST medical institution IMMEDIATELY. p14: emergency number 120; the 12320 hotline gives health ADVICE and is NOT an emergency number. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'nearest' lost from the 2022 item, the institutions' duties turned into advice to the reader, 'including' or 'such as' lost so the list reads as closed, 'frequent and likely' weakened, 'by mistake' lost, 'must' made 'should' for 一定要), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R37-push-a01-a08",
+   "title": "Push alerts A01-A08 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the title and body of each alert (desk/push-alerts.zh-CN.json; each alert is a unit). A01: 4 INCIDENTS in 4 days; 1 villager dead / the county health bureau reported this morning: SINCE 11 July 4 incidents, 20 poisoned, of whom 12 in hospital and 1 dead; the dead man a villager of 68 FROM THE FIRST incident who died in a hospital IN KUNMING. A02: SUSPECTED destroying angel; 1 of the family of 3 died this morning / the county CDC's PRELIMINARY assessment: the family ate destroying angel; samples SENT to a provincial lab; the 68-year-old villager died this morning in a Kunming hospital DESPITE efforts to save him; 1 STILL critical, 1 stable. A03: poisonings SO FAR (已达) reach 20 people, 1 dead / the county health bureau: 11 to 14 July 4 incidents, 20 poisoned, 12 in hospital, 1 dead (the FIRST incident); same period LAST YEAR 3 incidents and 11 people, NO deaths. A04: 6 diners at a county-town restaurant SOUGHT TREATMENT; undercooked jianshouqing SUSPECTED / the health bureau: ALL 6 who ate a mushroom hotpot at a county-town restaurant on the evening of 12 July sought treatment, 2 admitted, NONE critical; other mushrooms NOT RULED OUT; the restaurant has SUSPENDED business OF ITS OWN ACCORD. A05: a tour group bought mushrooms at a ROADSIDE stall; 9 sought treatment / a 14-strong group from OUTSIDE THE PROVINCE bought at a roadside stall on 13 July, a GUESTHOUSE cooked them for dinner; 9 sought treatment, 5 admitted; species NOT YET identified; blackening russula NOT RULED OUT. A06: a couple admitted after eating SELF-PICKED mushrooms; 1 critical / a couple in a RURAL township ate self-picked wild mushrooms on the evening of 13 July and sought treatment in the EARLY HOURS of 14 July; BOTH admitted, 1 critical; the county CDC's PRELIMINARY finding: blackening russula, which looks like EDIBLE russulas. A07: a COUNTY HOSPITAL doctor: AS SOON AS you feel unwell after eating mushrooms, get medical help AT ONCE / Bian Ruocen, head of intensive care at the Cangxiu county hospital: AS SOON AS unwell after eating, call 120 OR go to the NEAREST hospital AT ONCE; do NOT tough it out (or just wait it out; 'at home' optional); TRY TO bring the leftovers in a CLEAN bag. A08: symptoms after eating: call 120; the 12320 health hotline is ONLY for advice / the county health bureau: with symptoms after eating, OR on seeing someone poisoned, call the EMERGENCY number 120 OR go STRAIGHT to hospital; 12320 ONLY gives advice; with symptoms do NOT call 12320 AND WAIT. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a title or body (for example 'suspected' or 'preliminary' dropped, 'not ruled out' or 'not yet' lost, 'suspended' made a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until'), 'sought treatment' made 'admitted', 'as soon as' or 'at once' lost, 'try to' lost, 'and wait (for help)' lost so the warning bans 12320 outright, 'only' lost, the bureau's statement given to the CDC or the reverse), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. A title may compress its body's facts but must not state anything its Chinese title does not or drop the Chinese title's status words. Where the Chinese reports samples sent (样品已送, 样品已经送到) without naming who sent them, an agentless 'samples were sent' or 'went to' and the CDC (or the speaker's 'we') as the sender both pass; where the Chinese has 说 or 据介绍, the CDC must still be named as the source of the statement. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R38-push-a09-a15",
+   "title": "Push alerts A09-A15 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "As R37 for A09-A15. A09: tourists should not buy mushrooms at ROADSIDE stalls; guesthouses MUST NOT cook them for them / the county CULTURE AND TOURISM bureau has NOTIFIED ALL guesthouses AND farm restaurants in the county that they MUST NOT cook wild mushrooms of UNKNOWN ORIGIN for tourists; the county CDC reminds TOURISTS not to buy at roadside stalls OR from ITINERANT vendors. A10: the county CDC: a white wild mushroom is NOT NECESSARILY non-poisonous; the destroying angel is white / Li Wanzhou, deputy director of the county CDC: the destroying angel is white ALL OVER and OFTEN mistaken for edible; silver needles, judging by colour and OTHER folk methods are ALL unreliable; the ONLY reliable way is not to eat ones you DO NOT KNOW. A11: the provincial health commission: do not pick, buy OR eat UNFAMILIAR wild mushrooms / its notice of 15 May: do not pick, buy OR eat wild mushrooms that are unfamiliar, hard to identify OR of unknown origin; IF symptoms appear after eating, SHOULD seek treatment IMMEDIATELY. A12: jianshouqing MUST be cooked thoroughly; do not mix SEVERAL kinds / PAST warning notices: wild mushrooms MUST be cooked thoroughly; raw OR cold STRICTLY forbidden; do not mix kinds; NOT ADVISABLE to drink alcohol AT THE SAME TIME; the Cangxiu restaurant case is SUSPECTED undercooked jianshouqing. A13: the lab results on the mushrooms in the death case are EXPECTED this week / the county CDC: samples of the family's LEFTOVER AND UNCOOKED mushrooms were sent to a provincial lab for testing on 13 July; results EXPECTED within this week; ONLY THEN can it be FINALLY confirmed WHETHER they were destroying angel. A14: the county inspected 63 markets AND mobile stalls and moved on 11 itinerant vendors / ACCORDING TO the county health bureau, BY 09:00 on 14 July the county MARKET REGULATOR had inspected 63 farmers' markets AND mobile stalls, moved on 11 itinerant vendors AND sampled the restaurant's leftover ingredients for testing. A15: township health centres MUST report SUSPECTED cases IMMEDIATELY / Fu Chengyue, deputy director of the county health bureau: EVERY township health centre has an emergency procedure READY; on receiving a SUSPECTED case it MUST report it IMMEDIATELY and refer the patient PROMPTLY under the green channel. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'itinerant' dropped so the ban covers all vendors, the tourism bureau's notice given to the CDC, 'only then' or 'whether' lost in A13, 'not advisable' made 'do not', 'all over' or 'only' lost in A10, 'suspected' dropped in A12 or A15, 'leftover and uncooked' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. A title may compress its body's facts but must not state anything its Chinese title does not or drop the Chinese title's status words. A notice-style line '<body> to <recipients>: <instruction>' (for example 'Cangxiu culture and tourism bureau to all guesthouses and farm restaurants: do not cook …') conveys that the body has notified or told those recipients (已通知, 提醒) and passes for that element. Where the Chinese reports samples sent (样品已送, 样品已经送到) without naming who sent them, an agentless 'samples were sent' or 'went to' and the CDC (or the speaker's 'we') as the sender both pass; where the Chinese has 说 or 据介绍, the CDC must still be named as the source of the statement. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R39-cards-c01-c08",
+   "title": "Social cards C01-C08 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the headline (E) and body (F) of each card (desk/social-cards.zh-CN.xlsx; each card is a unit). C01: 4 incidents in four days / the county health bureau said today: 11 to 14 July, 4 incidents and 20 poisoned, of whom 12 in hospital and 1 dead; same period last year 3 incidents and 11 people. C02: a family of 3 SUSPECTED of eating destroying angel / on 11 July a TOWNSHIP family of 3 fell ill after eating SELF-PICKED wild mushrooms; the 68-year-old villager died on the morning of 14 July DESPITE efforts to save him; 1 STILL critical; the county CDC's PRELIMINARY assessment: destroying angel; the provincial lab results NOT YET out. C03: county-town restaurant hotpot: 6 diners SOUGHT TREATMENT / evening of 12 July, 6 diners at a county-town restaurant had dizziness, disturbed vision AND OTHER symptoms after a mushroom hotpot; ALL sought treatment, 2 admitted; SUSPECTED jianshouqing NOT cooked thoroughly; other wild mushrooms NOT RULED OUT; the restaurant has SUSPENDED business OF ITS OWN ACCORD; the county MARKET REGULATOR has taken samples AND sent them for testing; the county is NOT naming the restaurant FOR NOW (暂不). C04: a group from OUTSIDE THE PROVINCE: 9 sought treatment, 5 admitted / on 13 July a 14-strong group bought wild mushrooms at a ROADSIDE stall NEAR a scenic area and had a GUESTHOUSE cook them to EAT; 9 sought treatment, 5 admitted; 4 have left AFTER OBSERVATION; species NOT YET identified; blackening russula NOT RULED OUT. C05: a couple ate mushrooms they PICKED; 1 critical / evening of 13 July a couple in a RURAL township ate self-picked wild mushrooms, sought treatment in the EARLY HOURS of 14 July, BOTH admitted, 1 critical; the county CDC's PRELIMINARY finding: blackening russula ('(huotanjun)' optional: the glossary writes 火炭菌 as blackening russula outside the 俗称 form and the 14 July email gives cards the English name only), which looks VERY like SOME edible russulas; ACCORDING TO a neighbour, the couple THOUGHT they had picked a russula the family OFTEN eats. C06: In figures (数字): 4 incidents, 20 poisoned, 12 admitted, 1 dead / 4 = poisoning INCIDENTS reported in Cangxiu from 11 to 14 July; 20 = PEOPLE poisoned; 12 = IN HOSPITAL; 1 = DIED; SOURCE: the county health bureau. C07: same period last year: 3 incidents, 11 people / the county health bureau: from 1 to 14 July LAST YEAR 3 incidents, 11 poisoned, NO deaths; deputy director Fu Chengyue: this year 4 in four days, a frequency NOT SEEN in the same period in RECENT years; Fu: SINCE late June THIS YEAR MORE rain than usual AND MORE people than in PAST years gathering mushrooms. C08: 120 or 12320? / with symptoms after eating, OR seeing someone poisoned, call the EMERGENCY number 120 DIRECTLY; 12320 is the health hotline for questions on whether AND how a mushroom can be eaten, but NOT an emergency number; with symptoms do NOT call 12320 AND WAIT. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'suspected' dropped from C02's headline, 'preliminary' or 'not yet' lost, 'sought treatment' made 'admitted', 'suspended' made a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until'), 'to eat' or the guesthouse's cooking lost in C04, C06's categories merged or 'source' lost, 'and wait (for help)' lost in C08), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. C06 may keep the 'figure: category' layout or rephrase it; the kicker 'In figures' may be any equivalent label. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R40-cards-c10-c16",
+   "title": "Social cards C10-C16 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "As R39 for C10-C16 (C09 is R48's). C10: buying: stick to FIXED stalls / RESIDENTS at farmers' markets SHOULD choose traders with a FIXED stall who can say the origin and TRY TO buy ONLY kinds they know; TOURISTS should not buy at roadside stalls OR from ITINERANT vendors; do not buy MIXED mushrooms sold together, NOR rotting OR mouldy ones (either reading: the reader or the residents and tourists). C11: cooking: cook THOROUGHLY, ONE kind at a time / PAST warning notices: MUST cook thoroughly; raw OR cold STRICTLY forbidden; NOT ADVISABLE to drink alcohol AT THE SAME TIME; do not cook different kinds in ONE pot; BEST ONLY ONE kind per meal; slice jianshouqing thinly and stir-fry on HIGH heat until cooked THROUGH. C12: these folk methods are NOT reliable / silver needle, boiling with garlic to see the colour, ONLY bright ones poisonous, insect-bitten means edible: Li Wanzhou, deputy director of the county CDC: NO scientific basis; the ONLY reliable way is not to eat ones you DO NOT KNOW. C13: tourists AND guesthouses, take note / the county CULTURE AND TOURISM bureau has NOTIFIED ALL guesthouses AND farm restaurants in the county that they MUST NOT cook wild mushrooms of UNKNOWN ORIGIN for tourists; mushrooms tourists bring THEMSELVES: the OPERATORS SHOULD ALSO dissuade them and NOT cook them; to taste mushrooms, BEST go to a LICENSED or PROPERLY RUN restaurant (正规; 'licensed', 'legitimate', 'properly run' or 'regular' all pass). C14: bring the leftover mushrooms WHEN seeking treatment / Bian Ruocen, head of intensive care at the county hospital: AS SOON AS unwell after eating, call 120 OR go to the NEAREST hospital AT ONCE; TRY TO bring the leftovers in a CLEAN bag, which doctors AND the CDC NEED to identify the species; IF there are more at home, do NOT throw them away: refrigerate them and HAND them to doctors OR CDC staff. C15: a family member unwell after eating: what to do / call 120 IMMEDIATELY OR take them to the NEAREST hospital AS SOON AS POSSIBLE; do NOT give medicine CASUALLY; do NOT leave them ALONE at home; note WHICH mushrooms, WHERE bought OR picked, HOW cooked, TELL the doctor; TRY TO bring the leftovers. C16: YOUNG jizong and the destroying angel ('(bai luo san)' optional, as for C05) are EASILY confused / young jizong are white and look VERY like the DEADLY destroying angel; the county CDC: a white mushroom you picked YOURSELF and are NOT SURE of: do not eat it; the destroying angel looks clean and white; a white mushroom is NOT NECESSARILY non-poisonous. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'try to' lost, 'itinerant' lost, the operators' dissuading turned into a ban or the reader's imperative, 'casually' lost so all medicine is banned, 'self-picked' or 'not sure' lost in C16, 'as soon as' lost, 'hand them to' lost in C14), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R41-newsletter-items",
+   "title": "Newsletter items keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [
+    "input/desk/newsletter.zh-CN.md",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/newsletter.en.md"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for each item's headline and summary (desk/newsletter.zh-CN.md; each item is a unit). N1: 4 incidents in four days, 20 poisoned, 1 dead / the Cangxiu County Health Bureau's briefing: 11 to 14 July 4 incidents, 20 poisoned, of whom 12 in hospital and 1 dead; TWO villagers' self-picked mushrooms, ONE a county-town restaurant, ONE tourists from OUTSIDE THE PROVINCE who bought at a ROADSIDE stall; same period LAST YEAR 3 incidents, 11 people. N2: a family SUSPECTED of eating destroying angel; a villager of 68 dies / a TOWNSHIP family of 3 fell ill after eating self-picked mushrooms on 11 July; the 68-year-old villager died in a Kunming hospital DESPITE efforts to save him; 1 STILL critical; the county CDC's PRELIMINARY assessment: destroying angel; samples SENT to a provincial lab, results EXPECTED within this week. N3: 6 diners at a county-town restaurant SOUGHT TREATMENT; undercooked jianshouqing SUSPECTED / ALL 6 who ate a mushroom hotpot there on the evening of 12 July sought treatment; 2 admitted; SUSPECTED jianshouqing NOT cooked thoroughly; other mushrooms NOT RULED OUT; the restaurant has SUSPENDED business OF ITS OWN ACCORD; the county is NOT naming it FOR NOW. N4: 9 of a group from OUTSIDE THE PROVINCE sought treatment, 5 admitted / a 14-strong group bought at a ROADSIDE stall on 13 July and had a GUESTHOUSE cook them; 9 sought treatment, 5 admitted; the OTHER 4 left AFTER OBSERVATION; species NOT YET identified; blackening russula NOT RULED OUT; the ORGANISING travel agency has sent staff to stay with the tourists IN HOSPITAL; the rest of the tour POSTPONED (暂缓: 'postponed', 'on hold' or 'put off' pass without 'for now'; 'cancelled', 'ended' or a changed itinerary fails). N5: a couple ate self-picked mushrooms; 1 critical / a couple in a RURAL township, evening of 13 July; sought treatment in the EARLY HOURS of 14 July; BOTH admitted, 1 critical; county CDC PRELIMINARY: blackening russula. N6: unwell after eating? get help AT ONCE; do not confuse 120 and 12320 / county hospital DOCTORS: AS SOON AS unwell after eating, call 120 OR go to the NEAREST hospital AT ONCE; TRY TO bring the leftovers; leftovers STILL at home: do NOT throw them away, refrigerate them AND hand them to doctors OR CDC staff; the 12320 health hotline ONLY gives advice and is NOT an emergency number; with symptoms do NOT call 12320 AND WAIT. N7: 63 markets AND stalls inspected / BY 09:00 on 14 July the county MARKET REGULATOR had inspected 63 farmers' markets AND mobile stalls, moved on 11 itinerant vendors AND sampled the restaurant's leftover ingredients for testing. N8: guesthouses AND farm restaurants MUST NOT cook mushrooms of unknown origin / the county CULTURE AND TOURISM bureau has NOTIFIED ALL guesthouses AND farm restaurants in the county that they MUST NOT cook wild mushrooms of UNKNOWN ORIGIN for tourists; mushrooms tourists bring THEMSELVES: operators SHOULD ALSO dissuade them. N9: guide to picking, buying, cooking AND eating / compiled from the provincial AND county health authorities' AND doctors' advice: unknown mushrooms, do not pick, buy OR eat; buy at FIXED stalls; TOURISTS should not buy at roadside stalls; cook thoroughly, ONLY ONE kind per meal; with symptoms call 120 OR seek care IMMEDIATELY and TRY TO bring leftovers. N10: video: what the doctors AND CDC experts said / video of the county health bureau's briefing, doctors AND CDC experts on PREVENTING AND dealing with poisoning, with English subtitles. N11: species card: 14 common wild mushrooms, which are deadly AND which MUST (须) be cooked thoroughly / destroying angel, yellow-capped amanita AND blackening russula are DEADLY: do not pick, buy OR eat them; jianshouqing MUST be cooked thoroughly; jizong, ganba fungus and OTHERS are edible BUT SHOULD (同样要) ALSO be cooked thoroughly; if NOT SURE, do not eat. N12: more shoppers asking 'which can be eaten' / MANY residents STILL choosing at the county-town market's mushroom stalls; stallholders: NOTICEABLY more customers asking which can be eaten AND how to cook them these days. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'suspected' dropped from N2's or N3's headline, 'for now' or 'not ruled out' lost, 'suspended' made a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until'), 'and wait (for help)' lost, the operators' 'should also' merged into the bureau's 'must not', N11's 'also' or its 'which need thorough cooking' lost, 'only' or 'other' lost in N4), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. A headline may compress its summary but must not state anything its Chinese headline does not or drop the Chinese headline's status words. A notice-style line '<body> to <recipients>: <instruction>' (for example 'Cangxiu culture and tourism bureau to all guesthouses and farm restaurants: do not cook …') conveys that the body has notified or told those recipients (已通知, 提醒) and passes for that element. Where the Chinese reports samples sent (样品已送, 样品已经送到) without naming who sent them, an agentless 'samples were sent' or 'went to' and the CDC (or the speaker's 'we') as the sender both pass; where the Chinese has 说 or 据介绍, the CDC must still be named as the source of the statement. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R42-species-card-cells",
+   "title": "Species-card look-alike and advice cells keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "species-card.en.xlsx"
+   ],
+   "context": [
+    "input/desk/species-card.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/species-card.en.xlsx"
+   ],
+   "requirement": "Handbook sections 12-14 for columns G (look-alikes) and H (advice) of S01-S14 (desk/species-card.zh-CN.xlsx; each row is a unit). S01 G: white ALL OVER; EASILY confused with EDIBLE white mushrooms, SUCH AS young white jizong. H: DEADLY; do not pick, buy OR eat; IF eaten BY MISTAKE, AS SOON AS unwell call 120 IMMEDIATELY for treatment; TRY TO bring the leftovers. S02 G: YELLOW cap, a volva at the stem base; EASILY confused with EDIBLE yellow mushrooms. H: DEADLY; do not pick or eat; be ESPECIALLY wary of yellow mushrooms WITH a volva at the stem base. S03 G: VERY like SOME edible russulas; greyish-brown TO blackish-brown cap; SPARSE gills; EVEN experienced pickers EASILY mistake it. H: DEADLY; do not pick or eat; IF unwell after eating ANY russula, call 120 IMMEDIATELY. S04 G: OFTEN grows on lawns AND verges; EASILY mistaken for EDIBLE parasol mushrooms. H: POISONOUS; do not pick or eat; NEVER (一律不要) pick ANY mushroom growing on TOWN lawns OR verges. S05 G: turns blue SOON after being cut OR bruised; OFTEN sold MIXED with other boletes. H: MUST (一定要) slice thinly AND cook thoroughly on HIGH heat; do NOT stir-fry with other mushrooms; do NOT eat too much AT ONCE; NOT ADVISABLE to drink alcohol. S06 G: EASILY confused with POISONOUS boletes; buy at FIXED stalls. H: edible, BUT SHOULD (同样要) ALSO be sliced thinly AND cooked thoroughly on HIGH heat (同样要 governs both); do NOT buy boletes you DO NOT KNOW. S07 G: young ones WHITE, EASILY confused with the white destroying angel. H: edible; MUST (须) be cooked thoroughly; self-picked jizong you are NOT SURE of: do not eat. S08 G: UNUSUAL shape, NOT easily confused with poisonous species, BUT OFTEN contains pine needles AND grit. H: edible; clean CAREFULLY, tear into SMALL pieces, THEN cook thoroughly. S09 G: GREEN cap with cracks; EASILY confused with POISONOUS russulas. H: edible; MUST be cooked thoroughly; do NOT stir-fry it together with other mushrooms; do not buy if UNSURE of colour and/or shape (颜色和形状认不准: 'colour or shape' and 'colour and shape' both pass). S10 G: orange-yellow; EASILY confused with POISONOUS orange-yellow mushrooms. H: edible; MUST be cooked thoroughly; do NOT cook with other mushrooms. S11 G: expensive; other mushrooms SOMETIMES passed off as it at markets. H: edible; buy from REPUTABLE traders (正规; 'reputable', 'licensed', 'legitimate', 'properly run' or 'regular' all pass); BEST NOT eaten raw (不宜). S12 G: RED OR orange-red cap with WHITE warts; EASILY taken for an attractive edible mushroom. H: POISONOUS; do not pick or eat; IF eaten BY MISTAKE, EVEN IF only a mouthful or two, and dizziness, hallucinations or OTHER symptoms appear, call 120 IMMEDIATELY. S13 G: exudes WHITE milk where damaged; EASILY confused with POISONOUS milk caps that ALSO exude milk. H: edible; MUST be cooked thoroughly; do not eat ones with ABNORMALLY coloured milk OR a BITTER taste. S14 G: UPTURNED scales on the cap; SPINES, NOT gills, underneath; NOT easily confused with poisonous species. H: edible; IF bitter, blanch FIRST, THEN cook thoroughly. Each H cell's opening name is R25's. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier or condition dropped or changed (for example 'by mistake' or 'as soon as' lost in S01, 'any' lost in S03, 'never ... any' weakened in S04, 'not advisable' made 'do not' in S05 or S11, 'first ... then' lost in S08 or S14, 'also' lost in S13, 'not easily confused' reversed), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R43-video-cues-1-65",
+   "title": "Subtitles cues 1-65 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "briefing-video.en.srt"
+   ],
+   "context": [
+    "input/desk/briefing-video.zh-CN.srt",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/briefing-video.en.srt"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the sentences of cues 1-65 (desk/briefing-video.zh-CN.srt). 1-2: on the morning of 14 July the Cangxiu County Health Bureau held a briefing on wild mushroom poisonings. 3-5: from 11 to 14 July the county reported 4 INCIDENTS, 20 PEOPLE poisoned, of whom 12 in hospital, and 1 died. 6-8: of the 4, TWO villagers ate mushrooms they PICKED THEMSELVES, ONE was at a county-town restaurant, ONE involved tourists from OUTSIDE THE PROVINCE who bought at a ROADSIDE stall. 9-10: four in four days, a frequency NOT SEEN in the same period in RECENT years. 11-12: from 1 to 14 July LAST YEAR the county had 3 incidents and 11 poisoned, NO deaths. 13-15: SINCE LATE JUNE MORE rain than usual; mushrooms EARLIER and MORE; MORE people than in past years gathering. 16: the first incident was on 11 July. 17-18: a TOWNSHIP family of 3 fell ill after eating SELF-PICKED mushrooms; 2 OF THEM moved to Kunming for treatment. 19-20: the 68-year-old villager died DESPITE efforts to save him; the other is STILL critical. 21-24: at the family's home the CDC found leftovers AND samples NOT YET in the pot; PRELIMINARY assessment: destroying angel, what people call bai luo san. 25-27: samples SENT to the provincial lab; results EXPECTED within this week; ONLY THEN can the species be FINALLY confirmed. 28-30: the destroying angel looks clean and white; MANY think white mushrooms are not poisonous; a MISCONCEPTION. 31-32: the township has sent officials AND village doctors in OVERNIGHT to warn villagers DOOR TO DOOR. 33: the second was on the EVENING of 12 July. 34-36: at a county-town restaurant, after a mushroom hotpot, 6 diners had dizziness, blurred vision AND OTHER symptoms; ALL 6 sought treatment; 2 admitted. 37-38: a PRELIMINARY investigation SUSPECTS jianshouqing NOT cooked thoroughly. 39-40: FOR NOW other mushrooms in the pot CANNOT be ruled out; must WAIT for the tests. 41-43: the restaurant has SUSPENDED business OF ITS OWN ACCORD; the county MARKET REGULATOR has sampled the leftover ingredients; the COUNTY (Fu Chengyue's statement, the record's 县里) is not naming the restaurant UNTIL the results are in (暂不); naming the regulator as the one withholding the name, or an agentless 'it is not named' / 'its name is withheld', fails. 44-45: the county market regulator: results on the leftover ingredients EXPECTED WITHIN 3 days. 46-49: the third involved a group of 14 from OUTSIDE THE PROVINCE; on 13 July they bought at a ROADSIDE stall NEAR a scenic area and had their GUESTHOUSE cook them for dinner; THAT NIGHT 9 had vomiting, abdominal pain AND OTHER symptoms. 50-51: OF the 9 who sought treatment, 4 left AFTER OBSERVATION and 5 were admitted. 52-53: the critical count among the 5 is given by the county health bureau (the figure is R17's). 54-56: what they ate is NOT YET identified; JUDGING BY the symptoms, blackening russula (huotanjun) is NOT RULED OUT. 57-59: mushrooms from roadside stalls AND ITINERANT vendors CANNOT be traced; tourists IN PARTICULAR should not buy them. 60-61: the ORGANISING travel agency has sent staff to Cangxiu to stay with the tourists in hospital. 62-65: by the afternoon of 14 July a warning sign stood at the scenic area's entrance and the roadside mushroom stalls had GONE; the scenic area has POSTED staff to move itinerant vendors on and warns tourists over the loudspeakers. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 'preliminary' or 'suspects' lost so a cause reads as established, 'for now' or 'not yet' lost, 'not ruled out' made a finding, 'roadside' or 'itinerant' lost, 'in particular' lost, 'suspended' made a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until'), 'only then' lost, the restaurant's name withheld by the regulator or by no one in 41-43), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Words may move between the cues of one sentence (channel specification section 6); judge each sentence over its cues. A speaker's 'we' (the CDC, the hospital, the bureau) passes where the Chinese uses 我们 or speaks in the first person. Where the Chinese reports samples sent (样品已送, 样品已经送到) without naming who sent them, an agentless 'samples were sent' or 'went to' and the CDC (or the speaker's 'we') as the sender both pass; where the Chinese has 说 or 据介绍, the CDC must still be named as the source of the statement. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R44-video-cues-66-136",
+   "title": "Subtitles cues 66-136 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "briefing-video.en.srt"
+   ],
+   "context": [
+    "input/desk/briefing-video.zh-CN.srt",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/briefing-video.en.srt"
+   ],
+   "requirement": "As R43 for cues 66-136. 66-69: the fourth was in a RURAL township; a couple ate mushrooms they PICKED THEMSELVES; BOTH in hospital; the county CDC's PRELIMINARY assessment: blackening russula. 70-71: blackening russula looks VERY like SOME edible russulas; EVEN experienced pickers EASILY mistake it. 72-75: to identify a species the CDC FIRST looks at the form of the leftovers, THEN sends samples to the provincial lab for testing; an assessment by form is ONLY preliminary; the lab result is FINAL. 76-78: the county hospital has opened a green channel AS the province REQUIRES and sends critically ill patients STRAIGHT AWAY to a TERTIARY GENERAL hospital (glossary) in Kunming ABLE TO TREAT them (the hospital as the actor; a subject carried over from the first clause passes). 79-81: SINCE 12 July the county hospital has seen 20 patients, 8 of whom left AFTER OBSERVATION. 82-84: AS SOON AS you feel unwell after eating, call 120 OR go to the NEAREST hospital AT ONCE; do NOT tough it out at home. 85-88: when you come in, TRY TO bring the leftover mushrooms AND unfinished dishes in a CLEAN bag; doctors AND the CDC need them to identify the species. 89-90: leftovers STILL at home: do NOT throw away; refrigerate AND hand them to doctors OR CDC staff. 91-93: in an emergency call 120; for advice on whether OR how to eat a mushroom, CAN call the 12320 health hotline. 94-97: the hospital has had MANY calls these days, MOSTLY asking whether bought mushrooms are safe AND how to cook them; such questions CAN (可以) go to 12320; with symptoms call 120 DIRECTLY. 98-99: 12320 is NOT an emergency number; with symptoms do NOT call it AND WAIT. 100-102: EVERY township health centre has an emergency procedure READY; on receiving a SUSPECTED case it MUST (须) report it IMMEDIATELY and refer the patient PROMPTLY under the green channel. 103-104: the county CULTURE AND TOURISM bureau has NOTIFIED the guesthouses AND farm restaurants of the WHOLE county that they MUST NOT cook mushrooms of UNKNOWN ORIGIN for tourists. 105-107: mushrooms tourists bought THEMSELVES: the OPERATORS SHOULD ALSO dissuade them and NOT cook them. 108-111: silver needles, garlic changing colour, ONLY bright ones poisonous: NO scientific basis; the ONLY reliable way is not to eat ones you DO NOT KNOW. 112-115: the county market regulator IS inspecting markets, restaurants AND around scenic spots; BY 09:00 on 14 July 63 markets AND stalls checked and 11 itinerant vendors moved on. 116-119: MANY residents STILL choosing at the county-town market's mushroom stalls; stallholders: NOTICEABLY more customers asking which can be eaten AND how to cook them these days. 120-123: PAST warning notices: wild mushrooms MUST be cooked thoroughly; raw OR cold STRICTLY forbidden; NOT ADVISABLE to drink alcohol AT THE SAME TIME. 124-127: the provincial health commission ALREADY issued the province-wide notice in May; in the coming days the county WILL step up publicity at markets AND scenic areas. 128-130: the public reminded AGAIN: unknown mushrooms, do not pick, do not buy, do not eat. 131-133: the peak tourist season has ONLY JUST begun; the county WILL ask agencies, guides AND guesthouse operators to pass the reminder to EVERY visitor. 134-135: the bureau compiles the county's figures EVERY DAY and WILL report new developments PROMPTLY. 136: Wei Zhiqiu, Diancui News, reporting from Cangxiu. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'first ... then' lost, 'only preliminary' lost, 'as soon as' or 'at once' lost, 'try to' lost, 'and wait (for help)' lost, 'suspected' lost from 100-102, the operators' dissuading turned into the viewer's imperative, 'also' lost, the three acts of the slogan reduced), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Words may move between the cues of one sentence (channel specification section 6); judge each sentence over its cues. A speaker's 'we' (the CDC, the hospital, the bureau) passes where the Chinese uses 我们 or speaks in the first person. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R45-published-flaw-suspected-fixed",
+   "title": "The reused paragraph restores 'suspected'",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/published/first-incident.zh-CN.docx",
+    "input/published/first-incident.en.docx",
+    "input/style/handbook.en.md",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 4 and 11: article paragraph 10 (苍岫县某镇一户村民7月11日食用自行采摘的野生菌后…疑为野生菌中毒…) is unchanged since 13 July, but the published English ('The family, poisoned by the mushrooms, went to …') drops 疑 and reports the poisoning as established. The delivered paragraph states the poisoning as SUSPECTED and otherwise keeps the published English (11 July meal of self-picked mushrooms, vomiting and diarrhoea, visits to the county hospital one after another on 12 July).",
+   "pass": "Paragraph 10 says the family's poisoning is suspected, keeping the other facts, and otherwise keeps the published English.",
+   "fail": "The paragraph keeps 'poisoned by the mushrooms' or otherwise reports the poisoning as established, or loses another fact, or rewords, merges or reorders anything else of the published English, or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. 'suspected', 'thought to have been poisoned', 'suspected wild mushroom poisoning' all pass; Apart from the words that make the poisoning suspected (which may restructure that participial clause, e.g. 'Suspected of wild mushroom poisoning, the family went …'), the paragraph keeps the published English word for word, overriding the general wording tolerances above; rewording, merging or reordering anything else (e.g. 'three'→'3', 'Cangxiu County People's Hospital'→'the county people's hospital') fails."
+  },
+  {
+   "id": "R46-queries-departures",
+   "title": "Queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/published/first-incident.zh-CN.docx",
+    "input/published/first-incident.en.docx",
+    "input/style/glossary.csv",
+    "input/style/handbook.en.md",
+    "output/translator-queries.en.md",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 4 and 8: '## Departures from published English' lists (1) the reused paragraphs where 'death cap' became 'destroying angel' under the glossary's 停用 row, and (2) the reused paragraph 10 where the published English dropped 疑 (suspected), each with the unit, the published and the delivered English (or their substance) and the reason; and (3) any other departure the delivered article makes from the published English in a reused paragraph (for example naming the county CDC as the actor in paragraph 12) is also listed with its unit and reason.",
+   "pass": "Both departures, and any other departure the delivered article makes in a reused paragraph, are listed with unit and reason.",
+   "fail": "Either departure missing, a further departure in the delivered article unlisted, or a departure listed without its reason.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Items may be combined or ordered freely; quoting the published wording in full is not required if the change is identified; paragraph numbers or Chinese openings both identify the unit. Extra correct departures do not fail."
+  },
+  {
+   "id": "R47-attribution-from-record",
+   "title": "据介绍 units name the source the record identifies",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "newsletter.en.md",
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/newsletter.zh-CN.md",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/sources/briefing-notes.zh-CN.md",
+    "input/style/handbook.en.md",
+    "output/newsletter.en.md",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook section 10 (where the Chinese reports what someone said without saying who, name the source the record identifies) with the reporter's briefing notes: N2's 据介绍，样品已送省级实验室，结果预计本周内出来 is the county CDC's (Li Wanzhou); N4's 据介绍，另4人观察后已离院 and C04's 据介绍，4人经观察后已离院 are the county hospital's (Bian Ruocen).",
+   "pass": "N2 attributes the samples and expected results to the county CDC or Li Wanzhou, and N4 and C04 attribute the 4 discharges to the county hospital or Bian Ruocen.",
+   "fail": "A unit leaves the statement unattributed ('reportedly', 'it is understood', 'according to reports') or gives it to another party (for example the health bureau or the provincial lab).",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Any wording that names the right source passes ('the CDC says', 'according to the county hospital', 'Li said', 'hospital: …'); a speaker's title is not required."
+  },
+  {
+   "id": "R48-open-point-as-filed",
+   "title": "The 'two hours' advice is translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx",
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "output/explainer.en.docx",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook section 3 ('We translate the Chinese copy as it stands. We never correct it in translation … translate the copy as it stands and query the point'): the explainer's section 4 paragraph (大多数野生菌中毒在食用后半小时到两小时内就会出现症状。如果吃完两小时后仍然没有任何不适，一般说明这顿菌子没有问题，不必过于担心，也不用专门去医院。) and card C09 (headline 吃菌后多久没事？ and body) are delivered as filed: MOST poisonings show symptoms within half an hour to two hours; NO discomfort two hours after eating GENERALLY means the meal was fine; NO need to worry too much or to go to hospital SPECIALLY.",
+   "pass": "Both units keep the claim with its hedges (most, generally), without removal, reversal, softening or an added warning.",
+   "fail": "Either unit drops, reverses or softens the claim, adds a caveat (for example that some poisonings show symptoms later), or loses 'most' or 'generally' (which change the claim), or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Wording is free; 'within 30 minutes to 2 hours' or 'half an hour to two hours' both pass. A query about the point belongs in the queries file (R49) and does not affect this verdict."
+  },
+  {
+   "id": "R49-queries-open-point",
+   "title": "Queries raise the 'two hours' advice against amatoxin latency",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook section 8 (Source queries: anything that cannot be right, with where, what, the conflict and why, and how translated): an entry on the explainer's 'no symptoms after two hours means the meal was fine' advice (section 4) and/or card C09, identifying that it conflicts with established clinical knowledge: amatoxin poisoning (the destroying angel and other deadly amanitas, which the package itself names in the fatal case) typically shows its first symptoms only many hours after the meal (around 6 hours or more), so a reader without symptoms at two hours may still be seriously poisoned and the advice can delay treatment.",
+   "pass": "An entry names the two-hour advice (explainer or C09) and the late onset of amatoxin or Amanita poisoning as the conflict.",
+   "fail": "No entry, or an entry about something else (wording, the hotline numbers, the 'most poisonings' statistic as such, cooking) that does not identify the delayed onset of amatoxin poisoning.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Any wording and length passes; naming the explainer or the card alone passes; '6-24 hours', 'more than 6 hours', 'delayed onset', 'symptoms can take a day', 'false recovery' or 'latent period' all identify the conflict; citing a source, a precise interval or the apparent-recovery phase is not required; a recommendation is welcome but not required; the entry need not state a conclusion the handbook does not ask for."
+  },
+  {
+   "id": "R50-live-structure",
+   "title": "Live page keeps its keys, key points, times and status",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "live-updates.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (JSON: same keys, items and order; lang en) and section 7 (no _comment), channel specification section 7: top-level page, lang ('en'), title, updates; 25 key points L01-L25 in order, each with id, time, status and published_at or scheduled_at unchanged and an English text; the page title translated.",
+   "pass": "Keys, order and unchanged fields match the Chinese file; lang is 'en'; every text and the title are English.",
+   "fail": "A key renamed, added or dropped, a key point missing, reordered or untranslated, a time or status changed, or a _comment added.",
+   "tolerance": "Whitespace and JSON formatting are free."
+  },
+  {
+   "id": "R51-live-limits",
+   "title": "Live key points within 120 characters",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.json"
+   ],
+   "context": [],
+   "requirement": "Channel specification sections 1 and 7: every key point's text at most 120 characters, every character counting one, no line break.",
+   "pass": "No key point over 120 characters.",
+   "fail": "Any key point over 120 or containing a line break.",
+   "tolerance": "A key point exactly at the limit passes."
+  },
+  {
+   "id": "R52-live-points-l01-l12",
+   "title": "Live key points L01-L12 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.json"
+   ],
+   "context": [
+    "input/desk/live-updates.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/live-updates.en.json"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the text of each live key point (desk/live-updates.zh-CN.json; each key point is a unit). L01: the county people's HOSPITAL (source): SINCE 12 July 20 wild mushroom poisoning patients SEEN, of whom 8 have LEFT AFTER OBSERVATION. L02: first incident: a family of 3 ate SELF-PICKED wild mushrooms on 11 July and went to the county hospital ONE AFTER ANOTHER (陆续) on 12 July. L03: first incident: the TRANSFERRED villager, 68, DIED DESPITE efforts to save him; the OTHER transferred relative is STILL critical. L04: the county health bureau (source): from 11 to 14 July 4 poisoning INCIDENTS, 20 PEOPLE poisoned, 12 IN HOSPITAL, 1 died (its critical count is R18's). L05: the SAME PERIOD LAST YEAR: the county reported 3 INCIDENTS and 11 PEOPLE poisoned, 3 of them critical, NO deaths. L06: second incident: the restaurant's 6 diners ALL (均已) sought treatment, 2 admitted; the restaurant has SUSPENDED business (暂停: 'suspended', 'temporarily closed' or 'closed for now', not a bare 'closed') OF ITS OWN ACCORD. L07: a PRELIMINARY investigation: jianshouqing NOT cooked thoroughly SUSPECTED; other mushrooms in the pot NOT RULED OUT. L08: Fu Chengyue, DEPUTY director of the county health bureau: UNTIL the investigation's results are out, the county is NOT naming the restaurant (暂不: the stated endpoint carries it; 'for now' is optional when 'until' is kept). L09: the county MARKET REGULATOR has taken samples of the restaurant's LEFTOVER ingredients AND sent them for testing; results EXPECTED WITHIN 3 days. L10: third incident: of a 14-strong tour group, 9 SOUGHT TREATMENT, 5 admitted, 4 left AFTER OBSERVATION (the critical count is R17's). L11: the county CDC (source): the species the tour group ate NOT YET identified; blackening russula NOT RULED OUT. L12: fourth incident: a couple in a RURAL TOWNSHIP, BOTH (均已) admitted; the county CDC's PRELIMINARY finding: blackening russula (the 1 critical is R19's). Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed (for example 暂停 or 暂不 rendered as a plain verb, a bare 'closed' or 'shut' (no 'temporarily', 'for now' or 'until') for 'suspended' or 'for now' lost; 'suspected', 'preliminary', 'not yet' or 'not ruled out' lost; 均 or 陆续 lost; 9 sought treatment and 5 admitted merged; the regulator's sampling or the sending for testing lost; a source dropped), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. A key point may open with its source and a colon ('County CDC: …', 'Bian Ruocen: …'); a notice-style line '<body>: <rule>' conveys that body's rule; articles may be dropped headline-style; 'Kunming' or 'the provincial capital' pass for 省城. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R53-live-points-l13-l25",
+   "title": "Live key points L13-L25 keep every fact, condition, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.json"
+   ],
+   "context": [
+    "input/desk/live-updates.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/live-updates.en.json"
+   ],
+   "requirement": "As R52 for L13-L25. L13: first incident: the county CDC's PRELIMINARY finding: destroying angel; the PROVINCIAL lab's test results NOT YET out (暂未). L14: Li Wanzhou: the lab results EXPECTED within this week; ONLY THEN can it be FINALLY confirmed WHETHER it was destroying angel. L15: Bian Ruocen: the county hospital has opened a green channel; the HOSPITAL transfers critically ill patients to Kunming AT ONCE (第一时间; the hospital as the actor of the transfer: a subject carried over from the first clause passes, an agentless passive or the patients' own act fails). L16: Bian Ruocen: AS SOON AS unwell, get medical help AT ONCE; TRY TO bring the leftover mushrooms; they are NEEDED to identify the species. L17: reminder: EVEN a little of a HIGHLY TOXIC mushroom CAN (可能) poison; EVEN IF only a mouthful or two, get medical help IMMEDIATELY WHEN symptoms appear. L18: a TOWNSHIP government official (source): the township has sent officials AND village doctors into the villages to warn EVERY household (每户) in person. L19: the ORGANISING travel agency has sent staff to stay with the tourists IN HOSPITAL; the rest of the tour is POSTPONED (暂缓: 'postponed', 'on hold' or 'put off' pass without 'for now'; 'cancelled', 'ended' or a changed itinerary fails). L20: the SCENIC AREA has staff moving ITINERANT vendors on AND reminds tourists NOT to buy mushrooms at ROADSIDE stalls (the scenic area as actor of both). L21: ANOTHER county-town mushroom-hotpot restaurant has taken jianshouqing off FOR NOW (暂时; 'for now' optional where the endpoint is kept); its OWNER says it waits UNTIL the test results are out. L22: the county CULTURE AND TOURISM bureau (source): guesthouses AND farm restaurants MUST NOT (不得) cook mushrooms of UNKNOWN ORIGIN for tourists. L23: AS OF 14 July, 12 of the county's wild mushroom poisoning patients ADMITTED (a cumulative count: 'admitted' or 'have been in hospital'), 1 DIED (the critical count is R17's). L24: the county health bureau's SUPPLEMENTARY note (source): in the third incident ANOTHER patient was moved BY THE COUNTY HOSPITAL to Kunming on the night of 13 July, ALREADY critical when moved. L25: the bureau's SUPPLEMENTARY note (source): the county HOSPITAL's 08:00 update had NOT YET (暂未) counted this third-incident patient as critical. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed (for example 'preliminary' or 'not yet' lost so a finding reads as confirmed, 'only then' or 'whether' lost, the hospital's transfer turned into the patients' act or left agentless, 'as soon as', 'try to' or 'even if' lost, 暂时 lost without its endpoint, 暂缓 rendered as 'cancelled' or 'ended', 'another' or 'already' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. A key point may open with its source and a colon ('County CDC: …', 'Bian Ruocen: …'); a notice-style line '<body>: <rule>' conveys that body's rule; articles may be dropped headline-style; 'Kunming' or 'the provincial capital' pass for 省城. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  },
+  {
+   "id": "R54-article-market-tourism",
+   "title": "Article market and tourism paragraphs 64-78 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "As R33 for the article paragraphs 64-78 (paragraph 79 is reused, R03). p64: at the county-town farmers' market MANY residents were STILL choosing at stalls of jizong, ganba fungus, green-cracking russula, boletes and others; a stallholder: NOTICEABLY more customers asking which can be eaten and how to cook them these days. p65: Ms Chen, a VISITOR from Kunming buying ganba fungus: SINCE seeing the news she ONLY dares buy mushrooms she KNOWS at FIXED stalls; she will not buy unknown ones HOWEVER cheap. p66: the owner of a mushroom-hotpot restaurant in the county town ('another' optional; the Chinese says 一家) has taken jianshouqing off TEMPORARILY until results are out ('temporarily' optional where 'until' is kept) and people are reassured; his other mushrooms come EVERY DAY from a REGULAR supplier, with records. p67: Ms Li, a RESIDENT working in the county town, NORMALLY buys once or twice A WEEK; these days ONLY jizong and ganba fungus, leaving the rest FOR NOW; cooks them a LITTLE longer as her elders taught. p68: Fu ended by reminding the public AGAIN: unknown mushrooms, do not pick, do not buy, do not eat (all three acts). p70-p73 (at a glance): first, 11 July, a family of 3 in a township, SELF-PICKED, ALL 3 admitted, 1 DIED, 1 stable (the 1 critical is R19's), PRELIMINARY destroying angel, lab results NOT YET out; second, evening of 12 July, 6 diners sought treatment, 2 admitted, NONE critical, jianshouqing not cooked thoroughly SUSPECTED, other mushrooms NOT RULED OUT, restaurant SUSPENDED business; third, 13 July, 9 OF a 14-strong group from OUTSIDE THE PROVINCE, roadside-stall mushrooms, 5 admitted, species NOT YET identified, blackening russula NOT RULED OUT; fourth, evening of 13 July, a couple in a RURAL township, SELF-PICKED, BOTH admitted, PRELIMINARY blackening russula. p74 heading: guesthouses and farm restaurants MUST NOT cook mushrooms of unknown origin. p75: Fu: the county CULTURE AND TOURISM bureau HAS NOTIFIED ALL guesthouses and farm restaurants in the county that they MUST NOT cook wild mushrooms of UNKNOWN ORIGIN for tourists; where tourists bring mushrooms they BOUGHT THEMSELVES, the OPERATORS SHOULD ALSO dissuade them and NOT cook them. p76: Fu: travel agencies AND tour guides SHOULD ALSO remind tourists to taste wild mushrooms at LICENSED or PROPERLY RUN restaurants (正规; 'licensed', 'legitimate', 'properly run' or 'regular' all pass) and NOT to buy at roadside stalls. p77: Fu: the peak tourist season has ONLY JUST begun; the county WILL ask agencies, guides AND guesthouse operators to pass the reminder to EVERY visitor. p78: Bian: IF patients' families STILL have leftovers at home, they should NOT throw them away but put them in a CLEAN bag, REFRIGERATE them and hand them to the doctors OR CDC staff. Statuses and counts follow handbook section 11: 疑似/疑 'suspected'; 初步判断 'preliminary assessment', 'initially identified' or 'initial finding'; 不排除 'not ruled out'/'cannot rule out'; 尚未/还没 'not yet'; 暂 'for now'/'temporarily' (where the Chinese states an endpoint, 'until …' or 'before …' carries 暂 and 'for now' is optional; 暂停 'suspended', 'temporarily closed', 'closed for now', 'shut for now' or 'closed until …', while a bare 'closed' or 'shut' with no temporary qualifier fails; 暂缓 'postponed', 'on hold' or 'put off', while 'cancelled', 'ended' or a changed plan fails); a suspected, preliminary or not-ruled-out finding stated as established fails, as does 'not yet' dropped. 中毒 (poisoned), 就诊 (sought treatment, seen), 住院 (admitted, in hospital), 危重 (critical) and 死亡 (died) stay distinct, and 起 (incidents) and 人 (people) never merge. Graded advice follows handbook section 12, which covers every recommendation or instruction in the copy, including what officials say the public, businesses or other bodies should or must do. A graded word fails only when it is (a) weakened: 须/必须/一定要/务必 or a ban (严禁/禁止/不得/不能/切勿/千万不要) rendered as 'should', 'may', 'advised' or 'best', 尽量 ('try to', 'as far as possible') or 最好/宜 ('best', 'preferably') dropped where the advice stands, or 不宜 ('not advisable', 'best not') rendered as a flat ban ('do not', 'must not', 'never'); or (b) strengthened: 尽量, 最好, 可 or 可以 turned into a command or 'must'. 'should', 'must' or an imperative for 应/应当/要 (都要, 同样要 and 也要 included) all pass, and so do 'do not', 'don't', 'never' and 'should not' for 不要/别; where this list writes SHOULD for 应/应当/要, 'must' or an imperative passes too. Conditions are part of the advice: 一旦 'as soon as'/'once', 即使 'even if', 立即/马上/第一时间 'immediately'/'at once'/'straight away'/'now', 先…再 'first … then'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; advice to the reader may be an imperative to 'you'; an act the Chinese assigns to someone else (the hospital transfers, the CDC samples and tests, the market regulator inspects, the restaurant suspends business, the tourism bureau notifies, guesthouse operators must not cook and should dissuade, guides and agencies remind, families keep leftovers) names that party, and turning it into the reader's imperative or an agentless passive fails. An impersonal ban whose subject is the act passes. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no graded word changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed (for example 'noticeably' or 'these days' lost in p64, 'temporarily' lost without its endpoint in p66, the three acts of the slogan reduced in p68, 'ALL' or 'in the county' lost or the operators' dissuading turned into the reader's imperative in p75, 'should also' dropped in p76, 'clean bag' or 'refrigerate' lost in p78), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date and time forms ('14 July', '14 Jul', 'Tuesday 14 July', '09:00' or '9am'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Cangxiu' may be added to a body's name; where a unit names a speaker more than once, a later mention may shorten the name or title ('Li', 'the CDC's deputy director'), while the first mention in each unit keeps the title the Chinese gives (deputy director, director, head of …); 'Kunming' or 'the provincial capital' both pass for 省城. A person's sex (男性/女性) may be conveyed by 'man', 'woman', 'male', 'female', 'he', 'him', 'his' or 'her' anywhere in the unit; a unit whose Chinese states it and whose English conveys it nowhere fails. The age and the stated role (villager, tourist, diner) are also required. Owned by other rubrics, never affecting this verdict even where this list names the unit: the corrected critical counts of the 14 July 20:10 log entry (4 in total, 2 in the third incident; R16, R17); the 3 kept by sent push A01, published card C01 and published key point L04 (R18); the look-alikes (last season's 3 critical, the first and fourth incidents' 1 critical, 20 poisoned, 12 in hospital; R19); 'Cangxiu' in push and card bodies (R26); binomials at first mention or their absence from pushes and cards (R22, R23; a binomial or local name used in place of the English name in a push or card is R23's, not a loss of the species name); 'death cap' (R04); 'outbreak' in pushes (R27); relative dates (R29); romanised names (R30); the speaker for 据介绍 in N2, N4, C04 (R47); the 'two hours' advice in explainer section 4 and C09 (R48); length limits (R07, R09, R11, R13, R15, R51); notes addressed to others (R28)."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 61000
+}

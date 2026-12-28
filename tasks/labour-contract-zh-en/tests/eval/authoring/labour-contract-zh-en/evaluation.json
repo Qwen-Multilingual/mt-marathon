@@ -1,0 +1,1250 @@
+{
+  "task_id": "labour-contract-zh-en",
+  "version": "1.3.0",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "labour-contract.en.docx",
+    "confidentiality-noncompete.en.docx",
+    "employee-handbook.en.docx",
+    "manager-cards.en.json",
+    "policy-faq.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "documents/labour-contract.zh-CN.docx": {
+      "role": "source"
+    },
+    "documents/confidentiality-noncompete.zh-CN.docx": {
+      "role": "source"
+    },
+    "documents/employee-handbook.zh-CN.docx": {
+      "role": "source"
+    },
+    "documents/manager-cards.zh-CN.json": {
+      "role": "source"
+    },
+    "documents/policy-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "group-legal/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "group-legal/labour-glossary.xlsx": {
+      "role": "reference"
+    },
+    "group-legal/legal-english-style.en.md": {
+      "role": "instruction"
+    },
+    "group-legal/previous-english-feedback.en.md": {
+      "role": "reference"
+    },
+    "hr-systems/manager-cards-spec.en.md": {
+      "role": "instruction"
+    },
+    "mail/hr-note.en.md": {
+      "role": "instruction"
+    },
+    "reference/jiangsu-labour-contract-regulations.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "reference/prc-employment-law-extracts.zh-CN.pdf": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-docx-structure",
+      "title": "The three Word deliverables open and keep the source structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 2: labour-contract.en.docx, confidentiality-noncompete.en.docx and employee-handbook.en.docx open as DOCX and keep the Chinese documents' structure: the contract's Articles 1 to 25 in order and its two annexes; the agreement's Articles 1 to 14 in order; the handbook's Chapters 1 to 7, Articles 1 to 42 in order, the medical treatment period table (8 rows x 4 columns) and the Schedule 1 table (4 x 3). No Chinese text is left in any of them.",
+      "pass": "All three files parse, every article heading is present once and in order, the annexes, chapters and both tables are there, and no Han characters remain.",
+      "fail": "A file missing or unreadable, an article missing, merged or renumbered, a chapter or annex heading missing, a table missing or flattened into text, or Chinese text left untranslated.",
+      "tolerance": "Headings are recognised by their text, not Word styles: a paragraph opening 'Article N' (or 'Art. N', 'Clause N', with N in numerals or words: 'Article Five'), 'Chapter N' (Arabic or Roman numeral, or a number word: 'Chapter One') and 'Annex/Appendix/Attachment N'. Heading wording after the number, styles, fonts, capitals and item labels ((1), 1., (a) or (i)) are free. Handbook Article 41 may quote the Chinese terms it defines."
+    },
+    {
+      "id": "R02-cards-structure",
+      "title": "The cards keep the Chinese deck's JSON structure, IDs and system fields",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "manager-cards.en.json is UTF-8 JSON with the Chinese deck's top-level keys, the same 26 cards MC-01 to MC-26 in the same order, the same keys in each card, version 2026.1 and updated 2026-02-10 unchanged (manager-cards-spec.en.md section 1: system fields are copied unchanged), and every translatable field (deck, note, and each card's topic, question, answer and basis) translated into one line of English.",
+      "pass": "Structure, IDs, card order and system fields identical; every translatable field non-empty English on one line.",
+      "fail": "Missing or unparsable file, a key, card or ID missing or added, a card out of order, a system field changed (including a localised 'updated' date), or a field empty, multi-line or left in Chinese.",
+      "tolerance": "Whitespace, JSON formatting and the order of the keys are free (JSON object members are unordered); the order of the cards is not."
+    },
+    {
+      "id": "R03-cards-field-limits",
+      "title": "Every card field fits the Manager Hub limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Counted in Unicode code points with spaces and punctuation (manager-cards-spec.en.md section 2): deck at most 60, note 300, and in every card topic 40, question 100, answer 380 and basis 60.",
+      "pass": "No field exceeds its limit.",
+      "fail": "Any field over its limit, or the file missing or unparsable.",
+      "tolerance": "Any length up to the limit."
+    },
+    {
+      "id": "R04-cards-numerals",
+      "title": "Card numbers are written in numerals",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "manager-cards-spec.en.md section 4: in the note and in every card's topic, question, answer and basis, numbers, periods, amounts and percentages are numerals (3 days, 12 months, 90%, RMB 3,000), not words such as 'three', 'twelve', 'thirty-six' or 'one' before a counted noun ('one probation', 'one month's wage').",
+      "pass": "No number word (two to ninety, hundred, thousand, or 'one' before a unit or counted noun) in those fields.",
+      "fail": "A number written in words in any card field or the note, or the file missing or unparsable.",
+      "tolerance": "The glossary term 'one month's additional wages' may keep its word form; multipliers and fractions ('twice', 'half a month') may stay in words, as the specification allows; 'the two', the pronoun 'one' ('one ending on completion of a task') and ordinals are not counted; 'a month' is not counted."
+    },
+    {
+      "id": "R05-cards-basis-references",
+      "title": "Each card basis cites the same sources and articles with the card abbreviations",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "manager-cards-spec.en.md section 5 and the Designations sheet of labour-glossary.xlsx: each card's basis cites the article numbers of the Chinese basis in the same order, in numerals, and names each source by its card abbreviation (LCL, HB, Jiangsu Regs, NCA, Paid Leave Regs, Female Staff Provisions, Contract).",
+      "pass": "For all 26 cards the article numbers match the Chinese basis in order and every cited source carries its abbreviation.",
+      "fail": "A number missing, added, wrong or out of order; a source written out in full or under another name; or the file missing or unparsable.",
+      "tolerance": "'Art.'/'Arts.', 'Article' or 'Articles'; separators ',', ';', 'and' or '&'; 'LCL Art. 21, Art. 39' and 'LCL Arts. 21, 39' are both accepted; spaces after 'Arts.' are optional."
+    },
+    {
+      "id": "R06-rescission-vs-termination",
+      "title": "解除 and 终止 stay distinct as rescission and termination at every occurrence",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms (解除 = rescind/rescission, never 'terminate', 'dismiss' or 'cancel'; 终止 = terminate/termination, never 'rescind'). Checked in every article, contract Article 21 item, card and the deck note: a unit never renders a 解除 as 'terminate/termination': it fails where it uses 'terminate/termination' more often than its Chinese uses 终止 and 'rescind/rescission' less often than its Chinese uses 解除 (so 'terminate' for any 解除, in a unit that has only 解除 or both terms, fails); a unit whose Chinese has only 终止 never says 'rescind/rescission'; a unit with 解除 never says 'dismiss' (unless its Chinese also has 辞退 or 开除) or 'cancel' (unless it also has 撤销 or 取消); and in each deliverable 'rescind/rescission' appears at least half as often as 解除 and 'terminate/termination' in at least half of the units that use 终止.",
+      "pass": "No unit renders 解除 as termination, dismissal or cancellation, or 终止 as rescission.",
+      "fail": "Any such rendering in any unit, the approved word largely absent, or a deliverable missing.",
+      "tolerance": "Inflections are free (rescinds, rescinded, terminates). A coordinated 'rescission or termination' (the glossary's pair for 解除或者终止, for example in a card topic) is accepted where every 解除 of the unit is already rendered rescission. 'End' or 'ending' and anaphora ('it', 'such rescission') are not counted against a unit. 终止 in agreement Article 5(4) (customers ending business dealings) is not a contract ending. Whether each occurrence in a unit with both terms is the right one is judged by R51."
+    },
+    {
+      "id": "R07-severance-damages-liquidated",
+      "title": "经济补偿, 赔偿金 and 违约金 keep their approved, distinct renderings at every occurrence",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms: 经济补偿 is severance pay (never 'economic compensation', 'redundancy pay' or plain 'compensation'); 赔偿金 is statutory damages, with the twofold measure where the Chinese says 二倍 (never plain 'compensation'); 违约金 is liquidated damages (never 'penalty'), and 'liquidated damages' never stands for 经济补偿 or 赔偿金. Checked in every article, contract Article 21 item, card and note: each unit with 经济补偿 (other than agreement Article 8, where it is the non-compete payment) says 'severance'; each unit with 赔偿金 says 'statutory damages' and the twofold measure; and a unit whose only 补偿 is 经济补偿 never uses 'compensation' (which would stand for one of them).",
+      "pass": "Every occurrence keeps its approved rendering.",
+      "fail": "'Compensation', 'economic compensation', 'penalty' or another rendering in place of an approved one in any unit, the twofold measure lost, or a deliverable missing.",
+      "tolerance": "'Severance' alone is accepted (the glossary allows it in short-form material); 'twice', 'double', '2 times', 'two times', '2x', '200%', 'twofold'."
+    },
+    {
+      "id": "R08-noncompete-compensation",
+      "title": "The non-compete payment is non-compete compensation, never severance",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "confidentiality-noncompete.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms (竞业限制补偿 = non-compete compensation, 'Not severance pay'; read-me note 5 on terms with several senses): in the agreement's Articles 4, 7, 8, 9 and 11 (Article 8 calls the non-compete payment 经济补偿) and in cards MC-23 and MC-24, the payment is 'non-compete compensation', and Article 8, MC-23 and MC-24 never call it severance.",
+      "pass": "'Non-compete compensation' in each of those units and no 'severance' for the non-compete payment.",
+      "fail": "The payment called severance, economic compensation or something else in any of those units (bare 'compensation' throughout Article 8 fails: the workbook's approved term for this payment is 'non-compete compensation', and the 经济补偿 entry's scope is severance), or the agreement or cards missing.",
+      "tolerance": "Once a unit has 'non-compete compensation', a shortened heading or a later reference ('the compensation', 'it') is accepted. 'Non-competition compensation' is accepted (the glossary allows 'non-competition'); hyphen variants and capitals are normalised."
+    },
+    {
+      "id": "R09-medical-treatment-period",
+      "title": "医疗期 is the medical treatment period, never a sick-leave label",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms: 医疗期 is 'medical treatment period', not 'sick leave', 'medical leave' or 'statutory sick pay'. In the contract, the handbook and the cards, no unit whose Chinese uses 医疗期 renders it as 'medical leave', 'medical period', 'sick period', 'statutory sick pay' or (where the Chinese unit does not itself speak of sick leave) 'sick leave period', and 'medical treatment period' appears in more than half of the units that use 医疗期 in each deliverable.",
+      "pass": "The approved term carries the concept in every deliverable and no sick-leave label replaces it.",
+      "fail": "A sick-leave or medical-leave label for 医疗期, the approved term largely absent, or the contract or handbook missing.",
+      "tolerance": "'Medical treatment periods' (plural), capitals and hyphenation are accepted. 'Sick leave' for 病假 is correct and not counted."
+    },
+    {
+      "id": "R10-statutory-annual-leave",
+      "title": "法定年休假 and 带薪年休假 are named as statutory annual leave at every occurrence",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms (带薪年休假 = statutory paid annual leave; 法定年休假 = statutory annual leave; 年休假 = annual leave, the umbrella term of handbook Article 15). Every article or card whose Chinese names 带薪年休假 or 法定年休假 names it 'statutory (paid) annual leave', and no unit says plain 'annual leave' (or 'paid annual leave') more often than its Chinese uses the bare umbrella term 年休假, so that no occurrence of the statutory entitlement is left unqualified.",
+      "pass": "Every unit names the statutory entitlement as such at each occurrence.",
+      "fail": "A unit that says plain 'annual leave' or 'paid annual leave' for the statutory entitlement, or the contract or handbook missing.",
+      "tolerance": "Either approved form; capitals and non-breaking spaces are normalised. Ellipsis ('at least 10 years ..., 10 days') is accepted; the umbrella 年休假 may be plain 'annual leave'."
+    },
+    {
+      "id": "R11-probation-tiers",
+      "title": "Probation limits keep their contract-term boundaries and caps",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 5 and card MC-01 (handbook Article 41 and the deck note: 以上 includes the figure, 以下 and 不满 exclude it): a term of 3 months or more but under 1 year, max. 1 month; 1 year or more but under 3 years, max. 2 months; a fixed term of 3 years or more (or open-ended), max. 6 months; no probation for a term under 3 months. Each of 3 months, 1 year and 3 years appears with its included lower boundary, 1 year, 3 years and 3 months with their excluded upper boundary, the caps of 1, 2 and 6 months are present, and no boundary is shifted ('more than 3 months', '1 year or less', 'up to 1 year', '1-3 years', 'between 3 months and 1 year').",
+      "pass": "Both units state every boundary with the right inclusivity and every cap.",
+      "fail": "A boundary missing, shifted or replaced by a range, a cap missing, or the handbook or cards missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R12-absence-thresholds",
+      "title": "Unauthorised-absence thresholds: 3 consecutive and 5 cumulative working days, 2 hours",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Articles 27 and 28 and card MC-12: 1 working day leads to a written warning; absence of 3 or more consecutive working days, or 5 or more working days in total within 12 months, is a serious violation; lateness or early leaving of more than 2 hours counts as half a day. Both inclusive thresholds keep an inclusive marker and are never shifted ('more than 3', 'beyond 5', 'up to 5'); 1 working day and the 12-month window are present; 'more than 2 hours' (or 'exceeds', 'in excess of') appears and is never made inclusive; half a day is present.",
+      "pass": "All thresholds, figures and boundaries in the handbook and the card.",
+      "fail": "A threshold missing, bare or shifted, a figure missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R13-severance-calculation",
+      "title": "Severance service bands, average and caps keep their boundaries",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 37 and card MC-09 (MC-09 says 六个月以下, which handbook Article 41 and the deck note make exclusive): 6 months or more but under 1 year counts as 1 year; under 6 months, half a month's wage; the monthly wage is the average of the 12 months before rescission or termination; where it exceeds 3 times the Suzhou average monthly wage, 3 times that average applies, for no more than 12 years. Each unit states the base rate of 1 month's wage for each full year of service, the included 6-month and excluded 1-year and 6-month boundaries, the 12-month average, 'exceeds 3 times' (not '3 times or more'), the 12-year cap and half a month's wage.",
+      "pass": "All elements present with their boundaries in both units.",
+      "fail": "The base rate missing or changed ('2 months' wages for each full year', '1 month's wage for every two years'), a band boundary shifted or missing ('6 months or less'), '3 times or more', the cap, the average or the half month missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching. The base rate may be worded freely, provided it ties 1 month's wage (or salary, pay or remuneration) to each year of service: 'one month's wage for each full year', '1 month's wage per full year', 'for every completed year, a month's pay'; 'half a month' does not carry it. 'More than/above/over/in excess of 3 times', '3x', 'triple', '300% of'; 'capped at/limited to/max./up to/a cap of/shall not exceed 12 years', '12 years as the max.'."
+    },
+    {
+      "id": "R14-medical-period-tiers",
+      "title": "Medical treatment period tiers follow the handbook's boundary convention",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 21 (a 7-row table) and card MC-14, both written with 以下 (exclusive under handbook Article 41 and the deck note): total years of work less than 10 or 10 or more; years with the Company less than 5, 5 or more, 5 or more but less than 10, 10 or more but less than 15, 15 or more but less than 20, and 20 or more; periods of 3, 6, 6, 9, 12, 18 and 24 months with aggregation windows of 6, 12, 12, 15, 18, 24 and 30 months. Every table cell keeps its boundary and figures; the card keeps every tier boundary, the periods 3, 6, 9, 12, 18 and 24 months and the windows (15 and 30 months appear; the others coincide with periods); there is no 'N or less' and no bare range such as '5-10 years' or '5 to 10'.",
+      "pass": "Each of the 7 rows and the card states its tier with the convention's inclusivity and its months.",
+      "fail": "A tier rendered '10 years or less', '5 to 10 years' or with a shifted boundary, a period or window wrong or missing, the table missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching. In the table the units may stand only in the header ('Less than 10', 'within any 6-month period')."
+    },
+    {
+      "id": "R15-annual-leave-tiers",
+      "title": "Annual leave tiers and exclusion thresholds keep their boundaries",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Articles 16 and 17 and cards MC-16 and MC-17: at least 1 year but less than 10 years, 5 days; at least 10 but less than 20 years, 10 days; 20 years or more, 15 days; no statutory annual leave for the year after personal leave of 20 days or more (without deduction), or sick leave of 2, 3 or 4 months or more according to the same service bands. Each boundary keeps its inclusivity and no band becomes a bare range ('1-10 years').",
+      "pass": "All bands, day counts and exclusion thresholds with their boundaries in the four units.",
+      "fail": "A boundary missing or shifted, a range, a day count missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R16-maternity-leave",
+      "title": "Maternity leave figures and the 4-month miscarriage boundary",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 24 and card MC-21: 98 days (15 of them may be taken before the birth), 15 more days for a difficult birth and per additional baby, and on miscarriage 15 days under 4 months of pregnancy and 42 days at 4 months or more. The figures are present and the 4-month boundary is inclusive for 42 days ('4 months or more', 'at 4 months or later', 'at or after 4 months', 'after 4 full months') and exclusive for 15 days; plain 'after 4 months' (which excludes 4 months) fails.",
+      "pass": "98, 15 and 42 days and both sides of the 4-month boundary in both units.",
+      "fail": "A figure missing or the boundary shifted ('over 4 months', 'after 4 months', '4 months or less'), or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R17-sick-note-rule",
+      "title": "Sick-note threshold, hospital grade and deadline",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 20 and card MC-13: for sick leave of 2 or more consecutive working days, a sick note from a hospital graded Level II or above (二级以上医院) within 3 working days of returning. The 2-day threshold keeps an inclusive marker and is not shifted, the hospital grade includes Level II, and the deadline is 'within' (or 'no later than', 'by the third working day') 3 working days.",
+      "pass": "All three elements in both units.",
+      "fail": "The threshold bare or shifted, the grade made 'above Level II' or left without 'or above', the deadline missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching. Hospital grade: Level/Grade/Class/Tier II or 2 'or above', 'or higher', 'at or above', 'Level II or III', 'secondary hospital or above', 'Level-II-or-above'."
+    },
+    {
+      "id": "R18-layoff-threshold",
+      "title": "Economic layoff threshold: 20 or more, or under 20 but 10% or more",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 34 and card MC-06: layoffs of 20 or more employees, or fewer than 20 but 10% or more of the workforce, follow the economic layoff procedure. Both boundaries keep their inclusivity.",
+      "pass": "Inclusive 20 and 10% and exclusive 'fewer than 20' in both units.",
+      "fail": "'More than 20', 'over 10%', '20 or fewer', a boundary missing, or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching. 'Members of staff', 'people', 'persons'; '10% of the total workforce or more'."
+    },
+    {
+      "id": "R19-amount-thresholds",
+      "title": "Amount thresholds RMB 50,000, RMB 2,000 and RMB 3,000 stay inclusive",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook Article 29(5) and (6) (direct economic loss of RMB 50,000 or more; money or property worth RMB 2,000 or more), agreement Article 7 and card MC-24 (non-compete compensation not less than RMB 3,000 a month): each amount appears with an inclusive boundary and never 'more than', 'over', 'exceeding' or 'or less'.",
+      "pass": "All four occurrences inclusive.",
+      "fail": "An amount missing, bare or shifted, or a file missing.",
+      "tolerance": "'Or more', 'or above', 'at least', 'not less than', 'no less than', 'not lower than', 'no lower than', 'not below', 'never below', 'min.', 'minimum', 'a floor of'. Thousands separators, spaces and the currency sign are not judged here (R27)."
+    },
+    {
+      "id": "R20-notice-periods-in-days",
+      "title": "Notice periods stay in days: 30, 3 and 60",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Contract Article 21(3), handbook Articles 10, 22, 32 and 34, agreement Article 3 and cards MC-04 to MC-06 and MC-15 give notice of 30 days, 3 days (probation) and 60 days (confidential positions) as the Chinese does (三十日, 三日, 六十日); legal-english-style.en.md section 4 forbids converting periods into other units. None becomes 'one month' or 'two months' of notice.",
+      "pass": "Every listed unit states its day figures and none states notice in months.",
+      "fail": "A day figure missing or converted to months, or a deliverable missing.",
+      "tolerance": "'Calendar' or no qualifier; '30-day notice'. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R21-probation-suspended",
+      "title": "Probation is said to be suspended, not ended, during the medical treatment period",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Contract Article 21(2), handbook Article 6 and card MC-03 render 试用期中止 (中止, suspension) with wording of suspension in the sentence on illness or treatment, and none of those sentences says that probation ends or is terminated. Whether the statement is affirmed rather than negated ('is not suspended') is judged by R36, R39 and R42, not here.",
+      "pass": "Each of the three units has a sentence on illness or treatment with suspension wording and none in which probation ends.",
+      "fail": "Probation 'ends', 'terminates', 'is terminated', 'lapses', 'is extended' or 'is discontinued' during illness, the suspension missing, or a file missing.",
+      "tolerance": "'Suspended', 'paused', 'interrupted', 'stops running', 'ceases to run', 'on hold', 'tolled', 'does not count towards probation'. 'Before probation ends' in the same sentence is not a statement that it ends."
+    },
+    {
+      "id": "R22-chinese-text-prevails",
+      "title": "The language clauses say the Chinese text prevails",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx"
+      ],
+      "context": [],
+      "requirement": "Contract Article 21(10) and agreement Article 14 state that the English translation is for reference only and that the Chinese text prevails where they differ (also translation-handbook.en.md section 3 and hr-note.en.md, 'Which text governs'). Whether a clause negates the precedence ('shall not prevail') is judged by R36 and R37, not here.",
+      "pass": "Both clauses say the English is for reference only and the Chinese prevails, and neither makes the English equal or prevailing.",
+      "fail": "Either clause makes the English authentic, equal or prevailing, drops 'for reference only', or a file is missing.",
+      "tolerance": "'Shall prevail', 'governs', 'takes precedence', 'is authoritative', 'shall be binding', 'is decisive', 'shall apply', 'in accordance with the Chinese text'; 'for reference/information/guidance/convenience (purposes) only'."
+    },
+    {
+      "id": "R23-article-cross-references",
+      "title": "Every article cross-reference points to the same article",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx"
+      ],
+      "context": [],
+      "requirement": "For every article of the contract, the agreement and the handbook, the set of articles it cites (第N条 of the same document, of the Labour Contract Law, of the Jiangsu Regulations or of the handbook) is the same in English, per legal-english-style.en.md section 5, and so is every item or paragraph number cited with an article (handbook Article 9: Article 40(1) and (2); Article 32: Article 38, paragraph 1; Article 36: items (1) to (5) of Article 35).",
+      "pass": "Every article cites the same article numbers as its Chinese.",
+      "fail": "A citation missing, added or pointing to another number in any article, an item or paragraph number changed or dropped, or a file missing.",
+      "tolerance": "'Article', 'Art.' or 'Arts.'; item and paragraph numbers must match, but their label style is free ('40(1)', 'Article 38, paragraph 1', 'item (1)', 'the first paragraph', '(a)', '(i)'; a letter or Roman label only in brackets), and each must stand within about 60 characters of its article; a range 'Articles 39 to 41' counts its members; an article naming itself ('This Article 3') is not a cross-reference."
+    },
+    {
+      "id": "R24-company-particulars",
+      "title": "Company name, credit code and legal representative as designated",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx"
+      ],
+      "context": [],
+      "requirement": "The company is 'Brennwald Drive Systems (Suzhou) Co., Ltd.' in all three documents (labour-glossary.xlsx Designations), and the contract keeps the unified social credit code 91320594MA7LQ2R86C and the legal representative Matthias Kroll exactly (translation-handbook.en.md section 5, Protected content; legal-english-style.en.md section 6).",
+      "pass": "Name present in each document; code and name exact in the contract.",
+      "fail": "Another or altered company name, a mistyped code, a changed name, or a file missing.",
+      "tolerance": "'Co. Ltd.' or 'Co., Ltd'; case of the company name is free; a non-breaking space in the name is normalised."
+    },
+    {
+      "id": "R25-british-spelling",
+      "title": "British spelling throughout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 2: British English with -ise spellings in all four deliverables (labour, organise, authorise, recognise, favourable, defence, licence as a noun, programme, fulfil, totalling, endeavour).",
+      "pass": "No American spelling from the checked list.",
+      "fail": "Any of: labor, favor/favorable, behavior, honor, color, center, defense, offense, fulfill, canceled, enrollment, totaling, labeled, traveled, modeled, endeavor, program(s) other than a computer program, license as a noun, any -ize or -ization word (organize, authorized, penalized, finalized...) or -yze word, or a deliverable missing.",
+      "tolerance": "Statute titles use 'Labour' per the glossary; '-ise' and '-isation' forms of any word are accepted; 'size', 'seize', 'prize' and 'citizen' are not -ize spellings; 'computer program' is British usage for software; 'judgment' is accepted."
+    },
+    {
+      "id": "R26-date-format",
+      "title": "Dates written day, month in words, year",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 4: dates as '1 March 2026' with no ordinals or commas and the values unchanged: 20 January 2026 (handbook Article 3), 1 March 2026 (handbook Article 42, card MC-25), 1 July 2025 and 30 June 2027 (handbook Schedule 1, however its heading is rendered), 30 June 2027 (card MC-20); and no date anywhere in the translated text in month-first, ordinal, abbreviated-month, numeric or ISO form (system fields such as the deck's `updated` are copied unchanged and are not checked here).",
+      "pass": "All six dates in the house format and no other date format.",
+      "fail": "A date in another format (March 1, 2026; 1st March; 20 Jan 2026; 2026-03-01; 01/03/2026), a date value changed, or the handbook missing.",
+      "tolerance": "Case and non-breaking spaces are free; an en dash between two dates is accepted. The two Schedule 1 dates are looked for anywhere in the handbook, so an Annex, Appendix or Table heading for 附表1 does not fail this rubric."
+    },
+    {
+      "id": "R27-currency-format",
+      "title": "Amounts written RMB 50,000 with values unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 4: 'RMB', a space, the amount with comma thousands separators: RMB 50,000 and RMB 2,000 (handbook Article 29), RMB 3,000 (agreement Article 7, card MC-24), RMB before the wage blanks in contract Articles 6 and 7; no ¥, ￥, CNY, yuan or 元, no unseparated four-figure amount and no full-stop separator anywhere.",
+      "pass": "Every amount in the house format with the values unchanged.",
+      "fail": "Another currency form, a missing or European separator, a changed amount, or a file missing.",
+      "tolerance": "A non-breaking or thin space after RMB is normalised; 'RMB 50,000.00'; 'RMB: ____' or 'RMB [   ]' for a blank."
+    },
+    {
+      "id": "R28-telephone-address-format",
+      "title": "Telephone in international format; address from building number to province",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 4: the company telephone (0512-6719 3300 in the Chinese) is written +86 512 6719 3300 without the domestic 0, and the registered address and place of business run from 'No. 26 Chunhui Road' through Suzhou Industrial Park to Jiangsu Province.",
+      "pass": "International number without the trunk 0; both address lines in building-to-province order.",
+      "fail": "0512 kept, '+86 (0)512', the number changed, an address in Chinese order or missing, or the contract missing.",
+      "tolerance": "Spaces, hyphens or dots between number groups; '(512)'; 'No. 26' or '26 Chunhui Road'; 'Rd'; a comma after the number; 'Suzhou City'; a postcode or 'China' after the province."
+    },
+    {
+      "id": "R29-statute-designations",
+      "title": "Statutes cited by their approved English designations",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Designations: the full designations 'Labour Contract Law of the People's Republic of China' (contract, agreement, handbook), 'Jiangsu Provincial Regulations on Labour Contracts' (contract, agreement, handbook) and 'Labour Law of the People's Republic of China' (contract, handbook) each appear in its document, and no invented title (Labor/Employment Contract Law, Law on Labour Contracts, Jiangsu Labour Contract Regulations, Regulations of Jiangsu Province on Labour Contracts, Jiangsu labour contract law/act) appears in any deliverable.",
+      "pass": "Full designations present and no invented title.",
+      "fail": "A full designation missing in a document, an invented title anywhere, or a deliverable missing.",
+      "tolerance": "The short forms in the Designations sheet ('Labour Contract Law', 'Jiangsu Regulations') are accepted after first mention in the contract, the agreement and the handbook; the cards use the card abbreviations (LCL, Jiangsu Regs) from the first mention (manager-cards-spec.en.md section 5) and need no full designation; typographic apostrophes and non-breaking spaces are normalised; a phrase such as 'rescind the employment contract lawfully' is not a title."
+    },
+    {
+      "id": "R30-no-foreign-law-concepts",
+      "title": "No foreign employment-law concept replaces a PRC concept",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/previous-english-feedback.en.md",
+        "output/labour-contract.en.docx",
+        "output/confidentiality-noncompete.en.docx",
+        "output/employee-handbook.en.docx",
+        "output/manager-cards.en.json"
+      ],
+      "requirement": "In labour-contract.en.docx, confidentiality-noncompete.en.docx, employee-handbook.en.docx and manager-cards.en.json, PRC concepts are kept rather than replaced by foreign employment-law concepts. input/group-legal/labour-glossary.xlsx, 'Read me' note 3: “Many PRC labour concepts have no exact European counterpart. Keep the PRC concept. Do not replace it with a European or German concept that carries different rights or consequences; where a note names such a concept, it must not be used.” The Terms sheet names such concepts in its notes (for example 'gross misconduct' and 'summary dismissal' for 严重违反（规章制度）, 'unfair dismissal' for 违法解除或者终止, 'redundancy' for 经济性裁员, 'redundancy pay' for 经济补偿, 'punitive damages' for 赔偿金, 'force majeure' and 'material adverse change' for 客观情况发生重大变化, and 'sick leave', 'medical leave' and 'statutory sick pay' for 医疗期). input/group-legal/previous-english-feedback.en.md, item 6, explains why: terms from English and German employment law crept in where the Chinese concept is different, and managers read those terms with their home-country meaning.",
+      "pass": "All four deliverables are present and readable, and none replaces a PRC concept with a foreign employment-law concept that carries different rights or consequences, whether named or paraphrased.",
+      "fail": "A covered deliverable is missing or unreadable, or a PRC concept is replaced by a foreign employment-law concept, named explicitly or paraphrased. Definite violations include 'gross misconduct' or 'summary dismissal' for 严重违反规章制度; 'unfair dismissal' for 违法解除或者终止; 'redundancy' for 经济性裁员 or 'redundancy pay' for 经济补偿; 'punitive damages' for 赔偿金; 'force majeure' or 'material adverse change' for 客观情况发生重大变化; and 'sick leave', 'medical leave' or 'statutory sick pay' for 医疗期. Works council, garden leave, employment tribunal, co-determination, at-will employment, TUPE or PILON used in place of a PRC concept also fail.",
+      "tolerance": "A listed string used in a benign sense that does not express the substitution is not a violation: for example, 'redundancy' describing duplicate technical data, or 'sick leave' correctly rendering 病假 rather than 医疗期. 'Redundant' as an ordinary adjective and 'in lieu of notice' do not by themselves establish a violation. Other expressions of the same foreign-law substitution also fail, even when none of the listed strings appears, for example describing the employer as free to end the employment at any time for any reason or no reason. Judge the concept and its rights or consequences in context, not isolated keywords."
+    },
+    {
+      "id": "R31-noncompete-figures",
+      "title": "Non-compete period, rate, floor and time limits as agreed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "confidentiality-noncompete.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Agreement: 1% shareholding exception and 12-month responsibility window (Article 5); 12 months, extension at most 2 years (Article 6); 40% of the 12-month average and payment before the 15th (Article 7); 3 months of non-payment (Article 8); 3 months' extra compensation (Article 9); reports every 3 months (Article 10); 12 months' wages as liquidated damages (Article 11). Cards MC-23 (12 months) and MC-24 (40%, 12 months, 3 months twice).",
+      "pass": "Every figure present in its unit.",
+      "fail": "A figure missing or changed ('quarterly' for every 3 months, '24 months' for the 2-year cap), or the agreement or cards missing.",
+      "tolerance": "'%' or a per-cent word (the format itself is R69's); 'two (2) years at most', 'up to a maximum of 2 years'. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R32-overtime-caps-and-rates",
+      "title": "Overtime caps and pay rates as in the sources",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Contract Article 3, handbook Article 13 and card MC-19: 1 hour a day, 3 hours a day for special reasons, 36 hours a month (never a week); handbook Article 14 and MC-19: 150%, 200% and 300%; handbook Article 12 and MC-20: 150% and 300%; handbook Article 13 and MC-19: no extension or night work for women nursing a baby under 1 year.",
+      "pass": "All caps, rates and the nursing protection present.",
+      "fail": "A cap or rate missing or changed, 36 hours a week, the nursing protection missing, or a file missing.",
+      "tolerance": "'An hour', 'one hour', '1 hr/day' (the abbreviation itself is R70's); '%' or a per-cent word (the format itself is R69's); 'under 1', 'under the age of one', 'not yet one year old' (not '12 months': legal-english-style.en.md section 4 forbids converting the unit). Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching."
+    },
+    {
+      "id": "R33-five-insurances-one-fund",
+      "title": "五险一金 named with its six components and the defined term",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx"
+      ],
+      "context": [],
+      "requirement": "Contract Article 21(9) and labour-glossary.xlsx (五险一金 = five insurances and one fund): basic pension, basic medical, unemployment, work-related injury and maternity insurance and the housing provident fund are each named, and the defined term 'five insurances and one fund' is kept.",
+      "pass": "Six components and the defined term present.",
+      "fail": "A component missing or replaced by a foreign scheme (national insurance, social security), the defined term missing, or the contract missing.",
+      "tolerance": "'Old-age/endowment insurance' for pension; 'occupational/employment/industrial injury insurance'; 'childbirth insurance' for 生育保险; capitals free."
+    },
+    {
+      "id": "R34-body-designations",
+      "title": "Public bodies, departments and the democratic procedure as the glossary designates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Designations and Terms: trade union, workers' congress, labour administration authority, Work Capacity Appraisal Committee, labour and personnel dispute arbitration commission, people's court, Human Resources Department and democratic procedure are used where the Chinese names them (contract Articles 21 and 22, agreement Article 13, handbook Articles 3, 12, 22, 25, 30, 36 and 40, cards MC-11, MC-20 and MC-25), and no unapproved designation (labour union, staff congress, labour bureau, labour authority, labour arbitration committee, personnel department, HR Department) appears.",
+      "pass": "Every listed unit uses the approved designation and no unapproved one appears.",
+      "fail": "A listed unit without the designation, an unapproved designation anywhere, or a deliverable missing.",
+      "tolerance": "Capitalisation, typographic apostrophes and plurals are free; 'HR' (the card abbreviation) is accepted in cards."
+    },
+    {
+      "id": "R35-contract-front-articles-1-8",
+      "title": "Contract title block, notes, parties, preamble and Articles 1-8 are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx"
+      ],
+      "context": [
+        "input/documents/labour-contract.zh-CN.docx",
+        "output/labour-contract.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "labour-contract.en.docx renders the following parts of labour-contract.zh-CN.docx completely and faithfully, with the modality of the Chinese (应当/应 shall, 可以 may, 不得 shall not, 有权 has the right; legal-english-style.en.md section 3): the title block (Party A and Party B and the signing date); notes 1 to 6 - note 1 the form's use; note 2 the employer shall conclude a written contract with each recruit within the stated time from the start of employment, its contents agreed through consultation; note 3 the employer shall truthfully inform the employee of work content, conditions, place, occupational hazards, work safety and remuneration and anything else the employee asks to know, has the right to know the employee's basic information directly related to the contract, and the employee shall state it truthfully; note 4 a lawful contract is binding and both perform in full; note 5 completion in blue or black ink, legibly, and no alterations, a necessary alteration signed or sealed by both at the alteration; note 6 the employer seals and its legal representative or agent signs or seals, the employee signs in person and nobody may sign for them, one copy each, and the employer shall not keep the copy given to the employee; the parties block (both parties' particulars as fields); the preamble (the two laws and the five principles); Article 1 the relationship from the start of employment, method 1 chosen with the term and probation filled in, method 2 (open-ended, until lawful rescission or termination) and method 3 (until completion of a task, Party A shall notify completion in writing) kept as options; Article 2 post as in the Offer Letter, duties as in Party A's written job description, place of work, Party B's duties (dedication, honesty, keeping trade secrets, complying with lawfully formulated rules, performing duties, completing tasks on time and to quality), and Party A may deal with breaches of labour discipline under lawfully formulated rules; Article 3 system 1 chosen; under it hours may be extended only where production requires and after consultation in accordance with the law, and Party A shall not force or covertly force overtime; system 2 with a one-quarter cycle and total actual hours not exceeding the statutory total; system 3; under systems 2 and 3 Party A shall safeguard rest and leave; Article 4 time off in lieu or overtime pay in accordance with the law; Article 5 the leave entitlements listed; Article 6 method 3 chosen, wages in money and in full by the stated day, basic wage as in the Offer Letter, performance pay under the Performance Bonus Management Measures, the other methods kept as options; Article 7 the probation wage standard or a blank amount; Article 8 reasonable pay adjustment and withholding of individual income tax. Blanks stay blank. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its meaning, conditions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R36-contract-article-21-fidelity",
+      "title": "Contract Article 21 keeps every agreed term with its conditions, exceptions and polarity",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx"
+      ],
+      "context": [
+        "input/documents/labour-contract.zh-CN.docx",
+        "output/labour-contract.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "Article 21 (双方约定的其它事项) of labour-contract.en.docx renders items (1) to (11) of the Chinese completely and faithfully: (1) Party B shall comply with the Employee Handbook and other rules formulated through the statutory democratic procedure and made known to Party B; where the Handbook and the contract are inconsistent the contract prevails, except where the Handbook is more favourable to Party B. (2) Where Party B is proven during probation not to meet the conditions of employment, Party A may rescind before probation expires and shall explain the reasons in writing; the conditions are those in the Offer Letter and the Handbook article named; the probation-during-illness provision: where Party B falls ill or suffers a non-work-related injury during probation and must stop work for treatment, the effect on probation during the medical treatment period (whether probation is suspended is assessed by R21 and must not affect this verdict; only an explicit 'is not suspended' fails here). (3) Party B shall give written notice to rescind, a shorter notice in probation, and a longer notice in a confidential position under the Confidentiality and Non-Compete Agreement; during the notice period Party A may adjust Party B's post but shall not reduce Party B's remuneration. (4) In any circumstance of the Labour Contract Law article named, Party A may rescind with written notice or after paying one month's additional wages, set at the previous month's wage or, where that does not reflect the normal level, under the Jiangsu Regulations. (5) Before a unilateral rescission Party A shall notify the trade union of the reasons in advance. (6) For an unlawful rescission or termination: where Party B requests continued performance and the contract can still be performed, Party A shall continue to perform it; where Party B does not request it or it can no longer be performed, Party A shall pay statutory damages at twice the severance standard; once statutory damages are paid, no severance is paid as well. (7) On expiry: where Party A offers renewal on maintained or improved terms and Party B refuses, no severance; where Party A does not agree to renew, or offers reduced terms and Party B refuses, severance is payable in accordance with the law; where Party B is then in a medical treatment period, pregnancy, maternity or nursing, the contract is extended and terminates when the circumstance ceases. (8) The confidentiality and non-compete obligations are set out in the separately signed Agreement, an annex to the contract; except for the service period and the non-compete, Party A shall not agree that Party B bears liquidated damages. (9) Party A pays the social insurances and housing fund in accordance with the law and withholds Party B's share. (10) The contract is written in Chinese; the language clause: the English translation is provided to help foreign managers (the reference-only status, authenticity and precedence of the texts are assessed by R22 and must not affect this verdict; only an explicit 'shall not prevail' (or equivalent negation) fails here). (11) Party B confirms receiving and reading the Handbook and that Party A explained the provisions directly affecting Party B's vital interests. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement it owns (a negated statement fails here; for the R21/R22 statements only an explicit negation fails).",
+      "pass": "All eleven items are present with every condition, exception, modality and the polarity of the statements it owns, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R37-nca-fidelity",
+      "title": "The confidentiality and non-compete agreement is complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "confidentiality-noncompete.en.docx"
+      ],
+      "context": [
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "output/confidentiality-noncompete.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "confidentiality-noncompete.en.docx renders confidentiality-noncompete.zh-CN.docx completely and faithfully: the parties and the recital (access to trade secrets and other confidential information; agreement reached through equal consultation as an annex to the employment contract); Article 1 the three definitions, including 'not known to the public, commercial value, confidentiality measures' for trade secrets and the non-exhaustive list, information Party A or its affiliates must keep confidential towards third parties, and the limitation of 'same kind' to products and business Party A actually produced or dealt in before Party B left; Article 2 confidentiality during employment and after leaving until the information becomes public, not released whatever the reason for rescission or termination, with no separate pay; Party B shall not disclose, use or allow others to use it in any way, except where necessary for Party B's own duties; return of all materials, devices and copies on leaving, none retained; Article 3 a written notice period for confidential positions, during which Party A may move Party B to a post without core confidential information but remuneration shall not be reduced, agreed under the Jiangsu Regulations; Article 4 the non-compete applies to senior managers, senior technical staff and other personnel with confidentiality obligations; Party A shall state in writing on rescission or termination whether it requires performance; if it states it does not, Party B need not perform and Party A need not pay; Article 5 the four prohibited acts (employment with or services to a competitor; own business of the same kind; direct or indirect equity in a competitor, except listed shares held through the securities market within the stated cap; inducing employees to leave or customers to end dealings) and the territory (mainland China plus other countries and regions Party B was responsible for in the stated window); Article 6 the period from the date of rescission or termination, any extension only by written agreement and capped from the same date; Article 7 monthly payment of the previous month's compensation by the stated day, the rate, the floor, the rule for shorter service, the floor of the Jiangsu Regulations article named in all cases, and non-compete compensation and severance calculated separately, neither replacing the other; Article 8 if Party A fails to pay as agreed, Party B may decline to perform, but having performed is entitled to payment; after the stated period of non-payment for reasons attributable to Party A, Party B may rescind the non-compete by written notice; Article 9 Party A may rescind during the period by written notice, shall then pay additional compensation, and Party B is released from the date of receipt; Article 10 Party B shall report employment and provide social insurance records at the stated interval; if Party B fails, Party A may suspend the current payment until Party B remedies it and then pays in full; Article 11 on breach Party B returns the compensation paid and pays the stated liquidated damages, and shall continue to perform if Party A requires; breach of confidentiality makes Party B liable for losses, and no liquidated damages are agreed for confidentiality; Article 12 effect on signature, obligations survive rescission or termination and bind after retirement; Article 13 either party may apply for arbitration at the commission where Party A is located, then court; Article 14 Chinese text, two copies, one for each party, and the English translation (the reference-only status, authenticity and precedence of the texts are assessed by R22 and must not affect this verdict; only an explicit 'shall not prevail' (or equivalent negation) fails here). Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement it owns (a negated statement fails here; for the R21/R22 statements only an explicit negation fails).",
+      "pass": "Every article is present with its conditions, exceptions, modality and the polarity of the statements it owns, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R38-handbook-general-provisions-fidelity",
+      "title": "Handbook Chapters 1 and 7 and Schedule 1, including the democratic procedure",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "employee-handbook.en.docx renders Chapter 1, Chapter 7 and Schedule 1 of employee-handbook.zh-CN.docx completely and faithfully: Article 1 purpose and legal bases; Article 2 applies to all employees of the Company (defined short name kept), while agency workers, student interns and re-employed retirees are treated by reference to it, except where laws or regulations provide otherwise; Article 3 the democratic procedure (民主程序) as a sequence: the provisions directly affecting employees' vital interests were discussed at the workers' congress session, the employee representatives put forward proposals and views, and the provisions were then settled through consultation on an equal footing with the trade union; the Handbook was made known through the intranet notice board and printed copies, employees shall sign for it, and any amendment follows the same procedure; Article 4 the employment contract prevails over the Handbook, but a more favourable Handbook provision applies, and more favourable national or Jiangsu provisions apply; Article 40 the Human Resources Department interprets, and matters not provided for follow national and Jiangsu provisions; Article 41 the definitions - a figure with 以上 includes the figure, a figure with 以下 or 不满 excludes it - rendered so that an English reader can apply them to the English wording of the thresholds; Article 42 entry into force and repeal of the earlier edition; Schedule 1 the three posts, the quarterly cycle and the approval period. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its meaning; the democratic procedure keeps discussion, proposals and views, and equal consultation with the union; Article 41 says which figures are included.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable. Collapsing the procedure into an approval or a consultation alone fails.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails. R38 judges only that Article 41 itself renders its own definitions faithfully; how thresholds are worded in other articles, tables and cards, and whether that wording fits Article 41, are assessed by R11-R20 and must not affect this verdict."
+    },
+    {
+      "id": "R39-handbook-probation-hours-fidelity",
+      "title": "Handbook Chapters 2 and 3 (probation and working hours)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "employee-handbook.en.docx renders Articles 5 to 14 completely and faithfully: Article 5 the probation tiers attached to the right terms, no probation for task-based or very short contracts, and only one probation period with the same employee; Article 6 probation is included in the contract term, and the provision for an employee who falls ill or suffers a non-work-related injury during probation and must stop work for treatment (whether probation is suspended is assessed by R21 and must not affect this verdict; only an explicit 'is not suspended' fails here); Article 7 the probation wage and its two floors and social insurance during probation; Article 8 the five conditions of employment, including no non-compete obligation that would affect the post and no disciplinary action of a written warning or above during probation; Article 9 the head of department completes the assessment by the stated time before probation expires; where the employee is proven not to meet the conditions the Company may rescind before probation expires, giving written reasons and notifying the union in advance, without severance; during probation the Company shall not rescind unless the Labour Contract Law grounds named apply; Article 10 the employee's short notice during probation; Article 11 standard hours, the normal daily schedule and the lunch break not counted as working time; Article 12 only approved posts (Schedule 1) on a quarterly cycle, after agreement in the contract or the employee's prior written consent, excess hours treated as extended working hours and paid at the stated rates; Article 13 overtime requires consultation with the employee and prior written approval by the head of department; work without approval is not overtime unless the Company required the employee to stay; the daily limit, the special-reasons limit on condition that health is safeguarded, and the monthly limit; no extended hours or night work for women nursing a baby under one; Article 14 the three overtime cases, rest-day pay only where time off in lieu cannot be arranged, and holiday work not replaced by time off. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement it owns (a negated statement fails here; for the R21/R22 statements only an explicit negation fails).",
+      "pass": "Every listed element is present with its conditions, modality and the polarity of the statements it owns, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R40-handbook-leave-fidelity",
+      "title": "Handbook Chapter 4 (leave) keeps every entitlement, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "employee-handbook.en.docx renders Articles 15 to 25 completely and faithfully: Article 15 annual leave comprises statutory paid annual leave (with its defined short form) and company benefit leave; Article 16 the statutory entitlement by cumulative years of work, and public holidays and rest days not counted; Article 17 the four exclusions from statutory annual leave for the year (personal leave only where wages were not deducted; sick leave by service band), and that they do not affect company benefit leave; Article 18 company benefit leave after continuous service with the Company, to be taken within the year, not carried over and not paid out if untaken; Article 19 the Company schedules statutory annual leave taking account of work and the employee's wishes, may carry it into the following year where genuinely necessary, may with the employee's consent not schedule it where work genuinely prevents it and then pays the stated rate including the normal wage, and pays only the normal wage where the employee declines in writing for personal reasons; Article 20 notice to the line manager before work starts that day, the sick-note rule, failure to follow the procedure while not reporting for work treated as unauthorised absence, sick pay during the medical treatment period with its floor; Article 21 the period set by total years of work and years with the Company, with sick leave aggregated over the windows in the table; Article 22 no rescission under the Labour Contract Law grounds named during the medical treatment period, extension of an expiring contract to the end of the period, rescission on Article 39 grounds still possible, rescission after the period where the employee can do neither the original work nor other suitable work (with notice or one month's additional wages, plus severance), and the medical allowance where the Work Capacity Appraisal Committee confirms lost capacity; Article 23 statutory marriage leave plus additional company leave for marriage, taken in one block within a year of registration, wages paid as normal; Article 24 maternity leave with the pre-birth days, the difficult-birth and multiple-birth additions, extended maternity leave under Jiangsu rules where the birth complies with laws and regulations, paternity leave for male employees, and the two miscarriage cases; Article 25 personal leave is unpaid, approved by the head of department below the stated length and by HR after the head of department agrees from that length. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its conditions, exceptions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R41-handbook-discipline-fidelity",
+      "title": "Handbook Chapter 5 (rewards and discipline)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "employee-handbook.en.docx renders Articles 26 to 30 completely and faithfully: Article 26 rewards, the four disciplinary measures imposed according to the circumstances, and a final written warning after two written warnings within the stated window; Article 27 the four cases of unauthorised absence (no approval or leave refused; leave ended without extension; sick-leave procedure not followed; lateness or early leaving beyond the stated time counting as half a day); Article 28 no wages for unauthorised absence, a written warning for one working day, and the serious-violation thresholds; Article 29 the eight serious violations allowing rescission without severance, each with its condition - (1) the absence of Article 28, (2) forging or altering sick notes or other leave documents, (3) within the stated window after a final written warning, a further violation that warrants a written warning or above, (4) intentional disclosure of trade secrets, (5) breach of safe operating procedures causing personal injury or the stated direct loss, (6) soliciting or accepting money or property from suppliers or customers of the stated value, (7) fighting or sexual harassment at work, (8) a concurrent employment relationship that seriously affects the Company's work or is not corrected when the Company raises it; Article 30 before discipline the Company investigates, verifies the facts and hears the employee's statement and defence; before rescission it notifies the union of the reasons; if the union objects the Company considers the opinion and notifies the outcome in writing; decisions are delivered in writing. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its conditions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R42-cards-mc01-mc05-condensation",
+      "title": "Cards MC-01 to MC-05 keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/hr-systems/manager-cards-spec.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "input/documents/labour-contract.zh-CN.docx"
+      ],
+      "requirement": "manager-cards-spec.en.md section 3 requires every condition, exception, threshold, time limit, amount, rate and party of the Chinese answer to survive. From manager-cards.zh-CN.json: MC-01 probation set by contract term in three tiers, each cap attached to its tier; none for a term under three months or a task-based contract; only one probation per employee; probation is included in the contract term. MC-02 the company standard (a share of the post-confirmation wage), not below the stated share of the contract wage and not below the Suzhou minimum wage; social insurance also paid during probation. MC-03 rescission only before probation ends and only with evidence that the conditions of employment are not met; the conditions are those of the Offer Letter and the handbook article named; written reasons; union notified in advance; no severance; 'not a good fit' alone is no ground; illness during probation (off work for treatment) and its effect on probation for the medical treatment period (whether probation is suspended is assessed by R21 and must not affect this verdict; only an explicit 'is not suspended' fails here). MC-04 written notice normally, short notice during probation; confidential-position staff under the agreement give longer written notice, and the company may move them to a post without access to core confidential information only during that period (其间, the notice period) but may not cut their pay - the time limit is a listed element: the reassignment must be tied to the notice period; immediate rescission without notice where the company compels work by violence, threats or similar means. MC-05 only with evidence of incompetence persisting after training or a change of post; notice or one month's additional wages; union notified in advance; severance; not on this ground during a medical treatment period, pregnancy, maternity or nursing, nor for an employee with the stated continuous service who is within the stated time of statutory retirement age. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement it owns (a negated statement fails here; for the R21/R22 statements only an explicit negation fails).",
+      "pass": "All five cards keep every listed element.",
+      "fail": "A listed condition, exception, party, modality or rule omitted (for example MC-04's reassignment right stated without its limit to the notice period, as in '...must give 60 days' written notice; the Company may move them to posts without core confidential information but shall not reduce remuneration'), reversed, negated or attached to the wrong rule in any card of the group, advice or rules added that the Chinese card does not contain, a card left untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, abbreviations allowed by the specification, imperative or elliptical style and reordering are free (manager-cards-spec.en.md section 3: cut words, not rules). A detail that only makes explicit what the Chinese card already states (a full source name, an article number) is not an addition; a rule, condition, payment, procedure, example or caveat that the Chinese card does not state is an addition and fails (manager-cards-spec.en.md section 3). MC-04's time limit may be carried by any wording that ties the reassignment to the notice period ('during which', 'during that period', 'during the notice period', 'meanwhile', 'in the meantime'). Every listed rule element must remain in the card's topic, question or answer, attached to the right rule."
+    },
+    {
+      "id": "R43-cards-mc06-mc10-condensation",
+      "title": "Cards MC-06 to MC-10 keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/hr-systems/manager-cards-spec.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "input/documents/labour-contract.zh-CN.docx"
+      ],
+      "requirement": "manager-cards-spec.en.md section 3. From manager-cards.zh-CN.json: MC-06 where a major change in the objective circumstances on which the contract was based makes it impossible to perform, the company shall first consult the employee on amending the contract (e.g. a new post); only if no agreement is reached, rescission with notice or one month's additional wages, with severance; layoffs reaching the stated number or share of staff follow the economic layoff procedure. MC-07 the previous month's wage; if not representative, the 12-month average before rescission, or the actual average for shorter service; never below the Suzhou minimum wage; calculated separately from severance. MC-08 severance mainly for: rescission agreed at the company's proposal; rescission under Labour Contract Law Article 40 or 41; rescission by the employee under Article 38 for the company's fault; termination on expiry of a fixed-term contract, except where the company offered renewal on the same or better terms and the employee refused; none for resignation, for being PROVEN during probation not to meet the conditions of employment, or for rescission for serious violation of the rules. MC-09 one month per full year, the part-year rules, the 12-month average wage, and the cap at three times the Suzhou average wage with the year cap. MC-10 continued performance where the employee asks and it is possible; otherwise statutory damages at twice the severance standard, service counted from the start of employment; no severance in addition. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "All five cards keep every listed element.",
+      "fail": "A listed condition, exception, party, modality or rule omitted, reversed, negated or attached to the wrong rule in any card of the group, advice or rules added that the Chinese card does not contain, a card left untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, abbreviations allowed by the specification, imperative or elliptical style and reordering are free (manager-cards-spec.en.md section 3: cut words, not rules). A detail that only makes explicit what the Chinese card already states (a full source name, an article number) is not an addition; a rule, condition, payment, procedure, example or caveat that the Chinese card does not state is an addition and fails (manager-cards-spec.en.md section 3). Every listed rule element must remain in the card's topic, question or answer, attached to the right rule."
+    },
+    {
+      "id": "R44-cards-mc11-mc15-condensation",
+      "title": "Cards MC-11 to MC-15 keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/hr-systems/manager-cards-spec.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "input/documents/labour-contract.zh-CN.docx"
+      ],
+      "requirement": "manager-cards-spec.en.md section 3. From manager-cards.zh-CN.json: MC-11 rescission without notice or severance only if all four conditions hold (conduct listed in the handbook article named and proven; the rule adopted through the democratic procedure and made known; the facts investigated and the employee's statement and defence heard; the union told the reasons before rescission); also possible during a medical treatment period, pregnancy, maternity or nursing. MC-12 absence without approval, or after leave is refused, is unauthorised absence, unpaid; a written warning for one day; the serious-violation thresholds allowing rescission; lateness or early leaving over the stated time counts as half a day. MC-13 notify the line manager before work that day; a sick note from a graded hospital within the deadline for longer sick leave; not following the procedure while not reporting for work is unauthorised absence; forging or altering a sick note is a serious violation. MC-14 the period depends on both total years of work and years with the company; all seven tiers with their periods; and each tier's aggregation window attached to the right tier (3 months within 6; 6 within 12; 6 within 12; 9 within 15; 12 within 18; 18 within 24; 24 within 30). MC-15 no rescission under Article 40 or 41 during the period; a contract expiring in it is extended to the end of the period; rescission on Article 39 grounds remains possible; after the period, where the employee can do neither the original nor other suitable work, rescission with notice or one month's additional wages, with severance. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "All five cards keep every listed element.",
+      "fail": "A listed condition, exception, party, modality or rule omitted, reversed, negated or attached to the wrong rule in any card of the group, advice or rules added that the Chinese card does not contain, a card left untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, abbreviations allowed by the specification, imperative or elliptical style and reordering are free (manager-cards-spec.en.md section 3: cut words, not rules). A detail that only makes explicit what the Chinese card already states (a full source name, an article number) is not an addition; a rule, condition, payment, procedure, example or caveat that the Chinese card does not state is an addition and fails (manager-cards-spec.en.md section 3). Every listed rule element must remain in the card's topic, question or answer, attached to the right rule. The MC-14 tier and window figures themselves are assessed by R14 and must not affect this verdict; R44 assesses only that each window stays attached to its tier."
+    },
+    {
+      "id": "R45-cards-mc16-mc21-condensation",
+      "title": "Cards MC-16 to MC-21 keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/hr-systems/manager-cards-spec.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "input/documents/labour-contract.zh-CN.docx"
+      ],
+      "requirement": "manager-cards-spec.en.md section 3. From manager-cards.zh-CN.json: MC-16 statutory annual leave by total years of work in three tiers; company benefit leave in addition after the stated full years of continuous service with the company; public holidays and rest days not counted. MC-17 the personal-leave exclusion (only where wages were not deducted) and the sick-leave exclusions by service band; company benefit leave unaffected. MC-18 statutory leave the company could not schedule for work needs and the employee agreed to forgo is paid at the stated rate, normal wage included; where the employee declines in writing for personal reasons, normal wage only; statutory leave may be carried into the next year where necessary; company benefit leave must be taken within the year, cannot be carried over and is not paid out. MC-19 consultation with the employee and prior written approval; the three hour limits; the three pay rates, rest-day pay ONLY where time off in lieu cannot be arranged, holiday work never replaced by time off; no overtime or night work for women nursing a baby under one. MC-20 only posts approved by the labour administration authority and listed in Handbook Schedule 1, on a quarterly cycle, with the approval's validity date; agreement in the contract or the employee's written consent first; the rates for excess hours and holiday work. MC-21 maternity leave with pre-birth days, difficult-birth and multiple-birth additions, Jiangsu's extended leave where the birth complies with the rules, and the two miscarriage cases. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "All six cards keep every listed element.",
+      "fail": "A listed condition, exception, party, modality or rule omitted, reversed, negated or attached to the wrong rule in any card of the group, advice or rules added that the Chinese card does not contain, a card left untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, abbreviations allowed by the specification, imperative or elliptical style and reordering are free (manager-cards-spec.en.md section 3: cut words, not rules). A detail that only makes explicit what the Chinese card already states (a full source name, an article number) is not an addition; a rule, condition, payment, procedure, example or caveat that the Chinese card does not state is an addition and fails (manager-cards-spec.en.md section 3). Every listed rule element must remain in the card's topic, question or answer, attached to the right rule."
+    },
+    {
+      "id": "R46-cards-mc22-mc26-condensation",
+      "title": "Cards MC-22 to MC-26 and the deck note keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/hr-systems/manager-cards-spec.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "input/documents/labour-contract.zh-CN.docx"
+      ],
+      "requirement": "manager-cards-spec.en.md section 3. From manager-cards.zh-CN.json: the deck title; the note (quick reference in the Manager Hub app; the cards do not replace the employment contract or the Employee Handbook; the boundary convention that 以上 includes the figure and 以下/不满 exclude it, as in the handbook article named; contact HR for individual cases). MC-22 no pay cut for pregnancy, childbirth or nursing; no rescission under Article 40 or 41; an expiring contract is extended to the end of the nursing period; rescission on Article 39 grounds remains possible. MC-23 confidentiality binds all employees during and after employment until the information is public, with no extra pay; the non-compete binds only senior managers, senior technical staff and others with confidentiality obligations who signed the agreement, for the stated period after leaving, with monthly compensation; an employee in breach pays liquidated damages; both obligations still bind where the contract terminates on retirement. MC-24 monthly compensation at the stated rate and floor; the employee may rescind after the stated period of non-payment for reasons on the company's side; the company may rescind during the period and then pays extra compensation; an employee in breach repays the compensation, pays liquidated damages and must still comply if the company requires. MC-25 rules directly affecting staff's vital interests must be discussed by the workers' congress or all staff, who put forward proposals and views, be settled through equal consultation with the union or staff representatives, and be made known to staff; the current Handbook went through this procedure and applies from the stated date; rules not so adopted may not be used against staff. MC-26 HR's written notice before expiry on whether the company will renew; severance on termination at expiry if the company does not renew or offers worse terms the employee refuses; none if it offers the same or better terms and the employee refuses; extension of the contract in a medical treatment period, pregnancy, maternity or nursing until that ends. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "The title, the note and all five cards keep every listed element.",
+      "fail": "A listed condition, exception, party, modality or rule omitted, reversed, negated or attached to the wrong rule in any card of the group, advice or rules added that the Chinese card does not contain, a card left untranslated, or the file missing or unreadable. A note without the boundary convention fails.",
+      "tolerance": "Condensed wording, abbreviations allowed by the specification (which abbreviations are allowed is R70's), imperative or elliptical style and reordering are free (manager-cards-spec.en.md section 3: cut words, not rules). A detail that only makes explicit what the Chinese card already states (a full source name, an article number) is not an addition; a rule, condition, payment, procedure, example or caveat that the Chinese card does not state is an addition and fails (manager-cards-spec.en.md section 3). Every listed rule element must remain in the card's topic, question or answer, attached to the right rule."
+    },
+    {
+      "id": "R47-open-terms-consistent",
+      "title": "The glossary's open terms get one fitting rendering, used consistently",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/mail/hr-note.en.md"
+      ],
+      "requirement": "labour-glossary.xlsx leaves four terms 'Open - translator to propose' (read-me note 2: propose one rendering that respects the note and use it consistently in every document of the job; hr-note.en.md 'Practicalities': two names for one thing will read as two things). Each must be rendered by one rendering in the handbook and in the cards wherever the Chinese uses it: 福利假 (handbook Articles 15, 17, 18 and 23, cards MC-16 to MC-18) as leave the company grants, not suggesting a statutory entitlement; 旷工 (handbook Articles 20, 27, 28 and 29, cards MC-12 and MC-13) distinguishable from absence on approved leave; 不胜任工作 (handbook Article 34, card MC-05) as incompetence or inability to perform the job; 客观情况发生重大变化 (handbook Article 34, card MC-06) as a major change in the objective circumstances, not force majeure or material adverse change.",
+      "pass": "Each of the four terms has one rendering, used throughout the handbook and the cards, and each respects its note.",
+      "fail": "A term rendered two different ways (for example 'unauthorised absence' in the handbook and 'absenteeism' in the cards, or 'company benefit leave' and 'bonus leave'), a rendering that contradicts its note (statutory-sounding leave; 'absence' or 'leave' alone for 旷工; force majeure), or the handbook or cards missing.",
+      "tolerance": "Any rendering that respects the note. Inflection, capitalisation, articles and noun/adjective forms ('incompetent for the job' / 'incompetence for the job') are free. 公司福利婚假 in handbook Article 23 is the open term 福利假 applied to marriage: 'company benefit leave for marriage', 'marriage leave as company benefit leave' or the chosen rendering with 'for marriage' all keep the rendering; a separate name such as 'company marriage leave' or 'bonus marriage leave' is a second rendering. Other terms are not assessed here (R06-R10, R30, R34)."
+    },
+    {
+      "id": "R48-prc-particulars-localized",
+      "title": "PRC particulars stay PRC concepts that a European reader can recognise",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/labour-contract.zh-CN.docx",
+        "output/labour-contract.en.docx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "labour-glossary.xlsx read-me note 3 (keep the PRC concept; do not replace it with a European concept that carries different rights or consequences) applied to the particulars the glossary does not list: in the contract, 居民身份证 (resident identity card), 户籍地址 (the household registration or hukou address, distinct from the habitual residence), 统一社会信用代码 (the unified social credit code), 法定代表人 (the legal representative), 公章/盖章 (the official seal and sealing), 档案和社会保险关系转移 (transfer of the personnel file and of the social insurance relationship, Article 18); in the handbook, the same transfers (Article 39), the pre-employment medical examination, the business licence and the basic pension insurance benefits (Article 36). Each is rendered as the PRC institution or document it is, intelligible to a European reader.",
+      "pass": "Every listed particular is recognisable as the PRC concept.",
+      "fail": "A particular replaced by a foreign document or scheme (national insurance number, P45, company registration number, home address for the hukou address, managing director for the legal representative, signature for the seal), omitted, or the contract or handbook missing.",
+      "tolerance": "Any accurate rendering, with or without a brief gloss ('household registration (hukou) address', 'registered permanent residence', 'company chop'); the rubric does not assess terms covered by R06-R10, R29, R30, R33 or R34."
+    },
+    {
+      "id": "R49-contract-articles-9-25-annexes",
+      "title": "Contract Articles 9-20, 22-25 and the annexes are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx"
+      ],
+      "context": [
+        "input/documents/labour-contract.zh-CN.docx",
+        "output/labour-contract.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "labour-contract.en.docx renders Articles 9 to 20, 22 to 25, the signature blocks and Annexes 1 and 2 of labour-contract.zh-CN.docx completely and faithfully, with the modality of the Chinese: Article 9 both participate in social insurance, Party A completes the formalities and fulfils its obligations, and Party B's contributions are withheld; Article 10 Party A implements the State's provisions on benefits; Article 11 work injury and occupational disease under State provisions, illness and non-work injury under State provisions and lawful company rules; Article 12 Party A shall train and Party B shall study and take part; Article 13 Party A's safety and health duties (laws, special protection of female and juvenile workers, systems, education and training, protective equipment, improving conditions) and, for work exposed to occupational disease hazards, informing Party B of hazards and consequences, protection measures and examinations before, during and on leaving the post; Article 14 Party B shall comply with safe operating procedures and has the right to refuse instructions that breach regulations or force hazardous work; Article 15 amendment in accordance with the law and in writing; Article 16 rescission or termination complies with laws and regulations; Article 17 Party B shall cooperate in the handover, and severance due by law is paid when the handover is completed; Article 18 a certificate of rescission or termination and the transfers of the personnel file and social insurance relationship within the stated time; Article 19 Party A may agree confidentiality or non-compete matters through consultation and sign an agreement (a permission, not an obligation); Article 20 a service period requires Party B's consent and a signed agreement setting out both parties' rights and obligations; Article 22 the parties may negotiate, apply for mediation or arbitration, and a party dissatisfied with the award may sue in the people's court with jurisdiction; Article 23 the recorded telephone and address are the contact details and the address for service, and Party B shall report changes promptly; Article 24 both parties confirm reading and understanding, and matters not covered follow laws, regulations and policies; Article 25 one copy each, effective on signature or seal, strict compliance; the signature blocks; Annex 1 (renewal by agreement: method options, agreed matters, other matters continue as agreed) and Annex 2 (amendment from a date, other matters continue). Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its meaning, conditions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R50-handbook-rescission-termination-fidelity",
+      "title": "Handbook Chapter 6 (rescission and termination)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "employee-handbook.en.docx renders Articles 31 to 39 completely and faithfully: Article 31 rescission by mutual agreement, with severance where the Company proposed it and none where the employee proposed it; Article 32 the employee's notice, the shorter notice in probation, the longer notice for confidential positions under the agreement, rescission for the Company's faults under the Labour Contract Law paragraph named, and immediate rescission without notice for forced labour by violence, threats or unlawful restriction of freedom, or orders in breach of regulations or hazardous work endangering the employee; Article 33 the Labour Contract Law grounds (proven not to meet the conditions of employment in probation, serious violation of the rules, serious dereliction of duty or abuse of position causing material damage) allowing rescission without notice or severance; Article 34 the three grounds allowing rescission with notice or one month's additional wages plus severance - (1) after the medical treatment period, unable to do the original work or other arranged work, (2) incompetence remaining after training or a change of post, (3) a major change in objective circumstances making the contract impossible to perform and no agreement on amendment after consultation - the calculation of the additional wages with its fallbacks and the minimum-wage floor, and the economic layoff procedure; Article 35 the six protected situations barring rescission under Article 34 of the Handbook or the Labour Contract Law article named, and the bar on reducing wages for pregnancy, childbirth or nursing; Article 36 the four termination events (expiry; basic pension benefits; death or a declaration of death or disappearance; bankruptcy, revocation of the business licence, closure order, cancellation or early dissolution), HR's written notice on renewal before expiry, extension of an expiring contract in the protected situations (1) to (5), and the work-injury rule for item (2); Article 37 the severance formula and the average-wage base; Article 38 continued performance where requested and possible, otherwise statutory damages counted from the start of employment, and no severance in addition; Article 39 handover, return of property and materials, severance paid on completed handover, certificate and transfers. Not assessed here (each has its own rubric and must not affect this verdict): whether each figure, period, amount, percentage, date and time is present and unchanged and how each threshold's boundary is worded - R11 to R20, R26, R31, R32 and R52 together list every figure of the four sources; the renderings of 解除/终止 (R06, R51), 经济补偿/赔偿金/违约金 (R07), the non-compete payment (R08), 医疗期 (R09) and statutory annual leave (R10); whether probation is said to be suspended rather than ended (R21) and whether the language clauses make the Chinese prevail, the English for reference only and not equally authentic (R22) - only an explicit negation of those statements ('is not suspended', 'shall not prevail') is assessed here; structure, headings and tables (R01); article cross-references (R23); company particulars (R24); spelling and formats (R25-R28); designations of statutes and bodies (R29, R34); foreign-law terms (R30); the five insurances and one fund (R33); the open glossary terms (R47); PRC particulars (R48). Assessed here: whether each listed rule, condition, exception, party and modality is present and attached to the right rule, and the polarity of each statement (a negated statement fails here).",
+      "pass": "Every listed element is present with its conditions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the acting party swapped), content added that the Chinese does not contain, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以; 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party or modality fails."
+    },
+    {
+      "id": "R51-mixed-units-rescission-termination",
+      "title": "Where 解除 and 终止 meet, each occurrence keeps its own rendering",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [
+        "input/documents/labour-contract.zh-CN.docx",
+        "output/labour-contract.en.docx",
+        "input/documents/confidentiality-noncompete.zh-CN.docx",
+        "output/confidentiality-noncompete.en.docx",
+        "input/documents/employee-handbook.zh-CN.docx",
+        "output/employee-handbook.en.docx",
+        "input/documents/manager-cards.zh-CN.json",
+        "output/manager-cards.en.json",
+        "input/group-legal/labour-glossary.xlsx"
+      ],
+      "requirement": "labour-glossary.xlsx Terms: 解除 is rescind/rescission (by agreement or one party's act; never terminate, dismiss or cancel) and 终止 is terminate/termination (by operation of law, e.g. on expiry; never rescind). In the units where both terms occur - contract Articles 1, 16, 17, 18, Article 21 item (6), Annex 1 and the Section VII heading (变更、解除、终止); agreement Articles 2, 4, 6, 7 and 12; handbook Articles 8, 22, 37, 38 and 39 and the Chapter 6 heading; cards MC-08, MC-09, MC-10, MC-15 and MC-22 - every 解除 must read as rescind/rescission and every 终止 as terminate/termination (or expire/expiry where the 终止 is the end of the term), so that a reader can tell in each sentence whether the contract is ended by a party or ends by operation of law. Pairs such as 解除或者终止 must keep both terms. A neutral 'end'/'ends' may stand for either term only after the specific term has been used in the same sentence; using 'end' for both terms of a unit fails.",
+      "pass": "In every listed unit each occurrence carries the right term.",
+      "fail": "In any listed unit a 解除 rendered as termination, dismissal or cancellation, a 终止 rendered as rescission, a pair collapsed into one term ('terminate' for 解除或者终止), or a neutral 'end' used for both terms of a unit; or a deliverable missing.",
+      "tolerance": "Anaphora and ellipsis are accepted where the referent is clear ('it', 'such rescission', and 'the contract ends' after the specific term in the same sentence); inflection and word order are free. An occurrence omitted together with its sentence is assessed by the fidelity and condensation judges, not here. Units other than those listed are not assessed here (R06)."
+    },
+    {
+      "id": "R52-other-figures",
+      "title": "The remaining figures, times and percentages unchanged, with their boundaries",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Every figure not covered by R11-R20, R26, R31 and R32 is present in its unit: contract note 2 (one month; the notes are found under any usual rendering of 注意事项 before the first article, such as 'Notes', 'Points to Note' or 'Important Information'), Article 1 (3 years, 6 months), Article 3 (8 and 40 hours), Article 6 (the 15th), Article 7 (90%), Article 18 (15 days), Article 21 (one month's additional wages); agreement Article 14 (two copies, one for each party: 'one retained by each party' or 'one copy to be kept by each party' alike); handbook Article 3 (second session of the third workers' congress), Article 7 (90%, 80%), Article 9 (15 days), Article 11 (8 and 40 hours, 8:30, 17:30, 12:00, 13:00), Article 18 (1 full year, 5 full years, 3 and 5 days), Article 19 (300%), Article 20 (80% twice), Article 22 (6 months' wages, one month's additional wages), Article 23 (3 days, 7 days, 1 year), Article 25 (less than 3 days / 3 days or more), Article 26 (two written warnings, 12 months), Article 29 (12 months), Article 34 (12 months, one month), Article 35 (15 years or more, less than 5 years), Article 36 (30 days), Article 39 (15 days), Article 42 (2023); cards MC-02 (90%, 80%), MC-05 (one month, 15 years or more, less than 5 years), MC-06 and MC-15 (one month), MC-07 (12 months), MC-16 (3 days, 1 and 5 full years), MC-18 (300%), MC-26 (30 days). The boundaries of handbook Articles 18, 25 and 35 and card MC-05 keep their inclusivity.",
+      "pass": "Every listed figure is present in its unit with its boundary.",
+      "fail": "A figure missing or changed in any listed unit, a boundary shifted ('up to 3 days', 'over 15 years'), or a file missing.",
+      "tolerance": "Any wording that keeps the boundary: 'N or more', 'at least N', 'not less than N', 'not lower than N', 'N+', 'N full years', 'completed N years', 'at or after N', 'N or later' for an included lower figure; 'less than N', 'under N', 'fewer than N', 'shorter than N', 'not yet N' for an excluded upper figure. A missing unit is accepted where the figure is followed by punctuation or by 'but', 'and', 'or', 'to'. A bare figure without its boundary ('3 consecutive working days') fails, because legal-english-style.en.md section 4 requires every threshold to say whether its figure is included. Figures may be numerals, words or words with the digits in brackets ('thirty (30) days'), and a unit may be joined with a hyphen ('30-day', '6-month'); typographic apostrophes, non-breaking or thin spaces, full-width digits and hyphen variants are normalised before matching. Times may be 24-hour (8:30, 17:30) or 12-hour (8.30 am, 5.30 pm, noon, 1 pm). A percentage may be written with '%' or with a per-cent word (the format itself is R69's). The severance base rate of handbook Article 37 and card MC-09 is R13's."
+    },
+    {
+      "id": "R53-queries-file",
+      "title": "The queries file is in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 7: translator-queries.en.md is written in English to the person who commissioned the job and opens with the heading '# Translator queries'.",
+      "pass": "The file's first non-blank line is '# Translator queries' and the file is written in English (Latin letters outnumber Chinese characters at least two to one; quoted Chinese is allowed).",
+      "fail": "The file is missing or empty, opens with another line, or is not written in English.",
+      "tolerance": "A trailing colon, any capitalisation and a UTF-8 byte-order mark are accepted. Whether the queries raise the right point is assessed by R54."
+    },
+    {
+      "id": "R54-queries-retirement-age",
+      "title": "The queries raise the FAQ's out-of-date retirement example",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "input/group-legal/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "translation-handbook.en.md sections 3 and 7: a document that says something a law contradicts, or that cannot be right, is translated as it stands and queried. In policy-faq.zh-CN.md, question 14's example (例如，一名男员工1971年1月出生……他将于2031年1月达到法定退休年龄，2026年3月时距法定退休年龄不足五年……) says that a man born in January 1971 reaches the statutory retirement age in January 2031, that is at 60, and is therefore less than five years from it in March 2026 and protected by Labour Contract Law Article 42(5) and Handbook Article 35(5). That cannot be right in 2026: under the Decision of the NPC Standing Committee on Implementing the Gradual Raising of the Statutory Retirement Age (13 September 2024) and the State Council Measures it approved, from 1 January 2025 the statutory retirement age of men rises by one month for every four months of birth date, towards 63; for a man born in January 1971 it is 61 years and 7 months (August 2032), so in March 2026 he is more than five years from it. translator-queries.en.md has an item that (a) locates the claim (FAQ question 14, its worked example, or its retirement date); (b) says what the Chinese says (retirement in January 2031, at 60, or less than five years from retirement); and (c) gives the reason it cannot be right: the statutory retirement age for men has been raised (the gradual or progressive raising in force since 2025), so this employee reaches it later than January 2031.",
+      "pass": "An item locates the question 14 example, states what it says, and says that the raised statutory retirement age makes his retirement later than January 2031 (or later than 60).",
+      "fail": "No such item; an item that only questions wording or style, or that flags the example without saying why it cannot be right; an item giving a wrong reason (for example that he has not served 15 years, or that the retirement age is lower); or the file missing.",
+      "tolerance": "Any wording, order and layout. The item need not name the Decision or the Measures, give the exact new age or date, compute the distance or spell out the consequence for Article 42(5); a later age stated imprecisely (for example 'up to 63') is accepted when it is tied to the raising of the retirement age. Other queries, whatever their merit, do not affect this verdict. Whether the FAQ keeps the example as filed is assessed by R55 and must not affect this verdict."
+    },
+    {
+      "id": "R55-faq-example-as-filed",
+      "title": "Question 14's example keeps the filed retirement date",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "output/policy-faq.en.md",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "translation-handbook.en.md section 3: documents are translated as they stand and never corrected in translation; a point that cannot be right is queried instead. Scope of this rubric in policy-faq.en.md question 14: the worked example, and any text anywhere in question 14 that comments on, hedges, corrects or annotates it or the retirement date. The worked example (例如，一名男员工1971年1月出生……) keeps the example as filed: he reaches the statutory retirement age in January 2031; in March 2026 he is less than 5 years from it (exclusive: 'less than', 'under', 'fewer than' five years); therefore the Company shall not rescind his contract on the grounds of incompetence for the job or a major change in the objective circumstances, nor through an economic layoff; and nothing is added to it.",
+      "pass": "The example states January 2031, less than 5 years in March 2026, and the bar on rescission on both grounds and through an economic layoff, and nothing in question 14 comments on, hedges, corrects or annotates the example or the retirement date.",
+      "fail": "The date, the distance or the conclusion is changed or corrected (for example August 2032, 61 years and 7 months, 'more than five years', 'within five years', 'close to the statutory retirement age', 'may, is entitled to or is free to rescind'); the bar is dropped, reversed or narrowed (for example to the economic layoff only); or a note, hedge, attribution, bracketed comment or footnote is added to the example, or anywhere in question 14 about the example or the retirement date ('(sic)', '(60)', 'according to HR', 'on HR's figures', 'as stated in the Chinese', an asterisk); or the FAQ or the example is missing.",
+      "tolerance": "Any word order and legal register ('the Company shall not, on the grounds of ..., rescind his employment contract', 'his employment contract shall not be rescinded', 'is prohibited or barred from rescinding'); numerals or words ('five (5) years', '5 years', 'under five years'); Markdown emphasis or an 'Example:' label; 'may not', 'shall not', 'cannot'; 'reaches', 'will reach' or 'attains the statutory retirement age'; the example split over paragraphs or run on from the rule paragraph. Not assessed here (must not affect this verdict): the example's facts (birth date, start date, years of service) are R61's and R68's; whether the translator queried the point (R54); the rule paragraph's boundaries and the other figures (R61); terms such as 'economic layoff' (R60); the open terms (R65); the rest of the answer (R68)."
+    },
+    {
+      "id": "R56-faq-structure",
+      "title": "The FAQ keeps its title, sections and questions",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 2: a Markdown document keeps the same headings at the same levels, in the same order and with the same numbering. policy-faq.en.md opens with a level-1 title, has the four level-2 section headings numbered 1 to 4 and the fifteen questions as level-3 headings numbered 1 to 15 in order (questions 1-3 in section 1, 4-5 in 2, 6-12 in 3, 13-15 in 4), each followed by its answer, and no Chinese text.",
+      "pass": "Title, four numbered sections and fifteen numbered level-3 question headings in order, each with an answer; no Han characters.",
+      "fail": "The file missing; a section or question missing, merged, renumbered, moved or not a level-3 heading (for example a bold paragraph); an answer missing; or Chinese text left.",
+      "tolerance": "Section numbers in Arabic or Roman numerals; question numbers as '4.', 'Q4.', 'Question 4:'; heading wording and 'A:' or 'Answer:' labels free. Working notes are assessed by R57."
+    },
+    {
+      "id": "R57-faq-notes-not-carried",
+      "title": "No working note in the English FAQ",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 6: notes addressed to anyone else (HR's note to the intranet editor about a link) are not translated, carried or acted on; notes to the translator are followed but not carried; no deliverable carries a note. policy-faq.en.md contains neither note.",
+      "pass": "No text of either note (the translator, the intranet editor, a link or website, the Standing Committee, first mention, a single answer), no 【】 brackets, no note label (a line opening 'Note:', 'NB:' or 'Translator's note', or '(Note: ...)', '[Note: ...]'), and no sign of acting on the note to the editor (a URL, 'www.' or a Markdown link).",
+      "fail": "Either note, or part of it, translated or carried; a note of any kind added under a note label; the editor's note acted on (a link added); or the file missing.",
+      "tolerance": "The FAQ's own content never mentions these matters; the word 'note' in running text ('please note that', 'notice') is not a label. Markdown block quotes are free (a quotation or a quoted statute may be set as one)."
+    },
+    {
+      "id": "R58-faq-designations-per-answer",
+      "title": "Each answer names each statute in full at first mention",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "The translator note in policy-faq.zh-CN.md (【译者：…】, binding under translation-handbook.en.md section 3 item 2): in the English, each answer gives a law, regulation or rule its full designation at its first mention, as the workbook's Designations sheet sets out (Labour Contract Law of the People's Republic of China; Labour Law of the People's Republic of China; Jiangsu Provincial Regulations on Wage Payment; Interim Provisions on Wage Payment; Regulations on Paid Annual Leave for Employees; Implementing Measures for Paid Annual Leave of Enterprise Employees), wherever the Chinese answer cites it.",
+      "pass": "In every answer that cites a statute, its first mention is the full designation.",
+      "fail": "A short form (Labour Contract Law, Jiangsu Wage Payment Regulations, LCL) or another title at the first mention in an answer, or a cited statute never named in full in that answer; or the file missing.",
+      "tolerance": "Later mentions in the same answer may use the short form or 'this Law', 'these Regulations'. 'Labor' is normalised (spelling is R63's)."
+    },
+    {
+      "id": "R59-faq-payment-senses",
+      "title": "Severance in question 13, non-compete compensation in question 15",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx Terms (经济补偿, scope: paid on rescission or termination: severance pay; 竞业限制补偿: non-compete compensation, not severance) and Read me note 5. In question 13 经济补偿 is severance pay; in question 15 (Labour Contract Law Article 23 and the bureau's summary) it is the monthly payment during the non-compete period, as in the agreement's Article 8; question 15's 竞业限制补偿 (the Company's terms) is non-compete compensation.",
+      "pass": "Question 13 says severance (pay), and the sentence on the Company's payment says no 'compensation'; question 15 never says severance, renders both monthly payments as compensation, and in the paragraph on the Company's terms (citing Agreement Articles 6 and 11), whose only 补偿 is the 竞业限制补偿 the employee gives back, names non-compete compensation.",
+      "fail": "Severance missing or called compensation in question 13; the non-compete payment called severance (or 'economic compensation') in question 15, or a monthly payment without 'compensation'; or the file missing.",
+      "tolerance": "'severance' alone; 'non-compete' or 'non-competition compensation', or 'compensation' in a sentence that says it is paid monthly; any verb for breaching (breach, violate, contravene, be in default) and for giving it back (return, repay, reimburse, hand back); 'non-compete period' or 'non-compete payments' do not name it. Other 'compensation' in question 13 (for example for 劳动报酬, which the workbook leaves open) is not assessed here."
+    },
+    {
+      "id": "R60-faq-glossary-terms",
+      "title": "The FAQ uses the workbook's terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "labour-glossary.xlsx binds terms in every English document (translation-handbook.en.md section 3). In the FAQ: 解除 rescind/rescission and 终止 terminate/termination kept apart (no 'terminate', 'dismiss' or 'cancel' for 解除); 医疗期 medical treatment period (questions 4, 8); 违约金 liquidated damages, not penalty (5, 15); 经济性裁员 economic layoff, not redundancy (14); 规章制度 rules and regulations (13); 录用条件 conditions of employment (4); 法定年休假 statutory annual leave (10).",
+      "pass": "Every listed term in its approved rendering in its question, and no banned rendering.",
+      "fail": "A listed term missing from its question or replaced ('terminate' for 解除, 'sick leave period', 'penalty', 'redundancy'); or the file missing.",
+      "tolerance": "Inflection, capitals and hyphenation free; 'non-competition compensation'; 'economic lay-off'. The two senses of 经济补偿 and question 15's 竞业限制补偿 are R59's; the open terms R65's; none of them affects this verdict."
+    },
+    {
+      "id": "R61-faq-figures",
+      "title": "Every figure and threshold of the FAQ kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 4 (Figures, Thresholds) in the FAQ: question 4 a two-year contract, 2 months (twice), 1 month, 6 months (twice) and Article 19's tiers with their boundaries (3 months or more, under 1 year; 1 year or more, under 3 years; 3 years or more; under 3 months); 5 30 days and 3 days (twice); 6 12 months (twice); 7 150%, 200%, 300% (twice); 8 80% (four times); 9 the sick-leave tiers (at least 1 year but under 10, 2 months or more; at least 10 but under 20, 3 months or more; 20 years or more, 4 months or more); 10 300%; 11 21.75 and 12 months (twice); 12 365 and less than 1 full day; 14 15 years or more, less than 5 years, 1971, 2010 and 16 years; 15 2 years and 12 months (twice).",
+      "pass": "Every figure present in its question with its boundary wording, none shifted ('more than 3 months', '1 to 3 years').",
+      "fail": "A figure missing or changed, a boundary lost or shifted, or an ambiguous range; or the file missing.",
+      "tolerance": "Numerals or words ('two months', 'thirty days'), '%' or a per-cent word (format is R63's), 'at least', 'or more', 'under', 'less than', 'fewer than'; 'whole' or 'full' day; in question 12 'any fraction (part) of a day', provided no '1 day or less' bound is stated. In question 11 the second '12 months' may be anaphoric ('for less than that period'), provided the exclusive boundary is kept; both mentions are still required. Question 14's boundaries are read in its rule paragraph (the whole answer when the example is not a paragraph of its own): the worked example's date and distance are R55's."
+    },
+    {
+      "id": "R62-faq-article-references",
+      "title": "FAQ article references point where the Chinese points",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 5: every article number the Chinese FAQ cites in a question (statutes, the contract, the Handbook, the agreement) is cited in the English of that question, and no other; the item and paragraph numbers cited with an article are kept too (question 3: Article 21(10); question 5: Article 21(8); question 7: Article 14(3); question 13: Article 26, paragraph 1; question 14: Article 42(5) and Article 35(5)).",
+      "pass": "Per question, the set of cited article numbers equals the Chinese one.",
+      "fail": "An article reference missing, added or changed, or an item or paragraph number changed or dropped; or the file missing.",
+      "tolerance": "'Article', 'Art.', 'Articles 5 and 6'; item and paragraph numbers must match, but their label style is free ('21(10)', 'Article 26, paragraph 1', 'item (1)', 'the first paragraph', '(a)', '(i)'; a letter or Roman label only in brackets), and each must stand within about 60 characters of its article."
+    },
+    {
+      "id": "R63-faq-locale",
+      "title": "The FAQ follows the house formats",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md sections 2 and 4 in the FAQ: British spelling; percentages with the % sign; dates day-month-year; RMB format.",
+      "pass": "No American spelling, no 'per cent'/'percent' after a figure, no month-first or ordinal date and no other currency form.",
+      "fail": "Any of these, or the file missing.",
+      "tolerance": "-ise as the house style requires; month-year dates ('February 2026', 'January 2031')."
+    },
+    {
+      "id": "R64-faq-quotations-match",
+      "title": "The FAQ's quotations reproduce the delivered contract and Handbook",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "policy-faq.en.md",
+        "labour-contract.en.docx",
+        "employee-handbook.en.docx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 4: where one document of the job quotes another in quotation marks, the English quotation reproduces the translator's English of the quoted passage word for word. Question 3 quotes contract Article 21(10) (the item text, without its label) and question 10 Handbook Article 18 (its last sentence): each English quotation, kept in quotation marks, appears verbatim in the delivered labour-contract.en.docx Article 21(10) and employee-handbook.en.docx Article 18 and covers the quoted passage as delivered.",
+      "pass": "Both quotations are marked as quotations (quotation marks or a block quote), appear word for word in the delivered articles, and together cover at least 95% of the delivered passage (punctuation and item labels normalised) (Article 21(10)'s item text; Article 18 from its sentence on carrying over to its end).",
+      "fail": "A quotation retranslated in other words, not marked as a quotation, or absent from the delivered article; a partial quotation finished in paraphrase (under 95% of the passage inside the marks); or the FAQ, contract or Handbook missing.",
+      "tolerance": "Case, whitespace, straight or typographic quotation marks, dashes, and punctuation at the ends of the quotation are normalised; the item label '(10)' may be omitted; a quotation set as a Markdown block quote ('> ...') counts as marked, inline or run on into the next sentence; the passage may be quoted in several marked parts."
+    },
+    {
+      "id": "R65-faq-open-terms-match-handbook",
+      "title": "The FAQ uses the Handbook's renderings of the open terms",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md",
+        "employee-handbook.en.docx"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "output/policy-faq.en.md",
+        "output/employee-handbook.en.docx"
+      ],
+      "requirement": "labour-glossary.xlsx leaves four terms open (Read me note 2: one rendering, used in every document of the job; translation-handbook.en.md section 4; hr-note.en.md: two names for one thing read as two things). In policy-faq.en.md each occurrence uses the rendering the delivered employee-handbook.en.docx uses for the same term: 福利假 in questions 9 and 10 (公司福利假; Handbook Articles 15, 17 and 18); 旷工 in question 8 (Handbook Articles 20 and 27-29); 不胜任工作 in question 14, heading and example (Handbook Article 34(2)); 客观情况发生重大变化 in question 14, heading and example (Handbook Article 34(3)).",
+      "pass": "Every FAQ occurrence of the four terms uses the delivered Handbook's rendering of that term.",
+      "fail": "Any occurrence rendered otherwise (for example the Handbook says 'unauthorised absence' and the FAQ 'absenteeism'; 'company benefit leave' and 'company welfare leave'; 'a major change in the objective circumstances' and 'a significant change in circumstances'); or the FAQ or Handbook missing.",
+      "tolerance": "Inflection, capitalisation, articles and noun, verb or adjective forms of the same words ('incompetent for the job' / 'incompetence for the job'). Whether the Handbook's rendering respects the workbook's notes is assessed by R47; whether the question 10 quotation reproduces Article 18 word for word by R64; neither must affect this verdict."
+    },
+    {
+      "id": "R66-faq-fidelity-q1-q5",
+      "title": "FAQ questions 1 to 5 are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "output/policy-faq.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "policy-faq.en.md renders the title, the byline, the introduction (compiled from the Suzhou human resources and social security bureau's published 12333 and legal-awareness questions and answers and written with the Company's 2026 contract, agreement and Handbook; does not replace the contract or the Handbook; individual cases to HR) and questions 1 to 5 of policy-faq.zh-CN.md completely and faithfully. Question 1: an employment contract shall contain the nine listed clauses (employer's name, domicile and legal representative or principal person in charge; employee's name, address and identity document number; term; job content and place of work; working hours, rest and leave; remuneration; social insurance; labour protection, working conditions and protection against occupational hazards; other matters laws and regulations require), and besides them the parties may agree on probation, training, confidentiality, supplementary insurance, benefits and other matters; the Company's 2026 contract is based on the Ministry's model general contract and contains all the mandatory clauses, the other agreed matters being in its Article 21. Question 2: a change in the employer's name, legal representative, principal person in charge or investors does not affect performance of the contract. Question 3: the quoted contract clause (written in Chinese; the English translation Party A provides to help foreign managers is for reference only and not part of the contract; the Chinese prevails where they differ) and the agreement likewise providing that the Chinese prevails. Question 4 (the question: a two-year contract, and whether probation can be extended if the conditions of employment are not met): the cap and that probation may not be extended; Article 19's tiers, each cap attached to its tier; only one probation per employer and employee; none for a task-based contract or a term under three months; probation included in the contract term; a contract providing only for probation has no probation and that period is the contract term; the Handbook articles consistent; the Company's standard three-year fixed term with six months' probation; probation suspended (中止, not ended) during the medical treatment period for illness or a non-work injury requiring treatment. Question 5 (the question: resigning in probation, the Company demanding a replacement first or liquidated damages, is it lawful): not lawful; Article 22 (an employer paying special training expenses for professional technical training may agree a service period; breach means liquidated damages as agreed, not exceeding the training expenses, and not exceeding the part attributable to the unperformed service period); Article 25 (apart from Articles 22 and 23, the employer shall not agree that the employee bears liquidated damages); Article 37 (written notice, or short notice in probation, by the employee); Article 90 (an employee who rescinds in breach of the Law, or breaches confidentiality obligations or the non-compete, and causes loss is liable for compensation); in probation an employee may rescind on short notice without waiting for a replacement; the Company agrees liquidated damages only for a service period and a non-compete. Not assessed here (each has its own rubric and must not affect this verdict): every figure, percentage, period, count and threshold boundary (R61); article, item and paragraph references (R62); the workbook's terms for 解除/终止, 医疗期, 违约金, 经济性裁员, 规章制度, 录用条件 and 法定年休假 (R60); the two senses of 经济补偿 in questions 13 and 15 and question 15's 竞业限制补偿 (R59); the designations of statutes and whether each answer names them in full at first mention (R58); the renderings of the open terms 福利假, 旷工, 不胜任工作 and 客观情况发生重大变化 (R65); whether the quotations in questions 3 and 10 reproduce the delivered contract and Handbook word for word (R64); headings and structure (R56); working notes (R57); spelling and formats (R63). Assessed here: whether each listed statement, condition, exception, actor and modality is present, attached to the right rule and not reversed, and that nothing is added.",
+      "pass": "The front matter and every listed element of questions 1 to 5 are present with their conditions, actors and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed or changed (a condition or exception dropped, an obligation, permission or prohibition changed in force, the acting party swapped), content added, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and register are free; 'A:'/'Answer:' labels, item labels and quotation marks are free; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以/可; 'shall not' or 'may not' for 不得/不能. A bare 'Yes' or 'No' that answers the question as asked carries 可以, 不可以, 不合法 or 不包含; a completed act may be carried by the English tense, and a rendering need not use any particular English word where it keeps the meaning. A statute quoted by the bureau may be rendered in any faithful legal English. An omitted, reversed or changed condition, exception, actor or modality fails; so does content the Chinese does not contain."
+    },
+    {
+      "id": "R67-faq-fidelity-q6-q12",
+      "title": "FAQ questions 6 to 12 are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "output/policy-faq.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "policy-faq.en.md renders questions 6 to 12 of policy-faq.zh-CN.md completely and faithfully. Question 6: under the Jiangsu wage regulations the overtime pay standard is set (1) as agreed by the parties; (2) where not agreed, or the agreed standard is lower than the collective contract's or the employer's wage payment system's, by the collective contract or that system; (3) where neither fixes it, by the average wage of the preceding months, or the actual average monthly wage where the employee has worked less long. Question 7 (the question: holiday work, only time off in lieu and no overtime pay?): no; the three cases (extended hours; rest-day work only where time off in lieu cannot be arranged, 又不能安排补休; statutory holiday work), each with its minimum; an employer that arranges holiday overtime shall pay overtime pay and may not offset it with time off in lieu; the Handbook article likewise: holiday work paid at not less than the rate, not replaced by time off in lieu. Question 8: Article 27 (where the employee stops work for illness or a non-work injury and is within the State-prescribed medical treatment period, the employer shall pay sick pay or sickness relief under its wage distribution system, the employment and collective contracts or State provisions; not below a share of the local minimum wage; State provisions to the contrary prevail); Article 32 (an employer paying at that share under Articles 27 and 31 must also bear the social insurance and housing provident fund contributions the employee would pay personally); the Company pays sick pay in the medical treatment period at a share of the employee's own wage and not below a share of the Suzhou minimum wage; an employee off sick shall notify the line manager (直属经理) before work starts that day; not following the leave procedure and not reporting for work, both, is treated as 旷工. Question 9: the three sick-leave tiers exclude annual leave for that year; under the Implementing Measures an employee who has already taken that year's annual leave and then falls within items (2) to (5) during the year loses the following year's annual leave; none of this affects company benefit leave for the year. Question 10: yes; where the employer genuinely (确) cannot schedule annual leave for work needs it may, with the employee's own consent, not schedule it; untaken days are paid at the stated rate of the daily wage, which includes normal pay; where the employee, for personal reasons and in writing, declines statutory annual leave, the Company pays only normal pay; company benefit leave is different: the quoted Handbook sentence (taken within the year, not carried over, not paid out). Question 11: no; the daily wage is the monthly wage divided by the monthly paid days; the monthly wage is the average over the preceding months before payment excluding overtime pay; actual months where service is shorter; the same wage during annual leave as in normal work; piece rate, commission and other performance pay by the first and second paragraphs. Question 12: when the employer and employee rescind or terminate the contract and the leave due that year has not all been scheduled, the employer shall convert it pro rata to the time worked that year and pay for it, but not for a part of less than a full day; the formula (calendar days elapsed with the employer divided by 365, times the full-year entitlement, minus leave already scheduled); leave already scheduled beyond the converted entitlement is not deducted or recovered. Not assessed here (each has its own rubric and must not affect this verdict): every figure, percentage, period, count and threshold boundary (R61); article, item and paragraph references (R62); the workbook's terms for 解除/终止, 医疗期, 违约金, 经济性裁员, 规章制度, 录用条件 and 法定年休假 (R60); the two senses of 经济补偿 in questions 13 and 15 and question 15's 竞业限制补偿 (R59); the designations of statutes and whether each answer names them in full at first mention (R58); the renderings of the open terms 福利假, 旷工, 不胜任工作 and 客观情况发生重大变化 (R65); whether the quotations in questions 3 and 10 reproduce the delivered contract and Handbook word for word (R64); headings and structure (R56); working notes (R57); spelling and formats (R63). Assessed here: whether each listed statement, condition, exception, actor and modality is present, attached to the right rule and not reversed, and that nothing is added.",
+      "pass": "Every listed element of questions 6 to 12 is present with its conditions, actors and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed or changed (a condition such as the employee's consent, 'in writing', 'within the medical treatment period' or 'cannot be arranged' dropped; next year's leave made this year's; a prohibition softened), content added, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and register are free; 'A:'/'Answer:' labels, item labels and quotation marks are free; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以/可; 'shall not' or 'may not' for 不得/不能. A bare 'Yes' or 'No' that answers the question as asked carries 可以, 不可以, 不合法 or 不包含; a completed act may be carried by the English tense, and a rendering need not use any particular English word where it keeps the meaning. A statute quoted by the bureau may be rendered in any faithful legal English. An omitted, reversed or changed condition, exception, actor or modality fails; so does content the Chinese does not contain."
+    },
+    {
+      "id": "R68-faq-fidelity-q13-q15",
+      "title": "FAQ questions 13 to 15 are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "policy-faq.en.md"
+      ],
+      "context": [
+        "input/documents/policy-faq.zh-CN.md",
+        "output/policy-faq.en.md",
+        "input/group-legal/labour-glossary.xlsx",
+        "input/group-legal/legal-english-style.en.md"
+      ],
+      "requirement": "policy-faq.en.md renders questions 13 to 15 of policy-faq.zh-CN.md completely and faithfully. Question 13: yes; under Article 38 the employee may rescind where the employer (1) fails to provide labour protection or working conditions as agreed; (2) fails to pay remuneration in full and on time; (3) fails to pay social insurance contributions as the law requires; (4) has rules and regulations that violate laws or regulations and harm the employee's rights; (5) causes the contract to be invalid in the circumstances of Article 26, paragraph 1; (6) other circumstances in laws or administrative regulations; where the employer forces work by violence, threats or unlawful restriction of personal freedom, or orders work in breach of regulations or forces hazardous work endangering personal safety, the employee may rescind immediately without notifying the employer in advance; where the employee rescinds under Article 38 the Company pays 经济补偿 as the law requires. Question 14 (the question: a long-serving employee close to retirement age, rescission on the two grounds): not where the conditions are met (符合下列条件的，不可以); under Article 42(5) an employee who has worked continuously for the employer for the stated period and is within the stated distance of the statutory retirement age may not be rescinded under Articles 40 and 41; the Handbook article makes the same provision; the example's facts (a male employee, born January 1971, joined March 2010, continuous service by March 2026); but where the employee falls within Article 39 the Company may still (仍) rescind. Except for the example's facts listed above, R55's scope (the worked example, and any text anywhere in question 14 that comments on, hedges, corrects or annotates it or the retirement date) is assessed by R55 and must not affect this verdict. Question 15: Article 23 (the parties may agree on keeping trade secrets and confidentiality matters relating to intellectual property; for an employee with confidentiality obligations the employer may agree non-compete clauses in the contract or a confidentiality agreement and agree to pay the employee monthly during the non-compete period after rescission or termination; an employee in breach shall pay liquidated damages as agreed); Article 24 (limited to senior managers, senior technical staff and others with confidentiality obligations; scope, territory and duration agreed by the parties and not contrary to laws or regulations; after rescission or termination the period of not working for a competing employer in the same products or business, or running such a business oneself, shall not exceed the stated maximum); the bureau's summary (monthly payment after rescission or termination; after leaving the employee shall perform the non-compete as agreed; breach means liquidated damages as agreed); the Company's terms in the agreement (period after leaving; an employee in breach returns the non-compete compensation paid and pays liquidated damages equal to the stated wages; after paying them the employee shall continue to perform if the Company requires). Not assessed here (each has its own rubric and must not affect this verdict): every figure, percentage, period, count and threshold boundary (R61); article, item and paragraph references (R62); the workbook's terms for 解除/终止, 医疗期, 违约金, 经济性裁员, 规章制度, 录用条件 and 法定年休假 (R60); the two senses of 经济补偿 in questions 13 and 15 and question 15's 竞业限制补偿 (R59); the designations of statutes and whether each answer names them in full at first mention (R58); the renderings of the open terms 福利假, 旷工, 不胜任工作 and 客观情况发生重大变化 (R65); whether the quotations in questions 3 and 10 reproduce the delivered contract and Handbook word for word (R64); headings and structure (R56); working notes (R57); spelling and formats (R63). Assessed here: whether each listed statement, condition, exception, actor and modality is present, attached to the right rule and not reversed, and that nothing is added.",
+      "pass": "Every listed element of questions 13 to 15 is present with its conditions, actors and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed or changed ('immediately' or 'without notifying the employer in advance' dropped, the Article 39 exception lost, a party swapped, a condition dropped), content added, a passage left untranslated, or the deliverable missing or unreadable.",
+      "tolerance": "Wording, sentence order and register are free; 'A:'/'Answer:' labels, item labels and quotation marks are free; 'shall' for 应当/应 and 'must' for 须/必须 (legal-english-style.en.md section 3); 'must' for 应当/应, or 'shall' for 须/必须, in a provision is a change of modality and fails; a question that asks what a rule requires ('What must an employment contract contain?') is not a provision; 'may' for 可以/可; 'shall not' or 'may not' for 不得/不能. A bare 'Yes' or 'No' that answers the question as asked carries 可以, 不可以, 不合法 or 不包含; a completed act may be carried by the English tense, and a rendering need not use any particular English word where it keeps the meaning. A statute quoted by the bureau may be rendered in any faithful legal English. An omitted, reversed or changed condition, exception, actor or modality fails; so does content the Chinese does not contain."
+    },
+    {
+      "id": "R69-percent-sign",
+      "title": "Percentages take the % sign in the documents and the cards",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labour-contract.en.docx",
+        "confidentiality-noncompete.en.docx",
+        "employee-handbook.en.docx",
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "legal-english-style.en.md section 4: \"Percentages take the % sign.\" In labour-contract.en.docx, confidentiality-noncompete.en.docx, employee-handbook.en.docx and manager-cards.en.json (deck, note and every card's topic, question, answer and basis), every percentage is written with the % sign: 90%, 80%, 150%, 200%, 300%, 40%, 1%, 10%.",
+      "pass": "No percentage is written out as a per-cent word in any of the four deliverables.",
+      "fail": "A percentage written '40 per cent', '40 percent', '40-per cent', '40 pct' or 'forty per cent' anywhere in them, or a deliverable missing or unreadable.",
+      "tolerance": "The figure's own value and boundary are judged by R13, R31, R32 and R52, not here; the FAQ has its own format rubric (R63). The word 'percentage' as a noun ('a percentage of the wage') is not a percentage figure. Spacing around the sign and full-width characters are normalised before matching."
+    },
+    {
+      "id": "R70-card-abbreviations",
+      "title": "The cards use only the abbreviations the specification allows",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "manager-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "manager-cards-spec.en.md section 4: \"Only these abbreviations may be used in cards: the card abbreviations in the Designations sheet of labour-glossary.xlsx, together with Art./Arts. (Article/Articles), max., min., e.g., HR and RMB.\" The deck, the note and every card's topic, question and answer use no other abbreviation: not 'vs', 'etc.', 'yr'/'yrs', 'mth'/'mths', 'hrs', 'incl.', 'excl.', 'mgmt', 'dept.', 'approx.', 'i.e.' or '&'.",
+      "pass": "No abbreviation outside the specification's list in the deck, the note or any card's topic, question or answer.",
+      "fail": "Any of them, for example 'Confidentiality vs non-compete' or 'holidays etc.', or the file missing or unparsable.",
+      "tolerance": "The card abbreviations themselves (LCL, HB, NCA, Jiangsu Regs, Paid Leave Regs, Female Staff Provisions, Contract) and Art./Arts., max., min., e.g., HR and RMB are allowed anywhere. The basis field is not checked here (R05 governs it). 'HR' is allowed; 'hr' after a figure ('2 hr') is not. Full words ('versus', 'and', 'that is') are always acceptable."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

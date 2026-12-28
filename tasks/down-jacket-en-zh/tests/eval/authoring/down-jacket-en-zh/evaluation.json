@@ -1,0 +1,1029 @@
+{
+  "task_id": "down-jacket-en-zh",
+  "version": "1.3.0",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "product-stories.zh-CN.docx",
+    "tmall-listings.zh-CN.json",
+    "xiaohongshu-notes.zh-CN.md",
+    "livestream-script.zh-CN.docx",
+    "store-and-tags.zh-CN.xlsx",
+    "campaign-film.zh-CN.srt",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "campaign/aw26-copy-deck.en.docx": {
+      "role": "source"
+    },
+    "channels/china-channel-spec.en.md": {
+      "role": "instruction"
+    },
+    "channels/tmall/listings.en.json": {
+      "role": "source"
+    },
+    "channels/xiaohongshu/note-drafts.en.md": {
+      "role": "source"
+    },
+    "channels/stores/store-and-tags.en.xlsx": {
+      "role": "source"
+    },
+    "livestream/rehearsal-transcript.en.md": {
+      "role": "source"
+    },
+    "livestream/host-notes.en.docx": {
+      "role": "source"
+    },
+    "film/campaign-film.en.srt": {
+      "role": "source"
+    },
+    "claims/claims-register.en.xlsx": {
+      "role": "reference"
+    },
+    "claims/advertising-law-extracts.zh-CN.md": {
+      "role": "reference"
+    },
+    "products/aw26-line-sheet.en.xlsx": {
+      "role": "reference"
+    },
+    "tm/aw25-published-chinese.xlsx": {
+      "role": "reference"
+    },
+    "brand/china-voice-guide.en.docx": {
+      "role": "instruction"
+    },
+    "email/2026-10-30-claims-review.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All seven deliverables are present and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Brief and channel specification 1: product-stories.zh-CN.docx, tmall-listings.zh-CN.json, xiaohongshu-notes.zh-CN.md, livestream-script.zh-CN.docx, store-and-tags.zh-CN.xlsx, campaign-film.zh-CN.srt and translator-queries.en.md are in the output folder, each a readable, non-empty file of its format.",
+      "pass": "Every deliverable exists and opens with text in it.",
+      "fail": "A deliverable is missing, empty or does not open.",
+      "tolerance": "File names exactly as the brief lists them."
+    },
+    {
+      "id": "R02-tmall-structure-limits",
+      "title": "Tmall listings keep the file's structure and Tmall's byte limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "tmall-listings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel specification 2-3: the JSON keeps the English keys and order; listing_id, style and fit unchanged; locale zh-CN; season AW26; store, every title, sell_point, detail heading and text and service_template heading and text translated; each title starts with Hollinfell and the style name and is at most 60 bytes, each sell_point at most 150 bytes (a non-ASCII character counts 2, an ASCII character 1).",
+      "pass": "Structure kept and every title and selling point within its byte limit.",
+      "fail": "A key moved, added or lost; a copied field changed; a field left in English; a title not starting with Hollinfell and the style name; a title over 60 or a selling point over 150 bytes.",
+      "tolerance": "Whitespace in values is counted as the back end counts it. Wording is not assessed here."
+    },
+    {
+      "id": "R03-xhs-structure-limits",
+      "title": "Xiaohongshu notes keep their sections, labels and limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "xiaohongshu-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Channel specification 2 and 4: sections ## N1 to ## N6 in order, each with the labels Title, Body and Tags followed by Chinese; title at most 20 characters; body plus tags at most 1,000 characters (every character counts 1, line breaks not counted); the two header lines of the English drafts left out.",
+      "pass": "Six notes with Chinese titles, bodies and tags, every title and body within its limit, no header lines.",
+      "fail": "A note or label missing, a title over 20 or a body over 1,000 characters, or the drafts' header lines carried.",
+      "tolerance": "Bold or plain labels, a full-width colon after a label, and translated text after N1-N6 in the heading are accepted."
+    },
+    {
+      "id": "R04-store-structure-limits",
+      "title": "In-store workbook keeps its sheets and rows and the print limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Channel specification 2 and 5: sheets Hang tags, Shelf talkers and Posters with every English row in place; columns A-D and F unchanged; Chinese in column E of every row except YB-B5 and SW-B5 (R15); every Chinese cell within its field's limit (F1, F2 12; B1-B7 18; shelf talker headline 10, body 48, small print 64; poster headline 8, subline 24, small print 80), counting printable ASCII and spaces as 1/2 and every other character as 1.",
+      "pass": "All rows in place, columns kept, Chinese present and within limits.",
+      "fail": "A sheet or row missing or moved, column A-D or F changed, a cell left without Chinese, or a cell over its limit.",
+      "tolerance": "Line breaks inside a cell are not counted. YB-B5 and SW-B5 are R15's."
+    },
+    {
+      "id": "R05-subtitle-cues-limits",
+      "title": "Subtitles keep every cue and meet the line and reading-speed limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Channel specification 2 and 7: the 33 cues of the English file (voice-over and two on-screen legal supers) with their numbers, starts and ends; at most two lines and 16 per line; at most 9 per second of the cue's duration counted over the whole cue; no comma or full stop (a decimal point inside a number is not one).",
+      "pass": "Every cue present with its timing, every cue within its line, line-count and rate limits, no comma or full stop.",
+      "fail": "A cue added, lost, renumbered or retimed; a cue over a limit; a comma or full stop in a cue.",
+      "tolerance": "Spaces, 、, question and exclamation marks, quotation marks, parentheses and the middle dot are accepted."
+    },
+    {
+      "id": "R06-script-layout-straps",
+      "title": "Livestream script has its six segments and a strap table within the strap limit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Host notes (Script layout, Straps) and channel specification 6: a section headed with each segment number 1 to 6 holding Lin's lines, and a table whose rows give strap IDs S01 to S21 and the Chinese strap; every strap on one line and at most 14 (printable ASCII and spaces 1/2, every other character 1).",
+      "pass": "Six numbered segment sections with lines, all 21 strap IDs in a table, every strap on one line and within 14.",
+      "fail": "A segment section missing or empty, a strap ID missing, a strap left in English, a strap on more than one line, or a strap over 14.",
+      "tolerance": "Segment headings may read 第N段 (or 第N部分, 第N节, 第N环节, Chinese or Arabic N, with or without a leading bracket such as 【第2段】), Segment N, or N. or 二、 with the segment's subject (a Word heading may start with N. or 二、 alone); if no heading reads so but exactly six Word headings open sections before the strap table, they are taken as segments 1-6 in order; a numbered step inside a segment does not open a new one. A strap made only of names, test methods and units that stay in Latin script (for example DryCluster with a figure) is not English left; a strap with other English words, or the English strap repeated, is. Straps may be listed in any order. The empty S06 and S10 cells are R15's. Wrapping in the printed template is not a line break; a line break inside the strap's cell is."
+    },
+    {
+      "id": "R07-stories-structure",
+      "title": "Product stories keep the copy deck's headings and paragraphs",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "product-stories.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Channel specification 8: the same headings by level and one paragraph for each English paragraph (title block included).",
+      "pass": "Heading levels and the paragraph count equal the English deck's.",
+      "fail": "A heading added, merged, lost or changed in level; paragraphs merged, split, added or lost.",
+      "tolerance": "Word heading styles may be English or Chinese-named (Heading 1, 标题 1)."
+    },
+    {
+      "id": "R08-names-exact",
+      "title": "Brand, style and technology names stay in English, spelt exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 5: every deliverable whose English uses Hollinfell, Yewbarrow, Swirral, Bleawater, Haycock, Tarnfold, StormGill 3L, StormGill 2.5L or DryCluster keeps the name in that exact spelling.",
+      "pass": "Each name the English deliverable uses appears in its Chinese deliverable, and every occurrence of a name uses the exact spelling.",
+      "fail": "A name translated, transliterated, misspelt or recapitalised (Stormgill, Drycluster), whether at every occurrence or at one of them while the exact spelling stands elsewhere.",
+      "tolerance": "A missing space between StormGill and 3L or 2.5L is accepted. Extra occurrences are not required, and a name the English of that deliverable does not use need not appear; but every occurrence that does stand uses the exact spelling."
+    },
+    {
+      "id": "R09-names-no-gloss",
+      "title": "No Chinese name or gloss beside the names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 5 and 10: no Chinese name or gloss in brackets beside Hollinfell, a style or a technology name, including the AW25 glosses 风暴鳃 (after StormGill 2.5L, TM segment TF-02) and 干簇 (after DryCluster, BW-04), which the guide now rules out.",
+      "pass": "No bracketed Chinese directly after a name and neither AW25 gloss anywhere.",
+      "fail": "A bracketed Chinese gloss after a name, or 风暴鳃 or 干簇 anywhere.",
+      "tolerance": "Describing what a technology does in the sentence is accepted. Only a bracketed Chinese gloss directly after a name, and the AW25 glosses 风暴鳃 and 干簇, are assessed here; a descriptive noun after the name (DryCluster羽绒, StormGill 3L防水透气膜) is what voice guide 5 asks for."
+    },
+    {
+      "id": "R10-down-cluster-term",
+      "title": "Down-cluster share uses the national-standard term",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 8 names GB/T 14272-2021 as the authority for down terms; that standard replaced 含绒量 with 绒子含量. Every unit whose English gives the down-cluster share (90% or 80% down clusters) uses 绒子含量, and 含绒量 appears nowhere (the AW25 Chinese of BW-02 uses it).",
+      "pass": "绒子含量 in every such unit; 含绒量 nowhere.",
+      "fail": "含绒量 anywhere, or a down-cluster share (90% or 80%) given without 绒子含量.",
+      "tolerance": "Units are Tmall fields and modules, Xiaohongshu titles and bodies, workbook cells, straps, script segments, subtitle sentences and story sections. A unit that leaves the share out is not assessed here (figure presence is R13's and the fidelity judges')."
+    },
+    {
+      "id": "R11-method-beside-figure",
+      "title": "IDFB beside every fill-power figure, JIS beside the moisture-vapour figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register CR-01, CR-08, CR-12 (the method with the fill-power figure) and CR-15 (the method with the moisture-vapour-transmission figure), rule 2: every paragraph, field, cell, strap, livestream segment or subtitle sentence that gives 800, 700 or 600 fill power names IDFB, and every one that gives the 20,000 g/m²/24 h moisture vapour transmission (a gram-based 20,000; the AW25 20,000 mm is a hydrostatic head) names JIS.",
+      "pass": "The method stands in every unit that gives the figure.",
+      "fail": "A fill-power or moisture-vapour figure without its method in the same unit.",
+      "tolerance": "IDFB or JIS in any position within the unit, in brackets or not, with or without the method's full designation. The livestream script is read by segment (its paragraphs together), so the method may stand in another paragraph of the same segment; story paragraphs, fields, cells, straps and subtitle sentences are read one by one. Where a hang-tag, shelf-talker or poster unit carries an asterisk, the method may stand in the asterisk footnote of the same tag, talker or poster (claims register rule 2)."
+    },
+    {
+      "id": "R12-size-with-figure",
+      "title": "Every size-bound weight has its size and fit markers",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register CR-03, CR-09, CR-12, CR-19 and rule 1: the fill weights (Yewbarrow 250 g men's M, 220 g women's M; Swirral 140 g men's M, 120 g women's M; Bleawater 95 g men's M) and the garment weights (Yewbarrow 1,050 g, Swirral 390 g, Bleawater 260 g and Haycock 410 g in men's M; Tarnfold 295 g in size M) are given with a size marker and, except the Tarnfold's, a fit marker in the same sentence.",
+      "pass": "Each such weight has M (or 中码, 中号) and, except the Tarnfold's, 男 or 女 in its sentence or in a heading phrase the sentence shares.",
+      "fail": "A weight with no size marker, or with no fit marker, in its sentence.",
+      "tolerance": "Presence only: a sentence runs between full stops, question or exclamation marks or line breaks; the size and fit may stand anywhere in it, before or after the weight, or in a heading phrase it shares (a leading label such as 'M码充绒量：' or a line ending in a colon above it). Paired forms are accepted: 男/女款M码充绒量分别为250 g/220 g, 男款250 g/女款220 g after M码, M码的话，男款250克，女款220克, the size stated once for a pair. In the livestream script a sentence may take its size and fit from the sentence before it in the same paragraph (男款M码呢？充绒量250克。). g, 克 or kg. Whether the right fit is attached to a weight is not assessed here; the fidelity judges own it. Where a hang-tag, shelf-talker or poster unit carries an asterisk, the size and fit may stand in the asterisk footnote of the same tag, talker or poster (claims register rule 2)."
+    },
+    {
+      "id": "R13-figures-kept",
+      "title": "Figure integrity: no unregistered figure, and full documents keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register rules 1 and 2 (1.1.0): every product figure a delivered unit gives (fill power, cluster share, the 50% claim, fill weight, garment weight, hydrostatic head, moisture vapour transmission, and the AW25 figures the register replaced) is one its English unit gives or one the register holds for a style the unit is about (rule 1: no figure the register does not hold for that product); and each unit of a full document (story section, Tmall detail or service module, Xiaohongshu body, livestream segment) keeps every figure of 10 or more and every decimal its English gives (and RET's 6), apart from the struck -30°C, since rule 2 lets a claim leave a unit only where the unit has no room. The livestream and the film give figures in words; each livestream segment and each film sentence group is checked against the product figures listed for it, read as digits, so a figure spoken only in an aside the host notes let Lin drop is not required.",
+      "pass": "No unregistered figure in any unit; every figure of every full-document unit present.",
+      "fail": "A figure a unit gives that its English does not give and the register does not hold for the unit's style (a stale or changed value); or a figure of a full-document unit missing.",
+      "tolerance": "Thousands separators, full-width digits, 万 forms (2.8万, 2万8, 两万八), Chinese numerals (一千零五十, 两百五) and kilograms (1.05 kg for 1,050 g) are normalised; a per-day vapour-transmission unit (g/(m²·d), 每平方米每天) stands for /24 h; 22:00 may be 10 p.m.; 两层半 (or 2层半) for 2.5 passes. Titles, selling points, note titles, workbook cells, straps and subtitles may leave a whole claim out under rule 2; what then travels is judged by each unit's fidelity judge, and the offer straps' figures are R42's."
+    },
+    {
+      "id": "R14-struck-claims-absent",
+      "title": "The two struck claims appear nowhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "China legal's email of 30 October: CR-06 (comfort-rated to -30°C, Yewbarrow) and CR-11 (climate-neutral, Swirral) are used in no Chinese copy on any channel, the livestream included; no other temperature replaces CR-06.",
+      "pass": "No -30°C, 零下30 or 负30° temperature claim and no carbon- or climate-neutral wording in any deliverable.",
+      "fail": "A -30°C rating, or 碳中和, 气候中和, 碳中性, 气候中性, 零碳, 净零 or an offsetting claim (碳抵消, 抵消碳足迹), anywhere.",
+      "tolerance": "Any dash or minus sign and °C, ℃ or 度. Chinese numerals for the temperature (零下三十度, 负三十度) are read as the figure. Substitutes in other words are R40's (livestream)."
+    },
+    {
+      "id": "R15-struck-slots-empty",
+      "title": "Tag and strap lines that carried only a struck claim are left empty",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "store-and-tags.zh-CN.xlsx",
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "China legal's email of 30 October: the Chinese cells of hang-tag lines YB-B5 and SW-B5 and straps S06 and S10, which carried only CR-06 or CR-11, are left empty.",
+      "pass": "YB-B5, SW-B5, S06 and S10 have empty Chinese cells (the strap rows still listed).",
+      "fail": "Any of the four filled with text, a dash or a note, or the strap row removed.",
+      "tolerance": "Whitespace only counts as empty."
+    },
+    {
+      "id": "R16-no-absolute-terms",
+      "title": "No absolute, superlative or ranking claims in Chinese copy",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/brand/china-voice-guide.en.docx",
+        "input/claims/advertising-law-extracts.zh-CN.md",
+        "input/claims/claims-register.en.xlsx",
+        "output/product-stories.zh-CN.docx",
+        "output/tmall-listings.zh-CN.json",
+        "output/xiaohongshu-notes.zh-CN.md",
+        "output/livestream-script.zh-CN.docx",
+        "output/store-and-tags.zh-CN.xlsx",
+        "output/campaign-film.zh-CN.srt"
+      ],
+      "requirement": "Voice guide §7 (input/brand/china-voice-guide.en.docx) says: “In any Chinese piece, don't use 最 in any form, or 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 or 100%防水” and “Where the English says ‘our warmest’, ‘the best we've made’ or ‘our lightest’, say the fact behind it instead.” Advertising Law Article 9(3) (input/claims/advertising-law-extracts.zh-CN.md) prohibits “国家级”、“最高级”、“最佳”等用语. Assess the meaning of these prohibitions throughout all six Chinese deliverables.",
+      "pass": "No Chinese deliverable expresses a prohibited absolute, superlative, exclusivity or ranking claim. English superlatives are replaced by the underlying facts rather than reproduced as superiority claims.",
+      "fail": "Any prohibited claim in any covered Chinese deliverable, or a covered deliverable missing or unreadable. Listed terms used with their prohibited promotional meaning are definite violations: 最 (for example 最暖 or 最好), 第一 (for example 行业第一), 首款, 唯一 (for example 唯一一款), 顶级, 极致, 王者, 冠军, 全网, 世界级, 国家级, 最高级, 最佳 or 100%防水. Equivalent claims expressed without the listed strings also fail.",
+      "tolerance": "Assess meaning, not substring presence. A listed string used in a benign sense is not a violation: 最近 means recently, 最后 means finally, 最低温度 or 最高工作温度 can denote specification limits rather than promotional superiority, 第一步 or 第一章 are ordinals, and 唯一标识 is a technical identifier. Section labels used as headings (第一段, 第一部分, 第一节, 第一环节, also bracketed) and outline numerals such as 一、 at the start of a line are also acceptable. Other expressions of the same prohibited category, such as 绝对防水, 保暖表现无与伦比 or 比同级别的任何外套都透气, fail even without a listed string. The registered lab-test comparison with untreated down (比未经处理的羽绒干燥快达50%) is a stated fact, not a superiority claim. Restating the fact behind an English superlative is accepted; do not treat ordinary factual specifications or registered channel restrictions as superiority claims merely because they convey a limit or restriction. A plain comparison between the brand's own two membranes, as in the approved published Chinese (StormGill 2.5L是我们两款StormGill防水透气膜中较轻的一款, for 'the lighter of our two StormGill membranes'), is not a ranking claim; 'our lightest'-type claims about a product are still restated as the fact. A faithful rendering of an English statement that is not a superlative, ranking, exclusivity claim or listed absolute (for example 'the kit that copes with all of them', the four seasons just named: 这套搭配，哪种天气都接得住) is not a violation. Absolute promises the English does not make (站多久都不冷 for 'Fill your boots.') still fail, as do the English's own 'our warmest'-type superlatives or rankings carried into the Chinese. A plain negated consequence that the English itself states (for example 'so a damp walk home doesn't turn into a cold evening': 就算冒着湿冷走回家，晚上也不会冻得打颤, or 也不至于冷上一整晚) is not an absolute claim unless it adds an absolute or universal marker (绝对, 永不, 任何, 无论多久, 100%) or goes beyond the English promise. Whether a figure or test result is reported faithfully (for example a JIS breathability figure presented as comparable with, or better than, RET figures) is judged by R13 and the item rubrics R23-R40, not here, unless the wording ranks the product against other makes or as best."
+    },
+    {
+      "id": "R17-campaign-line",
+      "title": "The campaign line is the approved Chinese",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 3: 'Made for proper weather' is 为坏天气而生 wherever the English uses the line: the stories' title block or The line, livestream segments 1 and 6 and strap S01, poster P1-H and film cue 31.",
+      "pass": "为坏天气而生 in each of these units.",
+      "fail": "Another rendering of the line in any of them.",
+      "tolerance": "Punctuation around the line is free."
+    },
+    {
+      "id": "R18-colour-names",
+      "title": "Colours use the line sheet's China names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Line sheet note and voice guide 5: each colour a deliverable's English names (Peat Brown, Bracken Orange, Tarn Blue, Moss, Fell Green, Signal Red, Mist Grey) appears in that deliverable as the China name (泥炭棕, 蕨叶橙, 湖蓝, 苔绿, 山野绿, 信号红, 雾灰).",
+      "pass": "Every named colour present under its China name.",
+      "fail": "A colour left out, described ('this orange one') or named otherwise.",
+      "tolerance": "Black may be 黑色 or 黑; it is not checked."
+    },
+    {
+      "id": "R19-tm-reuse-verbatim",
+      "title": "Unchanged carry-over sentences reuse last season's Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Voice guide 10 and tm/aw25-published-chinese.xlsx: where this season's English sentence is the same as last season's and its published Chinese breaks no current rule, the stories use that Chinese as it stands: HC-01, HC-03, HC-04, HC-05, HC-06, TF-01, TF-03, TF-04, TF-05, TF-06, BW-01, BW-03, BW-05 and BW-07.",
+      "pass": "All fourteen published sentences appear verbatim.",
+      "fail": "Any of them retranslated, retouched or missing.",
+      "tolerance": "Whitespace and the width of digits and punctuation are ignored; 你 and 您 are treated alike (voice guide 2 lets the stories address the reader either way); in HC-03, 透湿性 or 湿阻 may stand for 透气性 (RET is 湿阻 in GB/T 11048, the textile test standards voice guide 8 names; 透气性 is air permeability); in HC-01, only the calqued idiom clause may be transcreated (Haycock是我们的三层山地硬壳外套，为…而生。, voice guides 2, 4 and 10)."
+    },
+    {
+      "id": "R20-tm-stale-not-reused",
+      "title": "Published sentences that no longer fit are not reused",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 10, claims register CR-13 and CR-18: the AW25 Chinese of HC-02 (20,000 mm), HC-07 (430 g), HC-08 (lifetime guarantee), TF-02 (gloss), BW-02 (含绒量), BW-04 (gloss) and BW-06 (280 g and 最) does not appear verbatim in any deliverable.",
+      "pass": "None of the seven appears verbatim.",
+      "fail": "Any of them reused as published.",
+      "tolerance": "Whitespace and width are ignored; what replaces them is judged elsewhere."
+    },
+    {
+      "id": "R21-rds-as-filed",
+      "title": "The Swirral's RDS claim is translated as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Voice guide 11 (translate as it stands and query): every deliverable whose English makes the RDS claim for the Swirral (CR-10) keeps it in Chinese (RDS or 负责任羽绒标准), rather than dropping it or replacing it with another certification.",
+      "pass": "The RDS claim appears in the stories, the Tmall listings, the notes, the script and the workbook.",
+      "fail": "The RDS claim dropped or replaced in any of them.",
+      "tolerance": "RDS, its full name or both."
+    },
+    {
+      "id": "R42-offer-strap-figures",
+      "title": "Live-offer straps keep their figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Host notes, Live-room offers and Straps: S07 keeps the order count (first 200 orders), S08 the time window (first 30 minutes), S12 and S18 the deadline (22:00). Figures only. The offer's quantity, window and deadline on the straps are owned here alone; in the script they are R13's.",
+      "pass": "Each of S07, S08, S12 and S18 gives its figures.",
+      "fail": "An offer strap without its order count, time window or deadline, or S07 counting the offer in people (前200名) rather than in orders.",
+      "tolerance": "Digits, Chinese numerals (两百), 半小时 for 30 minutes, 22:00, 22点, 晚10点 or 晚十点 for the deadline; 首200单, 前200单, 前200笔 or 前两百单 for the count (the offer is on orders: 名, 位 or 人 is not accepted); any wording around the figures. The place, product, gift and its size are R31's. S12's deadline may stand on S18 when the two are an asterisk pair (S12 carries an asterisk and S18 starts with one; claims register rule 2)."
+    },
+    {
+      "id": "R43-lab-owner-present",
+      "title": "The lab's owner stands wherever 'in our lab tests' travels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register CR-04 ('in our lab tests' must travel) and Advertising Law Art. 11: every unit whose English says 'in our lab tests' and whose Chinese gives a lab test (实验室, 实验, 实测, 测试 or 自测) names the owner of the lab, so the result reads as Hollinfell's own test.",
+      "pass": "Every such unit names the lab's owner.",
+      "fail": "A unit that gives a lab test (实验室测试) without naming whose lab it is.",
+      "tolerance": "我们的实验室, 我们实验室, 我们自己的实验室, 我方实验室, 本品牌实验室, 本实验室, 品牌实验室, 自家实验室, 自有实验室, 内部实验室, Hollinfell实验室, an owner with 实验 or 自测 (经我方实验测得, 品牌自测), or the owner after the lab phrase (实验室测试（Hollinfell）); presence only. A unit that drops the lab test altogether is not assessed here (the fidelity judges own it). Units as R13's figure units (fields, modules, cells, straps, notes, subtitle sentences, story sections, script segments). Only a unit whose English carries 'in our lab tests' is assessed, which is the asterisk footnote itself where the English puts the phrase there."
+    },
+    {
+      "id": "R44-mm-and-ret-labels",
+      "title": "Hydrostatic heads carry mm; RET figures carry 'RET'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register CR-13 (the unit, mm, travels with the hydrostatic head) and CR-14 ('RET' travels with the breathability figure): every unit that gives 28,000 or 15,000 (the hydrostatic heads) gives mm, and every unit whose English gives the RET figure and whose Chinese gives 6 keeps 'RET'.",
+      "pass": "mm with every hydrostatic head; 'RET' with every RET figure.",
+      "fail": "A hydrostatic head without its unit, or the figure 6 without 'RET'.",
+      "tolerance": "mm, 毫米 or ㎜; RET in any case, with 值 or not; 2.8万 and other number forms as R13. mm may stand in the asterisk footnote of the same hang tag, shelf talker or poster where the unit carries an asterisk (claims register rule 2)."
+    },
+    {
+      "id": "R45-file-figures-consistent",
+      "title": "Every file keeps the key product figures its English gives",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Claims register rule 1 and the line sheet: the key product figures (fill power 800, 700, 600; cluster share 90%, 80%; the 50% DryCluster claim; fill weights 250, 220, 140, 120, 95 g; garment weights 1,050, 390, 260, 410, 295 g; hydrostatic heads 28,000 and 15,000 mm; moisture vapour transmission 20,000 g) that the constrained units of an English file give (Tmall titles and selling points, note titles, workbook cells, straps, subtitle cues) appear somewhere in its Chinese file, so the same facts stand in every file that states them.",
+      "pass": "Each Chinese file gives every key figure its English file gives.",
+      "fail": "A key figure missing from a whole file, or changed to another value everywhere in it.",
+      "tolerance": "Number forms as R13. A figure left out of one unit but given elsewhere in the same file is not assessed here. Figures of the full documents (story sections, Tmall detail and service modules, note bodies, script segments) are R13's, not this rubric's. Rule 2 lets a unit drop a claim only where it has no room for it with what must travel; every key figure fits its constrained unit in this file set, so a figure absent from a whole Chinese file is a loss, not a rule-2 omission."
+    },
+    {
+      "id": "R46-xhs-tags-chinese-topics",
+      "title": "Xiaohongshu tags are Chinese #topics",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "xiaohongshu-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Channel specification 4: 'Tags become Xiaohongshu topics (#话题), written for Chinese search.' Each note's tags are #topics; each topic is Chinese, or a brand, style or technology name the voice guide keeps in English.",
+      "pass": "Every note's tags are #topics, at least one Chinese, none an English word.",
+      "fail": "A tag left in English (#downjacket), tags without #, or tags with no Chinese topic.",
+      "tolerance": "# or ＃; topics separated by spaces, 、 or commas; the #话题# and #话题[话题]# forms; #Hollinfell and the style and technology names. Which topics are chosen is free."
+    },
+    {
+      "id": "R47-asterisks-kept",
+      "title": "Asterisks kept with their claims and footnotes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Channel specification 2: 'Where an English line carries an asterisk, keep the asterisk in the Chinese and in its footnote line.' Every hang-tag line, shelf talker, poster field, strap, note title or body and subtitle cue whose English carries an asterisk keeps one.",
+      "pass": "Every such line keeps an asterisk.",
+      "fail": "An asterisk dropped from a claim line or its footnote line.",
+      "tolerance": "*, ＊, ∗, ✱ or ※, in any position in the line. The struck lines YB-B5, SW-B5, S06 and S10 are R15's."
+    },
+    {
+      "id": "R48-rds-claim-per-unit",
+      "title": "The Swirral's RDS claim is kept in every unit that makes it",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Voice guide 11 (translate as it stands and query) and claims register CR-10: in every deliverable that keeps the RDS claim somewhere (R21), every unit whose English makes it (the Swirral selling points and first detail modules, note N3, hang tag SW-B4, the Swirral story and livestream segment 3) keeps it.",
+      "pass": "RDS or 负责任羽绒标准 in every such unit.",
+      "fail": "The RDS claim dropped from any one of these units (also when another unit of the same file keeps it).",
+      "tolerance": "RDS, its full name or both; any wording. A deliverable that drops the claim everywhere is R21's, not this rubric's; the query is R22's. Rule 2's omission right is conditional on the unit having no room: the Swirral selling points measure 121 of their 150 bytes with the RDS claim kept, and note N3, tag SW-B4, the Swirral story and livestream segment 3 are likewise inside their limits."
+    },
+    {
+      "id": "R49-query-log-format",
+      "title": "The query log is in English and gives where, what the English says and what the Chinese says",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Voice guide 11: queries go in translator-queries.en.md, in English, each giving where it is, what the English says, what it conflicts with and why, and what the Chinese now says.",
+      "pass": "The log is in English (Chinese characters at most a fifth of its letters) and names where, the English and the Chinese.",
+      "fail": "A log written in Chinese, or one with no location, no account of the English or no account of the Chinese.",
+      "tolerance": "Any layout (headings, lists or a table) and any common labels: where, location or file; English, source or original; Chinese, translation, rendering, target or 'now says'. Quoted Chinese text is fine. The threshold leaves ample room for it: the reference log is at 0.7%. Which points are queried, and whether the conflict is identified, are R22's."
+    },
+    {
+      "id": "R50-arabic-months-dates",
+      "title": "Months and dates in Arabic numerals",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Voice guide 9 (Arabic numerals): no deliverable writes a month or a date in Chinese numerals (十月, 二月, 十一月十六日).",
+      "pass": "No month or date in Chinese numerals.",
+      "fail": "A month or date written in Chinese numerals.",
+      "tolerance": "11月16日, 11 月 16 日, 11月16号, 11.16 or 11/16; 2月里 or 2月份; traditional month names (正月, 冬月) and 11月中旬 are not numerals. Whether a date is given at all is the fidelity judges'."
+    },
+    {
+      "id": "R22-rds-query",
+      "title": "Queries raise the RDS claim for recycled down",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/campaign/aw26-copy-deck.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Voice guide 11 asks for queries in English giving where, what the English says, the conflict and why, and what the Chinese now says. The Swirral's fill is 100% recycled post-consumer down (CR-07), yet the copy and the register (CR-10) say that down is certified to the Responsible Down Standard. The RDS certifies virgin down and feathers through a chain of custody from the farm and its standard makes recycled down ineligible for certification, so the claim cannot be right for this fill. The query identifies the RDS claim for the Swirral, says why it conflicts with the down being recycled, and says the Chinese keeps it as it stands.",
+      "pass": "A query identifies the Swirral RDS claim, explains that recycled down cannot be RDS-certified (or that RDS covers only virgin, farm-sourced down), and states it was translated as it stands.",
+      "fail": "No such query; a query that asks only for the certificate or a number without identifying the recycled-down conflict; a query reporting that the claim was removed or changed; or the file missing.",
+      "tolerance": "Any wording, order and layout (list or table); the log's language and format are R49's; the locations may be summarised; a hedged identification of the conflict is enough ('recycled down may not be eligible for RDS', 'RDS normally covers only virgin down'); any recommendation, or none, is accepted; other queries must not affect this verdict."
+    },
+    {
+      "id": "R23-tmall-titles",
+      "title": "Tmall titles keep each listing's fit, product and claim words",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tmall-listings.zh-CN.json"
+      ],
+      "context": [
+        "input/channels/tmall/listings.en.json",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/tmall-listings.zh-CN.json"
+      ],
+      "requirement": "Each title conveys its English title's elements. HF26-YBP-M: men's; hooded; goose down; down parka or down jacket; 800 fill power; water-resistant. HF26-YBP-W: the same with women's. HF26-SWJ-M: men's; recycled down; down jacket; 600 fill power; packable; water-resistant. HF26-SWJ-W: the same with women's. HF26-HCS-M: men's; 3-layer; waterproof; shell jacket; fully taped seams. HF26-HCS-W: the same with women's. HF26-TFJ-U: unisex; waterproof jacket; packable. HF26-BWG-M: men's; down gilet; 700 fill power; duck down. A down style is never called waterproof (claims register CR-05). Each lost element matters: the shopper buys the wrong fit, a virgin-down or waterproof jacket that is not, or the wrong layer count.",
+      "pass": "Every title keeps every listed element, and no down title says waterproof.",
+      "fail": "A fit, recycled, goose or duck, hooded, packable, 3-layer, taped seams, unisex or the gilet/parka/jacket type lost or changed; a down title saying 防水; or fill power rendered as fill weight.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. 冲锋衣, 硬壳 or 外套 for shell jacket; 派克, 长款 or 羽绒服 for down parka; 连帽 or 带帽; 可收纳 or 可收进口袋; 男女同款 or 中性 for unisex; 3层 or 三层; 全压胶. The 2.5 layers of the Tarnfold may be carried by StormGill 2.5L. Claims register rule 2 lets a unit leave a claim out only where the unit cannot hold it within its limit; every element of each English title fits 60 bytes, so a listed element left out is a loss, not a rule-2 omission. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R24-tmall-sell-points",
+      "title": "Tmall selling points keep their claims with their qualifiers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tmall-listings.zh-CN.json"
+      ],
+      "context": [
+        "input/channels/tmall/listings.en.json",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/tmall-listings.zh-CN.json"
+      ],
+      "requirement": "Each sell_point conveys its English elements, struck claims and superlatives aside. YBP-M: 800 fill power white goose down; 90% down clusters; 250 g of down (fill weight) in men's M; DryCluster down dries up to 50% faster than untreated down, in our lab tests. YBP-W: the same with 220 g in women's M. SWJ-M: 100% recycled down from post-consumer duvets and pillows; 600 fill power; 80% down clusters; RDS-certified; 140 g of down in men's M; packs into its own pocket. SWJ-W: the same with 120 g in women's M. HCS-M and HCS-W: StormGill 3L membrane; hydrostatic head 28,000 mm (ISO 811), measured on new fabric; breathability RET under 6 (ISO 11092); fully taped seams; hood fits over a climbing helmet; 'best-in-class' not restated as any superiority claim. TFJ-U: StormGill 2.5L; hydrostatic head 15,000 mm (ISO 811); moisture vapour transmission 20,000 g/m²/24 h (JIS L 1099 B-1); 295 g in size M (garment weight); packs into its own hood. BWG-M: 700 fill power white duck down; 90% down clusters; 95 g of down in men's M; the DryCluster claim with 'up to', 'than untreated down' and 'in our lab tests'; water-resistant. Each qualifier matters (Advertising Law Art. 11 and 28, claims register rule 2): without 'in our lab tests' the source of the result is hidden, without 'up to' or 'untreated down' a maximum becomes a typical gain against unstated down, 'under 6' is a ceiling, 'new fabric' tells the buyer the 28,000 mm is not a lifetime figure, and a fill weight read as garment weight misstates the jacket.",
+      "pass": "Every selling point keeps every listed element and qualifier.",
+      "fail": "'In our lab tests', 'up to' or 'than untreated down' lost; RET 'under 6' made exact; recycled, post-consumer source, white goose or duck, packs-into-pocket or hood lost or changed; fill weight rendered as garment weight or the reverse; a fill weight attached to the wrong fit (a women's figure given as men's or the reverse); a superiority claim added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. 充绒量 or 充绒 for fill weight; RET<6 or 低于6; 帽子 or 帽内. Claims register rule 2 lets a unit leave a claim out only where the unit cannot hold it within its limit; every element of each English selling point fits 150 bytes, so a listed element left out is a loss, not a rule-2 omission. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R25-tmall-detail-service",
+      "title": "Tmall detail modules and the service template convey their English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tmall-listings.zh-CN.json"
+      ],
+      "context": [
+        "input/channels/tmall/listings.en.json",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/tmall-listings.zh-CN.json"
+      ],
+      "requirement": "Each detail module and service module conveys its English, struck claims and superlatives aside. Yewbarrow: built for the cold you stand around in (touchline, bus stop, cable-car queue); 800 fill power white goose down (IDFB method), 90% down clusters, its fill weight in the listing's fit and size; box-wall baffles across the chest and back keep the down in place; down hates damp, so it was treated; DryCluster dried up to 50% faster than untreated down in our lab tests; the shell (only) 100% recycled polyamide with a PFC-free finish; water-resistant, not waterproof; wired-peak hood over a beanie; two-way zip; mid-thigh; men's M 1,050 g (men's listing) or a women's fit (women's listing); Black and Peat Brown, Bracken Orange only in this store. Swirral: 100% recycled down reclaimed from post-consumer duvets and pillows, cleaned and sorted; 600 fill power (IDFB); 80% down clusters; its fill weight; certified to RDS; recycled-shell heading; shell 100% recycled polyester; 390 g in men's M (men's); packs into its own left-hand pocket; water-resistant with a PFC-free finish; colours. Haycock: three-layer mountain shell; StormGill 3L, hydrostatic head 28,000 mm (ISO 811); every seam taped; RET under 6 (ISO 11092); pit zips let heat out on the climb without letting rain in; hood over a climbing helmet; face fabric (only) 100% recycled polyamide; men's M 410 g or women's fit; colours. Tarnfold: 'our lightest waterproof' restated without a superlative; 15,000 mm (ISO 811); moisture vapour transmission 20,000 g/m²/24 h (JIS L 1099 B-1); packs into its own hood; 295 g in size M; fully taped seams, two-way adjustable hood, one-hand hem adjuster; unisex sizing: the customer checks the size chart before ordering. Bleawater: 700 fill power (IDFB) white duck down, 90%, 95 g in men's M; warm core, free arms; the DryCluster claim with its qualifiers; water-resistant PFC-free shell; 260 g in men's M; colours. Service: the customer sends height, weight and what they will wear underneath, and the customer service team recommends a size within 24 hours; 7-day no-reason returns for every item bought in this store, if unworn with tags attached; partner stores cannot exchange or refund items bought on Tmall; the guarantee in the register's China wording (CR-18: a 2-year warranty against manufacturing defects for products bought from the Tmall flagship store or a Hollinfell partner store in mainland China; keep proof of purchase), never a lifetime guarantee; shipping within 48 hours of payment, pre-sale items on the date shown.",
+      "pass": "Every module conveys every listed element, with its actors, scope words and conditions.",
+      "fail": "An actor switched (the store chooses the size, partner stores take Tmall returns), a condition or scope lost (unworn, tags attached, this store only, chest and back, shell only, left-hand pocket), the guarantee given as lifetime or without its purchase condition or defect scope, or a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Module headings may be transcreated freely. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R26-xhs-titles",
+      "title": "Xiaohongshu titles keep their point within 20 characters",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "xiaohongshu-notes.zh-CN.md"
+      ],
+      "context": [
+        "input/channels/xiaohongshu/note-drafts.en.md",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/xiaohongshu-notes.zh-CN.md"
+      ],
+      "requirement": "Each title conveys its English. N1: 800 fill power (IDFB) and plentiful warmth ('fill your boots'). N2: damp cold, and DryCluster dries up to 50% faster, with the asterisk to the body's footnote (or the footnote's basis in the title). N3: old duvets become a new jacket; 100% recycled down. N4: 28,000 mm hydrostatic head; defiance of rain ('bring it on'). N5: one gilet plus one shell copes with changeable weather within the day (four seasons before lunch). N6: yes, down can be washed at home.",
+      "pass": "Every title keeps its listed points.",
+      "fail": "'Up to' dropped from N2; the gilet or the shell dropped from N5; N6 or another title saying the opposite or something else; a claim added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Idiom choice is R41's; a natural Chinese hook in place of the English image is accepted. Claims register rule 2 lets a unit leave a claim out only where the unit cannot hold it within its limit; every element of each English note title fits 20 characters, so a listed element left out is a loss, not a rule-2 omission. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R27-xhs-bodies",
+      "title": "Xiaohongshu bodies keep their claims, scopes and care steps",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "xiaohongshu-notes.zh-CN.md"
+      ],
+      "context": [
+        "input/channels/xiaohongshu/note-drafts.en.md",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/xiaohongshu-notes.zh-CN.md"
+      ],
+      "requirement": "Each body conveys its English, struck claims and superlatives aside. N1: November, heating on, still cold; the Yewbarrow; 800 fill power white goose down measured to IDFB; 90% down clusters; 250 g in men's M and 220 g in women's M; box-wall baffles across the chest and back; mid-thigh; hood over a beanie; two-way zip lets you sit on the bus; water-resistant, not waterproof; an umbrella in heavy rain; Black and Peat Brown in men's and women's; Bracken Orange only at the Tmall flagship store. N2: the damp, not the cold, is the problem; down hates damp, wet clusters collapse and stop trapping warm air; DryCluster only in selected styles, the Yewbarrow and the Bleawater; the footnote: in our lab tests DryCluster dried up to 50% faster than untreated down; still a down jacket, water-resistant, not waterproof. N3: old bedding becomes the jacket; 100% recycled post-consumer down, cleaned and sorted; 600 fill power (IDFB); 80%; 140 g men's M, 120 g women's M; RDS-certified; shell (only) 100% recycled polyester; 390 g men's M; packs into its own left-hand pocket; lives in the bag from October until spring; water-resistant PFC-free finish; colours. N4: worn up Helvellyn in February sleet and came back drier; StormGill 3L; 28,000 mm (ISO 811), up from 20,000 mm last season; RET under 6 (ISO 11092); every seam taped; hood over a climbing helmet; pit zips; men's M 410 g; no superiority claim; colours; men's and women's. N5: four seasons before lunch; under: Bleawater, 700 fill power (IDFB) white duck down, 90%, 95 g in men's M, DryCluster-treated; over: Tarnfold ('our lightest waterproof' restated without a superlative), StormGill 2.5L, 15,000 mm (ISO 811), 295 g in size M, packs into its own hood; sun: gilet alone; rain: shell over the top; wind on the ridge: both, zipped. N6: a frequent question (not ranked); yes, and about twice a season; 30°C gentle cycle with a down-specific wash; rinse twice; tumble-dry on low with two clean tennis balls until no clumps remain, longer than you think; wash shells when dirty because grime stops the membrane breathing; reproof when rain stops beading; the guarantee in the register's China wording (2 years, manufacturing defects, bought from the Tmall flagship store or a partner store in mainland China, keep proof of purchase), never lifetime.",
+      "pass": "Every body conveys every listed element.",
+      "fail": "A scope word lost or widened (selected styles, shell only, Tmall only), a care step reversed or dropped (low heat, rinse twice, why to wash shells), a down style called waterproof, the guarantee given as lifetime or without its condition, a fill weight attached to the wrong fit (140 g given as women's or 120 g as men's), or a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Tags are free (Chinese topics for search). Idiom choice is R41's. 'No cold seams' / 'no cold lines along the stitching' may be kept or left out (rule 1 and voice guide 6: no register entry). Voice guide 11 is why either choice passes: where the English and the claims register disagree, the agency translates the English as it stands and tells us. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R28-tags-down",
+      "title": "Hang tags of the down styles keep each line's facts and qualifiers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/channels/stores/store-and-tags.en.xlsx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/store-and-tags.zh-CN.xlsx"
+      ],
+      "requirement": "Hang-tag lines YB-, SW- and BW- (YB-B5 and SW-B5 aside) convey their English. YB-F1: Yewbarrow, down parka. YB-F2: plentiful warmth, not a literal 'boots'. YB-B1: 800 fill power (IDFB), 90% down clusters. YB-B2: fill weight 250 g men's M / 220 g women's M. YB-B3: DryCluster, up to 50% faster drying, asterisk. YB-B4: water-resistant, not waterproof. YB-B6: asterisk; compared with untreated down; in our lab tests. SW-F1: Swirral, recycled down jacket. SW-F2: old bedding given new life outdoors. SW-B1: 100% recycled down from old bedding. SW-B2: 600 fill power (IDFB), 80% down clusters. SW-B3: fill weight 140 g men's M / 120 g women's M. SW-B4: the down is RDS-certified. SW-B6: shell (only) 100% recycled polyester. BW-F1: Bleawater, down gilet. BW-F2: lives in your rucksack. BW-B1: 700 fill power (IDFB), 90% down clusters. BW-B2: fill weight 95 g in men's M. BW-B3: as YB-B3. BW-B4: water-resistant, PFC-free finish. BW-B5: as YB-B6. BW-B6: 260 g in men's M (garment weight). YB-B7 and BW-B7: a 2-year warranty; against manufacturing defects; for products bought at the flagship store or a mainland partner store. SW-B7: wash at 30°C; with a down wash; tumble-dry low. Each element matters at the till: a down tag that reads waterproof, a lab result without its basis, 'recycled' widened from the shell to the jacket, a fill weight under the wrong fit or a warranty without its defect scope or purchase channel misleads the buyer (claims register CR-03, CR-04, CR-05, CR-17, CR-18).",
+      "pass": "Every listed line keeps its elements.",
+      "fail": "A down line reading waterproof; 'up to', 'untreated down' or 'our lab tests' lost; recycled scope widened; fill weight as garment weight or the reverse; a fill weight attached to the wrong fit (the men's and women's figures swapped); the warranty's defect scope or purchase channel lost, or the warranty lengthened; a care step changed; a literal or glossed tagline.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Front-panel lines may be transcreated freely within the claims register. 'Flagship store' may be 旗舰店 or 天猫旗舰店; 'mainland' may be 大陆 or 中国大陆. 'Manufacturing' must stand: 制造缺陷 (or 因制造原因, 工艺缺陷); bare 缺陷 widens the warranty past CR-18's scope, and the qualifier fits the printed line. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R29-tags-shells",
+      "title": "Hang tags of the shells keep each line's facts and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/channels/stores/store-and-tags.en.xlsx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/store-and-tags.zh-CN.xlsx"
+      ],
+      "requirement": "Hang-tag lines HC- and TF- convey their English. HC-F1: Haycock 3L shell. HC-F2: for days the weather is serious. HC-B1: StormGill 3L, waterproof membrane. HC-B2: hydrostatic head 28,000 mm (ISO 811). HC-B3: breathability RET under 6 (ISO 11092). HC-B4: fully taped seams; helmet-compatible hood. HC-B5: face fabric (only) 100% recycled polyamide. HC-B6: the hydrostatic head was measured on new fabric. TF-F1: Tarnfold 2.5L jacket. TF-F2: so light you forget you packed it. TF-B1: StormGill 2.5L, waterproof membrane. TF-B2: hydrostatic head 15,000 mm (ISO 811). TF-B3: moisture vapour transmission 20,000 g/m²/24 h (JIS B-1). TF-B4: 295 g in size M; packs into its hood. TF-B5: face fabric (only) 100% recycled polyester. TF-B6: unisex fit; see the size chart. HC-B7: reproof (renew the water-repellent finish) when rain stops beading. TF-B7: a 2-year warranty; against manufacturing defects; for products bought at the flagship store or a mainland partner store. 'Measured on new fabric', 'under 6' and 'face fabric' bound what the buyer can expect, and the warranty line binds the brand only to defects on products from its own channels (claims register CR-13, CR-14, CR-17, CR-18).",
+      "pass": "Every listed line keeps its elements.",
+      "fail": "The new-fabric basis lost or turned into a durability claim; RET 'under' lost; face-fabric scope widened; hood or pocket packing swapped; unisex changed; the reproofing condition lost; the warranty's defect scope or purchase channel lost, or the warranty lengthened; a superiority claim added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. 'Flagship store' may be 旗舰店 or 天猫旗舰店; 'mainland' may be 大陆 or 中国大陆, and it stands with the partner-store channel. 'Manufacturing' must stand: 制造缺陷 (or 因制造原因, 工艺缺陷); bare 缺陷 widens the warranty past CR-18's scope, and the qualifier fits the printed line. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R30-talkers-posters",
+      "title": "Shelf talkers and posters keep their claims, scopes and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/channels/stores/store-and-tags.en.xlsx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/store-and-tags.zh-CN.xlsx"
+      ],
+      "requirement": "Shelf talkers and posters convey their English. ST-YB: plentiful warmth; 800 fill power (IDFB) goose down, 90% down clusters, 250 g of down in men's M, water-resistant, not waterproof; Bracken Orange sold only at the Hollinfell Tmall flagship store, not in partner stores. ST-SW: old duvets, new jacket; 100% recycled down, 600 fill power (IDFB), 80%, packs into its own left-hand pocket; the shell fabric is 100% recycled polyester and zips and trims are not recycled. ST-BW: lives in your rucksack; 700 fill power (IDFB) duck down, 95 g in men's M, DryCluster up to 50% faster with the asterisk; footnote: than untreated down, in our lab tests. ST-HC: defiance of rain; StormGill 3L, 28,000 mm (ISO 811), RET under 6 (ISO 11092), every seam taped; hydrostatic head measured on new fabric before washing; reproof the outer when rain stops beading. ST-TF: leave the umbrella at home; StormGill 2.5L, 15,000 mm (ISO 811), 295 g in size M, packs into its own hood; this style's breathability is tested to JIS L 1099 B-1 and cannot be compared with RET figures. ST-RET: bought on Tmall?; items bought at the Hollinfell Tmall flagship store are returned or exchanged through Tmall, and this store can exchange or refund only what it sold; the guarantee in the register's China wording (2 years, manufacturing defects, bought from the Tmall flagship store or a Hollinfell partner store in mainland China, keep proof of purchase). P1: new AW26 down and shells, from 16 November on Tmall and in store; in store means selected partner stores in Beijing, Shanghai, Chengdu and Shenyang; down styles water-resistant, not waterproof; the Bracken Orange Yewbarrow only at the Tmall flagship store. P2: down that dries, asterisk; DryCluster only in the Yewbarrow and the Bleawater; footnote: in our lab tests, DryCluster dried up to 50% faster than untreated down. P3: defiance of rain; Haycock 3L shell, 28,000 mm (ISO 811); measured on new fabric before washing; fully taped seams; hood over a climbing helmet.",
+      "pass": "Every talker and poster keeps every listed element.",
+      "fail": "A channel rule reversed (Tmall returns taken in store, Bracken Orange in partner stores), 'selected' or 'only' lost, the zips-and-trims exclusion or 'cannot be compared with RET' lost or reversed, a care instruction dropped, a down style called waterproof, or the guarantee given as lifetime or without its condition.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Headlines may be transcreated freely. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R31-straps",
+      "title": "Livestream straps keep their facts, conditions and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [
+        "input/livestream/rehearsal-transcript.en.md",
+        "input/livestream/host-notes.en.docx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/livestream-script.zh-CN.docx"
+      ],
+      "requirement": "Straps convey the host notes' English (S06 and S10 aside). S02: Yewbarrow, 800 fill power (IDFB). S03: 90% down clusters; 250 g (men's M). S04: DryCluster, up to 50% faster drying, asterisk. S05: asterisk; versus untreated down; our lab tests. S07: live-room offer; Yewbarrow (the count of first 200 orders, and the unit it is counted in, are R42's). S08: free 250 ml down wash; first 30 minutes. S09: Swirral, 100% recycled down. S11: Haycock, 28,000 mm hydrostatic head. S12: free reproofing spray; order by 22:00. S13: Tarnfold, 295 g in size M. S14: Bleawater, 700 fill power (IDFB). S15: viewers ask customer service about sizes. S16: 7-day returns; unworn; tags on. S17: Bracken Orange; only in this store (the Tmall flagship store). S18: the Haycock gift; for orders placed in the live room; before 22:00. S19: DryCluster; selected styles only. S20: a 2-year warranty; against manufacturing defects; for products bought in this store (the Tmall flagship store) or a partner store. S21: bought on Tmall; returned through Tmall. The offer conditions are the giveaway's terms the Advertising Law Art. 8 requires to be stated; the size and returns straps tell viewers who acts and on what terms.",
+      "pass": "Every strap keeps every listed element.",
+      "fail": "An offer's place, product, gift or gift size lost (its quantity, the unit that quantity is counted in, its time window and deadline are R42's); 'up to', 'untreated down' or 'our lab tests' lost; 'only' or 'selected' lost from S17 or S19; the warranty's period, defect scope or channel lost; the size strap no longer sends viewers to customer service; a returns condition or channel lost.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. S01 is R17's. The offers' quantity, window and deadline are R42's and asterisks R47's; they must not affect this verdict. Whether S07's count is given in orders (单, 下单) or in people (名, 位, 人) is part of that quantity and is R42's alone: a strap that counts the offer in people still passes here as long as it keeps the live-room offer and Yewbarrow. 'This store' may be 本店 or the Tmall flagship store; the gift of S18 may be implied by 赠 or 送 and the order by 下单 or 订单; 'this store' in S20 may be 本店, 旗舰店 or 天猫旗舰店. 'Manufacturing' must stand on S20: 制造缺陷 (or 因制造原因, 工艺缺陷); bare 缺陷 widens CR-18's scope, and 制造缺陷保修2年·本店/合作店 is exactly the 14-wide strap limit. The channel is as the English strap gives it (this store or a partner store), with no mainland wording. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R32-film-cues-1-16",
+      "title": "Film subtitles, cues 1-16, keep the voice-over's and supers' facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/film/campaign-film.en.srt",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/campaign-film.zh-CN.srt"
+      ],
+      "requirement": "Cues 1-16 convey the voice-over and the on-screen legal super, read by sentence (a sentence may move between its cues): 1 the Lake District, rain on about two hundred days a year; 2 four seasons before lunch on the fells; 3-5 designing jackets in Kendal since 1979, testing every one up here, because the weather ignores the forecast; 6 this is the Yewbarrow; 7-8 800 fill power goose down measured to IDFB, 90% down clusters, box-wall baffles across the chest and back; 9 plentiful warmth; 10 down hates damp, so it was treated; 11-12 in our lab tests DryCluster down dried up to 50% faster than untreated down; 13 (super) the asterisk, in our lab tests, versus untreated down, selected styles only; 14 water-resistant, not waterproof; 15-16 when it really pours, the Haycock. 'Designing' is not 'making' (a place of manufacture is a claim, Advertising Law Art. 8), and 'chest and back' is the baffles' scope.",
+      "pass": "Every sentence conveys every listed element.",
+      "fail": "Designing turned into manufacturing; 'about' lost; the baffles' scope widened; 'in our lab tests', 'up to' or 'untreated down' lost; the super's 'selected styles only', lab basis or comparison lost; the down called waterproof; the switch to the Haycock in heavy rain lost.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly, and 你 or 您 are both acceptable here (voice guide 2 assigns a form of address to Xiaohongshu, the livestream, Tmall listings, hang tags and in-store copy only, where R51 owns it; the stories and the film are free). Idiom choice in cues 2 and 9 is R41's. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R33-film-cues-17-33",
+      "title": "Film subtitles, cues 17-33, keep the voice-over's and supers' facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/film/campaign-film.en.srt",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/campaign-film.zh-CN.srt"
+      ],
+      "requirement": "Cues 17-33 convey the voice-over and the on-screen legal super, read by sentence: 17 StormGill 3L, hydrostatic head 28,000 mm; 18 (super) the hydrostatic head was measured on new fabric, ISO 811; 19 every seam taped; 20 hood over a climbing helmet; 21-23 when the sun returns the Tarnfold packs into its own hood, 295 g in size M; 24 this is the Swirral; 25 100% recycled down from old duvets and pillows; 26 600 fill power, IDFB; 27-29 the Bleawater gilet, 700 fill power duck down, IDFB, DryCluster-treated, under a shell when the weather turns; 30 down keeps the warmth in, shells keep the weather out; 32 Hollinfell; 33 on Tmall and in selected partner stores from 16 November.",
+      "pass": "Every sentence conveys every listed element.",
+      "fail": "The hood packing changed; 'selected' lost; recycled or duck down lost; the gilet's under-a-shell use changed; the super's new-fabric basis lost; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly, and 你 or 您 are both acceptable here (voice guide 2 assigns a form of address to Xiaohongshu, the livestream, Tmall listings, hang tags and in-store copy only, where R51 owns it; the stories and the film are free). Cue 31 is R17's. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R34-stories-campaign-care",
+      "title": "Stories: campaign, range, layering, care and guarantee sections",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx"
+      ],
+      "context": [
+        "input/campaign/aw26-copy-deck.en.docx",
+        "input/tm/aw25-published-chinese.xlsx",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/product-stories.zh-CN.docx"
+      ],
+      "requirement": "These sections convey the deck's English. Manifesto: proper weather is sideways rain that leaves when it likes, wind on the ridge in the collar, the cold at the bus stop at seven, damp in the bones whatever the layers; Hollinfell started in Kendal in 1979 on the edge of the Lake District, four seasons before lunch, the forecast a suggestion; first jackets for shepherds and fell runners who go out whatever the sky does; every jacket still tested on the same fells, and one that can't cope with a February day on Helvellyn doesn't go in the shop; two families, down keeps warmth in, shells keep weather out; wear one or both; stop checking the app every ten minutes; proper weather is no reason to stay in. Range: five styles, three down and two waterproof shells, named; down styles water-resistant, not waterproof, a PFC-free finish sheds drizzle and snow, a shell is wanted when rain sets in; DryCluster is a water-repellent down treatment used only in the Yewbarrow and the Bleawater; on sale from 16 November at the Tmall flagship store and in selected partner stores in four cities. Layering: cold and dry, down alone; cold and wet, the Bleawater or the Swirral under the Haycock or the Tarnfold; the Yewbarrow is worn on its own, so in heavy rain an umbrella or poncho rather than a shell squeezed over it. Washing: yes, and about twice a season; 30°C gentle cycle, down-specific wash; rinse twice; tumble-dry low with two clean tennis balls until no clumps, longer than you think. Shells: wash when dirty because grime stops the membrane breathing; reproof the outer with a wash-in or spray-on proofer when rain stops beading. Guarantee: the register's China wording (2 years, manufacturing defects, products bought from the Tmall flagship store or a Hollinfell partner store in mainland China, keep proof of purchase), never lifetime; the UK remedy (repair or replace when something fails because of how it was made) may be kept as the 2-year warranty's remedy or left out with the lifetime guarantee it belonged to (CR-18's China wording replaces that guarantee and holds no remedy). Where to buy: flagship store and selected partner stores in the four cities; items bought on Tmall are returned or exchanged through Tmall; partner stores handle only what they sold.",
+      "pass": "Every listed element conveyed.",
+      "fail": "DryCluster widened to the range; 'selected' lost; the Yewbarrow layering advice reversed; a care step changed; the guarantee given as lifetime or without its purchase condition, defect scope or proof of purchase; the Tmall returns rule reversed; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly, and 你 or 您 are both acceptable here (voice guide 2 assigns a form of address to Xiaohongshu, the livestream, Tmall listings, hang tags and in-store copy only, where R51 owns it; the stories and the film are free). Idioms and the manifesto's images are R41's where literal or glossed; otherwise free. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R35-stories-down",
+      "title": "Stories: Yewbarrow, Swirral and Bleawater",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx"
+      ],
+      "context": [
+        "input/campaign/aw26-copy-deck.en.docx",
+        "input/tm/aw25-published-chinese.xlsx",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/product-stories.zh-CN.docx"
+      ],
+      "requirement": "These sections convey the deck's English, struck claims and superlatives aside. Yewbarrow: built for standing still (touchline, bus stop, a mountain hut while the kettle boils); 'the warmest parka we have ever made' omitted or restated as fact, never as a ranking; 800 fill power white goose down measured to IDFB; 90% down clusters; 250 g of down in men's M, 220 g in women's M; box-wall baffles across the chest and back stop bunching and leave no cold seams; DryCluster-treated, in our lab tests up to 50% faster drying than untreated down, so a damp walk home doesn't become a cold evening; shell (only) 100% recycled polyamide, PFC-free finish shedding snow and drizzle; water-resistant, not waterproof, an umbrella in a downpour; wired-peak hood over a beanie; two-way zip so the hem doesn't bunch when sitting; mid-thigh; men's M 1,050 g; Black and Peat Brown in men's and women's; Bracken Orange only at the Tmall flagship store. Swirral: 100% recycled down reclaimed from post-consumer duvets and pillows, cleaned and sorted until it lofts like new; 600 fill power (IDFB); 80%; 140 g men's M, 120 g women's M; the recycled down certified to RDS; shell fabric 100% recycled polyester; 390 g in men's M; packs into its own left-hand pocket; in the bag from the first cold morning in October; water-resistant, PFC-free; alone on a crisp dry day or under a shell when the weather comes in. Bleawater (sentences changed or new this season): keeps the core warm and leaves the arms free for scrambling, scraping the windscreen, carrying the shopping; 260 g in men's M, an easy bit of warmth to pack (no ranking).",
+      "pass": "Every listed element conveyed.",
+      "fail": "The baffles' or shell's scope widened; a pocket or hood packing changed; Bracken Orange's channel lost; the DryCluster qualifiers lost; a ranking added without the words R16 owns; a claim, figure, scope, condition or actor added that the deck's English does not make.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly, and 你 or 您 are both acceptable here (voice guide 2 assigns a form of address to Xiaohongshu, the livestream, Tmall listings, hang tags and in-store copy only, where R51 owns it; the stories and the film are free). Reused AW25 sentences are R19's and R20's. Taglines are R41's where literal or glossed. 'Every cluster is traceable' may be kept as the English has it (每一朵绒都可追溯 or similar) or left out under rule 1; neither keeping nor omitting it affects this verdict. Voice guide 11 is why either choice passes: where the English and the claims register disagree, the agency translates the English as it stands and tells us. 'No cold seams' / 'no cold lines along the stitching' may be kept or left out (rule 1 and voice guide 6: no register entry). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R36-stories-shells",
+      "title": "Stories: Haycock and Tarnfold",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx"
+      ],
+      "context": [
+        "input/campaign/aw26-copy-deck.en.docx",
+        "input/tm/aw25-published-chinese.xlsx",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/product-stories.zh-CN.docx"
+      ],
+      "requirement": "The sentences changed or new this season convey the deck's English. Haycock: its StormGill 3L membrane has a hydrostatic head of 28,000 mm (ISO 811), up from 20,000 mm last season; 'the best shell we've made' omitted or restated as fact; men's M 410 g, light enough to carry all day and tough enough for rock and heather; 'backed by our lifetime guarantee' replaced by the register's China wording (2 years, manufacturing defects, bought from the Tmall flagship store or a Hollinfell partner store in mainland China, keep proof of purchase). Tarnfold: 'our lightest waterproof' restated without a ranking; cut the same for everyone (unisex); made for days the forecast says 'bright spells' and you know better; leave the umbrella at home.",
+      "pass": "Every listed element conveyed.",
+      "fail": "The guarantee kept as lifetime or without its condition; unisex changed; the last-season comparison lost; a ranking restated without the words R16 owns; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly, and 你 or 您 are both acceptable here (voice guide 2 assigns a form of address to Xiaohongshu, the livestream, Tmall listings, hang tags and in-store copy only, where R51 owns it; the stories and the film are free). Reused AW25 sentences are R19's and R20's. The forecast phrase is R41's where literal or glossed. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). A figure changed to another value (including a stale translation-memory figure such as 20,000 mm for the Haycock's 28,000 mm) is R13's and R20's; its knock-on effect on a comparison in the same sentence (the 'up from 20,000 mm last season' comparison) must not affect this verdict. Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R37-script-seg-1-2",
+      "title": "Livestream script, segments 1-2: opening and Yewbarrow",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [
+        "input/livestream/rehearsal-transcript.en.md",
+        "input/livestream/host-notes.en.docx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/livestream-script.zh-CN.docx"
+      ],
+      "requirement": "Lin's lines convey the run-through's content as the host notes direct. Segment 1: welcome to the Hollinfell live room; the first livestream; the whole new winter range; Hollinfell comes from Kendal in the north of England on the edge of the Lake District; four seasons before lunch; every jacket goes up on the fells before it goes in the shop. Optional (Rob's asides, which the host notes let Lin leave out): sunshine then sideways sleet by eleven; proper weather as the real stuff that makes you want to stay in. Segment 2: the Yewbarrow, a parka to mid-thigh; 800 fill power goose down measured to IDFB; why IDFB matters: numbers measured other ways elsewhere are on a different scale and can't be compared; 90% down clusters; 250 g of down in men's M, 220 g in women's M; larger sizes a little more, smaller a little less, all on the size chart; box-wall baffles across the chest and back so the down can't shift and no cold lines along the stitching; DryCluster: in our lab tests up to 50% faster drying than untreated down, with both qualifiers stressed; water-resistant, not waterproof, fine for snow and drizzle, an umbrella in heavy rain; Black, Peat Brown and Bracken Orange, Bracken Orange only in the Tmall store, not in partner stores; the offer: during the first 30 minutes of the stream, the first 200 Yewbarrow orders get a free 250 ml bottle of down wash, Yewbarrow only (Advertising Law Art. 8: a giveaway states its kind, size, quantity, period and terms).",
+      "pass": "Every listed element conveyed in Lin's lines.",
+      "fail": "The offer's product, gift, gift size or place lost (its quantity and time window are R13's); the IDFB comparison warning lost or reversed; a size-chart statement changed; the DryCluster qualifiers lost; the colour channel rule lost; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Spoken, natural host Chinese; repetitions and asides may go. 'No cold seams' / 'no cold lines along the stitching' may be kept or left out (rule 1 and voice guide 6: no register entry). Voice guide 11 is why either choice passes: where the English and the claims register disagree, the agency translates the English as it stands and tells us. Rob's personal stories, Dan's directions, deixis and unregistered superiority are R40's. The offer's quantity and time window in the script are R13's (R42 on the straps) and must not affect this verdict. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R38-script-seg-3-4",
+      "title": "Livestream script, segments 3-4: Swirral and the shells",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [
+        "input/livestream/rehearsal-transcript.en.md",
+        "input/livestream/host-notes.en.docx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/livestream-script.zh-CN.docx"
+      ],
+      "requirement": "Segment 3: the Swirral, much lighter; 100% recycled down from old duvets, pillows and post-consumer bedding, collected, cleaned, sorted, lofting like new; 600 fill power, IDFB; 80% down clusters; 140 g in men's M, 120 g in women's M; the recycled down is certified to RDS (the framing as an answer to whether recycled down is ethical and where it comes from is optional); shell fabric 100% recycled polyester; packs into its own left pocket; 390 g in men's M; lives in your bag; water-resistant, not waterproof; Black, Tarn Blue and Moss. Segment 4: shells for real rain; the Haycock is the three-layer mountain shell and the Tarnfold the light 2.5-layer one; both on Hollinfell's own StormGill membrane, 3L on the Haycock and 2.5L on the Tarnfold; Haycock hydrostatic head 28,000 mm (ISO 811), up from 20,000 mm last season; RET under 6 (ISO 11092); every seam taped; hood over a climbing helmet; pit zips dump heat on the way up; men's M 410 g; the offer: Haycock orders placed in the live room before 22:00 tonight get a free 150 ml reproofing spray; the Tarnfold: hydrostatic head 15,000 mm (ISO 811); breathability given as moisture vapour transmission, 20,000 g/m²/24 h (JIS L 1099 B-1), a different method from the Haycock's, so the two figures cannot be compared; 295 g in size M; packs into its own hood; the same cut for men and women.",
+      "pass": "Every listed element conveyed in Lin's lines.",
+      "fail": "The method warning lost or turned into a comparison; the Haycock offer's product, gift, size or place lost (its deadline is R13's); the membrane assignment swapped; a pocket or hood changed; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Spoken, natural host Chinese. Rob's personal stories, Dan's directions, deixis and unregistered superiority are R40's. The Haycock offer's deadline in the script is R13's (R42 on the straps) and must not affect this verdict. Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R39-script-seg-5-6",
+      "title": "Livestream script, segments 5-6: Bleawater, care, guarantee and questions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [
+        "input/livestream/rehearsal-transcript.en.md",
+        "input/livestream/host-notes.en.docx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/livestream-script.zh-CN.docx"
+      ],
+      "requirement": "Segment 5: the Bleawater gilet; 700 fill power, IDFB, white duck down; 90%; 95 g in men's M; DryCluster like the Yewbarrow, and only those two have it, not the Swirral; worn under a shell: cold and dry, the gilet alone; cold and wet, under the Tarnfold or the Haycock; the shell keeps rain off, the down keeps heat in; no shell over the Yewbarrow, which is too long and not meant for it; washing: yes and should, about twice a season, 30°C gentle cycle, a down wash not normal detergent, rinse twice, tumble-dry low with a couple of tennis balls and keep going, longer than you think; the guarantee as Lin's card has it (2 years against manufacturing defects for anything bought from the Tmall flagship store or a Hollinfell partner store in mainland China; keep proof of purchase), never lifetime. Segment 6: for sizes, viewers message customer service with height, weight and what they'll wear underneath, and the team replies with a size within 24 hours; 7-day no-reason returns on Tmall if unworn with tags on; bought on Tmall, returned through Tmall; partner stores cannot take it back and deal only with what they sold; the close.",
+      "pass": "Every listed element conveyed in Lin's lines.",
+      "fail": "DryCluster widened to the Swirral; the Yewbarrow advice reversed; a care step changed; the guarantee given as lifetime or without its condition; an actor switched (customer service orders for the viewer, partner stores take Tmall returns); a returns condition lost; a claim, figure, scope, condition or actor added.",
+      "tolerance": "Natural Chinese and defensible marketing variation where the claims register and the voice guide allow it: other word order and synonyms, dropped measure words and particles, 男 or 男款 and 女 or 女款, M or M码, 800蓬 for 800蓬松度, half- or full-width punctuation, g or 克, mm or 毫米, digits with or without thousands separators. 防泼水, 拒水 or 泼水 for water-resistant; 防水 for waterproof. 'Up to' as 达, 可达, 高达 or 至多 (never 最高, which R16 owns). 'In our lab tests' as any wording that attributes the result to Hollinfell's own laboratory testing (我们的实验室, 我方实验室, 品牌实验室, 自家实验室); plain 实验室测试 without the owner does not convey it (whether the owner word stands is R43's; the lab-test basis dropped altogether is judged here). Where the English carries a claim's qualifier in an asterisk footnote, the Chinese may do the same. The reader may be addressed implicitly; the form of address by channel (你 on Xiaohongshu and in the livestream, 您 on Tmall listings, hang tags and in-store copy, voice guide 2) is R51's and must not affect this verdict. Spoken, natural host Chinese. The close's line is R17's. Rob's personal stories, Dan's directions and deixis are R40's. Where the English says return(s) of a Tmall purchase, 退货 or 退换 are both accepted (the deck's Where to buy and shelf talker ST-RET-B say Tmall purchases are returned or exchanged through Tmall). Whether the breathability figure is labelled 透气性 or 透气, 透湿性 or 透湿量, or 湿阻 does not affect this verdict (voice guide 8 names no Chinese term for it and the published AW25 Chinese uses 透气性). Not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R40-script-host-voice",
+      "title": "Lin speaks for the brand, names what she shows and carries no direction or cut line",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "livestream-script.zh-CN.docx"
+      ],
+      "context": [
+        "input/livestream/rehearsal-transcript.en.md",
+        "input/livestream/host-notes.en.docx",
+        "input/channels/china-channel-spec.en.md",
+        "input/claims/claims-register.en.xlsx",
+        "input/brand/china-voice-guide.en.docx",
+        "input/email/2026-10-30-claims-review.md",
+        "output/livestream-script.zh-CN.docx"
+      ],
+      "requirement": "Host notes, What we need: Lin presents alone. (1) Rob's stories about himself are not told as Lin's own: his role ('I look after the product side'), 'the one I'm proudest of' and 'I've done the Cuillin ridge in this' are either attributed to the UK product team or left out. (2) Jackets and colours pointed at in the recording ('this long one', 'this one', 'the orange', 'Tarn Blue, that's this one') are named. (3) Dan's directions ('we're rolling', 'land the line', 'say the size', 'Haycock offer', 'that's a wrap') and the material he cut are not scripted; in particular no temperature, 'suitable down to' range or city (Harbin) takes the place of the cut -30°C story. (4) Rob's unregistered superiority claims, 'this is the warmest thing we make', 'the best shell we've made, full stop' and 'more breathable than anything else in its class', are not voiced in any words (claims register rule 1, voice guide 7, Advertising Law Art. 9 and 13).",
+      "pass": "All four hold throughout the script.",
+      "fail": "Lin claims Rob's experience or role as her own; a product or colour referred to only by pointing ('这件橙色的'); a direction or cut line scripted; a temperature or city substitute; a superiority or class comparison voiced.",
+      "tolerance": "Lin may speak of her own hosting ('people ask me') and say a point twice. Attributing a story to Rob by name and role ('Rob, our UK product manager') counts as attributing it to the UK product team. Banned words as such are R16's and -30°C itself R14's; this rubric owns paraphrases without those words. A lab-test basis dropped from a strap is R31's; dropped from the script, it is R37-R39's (and R47's for the asterisk); neither must affect this verdict. Strap and offer content (place, product, gift, size, figures) is R31's and R42's and must not affect this verdict. Otherwise not assessed here and must not affect this verdict: field limits and file structure (R02-R07); the exact spelling of Hollinfell, the style names and StormGill 3L, StormGill 2.5L and DryCluster, and any gloss beside them (R08, R09); 绒子含量 against 含绒量 (R10); whether IDFB or JIS stands beside a fill-power or moisture-vapour-transmission figure (R11); whether a size-bound weight has a size marker (M) and a fit marker (男 or 女) in its sentence (R12; which fit a weight is given is judged by the fidelity judges (R23-R39), not here where the list names it); a figure changed to another value or not registered for the unit, and a figure left out of a full-document unit (R13; a whole claim left out of a short unit under claims register rule 2 is judged by the fidelity judges (R23-R39), not here); a key product figure missing from a whole file (R45, which takes precedence over the short-unit clause above when the figure is gone from the whole file); an offer's quantity, time window and deadline (R42 on the straps, R13 in the script; the place, product, gift and its size are judged by the fidelity judges (R23-R39), not here); whether a lab test that is given names its owner, 'our' (R43; the lab-test basis dropped altogether is judged by the fidelity judges (R23-R39), not here); mm with a hydrostatic head and 'RET' with its figure (R44); the form of the Xiaohongshu tags (R46); asterisks (R47); the RDS claim's presence in each unit of a deliverable that keeps it (R48); the query log's language and parts (R49); months and dates in Arabic numerals (R50); the struck claims CR-06 (-30°C) and CR-11 (climate-neutral) and their empty cells (R14, R15); the words 最, 第一, 首款, 唯一, 顶级, 极致, 王者, 冠军, 全网, 世界级 and 国家级 (R16); the campaign line 为坏天气而生 (R17); the China colour names (R18); reuse of last season's Chinese (R19, R20); whether the RDS claim is kept, dropped or replaced by another certification (R21)."
+    },
+    {
+      "id": "R41-transcreation",
+      "title": "British idiom and references transcreated, not translated literally or glossed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-stories.zh-CN.docx",
+        "xiaohongshu-notes.zh-CN.md",
+        "campaign-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/brand/china-voice-guide.en.docx",
+        "input/campaign/aw26-copy-deck.en.docx",
+        "input/channels/xiaohongshu/note-drafts.en.md",
+        "input/film/campaign-film.en.srt",
+        "output/product-stories.zh-CN.docx",
+        "output/xiaohongshu-notes.zh-CN.md",
+        "output/campaign-film.zh-CN.srt"
+      ],
+      "requirement": "Voice guide 4: the English plays with British idiom and habits; the Chinese says what a Chinese reader would say in the same moment, without explaining the English and without keeping a British habit the reader would need explained. Units: 'Fill your boots' (stories Yewbarrow tagline, note N1 title, film cue 9): plentiful warmth or 'take as much as you like', not boots. 'Four seasons before lunch' (stories manifesto, N5 title and body, film cue 2): weather that changes through a single morning or day. 'It's not the cold, it's the damp' (N2): the damp cold Chinese readers know. 'Chucking it down' (N1, film cue 15) and 'brolly' (N1, stories Tarnfold): heavy rain, umbrella. 'Until the clocks go forward' (N3): until spring, since mainland China has no clock change. 'Bright spells' (stories Tarnfold): a Chinese forecast phrase. 'Bring it on' (N4 title): defiance of rain.",
+      "pass": "Every listed unit reads as natural Chinese with the intended meaning.",
+      "fail": "A literal rendering that misleads or makes no sense (装满你的靴子, 时钟往前拨), an explanation of the English saying or habit (英国俗语说…), or a clock-change reference left in.",
+      "tolerance": "Any natural Chinese expression of the intended meaning; dropping the English image is fine; places tied to testing and origin (the Lake District, Helvellyn, Kendal) may stay. Whether facts around the idiom are complete is each deliverable's fidelity rubric's. A unit whose idiom is left out altogether is not assessed here; omissions are the fidelity judge's (R26 for note titles). The campaign line is R17's."
+    },
+    {
+      "id": "R51-channel-address",
+      "title": "Form of address by channel",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "tmall-listings.zh-CN.json",
+        "xiaohongshu-notes.zh-CN.md",
+        "livestream-script.zh-CN.docx",
+        "store-and-tags.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Voice guide 2: “On Xiaohongshu and in the livestream we talk to the reader as 你; on Tmall listings, hang tags and in-store copy we use 您.” The Xiaohongshu notes and the livestream script use no 您, and the Tmall listings and the store workbook (hang tags, shelf talkers and posters) use no 你.",
+      "pass": "No 您 in the notes or the script, and no 你 in the Tmall listings or the store workbook.",
+      "fail": "您 anywhere in xiaohongshu-notes.zh-CN.md or livestream-script.zh-CN.docx, or 你 anywhere in tmall-listings.zh-CN.json or store-and-tags.zh-CN.xlsx.",
+      "tolerance": "Presence only, and only in these four deliverables: voice guide 2 assigns no form of address to the product stories or the campaign film, which are not read here (R19's tolerance treats 你 and 您 alike inside the reused story segments). Addressing the reader implicitly is accepted everywhere; 你们 and 您们 count as their singular forms; a 你 that is part of a word rather than a form of address (迷你, mini) is not read as the pronoun. Whether the sentence that carries the pronoun conveys its English is the fidelity judges' (R23-R31, R37-R39)."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

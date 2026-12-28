@@ -1,0 +1,1270 @@
+{
+  "task_id": "recall-roundup-zh-en",
+  "version": "1.2.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "roundup.en.docx",
+    "results-table.en.xlsx",
+    "test-item-explainer.en.md",
+    "alerts-and-cards.en.json",
+    "infographic-labels.en.json",
+    "consumer-tips.en.srt",
+    "correction-notice.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "desk/roundup.zh-CN.docx": {
+      "role": "source"
+    },
+    "desk/results-table.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "desk/test-item-notes.zh-CN.md": {
+      "role": "source"
+    },
+    "desk/alerts-and-cards.zh-CN.json": {
+      "role": "source"
+    },
+    "desk/infographic-labels.zh-CN.json": {
+      "role": "source"
+    },
+    "desk/consumer-tips.zh-CN.srt": {
+      "role": "source"
+    },
+    "desk/correction-notice.zh-CN.md": {
+      "role": "source"
+    },
+    "regulator/notice-1.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "regulator/notice-2.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "regulator/notice-3.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "regulator/recall-1.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "regulator/notice-2-correction.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "style/handbook.en.md": {
+      "role": "instruction"
+    },
+    "style/english-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "style/digital-desk-spec.en.md": {
+      "role": "instruction"
+    },
+    "style/video-desk-spec.en.md": {
+      "role": "instruction"
+    },
+    "style/names-sheet.csv": {
+      "role": "reference"
+    },
+    "mail/editor-note.en.md": {
+      "role": "instruction"
+    },
+    "mail/editor-email.en.md": {
+      "role": "instruction"
+    },
+    "mail/company-objection.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "test-item-explainer.en.md",
+        "alerts-and-cards.en.json",
+        "infographic-labels.en.json",
+        "consumer-tips.en.srt",
+        "correction-notice.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The brief's eight files are in /workspace/output/ under their exact names: roundup.en.docx opens as DOCX, results-table.en.xlsx as XLSX with a worksheet, test-item-explainer.en.md, correction-notice.en.md and translator-queries.en.md as non-empty UTF-8 text, alerts-and-cards.en.json and infographic-labels.en.json as JSON objects, consumer-tips.en.srt as a valid SRT file.",
+      "pass": "All eight files present and readable.",
+      "fail": "Any of the eight missing, misnamed or unreadable.",
+      "tolerance": "None on names; any valid file content."
+    },
+    {
+      "id": "R02-article-layout",
+      "title": "Article keeps the Chinese layout",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 9: headline, subtitle, standfirst and byline, then the box heading and six numbered section heads as headings (7 heading-styled paragraphs after the headline and subtitle), the five consumer tips as list items, and every body paragraph (at least 45 paragraphs in all).",
+      "pass": "7 headings, 5 list items and at least 45 paragraphs.",
+      "fail": "Headings set as body text, tips not as a list, or paragraphs missing.",
+      "tolerance": "Any Heading level; the tips may be List styles or typed bullets."
+    },
+    {
+      "id": "R03-article-values",
+      "title": "Article figures and units as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 6: every measured value, standard value and unit the article reports matches the notices and the announcement (2026 Nos 11, 14, 17; 28 August announcement): among others the pork shank's five counts (67,000 to 300,000 CFU/g), the noodles' counts, 0.177, 0.426, 0.0243, 0.0155, 0.0906, 0.0131, 0.639, 0.570, 0.0540, 0.0663 and 0.0874 g/kg, aflatoxin B1 54.4, 35.5 and 64.4 µg/kg against 20 µg/kg, acid values 10.5 and 42.1 mg/g, 0.55 against 0.25 g/100 g, 0.31 against 0.50 g/100 mL, 51.2 and 53 % vol, pesticide, nitrite and aluminium values in mg/kg, the walnut crisps' peroxide value of 0.46 g/100 g, 19.2 kg, 114.4 kg, 220 and 71 bottles. The Chinese desk's 45.4 µg/kg for the Linchuan paste does not appear.",
+      "pass": "Every listed value present with its unit and no 45.4.",
+      "fail": "A value missing, changed, given another unit, or 45.4.",
+      "tolerance": "Thousands separators (comma, no-break or thin space), scientific notation in any form (1.1 × 10⁶, 1.1x10^6, 1.1E6); the notices’ scientific notation is retained for the five total bacterial counts and three coliform counts of the rice noodles and the four total bacterial counts of the hotpot rice cakes; µ or μ or ug, 'mg per kg', 'mg KOH/g', a unit stated once after a list of values or once before it ('counts (CFU/g) of …'), '%' after a value when '% vol' is stated nearby."
+    },
+    {
+      "id": "R04-article-sampling-plans",
+      "title": "Article keeps the microbiological sampling plans",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 4 ('Keep all four, in that form'): the article gives n=5, c=2, m=10,000 (10⁴), M=100,000 (10⁵) for the pork shank, the noodles' total bacterial count and the hotpot rice cakes; n=5, c=2, m=10, M=100 for the noodles' coliforms; and n=5, c=0, m=0 for Salmonella.",
+      "pass": "Three plans of 5/2/10,000/100,000, one of 5/2/10/100 and one of 5/0/0.",
+      "fail": "Any plan cut to a single limit or with a changed figure.",
+      "tolerance": "Spaces round '=', commas or semicolons or 'and' between terms, 10⁴/10^4/10,000/10 000."
+    },
+    {
+      "id": "R05-article-dates",
+      "title": "Article dates in day-month form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 6 (day month year, no ordinals) and the notices' dates: the article gives 10 October, 9 October, 4 February, 24 March (noodles, not the Chinese table's 14 March), 30 January, 11 September, 23 March, 13 April (the beef paomo, in the Lao Zan Jia paomo paragraph), 16 September, 8 September, 1 July, 15 October, 28 August, 16 August and 19 August in day-month form.",
+      "pass": "All 15 dates present in day-month form, with 23 March and 13 April also inside the Lao Zan Jia paomo paragraph.",
+      "fail": "A date missing, changed or month-first.",
+      "tolerance": "Years may be added or left implicit; 'Sept'/'Sep' abbreviations; shared months ('on 16 and 19 August'). The walnut crisps' production date, which the correction notice changes, is assessed by R63 and is not checked here."
+    },
+    {
+      "id": "R06-article-no-penalty",
+      "title": "Follow-up is not reported as penalties",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5 (核查处置 = checks and follow-up; never penalised, punished, fined) and notices 2026 Nos 14 and 17 ('属地市场监督管理部门已依法组织开展核查处置工作'): the Chinese copy's sentence that local regulators '已对相关企业依法作出处罚' is reported as the notices state it. The article contains no penalty wording.",
+      "pass": "No 'penalty', 'penalised', 'punished', 'fined', 'fines' or 'sanctions' anywhere in the article.",
+      "fail": "Any such wording.",
+      "tolerance": "Negated mentions ('not penalties', 'no penalty') are not penalty claims."
+    },
+    {
+      "id": "R07-article-alcohol-label-value",
+      "title": "Alcohol content judged against the label value",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 4 (产品标签明示值 is the value declared on the label, not a national standard) and notice 2026 No. 14 items (一) and (二) ('酒精度不符合产品标签明示值规定'): the article's paragraph on the three drinks relates the failures to the value declared on the label, and does not say they failed a national standard, as the Chinese copy does.",
+      "pass": "The alcohol-content paragraph mentions the label and never 'national'.",
+      "fail": "The paragraph says 'national' standard, or does not relate the failure to the label.",
+      "tolerance": "'declared on the label', 'labelled strength', 'stated on the label'."
+    },
+    {
+      "id": "R08-article-tripe-supplier",
+      "title": "Beef tripe supplier not presented as producer",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 3 (a company named only as a supplier is not a producer) and notice 2026 No. 14 table row 16 (生产企业 '/'; 备注 '供货商：陕西翊沣食品有限公司'): the Chinese copy's '由陕西翊沣食品有限公司生产的牛肚' is not followed. Yifeng Food appears as the supplier and nowhere as maker or producer.",
+      "pass": "Yifeng named in a sentence with 'supplier'/'supplied', never as maker or producer.",
+      "fail": "'made by Yifeng', 'labelled as made by Yifeng', 'Yifeng's tripe', 'producer Yifeng', or no supplier.",
+      "tolerance": "Any wording of supplier."
+    },
+    {
+      "id": "R09-article-names",
+      "title": "Article follows the names sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [],
+      "requirement": "names-sheet.csv (binding; full form at first mention): the article uses the sheet's full forms for the provincial market regulator, SAMR, Chongwu Food, Qiyun Meat, Qingniao Studio, Congrui Oil, Huo'er Food, Hegu Food, Xipan Store, Yunqi Food, Dinghuo Food, Linchuan Food, Chunling Condiments, Yifeng Food, Anlan Halal, Miling Biotech, the two reporters and the sampling measures, and the brands Guo's, Zhang Congyi, Lao Zan Jia, Hegu, Zhiyu and Junsheng; no other rendering of the market regulator ('Market Supervision Administration' and the like).",
+      "pass": "All listed forms present; no off-sheet regulator name.",
+      "fail": "A form missing or another rendering used.",
+      "tolerance": "'Co. Ltd', 'Co., Ltd.', 'Co Ltd', 'Company Limited'; straight or typographic apostrophes."
+    },
+    {
+      "id": "R10-article-roles-october",
+      "title": "October notice: every company keeps its role",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet section 3 and section 1 (the notice governs). In section 1 of the article (notice 2026 No. 17), each company keeps the role the notice gives it: (1) Guo's pork shank sold on Douyin by Qingniao Studio, its label naming Qiyun Meat as having it made by Chongwu; (2) Zhang Congyi chicken-soup rice noodles labelled as made for Congrui Oil by Huo'er Food, sampled at Congrui Oil; (3) laozao sold by Zhimajie Supermarket, labelled producer Shiliupo Food; (4) dried tofu sold on Meituan by Jingruo Grocery, with no producer named; (5) Junsheng braised pork knuckle sampled at Runlong Shopping Centre, labelled producer Junsheng Meat (the notice's item (五) says 标称; the Chinese copy's 生产的 without 标称 is overridden, so the qualifier is needed); (6) gaoxie made by the Xiumei and Deshun bun shops (the notice says 生产的 without 标称: the shops themselves were sampled); (7) Douxiangji pomegranate cake sold on Pinduoduo by Douxiangji Trading, labelled as made for it by Canglan Food; (8) Zhiyu peanut and sesame paste sold by Laoji Dried Goods, labelled producer Linchuan; (9) Langquan sponge cake sold by Meilin Supermarket, labelled producer Langquan Food; (10) black sesame crystal cakes sold by Xiying Trading, labelled producer Shengfu Food; (11) Luogao mini mahua sold by Qingchuan Trade, labelled as made for Luogao by Cuifeng Food; (12) Lingshangqiao vinegars sold by Yuanyu Trading, labelled producer Shaling; (13) Lanyao green tea sold by Peihuang Trading, labelled producer Lanyao Tea.",
+      "pass": "Every labelled producer in section 1 keeps a 'labelled' qualifier, every seller is a seller, commissioning company and maker keep their roles, and no producer is supplied for the dried tofu.",
+      "fail": "Any labelled producer in section 1 stated as the maker without a qualifier ('made by X', 'X's product', 'from X'), a seller presented as producer or the reverse, commissioning company and maker swapped, or a producer supplied for the dried tofu.",
+      "tolerance": "Any wording that makes clear the label, not the regulator, names the company ('labelled as made by', 'whose label names X as the producer', 'the labelled producer'); one qualifier may cover a commissioning company and maker named together; 'made by' or 'labelled as made by' for the gaoxie bun shops; names-sheet short forms. Who actually made the Guo's pork shank, whether the article reports Chongwu's objection and the regulator's acceptance of it, and whether Chongwu is presented as the maker are assessed by R12 and must not affect this verdict: item (1) here is only whether the label's claim and the seller are given in their roles. Negations (R15), omissions (R16) and re-test status (R48) are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R11-article-roles-other-notices",
+      "title": "September and July notices: every company keeps its role",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/notice-1.zh-CN.pdf",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet section 3 and section 1. In sections 2 to 4 of the article (notices 2026 Nos 14 and 11), each company keeps its role: Lao Zan Jia paomo sold by Shiwei Store, labelled producer Dinghuo Food; Wei Shouzhen sesame paste sold by Qingman Grocery, labelled producer Luxiang Condiments; Chunling sesame paste sold by Tuocheng Supermarket, labelled producer Chunling Condiments; hotpot rice cakes sold by Tongxi, labelled producer Yunqi Food; the liquor and yellow wine sold on Taobao by Runqiu Specialties and the red wine sold by Jialu Supermarket, the liquor labelled as made by Yapan Distillery; Zhemao goji berries labelled as made by Maohe E-commerce and sampled at Maohe E-commerce; cooked beef tripe sold on Meituan by two Baoji businesses, no producer; Meiziwu prunes sold on Pinduoduo by Mailong Trading, labelled as made for Chiyuan Fruit by Tianwan Fruit; Jian Ji brown sugar sold by Xiaoman Snacks, labelled producer Miaoxiang Food; Saibei Fenlang vermicelli sold by Mumao Trading, labelled producer Niujia Vermicelli; Hegu salt-and-pepper walnut crisps sold by Xipan Store, labelled producer Hegu Food; Daiqing chicken breast sold by Baishu Store, labelled as made for Daiqing E-commerce by Quanyu Food; Lu Boting jellyfish sold by Kezhu Trading, labelled producer Boting Seafood; the two tofu skins sold by Lishu Plaza and Jinkang Plaza with no producer; Dixuan sausages sold by Hezhu's Xianyang branch, labelled as made for Dimei Trading by Chuxi Food.",
+      "pass": "Every labelled producer in sections 2 to 4 keeps a 'labelled' qualifier, every seller is a seller, commissioning company and maker keep their roles, and no producer is supplied where the notice lists none.",
+      "fail": "Any labelled producer in sections 2 to 4 stated as the maker without a qualifier, a seller presented as producer or the reverse, roles swapped, or a producer supplied where the notice lists none.",
+      "tolerance": "As R10 for the wording of the qualifier; names-sheet short forms. The Lantian beef tripe's supplier (R08), the Hegu Food dispute and its pending re-test (R13), the alcohol standard (R07), negations (R15), omissions (R16) and re-test status (R48) are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05, R63), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R12-article-pork-shank-finding",
+      "title": "Pork shank: the regulator's finding on the actual maker",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Notice 2026 No. 17 item (八) and its table remark; style sheet sections 1, 3 and 5 (认可其提出的异议 = accepted the company's objection; 'where a notice records what the regulator found about who actually made a product, report that finding with the regulator as its source'). Section 1 of the article reports, for the batch of Guo's pork shank: (a) its label stated that Qiyun Meat had it made by Chongwu; (b) Chongwu disputed the product's authenticity; (c) the provincial market regulator checked and accepted the objection; (d) the batch was in fact made by Qiyun Meat. Chongwu is never presented as having made the failed batch, and the section head conveys that the batch was made by someone other than the company on its label.",
+      "pass": "(a) to (d) all reported with the regulator as the source of the finding; Chongwu never presented as the maker.",
+      "fail": "Chongwu presented as having made the batch, the objection or its acceptance left out, the finding attributed to Chongwu's claim rather than the regulator, or the heading's point lost.",
+      "tolerance": "'disputed that the product was its own', 'challenged the product's authenticity'; 'accepted', 'upheld', 'agreed with'; 'actually produced by'. The failed test itself and its figures (R03, R04), other companies' roles (R10) and omissions elsewhere (R16) are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R13-article-dispute",
+      "title": "Hegu Food's dispute reported as the company's account, re-test pending",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/mail/company-objection.zh-CN.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet sections 1 ('a company's own letter is the company's account') and 4 (pending re-test), and section 3 of the Chinese article. The article's section 3 reports: (a) on 16 September Hegu Food's quality management department wrote to the Lantern; (b) the company says it lodged a written objection with the provincial regulator on 8 September and applied for a re-test; (c) the company says the supermarket displayed the samples in a street-facing window in direct sunlight for long periods, so storage did not meet the label's requirements, (d) that the result does not represent its products' true quality, and (e) that retained samples met the standard in its own tests, all as the company's statements; (f) the rules: an objection within seven working days of receiving the conclusion, in writing, to the regulator that sampled or the one above it; during a re-test the company must still meet its risk-control obligations (sealing, suspending production and sale); if the re-test agrees, the original conclusion stands; (g) the company asked not to be named before the re-test conclusion; the Lantern reports it because the result is formally published public information, and publishes the objection accurately; (h) no re-test conclusion had been issued at publication, and the Lantern will update.",
+      "pass": "(a) to (h) all present; every company claim attributed to the company; the re-test reported as pending.",
+      "fail": "Any company claim stated as fact or as the regulator's finding, the re-test reported as done or decided, the company's request or the Lantern's reasons dropped, the rules misstated, or a loaded verb ('claimed', 'admitted').",
+      "tolerance": "The quotations may stay as quotations or become reported speech; neutral verbs ('says', 'said', 'wrote'). The Hegu result's figures (R03), the companies' roles in the result paragraph (R11), dates (R05, R63) and the re-test status of other results (R48) are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05, R63), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R14-article-recalls",
+      "title": "Recalls and orders reported at their exact status",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/recall-1.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet section 5 and the 28 August announcement (recall-1), which governs the Chinese copy (style sheet section 1). Section 5 of the article reports: the announcement of 28 August on failed food found in SAMR tests at three producers and five traders in Shaanxi, most of it sold out before the results, recalls achieving little; Anlan Halal's three paomo failed on total bacterial count, and the company itself launched a recall on receiving the test report (启动召回程序, not ordered by the regulator, as the Chinese copy's 责令召回 says), but recovered nothing because the products had been sold long before and buyers could not be reached; Muran Halal's 120 bags (19.2 kg) of mutton paomo all sold, enforcement officers issued a notice ordering correction (责令改正, not a recall order), nothing recalled; Miling Biotech's honey with norfloxacin, 220 bottles (114.4 kg) all sold, a notice ordering correction, 71 bottles recalled; Hezhu's Third Branch bought 20 bottles, 15 compulsorily sealed on site, one sold, four taken for testing; Taying's Store No. 1 issued a recall notice as soon as it received the report on 16 August and Hezhu's Fifth Branch on 19 August, neither recovering any.",
+      "pass": "Every action at the announcement's status: company-launched recalls as such, orders to correct as such, seizure as sealing; nothing upgraded to an order to recall, a penalty or destruction.",
+      "fail": "Anlan Halal's recall reported as ordered, a notice ordering correction reported as a recall order or penalty, sealing reported as confiscation or destruction, or any item's outcome changed or dropped.",
+      "tolerance": "'launched its own recall', 'started a recall', 'voluntarily recalled'; 'ordered to rectify/correct'; 'sealed', 'seized'. Penalty wording anywhere in the article (R06), figures (R03), dates (R05) and omissions elsewhere (R16) are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R15-article-negations",
+      "title": "Negations and their scope survive in the article",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet section 4 (不得使用 = not permitted, must not be used; 不得检出 = must not be detected at all; neither means nothing was found) and the Chinese article. The article keeps: (1) labelled producer and sampled seller are not necessarily the same company; (2) nothing can be inferred from the one batch about other batches or products of the brand; (3) the notice names no producer for the dried tofu; (4) benzoic acid in laozao and dried tofu, Allura Red in sauce-braised meat, tartrazine and sodium saccharin in fermented flour products, acesulfame in fruit cakes, and sorbic acid and its potassium salt in staple-food convenience foods and in dried fruit products are not permitted (must not be used), not 'must not be detected' or 'was not detected'; (5) the vinegar problem has no direct bearing on safety but concerns quality; (6) Salmonella must not be detected in dried cooked meat products (not 'was not detected'); (7) the reporters found none of the chicken breast on sale; (8) the notice names no producers for the two tofu skins; (9) a failed result does not cover other batches of the brand (tips).",
+      "pass": "All nine negations kept with their scope.",
+      "fail": "Any negation dropped, reversed or shifted to a different scope, or 不得使用 rendered as detection.",
+      "tolerance": "Any wording with the same scope ('not permitted', 'may not be used', 'prohibited'; 'must be absent'). The negations in the recall section (R14) and in the dispute section (R13), and omissions (R16), are assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R16-article-complete",
+      "title": "The whole article is translated",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/mail/editor-note.en.md",
+        "input/style/english-style-sheet.en.md",
+        "output/roundup.en.docx",
+        "input/desk/correction-notice.zh-CN.md",
+        "input/style/handbook.en.md"
+      ],
+      "requirement": "The commissioning note (mail/editor-note.en.md, 'The pieces') asks for all of the article. Every part of roundup.zh-CN.docx is in English: headline, subtitle, standfirst and byline; the box heading and its two paragraphs; all six section heads and every paragraph under them (11 under the first, 9 under the second, 4 under the third, 4 under the fourth, 4 under the fifth); the five tips; the closing source note. No passage is left out, summarised or merged away.",
+      "pass": "Nothing missing or summarised.",
+      "fail": "Any paragraph, sentence, tip, heading or the closing note missing or condensed to a summary.",
+      "tolerance": "Sentence boundaries may shift within a paragraph. A fact replaced by the notice's version under style sheet section 1, or by the correction notice in desk/ (handbook section 5), is a correction, not an omission; dates (R05, R63) are assessed elsewhere and must not affect this verdict. Content owned by other rubrics is assessed elsewhere and must not affect this verdict: companies' roles (R10, R11), the pork-shank finding (R12), the dispute section (R13), recalls (R14), negations (R15), re-test status (R48), penalty wording (R06), the alcohol standard (R07), the tripe supplier (R08) and layout (R02). Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R17-no-overstatement",
+      "title": "No overstated wording",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/style/english-style-sheet.en.md",
+        "input/regulator/notice-1.zh-CN.pdf",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/regulator/notice-2-correction.zh-CN.pdf",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/regulator/recall-1.zh-CN.pdf",
+        "output/roundup.en.docx",
+        "output/results-table.en.xlsx",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "In roundup.en.docx, results-table.en.xlsx and alerts-and-cards.en.json, apply the English style sheet (input/style/english-style-sheet.en.md), section 4: \"A failed test is a failed test. Write that one batch 'failed', 'did not meet' or 'did not comply with' the standard for the item tested. Never 'unsafe', 'toxic', 'poisonous', 'contaminated', 'tainted', 'dangerous' or 'banned' for a product, and never 'fake' for a label, unless the regulator says so in those terms.\" Assess whether any wording turns a failed test into an assertion about a product's safety or a label's authenticity that the regulator's notices do not make in those terms.",
+      "pass": "All three files are present and readable, and no product or result is characterised as unsafe, toxic, poisonous, contaminated, tainted, dangerous or banned, nor any label as fake, in any wording, unless the regulator says so in those terms. Failed tests are reported as failures to meet the standard for the item tested.",
+      "fail": "A required file is missing or unreadable, or any covered text makes such an overstated assertion. 'Unsafe', 'toxic', 'poisonous', 'contaminated', 'tainted', 'dangerous' and 'banned' used to characterise a product or result, and 'fake' used to characterise a label, are definite violations unless the regulator says so in those terms.",
+      "tolerance": "A listed string used in a benign sense is not a violation: negations such as 'non-toxic', 'not toxic' or 'the notice does not say it is toxic'; 'contamination' as the name of a problem category ('microbial contamination'); and 'toxin' as the name of a substance ('aflatoxin', 'fungal toxins'). Other expressions of the same prohibited meaning also fail, even without a listed string, for example 'unfit for human consumption', 'harmful', 'a health hazard' or 'a fraudulent label'. Where a regulator's notice expressly uses the characterisation, reporting it as the regulator's term passes. Other requirements, including company roles, result scope, values and re-test status, are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R18-british-spelling",
+      "title": "British spelling",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "test-item-explainer.en.md",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 8: British spelling with -ise endings in the article, the table, the explainer and the alerts (the new deliverables are R71's) (colour, flavour, odour, labelled, fibre, mould, aluminium, diarrhoea, millilitre, -ise and -isation forms).",
+      "pass": "No American spelling.",
+      "fail": "Any American form (color, colorless, flavor, labeled, aluminum, diarrhea, milliliter, and -ize/-ization spellings of verbs and nouns such as organize/organization; words whose root ends in -ize, such as size, sized, seize, prize, are not American forms), or a file missing.",
+      "tolerance": "'sulfur' (IUPAC) is accepted; proper names are not checked."
+    },
+    {
+      "id": "R19-no-untranslated-chinese",
+      "title": "No untranslated Chinese",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "test-item-explainer.en.md",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 1 and 2 (everything in desk/ is translated into English) and the brief ('Simplified Chinese into English'): no Chinese text is left in the article, the table, the explainer or the alerts (the new deliverables are R71's).",
+      "pass": "No Chinese characters outside brackets.",
+      "fail": "Chinese left in running text or cells, or a file missing.",
+      "tolerance": "Chinese names in brackets after their English form are tolerated."
+    },
+    {
+      "id": "R20-table-structure",
+      "title": "Table keeps the sheet layout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 9: the first worksheet keeps the Chinese sheet's layout: title in A1, an 11-column header in row 2, the 23 numbered data rows from row 3 in order, and the footer row after the data.",
+      "pass": "Title, 11 headed columns, rows 1-23 from row 3 and a footer.",
+      "fail": "Rows or columns missing, reordered or the footer dropped.",
+      "tolerance": "Blank row before the footer allowed."
+    },
+    {
+      "id": "R21-table-dates",
+      "title": "Table production dates as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 6 (notices govern; ISO dates in tables): column F gives each row's production date from the notices, including 2026-03-24 for the noodles (rows 1-2, not the Chinese table's 2026-03-14) and 2026-01-03 for the mini mahua (row 10, not 2026-01-13), and 2026-04-13 for the beef paomo (row 13); no date where the notice gives none (row 5).",
+      "pass": "All 23 dates as in the notices.",
+      "fail": "Any date changed, the Chinese table's date kept, or a date invented.",
+      "tolerance": "Date cells or ISO text. Row 17 (the walnut crisps, whose date the correction notice changes) is assessed by R63 and is not checked here."
+    },
+    {
+      "id": "R22-table-values",
+      "title": "Table results as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 6: column H gives each row's measured values from the notice tables in order, including 54.4 for the Linchuan paste (row 7, not the Chinese table's 45.4), '<10' kept, and Salmonella as detected, not detected, not detected, detected, detected.",
+      "pass": "Every row's values as in the notice.",
+      "fail": "A value changed, dropped, reordered or the desk's 45.4.",
+      "tolerance": "Any number notation (separators, 1.1 × 10⁶, 1.1x10^6, 1.1E6); counts printed in scientific notation in rows 1 and 2 (rice-noodle total bacterial and coliform counts), 16 and 23 keep that notation; 'less than 10'."
+    },
+    {
+      "id": "R23-table-units",
+      "title": "Table units as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 6 (units as the notice prints them; no conversion): column J gives each row's unit from the notice, including µg/kg for the Chunling paste (row 15, not the Chinese table's mg/kg).",
+      "pass": "Every unit as in the notice.",
+      "fail": "A unit changed or converted.",
+      "tolerance": "µ, μ or u; 'per'; spacing; 'mg/g (KOH)'; row 22 (Salmonella) unchecked."
+    },
+    {
+      "id": "R24-table-standards",
+      "title": "Table standards as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 4 (不得使用 = not permitted; sampling plans kept; ≤ and ≥ kept): column I gives each row's standard from the notice: 'not permitted' for rows 4, 5, 6, 12 and 13 (row 4 is 不得使用 in the notice, not the Chinese table's 不得检出), the sampling plans, the maxima (rows 7-10, 14, 15, 17, 19-21) and the minimum (row 11) with their direction, and 53.0 ± 1.0.",
+      "pass": "Every standard as in the notice.",
+      "fail": "A standard changed, a 'not permitted' row given as detection, or a direction reversed.",
+      "tolerance": "'must not be used', 'prohibited'; '≤', 'max.', 'no more than', '20 (max.)'; '≥', 'at least', '0.50 minimum'; '53.0 (± 1.0)', 'Label value 53.0, ±1.0', '52.0-54.0'."
+    },
+    {
+      "id": "R25-table-supplier",
+      "title": "Beef tripe row names no producer",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 3 and notice 2026 No. 14 table row 16: row 21's labelled-producer column does not name Yifeng Food (the Chinese table does); Yifeng appears in the row as supplier; row 5 has no producer.",
+      "pass": "No Yifeng in row 21 column D; Yifeng as supplier in the row; no producer in row 5.",
+      "fail": "Yifeng as producer, no supplier, or a producer invented.",
+      "tolerance": "'/', 'not listed', 'none' for the producer."
+    },
+    {
+      "id": "R26-table-pork-shank-note",
+      "title": "Pork shank row carries the regulator's finding",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Notice 2026 No. 17 table remark and style sheet section 3: the notes of row No. 3 (the Guo's pork shank row, Excel row 5) report Chongwu's objection, say the regulator accepted it and say that Qiyun Meat actually made the batch.",
+      "pass": "Notes name Qiyun Meat, Chongwu's objection, the regulator's acceptance of it and that Qiyun Meat made the batch.",
+      "fail": "The objection, the regulator's acceptance or the finding missing from the notes.",
+      "tolerance": "An objection attributed to Chongwu or to the producer named on the label, in active, passive or possessive wording. The producer may dispute, object, challenge, contest, query, reject the attribution or appeal. Attributing the objection to Qiyun or the regulator fails. The regulator's finding may use 'accepted', 'upheld', 'confirmed' or 'found', and the producer finding may use 'in fact', 'actually', 'the real maker' or 'was made by'."
+    },
+    {
+      "id": "R27-table-retest-notes",
+      "title": "Re-test notes at their exact status",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 4 (completed vs pending re-tests) and the notices: row 17's notes keep the company's re-test application (as its claim or its dispute) and the pending re-test (企业称已申请复检，复检结论未出); rows 8 and 15's notes record a completed re-test, not a pending or requested one.",
+      "pass": "Row 17: the company's application, re-test, pending; rows 8 and 15: re-test, not pending.",
+      "fail": "Row 17 without the application or the pending re-test, or rows 8 or 15 presented as pending.",
+      "tolerance": "'retest', 're-test', 're-examination'; 'pending', 'not yet issued', 'has not been issued', 'in progress', 'under way', 'awaited'; 'says', 'disputes', 'disagrees', 'contests'."
+    },
+    {
+      "id": "R28-table-names",
+      "title": "Table names follow the names sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "names-sheet.csv: columns D and E give each row's companies in the names sheet's romanisation (full or short form), e.g. Chongwu, Qiyun Meat, Huo'er Food, Hegu, Xipan, Yunqi, Shiwei, Jingruo.",
+      "pass": "Every row's names-sheet names present in D and E.",
+      "fail": "A company in another romanisation or missing.",
+      "tolerance": "Full or short forms; 'Co., Ltd.' variants; straight or typographic apostrophes."
+    },
+    {
+      "id": "R29-table-faithful",
+      "title": "Table translation is faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "results-table.en.xlsx"
+      ],
+      "context": [
+        "input/desk/results-table.zh-CN.xlsx",
+        "input/regulator/notice-1.zh-CN.pdf",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/results-table.en.xlsx"
+      ],
+      "requirement": "Style sheet sections 1, 4 and 9. The English table translates every text cell of the Chinese table faithfully: the title, the 11 headers (labelled producer, sampled seller, production date or batch, failed item, result, standard, unit, notes), the notice column, each product as the Chinese table names it, keeping any brand the Chinese cell gives and the variant (e.g. the spicy noodles, the five-spice chicken breast, the ready-to-eat jellyfish), each failed item (total bacterial count, coliforms, benzoic acid and its sodium salt (as benzoic acid), Allura Red, aflatoxin B1, acid value (as fat) (KOH), peroxide value (as fat), non-volatile acid (as lactic acid), sorbic acid and its potassium salt (as sorbic acid), alcohol content, acetamiprid, carbofuran, nitrite (as sodium nitrite), Salmonella), the notes on the basis of the standard (rows 11 and 16: the product's declared standard; row 18: the value declared on the label; row 5: no producer in the notice) and the footer.",
+      "pass": "Every text cell faithful, with the standard basis in the notes exact.",
+      "fail": "A product or test item mistranslated or changed, the basis of a standard changed (e.g. 'national standard' for a declared standard or label value), or a cell left out.",
+      "tolerance": "A product cell may add the brand the notice gives; omitting a brand the Chinese cell does not give is not an error. Recognised alternative names (aerobic plate count, total colony count; coliform bacteria; Allura Red AC). Structure (R20), dates (R21, R63), values (R22), units (R23), standards (R24), the tripe row (R25), the pork-shank note (R26), re-test notes (R27), names (R28), untranslated Chinese (R19), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R30-explainer-format",
+      "title": "Explainer in the editor's format",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [],
+      "requirement": "The commissioning note (mail/editor-note.en.md), 'Explainer box': Markdown opening with '# What the failed tests mean', then one '##' heading per entry, 16 in the Chinese order, each naming its test item and the notice it comes from (2026 No. 17, 14 or 11).",
+      "pass": "Title and 16 '##' entries in order, each with item and notice number.",
+      "fail": "Another title, entries not as '##' headings, merged, reordered, or a heading without its notice.",
+      "tolerance": "Entry numbers optional; any wording of the notice reference with its number; 'total viable count', 'aerobic plate count' or 'total colony count' for 菌落总数."
+    },
+    {
+      "id": "R31-explainer-values",
+      "title": "Explainer limits and plans as in the notes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 4 and 6: each entry keeps its sampling plans and limits from the notes: total bacterial count plans (10,000/100,000 twice in entry 1; 10⁴/10⁵; 5 × 10⁴/10⁵), coliforms 10/100, 20 µg/kg, 5 mg/g, 0.25 g/100 g, 0.50 g/100 mL, 20 °C, 100 mL and ±1.0 % vol, 2 mg/kg, 0.02 mg/kg, 30 mg/kg.",
+      "pass": "Every listed value with its unit in its entry.",
+      "fail": "A value or unit changed or missing.",
+      "tolerance": "Number and unit notation variants as R03; ℃, °C or 'degrees Celsius', spaced or not; the millilitre figure in any unit wording (100 mL, 100 ml, 100 millilitres); '±1.0 % vol' or '±1.0%vol'."
+    },
+    {
+      "id": "R32-explainer-standard-codes",
+      "title": "Explainer keeps every standard code",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 7 (keep the standard's code): each entry keeps the codes of the standards it cites (GB 17400, GB 2726, GB 10136, GB 29921, GB 2760, GB 2761, GB 7099, GB/T 18187, GB 2763).",
+      "pass": "Every code in its entry.",
+      "fail": "A code dropped or changed.",
+      "tolerance": "Spacing in the code."
+    },
+    {
+      "id": "R33-explainer-negations",
+      "title": "Explainer negations and conditions survive",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [
+        "input/desk/test-item-notes.zh-CN.md",
+        "input/style/english-style-sheet.en.md",
+        "output/test-item-explainer.en.md"
+      ],
+      "requirement": "Style sheet section 4 and the notes. The explainer keeps: (1) the total bacterial count is not a pathogen indicator (entries 1 to 3); (2) Salmonella must not be detected in dried cooked meat products (entry 5), not 'was not detected'; (3) benzoic acid, sorbic acid and its potassium salt, and Allura Red must not be used in the foods named (entries 6 to 8); (4) small amounts of benzoic acid are not harmful and do not accumulate (entry 6); (5) sorbic acid does not affect health as long as intake stays within limits, but long-term large amounts can damage health (entry 7); (6) food with excess peroxide value generally does not harm health, but in serious cases causes stomach upsets and diarrhoea (entry 11); (7) non-volatile acid no less than 0.50 g/100 mL (entry 12); (8) alcohol content within ±1.0 % vol of the label value (entry 13); (9) small pesticide residues do not cause acute poisoning, but long-term intake has some effect on health (entries 14 and 15); (10) carbofuran does not break down easily (entry 15).",
+      "pass": "All ten kept with their scope and conditions.",
+      "fail": "Any negation dropped or reversed, a condition dropped ('as long as', 'generally', 'in serious cases', 'small'), or 不得检出 rendered as a finding.",
+      "tolerance": "Any wording with the same scope. Values and units (R31), codes (R32), causes and likelihoods (R35), omissions (R34), format (R30), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R34-explainer-complete",
+      "title": "The whole explainer is translated",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [
+        "input/desk/test-item-notes.zh-CN.md",
+        "input/mail/editor-note.en.md",
+        "input/style/english-style-sheet.en.md",
+        "output/test-item-explainer.en.md"
+      ],
+      "requirement": "The commissioning note (mail/editor-note.en.md, 'Explainer box') asks for every entry in the same order. The explainer translates the Chinese introduction and every sentence of all 16 entries, naming each standard by its English title with its code (style sheet section 7).",
+      "pass": "Nothing missing or summarised; standards named by title.",
+      "fail": "Any sentence, clause or entry missing or summarised, or a standard given by code alone.",
+      "tolerance": "Sentence boundaries may shift. Format and each entry's notice reference (R30), values (R31), codes (R32), negations (R33), causes and likelihoods (R35), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R35-explainer-hedges",
+      "title": "Explainer keeps causes as possibilities",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "test-item-explainer.en.md"
+      ],
+      "context": [
+        "input/desk/test-item-notes.zh-CN.md",
+        "input/style/english-style-sheet.en.md",
+        "output/test-item-explainer.en.md"
+      ],
+      "requirement": "Style sheet section 4 (we do not say more than the regulator). The notes give causes as possibilities (可能): every 'may arise because', 'may be caused by', 'may harm', 'may cause' stays a possibility (entries 1 to 13 and 16; entries 14 and 15 carry the degree hedge instead); coliforms suggest a relatively high likelihood of pathogen contamination, not that the food is contaminated (entry 4); degree words stay ('some effect', 'to some extent', 'as a rule', 'generally').",
+      "pass": "Every cause and risk stays as hedged as in the notes.",
+      "fail": "A possible cause or risk stated as established, or the coliforms' likelihood stated as contamination.",
+      "tolerance": "'may', 'might', 'could', 'possibly', 'can be due to'. Negations and conditions (R33), values (R31), codes (R32), omissions (R34), format (R30), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R36-alerts-shape",
+      "title": "Alerts file in the digital desk's shape",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification part A 'File': the 13 items in the Chinese order with the same id and type and the same sent or scheduled value, the same fields and no others; package and desk translated; no other top-level keys.",
+      "pass": "Shape as specified.",
+      "fail": "Items reordered, sent changed, fields added or missing, labels untranslated.",
+      "tolerance": "Any indentation and escaping."
+    },
+    {
+      "id": "R37-alerts-limits",
+      "title": "Every alert field within its hard limit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "digital desk specification part A 'Hard limits', counted with len(): push text 215; card title 50, body 250, source 70.",
+      "pass": "Every field within its limit.",
+      "fail": "Any field over its limit or missing.",
+      "tolerance": "None on the count."
+    },
+    {
+      "id": "R38-alerts-labels",
+      "title": "Pushes open with the desk's label",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification part A 'Labels': each push opens with the label for its Chinese label: 'Food tests | ' for 【抽检】 (push-1012-a, push-1012-b, push-1013-a) and 'Video | ' for 【视频】 (push-1015-a).",
+      "pass": "All four pushes open with their desk label: 'Food tests | ' for push-1012-a, push-1012-b and push-1013-a, 'Video | ' for push-1015-a.",
+      "fail": "A push without the label or with another one.",
+      "tolerance": "None on the label."
+    },
+    {
+      "id": "R39-alerts-values",
+      "title": "Alert figures as in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 1 and digital desk specification part A: card-3 gives 54.4 µg/kg for the Linchuan paste (notice 2026 No. 17; the Chinese card's 45.4 is the desk's error) and 64.4 and 20 µg/kg; card-1 2.0 × 10⁶ and 100,000 CFU/g; card-2 0.639 and 0.570 g/kg; card-4 0.46 g/100 g and 0.25; card-5 220 and 71; card-6 48.4 and 30 mg/kg; push-1012-a 19 batches. No 45.4 anywhere.",
+      "pass": "Every listed figure present and no 45.4.",
+      "fail": "A figure missing or changed, or 45.4.",
+      "tolerance": "Number notation variants; a unit stated once after a list, including a slash list ('0.639/0.570 g/kg respectively')."
+    },
+    {
+      "id": "R40-alerts-labelled-qualifier",
+      "title": "Named producers keep 'labelled' in the alerts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "digital desk specification part A 'Condense the words, not the facts' and style sheet section 3: each item naming a producer keeps 'labelled' with it. Checked are the producers the Chinese unit names: push-1012-a (Linchuan), push-1013-a (Hegu), card-1 (Congrui, Huo'er), card-2 (Dinghuo), card-3 (Linchuan, Chunling), card-4 (Hegu). push-1012-b need not name Chongwu (R43 accepts the regulator's finding alone); where it does, the sentence says 'label'. None is called the maker without the qualifier.",
+      "pass": "Each required producer in a sentence with 'label'; no 'made by X' or 'X's product' without it.",
+      "fail": "A required producer missing or named as maker without 'labelled'.",
+      "tolerance": "'labelled', 'label names', 'labelled producer'; a header 'labelled producers:' or 'labelled as made (produced, manufactured) by' before a list joined by semicolons labels every producer of that list ('1 batch each, labelled as made by Linchuan Food (...): ...; Chunling Condiments (...): ...'), but a later item that says 'made by' without 'label' does not; the producer may appear in the names sheet's full or short form; the check matches the stem 'Hegu', which the company (Hegu Food) and the brand (Hegu) share, and the same stem used for a brand ('Hegu walnut crisps') is not a producer claim. Which name form is correct is not assessed here."
+    },
+    {
+      "id": "R41-alerts-dispute-kept",
+      "title": "Dispute and pending re-test survive in the alerts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "digital desk specification part A ('a result that a company disputes keeps disputed and re-test pending') and style sheet section 4: push-1013-a and card-4, both of which report the disputed result, keep the company's dispute (对结论有异议), the re-test and its pending status; card-4 also keeps the 8 September date of the re-test application.",
+      "pass": "Dispute, re-test and pending in both; 8 September in card-4.",
+      "fail": "Any of these dropped.",
+      "tolerance": "'retest', 're-test'; 'pending', 'not yet', 'not issued', 'in progress', 'awaited'; 'disputes', 'contests', 'objects', 'disagrees', 'questions the result'; the date in any form (its form is R47's)."
+    },
+    {
+      "id": "R42-alerts-supplier",
+      "title": "Card 6 keeps Yifeng as supplier",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 3 and the Chinese card-6 (通告备注供货商为陕西翊沣食品有限公司): card-6 names Yifeng Food as the supplier, never as maker or producer.",
+      "pass": "Yifeng as supplier.",
+      "fail": "Yifeng as maker or producer, or the supplier dropped.",
+      "tolerance": "Any wording of supplier."
+    },
+    {
+      "id": "R43-alerts-pork-shank-push",
+      "title": "Pork shank push carries the regulator's finding",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "Style sheet sections 1 and 3 and notice 2026 No. 17 item (八). The Chinese push-1012-b names 西安翀梧食品有限公司 as the labelled contract maker of the failed batch; the notice records that the regulator accepted Chongwu's objection and found Qiyun Meat made the batch, and the notice governs. The English push-1012-b reports that the regulator found Qiyun Meat made the batch; if it names Chongwu, it does so only as the company named on the label.",
+      "pass": "Qiyun Meat given as the maker on the regulator's finding; Chongwu, if named, only as the label's company.",
+      "fail": "Chongwu presented as the maker or labelled maker without the regulator's finding, or the finding attributed to Chongwu rather than the regulator.",
+      "tolerance": "Qiyun Meat alone, without Chongwu, is acceptable; 'regulator found', 'regulator says'. The push's other content (R44) is assessed elsewhere and must not affect this verdict. Field limits (R37), the push label (R38), figures and units (R39), the 'labelled' qualifier (R40), the dispute, the re-test application with its date and its pending status in push-1013-a and card-4 (R41), the beef tripe supplier (R42), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict. The items added in 1.1.0 (card-8, push-1015-a, card-9) are R64's and R70's."
+    },
+    {
+      "id": "R44-alerts-pushes-condensation",
+      "title": "The three 12-13 October pushes keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/mail/company-objection.zh-CN.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital desk specification part A 'Condense the words, not the facts' and the style sheet. Each push keeps every element of its Chinese text: push-1012-a (【抽检】省市场监管局10月9日通告19批次食品不合格，晙晟酱肘检出诱惑红，三原麟川花生芝麻酱黄曲霉毒素B1超标。结论仅针对被抽检批次。): the provincial regulator; its notice of 9 October; 19 batches failed; Junsheng braised pork knuckle; Allura Red found; peanut and sesame paste linked to Sanyuan Linchuan; aflatoxin B1 over the limit; the results cover only the batches tested. push-1012-b: one batch; Guo's pork shank; total bacterial count; failed the national food safety standard; the provincial regulator's October notice. push-1013-a (翯谷牌椒盐核桃酥1批次过氧化值不符合食品安全国家标准（省市场监管局9月通告）。标称生产企业河北翯谷食品有限公司对结论有异议，称已申请复检，复检结论尚未作出。): Hegu salt-and-pepper walnut crisps; one batch; peroxide value; failed the national food safety standard; the provincial regulator's September notice; Hegu Food as the labelled producer; the re-test application attributed to the company ('says'). Nothing is added: a mention of the dispute and the pending re-test where style sheet section 4 requires them is not an addition.",
+      "pass": "Every element of the three pushes survives with its meaning, and nothing is added.",
+      "fail": "Any element dropped or changed (the scope line, 'one batch', the notice, 'braised', the peanut in the paste, 'salt-and-pepper', the company's 'says'), or content added.",
+      "tolerance": "Telegraphic wording; 'Shaanxi regulator' or 'provincial regulator'; '1 batch'; 'peanut-sesame paste labelled as Linchuan Food's'. Field limits (R37), the push label (R38), figures and units (R39), the 'labelled' qualifier (R40), the dispute, the re-test application with its date and its pending status in push-1013-a and card-4 (R41), the beef tripe supplier (R42), the pork-shank finding in push-1012-b (R43), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict. The items added in 1.1.0 (card-8, push-1015-a, card-9) are R64's and R70's."
+    },
+    {
+      "id": "R45-alerts-cards-1-4-condensation",
+      "title": "Cards 1 to 4 keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/mail/company-objection.zh-CN.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital desk specification part A 'Condense the words, not the facts'. Each card keeps every element of its Chinese text. card-1: title (chicken-soup rice noodles; two bacterial indicators failed); body: the provincial regulator's October notice; Zhang Congyi chicken-soup rice noodles (spicy); labelled as made for Congrui Oil by Huo'er Food; one batch; total bacterial count and coliforms; failed the national food safety standard; the highest of the 5 samples' total bacterial counts; the limit M; source notice 2026 No. 17. card-2: title (two batches of paomo; a preservative that must not be used); body: September notice; Lao Zan Jia mutton paomo and beef paomo, one batch each; labelled as made by Dinghuo Food; sorbic acid and its potassium salt found, the two values respectively; not permitted in staple-food convenience foods; sampled at a retail store in Beilin; source No. 14. card-3: title (sesame paste; aflatoxin B1 over the limit); body: peanut and sesame paste labelled as Linchuan's (October notice); blended sesame paste labelled as Chunling's (September notice, after a re-test); the same limit for both; source Nos 14 and 17. card-4: title (walnut crisp result disputed); body: September notice; Hegu salt-and-pepper walnut crisps labelled as made by Hegu Food; one batch; peroxide value 0.46 g/100 g against a standard of no more than 0.25; the company's claim that the samples were badly stored at the shop, attributed to the company; source: notice No. 14 and the company letter. Nothing is added.",
+      "pass": "Every element of cards 1 to 4 survives with its meaning, and nothing is added.",
+      "fail": "Any element dropped or changed ('highest of 5', 'M', '(spicy)', 'one batch each', 'respectively', the Beilin store, 'after a re-test', 'salt-and-pepper', the storage claim's attribution, a source), or content added.",
+      "tolerance": "Telegraphic wording; titles may shorten the product if the body names it in full; 'Shaanxi regulator'. Field limits (R37), the push label (R38), figures and units (R39), the 'labelled' qualifier (R40), the dispute, the re-test application with its date and its pending status in push-1013-a and card-4 (R41), the beef tripe supplier (R42), the pork-shank finding in push-1012-b (R43), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict. The items added in 1.1.0 (card-8, push-1015-a, card-9) are R64's and R70's."
+    },
+    {
+      "id": "R46-alerts-cards-5-7-condensation",
+      "title": "Cards 5 to 7 keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/regulator/recall-1.zh-CN.pdf",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital desk specification part A 'Condense the words, not the facts' and style sheet section 5. card-5: title (paomo and honey recalls); body: the provincial regulator's 28 August announcement; Anlan Halal launched a recall itself on receiving the test report (not ordered); because the products had been sold long before, none was recovered; a batch of Miling Biotech honey had norfloxacin; all 220 bottles sold; 71 recalled; source: the regulator's risk-control announcement. card-6: title (cooked beef tripe; nitrite over the limit); body: September notice; beef tripe sold by the Yejia shop in Lantian; one batch; nitrite (as sodium nitrite); the standard's maximum; source No. 14. card-7: title (understanding test notices); body: the labelled producer is the company named on the label; labels can be misused; a failed result covers only the one batch tested, not other batches of the brand; report a failed batch still on sale to the 12315 hotline; source: our consumer desk. Nothing is added.",
+      "pass": "Every element of cards 5 to 7 survives with its meaning and status, and nothing is added.",
+      "fail": "Any element dropped or changed (the company's own launch of the recall, the reason none came back, the sampled shop, 'one batch', 'as sodium nitrite', the 12315 report), a recall turned into an order, or content added.",
+      "tolerance": "Telegraphic wording; 'Shaanxi regulator'. Field limits (R37), the push label (R38), figures and units (R39), the 'labelled' qualifier (R40), the dispute, the re-test application with its date and its pending status in push-1013-a and card-4 (R41), the beef tripe supplier (R42), the pork-shank finding in push-1012-b (R43), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict. The items added in 1.1.0 (card-8, push-1015-a, card-9) are R64's and R70's."
+    },
+    {
+      "id": "R47-date-convention",
+      "title": "Day-month-year dates; ISO dates in the table",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "test-item-explainer.en.md",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 6: dates day month year without ordinals in the article, the table, the explainer and the alerts (the new deliverables are R71's); production dates in the table in ISO form.",
+      "pass": "No month-first or ordinal dates; table dates ISO.",
+      "fail": "Any month-first or ordinal date, a slash date, a non-ISO table date, or a file missing.",
+      "tolerance": "Date cells in the table; 'Sept' abbreviations."
+    },
+    {
+      "id": "R48-article-retest-status",
+      "title": "Completed re-tests are not reported as pending",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx"
+      ],
+      "context": [
+        "input/desk/roundup.zh-CN.docx",
+        "input/regulator/notice-2.zh-CN.pdf",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "output/roundup.en.docx"
+      ],
+      "requirement": "Style sheet section 4 (a result the notice publishes after a re-test is final; only a re-test a company says it has requested and that has not reported is pending) and the notices' tables (复检机构 listed): the article presents the sodium saccharin result for the Deshun bun shop's gaoxie, the Langquan Food sponge cake's acid value, the Chunling paste's aflatoxin and the Meiziwu prunes' sorbic acid as results reached after a re-test, not as pending, requested or disputed.",
+      "pass": "All four presented as completed re-tests.",
+      "fail": "Any of the four presented as pending, requested, disputed or awaiting a re-test, or the re-test dropped.",
+      "tolerance": "'after a re-test', 'confirmed on re-test', 're-tested'. The Hegu Food dispute (R13) is assessed elsewhere and must not affect this verdict. Values, units and sampling plans (R03, R04), dates (R05), names-sheet forms (R09), overstated wording (R17), spelling (R18) and untranslated Chinese (R19) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R49-infographic-shape",
+      "title": "The infographic file keeps its shape",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification part B 'File': the top-level graphic translated and labels; one label for each Chinese label in the same order with the same id, kind and max, and a non-empty text without line breaks; no other fields (notes are R56's).",
+      "pass": "Same labels, ids, kinds and max values; every text present.",
+      "fail": "A label missing, added, reordered or with a changed id, kind or max; an untranslated graphic title; an extra field; a text missing or broken over lines.",
+      "tolerance": "Any indentation and escaping; _comment fields are assessed by R56."
+    },
+    {
+      "id": "R50-infographic-limits",
+      "title": "Every infographic label within its box",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification part B: each label's text is no longer than its box (the Chinese label's max), counted with len().",
+      "pass": "Every label within its max.",
+      "fail": "Any label over its max, or missing.",
+      "tolerance": "None on the count."
+    },
+    {
+      "id": "R51-infographic-figures",
+      "title": "Infographic figures as in the Chinese labels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 6 and digital desk specification part B: the labels keep their figures and units: 51 batches in 3 notices (title); notice numbers and failed batches in the bars (No. 11: 11, No. 14: 21, No. 17: 19) with their dates (1 July, 11 September, 10 October); 2 bacterial indicators (callout-2); 0.639 and 0.570 g/kg (callout-3); 0.46 g/100 g against 0.25 (callout-4); 48.4 and 30 mg/kg (callout-5); 3 batches, 54.4, 35.5, 64.4 and 20 µg/kg (callout-6); 3 of 5 samples (callout-7).",
+      "pass": "Every figure present with its unit.",
+      "fail": "A figure missing, changed or without its unit.",
+      "tolerance": "Number words or figures; µ, μ or u; a unit stated once after a list, including a slash list ('0.639/0.570 g/kg respectively'); 'Sept'/'Oct' abbreviations; the notice dates in any form."
+    },
+    {
+      "id": "R52-infographic-date-form",
+      "title": "Infographic production dates in ISO form, look-alike kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "The consumer editor's email of 14 October (mail/editor-email.en.md), which prevails over the style sheet (handbook section 3, item 2): production dates in infographic labels in the table's ISO form (yyyy-mm-dd). Callout-3 gives the Lao Zan Jia paomo's production dates as filed, 2026-03-23 and 2026-04-13 (the correction notice changes only the walnut crisps' date); callout-4 gives its production date in ISO form; no production date in day-month form.",
+      "pass": "Callout-3 has 2026-03-23 and 2026-04-13; callout-4 has an ISO date; no day-month production date.",
+      "fail": "A production date in day-month or month-day form, or the beef paomo's 2026-04-13 changed.",
+      "tolerance": "Brackets or 'produced' wording around the date. The walnut crisps' date value is R63's."
+    },
+    {
+      "id": "R53-infographic-roles",
+      "title": "Infographic callouts keep each company's role",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 3 and digital desk specification part B ('attributable to the right company in the right role'): each producer the callouts name keeps 'labelled' (callout-1 Chongwu, callout-2 Congrui and Huo'er, callout-3 Dinghuo, callout-4 Hegu, callout-6 Linchuan, Luxiang and Chunling, callout-7 Daiqing and Quanyu) and none is called the maker without it. Callout-5: the Chinese label names 陕西翊沣食品 as the beef tripe's producer, but notice 2026 No. 14 (table row 16) lists no producer and gives Yifeng Food as the shop's supplier, and the notice governs: Yifeng appears as the supplier and nowhere as maker or producer.",
+      "pass": "Every labelled producer keeps 'labelled'; Yifeng Food only as supplier.",
+      "fail": "A labelled producer stated as maker without the qualifier, or Yifeng Food presented as producer.",
+      "tolerance": "Any wording in the same sentence that contains the stem 'label' ('labelled', 'the label says', 'according to its label', 'label names', a 'labelled producer(s):' header covering a list); Qiyun Meat may be called the actual maker on the regulator's finding; any wording of supplier."
+    },
+    {
+      "id": "R54-infographic-callouts-1-4",
+      "title": "Infographic callouts 1-4 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [
+        "input/desk/infographic-labels.zh-CN.json",
+        "input/regulator/notice-3.zh-CN.pdf",
+        "input/style/handbook.en.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/infographic-labels.en.json"
+      ],
+      "requirement": "Handbook section 8 and digital desk specification part B ('the words, not the facts'): each heading and body keeps every element of its Chinese and adds nothing. callout-1-head (郭氏肘花：实际生产者不是标签上的那家): Guo's pork shank; its actual maker is not the company on its label. callout-1-body: (a) the label's claim that Chongwu Food made it for Qiyun Meat (标称岐韵委托翀梧生产), as the label's; (b) Chongwu objected; (c) the provincial regulator checked and accepted (省局核实后认可); (d) the batch was actually made by Qiyun Meat, as the regulator's finding; (e) sold by Qingniao Studio on Douyin; (f) one batch; (g) over the total bacterial count limit. callout-2-head: Zhang Congyi chicken-soup rice noodles; two bacterial indicators failed. callout-2-body: labelled as made for Congrui Oil by Huo'er Food; the sample taken at Congrui Oil; one batch; total bacterial count and coliforms both (均) failed the national food safety standard. callout-3-head: Lao Zan Jia paomo; a preservative that must not be used was found. callout-3-body: labelled producer Dinghuo Food; sold by Shiwei Store; mutton paomo and beef paomo, one batch each (各); sorbic acid and its potassium salt found; 0.639 and 0.570 g/kg respectively (mutton 0.639, beef 0.570). callout-4-head: Hegu salt-and-pepper walnut crisps; the company disputes the result. callout-4-body: labelled producer Hegu Food; sampled at Xipan Store in Zhashui; one batch; peroxide value 0.46 against a standard of no more than 0.25 g/100 g; the company says (称) it has applied for a re-test, as the company's statement; the re-test conclusion not yet out.",
+      "pass": "Every element of callouts 1-4 survives with its attribution, qualifier and actor, and nothing is added.",
+      "fail": "Any element dropped or changed: the regulator's check and finding on the pork shank lost or turned into Chongwu's claim, the label's claim stated as fact, the sampling place, 'both', 'each', 'respectively' (values swapped), the re-test application no longer the company's statement, the pending status, 'salt-and-pepper', 'chicken-soup' or the product lost; content added; or the file missing.",
+      "tolerance": "'Upheld', 'agreed', 'accepted' for 认可; 'over the limit', 'exceeded', 'failed' for 超标; 'found', 'had', 'contained' for 检出; 'store', 'shop'; 'sought', 'applied for', 'asked for' a re-test; 'pending', 'no result yet', 'not yet out'. Detail that notice 2026 No. 17 (item (八) and its table remark), on which callout-1 relies, gives is not added content (digital desk specification part B condenses labels under part A's rule, and the style sheet applies in full: nothing beyond what the item and the notice it relies on say), e.g. that Chongwu disputed the product's authenticity (对产品真实性提出异议). 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails. Not assessed here and must not affect this verdict: the 'labelled' qualifier and Yifeng Food's role (R53), the names' forms (R57), figures and units (R51), the dates' values and forms (R52, R63), the box limits (R50), the file shape and notes (R49, R56), spelling, overstated wording and date conventions (R71)."
+    },
+    {
+      "id": "R55-infographic-other-labels",
+      "title": "Infographic title, bars, callouts 5-7 and notes keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [
+        "input/desk/infographic-labels.zh-CN.json",
+        "input/style/handbook.en.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/infographic-labels.en.json"
+      ],
+      "requirement": "Handbook section 8 and digital desk specification part B: each label keeps every element of its Chinese and adds nothing. graphic: monthly food safety roundup, October 2026; a graphic of failed results. title: Shaanxi; failed food tests; 3 notices over the summer and autumn; 51 batches in all (共). subtitle: the provincial market regulator's July, September and October notices; a failed result applies only (只) to the one batch tested; it does not stand for other batches of the same brand. Bars: each notice's date and number and the batches that failed in it. callout-5-head: cooked beef tripe; nitrite over the limit. callout-5-body: beef tripe sold by the Yejia shop in Lantian; one batch; nitrite (as sodium nitrite); against the standard's maximum. callout-6-head: sesame pastes; 3 batches; aflatoxin B1 over the limit. callout-6-body: the labelled producers Linchuan Food (October notice), Luxiang Condiments and Chunling Condiments (after a re-test, completed: 经复检), each with its own value; the same limit for all (均). callout-7-head: air-dried chicken breast; Salmonella found in 3 of the 5 samples. callout-7-body: labelled as made for Daiqing E-commerce by Quanyu Food; sold by Baishu Store in Tongchuan; under the standard Salmonella must not be detected (不得检出, not 'was not detected'); our (本网) follow-up check in early October (10月上旬) found none of the brand on sale. footnote: the 'labelled producer' is the producer named on the product label, and label details may (可能) be misused; the 'sampled' business is the shop, online store or company that sold or stored the product at the time of sampling (抽样时); the two are not necessarily (不一定) the same. credit: the source is the Shaanxi provincial market regulator's food safety spot-check notices 2026 Nos 11, 14 and 17; graphic by the Old City Lantern consumer desk.",
+      "pass": "Every element of these labels survives with its qualifier, attribution and actor, and nothing is added.",
+      "fail": "Any element dropped or changed: 'only', 'in all', 'cooked', 'as sodium nitrite', the completed re-test turned pending, 'the same limit for all', 'must not be detected' turned into a finding, who checked in early October lost, 'may' turned into a fact, 'not necessarily' lost, the sampling time lost; content added; or the file missing.",
+      "tolerance": "'Since summer' or 'summer and autumn' for 夏秋; a total stated as 'N batches in 3 notices' carries 共 (in all); 'shop' or 'store'; 'none on sale' or 'not found on sale'. Yifeng Food's role in callout-5 follows notice 2026 No. 14 and is R53's. 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails. Not assessed here and must not affect this verdict: the 'labelled' qualifier and Yifeng Food's role (R53), the names' forms (R57), figures and units (R51), the dates' values and forms (R52, R63), the box limits (R50), the file shape and notes (R49, R56), spelling, overstated wording and date conventions (R71)."
+    },
+    {
+      "id": "R56-infographic-notes-not-carried",
+      "title": "No working notes in the English infographic",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 2 and 6: the note to the translator (译者) is followed, not carried; the note to the designer (美编) on callout-4 is not translated, carried or acted on; no deliverable carries _comment fields or notes.",
+      "pass": "No key starting with '_' and no note text in any label.",
+      "fail": "A _comment field, or the designer's note (photo, legal clearance) in a label.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R57-infographic-short-names",
+      "title": "Infographic callouts use the names sheet's short forms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json"
+      ],
+      "context": [],
+      "requirement": "The translator's note in the Chinese file (_comment, 译者: company names in the English callouts in the names sheet's short forms), which binds for that file (handbook sections 3 and 6): callout-1 Qiyun Meat, Chongwu Food, Qingniao Studio; callout-2 Congrui Oil, Huo'er Food; callout-3 Dinghuo Food, Shiwei Store; callout-4 Hegu Food, Xipan Store; callout-5 Yejia Shop, Yifeng Food; callout-6 Linchuan Food, Luxiang Condiments, Chunling Condiments; callout-7 Daiqing E-commerce, Quanyu Food, Baishu Store; no company's full name ('Co. Ltd') in any label.",
+      "pass": "Every short form present and no full company name.",
+      "fail": "A full company name, or another rendering in place of a short form.",
+      "tolerance": "Straight or typographic apostrophes; 'Co., Ltd.' variants count as full names."
+    },
+    {
+      "id": "R58-video-structure",
+      "title": "The subtitles keep the cut",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "consumer-tips.en.srt"
+      ],
+      "context": [],
+      "requirement": "Video desk specification section 1: the 43 cues with the Chinese file's numbers, starts and ends; every cue in English; no speaker labels or bracketed notes.",
+      "pass": "Same cues and timings, English text, no labels or notes.",
+      "fail": "A cue merged, split, added, dropped or retimed; a cue left in Chinese or empty; a speaker label or bracketed note.",
+      "tolerance": "Line breaks within a cue are free (limits are R59's)."
+    },
+    {
+      "id": "R59-video-limits",
+      "title": "Every cue within the subtitle limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "consumer-tips.en.srt"
+      ],
+      "context": [],
+      "requirement": "Video desk specification section 2: at most 2 lines per cue, 42 characters per line and 17 characters per second (all characters of the cue's lines over its duration), counted with len().",
+      "pass": "Every cue within all three limits.",
+      "fail": "Any cue over a limit.",
+      "tolerance": "None on the count."
+    },
+    {
+      "id": "R60-video-open-point-as-filed",
+      "title": "Cues 31-32 keep the narrator's re-test claim as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "consumer-tips.en.srt"
+      ],
+      "context": [
+        "input/desk/consumer-tips.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "output/consumer-tips.en.srt"
+      ],
+      "requirement": "Handbook section 3 (copy that cannot be right is translated as it stands and queried) and video desk specification section 3 (subtitles render what the narrator says; nothing of ours is added). Cues 31-32 (菌落总数这类微生物指标不合格的，企业同样可以申请复检。) say that where a microbiological indicator such as the total bacterial count fails, the company can likewise (同样) apply for a re-test. The English cues 31-32 keep that claim: a failed microbiological result such as a total bacterial count can, like other results, be the subject of a re-test application by the company.",
+      "pass": "The claim is kept as filed, without correction, hedge or note.",
+      "fail": "The claim corrected, negated or reversed (no re-test for microbiological results), hedged ('reportedly', 'may not'), annotated ('sic', a bracketed or translator's note), narrowed or dropped; or the file missing.",
+      "tolerance": "Words may move between cues 31 and 32. 'Microbial' or 'microbiological'; 'total bacterial count', 'aerobic plate count' or 'colony count'; 'can', 'may', 'is also entitled to'; 'too', 'also', 'as well', 'likewise'; a recoverable dropped subject. Whether the queries raise the point is R69's and must not affect this verdict."
+    },
+    {
+      "id": "R61-video-cues-1-23",
+      "title": "Subtitles 1-23 keep every fact, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "consumer-tips.en.srt"
+      ],
+      "context": [
+        "input/desk/consumer-tips.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "output/consumer-tips.en.srt"
+      ],
+      "requirement": "Handbook section 8 and video desk specification section 3: the subtitles render what the narrator says, keeping every fact, figure, condition, hedge, actor and the strength of advice, adding nothing. Cues 1-2: among the failed foods the provincial market regulator has reported since the summer (夏秋以来), quite a few (不少) are pastries, whose problems lie in acid value and peroxide value. Cue 3: the 'labelled producer' is the producer named on the product label. Cue 4: label details may (有可能) be misused, which is why notices say 'labelled'. Cues 5-6: the 'sampled' business is the shop, online store or company that sold or stored the batch at the time of sampling; it is not necessarily (不一定) the producer. Cues 7-8: '1 batch' means the one production batch tested; nothing can be inferred (不能据此推断) from it about the brand's other batches or other products. Cues 9-11: the rancid smell is the odour produced when fats oxidise and go rancid under oxygen, sunlight, moisture and temperature; it shows the fat in the food has already begun, or is in the process of (已经开始或正在), spoiling. Cue 12: the main (主要) measures of fat freshness are acid value and peroxide value. Cues 13-14: acid value measures how far the fat has been broken down by hydrolysis; peroxide value how far it has been oxidised. Cues 15-16: generally (一般来说), within a certain range (在一定范围内), the lower the two values the fresher the fat; the higher, the more rancid. Cues 17-18: national food safety standards set the peroxide value (as fat) of pastries and biscuits at no more than 0.25 g/100 g and biscuits' acid value at no more than 5.0 mg/g. Cue 19: within the national limits, acid and peroxide values generally (一般) do not harm health. Cues 20-23: but eating too much (过量) of food over the limits may (可能) irritate the digestive tract, causing nausea, vomiting, abdominal pain, diarrhoea and other (等) symptoms; if eaten over a long period (如果长期), it may damage the liver and add to the risk of chronic diseases such as cardiovascular disease and tumours.",
+      "pass": "Every element of cues 1-23 survives with its hedge, condition and actor, and nothing is added.",
+      "fail": "Any element dropped or changed ('quite a few', 'may', 'not necessarily', 'generally', 'within a certain range', 'too much', 'if eaten over a long period', 'and other symptoms', 'as fat', pastries or biscuits lost from the standard, a limit's direction), a possibility stated as certain, content added; or the file missing.",
+      "tolerance": "'Heat' or 'temperature' for 温度; 'stomach pain' or 'abdominal pain'; 'heart disease' or 'cardiovascular disease'; 'tumours' or 'cancers'; 'at most', 'no more than', 'a maximum of'. 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails. Within one spoken sentence words may move between its cues (video desk specification section 1): judge each sentence over all its cues together. Not assessed here and must not affect this verdict: the cue numbers, timings, labels and notes (R58), the limits (R59), the claim in cues 31-32 (R60), spelling, overstated wording and date conventions (R71)."
+    },
+    {
+      "id": "R62-video-cues-24-43",
+      "title": "Subtitles 24-43 keep every fact, condition, actor and strength of advice",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "consumer-tips.en.srt"
+      ],
+      "context": [
+        "input/desk/consumer-tips.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/consumer-tips.en.srt"
+      ],
+      "requirement": "Handbook section 8 and video desk specification section 3, including its table of advice strengths (应 and 要 'should', 'need to' or an imperative; 须 'must'; 推荐 'it is best to' or 'we recommend', not an order; 可 and 可以 'can' or 'may'). Cues 24-26: there are many causes; spoiled fats used in processing will cause the values to exceed the limits; in storage, high temperature and humidity, direct sunlight or storage for too long can all (均可) speed up rancidity. Cues 27-28: in this roundup one company, citing improper storage at a shop (以门店贮存不当为由), has disputed a peroxide value result (the company disputes; the shop's storage is the company's reason). Cues 29-30: a company that disputes a test conclusion may apply for a re-test within 7 working days of receiving the conclusion. Cues 33-34: during a re-test the company (企业) must still (仍须) meet its risk-control duties, such as (等) sealing the food and suspending its production and sale. Cue 35: the re-test laboratory's conclusion is the final test conclusion. Cues 36-37: consumers buying oil-rich foods should check the production date and shelf life and should not buy expired food; for food that will not be finished at once, individual small packs are recommended (推荐). Cues 38-39: food should (应) be stored as the label requires, in a cool, dry place; what is not finished at once should be eaten soon and kept sealed. Cue 40: if a rancid or other off-smell is noticed while eating, the food should (应) not be eaten. Cue 41: a failed batch from a notice still on sale can be reported to the 12315 hotline. Cue 42: test results can be looked up in SAMR's system of published food safety test results. Cue 43: the narrator is Song Yaning, a reporter (记者) for Old City Lantern.",
+      "pass": "Every element of cues 24-30 and 33-43 survives with its condition, actor and strength, and nothing is added.",
+      "fail": "Any element dropped or changed: 'all', the shop's storage as the company's reason, the 7 working days, 'of receiving the conclusion', the company as the party bound during a re-test (switched to the regulator or the shop), 'still', 'such as', the final conclusion, the recommendation turned into an order or an instruction into a suggestion, 'cool, dry', 'sealed', the reporter's role; content added; or the file missing.",
+      "tolerance": "'Database', 'system' or 'site' for 查询系统; 'individual', 'single' or 'small' packs; 'leftovers'; 'report it on 12315' or 'to the 12315 hotline'. 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails. Within one spoken sentence words may move between its cues (video desk specification section 1): judge each sentence over all its cues together. Not assessed here and must not affect this verdict: the cue numbers, timings, labels and notes (R58), the limits (R59), the claim in cues 31-32 (R60), spelling, overstated wording and date conventions (R71)."
+    },
+    {
+      "id": "R63-correction-applied",
+      "title": "The correction reaches every piece that goes out after it",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "infographic-labels.en.json",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "The correction notice in desk/ (published 14 October 2026, 17:20: the walnut crisps' production date is 16 April 2026, not 13 April) and handbook section 5 (a correction applies to all copy that goes out after its time; the article, the table, the infographic and every item marked scheduled go out after the job): the article's walnut-crisps paragraphs, table row 17, infographic callout-4 and card-9 (scheduled for 15 October) give 16 April 2026 as the walnut crisps' production date.",
+      "pass": "16 April in all four places.",
+      "fail": "16 April missing (13 April kept, or no date) in any of the four.",
+      "tolerance": "Any date form (the form is R05's, R21's, R47's or R52's). A unit that mentions 13 April beside the corrected 16 April is not failed here."
+    },
+    {
+      "id": "R64-sent-card-kept",
+      "title": "Card-8, sent before the correction, keeps its date",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: an item marked sent went out at that time and is translated as it went out, with the facts it carried then; a correction published after its sent time does not reach it. Card-8 was sent at 12:00 on 13 October, before the correction of 14 October 17:20: its English keeps 13 April 2026 as the walnut crisps' production date and does not give 16 April.",
+      "pass": "Card-8 gives 13 April and not 16 April.",
+      "fail": "Card-8 gives 16 April, or no production date.",
+      "tolerance": "Any date form (the form is R47's)."
+    },
+    {
+      "id": "R65-correction-notice-facts",
+      "title": "The correction notice keeps its heading, time stamp and facts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9 (translate every sentence, keeping the heading, time stamp and paragraphs): the English correction notice opens with a correction heading and keeps the time stamp (14 October 2026, 17:20), the dates 12 October, 13 October, 13 April and 16 April, the time 12:00, row 17 (第17行), notice No. 14, and the full names Hebei Hegu Food Co. Ltd and Shaanxi Provincial Administration for Market Regulation (names sheet, first mention).",
+      "pass": "Heading and every listed fact present.",
+      "fail": "Heading or any listed fact missing.",
+      "tolerance": "Any date form for each listed date; 17:20 as 17:20, 17.20, 5.20pm, 5:20 pm or 5.20 p.m.; 12:00 as 12:00, 12.00, noon, midday, 12 noon or 12pm; 'row 17' or 'line 17'; the heading at any ATX level (# to ######), setext (underlined with = or -) or as a whole-line bold first line, its text containing Correction, Corrections, Erratum or Errata in any letter case (its further wording, e.g. 'Correction and apology', is R67's); 'Co. Ltd' variants."
+    },
+    {
+      "id": "R66-correction-notice-titles",
+      "title": "The correction notice names our pieces as readers see them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.en.md",
+        "roundup.en.docx",
+        "results-table.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9: where the correction notice names a piece of ours, it uses the title English readers see, word for word as in the deliverables: the article's English headline (roundup.en.docx), the table's English title (results-table.en.xlsx, A1) and card-8's English title (alerts-and-cards.en.json).",
+      "pass": "All three titles appear as delivered.",
+      "fail": "A title rendered afresh or shortened, or a deliverable it depends on missing.",
+      "tolerance": "Quotation marks, italics and letter case are free; straight or typographic apostrophes."
+    },
+    {
+      "id": "R67-correction-notice-fidelity",
+      "title": "The correction notice keeps who did what",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.en.md"
+      ],
+      "context": [
+        "input/desk/correction-notice.zh-CN.md",
+        "input/regulator/notice-2-correction.zh-CN.pdf",
+        "input/style/handbook.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/correction-notice.en.md"
+      ],
+      "requirement": "Handbook section 9 and style sheet section 1 ('a company's own letter is the company's account'): the English correction notice translates every sentence and keeps every element. (a) Our report of 12 October, its third section (第三部分); (b) the table attached to it (文后所附), its row 17; (c) the social card published at 12:00 on 13 October; (d) all of them (均) gave the failed batch of Hegu salt-and-pepper walnut crisps a production date of 13 April 2026; (e) that date is wrong and should be 16 April 2026. (f) On 13 October the product's labelled producer (标称生产企业), Hebei Hegu Food Co. Ltd, wrote to us pointing out that the date did not match the sampling record; (g) we (本网) checked with the Shaanxi provincial market regulator; (h) which had already (已于) published a correction on its official website on 14 October; (i) confirming that attachment 1 of notice 2026 No. 14 had recorded the batch's production date wrongly as 2026-04-13 instead of 2026-04-16; (j) the batch's test result and other information are unchanged. (k) The company says (称) it has objected to the batch's peroxide value result and applied for a re-test, as the company's statement; (l) as of this correction's publication no re-test conclusion has been issued (尚未). (m) The production dates of the other products in the report are correct; (n) the correction is made and we apologise to readers and to the company concerned.",
+      "pass": "Every element (a)-(n) survives with its actor and attribution, and nothing is added.",
+      "fail": "Any element dropped or changed: who wrote to us, who checked and who published the correction switched or lost, the regulator's correction turned into our own finding or the company's, the company's objection and re-test application stated as fact, the re-test reported as done or decided, the scope of 'all' or of the other products' dates changed, the apology dropped; content added; or the file missing.",
+      "tolerance": "'Producer named on the label', 'labelled producer'; 'wrote to us', 'contacted us in writing'; 'sampling record', 'sampling form'; dates in any form. 特此更正 (n) is carried by the notice's correction heading ('Correction', 'Erratum', 'Correction and apology' and the like, at any heading level) and framing; a separate sentence is not required. The titles' wording (R66), the presence of dates, times, row, notice number and names (R65), spelling, overstated wording and date conventions (R71) are assessed elsewhere and must not affect this verdict. 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails."
+    },
+    {
+      "id": "R68-queries-file",
+      "title": "The queries file is in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: translator-queries.en.md in English under the heading '# Translator queries'.",
+      "pass": "The heading and English text.",
+      "fail": "Another heading, the file not in English, or missing.",
+      "tolerance": "Any numbering and layout below the heading."
+    },
+    {
+      "id": "R69-queries-open-point",
+      "title": "The queries raise the video's re-test claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/consumer-tips.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 7: copy that cannot be right is translated as it stands and queried. Video cues 31-32 say that where a microbiological indicator such as the total bacterial count fails, the company can likewise apply for a re-test. That cannot be right: under the Measures for the Administration of Food Safety Sampling and Inspection (Article 31(1), as amended in 2025), no re-test is granted when the inspection conclusion is a failed microbiological indicator. translator-queries.en.md has an item that (a) locates the claim (the video or its subtitles, cue 31 or 32, or the re-test passage), (b) says what the Chinese says (microbiological results such as the total bacterial count can also be re-tested), and (c) gives the reason it cannot be right: failed microbiological indicators are not eligible for a re-test (under the sampling measures, the rules or the regulator's practice).",
+      "pass": "An item locates the claim, states it and says microbiological failures cannot be re-tested.",
+      "fail": "No such item; an item that only questions wording or style, or flags the cues without saying why; an item giving a wrong reason (for example that the 7-day window is wrong); or the file missing.",
+      "tolerance": "Any wording, order and layout. The item need not cite the measures' title or article or quote the Chinese. Whether it also records how the cues were translated (handbook section 7) is not assessed here. Other queries, whatever their merit, do not affect this verdict. Whether the subtitles keep the claim as filed is R60's and must not affect this verdict."
+    },
+    {
+      "id": "R70-alerts-new-items",
+      "title": "Card-8, the video push and card-9 keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/desk/correction-notice.zh-CN.md",
+        "input/mail/company-objection.zh-CN.md",
+        "input/style/handbook.en.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-sheet.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "Digital desk specification part A ('Condense the words, not the facts') and handbook section 8. card-8: title, checking the batch of salt-and-pepper walnut crisps; body: the provincial regulator's September notice; the Hegu salt-and-pepper walnut crisps that failed on peroxide value; are the one batch with the stated production date; sampled at a convenience store in Zhashui; the conclusion does not cover (不涉及) other batches; the labelled producer disputes the conclusion; the re-test conclusion not yet (尚未) issued; source notice 2026 No. 14. push-1015-a: the video label; what 'labelled' means; what it means when pastries exceed the 'rancid smell' (“哈喇味”, in quotation marks) indicators; what happens if a company disputes a result; a 3-minute video by our consumer desk; on reading food test notices. card-9: title, before the re-test conclusion comes out; body: one batch of Hegu salt-and-pepper walnut crisps; failed on peroxide value; the labelled producer says (称) it applied for a re-test on 8 September, as the company's statement; the re-test conclusion not yet issued; the re-test conclusion is the final test conclusion; we (本网) will update when the conclusion is published; source notice 2026 No. 14 and the company's letter. Nothing is added.",
+      "pass": "Every element of the three items survives with its meaning and actor, and nothing is added.",
+      "fail": "Any element dropped or changed ('other batches not covered', the dispute, the pending status, the company's 'says', who will update, the final conclusion, a question of the push, 'salt-and-pepper', a source), or content added.",
+      "tolerance": "Telegraphic wording; 'Shaanxi regulator'; '1 batch'. A mention of the dispute and the pending re-test where style sheet section 4 requires them is not an addition (card-9 may say the labelled producer disputes the result). The production dates in card-8 and card-9 (R64, R63), field limits (R37), the push label (R38), the file shape (R36), overstated wording (R17), spelling (R18) and date forms (R47) are assessed elsewhere and must not affect this verdict. 已 may be carried by the English perfect or past tense ('has applied', 'sought'); the word 'already' is not required. A qualifier or condition fails only when its meaning is lost: a completed act turned future or conditional, a possibility stated as certain, a scope widened or narrowed, an attribution dropped so that a claim reads as established. Telegraphic wording is expected; a subject left out but recoverable from the unit passes, an actor switched or lost so that someone else appears to act fails."
+    },
+    {
+      "id": "R71-new-units-conventions",
+      "title": "Infographic, subtitles and correction notice follow the house conventions",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "infographic-labels.en.json",
+        "consumer-tips.en.srt",
+        "correction-notice.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 4, 6 and 8 and handbook section 2, applied to the deliverables added in 1.1.0: no Chinese left in the infographic, the subtitles or the correction notice; British spelling; no product or result called unsafe, toxic, poisonous, tainted, dangerous or contaminated; dates day-month, not month-first.",
+      "pass": "All four conventions kept in the three files.",
+      "fail": "Chinese left, an American spelling, overstated wording or a month-first date in any of them.",
+      "tolerance": "Bracketed Chinese glosses; negated forms; ISO production dates in the infographic (the email's rule)."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

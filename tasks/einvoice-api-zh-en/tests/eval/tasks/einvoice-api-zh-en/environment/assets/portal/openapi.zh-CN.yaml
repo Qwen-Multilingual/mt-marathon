@@ -1,0 +1,948 @@
+openapi: 3.0.3
+info:
+  title: 栖川开票开放平台 API
+  version: 3.0.0
+  description: 栖川开票开放平台提供蓝字发票开具、红字发票处理、发票查询下载和发票额度查询接口。除获取访问令牌接口外，所有请求都必须携带 `Authorization`、`X-Qc-Timestamp`、`X-Qc-Nonce` 和 `X-Qc-Signature` 请求头，签名方法见接入指南第 4.2 节。金额字段均以字符串表示，单位为元，保留两位小数。
+servers:
+- url: https://openapi.qichuan.example/v3
+  description: 生产环境
+- url: https://sandbox.openapi.qichuan.example/v3
+  description: 沙箱环境，开具的发票不具有法律效力
+tags:
+- name: auth
+  description: 认证
+- name: invoices
+  description: 蓝字发票的开具、查询和下载
+- name: red-invoices
+  description: 红字发票、红字确认单和红字信息表
+- name: quota
+  description: 发票总额度
+- name: devices
+  description: 税控设备（仅适用于传统发票）
+- name: sandbox
+  description: 沙箱专用接口，生产环境不可用
+paths:
+  /auth/token:
+    post:
+      tags:
+      - auth
+      operationId: createToken
+      summary: 获取访问令牌
+      description: 使用 `appId` 和 `appSecret` 获取 `accessToken`，有效期为 7200 秒。有效期内重复获取返回同一个令牌。本接口每个应用每分钟最多调用 10 次，且不需要签名。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+      responses:
+        '200':
+          description: 获取成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: '`appId` 或 `appSecret` 错误'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /invoices:
+    post:
+      tags:
+      - invoices
+      operationId: issueInvoice
+      summary: 开具蓝字发票（同步返回结果）
+      description: 开具一张蓝字发票并同步返回开具结果。开具数电发票的，开票员须已完成实人认证，不含税金额不得超过本月剩余发票总额度。票面内容（项目名称、规格型号、单位、备注）应当使用中文。
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceRequest'
+      responses:
+        '200':
+          description: 已受理；开具结果见 `data.status`
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceResult'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 开票员实人认证已失效（`INV-4120`）或开票主体未授权
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 发票额度不足（`QUOTA-3001`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      tags:
+      - invoices
+      operationId: listInvoices
+      summary: 分页查询发票（日期范围不超过 31 天）
+      description: 按业务单号、开票日期范围或发票状态分页查询发票。开票日期范围不超过 31 天。本接口另受每个开票主体每秒 20 次的限制。
+      parameters:
+      - name: orderId
+        in: query
+        required: false
+        description: 调用方业务单号
+        schema:
+          type: string
+      - name: startDate
+        in: query
+        required: false
+        description: 开票日期范围的起始日期（含）
+        schema:
+          type: string
+          format: date
+      - name: endDate
+        in: query
+        required: false
+        description: 开票日期范围的结束日期（含），与起始日期相差不超过 31 天
+        schema:
+          type: string
+          format: date
+      - name: status
+        in: query
+        required: false
+        description: 发票状态
+        schema:
+          type: string
+          enum:
+          - PROCESSING
+          - ISSUED
+          - FAILED
+      - name: pageNo
+        in: query
+        required: false
+        description: 页码，从 1 开始
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        description: 每页条数，不超过 100
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoicePage'
+  /invoices/batch:
+    post:
+      tags:
+      - invoices
+      operationId: issueInvoiceBatch
+      summary: 批量开具蓝字发票（超过 10 张时异步处理）
+      description: 一次最多提交 100 张发票。超过 10 张的，转为异步处理，立即返回 `batchId`，开具结果通过开票结果通知逐张推送；不超过 10 张的，同步返回每张发票的开具结果。任意一张发票校验失败的，整批不予受理。
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceBatchRequest'
+      responses:
+        '200':
+          description: 同步处理完成，返回每张发票的开具结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceBatchResult'
+        '202':
+          description: 已转为异步处理，返回 `batchId`
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceBatchResult'
+        '400':
+          description: 张数超过上限（`REQ-2010`）或有发票校验失败，整批未受理
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /invoices/batch/{batchId}:
+    get:
+      tags:
+      - invoices
+      operationId: getInvoiceBatch
+      summary: 查询批量开票结果
+      description: 查询异步批量开票的处理进度和每张发票的开具结果。
+      parameters:
+      - name: batchId
+        in: path
+        required: true
+        description: 批量开票时返回的批次号
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceBatchResult'
+  /invoices/{invoiceId}:
+    get:
+      tags:
+      - invoices
+      operationId: getInvoice
+      summary: 查询发票详情
+      description: 查询单张发票的状态和票面信息。数电发票另外返回用途确认状态、入账确认状态和冲红状态，可据此判断冲红应走直接冲红还是确认单路径。
+      parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceResult'
+        '404':
+          description: 发票不存在或不属于已授权的开票主体
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /invoices/{invoiceId}/file:
+    get:
+      tags:
+      - invoices
+      operationId: downloadInvoiceFile
+      summary: 获取发票文件下载链接（计入下载次数）
+      description: 返回发票文件的下载链接，链接有效期为 15 分钟。每次调用都会使数电发票票面的“下载次数”加一，请在首次下载后自行保存文件。传统发票不支持 `XML` 格式。
+      parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+      - name: format
+        in: query
+        required: true
+        description: 文件格式；`XML` 仅适用于数电发票
+        schema:
+          type: string
+          enum:
+          - PDF
+          - OFD
+          - XML
+      responses:
+        '200':
+          description: 返回下载链接
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileLink'
+  /red-invoices:
+    post:
+      tags:
+      - red-invoices
+      operationId: issueRedInvoice
+      summary: 开具红字发票
+      description: 开具红字发票，用于全额或部分冲红。数电发票未进行用途确认及入账确认的，传入 `blueInvoiceNumber` 直接冲红；经确认单确认的，传入 `confirmationId`；通过税控设备开具的专用发票，传入 `redInfoFormNo`。三者只能传入其中一个。累计冲红金额（不含税）不得超过原蓝字发票的金额。
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedInvoiceRequest'
+      responses:
+        '200':
+          description: 开具成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceResult'
+        '409':
+          description: 蓝字发票已用途确认或入账确认，须改走确认单路径（`RED-4301`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 累计冲红金额超过原发票金额（`RED-4306`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /red-confirmations:
+    post:
+      tags:
+      - red-invoices
+      operationId: createRedConfirmation
+      summary: 发起红字确认单（72 小时内未确认自动作废）
+      description: 蓝字数电发票已进行用途确认或入账确认的，由开票方或受票方发起红字确认单，经对方确认后由开票方开具红字发票。确认单发起后 72 小时内未经对方确认的，自动作废。已用于出口退税勾选和确认的蓝字发票不能发起确认单（`RED-4305`）；收购类发票不使用确认单（`RED-4307`）。
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedConfirmationRequest'
+      responses:
+        '201':
+          description: 确认单已发起，状态为 `PENDING`
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedConfirmation'
+        '403':
+          description: 受票方发起的确认单设置了 `autoIssue`（`RED-4304`），或发票为收购类发票（`RED-4307`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 蓝字发票已用于出口退税勾选和确认（`RED-4305`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /red-confirmations/{confirmationId}:
+    get:
+      tags:
+      - red-invoices
+      operationId: getRedConfirmation
+      summary: 查询红字确认单
+      description: 查询确认单的状态、发起方和冲红金额。
+      parameters:
+      - $ref: '#/components/parameters/ConfirmationId'
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedConfirmation'
+  /red-confirmations/{confirmationId}/accept:
+    post:
+      tags:
+      - red-invoices
+      operationId: acceptRedConfirmation
+      summary: 确认红字确认单（仅限对方操作）
+      description: 由发起方以外的一方确认确认单，须在发起后 72 小时内完成。开票方发起且设置了 `autoIssue` 的，确认后由开放平台自动开具红字发票；其他情况下，确认后由开票方调用 `POST /red-invoices` 开具。
+      parameters:
+      - $ref: '#/components/parameters/ConfirmationId'
+      responses:
+        '200':
+          description: 已确认
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedConfirmation'
+        '409':
+          description: 确认单已超过 72 小时自动作废（`RED-4302`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /red-confirmations/{confirmationId}/reject:
+    post:
+      tags:
+      - red-invoices
+      operationId: rejectRedConfirmation
+      summary: 拒绝红字确认单（仅限对方操作）
+      description: 由发起方以外的一方拒绝确认单。拒绝后确认单状态为 `REJECTED`，不能再确认；仍需冲红的，应当重新发起。
+      parameters:
+      - $ref: '#/components/parameters/ConfirmationId'
+      responses:
+        '200':
+          description: 已拒绝
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedConfirmation'
+  /red-confirmations/{confirmationId}/revoke:
+    post:
+      tags:
+      - red-invoices
+      operationId: revokeRedConfirmation
+      summary: 撤销红字确认单（仅限发起方，对方确认前）
+      description: 发起方在对方确认之前撤销确认单，撤销后状态为 `REVOKED`。对方已确认的确认单不能撤销（`RED-4303`）。
+      parameters:
+      - $ref: '#/components/parameters/ConfirmationId'
+      responses:
+        '200':
+          description: 已撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedConfirmation'
+        '409':
+          description: 对方已确认，不能撤销（`RED-4303`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /red-info-forms:
+    post:
+      tags:
+      - red-invoices
+      operationId: createRedInfoForm
+      summary: 提交红字信息表（仅限税控设备开具的专用发票）
+      description: 为通过税控设备开具的增值税专用发票提交《开具红字增值税专用发票信息表》。购买方已将专用发票用于申报抵扣的，信息表由购买方填开，不填写蓝字发票代码和号码。税务机关系统校验通过后返回 `redInfoFormNo`。数电发票不使用信息表。
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedInfoFormRequest'
+      responses:
+        '200':
+          description: 校验通过，返回 `redInfoFormNo`
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedInfoForm'
+        '422':
+          description: 信息表未通过税务机关校验（`RED-4310`）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /quota:
+    get:
+      tags:
+      - quota
+      operationId: getQuota
+      summary: 查询发票总额度（不含增值税）
+      description: 查询开票主体本月的发票总额度、已开具金额和剩余额度。发票总额度是一个自然月内发票开具总金额（不含增值税）的上限，由税务机关授予并动态调整；调整额度须经主管税务机关确认，开放平台不能调整。仅使用税控设备的开票主体只返回 `digitalEnabled`。
+      parameters:
+      - name: sellerTaxId
+        in: query
+        required: true
+        description: 开票主体的纳税人识别号
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quota'
+  /devices/{deviceId}:
+    get:
+      tags:
+      - devices
+      operationId: getDevice
+      deprecated: true
+      summary: 【已废弃】查询税控设备状态
+      description: 查询税控设备的连接状态和证书有效期。本接口已废弃，将随 v2.x 一同于 2027-03-31 下线；请改为在栖川云 ERP 中查看设备状态。
+      parameters:
+      - name: deviceId
+        in: path
+        required: true
+        description: 税控设备编号
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+  /sandbox/notifications/replay:
+    post:
+      tags:
+      - sandbox
+      operationId: replayNotification
+      summary: 重放通知（仅限沙箱环境）
+      description: 将指定发票的最近一次通知重新推送到回调地址，用于联调。生产环境调用本接口返回 404。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplayRequest'
+      responses:
+        '202':
+          description: 已安排重新推送
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 在 `Authorization` 请求头中携带 `Bearer` 和 `accessToken`
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 幂等键，开票类请求必须携带，长度不超过 64 个字符。24 小时内重复提交的，返回首次请求的处理结果；未携带的，返回 `REQ-2008`。
+      schema:
+        type: string
+        maxLength: 64
+    Timestamp:
+      name: X-Qc-Timestamp
+      in: header
+      required: true
+      description: 发起请求时的 Unix 时间戳，单位为毫秒。与服务器时间相差超过 3 分钟的请求将被拒绝（`AUTH-1003`）。
+      schema:
+        type: string
+    Nonce:
+      name: X-Qc-Nonce
+      in: header
+      required: true
+      description: 随机字符串，长度为 16 至 32 个字符，10 分钟内不得重复
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 32
+    InvoiceId:
+      name: invoiceId
+      in: path
+      required: true
+      description: 开放平台的发票 ID，不是发票号码
+      schema:
+        type: string
+    ConfirmationId:
+      name: confirmationId
+      in: path
+      required: true
+      description: 确认单 ID
+      schema:
+        type: string
+  schemas:
+    TokenRequest:
+      type: object
+      required:
+      - appId
+      - appSecret
+      properties:
+        appId:
+          type: string
+          description: 应用 ID
+          example: qc_app_7f3a9e21
+        appSecret:
+          type: string
+          description: 应用密钥，只能在服务端使用
+    TokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          description: 访问令牌
+        expiresIn:
+          type: integer
+          description: 有效期，单位为秒
+          example: 7200
+    InvoiceRequest:
+      type: object
+      required:
+      - orderId
+      - invoiceType
+      - sellerTaxId
+      - buyerName
+      - items
+      properties:
+        orderId:
+          type: string
+          description: 调用方业务单号，同一开票主体下唯一
+          example: SO20260915001
+        invoiceType:
+          type: string
+          description: 发票类型。`DIGITAL_` 开头的为数电发票，`TAX_DEVICE_` 开头的为通过税控设备开具的传统发票
+          enum:
+          - DIGITAL_SPECIAL
+          - DIGITAL_NORMAL
+          - TAX_DEVICE_SPECIAL
+          - TAX_DEVICE_NORMAL
+          - TAX_DEVICE_E_NORMAL
+        sellerTaxId:
+          type: string
+          description: 销售方纳税人识别号，须为已授权的开票主体
+        buyerName:
+          type: string
+          description: 购买方名称
+          example: 上海澄远贸易有限公司
+        buyerTaxId:
+          type: string
+          description: 购买方纳税人识别号，15 至 20 位；开具专用发票时必填
+          minLength: 15
+          maxLength: 20
+        items:
+          type: array
+          description: 项目明细；数电发票不超过 2000 行，传统发票不超过 100 行
+          maxItems: 2000
+          items:
+            $ref: '#/components/schemas/InvoiceItem'
+        remarks:
+          type: string
+          description: 备注，不超过 200 个字符，应当使用中文
+          maxLength: 200
+          example: 合同编号 QC-2026-0815
+        notifyUrl:
+          type: string
+          format: uri
+          description: 开票结果通知地址，须为 HTTPS；不填写时使用应用的默认回调地址
+        deliveryEmail:
+          type: string
+          format: email
+          description: 受票方接收发票的电子邮箱
+    InvoiceItem:
+      type: object
+      required:
+      - itemName
+      - taxCode
+      - quantity
+      - unitPrice
+      - amount
+      - taxRate
+      - taxAmount
+      properties:
+        itemName:
+          type: string
+          description: 项目名称，应当使用中文，以税收分类简称开头
+          example: '*信息技术服务*软件维护服务'
+        taxCode:
+          type: string
+          description: 19 位税收分类编码
+          example: '3040201030000000000'
+        specification:
+          type: string
+          description: 规格型号
+          example: 年度维保
+        unit:
+          type: string
+          description: 单位
+          example: 项
+        quantity:
+          type: string
+          description: 数量
+          example: '1'
+        unitPrice:
+          type: string
+          description: 单价（不含税）
+          example: '10000.00'
+        amount:
+          type: string
+          description: 金额（不含税），与数量乘以单价的结果相差不得超过 0.01 元
+          example: '10000.00'
+        taxRate:
+          type: string
+          description: 税率，小数形式
+          example: '0.06'
+        taxAmount:
+          type: string
+          description: 税额
+          example: '600.00'
+    InvoiceResult:
+      type: object
+      properties:
+        invoiceId:
+          type: string
+          description: 开放平台的发票 ID
+        status:
+          type: string
+          description: 发票状态
+          enum:
+          - PROCESSING
+          - ISSUED
+          - FAILED
+        invoiceNumber:
+          type: string
+          description: 发票号码。数电发票为 20 位；传统发票为 8 位，与 `invoiceCode` 一起使用
+          example: '26332000000123456789'
+        invoiceCode:
+          type: string
+          description: 12 位发票代码；数电发票为空字符串
+        issueTime:
+          type: string
+          format: date-time
+          description: 开票时间
+        failCode:
+          type: string
+          description: 开票失败时的错误码
+        failReason:
+          type: string
+          description: 开票失败的原因
+        usageConfirmed:
+          type: boolean
+          description: 受票方是否已进行用途确认（仅数电发票）
+        bookkeepingConfirmed:
+          type: boolean
+          description: 受票方是否已进行入账确认（仅数电发票）
+        redStatus:
+          type: string
+          description: 冲红状态（仅数电发票）：未冲红、已部分冲红或已全额冲红
+          enum:
+          - NONE
+          - PARTIAL
+          - FULL
+    InvoicePage:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: 符合条件的发票总数
+        items:
+          type: array
+          description: 当前页的发票
+          items:
+            $ref: '#/components/schemas/InvoiceResult'
+    InvoiceBatchRequest:
+      type: object
+      required:
+      - invoices
+      properties:
+        invoices:
+          type: array
+          description: 待开具的发票，最多 100 张
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/InvoiceRequest'
+    InvoiceBatchResult:
+      type: object
+      properties:
+        batchId:
+          type: string
+          description: 批次号，仅异步处理时返回
+        results:
+          type: array
+          description: 每张发票的开具结果，顺序与请求一致
+          items:
+            $ref: '#/components/schemas/InvoiceResult'
+        errors:
+          type: array
+          description: 校验失败的发票在请求数组中的序号和错误码
+          items:
+            type: object
+            properties:
+              index:
+                type: integer
+                description: 从 0 开始的序号
+              code:
+                type: string
+                description: 错误码
+    FileLink:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+          description: 文件下载链接，有效期为 15 分钟
+        expiresAt:
+          type: string
+          format: date-time
+          description: 链接失效时间
+    RedInvoiceRequest:
+      type: object
+      required:
+      - redReason
+      - redAmount
+      - redTaxAmount
+      properties:
+        blueInvoiceNumber:
+          type: string
+          description: 直接冲红时传入的蓝字数电发票号码；仅适用于未进行用途确认及入账确认的发票和收购类发票
+        confirmationId:
+          type: string
+          description: 已确认的确认单 ID
+        redInfoFormNo:
+          type: string
+          description: 校验通过的红字信息表编号，仅适用于通过税控设备开具的专用发票
+        redReason:
+          type: string
+          description: 冲红原因：销售退回、开票有误、应税服务中止或销售折让
+          enum:
+          - SALES_RETURN
+          - ISSUE_ERROR
+          - SERVICE_SUSPENDED
+          - SALES_ALLOWANCE
+        redAmount:
+          type: string
+          description: 冲红金额（不含税），为负数；累计冲红金额不得超过原发票金额
+          example: '-10000.00'
+        redTaxAmount:
+          type: string
+          description: 冲红税额，为负数，按原发票税率校验，误差不超过 0.01 元
+          example: '-600.00'
+    RedConfirmationRequest:
+      type: object
+      required:
+      - blueInvoiceNumber
+      - initiatorRole
+      - redReason
+      - redAmount
+      - redTaxAmount
+      properties:
+        blueInvoiceNumber:
+          type: string
+          description: 已进行用途确认或入账确认的蓝字数电发票号码
+        initiatorRole:
+          type: string
+          description: 发起方：开票方或受票方
+          enum:
+          - SELLER
+          - BUYER
+        redReason:
+          type: string
+          description: 冲红原因
+          enum:
+          - SALES_RETURN
+          - ISSUE_ERROR
+          - SERVICE_SUSPENDED
+          - SALES_ALLOWANCE
+        redAmount:
+          type: string
+          description: 冲红金额（不含税），为负数
+        redTaxAmount:
+          type: string
+          description: 冲红税额，为负数
+        autoIssue:
+          type: boolean
+          description: 对方确认后是否由开放平台自动开具红字发票；仅开票方发起时可以设为 `true`
+          default: false
+    RedConfirmation:
+      type: object
+      properties:
+        confirmationId:
+          type: string
+          description: 确认单 ID
+        status:
+          type: string
+          description: 确认单状态：待对方确认、已确认、已开具红字发票、已拒绝、已撤销，或因 72 小时内未经确认而自动作废
+          enum:
+          - PENDING
+          - CONFIRMED
+          - ISSUED
+          - REJECTED
+          - REVOKED
+          - VOID_TIMEOUT
+        initiatorRole:
+          type: string
+          description: 发起方
+          enum:
+          - SELLER
+          - BUYER
+        createdAt:
+          type: string
+          format: date-time
+          description: 发起时间
+        expiresAt:
+          type: string
+          format: date-time
+          description: 确认截止时间，即发起时间后 72 小时
+        redInvoiceNumber:
+          type: string
+          description: 已开具的红字发票号码，仅状态为 `ISSUED` 时返回
+    RedInfoFormRequest:
+      type: object
+      required:
+      - applicantRole
+      - redReason
+      - redAmount
+      - redTaxAmount
+      properties:
+        applicantRole:
+          type: string
+          description: 填开方：购买方或销售方
+          enum:
+          - BUYER
+          - SELLER
+        blueInvoiceCode:
+          type: string
+          description: 蓝字专用发票代码；购买方填开时不填写，销售方填开时必填
+        blueInvoiceNumber:
+          type: string
+          description: 蓝字专用发票号码；购买方填开时不填写，销售方填开时必填
+        redReason:
+          type: string
+          description: 冲红原因
+          enum:
+          - SALES_RETURN
+          - ISSUE_ERROR
+          - SERVICE_SUSPENDED
+          - SALES_ALLOWANCE
+        redAmount:
+          type: string
+          description: 冲红金额（不含税），为负数
+        redTaxAmount:
+          type: string
+          description: 冲红税额，为负数
+    RedInfoForm:
+      type: object
+      properties:
+        redInfoFormNo:
+          type: string
+          description: 红字信息表编号，开具红字专用发票时传入
+    Quota:
+      type: object
+      properties:
+        digitalEnabled:
+          type: boolean
+          description: 开票主体是否已切换为数电发票
+        totalQuota:
+          type: string
+          description: 本月发票总额度（不含增值税）
+        usedAmount:
+          type: string
+          description: 本月已开具金额（不含增值税）
+        remainingQuota:
+          type: string
+          description: 本月剩余额度（不含增值税）
+    Device:
+      type: object
+      properties:
+        deviceId:
+          type: string
+          description: 税控设备编号
+        online:
+          type: boolean
+          description: 设备是否在线
+        certExpiresAt:
+          type: string
+          format: date
+          description: 设备证书到期日
+    ReplayRequest:
+      type: object
+      required:
+      - invoiceId
+      properties:
+        invoiceId:
+          type: string
+          description: 要重放通知的发票 ID
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 错误码，含义见错误码目录
+        message:
+          type: string
+          description: 可以直接展示给最终用户的提示文字
+        resolution:
+          type: string
+          description: 面向开发者的处理方法，不应展示给最终用户
+        requestId:
+          type: string
+          description: 请求 ID，排查问题时请提供
+security:
+- bearerAuth: []

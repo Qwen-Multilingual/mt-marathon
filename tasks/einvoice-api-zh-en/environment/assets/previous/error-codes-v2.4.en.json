@@ -1,0 +1,187 @@
+{
+  "catalogue": "Qichuan Invoicing Open Platform Error Code Catalog",
+  "apiVersion": "2.4",
+  "updated": "2024-06-20",
+  "errors": [
+    {
+      "code": "AUTH-1001",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": false,
+      "message": "Your session has expired. Please sign in again.",
+      "resolution": "`accessToken` is missing, malformed or past its 7,200-second validity. Call `POST /auth/token` to get a new token, retry, and cache the token on your server."
+    },
+    {
+      "code": "AUTH-1002",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": false,
+      "message": "Request signature check failed.",
+      "resolution": "Check the string to sign against Section 4.2 of the integration guide: the path must not include the base URL or query parameters, the body must not be re-serialized after signing, and sandbox and production `appSecret` values must not be mixed."
+    },
+    {
+      "code": "AUTH-1003",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": true,
+      "message": "Request time is more than 5 minutes off server time. Fix the clock and retry.",
+      "resolution": "`X-Qc-Timestamp` is more than 5 minutes off server time. Enable NTP sync, check the timestamp is in milliseconds, then re-sign with a new `X-Qc-Nonce` and resubmit."
+    },
+    {
+      "code": "AUTH-1005",
+      "httpStatus": 403,
+      "category": "auth",
+      "retryable": false,
+      "message": "Access from this network address is not allowed. Contact your administrator.",
+      "resolution": "Source IP {clientIp} is not on the app's allowlist. Add it on the Security Settings page of the Developer Console; each app allows up to 20 addresses or ranges."
+    },
+    {
+      "code": "AUTH-1006",
+      "httpStatus": 403,
+      "category": "auth",
+      "retryable": false,
+      "message": "This invoicing entity has not authorized this app to issue invoices.",
+      "resolution": "Entity {sellerTaxNo} has not authorized this app, or its 1-year authorization has expired. Its admin must authorize or renew under Invoicing Settings > Open Platform Authorization."
+    },
+    {
+      "code": "REQ-2002",
+      "httpStatus": 400,
+      "category": "request",
+      "retryable": false,
+      "message": "Required field missing: {field}",
+      "resolution": "Add the field {field} and resubmit. `buyerTaxNo` is required for special invoices."
+    },
+    {
+      "code": "REQ-2009",
+      "httpStatus": 409,
+      "category": "request",
+      "retryable": false,
+      "message": "Resubmitted content differs from the original request.",
+      "resolution": "The same `Idempotency-Key` was used with a different request body within 24 hours. After changing a request, submit it with a new `Idempotency-Key`."
+    },
+    {
+      "code": "REQ-2010",
+      "httpStatus": 400,
+      "category": "request",
+      "retryable": false,
+      "message": "Too many invoices in the batch.",
+      "resolution": "`POST /invoices/batch` takes at most {maxCount} invoices per request; batches of 10 or more are processed asynchronously. Split the batch and submit the parts separately."
+    },
+    {
+      "code": "INV-4101",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "The seller is not an authorized invoicing entity.",
+      "resolution": "`sellerTaxNo` does not match an invoicing entity authorized for this app. Check the taxpayer ID, or ask the entity's administrator to grant authorization."
+    },
+    {
+      "code": "INV-4102",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "Invalid buyer taxpayer ID: it must be 15 to 18 characters long.",
+      "resolution": "`buyerTaxNo` must be 15 to 20 digits or uppercase letters, with no spaces or hyphens. It is required for special invoices."
+    },
+    {
+      "code": "INV-4103",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "Too many item lines on the invoice.",
+      "resolution": "An invoice can have no more than 100 item lines. Split the items across several invoices."
+    },
+    {
+      "code": "INV-4108",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "An item line amount is calculated incorrectly.",
+      "resolution": "`amount` differs from `quantity` multiplied by `unitPrice` by more than CNY 0.01. Recalculate to two decimal places and resubmit."
+    },
+    {
+      "code": "INV-4110",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "Invoice content must be in Chinese.",
+      "resolution": "Item names, specifications, units and remarks must be in Chinese; in ethnic autonomous areas, one ethnic script in common local use may be used as well.",
+      "rule": "Invoices shall be issued in Chinese. In ethnic autonomous areas, one ethnic script in common local use may be used at the same time.",
+      "ruleSource": "Detailed Rules for the Implementation of the Measures of the People's Republic of China for the Administration of Invoices, Article 30"
+    },
+    {
+      "code": "INV-4115",
+      "httpStatus": 409,
+      "category": "invoice",
+      "retryable": false,
+      "message": "An invoice has already been issued for order {orderId}.",
+      "resolution": "`orderId` must be unique within an invoicing entity. To invoice again, first reverse the original invoice with a red-letter invoice, then submit with a new `orderId`."
+    },
+    {
+      "code": "RED-4310",
+      "httpStatus": 422,
+      "category": "red",
+      "retryable": false,
+      "message": "Red-letter information form failed tax authority validation.",
+      "resolution": "Information form {redInfoNo} failed validation. A buyer filling it in omits the blue-letter invoice code and number; a seller must provide them. Correct and resubmit."
+    },
+    {
+      "code": "RED-4311",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "Special invoice already deducted: the buyer must fill in the information form.",
+      "resolution": "If the buyer has used this special invoice to claim a deduction, the buyer must fill in the information form and provisionally transfer out the input tax listed on it for the current period.",
+      "rule": "Where the buyer has used a special invoice it obtained to claim a deduction, the buyer may fill in and upload, in the new VAT invoice management system (the \"new system\"), the Information Form for Issuing Red-Letter Special VAT Invoices (the \"Information Form\", see the annex), without filling in the corresponding blue-letter special invoice information; the buyer shall provisionally transfer out of the current period's input tax the VAT amount listed in the Information Form and, after obtaining the red-letter special invoice issued by the seller, use it together with the Information Form as accounting vouchers.",
+      "ruleSource": "STA Announcement No. 47 of 2016 (国家税务总局公告2016年第47号), Article 1(1)"
+    },
+    {
+      "code": "SYS-5001",
+      "httpStatus": 503,
+      "category": "system",
+      "retryable": true,
+      "message": "The tax system is temporarily unavailable. Issuance will be retried automatically.",
+      "resolution": "The Open Platform retries automatically within 30 minutes; do not resubmit. If no result notification arrives after 30 minutes, query the invoice status by `invoiceId`."
+    },
+    {
+      "code": "SYS-5002",
+      "httpStatus": 500,
+      "category": "system",
+      "retryable": true,
+      "message": "System busy. Please try again later.",
+      "resolution": "Retry with exponential backoff, starting at no less than 1 second, up to 5 times. If it still fails, contact technical support with the `requestId`."
+    },
+    {
+      "code": "SYS-5003",
+      "httpStatus": 429,
+      "category": "system",
+      "retryable": true,
+      "message": "Too many requests. Please try again later.",
+      "resolution": "Each app may call business endpoints up to 20 times per second. Wait the `Retry-After` seconds, then retry."
+    },
+    {
+      "code": "DEV-6001",
+      "httpStatus": 503,
+      "category": "device",
+      "retryable": true,
+      "message": "Tax control device not connected. Check its network and power.",
+      "resolution": "Check the network and power of device {deviceId}; once it reconnects, resubmit with a new `Idempotency-Key`."
+    },
+    {
+      "code": "OFF-7001",
+      "httpStatus": 422,
+      "category": "offline",
+      "retryable": false,
+      "message": "Offline invoicing period exceeded. Reconnect and upload before issuing again.",
+      "resolution": "The tax control device has been offline longer than `offlineHours`. Reconnect and upload the offline invoices with `POST /devices/{deviceId}/upload` before issuing again."
+    },
+    {
+      "code": "OFF-7002",
+      "httpStatus": 422,
+      "category": "offline",
+      "retryable": false,
+      "message": "Offline invoicing cap exceeded.",
+      "resolution": "The total amount of invoices issued offline exceeds `offlineLimit`. Reconnect and upload the offline invoices before issuing again."
+    }
+  ]
+}

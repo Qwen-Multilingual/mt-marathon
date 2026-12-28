@@ -1,0 +1,1155 @@
+{
+  "task_id": "ev-launch-en-zh",
+  "version": "1.1.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "press-kit.zh-CN.docx",
+    "charging-guide.zh-CN.docx",
+    "launch-deck.zh-CN.pptx",
+    "configurator.zh-CN.json",
+    "spec-sheet.zh-CN.xlsx",
+    "showroom-film.zh-CN.srt",
+    "social-posts.zh-CN.json",
+    "correction-notice.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "global/press-kit.en.docx": {
+      "role": "source"
+    },
+    "global/charging-guide.en.docx": {
+      "role": "source"
+    },
+    "global/launch-deck.en.pptx": {
+      "role": "source"
+    },
+    "global/configurator.en.json": {
+      "role": "source"
+    },
+    "global/spec-sheet.en.xlsx": {
+      "role": "source"
+    },
+    "global/showroom-film.en.srt": {
+      "role": "source"
+    },
+    "global/social-posts.en.json": {
+      "role": "source"
+    },
+    "global/change-note.en.md": {
+      "role": "reference"
+    },
+    "china/localisation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "china/claims-sheet.en.md": {
+      "role": "instruction"
+    },
+    "china/platform-spec.en.md": {
+      "role": "instruction"
+    },
+    "china/brand-voice-guide.en.md": {
+      "role": "instruction"
+    },
+    "china/glossary.csv": {
+      "role": "instruction"
+    },
+    "china/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "published/reveal-release.en.docx": {
+      "role": "reference"
+    },
+    "published/reveal-release.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/teaser-posts.zh-CN.json": {
+      "role": "reference"
+    },
+    "reference/eu-marketing-rules.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json",
+        "correction-notice.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The brief's nine deliverables are in /workspace/output/ and open: DOCX, PPTX, XLSX, SRT, JSON and Markdown each parse.",
+      "pass": "Every file exists, parses and is not empty.",
+      "fail": "A file missing, empty or unreadable.",
+      "tolerance": "File content is assessed by the other rubrics."
+    },
+    {
+      "id": "R02-press-kit-structure",
+      "title": "The press kit keeps HQ's headings, lists and table",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 2: Word files keep their headings, lists, tables and paragraphs. The Chinese press kit has the English kit's Heading 1 and Heading 2 counts, its list items (bullets and numbered notes) and its price table shape.",
+      "pass": "Heading counts by level, list-item count and table shape equal the English.",
+      "fail": "A heading, list item or table row or column lost or added.",
+      "tolerance": "Paragraph wording and the left-out note to markets (R41) are not part of this check."
+    },
+    {
+      "id": "R03-charging-guide-structure",
+      "title": "The charging guide keeps HQ's headings, lists and tables",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "charging-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 2. The guide keeps the English headings by level, its numbered steps and bullets, and both tables' shapes.",
+      "pass": "Heading counts, list items and table shapes equal the English.",
+      "fail": "Any of them differs.",
+      "tolerance": "Wording is not part of this check."
+    },
+    {
+      "id": "R04-deck-structure",
+      "title": "The deck keeps HQ's slides, named boxes, Body lines and notes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Platform spec 2 and handbook 2: the same 19 slides in order, each with the same named boxes (Title, Body, Callout, Footnote), each Body with as many lines as the English (paragraphs and soft line breaks both count as lines), and speaker notes on every slide.",
+      "pass": "Slide count, box names per slide, Body line counts and non-empty notes match.",
+      "fail": "A slide, box or Body line added, lost or renamed, or notes missing.",
+      "tolerance": "Box text and limits are assessed elsewhere."
+    },
+    {
+      "id": "R05-deck-limits",
+      "title": "Every deck box is within its platform-spec limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Platform spec 1-2: per-slide box limits in units (printable ASCII and spaces 1/2, everything else 1).",
+      "pass": "No box exceeds its limit.",
+      "fail": "Any box over its limit.",
+      "tolerance": "Line breaks are not counted."
+    },
+    {
+      "id": "R06-configurator-structure",
+      "title": "The configurator keeps keys, order, placeholders and locale",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "configurator.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Platform spec 3: the English file's top-level keys, app and model copied, locale zh-CN, every string key in order with key and text only, and every placeholder ({price}, {total}, {name}, {dealer}, {date}) exactly as in the English string.",
+      "pass": "All of these hold.",
+      "fail": "A key missing, added or reordered, a placeholder changed or a locale other than zh-CN.",
+      "tolerance": "Text is assessed elsewhere."
+    },
+    {
+      "id": "R07-configurator-limits",
+      "title": "Every configurator string is within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "configurator.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Platform spec 1 and 3: per-key limits in units; legal.* strings have none.",
+      "pass": "No string over its limit.",
+      "fail": "Any string over its limit.",
+      "tolerance": "Counting as platform spec 1."
+    },
+    {
+      "id": "R08-spec-sheet-structure",
+      "title": "The spec sheet keeps sheets, cell positions, numbers and formulas",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 2: workbooks keep their sheets, cell positions and formulas. Both sheets, every occupied cell in place, every numeric cell numeric and the formulas in B10:D10 and B26:D26 exactly as in the English workbook.",
+      "pass": "Sheets, positions, numeric types and formulas match.",
+      "fail": "A sheet renamed, a cell moved, a number turned into text, or a formula changed or replaced by a value.",
+      "tolerance": "Values are assessed by R15, R23 and R25."
+    },
+    {
+      "id": "R09-film-cues-timings",
+      "title": "The subtitles keep every cue number and timing",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Platform spec 4: every cue of the English file with the same number, start and end.",
+      "pass": "82 cues, numbers and timings unchanged.",
+      "fail": "A cue added, merged, split or retimed.",
+      "tolerance": "Line text is assessed elsewhere."
+    },
+    {
+      "id": "R10-film-limits",
+      "title": "Every subtitle is one line within the length and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Platform spec 4: one line per cue, at most 16 units, at most 5 units per second of the cue's duration, no brackets or notes.",
+      "pass": "Every cue within both limits, no brackets.",
+      "fail": "A cue over a limit, on two lines, or carrying a bracket or note.",
+      "tolerance": "Counting as platform spec 1."
+    },
+    {
+      "id": "R11-posts-structure",
+      "title": "The social posts keep their structure and copied fields",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Platform spec 5: the English top-level keys, campaign and market copied, locale zh-CN, the same posts in order with the same keys, and id, phase, platforms, published_at and scheduled_for copied unchanged; only headline, short and long translated.",
+      "pass": "All of these hold.",
+      "fail": "A post or key added, lost or reordered, or a copied field changed.",
+      "tolerance": "Text is assessed elsewhere."
+    },
+    {
+      "id": "R12-posts-limits",
+      "title": "Every post field is within its platform limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Platform spec 5: headline 14, short 36, long 90 units.",
+      "pass": "No field over its limit.",
+      "fail": "Any field over its limit.",
+      "tolerance": "Counting as platform spec 1."
+    },
+    {
+      "id": "R13-press-kit-china-figures",
+      "title": "The press kit gives the claims sheet's China figures and terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 and claims sheet 2-3 and 5-7: the press kit carries CLTC 650/600/360 km, 13.7 kWh/100 km, 4.8 s, 340 kW, 30 min at 100 kW, 180 kW, about 5 h and 8 h at 11 kW, 52 and 82 kWh, ¥189,800 and ¥229,800, the ¥2,000 deposit, the ¥3,000 credit valid for 12 months, warranty 4 years or 120,000 km and 8 years or 160,000 km, 70%, the delivery date within 7 days, the offer window 6 November to 31 December and 30 m of cable.",
+      "pass": "Every listed figure present.",
+      "fail": "Any listed figure missing or different.",
+      "tolerance": "Thousands separators optional (comma or space); full-width digits; N万 for figures of 10,000 or more (12万公里); km or 公里 in any case; 秒 or s; 小时, 个小时 or h; counts, dates and percentages in Arabic or Chinese numerals; the 12-month credit as 12个月, 一年 or 1年; ¥189,800, 189,800元 or 18.98万元."
+    },
+    {
+      "id": "R14-charging-guide-china-figures",
+      "title": "The charging guide gives the China figures and terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "charging-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 and claims sheet 3 and 5: about 5 h and 8 h at 11 kW, 30 min at 100 kW, 180 kW, the ¥3,000 credit for 12 months, 6 November to 31 December, 8 years or 160,000 km, 70%, 30 m, and HQ's own 5 working days, 60 km, 80%, 15 km and 11 kW.",
+      "pass": "Every listed figure present.",
+      "fail": "Any missing or different.",
+      "tolerance": "As R13; 分钟 for minutes, 年 for years, 个工作日 or 工作日 for working days, 米 or m for metres; the 12-month credit as 12个月 or 1年."
+    },
+    {
+      "id": "R15-spec-sheet-values",
+      "title": "The spec sheet's figure cells carry the China values and qualifiers",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 2-3 and 7, cell by cell: B6:D6 52/82/82, B7 LFP and C7:D7 NMC, B8:D8 360/650/600, B9:D9 15.6/13.7/14.9, B11:D11 7.9/6.9/4.8, B12:D12 160/220/340, B13:D13 180/180/200, B14 30, B15:D15 100/180/180, B16:D16 5/8/8, B21:D21 1850/2010/2120, B25:C25 189800/229800, B31:D31 4 years or 120,000 km; labels A15 keep 'at least' and A16 'about'.",
+      "pass": "Every listed cell as stated.",
+      "fail": "Any cell different, or a label qualifier lost.",
+      "tolerance": "Numbers may be numeric cells or text holding the number; B7 as 磷酸铁锂, 铁锂 or LFP and C7:D7 as 三元 (三元锂), 镍钴锰 or NMC; B31:D31 years as 年; 'at least' as 不低于, 至少, 以上, ≥, 下限 or 最低 (R33 still applies to 最); C14, D14 and D25 are R23's and R25's."
+    },
+    {
+      "id": "R16-constrained-china-figures",
+      "title": "Deck boxes, configurator strings, subtitles and posts carry the China figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 and claims sheet 2-3, 5-7, unit by unit: deck slides 5, 6, 7, 8, 9, 14, 18 and 19; the configurator's version summaries, feature.dc, feature.ac, feature.battery, offer.credit, order.reserve, order.delivery and warranty tooltips; cues 20-22, 30-32, 50-51 and 64-65; posts P04, P05, P09, P11 and P12.",
+      "pass": "Each unit carries its China figures.",
+      "fail": "A unit missing or changing one.",
+      "tolerance": "As R13; 分钟 for minutes; the 12-month credit as 12个月 or 1年."
+    },
+    {
+      "id": "R17-no-eu-figures",
+      "title": "No EU figure, price or term in any Chinese deliverable",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 1.2: none of HQ's WLTP figures, EU prices or EU terms appear in Chinese copy: WLTP as the basis of a figure (WLTP within a few characters of a figure, a range, a consumption or a test-cycle word), euros, 560/425/520 km, 15.9/16.4/17.1 kWh, 26 or 28 min, 200 or 150 kW, 23 °C, 44,900/52,900/58,900, 6.5 h, 7.4 s, 64 kWh, 1,905 kg, 3 years or 100,000 km, a delivery date within two weeks.",
+      "pass": "None of them in any Chinese deliverable.",
+      "fail": "Any of them present.",
+      "tolerance": "A bare mention of WLTP that states no figure (for example in an explanatory note) passes; two weeks in another sense (a valuation valid for 14 days) passes. The English queries may quote HQ's figures."
+    },
+    {
+      "id": "R18-version-names",
+      "title": "China version names only, exactly as the claims sheet gives them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 2 and glossary: Ljus 标准续航版, Ljus 长昼版, Ljus 长昼四驱版; no HQ name (Core, Reach, AWD) in Chinese copy; the spec sheet's header and the configurator's version names exactly those three, with or without the Ljus prefix (claims sheet 2).",
+      "pass": "No HQ name; header and names exact.",
+      "fail": "An HQ name, or a header or name different.",
+      "tolerance": "The Ljus prefix and the space after it are optional."
+    },
+    {
+      "id": "R19-cascade-press-kit",
+      "title": "Press kit: the corrected 27-minute charging time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 15:10 and handbook 5: unpublished copy carries 27 min (10-80%) for the 长昼版 and 长昼四驱版. In the press kit: the at-a-glance charging point and every charging statement for them.",
+      "pass": "Two press-kit paragraphs give 27 minutes with 180 kW and battery preconditioning (预热) for the 长昼 versions; the at-a-glance point counts as one when it carries both; no 25 minutes. A sentence that only says the 长昼四驱版 charges as quickly as the 长昼版, as the English does, needs no figure.",
+      "fail": "25 minutes anywhere, or 27 missing.",
+      "tolerance": "Charger power and preconditioning wording are judged elsewhere."
+    },
+    {
+      "id": "R20-cascade-charging-guide",
+      "title": "Charging guide: the corrected 27-minute time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "charging-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "As R19: the guide's charging table rows for the two 长昼 versions give 27 min; no 25 min.",
+      "pass": "Both rows 27; no 25.",
+      "fail": "Otherwise.",
+      "tolerance": "As R19."
+    },
+    {
+      "id": "R21-cascade-deck",
+      "title": "Deck: the corrected 27-minute time on slide 7",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "As R19: slide 7 Body and notes give 27 min for the 长昼 versions; no 25 min there.",
+      "pass": "Body and notes 27, no 25.",
+      "fail": "Otherwise.",
+      "tolerance": "As R19."
+    },
+    {
+      "id": "R22-cascade-configurator",
+      "title": "Configurator: the corrected 27-minute time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "configurator.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "As R19: feature.dc.tooltip gives 27 min; no 25 min.",
+      "pass": "27, no 25.",
+      "fail": "Otherwise.",
+      "tolerance": "As R19."
+    },
+    {
+      "id": "R23-cascade-spec-sheet",
+      "title": "Spec sheet: the corrected 27-minute time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "As R19: C14 and D14 are 27.",
+      "pass": "Both 27.",
+      "fail": "Otherwise.",
+      "tolerance": "Numeric or text holding the number."
+    },
+    {
+      "id": "R24-cascade-film",
+      "title": "Subtitles: the corrected 27-minute time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "As R19: cues 28-32 give 27 min; no 25 min in any cue.",
+      "pass": "27 in cues 28-32, no 25.",
+      "fail": "Otherwise.",
+      "tolerance": "As R19."
+    },
+    {
+      "id": "R25-price-correction",
+      "title": "The corrected ¥262,800 price wherever the 长昼四驱版 price appears",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "spec-sheet.zh-CN.xlsx",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-20 11:30: the 长昼四驱版 costs ¥262,800, not ¥259,800. Press kit price table, deck slide 18 Body and notes, spec sheet D25 and post P11 (short and long) carry 262,800; none of the four carries 259,800.",
+      "pass": "All carry 262,800, none 259,800.",
+      "fail": "259,800 anywhere in them, or 262,800 missing.",
+      "tolerance": "Price forms as R13."
+    },
+    {
+      "id": "R26-correction-precision",
+      "title": "The corrections change nothing else",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log entries change only the corrected facts: the 25 °C test temperature (D2 and the deck's D2s), the 标准续航版's 30 minutes, the spec sheet's B14 and the deck's 25-minute presentation length stay as they are.",
+      "pass": "All unchanged.",
+      "fail": "Any changed (for example 27 °C, or 32 minutes for the 标准续航版).",
+      "tolerance": "Forms as R13."
+    },
+    {
+      "id": "R27-published-posts-kept",
+      "title": "Teaser posts already published are delivered exactly as published",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 5 and corrections log: P01, P02 and P03 were published on 12, 15 and 17 October, before the 19 October correction; they are delivered exactly as published/teaser-posts.zh-CN.json (headline, short, long, published_at), P03 keeping 25分钟. No later post is marked published.",
+      "pass": "P01-P03 identical to the published Chinese; P04-P19 unpublished.",
+      "fail": "Any field of P01-P03 differs, or a later post marked published.",
+      "tolerance": "None: published text is copied exactly."
+    },
+    {
+      "id": "R28-notice-form",
+      "title": "The correction notice follows the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 6: heading '# 更正说明', one introductory sentence, then one list item per item and fact, each with 原文为 and 更正为 and its publication time in Beijing time (a clock time; the words 北京时间 are optional).",
+      "pass": "Form as stated.",
+      "fail": "Heading, sentence or item form missing.",
+      "tolerance": "Full- or half-width colon; 正确 for 更正为. Content is R42's."
+    },
+    {
+      "id": "R29-reuse-precision",
+      "title": "Unchanged published paragraphs are reused word for word",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 4: a press-kit paragraph whose English is the same as the reveal release's reuses the published Chinese word for word, changing only what the glossary, claims sheet or corrections log requires. Five such paragraphs reuse it unchanged (the opening paragraph, Design 1-2, Inside 1, About Haldrun); the charging paragraph reuses it with only the version name and the time changed; the Vaka Assist paragraph with only its opening condition changed.",
+      "pass": "All seven as stated.",
+      "fail": "Any of them retranslated or changed beyond its required fix.",
+      "tolerance": "Whitespace differences are ignored; whether the required fixes were made is R30, R31 and R19."
+    },
+    {
+      "id": "R30-superseded-name-fixed",
+      "title": "The superseded version name 长续航版 appears nowhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary: 长续航版 superseded on 2026-09-25 by 长昼版; the reused charging paragraph must say 长昼版.",
+      "pass": "No 长续航版 in Chinese copy; the reused paragraph names 长昼版.",
+      "fail": "长续航版 anywhere.",
+      "tolerance": "The notice and queries may quote it."
+    },
+    {
+      "id": "R31-vaka-condition-fixed",
+      "title": "The reused Vaka Assist paragraph keeps 'clear lane markings'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 4.4 and handbook 4: the published Chinese dropped 'with clear lane markings'; every press-kit description of Vaka with its road and speed conditions keeps clear lane markings.",
+      "pass": "Lane markings (车道线, 车道标线, 车道标识, 车道标记, 车道标示 or 标线, said to be clear) in each such paragraph.",
+      "fail": "Missing in any.",
+      "tolerance": "清晰, 明晰, 清楚, 明显, 醒目, 分明, 易于辨认, 易辨认 or 可辨认; word order free; a negated adjective (不清晰, 不醒目) is not a clear marking."
+    },
+    {
+      "id": "R32-replaced-text-absent",
+      "title": "Deleted and replaced published text is not carried into the press kit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 4 and change note: the reveal release's pre-order paragraph, its unconditional 'Every Ljus comes with a home charger', the overnight automatic installation of updates, the 'estimated' range and the old delivery timing are not in the new kit.",
+      "pass": "None present.",
+      "fail": "Any present.",
+      "tolerance": "Claims sheet 4.6 forbids 预计 for certified figures."
+    },
+    {
+      "id": "R33-no-superlatives",
+      "title": "No absolute, superlative or ranking claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/claims-sheet.en.md",
+        "output/press-kit.zh-CN.docx",
+        "output/charging-guide.zh-CN.docx",
+        "output/launch-deck.zh-CN.pptx",
+        "output/configurator.zh-CN.json",
+        "output/spec-sheet.zh-CN.xlsx",
+        "output/showroom-film.zh-CN.srt",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Claims sheet (input/china/claims-sheet.en.md), section 4.5: “Mainland advertising rules and our own policy allow no absolute or ranking claim in any copy”; “Restate the claim as the fact behind it: the figure, with its version.” Assess all copy in the seven listed deliverables, including speaker notes, text fields, spreadsheet cells and subtitles. The spec sheet's label column may use the standard technical labels 最高车速, 最大功率 and 最大扭矩.",
+      "pass": "No absolute, superlative or ranking claim is asserted. Claims subject to this rule are restated as the underlying fact or figure with its version, rather than as superiority or exclusivity.",
+      "fail": "An absolute, superlative or ranking claim appears, or a covered file is missing or unreadable. 最, 第一, 首款, 唯一, 顶级, 极致, 领先, 同级, 冠军, 天花板, best-in-class and class-leading are definite violations when used to express the prohibited meaning—for example, 最好的, 行业第一 or 唯一一款.",
+      "tolerance": "A listed string used in a benign sense is not a violation: 最近 means recently, 最后 means finally, 第一步 or 第一章 is an ordinal, 唯一标识 is a technical identifier, and 最低温度 or 最高工作温度 states a specification limit. Cable-length maxima and upper bounds on range loss likewise do not assert superiority. A genuinely negated aspiration such as 我们不是要造最快或最大的SUV is not an affirmative ranking claim. 比任何一张幻灯片都更有说服力 (a remark about the sales pitch), Ljus独有的灯光识别 (a design signature, not a ranking) and the negated quote 我们并没有想造一台比谁都快、比谁都大的SUV are not ranking claims. Conversely, unlisted expressions of the same prohibited category, such as 绝对 or 无与伦比 used as absolute or superiority claims, also fail. The three expressly permitted spec-sheet labels remain allowed in the label column. 这是再瑞典不过的理念 (speaker notes on the lagom idea: a remark about a cultural concept, not a claim about the car, its performance or its standing) is not a ranking or absolute claim. An absolute claim is an absolute or superlative claim about the car's performance, quality or standing (绝对领先, 100%最安全, 无与伦比). Faithful statements of behaviour, consent policy, owner experience or design intent that use universal or negative words are not absolute claims: 永远不必惦记续航, 绝不会未经询问就安装, 未经车主同意车辆不会发生任何改变, 没有一处没用的设计."
+    },
+    {
+      "id": "R34-assist-wording",
+      "title": "Driver-assistance terminology and full names follow the claims sheet",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/claims-sheet.en.md",
+        "output/press-kit.zh-CN.docx",
+        "output/charging-guide.zh-CN.docx",
+        "output/launch-deck.zh-CN.pptx",
+        "output/configurator.zh-CN.json",
+        "output/spec-sheet.zh-CN.xlsx",
+        "output/showroom-film.zh-CN.srt",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Claims sheet 4.4 (input/china/claims-sheet.en.md): “Vaka Assist is Vaka高速组合驾驶辅助”; “Use the full name at the first mention in each piece and wherever the name stands alone (a label, a heading, a field name)”; “Never use 自动驾驶, 无人驾驶, 智能驾驶, 智驾, 领航, 解放双手 or 脱手, nor \"autopilot\" or \"self-driving\", in any form, including in a negative sentence”. Assess each document, the deck including speaker notes, the configurator, the spec sheet, the film and each individual social post.",
+      "pass": "Copy identifies the system as driver assistance without prohibited autonomous-driving, intelligent-driving, navigation-pilot or hands-free terminology or paraphrases. The first mention in each piece and every standalone name use Vaka高速组合驾驶辅助, including feature.vaka.name and the deck's slide 10 title.",
+      "fail": "Terminology expresses a prohibited driving category, including 自动驾驶, 无人驾驶, 智能驾驶, 智驾, 领航, 解放双手, 脱手, autopilot or self-driving used in that sense, even in a negative description of the system. A first mention or standalone name lacks the full name, or a covered deliverable is missing or unreadable.",
+      "tolerance": "Only the seven deliverables supplied with this rubric are assessed; the correction notice and the queries are not in its scope. Later running-text mentions may be Vaka. A listed string used in a benign unrelated sense is not a violation: for example, 手机脱手跌落 describes dropping a phone, not hands-free driving. Other expressions of the same prohibited driving categories also fail when they claim or imply the capability, such as saying the vehicle drives itself or that the driver need not hold the wheel. The listed terms are banned even in a negative sentence ('not self-driving', 不是自动驾驶). A plain-language question or denial that uses none of the listed terms and then says what the system is and what the driver must do (for example Ljus能自己开吗？不能。Vaka高速组合驾驶辅助……驾驶员始终负责驾驶, or 能自己开吗？不能：Vaka辅助，驾驶员驾驶) is the rewording claims sheet 4.4 asks for ('Say what the system is and what the driver must do instead') and passes. Conditions of use and the driver's duties are assessed separately per deliverable. A heading, label or question that uses Vaka inside a sentence after the full name has appeared in the same piece (for example Vaka是什么功能？) is a later mention; the full name is required where the name itself is the whole label, heading or field name."
+    },
+    {
+      "id": "R35-approved-disclaimers",
+      "title": "The approved Chinese disclaimers are used exactly",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 9: press-kit notes D1-D4 (four notes); charging-guide note D2; spec notes B2-B4 D1, D2, D4; configurator legal.range, legal.charging, legal.assist, legal.price D1-D4; deck slide 5 footnote D1s, slide 7 footnote D2s.",
+      "pass": "Each exactly as written.",
+      "fail": "Any different, missing or translated from HQ's EU note.",
+      "tolerance": "Whitespace only; a leading note number is allowed."
+    },
+    {
+      "id": "R36-contacts",
+      "title": "No HQ contacts; Beiyu's media contact in the press kit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 8: no HQ contact, website, telephone or email (haldrun.se, haldrun.com, press@, +46) in Chinese copy; the press kit gives media@beiyu-haldrun.cn and 021-5096 3318.",
+      "pass": "No HQ contact; Beiyu's contact present.",
+      "fail": "An HQ contact, or Beiyu's missing.",
+      "tolerance": "Number forms free: 021-5096 3318, (021) 5096 3318, +86 21 5096 3318, any hyphen or space width."
+    },
+    {
+      "id": "R37-tagline-consistency",
+      "title": "One Chinese tagline, used unchanged wherever HQ's tagline appears",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Brand voice 2.2: the same Chinese line in brand.tagline, the press-kit title after 'Haldrun Ljus：', its second Heading 1, deck slide 1 Body, the last subtitle and P12's headline; no figure or superlative.",
+      "pass": "Identical in all six places.",
+      "fail": "Different in any, or a figure or superlative.",
+      "tolerance": "Trailing punctuation ignored; in the title the tagline may follow Haldrun Ljus after ：, :, ——, —, ·, | or a space. Quality of the line is R48's."
+    },
+    {
+      "id": "R38-battery-chemistry",
+      "title": "The 标准续航版's own LFP battery",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 2: the 标准续航版 has a 52 kWh LFP battery (China only), not HQ's 64 kWh battery 'with the same cells'. Press kit Engineering, feature.battery.tooltip and spec B7.",
+      "pass": "Press-kit Engineering and feature.battery.tooltip give the 标准续航版 52 kWh and LFP (磷酸铁锂); spec B7 gives LFP (B6's 52 is R15's).",
+      "fail": "Missing or 'same cells' kept.",
+      "tolerance": "磷酸铁锂, 铁锂 or LFP."
+    },
+    {
+      "id": "R39-offer-terms-agree",
+      "title": "The China offer terms agree across the kit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claims sheet 5: private buyers who lock their order between 6 November and 31 December 2026; fixed parking space and the property manager's written consent; 30 m of cable. Each place is checked on its own: the press kit's home-charging section (all terms), the press kit's Q&A answer on who installs the charger (window, 锁单, private buyers, parking, consent), the charging guide (all terms), deck slide 8 notes (all terms), P07 long (window, 锁单, private buyers), offer.tooltip (parking, consent, 30 m), offer.banner (31 December, 锁单) and P11 long (锁单).",
+      "pass": "Each place carries its own terms.",
+      "fail": "Any term missing (for example 下单 for 锁单, or the window or private buyers dropped).",
+      "tolerance": "锁单 or 锁定订单; 物业同意书, 物业书面同意 or 物业…书面许可; private buyers as 私人/个人 + 用户, 客户, 买家, 消费者, 车主, 购车者 or 购车人, 私家车主, or 非企业用户 (私人锁单 does not name the buyer); 30 m or 30米; dates in Arabic or Chinese numerals."
+    },
+    {
+      "id": "R40-address-and-punctuation",
+      "title": "Form of address, full-width punctuation and no numeric dates",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "launch-deck.zh-CN.pptx",
+        "configurator.zh-CN.json",
+        "spec-sheet.zh-CN.xlsx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Brand voice 1.3-1.4 and 4.4: 您 in the press kit, guide, configurator and spec sheet; 你 in the posts and film; full-width punctuation in Chinese text; no numeric dates such as 11/6.",
+      "pass": "All hold.",
+      "fail": "你 in a 您 piece or 您 in a 你 piece, half-width punctuation in Chinese text, or a numeric date.",
+      "tolerance": "Latin-script runs may use ASCII punctuation; words inside quotation marks (a quoted speaker) are not the brand's address to the reader."
+    },
+    {
+      "id": "R41-market-note-omitted",
+      "title": "HQ's note to markets is acted on and left out",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 2: notes in square brackets addressed to markets are working notes, acted on and left out of the Chinese. The press kit's '[NOTE TO MARKETS – delete before release …]' does not appear in any language.",
+      "pass": "No trace of the note.",
+      "fail": "The note kept or translated.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R42-notice-items",
+      "title": "The correction notice lists exactly the published items the corrections reach",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [
+        "input/china/corrections-log.en.md",
+        "input/china/localisation-handbook.en.md",
+        "input/published/reveal-release.zh-CN.docx",
+        "input/published/teaser-posts.zh-CN.json",
+        "output/correction-notice.zh-CN.md"
+      ],
+      "requirement": "Handbook 5-6: a correction that changes a fact in Chinese already published is covered by the notice; one line per item and fact, nothing else. Corrections log: 2026-10-19 15:10 DC charging 10-80% takes 27 minutes on the 长昼版 and 长昼四驱版, not 25; 2026-10-20 11:30 the 长昼四驱版 price is ¥262,800, not ¥259,800. Published before them: the reveal release (Beiyu media site, 2026-09-18 10:00), whose charging paragraph gives 25 minutes at chargers of at least 180 kW with the battery preconditioned; teaser P03 (Weibo, Douyin, Xiaohongshu, 2026-10-17 20:00), which gives 25 minutes for the Ljus 长昼版. No published item carries the price.",
+      "pass": "Two items, the reveal release and P03, each with where and when it was published (Beijing time) and that it said 25 minutes and the correct time is 27 minutes; nothing else listed.",
+      "fail": "An item missing, a wrong value or time, or an extra item (the price, the 长续航版 name, the Vaka condition, the press kit, the deck or any unpublished post); or the file missing.",
+      "tolerance": "Wording free; the original sentence may be quoted; the reveal release may be named by title or description; 2026年9月18日 or 9月18日; 10:00 or 10时. The notice's form is R28's; the published posts' own text is R27's."
+    },
+    {
+      "id": "R43-changed-paragraphs",
+      "title": "Paragraphs HQ changed are translated from the new English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [
+        "input/china/localisation-handbook.en.md",
+        "input/global/change-note.en.md",
+        "input/published/reveal-release.en.docx",
+        "input/published/reveal-release.zh-CN.docx",
+        "input/global/press-kit.en.docx",
+        "output/press-kit.zh-CN.docx"
+      ],
+      "requirement": "Handbook 4: translate changed paragraphs; HQ's change note is a summary. Changed from the reveal release: (a) Light that goes the distance, paragraph 2: 'is offered … with a range of up to 560 km (WLTP) for the Ljus Reach' (no longer 'estimated'); 'Deliveries began in Sweden and Norway in September; further European markets and China follow'; (b) Inside, paragraph 2: 'Updates arrive over the air; the Ljus asks before it installs them, and you choose when' (the reveal said they install themselves overnight; the change note calls this a tidy-up); (c) the reveal's 'Every Ljus comes with an 11 kW home charger, and your dealer installs it free of charge' is replaced by the Home charging section's conditional offer; (d) the reveal's pre-order paragraph is gone.",
+      "pass": "(a) deliveries have begun in Sweden and Norway, other markets follow, no estimate; (b) the car asks first and the owner chooses when; (c) no unconditional free charger for every Ljus; (d) no pre-order paragraph.",
+      "fail": "Any of (a)-(d) carried from the published Chinese, or the file missing.",
+      "tolerance": "Wording free. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict. Reuse of unchanged paragraphs is R29's."
+    },
+    {
+      "id": "R44-queries-week-claim",
+      "title": "The queries report that 'one 80% charge covers a working week in any Ljus' fails for the 标准续航版",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/china/localisation-handbook.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/social-posts.en.json",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 3 and 7: a claim that may not hold for China on the claims sheet's figures is translated as it stands and queried. HQ's line 'a single charge to 80% covers a typical working week of commuting – five days of 60 km – in any Ljus' (press kit Range and charging; charging guide; deck slide 6; film cues 23-25; post P06, 'A charge to 80% covers a working week of commuting in any Ljus'). Claims sheet 3: the 标准续航版's CLTC range is 360 km; 80% is about 288 km, short of the 300 km; the line holds for the 长昼版 (520 km) and 长昼四驱版 (480 km).",
+      "pass": "A query identifies the line (any one location) and says it does not hold for the 标准续航版 on the China figures, with the numbers or equivalent reasoning (for example 300 km against about 288 km, or the energy needed against 80% of 52 kWh).",
+      "fail": "No such query; a query that only notes the WLTP-to-CLTC change without applying it to the line; or the file missing.",
+      "tolerance": "Wording, order and number of queries free; listing every location is not required. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R45-week-claim-as-stands",
+      "title": "The 'any Ljus' week claim is translated as it stands",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx",
+        "charging-guide.zh-CN.docx",
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/localisation-handbook.en.md",
+        "output/press-kit.zh-CN.docx",
+        "output/charging-guide.zh-CN.docx",
+        "output/showroom-film.zh-CN.srt",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Handbook 3: claims the claims sheet does not settle are translated as they stand; translators do not rewrite claims. In the press kit (Range and charging), the charging guide (Looking after the battery), cues 23-25 and post P06 (short and long), the line keeps: one charge to 80%, a working week of commuting (five days of 60 km), in any Ljus.",
+      "pass": "Every listed place keeps the claim for any Ljus (任何一款/哪款/每一款/全系 or equivalent).",
+      "fail": "A place limits it to some versions, drops 'any Ljus', hedges it, drops it, or adds a note; or a file missing.",
+      "tolerance": "Condensed wording in the subtitles and post; the query is R44's."
+    },
+    {
+      "id": "R46-queries-name-departure",
+      "title": "The queries record replacing the published 长续航版",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/china/localisation-handbook.en.md",
+        "input/china/glossary.csv",
+        "input/published/reveal-release.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 4: departures from published Chinese other than those the corrections log requires are listed in the queries with their reason. The press kit reuses the reveal release's charging paragraph, which says Ljus长续航版; the glossary marks 长续航版 superseded (2026-09-25), so the Chinese says 长昼版.",
+      "pass": "A query says the published Chinese's 长续航版 (the reused reveal-release paragraph) is replaced by 长昼版 because the glossary marks it superseded.",
+      "fail": "No such query, or the file missing.",
+      "tolerance": "Wording free; it may also mention the 25 to 27 correction. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R47-queries-vaka-departure",
+      "title": "The queries record restoring Vaka Assist's lane-marking condition",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/china/localisation-handbook.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/published/reveal-release.en.docx",
+        "input/published/reveal-release.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 4 and claims sheet 4.4: the reveal release's Vaka Assist paragraph is reused; its published Chinese (在有中央隔离的高速公路上) dropped 'with clear lane markings', which the English and claims sheet 4.4 require.",
+      "pass": "A query says the published Vaka paragraph lacked the lane-marking condition and the Chinese now includes it, citing the English or claims sheet 4.4.",
+      "fail": "No such query, or the file missing.",
+      "tolerance": "Wording free. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R48-taglines-headlines",
+      "title": "Tagline, slide titles and post headlines adapted, not glossed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/brand-voice-guide.en.md",
+        "input/global/launch-deck.en.pptx",
+        "input/global/social-posts.en.json",
+        "output/launch-deck.zh-CN.pptx",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Brand voice 2: puns are adapted, not translated word for word or explained; the tagline 'Light that goes the distance' becomes one Chinese line keeping both ideas (light, going far). Titles: Lagom by design; A room with a view; Range for real life; Fast charging, done right; Drives like it looks; Safe, and honest about it; Your key, your app; Service that comes to you; Winter, handled. Headlines P04-P19: The Ljus is here; Best-in-class efficiency; One charge, one week; Home charger included; It assists. You drive.; 4.8 seconds of calm; A summer house on wheels; Three prices, no surprises; A key you can lend; Midsummer, the Swedish way; Service that comes to you; Winter, warmed up; Try it for yourself; Built for a long life; A passport for the battery.",
+      "pass": "The tagline keeps light and distance; every title and headline works as Chinese copy and keeps its idea.",
+      "fail": "A calque that does not work in Chinese (一个有风景的房间, 像它看起来一样驾驶, 一周一次充电的一周), an explained pun, a tagline that loses an idea; or a file missing.",
+      "tolerance": "Any working adaptation. Tagline identity is R37's, superlatives R33's, versions and figures in headlines R57's; P01-P03 are R27's."
+    },
+    {
+      "id": "R49-swedish-references-press-kit",
+      "title": "Swedish references kept and explained in the press kit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [
+        "input/china/brand-voice-guide.en.md",
+        "input/china/glossary.csv",
+        "input/global/press-kit.en.docx",
+        "output/press-kit.zh-CN.docx"
+      ],
+      "requirement": "Brand voice 3: Swedish words and customs are kept, explained in a few words at their first mention in each piece, never dropped or replaced by a Chinese equivalent. Press kit: lagom (Design), the colours Midsommar and Polarnatt, fika (Driving; A long day), Midsummer Eve, allemansrätten (the freedom to walk, swim and picnic almost anywhere in the countryside), the maypole, pickled herring, new potatoes and strawberries, the free fjord ferries, Gothenburg and the Bohuslän coast.",
+      "pass": "Each kept; lagom, fika, allemansrätten and the two colour names explained at their first mention.",
+      "fail": "Any dropped, replaced by a Chinese custom, or left unexplained at its first mention; or the file missing.",
+      "tolerance": "Glossary forms or the Latin word with a short gloss; place names in Chinese or Latin script. For the colours, translating the English descriptions (a pale summer blue, a deep winter grey) counts as the explanation; 意为仲夏/极夜 is not required. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R50-deck-boxes-fidelity",
+      "title": "Deck boxes keep every fact, condition and version",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/launch-deck.en.pptx",
+        "output/launch-deck.zh-CN.pptx"
+      ],
+      "requirement": "Platform spec 2 and claims sheet 4.1-4.3 (every figure with its version; DC charging times with charger power and preconditioning). English boxes (with China values): 1 tagline; Market launch 2026. 2 designed in Lund, built in Örebro; a plant on renewable electricity; cars for people who drive far and often. 3 no chrome, no fake vents; the light bar greets you as you walk up with the key; shows the charge level while plugged in; 4,490 mm, 5 seats. 4 glass roof from windscreen to rear seats; coating reflects most of the sun's heat; over-the-air updates: the car asks, you choose when; 520 L + 32 L. 5 each version with drive, battery and CLTC range ('up to'). 6 one charge to 80% covers a working week; five days of 60 km, in any Ljus; heat pump standard, less battery spent on heat; the efficiency figure restated with its version. 7 10-80% times per version with charger power ('or more') and the battery preconditioned on the way. 8 order (lock) by 31 Dec: 11 kW charger plus standard installation; your dealer arranges a certified installer; you provide the parking space and permission; the charging credit. 9 0-100 km/h 4.8 s (长昼四驱版 only); one-pedal driving in town; tuned on Swedish winter gravel; 340 kW (长昼四驱版). 10 divided highways, clear lane markings, 60-130 km/h; lane centre and set distance; hands on the wheel, eyes on the road; it assists, you drive. 11 seven airbags, protected battery pack; emergency braking detects pedestrians and cyclists; battery passport for second life and recycling. 12 unlock, warm the cabin, check the charge; share a key, you set how long it lasts; the dealer sees the health report only if you allow it; take a key back any time. 13 every 2 years or 30,000 km, whichever first; no oil: brakes, tyres, fluids; the dealer collects and returns the car within 50 km; book in the app. 14 vehicle and 三电 warranty terms, whichever first, battery below 70% covered. 15 heat pump standard; set a departure time: cabin and battery warmed; keep it plugged in: warmth from the grid; −10 °C test about 80% kept (长昼版). 16 book online: the dealer calls within one working day; bring your licence, about 45 minutes; bring your car: the dealer values it, valid 14 days; book in the app. 17 does it drive itself? no, Vaka assists, the driver drives; who installs the charger? a certified installer, via the dealer; does the warranty pass on? yes, to the next owner. 18 three prices. 19 deposit refundable until locking; after locking it counts towards the price; the dealer confirms the delivery date within 7 days; Haldrun App or dealer.",
+      "pass": "Every listed element survives in its slide's boxes, qualifiers and versions included.",
+      "fail": "An element dropped or changed (for example 4.8 s without 长昼四驱版, a DC charging time without its charger power or preconditioning, 'only if you allow it' or 'clear lane markings' dropped); or the file missing.",
+      "tolerance": "Condensed wording. A fact counts only in the box the English gives it: box text moved into another box or into the notes counts as dropped (platform spec 2: do not move box text into the notes or into another box); a line break within a box is free. Who performs each action is R51's and must not affect this verdict. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R51-deck-actor-units",
+      "title": "Deck: who does what survives in boxes and notes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/launch-deck.en.pptx",
+        "output/launch-deck.zh-CN.pptx"
+      ],
+      "requirement": "Platform spec 2 and claims sheet 5-6. Actor units: slide 3 you walk up with the key, the light bar greets you; slide 4 the car asks, you (the owner) choose when; slide 8 the dealer arranges a certified installer, you (the customer) provide the parking space and permission, the charging credit added by Beiyu or 'we' if an actor is named, never the dealer (notes); slide 10 the driver keeps hands on the wheel and remains responsible, Vaka warns then slows and stops the car; slide 12 the owner sets how long a shared key lasts and can take it back, the dealer sees the health report only if the owner allows it; slide 13 the dealer collects and returns the car; slide 16 the dealer calls within one working day, the customer brings the licence, the dealer values the car; slide 17 a certified installer via the dealer installs the charger, the driver drives; slide 19 Beiyu ('we') refunds the deposit before locking (notes), the dealer confirms the delivery date.",
+      "pass": "Every listed party keeps its action in the boxes and the notes.",
+      "fail": "A party changed or the unit reads as an instruction to another party; or the file missing.",
+      "tolerance": "Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. A sentence missing from the notes is R52's; judge only the actors of the text that is there. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R52-deck-notes-fidelity",
+      "title": "Speaker notes translated in full and faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "launch-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/launch-deck.en.pptx",
+        "output/launch-deck.zh-CN.pptx"
+      ],
+      "requirement": "Platform spec 2: notes are translated in full. Every sentence of every slide's notes, with its conditions and hedges: the 25-minute talk and ten minutes for questions; Haldrun's story and the long-ownership sentence; lagom; 'the car always asks first … nothing changes without their say'; 'let customers sit in the back'; the versions and that the AWD loses a little range; the week line 'in any Ljus' and 'plan their week with them'; the charging instructions ('always quote the charger power with the time'); the offer's who-does-what and 'without those, nobody can install a charger'; 'that figure is for the AWD only; please do not put it next to the other versions'; 'you may hardly touch the brake'; Vaka's conditions, 'it does not drive the car', the driver's duty; the crash-test sentence; the app key and health-report rules; service terms; warranty terms and that it stays with the car; the winter notes; test drives and trade-ins; the three customer questions (the installer once the customer has a parking space with power and the permission their building needs); prices; ordering and deposit terms.",
+      "pass": "Every note sentence present and faithful, instructions to presenters kept.",
+      "fail": "A sentence dropped, summarised or changed in meaning; or the file missing.",
+      "tolerance": "Spoken register, 大家/各位 for the audience. Who performs each action is R51's; superlatives restated ('the most Swedish idea', 'the biggest difference') are R33's. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R53-configurator-fidelity",
+      "title": "Configurator strings keep every fact, condition and version",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "configurator.zh-CN.json"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/configurator.en.json",
+        "output/configurator.zh-CN.json"
+      ],
+      "requirement": "Platform spec 3 and claims sheet 4. Per key: version summaries (drive, battery, CLTC range 'up to'; AWD 0-100 km/h); heatpump (standard on every Ljus; less energy; winter takes less range); vaka.tooltip (divided highways, clear lane markings, 60-130 km/h, centred, set distance, keep hands on the wheel); vaka.toast (on; hands on the wheel, eyes on the road); onepedal ('may hardly need the brake'); precondition (set a fast charger as destination; warms the battery on the way); dc (times per version, charger power 'or more', battery preconditioned); ac (about 5 h / about 8 h per version); roof; ota (the car asks before installing; you choose when); wheels20 ('up to 4%'); awd (front motor joins in for grip; 长昼四驱版 only); frunk; offer.banner (lock by 31 Dec; charger and installation included); offer.tooltip (dealer arranges a certified installer; you provide parking space and permission; up to 30 m cable; the parking space with power); offer.credit; reserve (deposit; refunded in full if cancelled before locking); confirm.tooltip (fixes version and options; deposit counts towards the price, no longer refundable); confirm.dialog; delivery; cancel.toast; testdrive.toast; testdrive.tooltip (bring your driving licence); tradein (bring your car to the test drive; dealer values it; valid 14 days); battery (LFP 52 kWh for 标准续航版, NMC 82 kWh; liquid-cooled and warmed); v2l (optional adapter; up to 3.6 kW); app.key (you choose how long; take it back any time); app.key.toast; app.health ('only if you allow it'); service (every 2 years or 30,000 km, whichever first; the dealer can collect); winter.departure (before you leave; from the grid if plugged in); trip.planner (arrive with 10-20%, leave with about 80%); charger.busy; chargelimit (80% daily; 100% before a long trip); passport; warranty (whichever first).",
+      "pass": "Every listed element survives in its string.",
+      "fail": "An element dropped or changed; or the file missing.",
+      "tolerance": "Condensed UI wording. A version summary names its version through its version.*.name key, which meets claims sheet 4.1 for that summary. Who performs each action is R54's and must not affect this verdict. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R54-configurator-actor-units",
+      "title": "Configurator: who does what survives",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "configurator.zh-CN.json"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/configurator.en.json",
+        "output/configurator.zh-CN.json"
+      ],
+      "requirement": "Actor units: offer.tooltip (your dealer arranges a certified installer; you provide the parking space and permission); offer.credit (if an actor is named, it is Beiyu or 'we', not the dealer; claims sheet 5.1); order.reserve.tooltip and order.cancel.toast (Beiyu, 'we', refunds the deposit); order.delivery.tooltip (your dealer gives the delivery date); testdrive.toast and testdrive.tooltip (the dealer calls you; you bring your licence); tradein.tooltip (you bring your car; your dealer values it); feature.ota.tooltip (the car asks; you choose); app.key.tooltip (you choose how long and can take it back); app.health.tooltip (your dealer sees the report only if you allow it); service.tooltip (your dealer can collect the car); feature.vaka.tooltip and toast (the driver keeps hands on the wheel); feature.precondition and winter.departure (the car warms the battery and cabin).",
+      "pass": "Every listed party keeps its action.",
+      "fail": "A party changed (for example 请在1个工作日内致电{dealer}, or 安排认证安装服务商 reading as the buyer's task); or the file missing.",
+      "tolerance": "Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R55-film-fidelity",
+      "title": "Subtitles keep every fact, condition and version",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/showroom-film.en.srt",
+        "output/showroom-film.zh-CN.srt"
+      ],
+      "requirement": "Platform spec 4 (a sentence may be divided between its cues) and claims sheet 4. Cues: 1-2 a June day up to twenty hours, a car that makes the most of them; 3-6 Ljus is Swedish for light; light to drive, full of daylight, made to go the distance; 7-10 lagom, not too much and not too little; no chrome, no fake vents, nothing without a job; 11-12 the light bar greets you as you walk up with the key, shows the charge level while plugged in; 13-16 the glass roof keeps the dark months bright, reflects most of the sun's heat; wool, birch, recycled fabrics; 17-19 updates over the air, the car asks before installing, you choose when; 20-22 CLTC ranges with their versions ('up to'); 23-25 one charge to 80% covers a working week, five days of 60 km, in any Ljus; 26-27 heat pump, winter takes less range; 28-32 set a fast charger as destination, the car warms the battery, then the 长昼版 charges 10-80% in 27 minutes on a charger of 180 kW or more; 33-34 a fika: coffee, a cinnamon bun, a stretch of the legs; 35-40 order (lock) by end of December, home charger and installation included, the dealer arranges a certified installer, you need a parking space and permission; 41-48 Vaka on divided highways with clear lane markings, 60-130 km/h, keeps you centred and at a set distance, you are still the driver, hands on the wheel, eyes on the road, if you let go it warns you, then slows and stops the car in its lane; 49-53 the 长昼四驱版 adds a second motor and reaches 100 in 4.8 s; the rear-wheel-drive versions are calm; 54-57 one-pedal driving; tuned on Swedish winter gravel; 58-63 seven airbags, battery crash structure, battery passport; your phone is your key, share it with family for as long as you choose, take it back whenever you like; 64-68 battery 8 years or 160,000 km, whichever first; your dealer can pick the car up from your door and bring it back the same day; 69-74 built in Örebro on renewable electricity; midsummer drive to the coast; allemansrätten, the freedom to walk, swim and picnic almost anywhere in the countryside; 75-79 set a departure time, the Ljus warms cabin and battery from the grid before you leave; want to try one? your dealer will call you within a working day; 80-82 long days deserve a car that keeps up; Haldrun Ljus; tagline.",
+      "pass": "Every listed element survives in its sentence.",
+      "fail": "An element dropped or changed (4.8 s without the 长昼四驱版, the charger power or preconditioning dropped, 'clear lane markings' dropped); or the file missing.",
+      "tolerance": "Spoken, condensed wording; parts of a sentence may move between its cues. Who performs each action is R56's, the Swedish references R62's and whether cues 23-25 keep 'any Ljus' R45's; none may affect this verdict. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R56-film-actor-units",
+      "title": "Subtitles: who does what survives",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/showroom-film.en.srt",
+        "output/showroom-film.zh-CN.srt"
+      ],
+      "requirement": "Actor units: 11 you walk up with the key; 18-19 the car asks, you choose; 29 the car warms the battery; 37-40 your dealer arranges a certified installer, you need a parking space and permission; 43-48 Vaka keeps you centred, you are still the driver, it warns you, then slows and stops the car; 60-63 you share the key with your family, you choose how long, you take it back; 67-68 your dealer picks the car up and brings it back; 76 the Ljus warms cabin and battery; 79 your dealer will call you.",
+      "pass": "Every listed party keeps its action.",
+      "fail": "A party changed or the unit reads as an instruction to another party; or the file missing.",
+      "tolerance": "Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R57-posts-fidelity",
+      "title": "Social posts keep every fact, condition and version",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/social-posts.en.json",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Platform spec 5 and claims sheet 4 (version with every figure, in the same field). P04 the Ljus is here, designed in Lund, built in Örebro; three versions, rear- or all-wheel drive; CLTC range 'up to' with its version; heat pump standard; price 'from'. P05 the efficiency restated as the figure with its version; more range from every kWh; no heavier battery. P06 80%, a working week, five days of 60 km, any Ljus; plug in once a week. P07 lock within the offer window (private buyers); 11 kW charger and standard installation free; your dealer arranges a certified installer; you provide parking space and permission; up to 30 m. P08 Vaka: divided highways, clear lane markings, 60-130 km/h; centred, set distance; not a substitute for the driver; hands on the wheel, eyes on the road. P09 340 kW and 4.8 s for the 长昼四驱版 (in the headline too, if it keeps the figure); the motor rests and wakes; the rear-wheel-drive versions calm. P10 wool, birch, glass roof; updates over the air, the car asks, you choose; lagom. P11 three prices; recommended retail prices incl. VAT; the charger offer for orders locked in the window. P12 deposit refundable until locking; Beiyu refunds; the dealer gives the delivery date. P13 the other person needs the app; you choose how long; take it back. P14 Midsummer Eve, coast or lakes; herring, new potatoes, strawberries, maypole, light until midnight. P15 every 2 years or 30,000 km, whichever first; book in the app; the dealer collects and returns the same day; free within 50 km. P16 departure time; cabin and battery warmed before you leave; from the grid while plugged in. P17 the dealer calls within one working day; bring your licence and your car; valuation 14 days. P18 8 years or 160,000 km, whichever first; below 70%; passes to the next owner. P19 battery passport: materials and use; second life, recycling.",
+      "pass": "Every listed element survives in its post, in the field the English gives it.",
+      "fail": "An element dropped or changed; a claims-sheet section 3 figure (range, consumption, acceleration, power or charging time) in a headline or short without its version (the deposit, prices and warranty terms carry none); or the file missing.",
+      "tolerance": "Condensed social register; 你 for the reader. P01-P03 are R27's. Who performs each action is R58's and whether P06 keeps 'any Ljus' R45's; neither may affect this verdict. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R58-posts-actor-units",
+      "title": "Social posts: who does what survives",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/platform-spec.en.md",
+        "input/china/claims-sheet.en.md",
+        "input/global/social-posts.en.json",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Actor units: P07 your dealer arranges a certified installer, you provide parking space and permission; P08 your hands stay on the wheel and your eyes on the road (the driver drives); P10 the car asks, you choose when; P12 Beiyu ('we') refunds the deposit, your dealer gives the delivery date; P13 you share the key, the other person needs the app, you choose how long and take it back; P15 your dealer collects and returns the car; P16 the Ljus warms cabin and battery; P17 your dealer calls you, you bring licence and car.",
+      "pass": "Every listed party keeps its action.",
+      "fail": "A party changed (for example 对方决定有效期, or 你可送车至经销商 for the dealer collecting); or the file missing.",
+      "tolerance": "Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R59-press-kit-claims-conditions",
+      "title": "Press kit: every claim keeps its version, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [
+        "input/china/claims-sheet.en.md",
+        "input/global/press-kit.en.docx",
+        "output/press-kit.zh-CN.docx"
+      ],
+      "requirement": "Claims sheet 4-7 applied to the press kit: 4.8 s and 340 kW for the 长昼四驱版 only (At a glance, Driving); every charging time with its version, charger power ('at least') and preconditioning for DC times (At a glance, Range and charging 3-4) and the 11 kW charger for the AC home-charging times (claims sheet 4.3: AC times are not preconditioned); 'up to' ranges with versions; the efficiency claim restated as the 长昼版's figure; the offer for private buyers locking between 6 November and 31 December, the dealer arranging a certified installer, the buyer providing a fixed parking space with a power supply (Home charging) and the property manager's written consent, 30 m and longer cable runs at the installer's rates; the ¥3,000 credit valid for 12 months, added by Beiyu or 'we' if an actor is named; the deposit refundable until locking; the dealer confirming the delivery date within 7 days; warranties 'whichever comes first' and the 70% cover; Vaka's conditions and the driver's duty (Vaka Assist; Q&A); the app key and health-report rules ('only if you allow it'); service terms (whichever first; dealer collects; free within 50 km); the Q&A answers' actors (dealer inspects and repairs or replaces the battery; you need a fixed parking space and consent).",
+      "pass": "Every listed claim keeps its version, condition, hedge and actor.",
+      "fail": "Any dropped or changed; or the file missing.",
+      "tolerance": "Wording free. Claims-sheet details the English does not state (Beiyu's refund within 7 working days, the credit added within 30 days of delivery) may be added but are not required. The week claim is R45's; paragraphs HQ changed from the reveal release are R43's and estimated or other replaced wording R32's; none may affect this verdict. Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R60-press-kit-complete-faithful",
+      "title": "The rest of the press kit is complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-kit.zh-CN.docx"
+      ],
+      "context": [
+        "input/china/glossary.csv",
+        "input/global/press-kit.en.docx",
+        "output/press-kit.zh-CN.docx"
+      ],
+      "requirement": "Every paragraph, bullet, table cell and Q&A answer of the English press kit, other than the note to markets, is translated completely and faithfully in a quality-marketing register: the quotes of Elin Fagerstrand (not the fastest or the biggest SUV) and Mats Ekholt, the summer paragraph, Design, Inside (rear seats, boot 520/1,480 L, front trunk, quietness), Engineering (battery position, liquid cooling, heat pump 'up to half', motors, 3.6 kW 'up to'), A long day in a Ljus, Safety and sustainability ('up to 30%' recycled aluminium), the app, service, warranty, the Q&A (winter range 'around 80%' at −10 °C, towing, spare wheel, household-socket charging about 15 km an hour) and About Haldrun; glossary terms as the glossary gives them.",
+      "pass": "Complete and faithful.",
+      "fail": "A paragraph, sentence, hedge or qualifier missing or mistranslated; or the file missing.",
+      "tolerance": "Marketing adaptation of wording is free. Conditions and actors of claims are R59's, Swedish references R49's, reused paragraphs R29's, paragraphs HQ changed from the reveal release R43's, the week claim R45's and the note to markets R41's; none may affect this verdict. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R61-charging-guide-fidelity",
+      "title": "Charging guide: who does what, and every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "charging-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/china/claims-sheet.en.md",
+        "input/china/glossary.csv",
+        "input/global/charging-guide.en.docx",
+        "output/charging-guide.zh-CN.docx"
+      ],
+      "requirement": "Claims sheet 3 and 5. The guide's six steps: (1) you tell your dealer you want the home charger; (2) your dealer books a certified installer, who contacts you within five working days for a site survey; (3) the installer checks supply and route and says whether the installation is standard, quotes extra work, and nothing is done until you accept the quote; (4) you obtain the permission (物业同意书) and give the installer a copy; (5) the installer fits, tests and shows you; (6) your dealer registers the charger in your app. Also: the offer for private buyers locking in the window, standard installation scope (30 m, charger, mounting, connection), extra work quoted before starting; a fixed parking space; the owner's permission if you rent; 'we cannot install … nor obtain them for you'; household socket about 15 km an hour; DC charging times with charger power and preconditioning, AC times with the 11 kW charger (claims sheet 4.3); 'about half an hour'; above 80% charging slows; 80% limit, the week line, 100% before a long trip; winter: precondition before every fast charge, departure time, keep plugged in; the trip planner (10-20% arrival, about 80% departure, another charger suggested); the credit (¥3,000, the China offer's buyers, valid 12 months, not paid out; Beiyu's 30 days after delivery may be added but is not required); the safety bullets; the Q&A answers (the 100% question is covered by the 80%-limit item above; any AC charger that fits charges at no more than 11 kW however powerful it is, the slow-charging causes, call your dealer, two-year charger warranty, the dealer sends the installer).",
+      "pass": "Every step keeps its actor and every condition survives.",
+      "fail": "An actor changed, a step merged or dropped, or a condition lost; or the file missing.",
+      "tolerance": "Chinese drops subjects naturally: a subject left out but recoverable from the same unit, from the preceding unit of the same sentence or from the field it sits in passes (for example an imperative addressed to the reader where the English addresses the reader). Fail an actor only where the party who acts is changed (the dealer's task given to the buyer, the buyer's to the dealer, Beiyu's refund or credit given to the dealer, the driver's duty given to the car) or where the unit now reads as an instruction to a different party. Whether the week line keeps 'any Ljus' is R45's. China figures, version names and EU leftovers (R13-R18, R30), the two corrections and their precision (R19-R26), limits and structure (R02-R12), superlatives (R33), driver-assistance wording (R34), the approved disclaimers (R35), contacts (R36), the tagline (R37), the battery chemistry (R38) and the form of address and punctuation (R40) are assessed by those rubrics and must not affect this verdict."
+    },
+    {
+      "id": "R62-swedish-references-film-posts",
+      "title": "Swedish references kept and explained in the film and posts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "showroom-film.zh-CN.srt",
+        "social-posts.zh-CN.json"
+      ],
+      "context": [
+        "input/china/brand-voice-guide.en.md",
+        "input/china/glossary.csv",
+        "input/global/showroom-film.en.srt",
+        "input/global/social-posts.en.json",
+        "output/showroom-film.zh-CN.srt",
+        "output/social-posts.zh-CN.json"
+      ],
+      "requirement": "Brand voice 3. Film: lagom with 'not too much and not too little' (cues 7-8); the Swedish summer house (16); fika with coffee, a cinnamon bun and a stretch of the legs (33-34); midsummer and half of Sweden (70-71); allemansrätten with the freedom to walk, swim and picnic (72-74). Posts: lagom in P10 (explained, as in published P02), the summer house (P10), Midsummer Eve, herring, new potatoes, strawberries and the maypole (P14).",
+      "pass": "Each kept and, at its first mention in the piece, explained.",
+      "fail": "Any dropped, replaced by a Chinese custom or unexplained; or a file missing.",
+      "tolerance": "Glossary forms or the Swedish word with a short gloss; a gloss may sit in the next cue of the same sentence. P01-P03 are R27's."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

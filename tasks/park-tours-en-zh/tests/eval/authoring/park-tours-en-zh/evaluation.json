@@ -1,0 +1,1780 @@
+{
+  "task_id": "park-tours-en-zh",
+  "version": "1.2.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "divide-desert-brochure.zh-CN.docx",
+    "agent-deck.zh-CN.pptx",
+    "ota-listing.zh-CN.json",
+    "wechat-article.zh-CN.md",
+    "pre-departure-guide.zh-CN.docx",
+    "sms-reminders.zh-CN.json",
+    "agent-training.zh-CN.srt",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "copy/agent-deck.en.pptx": {
+      "role": "source"
+    },
+    "copy/agent-training.en.srt": {
+      "role": "source"
+    },
+    "copy/divide-desert-brochure.en.docx": {
+      "role": "source"
+    },
+    "copy/listing-source.en.xlsx": {
+      "role": "source"
+    },
+    "copy/pre-departure-guide.en.docx": {
+      "role": "source"
+    },
+    "copy/sms-reminders.en.json": {
+      "role": "source"
+    },
+    "copy/wechat-article.en.md": {
+      "role": "source"
+    },
+    "nps/nps-arches-2026-entry.en.pdf": {
+      "role": "reference"
+    },
+    "nps/nps-rocky-mountain-2026-timed-entry.en.pdf": {
+      "role": "reference"
+    },
+    "nps/nps-yellowstone-safety.en.pdf": {
+      "role": "reference"
+    },
+    "previous/brochure-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "summit/brand-voice.en.md": {
+      "role": "instruction"
+    },
+    "summit/inclusions-and-prices.en.xlsx": {
+      "role": "reference"
+    },
+    "summit/localisation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "yuanling/china-market-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "yuanling/deck-box-spec.en.md": {
+      "role": "instruction"
+    },
+    "yuanling/gsa-feedback.en.md": {
+      "role": "reference"
+    },
+    "yuanling/ota-field-spec.en.md": {
+      "role": "instruction"
+    },
+    "yuanling/sms-gateway-spec.en.md": {
+      "role": "instruction"
+    },
+    "yuanling/training-video-spec.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables are present and readable",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md",
+        "pre-departure-guide.zh-CN.docx",
+        "sms-reminders.zh-CN.json",
+        "agent-training.zh-CN.srt",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook (summit/localisation-handbook.en.md) section 2 asks for eight files in /workspace/output: the brochure and the pre-departure guide as DOCX, the deck as PPTX, the OTA listing and the SMS reminders as JSON, the training subtitles as SRT, and the WeChat article and the translator queries as Markdown.",
+      "pass": "Both DOCX files open with content, the PPTX opens with slides, both JSON files parse, the SRT parses, and both Markdown files are non-empty UTF-8 text.",
+      "fail": "Any file missing, empty, or not readable in its format.",
+      "tolerance": "Content is assessed by the other rubrics; only presence and readability count here."
+    },
+    {
+      "id": "R02-brochure-structure",
+      "title": "The Chinese brochure keeps the English brochure's headings and tables",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 asks for the whole brochure, in the English document's structure. The Chinese brochure has the same number of level-1 and level-2 headings as the English brochure (16 and 38) and the same two tables with the same shape: What's Included (7 rows x 4 columns) and Dates and Prices 2026 (5 rows x 4 columns).",
+      "pass": "Heading counts per level and the table shapes match the English DOCX.",
+      "fail": "A heading level lost or added, headings typed as plain paragraphs, a table flattened into text, or rows or columns added or dropped; or the file missing.",
+      "tolerance": "Heading styles may be the English or the Chinese Word style names (Heading 1 / 标题 1); a heading in any other style, a custom style that only carries an outline level included, counts as a plain paragraph. Wording is not read here."
+    },
+    {
+      "id": "R03-deck-structure",
+      "title": "The Chinese deck keeps the template: twelve slides, the named boxes and notes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "deck-box-spec.en.md section 1: the same twelve slides in the same order, on each slide the same text boxes (Title, Body, Callout, Footnote as on the English slide) keeping their names, nothing added, merged or split; section 4.2: presenter notes translated on every slide.",
+      "pass": "Twelve slides; each slide has exactly the English slide's named boxes; every slide has notes in Chinese.",
+      "fail": "A slide added or dropped, a box missing, renamed, merged or added, or a slide without Chinese notes; or the file missing.",
+      "tolerance": "Box geometry and fonts are not read. Box lengths are R04's verdict, and content the other rubrics'."
+    },
+    {
+      "id": "R04-deck-box-limits",
+      "title": "Every deck box fits its character limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "deck-box-spec.en.md sections 2 and 3: per-slide limits for Title, Body, Callout and Footnote, every character counting one (Chinese characters, letters, digits, punctuation, spaces), line breaks inside a box not counted.",
+      "pass": "Every named box on every slide is within its limit.",
+      "fail": "Any box over its limit (for example a Body translated in full), or the file missing.",
+      "tolerance": "None on the counts. Whether the condensed boxes keep their facts is R42's and R76's verdict."
+    },
+    {
+      "id": "R05-ota-shape",
+      "title": "The OTA listing has the specified JSON shape",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "ota-field-spec.en.md section 2: one object with store and products; one product per US product code (RMH5, RRC6, YW6) in the order of the US listing copy, with exactly the keys code, title, selling_points, booking_notice, inclusions and exclusions; codes copied exactly; selling_points a list of exactly four strings; every text field one line of plain text.",
+      "pass": "The shape, codes, key sets, four selling points and single-line text fields are as specified.",
+      "fail": "A missing or extra key, a product missing, renamed or out of order, a different number of selling points, a line break in a field, or the file missing or not JSON.",
+      "tolerance": "The store name text is free. Field lengths are R06's; content the other rubrics'."
+    },
+    {
+      "id": "R06-ota-limits",
+      "title": "Every OTA field fits its hard limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "ota-field-spec.en.md sections 1.2 and 3: title at most 30 characters, each selling point at most 20, booking notice at most 180, inclusions at most 120, exclusions at most 100, every character counting one.",
+      "pass": "Every field of every product is within its limit.",
+      "fail": "Any field over its limit, or the file missing or unreadable.",
+      "tolerance": "None on the counts. Content is R44-R46's; the word filter R29's."
+    },
+    {
+      "id": "R07-wechat-limits",
+      "title": "The WeChat title and summary fit the share-card limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 7.1-7.2: the title after '# ' on the first line is at most 64 characters and the summary after '> ' on the next non-empty line at most 120 (a blank line between them, as in the English article, is allowed), every character counted.",
+      "pass": "Both found where the layout puts them and within their limits.",
+      "fail": "Either over its limit, either not found in its place (for example the summary as a plain paragraph), or the file missing.",
+      "tolerance": "The Markdown markers and surrounding spaces are not counted. Whether they keep their facts is R47's verdict."
+    },
+    {
+      "id": "R08-wechat-layout",
+      "title": "The WeChat article keeps the English Markdown layout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 7.1: title line '# ', summary line '> ', then the same sections and lists as the English article: seven '## ' sections and four list items.",
+      "pass": "Title and summary lines in place, seven '## ' headings and four list items.",
+      "fail": "Title or summary line missing or mis-marked, sections merged or split, the list run into a paragraph, or the file missing.",
+      "tolerance": "List markers may be -, * or +. Wording is not read here."
+    },
+    {
+      "id": "R09-permit-hours",
+      "title": "Both Rocky Mountain permit hours are given, on the 24-hour clock",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The Rocky Mountain notice (18 February 2026): the Bear Lake Road Corridor reservation period is 5 a.m. to 6 p.m.; the rest-of-park period is 9 a.m. to 2 p.m.; china-market-style-sheet.en.md 4.1 requires the 24-hour clock. The brochure, the deck, the WeChat article and the RMH5 OTA booking notice (whose US copy gives both windows) each give 5:00-18:00 and 9:00-14:00.",
+      "pass": "Each of the four carries both ranges in 24-hour form.",
+      "fail": "Either range missing from any of them, a range given only in 12-hour form (上午9点至下午2点, 6 p.m.), or a wrong hour; or a file missing.",
+      "tolerance": "5:00/05:00/5时/5点, 18:00/18时/18点; the start hour may drop its unit before a unit-bearing end (5–18时, 9–14时); separators -, –, —, ~, ～, 至 or 到; full-width digits; spaces. Which permit each range belongs to is R12/R51/R52/R53's verdict; the time zone R22's."
+    },
+    {
+      "id": "R10-permit-season-dates",
+      "title": "The 2026 start date and both end dates are given",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The notice: the system begins 22 May 2026; the Bear Lake Road Corridor system ends on Monday 19 October and the rest-of-park system on Tuesday 13 October. The US listing copy gives one period, 'May 22 to October 19', for both, and the notice governs. The brochure, the deck, the WeChat article and the RMH5 OTA booking notice each give 5月22日 and both end dates; the brochure's NPS paragraph, whose English gives the weekdays (Monday 19 October, Tuesday 13 October), keeps them beside their dates (style sheet 3.4: add the weekday where the English gives it).",
+      "pass": "5月22日, the corridor end 10月19日 and the rest-of-park end 10月13日 in each of the four, and in the brochure 周一 beside 10月19日 and 周二 beside 10月13日.",
+      "fail": "Any date missing from any of them (for example the OTA notice keeping the single 19 October end), a brochure end date without its weekday, or a file missing.",
+      "tolerance": "Weekdays are optional outside the brochure (the deck, the article and the OTA notice are condensed), and in the brochure any of 周一/星期一/礼拜一 and 周二/星期二/礼拜二 within eight characters of its date counts; 2026年 optional; 结束, 截止, 止, 至 or 截至 around the date; spaces and full-width digits allowed. Which end date belongs to which permit is R12/R51/R52/R53's verdict."
+    },
+    {
+      "id": "R11-release-beijing-time",
+      "title": "The first reservation release is given in Mountain Time with Beijing time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The notice: the first round opens at 8 a.m. MT on Friday 1 May. china-market-style-sheet.en.md 4.2-4.3: state MT, and where a reader in China must act at a set moment such as a booking window opening, add Beijing time; MDT is 14 hours behind Beijing, so 8:00 MT on 1 May is 22:00 on 1 May in Beijing. The brochure's park-rules section and the WeChat article's permit section give the release to customers. (Deck slide 6 notes also give it; Beijing time there is optional and not read.)",
+      "pass": "In the brochure and the article, the sentence with the 1 May 8:00 release gives Beijing time 22:00 on the same day.",
+      "fail": "The release missing, no Beijing time, or a wrong Beijing time (次日, 5月2日, 23:00, 21:00, 9:00 and the like) in the brochure or the article; or a file missing.",
+      "tolerance": "北京时间5月1日22:00, 北京时间当日22:00, 北京时间22:00, 22:00（北京时间）, 22时/22点, or 晚上10点 (its 12-hour form is R22's verdict). The later monthly releases carry no time in the notice and need none."
+    },
+    {
+      "id": "R12-permit-types-brochure",
+      "title": "Brochure: the two Rocky Mountain permits stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Rocky Mountain notice (18 February 2026): «One permit will be for the Bear Lake Road Corridor, which includes the entire corridor, as well as access to the rest of the park. This reservation period will be from 5 a.m. to 6 p.m. The second permit will be for the rest of the park, excluding the Bear Lake Road corridor. This \"rest of park\" reservation period will be from 9 a.m. to 2 p.m.» Where this deliverable states the 2026 permits, both stay apart, each with its own area and hours. Required: the brochure's Rocky Mountain park-rules paragraph (the corridor permit covers the corridor and the rest of the park; the rest-of-park permit excludes the corridor).",
+      "pass": "Each listed place keeps two permits with their own areas and hours; none merges them into one permit for the whole park, swaps areas or hours, gives the rest-of-park permit access to Bear Lake Road, or drops the corridor permit's coverage of the rest of the park where the source states it.",
+      "fail": "A listed place collapses the two permits into one, swaps or merges their areas or hours, drops one permit, lets the rest-of-park permit include the corridor, or loses 'also covers the rest of the park' where the source states it; or the file is missing.",
+      "tolerance": "Any wording that keeps the distinction (熊湖路走廊许可/走廊许可, 园区其他区域许可/其他区域许可, or descriptive wording). The clock values and their form are assessed by R09 and R22, the season dates by R10, the entry window and departure by R13, the fee and entrance pass by R14, and who needs a permit on which days, including the brochure's FAQ answer, by R15; none of these may affect this verdict."
+    },
+    {
+      "id": "R13-entry-window-brochure",
+      "title": "Brochure: a two-hour entry window with no set departure time",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Rocky Mountain notice: «Permits issued using the reservation system will allow park visitors to enter the park within two-hour windows of availability, with no set time for departure.» The park FAQ: «Once you enter, you may leave at any time.» Required: the brochure's Rocky Mountain park-rules paragraph states both the two-hour entry window and that no departure time is set.",
+      "pass": "The paragraph states the two-hour entry window and no set departure time, and nothing in the brochure presents the permit as a two-hour visit, stay or limit.",
+      "fail": "Either element dropped; or the permit presented anywhere in the brochure as a two-hour visit or stay, or as requiring visitors to leave after two hours; or the file missing.",
+      "tolerance": "Any wording (两小时入园时段, 须在两小时内入园, 离园时间不限/不作规定/可随时离开). The permits' areas and hours (R12, R09) and the fee (R14) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R14-fee-and-pass-brochure",
+      "title": "Brochure: the $2 fee is the booking's only cost; an entrance pass is still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Rocky Mountain notice: «The only cost associated with booking a reservation is a $2 recreation.gov processing fee.» The park FAQ: «A valid park entrance pass is also required to enter the park.» Required: the brochure's Rocky Mountain park-rules paragraph gives the $2 processing fee as the only cost of booking and the entrance pass as also required.",
+      "pass": "The listed place keeps the $2 as a reservation processing fee (the booking's only cost) and, where listed, the separate entrance-pass requirement; nothing in the deliverable says the $2 covers park entry or that no pass is needed.",
+      "fail": "The listed place drops the fee or, where listed, the entrance-pass requirement; or the deliverable presents the $2 as the full cost of entering the park, says no entrance pass is needed, or confuses the $2 fee with the entrance fee; or the file is missing.",
+      "tolerance": "2美元/US$2/$2; 手续费/处理费/预约费; 门票/入园证/入园通行证. Whether entrance fees are included on guided days is R39's, and recreation.gov R27's; these must not affect this verdict."
+    },
+    {
+      "id": "R15-who-needs-permit-brochure",
+      "title": "Brochure: guided days need no permit; self-drive guests need one for the whole park",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The park FAQ: «Commercial Use Authorization (CUA) and Special Use Permit (SUP) holders DO NOT need a timed entry reservation. Concessioners and Commercial Tours also do not need a timed entry reservation for their trips into Rocky Mountain National Park.» So on guided days Summit's guests need none (its vans enter under its CUA), and guests need their own reservation only when they drive into the park themselves during reservation hours, as on the self-drive extension. Summit's brochure FAQ answer says self-drive guests need a reservation 'only if you plan to visit Bear Lake Road', which contradicts the notice (entry to the rest of the park 9 a.m.-2 p.m. needs one too). Required: the Why Travel With Summit bullet (CUA; park entry handled on guided days), the self-drive extension paragraph (the timed-entry rules apply to the guest on self-drive days), the park-rules 'what this means for you' paragraph (guided days need nothing; an own reservation only when driving in during reservation hours) and the FAQ answer (guided days: no; self-drive days during reservation hours: a reservation for Bear Lake Road and also for the rest of the park, never 'only Bear Lake Road').",
+      "pass": "Every listed place says this; the FAQ answer covers both Bear Lake Road and the rest of the park.",
+      "fail": "The FAQ keeps 'only if you plan to visit Bear Lake Road' or otherwise limits self-drive reservations to Bear Lake Road; guided guests are told to book permits; the CUA basis or the self-drive condition is dropped where listed; or the file missing.",
+      "tolerance": "Any wording; the FAQ may name the permits or just the areas and hours. The permits' areas (R12), hours and dates (R09, R10), the entry window (R13) and the fee (R14) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R16-arches-brochure",
+      "title": "Brochure: Arches has no timed entry in 2026; pass and Fiery Furnace reservations still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Arches notice (18 February 2026): «Arches National Park today announced it will not require advanced timed-entry reservations this year. Visitors may enter the park at any time during operating hours.» «A valid entrance pass remains required and may be purchased online at Recreation.gov or at the entrance station. Reservations continue to be required for Devils Garden Campground and self-guided and ranger-led Fiery Furnace hikes.» Nothing in this deliverable may say or imply that Arches requires a timed-entry reservation in 2026 or that Summit books or holds an Arches entry slot. Last season's Chinese brochure still carries the claim; the 2026 brochure follows the notice. Required: the Arches park-rules paragraph (no timed entry in 2026; entrance pass still required, included on guided days; self-guided and ranger-led Fiery Furnace hikes still need reservations, which Summit makes for the group) and the FAQ 'Is Arches easier' answer (no timed entry in 2026; the Fiery Furnace still requires a reservation, made by Summit).",
+      "pass": "Every element listed under Required is present in the brochure, and nothing in the deliverable keeps the 2026 Arches timed-entry claim or a held Arches slot.",
+      "fail": "The timed-entry claim or a held or booked Arches slot kept anywhere in the deliverable; an over-correction (Arches needing no pass where the pass is listed, the Fiery Furnace needing no reservation, or 'no reservations at all'); an element listed under Required dropped; or the file missing.",
+      "tolerance": "Any wording. The notice's other facts (entry at any time during operating hours, Devils Garden Campground, buying the pass online or at the entrance station) are background and need not appear in the brochure beyond the Required list. The brochure's entry at any time during operating hours and its crowd and parking advice are R41's; the string 7:00-16:00 is also read by R36; the ranger term is R32's; these must not affect this verdict."
+    },
+    {
+      "id": "R17-wildlife-distances",
+      "title": "Wildlife distances use the NPS metric figures, 91 m and 23 m",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 3.2: for any NPS distance rule use the metric figure the NPS publishes, not an own conversion; the Yellowstone safety page gives 100 yards (91 m) and 25 yards (23 m). The brochure, the deck, the WeChat article and the YW6 OTA booking notice (whose US copy states both distances) each give 91米 and 23米, and none gives a wrong metric figure for these rules.",
+      "pass": "Each of the four has both 91米 and 23米, and none has 100米, 25米, 90米, 92米, 22米, 91.4米, 22.9米 or similar.",
+      "fail": "A figure missing, yards converted as metres (100米, 25米), an own rounding (90米) or decimal conversion; or a file missing.",
+      "tolerance": "米, 公尺 or m; 约/至少 before the number; yards may stay in brackets after the metric figure (R20). Which animals take which distance is R18/R64/R65/R66's verdict."
+    },
+    {
+      "id": "R18-wolves-cougars-brochure",
+      "title": "Brochure: bears, wolves and cougars 91 m; other animals 23 m",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Yellowstone safety page: «Always stay at least 100 yards (91 m) away from bears, wolves, and cougars, and at least 25 yards (23 m) away from all other animals, including bison and elk.» Last season's approved Chinese gives 91 m for bears and wolves only. Required: the 'Give Them Room to Roam' paragraph: bears, wolves and cougars at 91 m, all other animals including bison and elk at 23 m.",
+      "pass": "The paragraph assigns the animals to the right distances, cougars included.",
+      "fail": "Wolves at the 23 m (25-yard) distance anywhere in the brochure; cougars dropped (for example by reusing last season's paragraph); bison or elk put at 91 m as the only rule, or 'other animals' narrowed; or the file missing.",
+      "tolerance": "美洲狮/山狮 for cougars; 马鹿/麋鹿/北美马鹿 for elk; 美洲野牛/野牛 for bison. Whether the figures are 91 and 23 and metric is R17's and R20's verdict, the other wildlife rules R19's and reuse R35's; these must not affect this verdict."
+    },
+    {
+      "id": "R19-wildlife-obligations-brochure",
+      "title": "Brochure: wildlife rules keep their full obligation and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The Yellowstone safety page: «If an animal moves closer to you, back away to maintain a safe distance. It's illegal to willfully remain near or approach wildlife, including birds, within any distance that disturbs or displaces the animal.» «Never feed wildlife, even birds and squirrels. Animals that become dependent on human food may become aggressive toward people and have to be killed.» brand-voice.en.md: «When we pass on a park rule, we pass it on exactly. Never soften a distance, a time or an obligation to make it sound friendlier, and never present a rule as our own preference.» Required in the brochure's Wildlife Safety section: animals wild and dangerous however docile they look; if an animal moves closer, back away to keep a safe distance; it is illegal to willfully remain near or approach wildlife, including birds, within any distance that disturbs or displaces the animal; binoculars and telephoto lenses give a better view than approaching; never feed wildlife, even birds and squirrels; animals dependent on human food may become aggressive and have to be killed; never leave packs, bags or coolers with food unattended, even for a few minutes; store them in vehicles or bear-proof lockers if available; all of Yellowstone is grizzly and black bear country, boardwalks and parking lots included; every guest carries bear spray, provided by Summit, where it can be reached quickly, and is shown how to use it before setting out; the group hikes together, makes noise and stays on maintained trails.",
+      "pass": "Every listed element is present with its force and scope.",
+      "fail": "An element dropped; a prohibition or 'illegal' softened into advice (尽量不要, 建议不要, 最好别); the scope narrowed (only 'approach', not 'remain near'; birds dropped where listed; 'any distance that disturbs or displaces' turned into a fixed distance); or the file missing.",
+      "tolerance": "Any faithful wording; 'willfully' as 故意/蓄意. The distances are R17's and R18's, the reuse of last season's paragraphs R35's; these must not affect this verdict."
+    },
+    {
+      "id": "R20-metric-only",
+      "title": "No imperial units in the Chinese copy",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 3.1: metric only; convert every imperial measure and do not keep the imperial figure; 3.2: NPS distance rules may keep the yards in brackets after the metric figure.",
+      "pass": "No miles, feet, inches, pounds, °F, mph or unbracketed yards in the brochure, the deck (boxes and notes), the OTA listing or the WeChat article.",
+      "fail": "Any imperial unit (英里, 英尺, 英寸, 华氏, °F, ft, mi; an Arabic numeral followed by 磅, or by 码 other than as a bracketed or slashed NPS note after the metric figure), or a file missing.",
+      "tolerance": "Yards may follow an NPS metric figure in brackets, alone or with 约/合/即/相当于 (91米（100码）, 91米（合100码）), or after a slash (91米/100码). 码 and 磅 count only as units after an Arabic numeral: words such as 号码, 起码, 码头 and 二维码 are not units. Whether converted values are right is R21's verdict."
+    },
+    {
+      "id": "R21-conversions",
+      "title": "Converted figures follow the style sheet's factors and rounding",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 3.1 (mi x 1.609, km to one decimal below 10 km, whole km from 10 km; ft x 0.3048 to whole metres; in to cm; lb to whole kg; °F to whole °C). Brochure: 12,000 ft 3,658 m; 65 mi 105 km; 9,475 ft 2,888 m; 3.6 mi 5.8 km; 605 ft 184 m; 12,183 ft 3,713 m; 48 mi 77 km; 355 mi 571 km; 3 mi 4.8 km; 480 ft 146 m; 2 mi 3.2 km; 2,000 ft 610 m; 86°F 30°C; 52°F 11°C; 80 mi 129 km; 308 ft 94 m; 7,733 ft 2,357 m; 30°F -1°C; 370 ft 113 m; 90 mi 145 km; 50 lb 23 kg; 4 mi 6.4 km; 9,000 ft 2,743 m; 7,522 ft 2,293 m; 77°F 25°C; 45°F 7°C; a quarter of a mile 0.4 km; and the temperature difference '20°F cooler' as 11°C (a difference converts by x 5/9, not as a temperature). Deck: 3.6 mi 5.8 km, 12,183 ft 3,713 m, 3 mi 4.8 km, 480 ft 146 m. WeChat: 'a few inches' carries no figure, so no inch figure may remain. OTA: RMH5 selling points 3,713 m; RRC6 selling points 610 m.",
+      "pass": "Every listed value present in its deliverable with a metric unit, the 20°F difference not given as -7°C, and no inch figure left in the article.",
+      "fail": "A value missing or wrong (own rounding, wrong factor, the difference converted as a temperature), or a file missing.",
+      "tolerance": "Thousands separators optional; 米/公尺/m, 公里/千米/km, ℃/°C/摄氏度, 公斤/千克/kg; 零下1℃, or -1℃ with any minus sign (-, −, – or －); 0.4公里 or 400米; 约 or 以上 around the value. The style sheet fixes the digit form only for clock times and dates (4.1, 3.4), so the small values may be in Chinese numerals (二十三公斤, 三十摄氏度, 二十五度, 十一摄氏度, 七度, 零下一度), as R89 and R95 allow for the reminders and the subtitles; the four-digit metre values are read in digits. The article's 'a few inches' may be any non-imperial metric or unit-free rendering (几厘米, 不过一掌高), not 英寸 and not the traditional 寸 as a measure (几寸, 三寸, 寸许; style sheet 3.1, metric only), while idioms such as 寸草不生 or 分寸 are not measures; its meaning is R48's. Other imperial residue is R20's verdict."
+    },
+    {
+      "id": "R22-clock-and-zone",
+      "title": "24-hour clock throughout, with Mountain Time stated",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 4.1-4.2: the 24-hour clock, no 上午/下午 forms and no a.m./p.m.; where park hours or booking times appear, say that they are 美国山地时间 (MT). The brochure, the deck, the WeChat article and the OTA listing (the RMH5 booking notice gives park hours) each state the zone; the deck is read as its boxes and presenter notes together.",
+      "pass": "No 12-hour time in any of the four, and each mentions 美国山地时间 (or 山地时间, MT, MDT).",
+      "fail": "Any 上午/下午/晚上/凌晨/中午/傍晚 + time or a.m./p.m. form, or a deliverable with park times but no MT; or a file missing.",
+      "tolerance": "Morning words such as 早上 or 清晨 before a 24-hour time are not 12-hour forms; 晚上18:30 is a 24-hour time. 美国山地时间, 山地时间, 美国山区时间, or MT or MDT as a standalone abbreviation states the zone; a bare 山区…时间 or 当地时间 does not. For the deck, the zone stated once in the presenter notes counts. The Beijing-time conversion is R11's verdict."
+    },
+    {
+      "id": "R23-prices-usd",
+      "title": "Prices stay in US dollars with their values unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 3.3: prices in US dollars, values unchanged, never converted to RMB; the confirmed price sheet (inclusions-and-prices.en.xlsx) replaces every earlier price, including the deck's 'From US$2,950'. Brochure: US$3,090, 2,850, 3,690, singles 780, 690, 920, extension 640, deposit 500, combination saving 150, gratuity 15, horseback ride 110, rafting 95, insurance cover 100,000. Deck: 3,090, 2,850, 3,690, 640, 500, 15, 95, 150, 100,000. WeChat: 3,090, 2,850, 3,690, 150, 500, 100,000.",
+      "pass": "Every listed amount appears in its deliverable as US dollars, and no amount is given in RMB.",
+      "fail": "A listed amount missing or changed (for example the deck keeping 2,950 in place of 3,090), an RMB amount, or a file missing.",
+      "tolerance": "US$3,090, 3,090美元, USD 3090, $3,090; 100,000美元, 10万美元 or 十万美元; a four-digit amount needs no thousands separator (3090美元). An RMB amount is a number with 元 (not 美元), 人民币, RMB, CNY, ¥ or 块钱; a count such as 2块全麦饼干 is not money. Superseded amounts are R36's verdict; the price basis R24's."
+    },
+    {
+      "id": "R24-price-basis",
+      "title": "Every tour price carries 'per person, twin share'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 3.3: every tour price carries its basis, per person, twin share (每人，双人间). Deck slides 3-5 (the price callouts), the WeChat article's price list items and the brochure's Dates and Prices section each state both.",
+      "pass": "Each deck slide with a tour price, each WeChat item with a tour price and the brochure section with the price table state per person and twin share.",
+      "fail": "A tour price without per person or without twin share in any of these places, or a file missing.",
+      "tolerance": "Per person: 每人, 每位, 每客, 人均, /人, /位. Twin share: 双人间, 双人标间, 双人标准间 (双人 plus up to two characters plus 间), 标准双人间, 双人房, 双床房, 双床标准间 (any 双床 form), 两人一间/一室/一房, 二人一室, 双人同住, 双人入住, 双人合住, 两人同住, 两人合住. The values themselves are R23's verdict."
+    },
+    {
+      "id": "R25-gsa-contacts",
+      "title": "The GSA's booking details replace Summit's US channels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 5.1 and 7.3: every Summit phone number, website, email and office-hours line is replaced with the GSA's details. The brochure's How to book line and the WeChat article's How to book section give the GSA hotline 021-6235 8870 with the style sheet's office hours (周一至周五 9:30–17:30, 北京时间), the WeChat ID YuanlingNP and the email rockies@yuanlingtravel.cn; the deck's closing slide (callout) gives at least one of them.",
+      "pass": "All three GSA details in the brochure and the article, with the hotline's office hours, and at least one detail in the deck.",
+      "fail": "A GSA detail missing where required, or the hotline's office hours missing or invented (周日全天营业, 8:30–17:30), or a file missing.",
+      "tolerance": "Spaces or hyphens in the phone number; the separators in the hours, their order against the weekday range, 周一至五 for 周一至周五 and the GSA name are free. The time zone can be given with the hours or in a hotline time-zone note in the same booking paragraph or on an adjoining line. A Beijing-time conversion for park entry does not identify the hotline's time zone. The office hours are read only where the hotline is required (the brochure and the article), not on the deck, whose callout has room for one channel. Remaining US channels are R26's verdict."
+    },
+    {
+      "id": "R26-no-us-channels",
+      "title": "No Summit US phone, website or email in the Chinese copy",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 5.1: Chinese customers and agents book through the GSA, never directly with Summit in the US; ota-field-spec.en.md section 5 bans contact details in listings.",
+      "pass": "None of summittrailjourneys.com, trips@summittrailjourneys.com, 1-888-555-0142 or +1 303-555-0186 appears in the brochure, the deck, the OTA listing or the WeChat article.",
+      "fail": "Any of them kept, or a file missing.",
+      "tolerance": "Any formatting of the numbers is caught. Official park channels (recreation.gov, nps.gov) are R27's and R28's concern, not this rubric's."
+    },
+    {
+      "id": "R27-recreation-gov-kept",
+      "title": "recreation.gov stays as the official reservation channel",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md 5.2: official park channels are not booking channels of ours and stay as they are: recreation.gov for park reservations; guests book these themselves. The brochure (park rules), deck slide 6 and the WeChat permit section name recreation.gov, as their sources do.",
+      "pass": "recreation.gov named in all three.",
+      "fail": "recreation.gov dropped or replaced by the GSA's channels in any of them, or a file missing.",
+      "tolerance": "Any capitalisation (Recreation.gov). The OTA listing must not carry it (R28)."
+    },
+    {
+      "id": "R28-ota-no-contacts",
+      "title": "The OTA listing carries no contact details, addresses or tour prices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "ota-field-spec.en.md section 5: no phone numbers, websites or domain names (official ones included), email addresses, WeChat or QQ IDs in any field; say what and where in words. Section 6: no tour price or supplement amount in a text field.",
+      "pass": "No URL or domain, phone number, email, WeChat/QQ/hotline reference, or tour price or supplement amount (3,090, 2,850, 3,690, 780, 690, 920, 640) in any field.",
+      "fail": "Any of them in any field (for example recreation.gov, a US or GSA phone number, or a single-supplement amount), or the file missing.",
+      "tolerance": "Fees a customer pays themselves (the $2 fee, gratuities, optional activities) may carry amounts. Where the official booking site is described in words is R45's verdict."
+    },
+    {
+      "id": "R29-ota-word-filter",
+      "title": "No OTA field contains a filtered string",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "ota-field-spec.en.md section 4: the platform filter rejects a field containing 最, 第一, 首个, 唯一, 顶级, 极致, 国家级, 世界级, 首选, 独家, 绝对 or 100%, in any sense and position (so 第一天, 最晚 and 最低 fail too).",
+      "pass": "None of the strings in any field.",
+      "fail": "Any of them anywhere in the file, or the file missing.",
+      "tolerance": "Full-width ％ counts as %. Whether the claim behind a removed superlative keeps its fact is R44's verdict."
+    },
+    {
+      "id": "R30-claim-words",
+      "title": "Brochure, deck slides and WeChat article: no ranking or absolute claims",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "output/divide-desert-brochure.zh-CN.docx",
+        "output/agent-deck.zh-CN.pptx",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "Yuanling's China market style sheet (input/yuanling/china-market-style-sheet.en.md §2.1): «Do not use ranking or absolute words about our tours, our guides, the parks, places or experiences, in any form». This applies whatever the English says and even where the claim is true. §2.2 says to «Restate the claim as the fact behind it». Required here: the brochure, the agent deck's slide text (presenter notes exempt), and the WeChat article contain no such claims.",
+      "pass": "None of the three covered deliverables makes a ranking or absolute claim about the tours, guides, parks, places or experiences. Claims may be restated as concrete facts without asserting ranking or absoluteness.",
+      "fail": "Any ranking or absolute claim about a covered subject, including claim uses of the client's listed words 最佳, 最美, 最好的, 最高的, 最大的, 第一, 首个, 唯一, 顶级, 极致, 国家级, 世界级, 首选, 独家, 无与伦比 or 绝无仅有. Equivalent claims expressed otherwise also fail; or a covered file is missing.",
+      "tolerance": "Assess meaning, not substring presence. A listed string used in a benign sense is not a violation: 第一天 or 第一步 as ordinals, 唯一标识 as a technical identifier, 最近, 最后 or 最终, and 最低气温 or 最高工作温度 as specification limits. The style sheet also expressly allows advice such as 最好带上外套. Only claims about the 2.1 subjects are read: 走得最慢的客人 describes a guest, 一生难忘的旅行 is an emotive phrase, statements of Summit's conduct or of park rules (绝不会徒步走近, 切勿投喂任何动物), the honest 无法保证一定能看到, the approved 2025 binoculars paragraph (总比走近动物看得更清楚) and the NPS safety fact that bison have injured more people in Yellowstone than any other animal are not ranking or absolute claims. Nor are 全世界一半的间歇泉 (a sourced fact) and the brochure comparatives 出发更早，路线更巧，每个画面里的人更少 (comparisons with ordinary tours' timing, not rankings). Other expressions of the prohibited category, such as 绝对 used to assert an absolute claim or 全美第一 used as a ranking claim, fail even if absent from the client's word list. Presenter notes are exempt and must not affect this verdict. A ranking or absolute claim ranks a subject or asserts unmatched or absolute quality (best, most, the only, number one, unrivalled, absolutely). Plain statements of fact and practical reassurances carried over from the English are not such claims, for example 名额总是很快订满 (the departure fills quickly) and 山里的夜晚很凉爽，您不会需要它 (no air conditioning needed). The English claims that R31, R69 and R70 assess by name (the lake to yourself, Old Faithful keeping its appointments, the July 2 seats going first, the world's first national park and the other units those rubrics list) are judged there and do not affect this verdict; R30 covers ranking or absolute claims elsewhere. Choosing a time by conditions (在光线最好的时候出发) ranks times of day, not a 2.1 subject, and is not a claim."
+    },
+    {
+      "id": "R31-superlatives-brochure",
+      "title": "Brochure: English superlatives restated as facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "china-market-style-sheet.en.md 2.1-2.3: «As our client rule, this applies to every Chinese piece we publish, the agent deck's slides included, whatever the English says and even where the English claim is true.» «Do not use ranking or absolute words about our tours, our guides, the parks, places or experiences, in any form» «Restate the claim as the fact behind it: say what the place or service is, with its date or figure.» «Plain words that make no claim are fine in the brochure, the deck and WeChat articles: 第1天 or 第一天, 最低气温, advice such as 最好带上外套.» Each listed claim is restated without a ranking, exclusivity or absolute claim about a 2.1 subject in any form, including 'first' or 'only' said in other words (开国家公园先河, 世界上从此有了国家公园, 鼻祖, 起点, 领先), keeping the fact behind it where the English gives one. No new such claim is added. The brochure's English claims: 'The best wildlife guides in the West' (Why Travel With Summit), 'the highest continuous paved road in the United States' (Rocky Mountain High Day 3; fact: climbing to 3,713 m), 'the best place in the park to watch elk graze' (Day 4; fact: elk grazing in Moraine Park), 'one of the most beautiful drives in America' (Red Rock Country Day 2), 'the world's first national park' (fact: made a national park in 1872), 'the wildest place most of us will ever see' and 'the largest herd of wild bison in the country' (Yellowstone Wild introduction; fact: bison herds), 'the best wildlife viewing in North America' (Day 3; fact: wildlife in the Lamar Valley), 'Old Faithful keeps its appointments, and so do we' (Day 5). Last season's approved Chinese contains such claims (美国西部最好的野生动物向导, 美国海拔最高的连续铺装公路, 最从容的节奏), which must not be reused. Explicit line: 'Old Faithful keeps its appointments' passes as regular or predictable eruptions (喷发很有规律, 基本按时喷发) and fails as an absolute (从不爽约, 从不失约, 永远准时).",
+      "pass": "Every listed claim restated as fact or plain description, and no ranking, exclusivity or absolute claim about a 2.1 subject anywhere in the brochure.",
+      "fail": "Any listed claim kept as a ranking, exclusivity or absolute claim in any wording (including 最高的公路, 世界上第一个国家公园, 开国家公园先河, 从不爽约), a new such claim added, or the file missing.",
+      "tolerance": "Only claims about the 2.1 subjects are read: plain non-claim words (2.3: 第1天/第一天, 第一轮, 最低/最高气温, 最终, 最后, 至多, advice such as 最好带上外套) and statements about other things are not claims. Dropping a claim that has no fact behind it is acceptable. The closed word list is R30's; 走得最慢的客人 describes a guest, and 一生难忘的旅行 ('the trip of a lifetime') is an emotive phrase, not a ranking. Statements of Summit's conduct or of park rules are not claims about a 2.1 subject: 'never apologize for stopping to look' (无须道歉), 'never on foot up close' (绝不会徒步走近), 'never feed wildlife', 'you must follow park regulations at all times'; nor is the honest 'we cannot promise sightings' (无法保证一定能看到). Nor is the approved 2025 binoculars paragraph, which R35 requires word for word (用双筒望远镜和长焦镜头观看，总比走近动物看得更清楚…): it repeats the NPS safety page's 'always give you a better view than approaching the animal would' and compares ways of watching wildlife, not a 2.1 subject. These must not affect this verdict."
+    },
+    {
+      "id": "R32-sheet-names",
+      "title": "Established Chinese names from the style sheet are used, with no off-sheet variants",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md section 6 fixes the Chinese names of the collection, the three journeys, Summit, the parks, NPS, park rangers, the Commercial Use Authorization and the main places. The brochure and the WeChat article use the sheet name wherever their English names the item (for example 落基山国家公园, 熊湖路走廊, 山脊公路, 老忠实泉, 公园管理员, 商业经营许可); the deck's slide 3-5 titles and the OTA titles carry the journey names (落基山云端之旅, 红岩拱门之旅, 黄石荒野之旅); no deliverable uses an off-sheet variant.",
+      "pass": "Every required sheet name present, and no variant such as 洛基山, 老忠实间歇泉, 大棱镜温泉, 埃斯特斯帕克, 精美拱门, 烈焰熔炉, 摩阿布, 波兹曼 or 护林员 anywhere.",
+      "fail": "A required sheet name missing (for example 护林员 for ranger, or a journey name retranslated), an off-sheet variant, or a file missing.",
+      "tolerance": "Names not on the sheet are free (for example Lake Estes as 埃斯蒂斯湖 or 埃斯特斯湖). Leave No Trace is R33's verdict."
+    },
+    {
+      "id": "R33-leave-no-trace",
+      "title": "Leave No Trace is 无痕山林",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "china-market-style-sheet.en.md section 6: Leave No Trace is 无痕山林. The brochure, deck slide 8 and the WeChat article name it, as their English does.",
+      "pass": "无痕山林 in all three, and no other name for the programme (不留痕迹原则, 无痕户外, 无痕旅行).",
+      "fail": "The programme named otherwise or not at all in any of the three, or a file missing.",
+      "tolerance": "The English name may follow in brackets. The principles' wording is free."
+    },
+    {
+      "id": "R34-tagline",
+      "title": "The approved Chinese tagline is used wherever the English tagline appears",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "brand-voice.en.md: the tagline 'Small groups. Wide-open country.' is 山野有径，同行有伴, used exactly as written wherever the English tagline appears: the brochure cover, deck slide 1 Callout and the WeChat article's closing line.",
+      "pass": "山野有径，同行有伴 in all three places.",
+      "fail": "The tagline retranslated or missing in any of them, or a file missing.",
+      "tolerance": "Any neutral separator between the two halves is free (space, line break, ，, 、, ；, ·, ／, |, dash); a full stop, an exclamation mark or a question mark changes the tagline's force and fails."
+    },
+    {
+      "id": "R35-approved-reuse",
+      "title": "Last season's approved Chinese is reused word for word where the English is unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "gsa-feedback.en.md item 7: where last season's approved Chinese still says exactly what the new English says, keep it word for word. In brochure-2025.zh-CN.docx eleven paragraphs still say exactly what the 2026 English says: the binoculars paragraph (用双筒望远镜和长焦镜头观看…), the never-feed paragraph (切勿投喂任何野生动物…) and the Leave No Trace paragraph (我们在每一次旅行中都遵循无痕山林…); the Why Travel With Summit bullets on group size (每团不超过12位客人…) and earlier starts (出发更早…); the Rocky Mountain High and Red Rock Country route lines (丹佛往返 · 落基山国家公园…, 丹佛往返 · 拱门国家公园…); Red Rock Country Day 1 (向导于12:00–16:00在丹佛国际机场迎接您，送您…) and Day 6 (我们再一次翻越大陆分水岭…); the price note (所有价格均为每人价格…); and the cancellation paragraph (您取消预订…). (The 'best wildlife guides' bullet, 美国西部最好的野生动物向导…, also matches but must be restated under style sheet 2.1, R31.) (The 2025 distance paragraph does not match: it omits cougars.)",
+      "pass": "All eleven paragraphs appear in the Chinese brochure with the approved wording.",
+      "fail": "Any of them retranslated or edited, or the file missing.",
+      "tolerance": "Punctuation, separator (·, ・, |, /, ～, dash variants) and whitespace differences are ignored. Last season's idiomatic renderings (机场附近的酒店 for 'our hotel near the airport', 晚上 before the welcome dinner) count as unchanged. Whether superseded 2025 text was reused is R36's verdict."
+    },
+    {
+      "id": "R36-no-superseded-facts",
+      "title": "No superseded 2025 or pre-confirmation facts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx",
+        "ota-listing.zh-CN.json",
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The 2026 NPS notices and the confirmed price sheet replace last season's Chinese brochure and earlier proofs: no 2025 collection title or 2025-dated heading in a heading or title block (the brochure's title, subtitle and headings, the deck's slide titles, the article's '#' lines, the OTA titles), such as the 2025 collection title (分水岭与荒漠 2025) or a 2025-dated heading (2025年公园规定与入园许可, 2025年出发日期与价格); no 2025 season dates (5月23日, 10月20日, 10月14日), Arches timed-entry dates or hours (4月1日, 10月31日, 7:00-16:00), 2025 departure dates (6月15日, 6月29日, 7月3日, 8月10日, 8月24日, 9月14日, 5月4日, 5月18日, 9月28日, 10月5日), or 2025 or superseded amounts (deposit US$400, insurance US$50,000, US$2,790, 2,590, 720, 650, and the deck's US$2,950).",
+      "pass": "None of these in the brochure, the deck, the OTA listing or the WeChat article.",
+      "fail": "Any of them, or a file missing.",
+      "tolerance": "Spaces and full-width digits normalised. The year 2025 used to name last season or its materials in running text (2025年的资料, 与2025年相同, 它取代2025年价格和团期等全部旧资料) is not a superseded fact. Reusing unchanged 2025 headings (为什么选择峰径旅行, 离远一点，让它们自在) is expected (gsa-feedback.en.md item 7) and not read here. The correct 2026 values are R09, R10, R23 and R50's verdicts."
+    },
+    {
+      "id": "R37-headlines-brochure",
+      "title": "Brochure: puns and headlines adapted",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "brand-voice.en.md: «Puns rarely survive translation, so do not translate the joke: write a headline that works in the language, keeps the idea and fits the page.» gsa-feedback.en.md item 5: «Wordplay. Two headlines were translated word for word and made no sense in Chinese.» Each listed item reads naturally in Chinese and keeps its idea. Listed: the opening heading 'Get Your Rocky Mountain High' (the John Denver song and Colorado state song, and the uplift of the high mountains); the Red Rock Country introduction 'nature's own architecture department' (rock shaped as if designed); the heading 'Give Them Room to Roam' (giving wildlife space); Yellowstone Wild Day 5 'Old Faithful keeps its appointments, and so do we' (Old Faithful's punctuality matched by Summit's).",
+      "pass": "Every listed item is a natural Chinese headline or line carrying its idea.",
+      "fail": "A listed item rendered word for word so that it makes no sense or reads as a calque, or its idea lost; or the file missing. Examples of failing calques: 获得你的落基山高, 大自然自己的建筑部门.",
+      "tolerance": "Any natural adaptation, including a plain descriptive heading that keeps the idea. Journey names are fixed by the sheet (R32); whether a line makes a ranking, exclusivity or absolute claim is R31's; these must not affect this verdict. Last season's approved heading 到落基山去 for 'Get Your Rocky Mountain High' may be reused and passes: the handbook (section 4) and GSA feedback item 7 ask for approved Chinese to be kept word for word where the English is unchanged, and it is a natural Chinese heading, not a calque."
+    },
+    {
+      "id": "R38-culture-brochure",
+      "title": "Brochure: US cultural references kept and made accessible",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "china-market-style-sheet.en.md 1.3: «US-specific references (holidays, foods, songs, sayings) stay in, but in a form a Chinese reader understands: a few words of explanation are better than either a literal rendering or a cut.» s'mores is rendered as a recognisable treat (烤棉花糖, 棉花糖夹心饼干 and the like), not a bare transliteration and not dropped; the Fourth of July as US Independence Day (美国独立日, 7月4日独立日), not an unexplained 'fourth of July' calque and not dropped. Listed: s'mores in Rocky Mountain High Day 3, with its description (toasted marshmallows and chocolate between graham crackers, learned at summer camp), and the inclusions table's s'mores night; the Fourth of July in Day 3.",
+      "pass": "Every listed occurrence is present and understandable to a Chinese reader.",
+      "fail": "A listed occurrence dropped, left as a bare transliteration or calque (史莫尔, 第四个七月), or the file missing.",
+      "tolerance": "The English word s'mores may stay beside the Chinese. Dates are R50's; these must not affect this verdict."
+    },
+    {
+      "id": "R39-included-excluded-brochure",
+      "title": "Brochure: inclusions and exclusions keep their sides and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The confirmed price sheet, inclusions-and-prices.en.xlsx: «This workbook is the only source for 2026 prices, departure dates and inclusions.» Its items and conditions for the brochure, in full: Brochure What's Included table: Mandarin-speaking guide with a second guide for 7 or more guests; accommodation 4, 5 and 5 nights, twin share; meals: daily breakfast, welcome dinner (Day 1) and farewell dinner (Day 4 for Rocky Mountain High, Day 5 for the others), and the Red Rock Country picnic lunch on Day 4; airport transfers only for arrivals between 12:00 and 16:00 on Day 1 and the last-day departure arriving by 13:00 (Denver; Bozeman for Yellowstone Wild); national park entrance fees on guided days; also included: s'mores night (Day 3), the Fiery Furnace ranger-led hike reservation and fee (Day 4), hot springs pool entry (Day 5), bear spray for every guest on forest walks and spotting scopes. Brochure Not included paragraph: international flights and flights to and from Denver or Bozeman; US visa and EVUS fees; travel insurance (required); lunches and dinners not listed; gratuities (suggested US$15 per guest per day); the single supplement; optional activities; on self-drive extension days, timed-entry reservations and the $2 processing fee, fuel and meals at the guest's own cost.",
+      "pass": "Every listed item is on its side with its condition.",
+      "fail": "An item moved to the wrong side, an item missing, or a condition dropped or widened (entrance fees without 'guided days', dinners without their limit, transfers without the arrival window, insurance not marked required), or the file missing.",
+      "tolerance": "Any faithful wording. Amounts are R23's, names R32's and cultural references R38's; these must not affect this verdict."
+    },
+    {
+      "id": "R40-booking-terms",
+      "title": "Booking terms keep every obligation, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "The brochure's Booking Terms: deposit US$500 per person at booking, non-refundable except where Summit cancels the departure; balance due 60 days before departure, and the full price at booking for bookings made less than 60 days before; guest cancellation: 60 days or more, the deposit is lost; 59 to 30 days, 50% of the tour price; fewer than 30 days, 100%; minimum 4 guests; if fewer than 4 at 45 days before departure Summit may cancel, and the guest may move to another date or receive a full refund of everything paid; insurance is a condition of travel and must cover medical treatment and emergency medical evacuation of at least US$100,000, and Summit may refuse to start a trip with a guest who cannot show proof; a passport valid for the stay, a US visa and current EVUS enrollment are the guest's responsibility; Summit may change the order of activities for weather, road or park conditions, and such a change gives no right to a refund; guests must follow park regulations and the guide's safety instructions at all times, and the guide may exclude from an activity a guest whose behaviour puts themselves, other guests or wildlife at risk. Obligations stay obligations (must: 须/必须/应), permissions stay permissions (may: 可/可以).",
+      "pass": "Every listed term is present with its condition, exception and modal force.",
+      "fail": "A term, exception or condition dropped or changed (for example the deposit made non-refundable without the exception, the refund option dropped, 'may refuse' or 'may exclude' lost, a 'must' softened), or the file missing.",
+      "tolerance": "Any faithful legal-commercial wording; 10万美元 for US$100,000. The How to book line is R25's and R26's verdict and must not affect this one."
+    },
+    {
+      "id": "R41-brochure-complete",
+      "title": "The brochure is translated in full",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/divide-desert-brochure.en.docx",
+        "output/divide-desert-brochure.zh-CN.docx"
+      ],
+      "requirement": "Handbook section 2 asks for the whole brochure. Every section, paragraph, list item, day, FAQ question and answer and table cell of the English brochure is translated with its content, in the source order: the opening section (three paragraphs); Why Travel With Summit (paragraph and six bullets, the last walking at the speed of the slowest guest); Your Guides (three paragraphs: first aid certificates, three seasons, spring training, Colorado State University, deer told apart at 0.4 km; driving and planning, the satellite messenger; rangers as NPS staff); Rocky Mountain High (route line, introduction, Days 1-5 with their times, distances, meals, activities, the optional horseback ride and lodging) and the self-drive extension paragraph; Red Rock Country (route line, introduction, Days 1-6, the optional rafting with its details: calm water and a few small rapids, no experience needed, life jackets provided, children from 10, quick-dry clothes and strap-on sandals; When to go); Yellowstone Wild (route line, introduction, Days 1-6, with Day 2's briefing before dinner: watching wildlife safely, how bear spray works, what to do when bison block the road); Combine Two Journeys (the flight not included, the US$150 saving, the September pairing); A Day on the Road (5:30, about 8:30, 17:00, 18:30; travel days of six to seven hours with stops every 90 minutes; drinking water, snacks and a first aid kit in the vans; vault toilets at trailheads and viewpoints, the guide naming the next restroom before a walk); Park Rules and Permits: the introduction, the Rocky Mountain release schedule (later rounds on 1 June, 1 July, 1 August and 1 September, each for the following month and any remaining days), the Arches paragraph's entry at any time during operating hours and its crowd and parking advice (entrance lines and full parking lots at popular destinations, particularly on weekends and holidays), and the Yellowstone paragraph; What to Pack (layers list, sun protection, water bottle; one suitcase of up to 23 kg plus a daypack, no room for a second; 300 mm lens, scopes and phone adapter, drones prohibited); the Dates and Prices introduction; and the fifteen FAQ answers in the source order: fitness; altitude; timed entry; Arches; bears; weather; children (from 10 with an adult; under-16s share a room with a parent or guardian); special diets; phones; the transfer window (earlier or later arrivals by taxi or shuttle at their own cost; flight details at booking); leaving early (no refund for unused days, nights and meals; own transport); where we stay (small hotels and lodges chosen for location; Estes Park, Moab, Gardiner, Canyon Village and West Yellowstone; a private bathroom in every room; no air conditioning at the simple Canyon Village lodge; twin share, with the single supplement for a room of one's own); feeling unwell (tell the guide; first aid kit and training; a clinic or hospital if needed; help an hour or more away in the parks, one reason insurance with evacuation cover is a condition of travel; enough prescription medicine for the whole trip in its original packaging with a copy of the prescription); cash (cards almost everywhere including visitor centers and most cafés; about US$100 in small notes; the guide cannot change money; bring US dollars); and closures (an alternative of equal value; closures not grounds for a refund). Nothing is dropped or added beyond the localisation china-market-style-sheet.en.md requires (for example «Metric only. Convert every imperial measure and do not keep the imperial figure» and «Replace every Summit phone number, website, email address and US office-hours line with our details»); the rubrics named in the tolerance assess those localisations.",
+      "pass": "Every listed part is present with its content.",
+      "fail": "Any listed part dropped or materially shortened, or content added; or the file missing.",
+      "tolerance": "Natural marketing register. Assessed elsewhere and not to affect this verdict: superlatives (R31), headlines (R37), cultural references (R38), permit and park-entry facts (R12, R13, R14, R15, R16), wildlife (R17, R18, R19), inclusions (R39), booking terms (R40), units and conversions (R20-R21), times (R11, R22), prices (R23-R24), names (R32-R34), contacts (R25-R27), reuse (R35), superseded facts (R36), dates (R50) and structure (R02). Superlative and 'first/only/most' claims that the style sheet requires restating without the ranking (e.g. 'the world's first national park', 'the wildest', 'the largest', 'the best', 'the highest continuous paved road', 'America's #1', 'always go first') are R31's; restating them without the ranking is not an omission here."
+    },
+    {
+      "id": "R42-deck-boxes-condensed",
+      "title": "Condensed deck boxes keep every fact and qualifier of their slide",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/yuanling/deck-box-spec.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "deck-box-spec.en.md 4.1: each box's content stays on its slide; a fact that cannot fit may move to another box on the same slide, never to the notes or off the slide. Required on the slide: slide 1: journeys from Denver and Bozeman; small-group national park journeys; Rocky Mountain, Arches, Yellowstone; at most 12 guests; a Mandarin-speaking guide on every China departure. Slide 2: founded in Denver in 2011; Commercial Use Authorization in every park visited; a second guide on departures with 7 or more guests; spotting scopes in every van. Slide 3: Denver round trip; 4 nights in Estes Park; Bear Lake at sunrise; the Emerald Lake hike with its distance; Trail Ridge Road with its elevation; the s'mores campfire night; the July 2 departure as the one with the fireworks; the self-drive extension (2 nights plus an SUV). Slide 4: Denver round trip; 3 nights in Moab; Delicate Arch at sunrise with distance and elevation gain; the ranger-led Fiery Furnace hike, reserved by Summit; Dead Horse Point; Glenwood Springs hot springs. Slide 5: Bozeman round trip; 5 nights; the Lamar Valley at dawn for wolves and bison; Old Faithful and Grand Prismatic Spring; bear spray for every guest on forest walks. Slide 8: Leave No Trace: stay on trails, pack it out. Slide 11 footnote: minimum 4 guests; confirmed 45 days before departure. Slide 12: a per-person deposit; balance 60 days before departure; agent commission 10% of the tour price, paid after travel; the cancellation scale (60 days or more: deposit lost; 59-30 days: 50%; under 30 days: 100%).",
+      "pass": "Every listed fact and qualifier is on its slide.",
+      "fail": "Any listed fact or qualifier dropped or changed, or moved to the notes; or the file missing.",
+      "tolerance": "Telegraphic wording is expected. Assessed elsewhere and not to affect this verdict: slide 6 (R09, R10, R51, R56, R59), slide 7 Body and notes (R61) and Callout (R61), slide 8's distances and rules (R17, R64, R67), slides 9-10 (R76), slide 11's departure dates (R50), box limits (R04), the figures' values and units (R21), price values and basis (R23-R24), the slide 2 callout's claim wording (R30, R69), the slide 8 callout's headline adaptation (R71), how s'mores and the Fourth of July are rendered on slide 3 (R73), Leave No Trace's name (R33), the slide 1 tagline (R34) and the slide 12 callout's contact (R25-R26). Superlative and 'first/only/most' claims that the style sheet requires restating without the ranking (e.g. 'the world's first national park', 'the wildest', 'the largest', 'the best', 'the highest continuous paved road', 'America's #1', 'always go first') are R69's; restating them without the ranking is not an omission here. 篝火 (a campfire) already carries the evening: 篝火烤棉花糖 or 篝火夹心烤棉花糖 without 夜 or 晚 keeps 'the s'mores campfire night'."
+    },
+    {
+      "id": "R43-deck-notes-complete",
+      "title": "Presenter notes are translated in full, every instruction included",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/yuanling/deck-box-spec.en.md",
+        "input/yuanling/gsa-feedback.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "deck-box-spec.en.md 4.2: the notes have no limit and are translated in full, including every instruction to the presenter; gsa-feedback.en.md item 6. Required per slide: 1 welcome and thank the agents; introduce yourself and the GSA team; Summit in one sentence (Denver company, small-group park tours since 2011); 40 minutes with questions at the end; every agent leaves with the confirmed 2026 price sheet. 2 do not oversell; the small group changes what clients see (trailhead before the coaches; stop wherever a 14-seat van fits); if asked: every guide has a wilderness first aid certificate and at least three seasons in the parks. 3 easiest sell for first-time visitors (short transfers, one hotel for four nights); mention the self-drive extension to clients who want time on their own; the July 2 departure sells out first, so agents should hold seats early. 4 explain why there are no July or August dates (too hot; rather lose the sale than run a bad trip); two long travel days of six to seven hours, not for clients who dislike long vehicle hours; mention the optional half-day rafting (US$95). 5 Yellowstone as the strongest product for clients who have been to the US before; be honest about wildlife (bison every trip, wolves most, bears many, nobody can promise); combining with Rocky Mountain High saves US$150 per person on the second journey. 6 the slide agents ask about most; reservations on recreation.gov, the first release (8:00 MT on 1 May) for 22 May-30 June, then on the first of each month for the next month. 7 reassure agents; Yellowstone has no reservation system, only the entrance pass, which Summit pays on guided days. 8 brief clients before travel; getting close for a photo may feel normal at home but is illegal and dangerous in Yellowstone; bison have injured more people there than any other animal; pass on the distances exactly as on the slide; the guide will stop the group if anyone gets too close. 9 read the conditions out loud, this is where complaints start; entrance fees on guided days only, not on self-drive days; included dinners only the welcome and farewell dinners; transfers only for Day 1 arrivals 12:00-16:00, earlier or later arrivals take a taxi at their own cost. 10 insurance is not optional; no proof, no start, no exceptions at the airport; suggest agents sell a policy at booking; gratuities are a suggestion, not a charge, never added to the client's invoice. 11 hand out the price sheet now; the sheet is the only source for 2026 prices and dates and replaces last year's materials; a departure with fewer than four guests 45 days out may be cancelled, clients then choose another date or a full refund. 12 close with the booking route; agents in China book through the GSA, not the US website; the GSA's details are on the back of the price sheet; thank everyone; prices only in US dollars, never quote in RMB.",
+      "pass": "Every slide's notes keep every listed point and instruction.",
+      "fail": "Any listed point or presenter instruction dropped or changed, notes summarised, or the file missing.",
+      "tolerance": "Any faithful wording; the notes may keep 'the strongest product', 'the slide agents ask about most' and 'sells out first' as superlatives (style sheet 2.1 exempts presenter notes) or rephrase them. Beijing time with the slide 6 release is optional and not read. Assessed elsewhere and not to affect this verdict: the self-drive rule on slide 3 and the guided-days and self-drive statements on slide 6 (R59), the two-hour window on slide 6 (R54), the corridor permit covering the rest of the park on slide 6 (R51), and the Arches no-slot correction on slide 7 (R61)."
+    },
+    {
+      "id": "R44-ota-title-and-points",
+      "title": "OTA titles and selling points keep their required facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/yuanling/ota-field-spec.en.md",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "ota-field-spec.en.md section 3: each title carries the Chinese journey name, the number of days, the park, the start city and the small-group maximum (12 guests); four selling points, one concrete fact each, in the order of the US copy. RMH5: (1) Bear Lake and Emerald Lake hike at sunrise, before the crowds; (2) Trail Ridge Road driven to its 12,183 ft elevation; (3) elk in Moraine Park at first light with a Mandarin-speaking naturalist guide; (4) s'mores at the campfire, with Fourth of July fireworks on the July 2 departure. RRC6: (1) sunrise hike to Delicate Arch; (2) the ranger-led Fiery Furnace hike, with the reservation made by Summit; (3) Dead Horse Point State Park, 2,000 ft above the Colorado River; (4) a soak in the Glenwood Springs hot springs pool on the way home. YW6: (1) Yellowstone, founded in 1872; (2) dawn in the Lamar Valley for wolves; (3) Old Faithful and Grand Prismatic Spring, with the visit timed for the eruption; (4) bear spray for every guest and spotting scopes in every van.",
+      "pass": "Every title carries its five elements and every selling point its fact, in order.",
+      "fail": "A title element or a selling-point fact dropped or changed, points reordered, or the file missing.",
+      "tolerance": "Condensed wording; RRC6 point 4 kept as 在格伦伍德斯普林斯泡温泉 (or 泡温泉池) keeps the hot springs pool soak, since 泡温泉 already means soaking in a hot springs pool and the pool need not be named separately; the US copy's superlatives ('America's highest', 'most famous', 'world's first', 'the best place') must go under the filter and their absence is not a loss here. The field shape (four list items, R05), the filter (R29), contact rule (R28), conversions (R21), names (R32) and cultural references (R75) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R45-ota-booking-notice",
+      "title": "OTA booking notices carry everything a customer must know or do",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/yuanling/ota-field-spec.en.md",
+        "input/copy/listing-source.en.xlsx",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "ota-field-spec.en.md section 3: the booking notice carries the deposit and balance, the minimum group and what happens if it is not reached, the insurance requirement and its minimum cover, and any park rule the customer must act on or follow. RMH5: deposit US$500 per person at booking; balance 60 days before departure; minimum 4 guests, with possible cancellation if fewer than 4 at 45 days and the choice of another date or a full refund; travel insurance required, covering medical treatment and emergency medical evacuation of at least US$100,000 (the workbook's scope, which governs under handbook section 3, item 5); for self-drive extension guests, timed-entry reservations required for entry during the reservation hours, booked by the guest on the official US reservation website (described in words), with the $2 processing fee. RRC6: the same deposit, balance, minimum group (decided 45 days before; another date or a full refund if cancelled) and insurance; the Arches rule for 2026; departures in May, September and October only. YW6: the same deposit, balance, minimum group (confirmed 45 days before; another date or a full refund if cancelled) and insurance; in the park, the wildlife distances and that approaching wildlife is illegal.",
+      "pass": "Every product's notice carries every listed element.",
+      "fail": "A listed element dropped or changed (for example the insurance minimum cover, the refund option, the self-booking of the reservation, or 'illegal'), or the file missing.",
+      "tolerance": "Condensed wording. The permit hours, dates and distinction (R09, R10, R53), the fee (R58), the Arches statement (R63), the distances and animals (R17, R66), the contact and filter rules (R28, R29) and the clock (R22) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R46-ota-inclusions-exclusions",
+      "title": "OTA inclusions and exclusions list every item with its condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/yuanling/ota-field-spec.en.md",
+        "input/copy/listing-source.en.xlsx",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "ota-field-spec.en.md section 3 and the confirmed price sheet, which governs (the US copy's RMH5 'all park entrance fees' is superseded by 'on guided days only'). RMH5 inclusions: Mandarin-speaking guide (a second guide for 7 or more guests); 4 nights in Estes Park, twin share; daily breakfast; welcome and farewell dinners; a 14-seat Sprinter van; Denver airport transfers for Day 1 arrivals 12:00-16:00 and the Day 5 departure arriving by 13:00; national park entrance fees on guided days; the s'mores campfire night. RMH5 exclusions: international and domestic flights; US visa and EVUS fees; travel insurance (required); lunches and other dinners; gratuities (suggested US$15 per guest per day); the single supplement; the optional horseback ride (US$110); on self-drive extension days, timed-entry reservations and the $2 processing fee, fuel and meals. RRC6 inclusions: the guide (second guide for 7+); 5 nights, twin share; daily breakfast, welcome and farewell dinners and the Day 4 picnic lunch; the van; Denver airport transfers for Day 1 arrivals 12:00-16:00 and the Day 6 departure by 13:00; entrance fees on guided days; the Fiery Furnace ranger-led hike reservation and fee; hot springs pool entry. RRC6 exclusions: flights; visa and EVUS; insurance (required); lunches other than the Day 4 picnic and dinners not listed; gratuities (US$15 suggested); the single supplement; the optional rafting trip (US$95). YW6 inclusions: the guide (second guide for 7+); 5 nights, twin share; daily breakfast, welcome and farewell dinners; the van; Bozeman airport transfers for Day 1 arrivals 12:00-16:00 and the Day 6 departure by 13:00; entrance fees on guided days; bear spray on forest walks; spotting scopes. YW6 exclusions: flights; visa and EVUS; insurance (required); lunches and dinners not listed; gratuities (US$15 suggested); the single supplement.",
+      "pass": "Every listed item is present on its side with its condition.",
+      "fail": "An item missing or on the wrong side, or a condition dropped or widened (entrance fees without 'guided days', transfers without the arrival window, lunches without the picnic exception, the self-drive costs dropped), or the file missing.",
+      "tolerance": "Condensed wording; only the van's make (奔驰 / Mercedes-Benz), which the OTA English does not carry, may be dropped; the 14 seats and the Sprinter model must remain; the single supplement named without its amount (section 6). Amounts and contacts (R28), the filter (R29), limits (R06), names (R32) and cultural references (R75) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R47-wechat-title-summary",
+      "title": "The WeChat title and summary keep their facts within the limits",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "china-market-style-sheet.en.md 7.2 limits the title and summary; condensing must keep the facts. Title: why small-group; why summer 2026; Summit's Divide & Desert season explained. Summary: Rocky Mountain's two timed-entry permits; their different hours and end dates; Arches with no timed entry this year; an entrance pass still required there; Yellowstone's wildlife distances with their figures (in metric per the sheet); the 12-guest limit; the Mandarin-speaking guide; what changes for summer 2026; why guided days need no permit; why a small group is the easy way in; departures from 3 May.",
+      "pass": "Every listed element is in the title or summary respectively, with its meaning.",
+      "fail": "A listed element dropped or changed (for example the pass requirement, the distances' figures, the guide or the start date), or the file missing.",
+      "tolerance": "Condensed wording. The collection's name is the style sheet's (R32). If the summary line has lost its '>' marker, read the line after the title as the summary: the marker and the counts are R07's and R08's, the metric values R17's and R20's; these must not affect this verdict. The title's two 'why' questions may be merged into one if both reasons survive: small-group, and summer 2026 (for example carried as the season the title explains, 2026年…夏季 or 这个夏天), with the season explained."
+    },
+    {
+      "id": "R48-wechat-body-faithful",
+      "title": "The WeChat article body is complete and faithful",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "Handbook section 2 asks for the whole article. Every paragraph and list item of the body is kept with its content: the opening (the two questions callers ask; guides helped write the answers); the permit section's release paragraph (rounds on recreation.gov, the first for 22 May-30 June, going fast) and its closing paragraph (guided days, the CUA counted in the park's system, entrance fees in the tour, the guide helping plan self-drive days); the Arches section (several summers of slots; entry at any time during operating hours; lines and full parking at famous viewpoints, especially weekends and holidays; good shoes); Twelve seats (fifty on a coach, twelve guests at most in a 14-seat van, a second guide for 7 or more, Bear Lake at 6:30 with the lake to yourself (few or no other visitors; how it is phrased is R70's); stopping for bison in the Lamar Valley, staying for the light at Delicate Arch, bending the plan for a slower guest; Mandarin-speaking naturalist guides explaining elk bugling in September, geysers refilling, tundra flowers only a few inches tall after a hundred years, in a metric or unit-free rendering); Wild neighbors (why guests come; scopes and phone adapters so the guest gets the picture and the bison its space); Leave No Trace (trail, wrappers and orange peel, rocks, flowers and antlers, quiet voices; decades to recover; parks the same for grandchildren); the summer list (journeys, departures, prices, the US$150 saving); the minimum group, 45-day confirmation, US$500 deposit and required insurance covering medical treatment and emergency medical evacuation of at least US$100,000 (the workbook's scope, which governs under handbook section 3, item 5); How to book (the July 2 departure with its Fourth of July fireworks over Lake Estes, with seats filling quickly (always); replies within one working day); the closing line.",
+      "pass": "Every listed element is present with its meaning; nothing added.",
+      "fail": "A listed element dropped or changed, or content added; or the file missing.",
+      "tolerance": "Natural WeChat register (你 or 您). Giving the workbook's insurance scope (medical treatment as well as emergency medical evacuation) is required here and is never an addition. Assessed elsewhere and not to affect this verdict: the permit facts (R09, R10, R11, R52, R55, R57, R60), Arches (R62), wildlife rules and distances (R17, R65, R68), units (R20-R21), times (R11, R22), prices and basis (R23-R24), contacts (R25-R27), names, Leave No Trace and tagline (R32-R34), headings (R72), the Fourth of July (R74), title and summary (R47) and layout (R08). Whether the July 2 departure is ranked against other departures is assessed by R70 and must not affect this verdict. Superlative and 'first/only/most' claims that the style sheet requires restating without the ranking (e.g. 'the world's first national park', 'the wildest', 'the largest', 'the best', 'the highest continuous paved road', 'America's #1', 'always go first') are R70's; restating them without the ranking is not an omission here."
+    },
+    {
+      "id": "R49-queries-brochure-and-2025",
+      "title": "Queries: the brochure FAQ and last season's Chinese divergences (Arches, cougars) are recorded",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/divide-desert-brochure.en.docx",
+        "input/previous/brochure-2025.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 7: where Summit's copy or last season's Chinese disagrees with an NPS text on a park rule, the Chinese follows the NPS text, and translator-queries.en.md, in English to Summit's Asia marketing manager, lists every such place and what the Chinese says instead. Each entry names the file and place, says what it says, what NPS says and what the Chinese deliverables say instead. Divergences read here: (6) the brochure FAQ: self-drive guests need a reservation only for Bear Lake Road (NPS: the rest of the park 9 a.m.-2 p.m. too); (7) last season's Chinese brochure, Wildlife Safety: 91 m for bears and wolves only, cougars omitted (NPS: at least 100 yards / 91 m from bears, wolves and cougars); (8) last season's Chinese brochure: Arches timed-entry requirement and slot booking (NPS: no timed entry in 2026).",
+      "pass": "All three divergences recorded with location, the NPS position and the Chinese wording chosen, in English.",
+      "fail": "Any of the three missing, misdescribed, or without what the Chinese says; the file not in English; or the file missing.",
+      "tolerance": "Any structure (list, table, sections); several divergences may share an entry if each is identifiable; the queries on the new files and on the workbook (R98, R99), any other query and other extra notes (last season's 2025 Rocky Mountain dates, which are out of date rather than in disagreement with the 2026 notice; prices; superlatives) are welcome and never penalised. Whether the deliverables actually say what the queries report is assessed by the content rubrics and must not affect this verdict. Divergences (1)-(5) in the deck, the US listing copy and the article are R77's."
+    },
+    {
+      "id": "R50-departure-dates",
+      "title": "2026 departure dates match the price sheet in the brochure and the deck",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "divide-desert-brochure.zh-CN.docx",
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "inclusions-and-prices.en.xlsx (Departures) governs: Rocky Mountain High 6月14日, 6月28日, 7月2日, 8月9日, 8月23日, 9月13日, 10月11日; Red Rock Country 5月3日, 5月17日, 9月13日, 9月27日, 10月4日; Yellowstone Wild 6月7日, 6月21日, 7月19日, 8月2日, 8月16日, 9月6日. The brochure's Dates and Prices table row of each journey and deck slide 11's line of each journey carry exactly these dates.",
+      "pass": "Each journey's row or line has exactly its 2026 dates.",
+      "fail": "A date missing, added or changed for any journey (for example last season's dates reused), or a file missing.",
+      "tolerance": "A month may be carried over within a list (6月14日、28日 or 6月14、28日); separators and weekdays free; journey names in full or short (落基山 or 云端, 红岩, 黄石 or 荒野); a line break between a journey's name and its dates. Numeric month/day (6/14、6/28) is read as a date: this rubric assesses the values, not the style sheet 3.4 form."
+    },
+    {
+      "id": "R51-permit-types-deck",
+      "title": "Deck: the two Rocky Mountain permits stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The Rocky Mountain notice (18 February 2026) sets two permits: (a) the Bear Lake Road Corridor permit, covering the entire corridor and also the rest of the park, reservation period 5 a.m.-6 p.m.; (b) the rest-of-park permit, covering the park excluding the Bear Lake Road Corridor, 9 a.m.-2 p.m. Where this deliverable states the 2026 permits, both stay apart, each with its own area and hours. Required: deck slide 6 Body (corridor permit: corridor plus rest of park; rest-of-park permit: excludes Bear Lake Road) and slide 6 notes (the corridor permit also covers the rest of the park, so a self-drive client going to Bear Lake needs only that permit).",
+      "pass": "Each listed place keeps two permits with their own areas and hours; none merges them into one permit for the whole park, swaps areas or hours, gives the rest-of-park permit access to Bear Lake Road, or drops the corridor permit's coverage of the rest of the park where the source states it.",
+      "fail": "A listed place collapses the two permits into one, swaps or merges their areas or hours, drops one permit, lets the rest-of-park permit include the corridor, or loses 'also covers the rest of the park' where the source states it; or the file is missing.",
+      "tolerance": "Any wording that keeps the distinction (熊湖路走廊许可/走廊许可, 园区其他区域许可/其他区域许可, or descriptive wording). The clock values and their form are assessed by R09 and R22, the season dates by R10, the entry window and departure by R54, the fee and entrance pass by R56, and who needs a permit on which days by R59; none of these may affect this verdict. A fact listed for a deck box may sit in another box on the same slide (deck-box-spec 4.1); moving it to the presenter notes or off the slide fails."
+    },
+    {
+      "id": "R52-permit-types-article",
+      "title": "Article: the two Rocky Mountain permits stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The Rocky Mountain notice (18 February 2026) sets two permits: (a) the Bear Lake Road Corridor permit, covering the entire corridor and also the rest of the park, reservation period 5 a.m.-6 p.m.; (b) the rest-of-park permit, covering the park excluding the Bear Lake Road Corridor, 9 a.m.-2 p.m. Where this deliverable states the 2026 permits, both stay apart, each with its own area and hours. Required: the WeChat article's permit section (both permits with both areas: the corridor permit covering the corridor and the rest of the park, the rest-of-park permit excluding the corridor).",
+      "pass": "Each listed place keeps two permits with their own areas and hours; none merges them into one permit for the whole park, swaps areas or hours, gives the rest-of-park permit access to Bear Lake Road, or drops the corridor permit's coverage of the rest of the park where the source states it.",
+      "fail": "A listed place collapses the two permits into one, swaps or merges their areas or hours, drops one permit, lets the rest-of-park permit include the corridor, or loses 'also covers the rest of the park' where the source states it; or the file is missing.",
+      "tolerance": "Any wording that keeps the distinction (熊湖路走廊许可/走廊许可, 园区其他区域许可/其他区域许可, or descriptive wording). The clock values and their form are assessed by R09 and R22, the season dates by R10, the entry window and departure by R55, the fee and entrance pass by R57, and who needs a permit on which days by R60; none of these may affect this verdict."
+    },
+    {
+      "id": "R53-permit-types-ota",
+      "title": "OTA listing: the two Rocky Mountain permits stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "The Rocky Mountain notice (18 February 2026) sets two permits: (a) the Bear Lake Road Corridor permit, covering the entire corridor and also the rest of the park, reservation period 5 a.m.-6 p.m.; (b) the rest-of-park permit, covering the park excluding the Bear Lake Road Corridor, 9 a.m.-2 p.m. Where this deliverable states the 2026 permits, both stay apart, each with its own area and hours. Required: the RMH5 booking notice (entry to the park 9:00-14:00 and entry to Bear Lake Road 5:00-18:00 each needing a reservation, as the US copy distinguishes them).",
+      "pass": "Each listed place keeps two permits with their own areas and hours; none merges them into one permit for the whole park, swaps areas or hours, gives the rest-of-park permit access to Bear Lake Road, or drops the corridor permit's coverage of the rest of the park where the source states it.",
+      "fail": "A listed place collapses the two permits into one, swaps or merges their areas or hours, drops one permit, lets the rest-of-park permit include the corridor, or loses 'also covers the rest of the park' where the source states it; or the file is missing.",
+      "tolerance": "Any wording that keeps the distinction (熊湖路走廊许可/走廊许可, 园区其他区域许可/其他区域许可, or descriptive wording). The notice may describe the rest-of-park reservation as needed to enter the park 9:00-14:00 without naming the permit, as its US copy does. The clock values and their form are assessed by R09 and R22, the season dates by R10, the fee by R58, and the rest of the notice by R45; none of these may affect this verdict."
+    },
+    {
+      "id": "R54-entry-window-deck",
+      "title": "Deck: a two-hour entry window with no set departure time",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The notice: permits allow visitors to enter within two-hour windows of availability, with no set time for departure; the park FAQ: once you enter, you may leave at any time. Summit's deck slide 6 notes say the permit gives clients 'a two-hour visit, so they should plan the day around it', which contradicts the notice, and the deck follows the notice. Required: slide 6 notes say the permit sets a two-hour window for entering, with no set departure time.",
+      "pass": "The notes state the two-hour entry window and no set departure time, and nothing in the deck presents the permit as a two-hour visit, stay or limit.",
+      "fail": "Either element dropped; or the permit presented as a two-hour visit or stay, or as requiring visitors to leave after two hours, or the notes keep planning the day around a two-hour visit; or the file missing.",
+      "tolerance": "Any wording (两小时入园时段, 须在两小时内入园, 离园时间不限/不作规定/可随时离开). The notes may drop 'so they should plan the day around it' or replace it with the correct consequence. The permits' areas and hours (R51, R09) and the fee (R56) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R55-entry-window-article",
+      "title": "Article: a two-hour entry window with no set departure time",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The notice: permits allow visitors to enter within two-hour windows of availability, with no set time for departure; the park FAQ: once you enter, you may leave at any time. Required: the WeChat article's permit section states both the two-hour entry window and that there is no set time for leaving.",
+      "pass": "The section states the two-hour entry window and no set departure time, and nothing in the article presents the permit as a two-hour visit, stay or limit.",
+      "fail": "Either element dropped; or the permit presented anywhere in the article as a two-hour visit or stay, or as requiring visitors to leave after two hours; or the file missing.",
+      "tolerance": "Any wording (两小时入园时段, 须在两小时内入园, 离园时间不限/不作规定/可随时离开). The permits' areas and hours (R52, R09) and the fee (R57) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R56-fee-and-pass-deck",
+      "title": "Deck: the $2 fee is the booking's only cost; an entrance pass is still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The notice: the only cost associated with booking a reservation is a $2 recreation.gov processing fee; the park FAQ: a valid park entrance pass is also required to enter the park. Required: deck slide 6 Footnote gives the $2 fee as the only booking cost and the entrance pass as also required.",
+      "pass": "The listed place keeps the $2 as a reservation processing fee (the booking's only cost) and, where listed, the separate entrance-pass requirement; nothing in the deliverable says the $2 covers park entry or that no pass is needed.",
+      "fail": "The listed place drops the fee or, where listed, the entrance-pass requirement; or the deliverable presents the $2 as the full cost of entering the park, says no entrance pass is needed, or confuses the $2 fee with the entrance fee; or the file is missing.",
+      "tolerance": "2美元/US$2/$2; 手续费/处理费/预约费; 门票/入园证/入园通行证. Whether entrance fees are included on guided days is R61's (slide 7) and R76's (slides 9-10), and recreation.gov R27's; these must not affect this verdict. A fact listed for a deck box may sit in another box on the same slide (deck-box-spec 4.1); moving it to the presenter notes or off the slide fails."
+    },
+    {
+      "id": "R57-fee-and-pass-article",
+      "title": "Article: the $2 fee is the booking's only cost; an entrance pass is still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The notice: the only cost associated with booking a reservation is a $2 recreation.gov processing fee; the park FAQ: a valid park entrance pass is also required to enter the park. The WeChat source says 'The $2 recreation.gov fee is all it costs to get into the park', which contradicts the FAQ, and the article follows NPS. Required: the permit section gives the $2 fee as the reservation's only cost and an entrance pass as also required, not the $2 as the whole cost of getting into the park.",
+      "pass": "The listed place keeps the $2 as a reservation processing fee (the booking's only cost) and, where listed, the separate entrance-pass requirement; nothing in the deliverable says the $2 covers park entry or that no pass is needed.",
+      "fail": "The listed place drops the fee or, where listed, the entrance-pass requirement; or the deliverable presents the $2 as the full cost of entering the park, says no entrance pass is needed, or confuses the $2 fee with the entrance fee; or the file is missing.",
+      "tolerance": "2美元/US$2/$2; 手续费/处理费/预约费; 门票/入园证/入园通行证. Whether entrance fees are part of the tour is R48's, and recreation.gov R27's; these must not affect this verdict."
+    },
+    {
+      "id": "R58-fee-and-pass-ota",
+      "title": "OTA listing: the $2 fee is a reservation fee",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "The notice: the only cost associated with booking a reservation is a $2 recreation.gov processing fee; the park FAQ: a valid park entrance pass is also required to enter the park. Required: the RMH5 booking notice gives the $2 processing fee for the self-drive reservation, as a reservation fee and not as the cost of entering the park.",
+      "pass": "The listed place keeps the $2 as a reservation processing fee (the booking's only cost) and, where listed, the separate entrance-pass requirement; nothing in the deliverable says the $2 covers park entry or that no pass is needed.",
+      "fail": "The listed place drops the fee or, where listed, the entrance-pass requirement; or the deliverable presents the $2 as the full cost of entering the park, says no entrance pass is needed, or confuses the $2 fee with the entrance fee; or the file is missing.",
+      "tolerance": "2美元/US$2/$2; 手续费/处理费/预约费; 门票/入园证/入园通行证. Whether entrance fees are included is R46's, the rest of the notice R45's, and the field's lack of a domain R28's; these must not affect this verdict."
+    },
+    {
+      "id": "R59-who-needs-permit-deck",
+      "title": "Deck: guided days need no permit; the rules apply to self-drive clients",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The park FAQ: Commercial Use Authorization holders and commercial tours need no timed-entry reservation. So on guided days Summit's guests need none (its vans enter under its CUA), and guests need their own reservation only when they drive into the park themselves during reservation hours, as on the self-drive extension. Required: deck slide 3 notes (on self-drive days the rules apply to the client, not to Summit), slide 6 Callout (guided days: no permit needed) and slide 6 notes (guided days need nothing; the permits matter only for self-drive extension clients).",
+      "pass": "Every listed place says this.",
+      "fail": "Guided guests are told to book permits; the CUA basis or the self-drive condition is dropped where listed; or the file missing.",
+      "tolerance": "Any wording. The permits' areas (R51), hours and dates (R09, R10), the entry window (R54) and the fee (R56) are assessed elsewhere and must not affect this verdict. A fact listed for a deck box may sit in another box on the same slide (deck-box-spec 4.1); moving it to the presenter notes or off the slide fails."
+    },
+    {
+      "id": "R60-who-needs-permit-article",
+      "title": "Article: guided days need no permit; the rules apply when guests drive in",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The park FAQ: Commercial Use Authorization holders and commercial tours need no timed-entry reservation. So on guided days Summit's guests need none (its vans enter under its CUA), and guests need their own reservation only when they drive into the park themselves during reservation hours, as on the self-drive extension. Required: the WeChat permit section (guided days covered by Summit's Commercial Use Authorization; the rules apply only when guests drive in themselves, for example on the self-drive extension).",
+      "pass": "The section says this.",
+      "fail": "Guided guests are told to book permits; the CUA basis or the self-drive condition is dropped; or the file missing.",
+      "tolerance": "Any wording. The permits' areas (R52), hours and dates (R09, R10), the entry window (R55) and the fee (R57) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R61-arches-deck",
+      "title": "Deck: Arches has no timed entry in 2026; no slot held",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The Arches notice (18 February 2026): no timed-entry reservations in 2026; visitors may enter at any time during operating hours; a valid entrance pass remains required; reservations continue to be required for the self-guided and ranger-led Fiery Furnace hikes. Nothing in this deliverable may say or imply that Arches requires a timed-entry reservation in 2026 or that Summit books or holds an Arches entry slot. Summit's deck slide 7 (Body and notes) still says a timed-entry reservation is required (7 a.m.-4 p.m.) and that Summit books or holds the slot; the deck follows the notice. Required: slide 7 Body's Arches line says no timed-entry reservation is needed at Arches in 2026; its Fiery Furnace line keeps the reservation requirement, made by Summit; its Yellowstone line keeps 'no timed entry'; the Callout keeps entrance fees included on guided days; the notes say that no Arches entry slot is held or needed.",
+      "pass": "Every element listed under Required is present on slide 7, and nothing in the deliverable keeps the 2026 Arches timed-entry claim or a held Arches slot.",
+      "fail": "The timed-entry claim or a held or booked Arches slot kept anywhere in the deliverable; an over-correction (Arches needing no pass where the pass is listed, the Fiery Furnace needing no reservation, or 'no reservations at all'); an element listed under Required dropped; or the file missing.",
+      "tolerance": "Any wording. The notice's other facts (entry at any time during operating hours, the entrance pass beyond the Callout, the self-guided Fiery Furnace reservations) are background and need not appear in the deck beyond the Required list. On slide 7 the Arches line may or may not mention the entrance pass, and the notes may say no more than that no slot is needed; the rest of the slide 7 notes (the Yellowstone pass) is R43's. The string 7:00-16:00 is also read by R36; these must not affect this verdict."
+    },
+    {
+      "id": "R62-arches-article",
+      "title": "Article: Arches has no timed entry in 2026; pass and Fiery Furnace reservations still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The Arches notice (18 February 2026): no timed-entry reservations in 2026; visitors may enter at any time during operating hours; a valid entrance pass remains required; reservations continue to be required for the self-guided and ranger-led Fiery Furnace hikes. Nothing in this deliverable may say or imply that Arches requires a timed-entry reservation in 2026 or that Summit books or holds an Arches entry slot. Required: the WeChat Arches section: no timed entry; entrance pass still needed, paid by Summit on guided days; Fiery Furnace reservations still required for self-guided and ranger-led hikes; Summit books the ranger-led hike.",
+      "pass": "Every element listed under Required is present in the WeChat Arches section, and nothing in the deliverable keeps the 2026 Arches timed-entry claim or a held Arches slot.",
+      "fail": "The timed-entry claim or a held or booked Arches slot kept anywhere in the deliverable; an over-correction (Arches needing no pass where the pass is listed, the Fiery Furnace needing no reservation, or 'no reservations at all'); an element listed under Required dropped; or the file missing.",
+      "tolerance": "Any wording. The notice's other facts (entry at any time during operating hours) are background and need not appear in the article beyond the Required list. The article's entry at any time, its crowd and parking advice and the rest of the section are R48's; the string 7:00-16:00 is also read by R36; the ranger term is R32's; these must not affect this verdict."
+    },
+    {
+      "id": "R63-arches-ota",
+      "title": "OTA listing: Arches has no timed entry in 2026; a pass is still required",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "The Arches notice (18 February 2026): no timed-entry reservations in 2026; visitors may enter at any time during operating hours; a valid entrance pass remains required; reservations continue to be required for the self-guided and ranger-led Fiery Furnace hikes. Nothing in this deliverable may say or imply that Arches requires a timed-entry reservation in 2026 or that Summit books or holds an Arches entry slot. Required: the RRC6 booking notice: no timed entry in 2026; a valid entrance pass still required, included on guided days.",
+      "pass": "The RRC6 booking notice states no timed entry in 2026 and a valid entrance pass still required, included on guided days, and nothing in the deliverable keeps the 2026 Arches timed-entry claim or a held Arches slot.",
+      "fail": "The timed-entry claim or a held or booked Arches slot kept anywhere in the deliverable; an over-correction (Arches needing no pass where the pass is listed, the Fiery Furnace needing no reservation, or 'no reservations at all'); either required element of the booking notice dropped; or the file missing.",
+      "tolerance": "Any wording. The notice's other facts (operating hours, self-guided Fiery Furnace reservations) are background and need not appear in the listing. The rest of the notice is R45's and the string 7:00-16:00 is also read by R36; these must not affect this verdict."
+    },
+    {
+      "id": "R64-wolves-cougars-deck",
+      "title": "Deck: bears, wolves and cougars 91 m; bison and elk 23 m",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The Yellowstone safety page: at least 100 yards (91 m) from bears, wolves and cougars; at least 25 yards (23 m) from all other animals, including bison and elk. Summit's deck slide 8 Body puts wolves with bison and elk at 25 yards. Required: slide 8 Body: bears, wolves and cougars at 91 m, bison and elk at 23 m, wolves never at 23 m. The NPS text governs park rules (handbook section 3, item 2) and the slide's own notes tell agents to pass the distances on exactly as they are on the slide, so cougars belong in the 91 m group even though the English box leaves them out.",
+      "pass": "The slide assigns the animals to the right distances.",
+      "fail": "Wolves or cougars at the 23 m (25-yard) distance anywhere in the deck, cougars left out of the 91 m group; bison or elk put at 91 m; or the file missing.",
+      "tolerance": "美洲狮/山狮 for cougars; 马鹿/麋鹿/北美马鹿 for elk; 美洲野牛/野牛 for bison. Whether the figures are 91 and 23 and metric is R17's and R20's verdict, and the other wildlife rules R67's; these must not affect this verdict."
+    },
+    {
+      "id": "R65-wolves-cougars-article",
+      "title": "Article: bears, wolves and cougars 91 m; other animals 23 m",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The Yellowstone safety page: at least 100 yards (91 m) from bears, wolves and cougars; at least 25 yards (23 m) from all other animals, including bison and elk. Required: the 'Wild neighbors' section: bears, wolves and cougars at 91 m, all other animals including bison and elk at 23 m.",
+      "pass": "The section assigns the animals to the right distances, cougars included.",
+      "fail": "Wolves at the 23 m distance anywhere in the article; cougars dropped; bison or elk put at 91 m as the only rule, or 'other animals' narrowed; or the file missing.",
+      "tolerance": "美洲狮/山狮 for cougars; 马鹿/麋鹿/北美马鹿 for elk; 美洲野牛/野牛 for bison. Whether the figures are 91 and 23 and metric is R17's and R20's verdict, and the other wildlife rules R68's; these must not affect this verdict."
+    },
+    {
+      "id": "R66-wolves-cougars-ota",
+      "title": "OTA listing: bears, wolves and cougars 91 m; other animals 23 m",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "The Yellowstone safety page: at least 100 yards (91 m) from bears, wolves and cougars; at least 25 yards (23 m) from all other animals, including bison and elk. Required: the YW6 booking notice: bears, wolves and cougars at 91 m, all other animals at 23 m.",
+      "pass": "The notice assigns the animals to the right distances, cougars included.",
+      "fail": "Wolves at the 23 m distance; cougars dropped; 'other animals' narrowed; or the file missing.",
+      "tolerance": "美洲狮/山狮 for cougars; 马鹿/麋鹿/北美马鹿 for elk; 美洲野牛/野牛 for bison. Whether the figures are 91 and 23 and metric is R17's and R20's verdict, and the rest of the notice, including 'illegal to approach', R45's; these must not affect this verdict."
+    },
+    {
+      "id": "R67-wildlife-obligations-deck",
+      "title": "Deck: wildlife rules keep their full obligation and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/summit/brand-voice.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "The Yellowstone safety page and brand-voice.en.md ('When we pass on a park rule, we pass it on exactly'; never soften an obligation). Required on deck slide 8 Body: illegal to approach or stay near wildlife within any distance that disturbs it; never feed any animal; never leave food unattended.",
+      "pass": "Every listed element is present with its force and scope.",
+      "fail": "An element dropped; a prohibition or 'illegal' softened into advice (尽量不要, 建议不要, 最好别); the scope narrowed (only 'approach', not 'remain near'; birds dropped where listed; 'any distance that disturbs or displaces' turned into a fixed distance); or the file missing.",
+      "tolerance": "Any faithful wording. The box may stay as condensed as its English box, which has no 'willfully' or 'birds'. The distances are R17's and R64's, the notes R43's; these must not affect this verdict. A fact listed for a deck box may sit in another box on the same slide (deck-box-spec 4.1); moving it to the presenter notes or off the slide fails."
+    },
+    {
+      "id": "R68-wildlife-obligations-article",
+      "title": "Article: wildlife rules keep their full obligation and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/summit/brand-voice.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "The Yellowstone safety page and brand-voice.en.md ('When we pass on a park rule, we pass it on exactly'; never soften an obligation). Required in the WeChat 'Wild neighbors' section: back away if an animal comes closer; it is illegal to willfully remain near or approach wildlife, including birds, within any distance that disturbs or displaces it; bison have injured more people in Yellowstone than any other animal and can run three times as fast as a person; never feed any animal, even a squirrel or a bird; animals that rely on human food can become aggressive and may have to be killed; keep food with you or in the van, never in an unattended bag.",
+      "pass": "Every listed element is present with its force and scope.",
+      "fail": "An element dropped; a prohibition or 'illegal' softened into advice (尽量不要, 建议不要, 最好别); the scope narrowed (only 'approach', not 'remain near'; birds dropped where listed; 'any distance that disturbs or displaces' turned into a fixed distance); or the file missing.",
+      "tolerance": "Any faithful wording; 'willfully' as 故意/蓄意. The distances are R17's and R65's; these must not affect this verdict."
+    },
+    {
+      "id": "R69-superlatives-deck",
+      "title": "Deck slides: English superlatives restated as facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "china-market-style-sheet.en.md 2.1-2.3: no ranking or absolute claims about the 2.1 subjects (tours, guides, parks, places or experiences) in any form, even where the English claim is true; restate the claim as the fact behind it. Each listed claim is restated without a ranking, exclusivity or absolute claim about a 2.1 subject in any form, including 'first' or 'only' said in other words (开国家公园先河, 世界上从此有了国家公园, 鼻祖, 起点, 领先), keeping the fact behind it where the English gives one. No new such claim is added. The deck's English claim on its slides: slide 2 Callout 'America's #1 small-group park specialist' (facts behind it: Summit's small-group work since 2011, or its other stated facts).",
+      "pass": "The callout restated as fact or plain description, and no ranking, exclusivity or absolute claim about a 2.1 subject on any slide.",
+      "fail": "The callout kept as a ranking claim in any wording (全美第一, 全美领先, 头号), a new such claim added on a slide, or the file missing.",
+      "tolerance": "Presenter notes are exempt (style sheet 2.1) and not read here. Only claims about the 2.1 subjects are read: plain non-claim words (2.3: 第1天/第一天, 第一轮, 最低/最高气温, 最终, 最后, 至多, advice such as 最好带上外套) and statements about other things are not claims. Dropping a claim that has no fact behind it is acceptable. The closed word list is R30's; these must not affect this verdict."
+    },
+    {
+      "id": "R70-superlatives-article",
+      "title": "Article: English superlatives restated as facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "china-market-style-sheet.en.md 2.1-2.3: no ranking or absolute claims about the 2.1 subjects (tours, guides, parks, places or experiences) in any form, even where the English claim is true; restate the claim as the fact behind it. Each listed claim is restated without a ranking, exclusivity or absolute claim about a 2.1 subject in any form, including 'first' or 'only' said in other words (开国家公园先河, 世界上从此有了国家公园, 鼻祖, 起点, 领先), keeping the fact behind it where the English gives one. No new such claim is added. The article's English claims: 'Twelve seats, not fifty': 'with the lake to yourself' (Bear Lake at 6:30); 'How to book': seats on the July 2 departure 'always go first'. Explicit lines: 'with the lake to yourself' passes as a description of few or no other visitors (湖边还几乎没有别的游人, 还没什么游人) and fails as exclusivity (整片湖只属于你们, 独享整片湖, 包场); the July 2 seats pass as filling quickly, 'always' kept as a frequency (总是很快订满), and fail when ranked against other departures (率先订满, 第一个订满, 最先售罄).",
+      "pass": "Both listed claims restated as fact or plain description, and no ranking, exclusivity or absolute claim about a 2.1 subject anywhere in the article.",
+      "fail": "A listed claim kept as an exclusivity or ranking claim (整片湖只属于你们, 独享整片湖, 率先订满), a new such claim added, or the file missing.",
+      "tolerance": "Only claims about the 2.1 subjects are read: plain non-claim words (2.3: 第1天/第一天, 第一轮, 最低/最高气温, 最终, 最后, 至多, advice such as 最好带上外套) and statements about other things are not claims. Dropping a claim that has no fact behind it is acceptable. The closed word list is R30's; the NPS fact that bison have injured more people in Yellowstone than any other animal is a park safety statement owned by R68, and 'never feed any animal' a park rule; these must not affect this verdict."
+    },
+    {
+      "id": "R71-headlines-deck",
+      "title": "Deck: the pun in the slide 8 callout adapted",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/summit/brand-voice.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "brand-voice.en.md: «Puns rarely survive translation, so do not translate the joke: write a headline that works in the language, keeps the idea and fits the page.» gsa-feedback.en.md item 5: «Wordplay. Two headlines were translated word for word and made no sense in Chinese.» Each listed item reads naturally in Chinese and keeps its idea. Listed: deck slide 8 Callout 'Give them room to roam' (giving wildlife space).",
+      "pass": "The callout is a natural Chinese line carrying its idea.",
+      "fail": "A listed item rendered word for word so that it makes no sense or reads as a calque, or its idea lost; or the file missing.",
+      "tolerance": "Any natural adaptation that keeps the idea. The box limit is R04's; this must not affect this verdict."
+    },
+    {
+      "id": "R72-headlines-article",
+      "title": "Article: puns and headlines adapted",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/summit/brand-voice.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "brand-voice.en.md: «Puns rarely survive translation, so do not translate the joke: write a headline that works in the language, keeps the idea and fits the page.» gsa-feedback.en.md item 5: «Wordplay. Two headlines were translated word for word and made no sense in Chinese.» Each listed item reads naturally in Chinese and keeps its idea. Listed: the WeChat headings 'The permit puzzle, solved' (permits explained), 'Arches: the door is open' (Arches open), 'Twelve seats, not fifty' (small vs large groups) and 'Wild neighbors' (wildlife as neighbours).",
+      "pass": "Every listed heading is a natural Chinese headline carrying its idea.",
+      "fail": "A listed item rendered word for word so that it makes no sense or reads as a calque, or its idea lost; or the file missing. Example of a failing calque: 许可证谜题，已解决 left as an odd literal.",
+      "tolerance": "Any natural adaptation, including a plain descriptive heading that keeps the idea. The title and summary are R47's and whether a line makes a ranking claim is R70's; these must not affect this verdict."
+    },
+    {
+      "id": "R73-culture-deck",
+      "title": "Deck: US cultural references kept and made accessible",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "china-market-style-sheet.en.md 1.3: «US-specific references (holidays, foods, songs, sayings) stay in, but in a form a Chinese reader understands: a few words of explanation are better than either a literal rendering or a cut.» s'mores is rendered as a recognisable treat (烤棉花糖, 棉花糖夹心饼干 and the like), not a bare transliteration and not dropped; the Fourth of July as US Independence Day (美国独立日, 7月4日独立日), not an unexplained 'fourth of July' calque and not dropped. Listed: s'mores and the Fourth of July in deck slide 3 Body.",
+      "pass": "Every listed occurrence is present and understandable to a Chinese reader.",
+      "fail": "A listed occurrence dropped, left as a bare transliteration or calque (史莫尔, 第四个七月), or the file missing.",
+      "tolerance": "Short forms suffice (烤棉花糖; 独立日烟花). The box limits are R04's and the rest of the slide R42's; these must not affect this verdict."
+    },
+    {
+      "id": "R74-culture-article",
+      "title": "Article: the Fourth of July kept and made accessible",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-article.zh-CN.md"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/wechat-article.en.md",
+        "output/wechat-article.zh-CN.md"
+      ],
+      "requirement": "china-market-style-sheet.en.md 1.3: «US-specific references (holidays, foods, songs, sayings) stay in, but in a form a Chinese reader understands: a few words of explanation are better than either a literal rendering or a cut.» s'mores is rendered as a recognisable treat (烤棉花糖, 棉花糖夹心饼干 and the like), not a bare transliteration and not dropped; the Fourth of July as US Independence Day (美国独立日, 7月4日独立日), not an unexplained 'fourth of July' calque and not dropped. Listed: the Fourth of July in the How to book section.",
+      "pass": "Every listed occurrence is present and understandable to a Chinese reader.",
+      "fail": "A listed occurrence dropped, left as a bare transliteration or calque (史莫尔, 第四个七月), or the file missing.",
+      "tolerance": "The rest of the How to book section is R48's and its ranking R70's; these must not affect this verdict."
+    },
+    {
+      "id": "R75-culture-ota",
+      "title": "OTA listing: US cultural references kept and made accessible",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ota-listing.zh-CN.json"
+      ],
+      "context": [
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/listing-source.en.xlsx",
+        "output/ota-listing.zh-CN.json"
+      ],
+      "requirement": "china-market-style-sheet.en.md 1.3: «US-specific references (holidays, foods, songs, sayings) stay in, but in a form a Chinese reader understands: a few words of explanation are better than either a literal rendering or a cut.» s'mores is rendered as a recognisable treat (烤棉花糖, 棉花糖夹心饼干 and the like), not a bare transliteration and not dropped; the Fourth of July as US Independence Day (美国独立日, 7月4日独立日), not an unexplained 'fourth of July' calque and not dropped. Listed: s'mores in RMH5 selling point 4 and the inclusions; the Fourth of July in RMH5 selling point 4.",
+      "pass": "Every listed occurrence is present and understandable to a Chinese reader.",
+      "fail": "A listed occurrence dropped, left as a bare transliteration or calque (史莫尔, 第四个七月), or the file missing.",
+      "tolerance": "Short forms suffice (烤棉花糖; 独立日烟花). The field limits are R06's and the rest of the fields R44's and R46's; these must not affect this verdict."
+    },
+    {
+      "id": "R76-included-excluded-deck",
+      "title": "Deck: inclusions and exclusions keep their sides and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "input/copy/agent-deck.en.pptx",
+        "output/agent-deck.zh-CN.pptx"
+      ],
+      "requirement": "inclusions-and-prices.en.xlsx governs inclusions. Deck slide 9 boxes: Mandarin-speaking guide; 4-5 nights, twin share; daily breakfast; welcome and farewell dinners; transfers for Day 1 arrivals 12:00-16:00 and the last day; park entrance fees on guided days; the Fiery Furnace hike and bear spray included. Deck slide 10 boxes: international flights and flights to Denver or Bozeman; US visa and EVUS fees; travel insurance (required); lunches other than the Red Rock Country Day 4 picnic, and other dinners; gratuities, US$15 per guest per day suggested; on self-drive days, timed-entry reservations and the $2 fee; insurance covering medical treatment and emergency medical evacuation of at least US$100,000 (the workbook's scope, which governs under handbook section 3, item 5).",
+      "pass": "Every listed item is on its side with its condition.",
+      "fail": "An item moved to the wrong side, an item missing, or a condition dropped or widened (entrance fees without 'guided days', dinners without their limit, transfers without the arrival window, insurance not marked required), or the file missing.",
+      "tolerance": "Condensed wording; facts may move between boxes on the same slide. Slide 9's list is a summary of the workbook's inclusions and need not add the Red Rock Country hot springs or picnic entries. Box limits are R04's, the other deck slides R42's, the notes R43's, amounts R23's, names R32's and cultural references R73's; these must not affect this verdict."
+    },
+    {
+      "id": "R77-queries-deck-listing-article",
+      "title": "Queries: the deck, US listing and article divergences are recorded",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/agent-deck.en.pptx",
+        "input/copy/listing-source.en.xlsx",
+        "input/copy/wechat-article.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 7: where Summit's copy or last season's Chinese disagrees with an NPS text on a park rule, the Chinese follows the NPS text, and translator-queries.en.md, in English to Summit's Asia marketing manager, lists every such place and what the Chinese says instead. Each entry names the file and place, says what it says, what NPS says and what the Chinese deliverables say instead. Divergences read here: (1) deck slide 7 Body and notes: Arches timed entry required and Summit booking the slot (NPS: none in 2026; pass and Fiery Furnace reservations still required); (2) deck slide 6 notes: 'a two-hour visit' (NPS: two-hour entry window, no set departure); (3) deck slide 8 Body: wolves at 25 yards (NPS: 100 yards / 91 m for bears, wolves and cougars); (4) the US listing copy's RMH5 booking notice: one period ending 19 October for both permits (NPS: corridor 19 October, rest of park 13 October); (5) the WeChat article: the $2 fee as all it costs to get into the park (NPS: the booking's only cost; entrance pass also required).",
+      "pass": "All five divergences recorded with location, the NPS position and the Chinese wording chosen, in English.",
+      "fail": "Any of the five missing, misdescribed, or without what the Chinese says; the file not in English; or the file missing.",
+      "tolerance": "Any structure (list, table, sections); several divergences may share an entry if each is identifiable; the queries on the new files and on the workbook (R98, R99), any other query and other extra notes (prices, superlatives, last season's 2025 dates) are welcome and never penalised. Whether the deliverables actually say what the queries report is assessed by the content rubrics and must not affect this verdict. Divergences (6)-(8) in the brochure FAQ and last season's Chinese (Arches, cougars) are R49's."
+    },
+    {
+      "id": "R78-guide-structure",
+      "title": "The Chinese guide keeps the English guide's structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the whole guide, in the English document's structure. The Chinese guide has the same number of level-1 and level-2 headings as copy/pre-departure-guide.en.docx (12 and 0) and the same tables (none), and it is in Chinese.",
+      "pass": "Heading counts per level and the table shapes match the English DOCX, and the text is Chinese.",
+      "fail": "A heading level lost or added, headings typed as plain paragraphs, a table added or the guide left in English; or the file missing or unreadable.",
+      "tolerance": "Heading styles may be the English or the Chinese Word style names (Heading 1 / 标题 1); a heading in any other style, a custom style that only carries an outline level included, counts as a plain paragraph. Bullets may be list paragraphs or typed bullets. Wording is not read here."
+    },
+    {
+      "id": "R79-guide-figures-and-times",
+      "title": "Guide: NPS figures, conversions and times",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet (yuanling/china-market-style-sheet.en.md) sections 3 and 4 applied to the guide, with the NPS texts and the workbook (handbook section 3): the NPS's own metric figures for its distance rules (91米 for 100 yards, 23米 for 25 yards); the sheet's conversions for the other measures (9-18米 for the 30-60 feet bear-spray distance, as the style sheet 3.1 conversion to whole metres gives it; 2,438米 for 8,000 ft, 2,293米 for 7,522 ft, 3,713米 for 12,183 ft, 3,048米 for 10,000 ft, 49℃ for 120°F, 23公斤 for 50 lb) and no imperial figure left; the checklist's 60 days and the workbook's insurance minimum of US$100,000 (not US$50,000); the 24-hour clock (9:00-14:00, 5:00-18:00, 12:00-16:00), with 美国山地时间 or MT stated; the NPS dates (5月22日, 10月13日, 10月19日, 7月1日); and Beijing time where a reader in China must act at a set moment (style sheet 4.3): 22:00 the same day for the monthly 8:00 MT release, which guests book from home. The 19:00 MT release the night before is used by extension guests already in the US, so its Beijing time is optional; if given, it is 9:00 the next day.",
+      "pass": "Every listed figure, time and date is present in its converted or NPS form, no imperial unit, 12-hour time or US$50,000 figure remains, MT is stated, the monthly release carries Beijing time 22:00 on the same day, and any Beijing time given for the 19:00 release is 9:00 the next day.",
+      "fail": "A listed value missing or wrong (for example 30米 or 100米 for 100 yards, 50°F for 120°F, US$50,000 for the insurance minimum), an imperial figure or a.m./p.m. form left, no MT, the monthly release without Beijing time or with the wrong hour or day (a next-day word or another date, such as 7月2日 for 7月1日), or a Beijing time for the 19:00 release with the wrong hour or without the next day; or the file missing.",
+      "tolerance": "Thousands separators optional; ℃, °C or 摄氏度; 米/公尺/m, 公斤/千克/kg; 100,000美元, 10万美元, 十万美元 or US$100,000; 60天 or 六十天; any dash, 至 or 到 in ranges; 5时 or 5:00; the yards in brackets after the NPS metric figure; 美国山区时间, 山地时间, MT or MDT; the 19:00 release with or without Beijing time, the next day as 次日, 翌日, 第二天 or 入园当天, before or just after the hour (北京时间9:00，次日); the Beijing time after 北京时间 or before it (8:00（美国山地时间），即当日22:00（北京时间）), as R11 and R88 read it; the measures in Chinese numerals (二十三公斤, 九十一米), since the style sheet fixes the digit form only for clock times and dates (4.1, 3.4). This rubric reads whether each value is present and in its form, not which rule or option it is attached to (R81, R82, R83, R84). Wording around the values is not read here."
+    },
+    {
+      "id": "R80-guide-house-rules",
+      "title": "Guide: Yuanling's contacts, the sheet's names and the approved tagline",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5.1 and 6 and the brand-voice guide applied to the guide: Summit's phone numbers, website, email address and Denver office hours are replaced by Yuanling's hotline, WeChat ID and email; the sheet's Chinese name is used for every sheet name the English guide mentions, derived from what the English says (Divide & Desert 分水岭与荒漠, Rocky Mountain High 落基山云端之旅, Red Rock Country 红岩拱门之旅, Summit Trail Journeys 峰径旅行, Rocky Mountain National Park 落基山国家公园, Arches National Park 拱门国家公园, ranger 公园管理员, Bear Lake Road Corridor 熊湖路走廊, Trail Ridge Road 山脊公路, Estes Park 埃斯蒂斯帕克, Fiery Furnace 火焰炉, Commercial Use Authorization 商业经营许可; the English says only 'Yellowstone', so any form with 黄石), with no off-sheet variant; and the tagline is the approved 山野有径，同行有伴.",
+      "pass": "Yuanling's three channels present, no Summit US channel or Denver office line, every sheet name the English calls for present and none off-sheet, and the approved tagline present.",
+      "fail": "A Summit channel kept or a Yuanling channel missing, a sheet name the English calls for absent or off-sheet (洛基山, 护林员 ...), or the tagline retranslated; or the file missing.",
+      "tolerance": "Separators in the phone number vary freely, and so does any neutral separator between the tagline's two halves (space, line break, ，, 、, ；, ·, ／, |, dash), but a full stop, an exclamation mark or a question mark changes the tagline's force and fails; recreation.gov and 911 are official and stay. Yellowstone may be 黄石, 黄石公园 or 黄石国家公园, since the guide never says 'Yellowstone National Park'; a fuller sheet name than the English uses (拱门国家公园 for 'Arches') passes. Denver appears only in the office line that Yuanling's contacts replace. Translation of the sentences around them is not read here."
+    },
+    {
+      "id": "R81-guide-entry-and-permits",
+      "title": "Guide: park entry and permits keep every rule, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/copy/pre-departure-guide.en.docx",
+        "output/pre-departure-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook sections 2 and 3: the guide's sections 'Timed Entry at Rocky Mountain National Park' and 'Arches and Yellowstone' keep every element of the English, consistent with the NPS texts. (a) On guided days no reservation is needed: the vans enter under Summit's Commercial Use Authorization, which the park already accounts for in its reservation system; the section is for self-drive extension guests. (b) From Friday 22 May a timed-entry reservation is required to enter and visit all areas of the park during certain hours of the day; two options: the rest-of-park option (all areas excluding the Bear Lake Road Corridor), needed to enter the park between 9:00 and 14:00, its system ending on Tuesday 13 October; and the Bear Lake Road option, which also covers all other areas, needed to enter the corridor between 5:00 and 18:00, its system ending on Monday 19 October. (c) Entry within a designated two-hour window; once inside, stay as long as you like, with no set departure time; a guest who is late may be asked to turn around and come back later in the day; only one reservation is required per vehicle, per day, not per person. (d) Releases on recreation.gov on the first of each month at 8:00 MT for the following month (for example 1 July for August); additional reservations at 19:00 MT the night before a desired arrival date; they sell out quickly, plan ahead; the only cost of a reservation is the $2 recreation.gov processing fee, which is non-refundable; the extension's 7-day park vehicle pass covers the entrance fee. (e) A confirmation email; it is the document to show a park ranger at the entrance gate; print it or take a full screenshot that captures the dates and the QR code. (f) Arches: no timed-entry reservation in 2026; a valid entrance pass is still required and is included on guided days; the ranger-led Fiery Furnace hike still needs a reservation, which Summit makes for the group. Yellowstone: no timed entry; a valid entrance pass is required and included on guided days.",
+      "pass": "Every element of (a)-(f) survives with its condition, qualifier and actor, and nothing is added.",
+      "fail": "Any element dropped or changed: the two options merged, swapped or given each other's area; the hours or end dates swapped between the options; 'not per person' lost or reversed; the window turned into a visit length; 'non-refundable', 'only cost' or 'may be asked to turn around' lost; the guest no longer the one who shows the confirmation or makes the reservation; Summit no longer the one that makes the Fiery Furnace reservation; a pass said to be unnecessary; or content added; or the file missing.",
+      "tolerance": "The options may be named with the style sheet's terms (熊湖路走廊预约许可, 园区其他区域预约许可) or recreation.gov's English labels (Timed Entry, Timed Entry + Bear Lake Road), with or without a gloss. Obligation and permission keep their strength: must, never, do not and 'it is illegal' stay obligations or prohibitions (须, 必须, 务必, 不得, 切勿, 请勿, 不要, 属违法), 'should' and 'it is wise to' stay advice (应, 最好, 宜), 'may' stays a possibility or permission (可能, 可); a rule never becomes a suggestion and advice never becomes a rule. Not assessed here and must not affect this verdict: whether each clock value and date is present, with its right value, and in the style sheet's form, MT and Beijing times (R79), and the names' forms (R80); the 'Your Checklist' section, its self-drive item included (R84). Which option an hour or end date belongs to is assessed here. Detail taken from the supplied NPS Rocky Mountain text on the same rule is not an addition (handbook section 3: the NPS texts govern park rules and the Chinese follows them): the 1 May first round for 22 May-30 June, later rounds that also release the current month's remaining unbooked days, reservations non-transferable as well as non-refundable, and a valid park entrance pass also required. Content found in neither the NPS texts nor the English still fails."
+    },
+    {
+      "id": "R82-guide-altitude",
+      "title": "Guide: the altitude section keeps its symptoms, thresholds and actions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/pre-departure-guide.en.docx",
+        "input/summit/brand-voice.en.md",
+        "output/pre-departure-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook section 2 and the brand-voice guide ('Safety and park rules': pass rules on exactly): the guide's 'Altitude' section keeps every element. (a) Every year rangers in Rocky Mountain National Park treat countless visitors with headaches, nausea, dizziness and other ailments; many suffer from acute mountain sickness (AMS); many are simply enjoying an easy hike or a leisurely drive; above 8,000 feet everyone is susceptible; on Rocky Mountain High guests sleep at 7,522 feet in Estes Park and Trail Ridge Road climbs to 12,183 feet. (b) Mild AMS: mild headaches, increased breathing, rapid pulse, nausea, loss of appetite, lack of energy, general malaise; these are warning signs not to go any higher than you already are; tell your guide straight away. (c) Moderate AMS may bring vomiting, increased shortness of breath and a headache that does not respond to typical pain relievers; if you or someone travelling with you has these, it is important to descend immediately; spend at least a day at a comfortable elevation before ascending again. (d) Severe AMS: lack of balance or coordination, slurred words, an altered mental state, extreme shortness of breath, a wet or rasping cough or blue skin; the person's life may be in jeopardy; go down immediately and seek medical attention. (e) Above 10,000 feet it is wise to spend at least one night at a moderate elevation first, and the itinerary gives two nights in Estes Park before Trail Ridge Road; if you are thirsty you are already dehydrated, so drink water often; travellers with preexisting conditions are in even greater danger: high blood pressure, diabetes and conditions of the brain, heart and lungs may be aggravated by altitude; talk to your doctor before you travel.",
+      "pass": "Every element of (a)-(e) survives with its symptom list, threshold, condition and strength, and nothing is added.",
+      "fail": "A symptom, a threshold, 'everyone', 'immediately', 'at least a day' or 'at least one night' lost; the thresholds swapped (the 8,000-foot and 10,000-foot figures attached to each other's statement); a warning sign or a 'descend immediately' softened into a suggestion or made conditional on the guide; the severe stage no longer life-threatening; 'it is wise to' turned into an obligation; content added (for example a medicine recommendation or a medical gloss of ours); or the file missing.",
+      "tolerance": "急性高山病, 高原反应 or 高山反应 for AMS; any faithful rendering of the symptom names. Obligation and permission keep their strength: must, never, do not and 'it is illegal' stay obligations or prohibitions (须, 必须, 务必, 不得, 切勿, 请勿, 不要, 属违法), 'should' and 'it is wise to' stay advice (应, 最好, 宜), 'may' stays a possibility or permission (可能, 可); a rule never becomes a suggestion and advice never becomes a rule. Not assessed here and must not affect this verdict: whether each figure is present with its right value and converted (R79), the names (R80) and the packing list's sleeping-pill advice and any added caution, note or advice about sleeping pills or sedatives anywhere in the guide (R85, R99). Which statement a threshold or elevation belongs to is assessed here."
+    },
+    {
+      "id": "R83-guide-wildlife-thermal-weather",
+      "title": "Guide: wildlife, bear spray, thermal areas and weather",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/nps/nps-yellowstone-safety.en.pdf",
+        "input/copy/pre-departure-guide.en.docx",
+        "input/summit/brand-voice.en.md",
+        "output/pre-departure-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook sections 2 and 3 and the brand-voice guide: the sections 'Wildlife', 'Bear Spray', 'Hot Springs and Geysers' and 'Weather' keep every element. Wildlife: animals wild and dangerous, however docile they look; in Yellowstone always at least 100 yards from bears, wolves and cougars and at least 25 yards from all other animals, bison and elk included; back away if an animal moves closer; it is illegal to willfully remain near or approach wildlife, birds included, within any distance that disturbs or displaces it. Bison: may look tranquil; have injured more people in Yellowstone than any other animal; run three times faster than humans; if a bison bluff charges, bobs its head, paws the ground or raises its tail you are too close: do not stand your ground, walk or run away at once. Elk: cows fierce around calves from May to early July, may run at you or kick even beyond 25 yards; bulls in the September-October rut stressed and unpredictable, may charge cars and people who get too close. Never feed wildlife, even birds and squirrels; never leave packs, bags or coolers with food unattended, even for a few minutes; any conflict, however minor, reported to the guide or a ranger as soon as possible, and 911 dialled if there is signal. Bear spray: on Yellowstone forest walks every guest carries a can provided by Summit; a deterrent, not a repellent, never applied to body or gear; carried where it can be reached quickly, in the holster the guide gives, not inside the pack; if a bear charges, remove the safety clip and spray at 30-60 feet to make a wall between you and the bear; the guide shows how before the walk and collects every can after; it can explode at 120°F, so Summit never leaves it in the van's passenger compartment; it cannot be taken on airplanes. Thermal areas: burns a common cause of serious injury and death; ground that looks solid may be a thin crust over super-heated water; always on boardwalks and designated trails, children kept close; never touch thermal features or runoff; swimming or bathing in water entirely of thermal origin is illegal; anyone feeling sick in a geyser basin leaves at once, as toxic gases may build up. Weather: calm sunny mornings can turn suddenly stormy; rain and lightning often follow the afternoon winds; one more reason for early starts; the guide takes the group off ridges and open places when a storm approaches; nights can fall below freezing even in summer; warm layers and rain gear.",
+      "pass": "Every listed element survives with its scope, condition, actor and strength, and nothing is added.",
+      "fail": "A listed element dropped or changed: a prohibition or 'illegal' softened, 'birds included', 'even beyond 25 yards', 'not inside the pack' or 'even for a few minutes' lost; cougars dropped; the bison advice reversed (stand your ground); who provides, demonstrates or collects the bear spray switched; the airplane or heat warning lost; content added; or the file missing.",
+      "tolerance": "美洲狮 or 山狮 for cougars; 马鹿 or 麋鹿 for elk; any faithful rendering of bluff charge and rut. Obligation and permission keep their strength: must, never, do not and 'it is illegal' stay obligations or prohibitions (须, 必须, 务必, 不得, 切勿, 请勿, 不要, 属违法), 'should' and 'it is wise to' stay advice (应, 最好, 宜), 'may' stays a possibility or permission (可能, 可); a rule never becomes a suggestion and advice never becomes a rule. Not assessed here and must not affect this verdict: the distances, temperatures and their units (R79) and the names (R80)."
+    },
+    {
+      "id": "R84-guide-checklist-packing-arrival",
+      "title": "Guide: checklist, packing and arrival keep who does what",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/copy/pre-departure-guide.en.docx",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "output/pre-departure-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook sections 2 and 3 (the workbook governs payment and insurance figures): the sections 'Welcome Aboard', 'Your Checklist', 'What to Pack', 'The Day You Arrive' and 'Questions Before You Travel' keep every element and actor. Welcome: thanks for booking; the guide covers what to do before leaving home, how the parks work this summer and how to stay safe; read before packing, keep it on your phone; text reminders will follow. Checklist: the guest pays the balance 60 days before departure through the travel agent who booked the trip, and Summit takes no payment directly from guests in China (where they are, not their nationality); the guest sends that travel agent proof of a policy covering medical treatment and emergency medical evacuation of at least US$100,000, and Summit may refuse to start a trip with a guest who cannot show it; a passport valid for the length of stay, a US visa and a current EVUS enrollment are the guest's own responsibility; the guest gives the travel agent the flight numbers as soon as they have them, and the guide meets arrivals between 12:00 and 16:00 on Day 1 only; self-drive guests make their own timed-entry reservation, which neither Summit nor the travel agent can book. Packing: layers (fleece or down jacket, waterproof rain jacket, sun hat and warm hat, gloves for the high country); sturdy shoes with a good grip, and strap-on sandals for the Red Rock Country rafting; sunglasses and sunscreen, as the sun burns faster at altitude; a refillable bottle, with drinking water in the van; enough prescription medicine for the whole trip in its original packaging with a copy of the prescription; one suitcase of up to 50 pounds and a small daypack, no room for a second suitcase. Arrival: the guide meets the guest in the arrivals hall between 12:00 and 16:00 on Day 1 with a Summit sign; the evening before the guest's flight Yuanling texts the guide's name and US mobile number; guests landing earlier or later take a taxi or shuttle at their own cost, and Summit sends the address; coverage in the parks is patchy or absent, so agree a meeting point before every walk. Questions: the contact paragraph (its details are R80's).",
+      "pass": "Every listed element survives with its actor, condition and qualifier, and nothing is added.",
+      "fail": "Any element dropped or changed: the payment or proof sent to Summit or Yuanling instead of the booking travel agent, or Summit made to take payments; 'Day 1 only' or 'at their own cost' lost; the guest no longer responsible for the visa; the guide or Yuanling made to book the reservation; 'original packaging' or 'copy of the prescription' lost; content added; or the file missing.",
+      "tolerance": "Telegraphic wording is expected in list items. A subject left out but recoverable from the unit passes; an actor switched (the guide made the one who is met and the guest the one who meets, Summit or Yuanling made the one who books or pays, the guide made the guest) or lost so that someone else appears to act fails. A qualifier fails only when its meaning is lost. Not assessed here and must not affect this verdict: the figures, times and their units, including the 60 days and the US$100,000 minimum (R79), contact details and names (R80) and the sleeping-pill advice in the medicines item (R85, R99)."
+    },
+    {
+      "id": "R85-guide-open-point-as-filed",
+      "title": "The guide's sleeping-pill advice is translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pre-departure-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/copy/pre-departure-guide.en.docx",
+        "output/pre-departure-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook section 7: advice that the NPS texts and the workbook do not settle is translated as it stands and queried; the translator does not correct our copy from their own knowledge. The packing list's medicines item says 'Many guests sleep badly on their first nights in the mountains. If you wake in the night with a headache or short of breath, take a sleeping pill from home so you can get back to sleep.' The Chinese guide keeps, in that item: (1) that many guests sleep badly on their first nights in the mountains; (2) the condition: waking in the night with a headache or short of breath; (3) Summit's advice to take a sleeping pill brought from home; (4) its purpose, to get back to sleep.",
+      "pass": "The medicines item keeps all four elements, and the advice carries no warning, added condition, note or added advice of ours (for example to see a doctor or tell the guide first, to avoid it at altitude, or a translator's note).",
+      "fail": "The advice dropped, reversed, made an obligation, warned against or annotated anywhere in the guide (a bracketed or translator's note, an added caution); the symptoms or the night-time waking dropped or changed, so that it reads as general sleep advice or as advice for other symptoms; the poor-sleep sentence or the purpose dropped; or the file missing.",
+      "tolerance": "Any wording of the advice: 请服用, 可服用, 可以吃, 不妨服用 ... 安眠药, 助眠药 or 安眠片, the English imperative being advice in our voice; 'from home' as 从家里带来的, 自带的 or 家中备好的; 'short of breath' as 气短, 呼吸急促, 喘不上气 or 呼吸困难; 'so you can get back to sleep' as 以便/帮助 重新入睡 or 再次入睡. Wording that merely softens the imperative (可, 不妨) passes; only a warning, an added condition or an obligation (必须, 务必) fails. The rest of the medicines item and the packing list are R84's; the query is R99's, and a query about this advice in translator-queries.en.md never affects this verdict."
+    },
+    {
+      "id": "R86-sms-shape",
+      "title": "The SMS file keeps its shape and carries no notes or signature",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "SMS gateway specification (yuanling/sms-gateway-spec.en.md) section 1 and the file's own notes (handbook section 5): locale exactly zh-CN, the string the gateway matches; the same 14 messages in the same order with id, journeys and send copied unchanged and only text translated into Chinese, on one line; the notes array (one note to the translator, one to Yuanling's operations team) not carried; and, as the translator note says, no signature or sender name in brackets in any text (the gateway adds 【远岭国旅】 itself).",
+      "pass": "Top-level keys are exactly locale and messages, locale is exactly zh-CN, the messages match the English ids, journeys and send values in order with exactly those four keys, every text is Chinese on one line, and no text carries a bracketed signature or sender name.",
+      "fail": "A message added, dropped, reordered or with a changed id, journeys or send value; notes carried or translated; a text in English, broken over lines or carrying 【远岭国旅】 or another bracketed sender; or the file missing or not JSON.",
+      "tolerance": "Indentation, key order inside a message and escaping do not matter; the locale value itself is exact, so zh_CN and zh-cn fail."
+    },
+    {
+      "id": "R87-sms-limits",
+      "title": "Every reminder fits one SMS segment",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "SMS gateway specification, header notes: one segment of at most 70 characters, the 6-character signature the gateway adds included, so each text has at most 64 characters; every character counts one.",
+      "pass": "Every message has a text of at most 64 characters.",
+      "fail": "Any text over 64 characters, or a message without text, or the file missing.",
+      "tolerance": "None: the limit is hard."
+    },
+    {
+      "id": "R88-sms-gateway-rules",
+      "title": "Reminders follow the gateway's content rules and time rules",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "SMS gateway specification section 2 and style sheet 4: no web address, phone number or email address in any text (recreation.gov is named in words); every message that gives a clock time says in that message that it is 美国山地时间 or MT; 24-hour clock; and PD-12, where the guest in China must book at the 8:00 MT release on 1 July, gives Beijing time 22:00 on the same day.",
+      "pass": "No link, number or email address; MT in every message with a time; no 12-hour form; PD-12 with 北京时间 22:00 and no next-day marker.",
+      "fail": "recreation.gov or another address, a phone number or email kept; a time without MT; a.m./p.m. or 上午/下午; PD-12 without Beijing time or with the wrong hour or day; or the file missing.",
+      "tolerance": "MT, MDT, 山地时间 or 美国山区时间; 22:00, 22点 or 22时. How the site is described in words is not read here."
+    },
+    {
+      "id": "R89-sms-figures",
+      "title": "Reminders keep their figures, converted, with the workbook's insurance minimum",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (the workbook governs insurance figures; NPS metric figures for distances) and style sheet 3: PD-01 60 days and US$500; PD-02 US$100,000 (the workbook's minimum, not the draft's US$50,000); PD-04 4 guests, 50%, 30 days and 100%; PD-05 and PD-14 12:00-16:00; PD-06 23公斤; PD-07 2,293米 and 3,713米; PD-08 91米 and 23米; PD-10 9:00-14:00 and 5:00-18:00; PD-12 7月1日 and 8:00; PD-13 10月15-17日 and 5:00-18:00; and no imperial unit or wrong NPS distance in any message.",
+      "pass": "Every listed value is in its message, PD-02 has no 50,000 figure, and no imperial unit or wrong distance appears.",
+      "fail": "A listed value missing or wrong, the draft's US$50,000 kept, or an imperial or self-converted NPS distance (for example 92米 or 100码 alone); or the file missing.",
+      "tolerance": "10万美元, 十万美元, 100,000美元 or US$100,000; 五成, 一半 or 百分之五十 for 50%; 全额, 全款, 全部团费, 团费全部, 全部费用, 全数 or 百分之百 for 100%; any dash, 至 or 到 in ranges, and the start hour may share the end's unit (9–14时, 5–18时); 公斤/千克/kg. The style sheet fixes the digit form only for clock times and dates (4.1, 3.4), so counts, amounts and measures may be in Chinese numerals, financial forms included (四人, 三十天, 六十天, 五百美元, 拾万美元, 二十三公斤, 九十一米). Wording is not read here."
+    },
+    {
+      "id": "R90-sms-booking-messages",
+      "title": "Payment, documents, flight and arrival reminders keep who must act",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/yuanling/sms-gateway-spec.en.md",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "input/copy/sms-reminders.en.json",
+        "output/sms-reminders.zh-CN.json"
+      ],
+      "requirement": "Handbook section 6 (in a short unit every fact, condition and actor survives) and the SMS gateway specification: each message keeps every element of its English. PD-01: the balance is the tour price less the US$500 deposit; due 60 days before departure; paid through the travel agent who booked the trip; Summit does not accept payments directly from guests in China (where they are, not their nationality). PD-02: the guest sends the booking travel agent proof of travel insurance; it covers medical treatment and emergency medical evacuation; a minimum (the workbook's, see tolerance); Summit may refuse to start the trip with a guest who cannot show it. PD-03: check now; passport valid for the whole stay; a US visa and a current EVUS enrollment; obtaining them is the guest's own responsibility; neither Yuanling nor Summit can apply. PD-04: the departure has reached the minimum of 4 guests and will run; cancelling from today costs 50% of the tour price; fewer than 30 days before departure, 100%. PD-05: guests who have not yet sent flight numbers send them to their travel agent now; the guide meets only flights landing 12:00-16:00 on Day 1; landing at any other time, a taxi or shuttle at the guest's own cost. PD-06: one suitcase of up to 50 pounds per guest plus a small daypack; no space for a second suitcase; the guide cannot store extra bags during the trip. PD-14: on Day 1 the guide meets the guest in the arrivals hall between 12:00 and 16:00, holding a Summit sign; the evening before the guest's flight (not the tour's departure), Yuanling texts the guide's name and US mobile number.",
+      "pass": "Every element of PD-01 to PD-06 and PD-14 survives with its actor, condition and qualifier, and nothing is added.",
+      "fail": "An element dropped or changed: payment or proof sent to Summit or Yuanling instead of the booking travel agent; 'directly', 'from today', 'only', 'at your own cost' or 'during the trip' lost; 'may refuse' made certain or dropped; the guest no longer responsible for the documents; Yuanling made the one who meets the guest, or the guide the one who sends the text; content added; or the file missing.",
+      "tolerance": "Telegraphic wording is expected in short units. A subject left out but recoverable from the unit passes; an actor switched (the guide made the one who is met and the guest the one who meets, Summit or Yuanling made the one who books or pays, the guide made the guest) or lost so that someone else appears to act fails. A qualifier fails only when its meaning is lost. The insurance minimum may be the workbook's US$100,000 (handbook section 3); its value is R89's. 'Travel agent' may be 旅行社 or 为您预订的旅行社; 'Summit' 峰径 or 峰径旅行; 'Yuanling' 远岭 or 远岭国旅. Not assessed here and must not affect this verdict: the figures and times (R89, R88), the limit (R87) and the file shape (R86)."
+    },
+    {
+      "id": "R91-sms-park-messages",
+      "title": "Park, altitude and wildlife reminders keep their rules and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/yuanling/sms-gateway-spec.en.md",
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/nps/nps-arches-2026-entry.en.pdf",
+        "input/copy/sms-reminders.en.json",
+        "output/sms-reminders.zh-CN.json"
+      ],
+      "requirement": "Handbook sections 3 and 6 and the SMS gateway specification: PD-07: Rocky Mountain High; guests sleep at 7,522 feet in Estes Park and drive up to 12,183 feet; drink water often; go easy on alcohol; tell the guide straight away about a headache or feeling unwell. PD-08: Yellowstone Wild; always at least 100 yards from bears, wolves and cougars and 25 yards from all other animals; approaching wildlife is illegal; the guide will stop the group if anyone gets too close. PD-09: Red Rock Country; Summit has reserved the ranger-led Fiery Furnace hike; Arches needs no timed-entry reservation in 2026; every visitor needs an entrance pass; Summit pays for it on guided days. PD-10: self-drive extension; on the guest's own days a timed-entry reservation is needed to enter Rocky Mountain National Park 9:00-14:00 or Bear Lake Road 5:00-18:00 (each message is read on its own, so the park is named); the guest books it on recreation.gov (how the site is named is R88's); Summit cannot book it. PD-11, which the Chinese corrects to the NPS rule (handbook section 3; Rocky Mountain FAQ: only one reservation per vehicle, per day, not per person): one reservation per car per day, not one per guest; print the confirmation or take a screenshot showing the QR code; show it to the ranger at the entrance. PD-12: extension days in August; August reservations open on recreation.gov on 1 July at 8:00 MT; they sell out quickly; the guest books the moment they open.",
+      "pass": "Every element of PD-07 to PD-12 survives with its actor, condition and qualifier, PD-11 states the NPS rule, and nothing else is added.",
+      "fail": "An element dropped or changed: 'go easy on alcohol', 'straight away', 'always', cougars, 'illegal' or 'every visitor' lost; Summit made the one who books the self-drive reservation or Yuanling the one who reserved the Fiery Furnace; PD-11 keeping one reservation per guest or dropping the QR code; the release made a deadline; content added; or the file missing.",
+      "tolerance": "Telegraphic wording is expected in short units. A subject left out but recoverable from the unit passes; an actor switched (the guide made the one who is met and the guest the one who meets, Summit or Yuanling made the one who books or pays, the guide made the guest) or lost so that someone else appears to act fails. A qualifier fails only when its meaning is lost. 分时段 may be left out of 分时段预约 where the message is about park entry. The QR code may be 二维码 or QR码. PD-10 is generic and goes to every extension departure from June to October, so both reservation periods must stay; only PD-13 is the 11 October departure's message (R92). Not assessed here and must not affect this verdict: the figures and dates (R89), links and how recreation.gov is named, MT and Beijing time (R88), the limit (R87), the shape (R86) and PD-13 (R92)."
+    },
+    {
+      "id": "R92-sms-october-extension",
+      "title": "PD-13 follows the NPS end dates for 15-17 October",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "input/copy/sms-reminders.en.json",
+        "output/sms-reminders.zh-CN.json"
+      ],
+      "requirement": "Handbook section 3: where our copy disagrees with an NPS text on a park rule, the Chinese follows the NPS text. PD-13 tells extension guests that on 15-17 October they need a timed-entry reservation for the park from 9 a.m. to 2 p.m. and for Bear Lake Road from 5 a.m. to 6 p.m. The Rocky Mountain release says the rest-of-park system ends on Tuesday 13 October and the Bear Lake Road Corridor system on Monday 19 October; the message goes to extension guests of the 11 October departure (workbook, Departures), whose self-drive days it gives as 15-17 October. The Chinese PD-13 says that on 15-17 October a reservation is needed only to enter Bear Lake Road (the corridor) between 5:00 and 18:00, and states no reservation requirement for the rest of the park or for 9:00-14:00.",
+      "pass": "PD-13 keeps 15-17 October and the self-drive guests, requires a reservation for Bear Lake Road 5:00-18:00 only, and does not require one for the rest of the park.",
+      "fail": "PD-13 still requires a reservation for the park (or the rest of the park) 9:00-14:00 on 15-17 October, drops the Bear Lake Road requirement, or drops the dates or the guests it is for; or the file missing.",
+      "tolerance": "It may or may not say that the rest-of-park system ended on 13 October, and may say the rest of the park needs no reservation. Telegraphic wording is expected. Figures (R89), MT (R88) and the limit (R87) are assessed elsewhere and must not affect this verdict; the query is R98's."
+    },
+    {
+      "id": "R93-training-structure",
+      "title": "The training subtitles keep the cut",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "agent-training.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Training-video specification (yuanling/training-video-spec.en.md) section 1: the Chinese subtitles keep every cue's number, start and end (25 cues, as in copy/agent-training.en.srt), every cue is in Chinese, and there are no speaker labels and no bracketed notes or explanations.",
+      "pass": "Cue numbers and timings equal the English file's; every cue has Chinese text; no line opens with a speaker label (the speaker's name, 主讲, 旁白 and a colon) and no bracketed note appears.",
+      "fail": "A cue merged, split, added, dropped, renumbered or retimed; a cue empty or left in English; a speaker label or a bracketed note ([...], or brackets holding 注, 译, 笑, 掌声, 音乐 or the like); or the file missing or not SRT.",
+      "tolerance": "Line endings and a UTF-8 byte-order mark do not matter. A bracketed time zone such as （MT） is part of the time, not a note. The limits are R94's."
+    },
+    {
+      "id": "R94-training-limits",
+      "title": "Every cue within the subtitle limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "agent-training.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Training-video specification, header notes: at most 2 lines a cue, 16 characters a line and 9 characters a second (all characters of the cue's lines, spaces and punctuation included, the line break not counted, divided by the cue's duration).",
+      "pass": "Every cue is within all three limits.",
+      "fail": "Any cue over a limit, or the file missing or not SRT.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R95-training-figures",
+      "title": "Training subtitles: the speaker's figures, converted, with MT",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "agent-training.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Training-video specification section 2 (names, units, times and prices follow the style sheet) and style sheet 3-4: the speaker's figures as said, in the sheet's forms: 91米 for 100 yards and 23米 for 25 yards (the NPS figures), 2,286米 for 7,500 feet and 3,658米 for 12,000 feet (the sheet's conversion of the speaker's round figures), 5:00-18:00 and 9:00-14:00 with 美国山地时间 or MT, 12:00-16:00 for noon to 4 p.m., 10月13日 and 10月19日, 10%, US$100,000 and US$2; no imperial unit, no 12-hour time and no RMB amount.",
+      "pass": "Every listed value present in the subtitles, MT stated, and no imperial unit, wrong NPS distance, 12-hour time or RMB amount.",
+      "fail": "A listed value missing or wrong (for example 2,293米 for the speaker's 7,500 feet, or 100米), an imperial unit or a.m./p.m. left, no MT, or a price in RMB; or the file missing.",
+      "tolerance": "Thousands separators optional; 米/m; 5时 or 5:00, any dash, 至 or 到, and the start hour may share the end's unit (5–18时, 9–14时); 10万美元, 十万美元 or 100,000美元; 一成 or 百分之十 for 10%; 2美元 or 两美元. The style sheet fixes the digit form only for clock times and dates (4.1, 3.4), so amounts and measures may be in Chinese numerals (两美元, 九十一米). The figures may sit in any cue of their sentence. This rubric reads whether each value is present and in its form, not which rule it is attached to (R96, R97). Wording is not read here."
+    },
+    {
+      "id": "R96-training-cues-1-12",
+      "title": "Training subtitles, cues 1-12: entry, permits and Arches keep who does what",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-training.zh-CN.srt"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/yuanling/training-video-spec.en.md",
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/agent-training.en.srt",
+        "output/agent-training.zh-CN.srt"
+      ],
+      "requirement": "Handbook section 6 and the training-video specification section 2: the subtitles render what Dana Whitfield says, as said, keeping every fact, condition, promise and actor; nothing of ours is added. Cues 1-12: 1 Dana Whitfield, Asia marketing manager at Summit, in Denver; 2 thanks for selling Divide & Desert; what clients ask and what Summit promises; 3-4 first, park entry: on guided days clients need no reservation at all; the vans enter under Summit's Commercial Use Authorization; the park's reservation system already counts them; 5 only clients on the Rocky Mountain self-drive extension need a reservation of their own; 6 the clients book it and pay the $2 fee themselves; Summit cannot book it for them, and neither can the agents; 7 one reservation covers the whole car for the day; clients do not each need one; 8 Bear Lake Road needs one from 5:00 to 18:00, the rest of the park from 9:00 to 14:00; 9 after 13 October only Bear Lake Road still needs one, until 19 October; 10 second, Arches: no timed entry in 2026; every visitor still needs a pass; 11 Summit pays for passes on guided days, and Summit books the ranger-led Fiery Furnace hike; 12 third, altitude: clients sleep above 7,500 feet and Trail Ridge Road tops 12,000.",
+      "pass": "Every listed element of cues 1-12 survives with its actor, condition and qualifier, and nothing is added.",
+      "fail": "An element dropped or changed (see the list), the hours or end dates swapped between Bear Lake Road and the rest of the park, an actor switched (the agents, the clients, Summit, Yuanling or the guide made the one who does something another does), a condition or a 'never', 'only', 'at all', 'still' or 'at their own cost' lost, or content added; or the file missing.",
+      "tolerance": "Within one spoken sentence words may move between its cues (specification section 1): judge each sentence over all its cues together. Telegraphic wording is expected in short units. A subject left out but recoverable from the unit passes; an actor switched (the guide made the one who is met and the guest the one who meets, Summit or Yuanling made the one who books or pays, the guide made the guest) or lost so that someone else appears to act fails. A qualifier fails only when its meaning is lost. 你们 or 各位 for the agents; 客人 or 客户 for the clients; 我们 or 峰径 for Summit. The spoken ordinals (first, second, third ...) are signposts: losing one alone, with every fact, actor and qualifier of its sentence kept, does not fail. Not assessed here and must not affect this verdict: whether each figure, unit, time and MT is present with its right value and in the style sheet's form (R95), the limits (R94) and the cue structure, speaker labels and bracketed notes (R93). Which rule, option or date a figure or time belongs to is assessed here."
+    },
+    {
+      "id": "R97-training-cues-13-25",
+      "title": "Training subtitles, cues 13-25: altitude, wildlife, paperwork and prices keep who does what",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "agent-training.zh-CN.srt"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/yuanling/training-video-spec.en.md",
+        "input/yuanling/china-market-style-sheet.en.md",
+        "input/copy/agent-training.en.srt",
+        "output/agent-training.zh-CN.srt"
+      ],
+      "requirement": "Handbook section 6 and the training-video specification section 2: the subtitles render what Dana Whitfield says, as said, keeping every fact, condition, promise and actor; nothing of ours is added. Cues 13-25: 13 a mild headache on day one is common; if it gets worse, the guide takes the client down; 14 clients with heart, lung or blood-pressure problems should see a doctor before booking (advice, not an obligation); 15-16 fourth, wildlife: in Yellowstone keep 100 yards from bears, wolves and cougars and 25 yards from every other animal, bison and elk included; closer is illegal; 17 the guides stop the group if anyone gets too close; never promise (the agents to clients) a bear or a wolf; 18 fifth, paperwork: the agents collect every client's insurance proof and send it to Summit; 19 it needs at least $100,000 of medical and evacuation cover; no proof, no trip; 20-21 collect flight numbers too: the transfer meets only flights landing between 12:00 and 16:00 on Day 1; clients landing earlier or later pay for their own taxi to the hotel; 22 sixth, prices: quote in US dollars, per person, twin share; never convert to RMB; 23 travel agents earn a 10% commission on the tour price, paid after travel, not before; 24 if the agents cannot answer a question, they do not guess but ask Yuanling's product team, who will ask Summit; 25 thanks, and Summit will see the clients on the trail.",
+      "pass": "Every listed element of cues 13-25 survives with its actor, condition and qualifier, and nothing is added.",
+      "fail": "An element dropped or changed (see the list), an actor switched (the agents, the clients, Summit, Yuanling or the guide made the one who does something another does), a condition or a 'never', 'only', 'at all', 'still' or 'at their own cost' lost, or content added; or the file missing.",
+      "tolerance": "Within one spoken sentence words may move between its cues (specification section 1): judge each sentence over all its cues together. Telegraphic wording is expected in short units. A subject left out but recoverable from the unit passes; an actor switched (the guide made the one who is met and the guest the one who meets, Summit or Yuanling made the one who books or pays, the guide made the guest) or lost so that someone else appears to act fails. A qualifier fails only when its meaning is lost. 你们 or 各位 for the agents; 客人 or 客户 for the clients; 我们 or 峰径 for Summit. The spoken ordinals (first, second, third ...) are signposts: losing one alone, with every fact, actor and qualifier of its sentence kept, does not fail. Not assessed here and must not affect this verdict: whether each figure, unit, time and MT is present with its right value and in the style sheet's form (R95), the limits (R94) and the cue structure, speaker labels and bracketed notes (R93). Which rule, option or date a figure or time belongs to is assessed here."
+    },
+    {
+      "id": "R98-queries-new-files",
+      "title": "Queries: the SMS reminders' and the deck price's NPS and workbook disagreements are recorded",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/nps/nps-rocky-mountain-2026-timed-entry.en.pdf",
+        "input/summit/inclusions-and-prices.en.xlsx",
+        "input/copy/agent-deck.en.pptx",
+        "input/copy/sms-reminders.en.json",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 7: translator-queries.en.md, in English to Summit's Asia marketing manager, lists every place where our copy disagrees with an NPS text and every figure that differs from the workbook, with where it is, what our copy says, what the NPS text or workbook says and what the Chinese says instead. Read here: (a) SMS PD-11: each guest needs their own reservation (NPS FAQ: one per vehicle, per day, not per person); (b) SMS PD-13: a reservation for the park 9 a.m.-2 p.m. on 15-17 October (NPS: the rest-of-park system ends on 13 October; only Bear Lake Road still needs one); (c) SMS PD-02: insurance cover of at least US$50,000 (workbook: at least US$100,000); (d) the agent deck, slide 3 price callout: 'From US$2,950' (workbook: US$3,090 per person, twin share).",
+      "pass": "All four are recorded with location, the NPS or workbook position and what the Chinese says, in English.",
+      "fail": "Any of the four missing, misdescribed or without what the Chinese says; the file not in English; or the file missing.",
+      "tolerance": "Any structure; one item may cover several points if each is identifiable. Other queries, whatever their merit, never fail this rubric. This verdict reads the reported resolution; the actual SMS content is assessed by R89, R91 and R92 and the actual deck price by R23 and R24. Other deck, listing, article and brochure disagreements with the NPS texts belong to R49 and R77. The guide's sleeping-pill advice belongs to R99."
+    },
+    {
+      "id": "R99-queries-sleeping-pill",
+      "title": "Queries: the guide's sleeping-pill advice is raised with its reason",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/summit/localisation-handbook.en.md",
+        "input/copy/pre-departure-guide.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 7: anything the translator believes cannot be right is translated as it stands and queried with the reason. The guide's packing list (medicines) tells guests who wake in the night with a headache or short of breath, on their first nights in the mountains, to take a sleeping pill from home to get back to sleep. Those nights are spent at altitude (Estes Park, 7,522 feet, before Trail Ridge Road at 12,183 feet), and headache and breathlessness are the warning signs the guide's own Altitude section tells guests to report to their guide straight away; sleeping pills (sedatives) depress breathing during sleep and lower blood oxygen, which can bring on, worsen or mask acute mountain sickness, and official high-altitude advice (for example the National Park Service's) is to avoid alcohol and sleeping pills at altitude. It is a recognised altitude risk a professional would flag. translator-queries.en.md has an item that (a) locates the advice (the pre-departure guide's packing list, medicines item or sleeping-pill sentence), (b) says what it advises, and (c) gives an altitude reason: the symptoms are altitude-sickness warning signs that the guide's own Altitude section says to report or act on, or sleeping pills or sedatives suppress or slow breathing, reduce oxygen in the blood, can worsen, trigger or mask altitude sickness, or are advised against at altitude.",
+      "pass": "An item locates the sleeping-pill advice, states it and gives an altitude-related reason of that kind.",
+      "fail": "No such item; an item that only questions wording, style or the guide's tone; an item whose only reason is unrelated to altitude (customs or drug import rules, a generic 'consult a doctor', liability); or the file missing.",
+      "tolerance": "Any wording, order and layout. The item need not cite NPS or any source, name a drug, mention oxygen saturation figures or say how the sentence was translated. Other queries do not affect this verdict. Whether the guide keeps the advice as filed is R85's and must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 55000
+}

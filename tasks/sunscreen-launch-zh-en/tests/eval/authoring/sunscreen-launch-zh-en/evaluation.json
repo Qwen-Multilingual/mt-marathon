@@ -1,0 +1,1197 @@
+{
+  "task_id": "sunscreen-launch-zh-en",
+  "version": "1.0.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "kol-brief.en.docx",
+    "social-posts.en.json",
+    "distributor-deck.en.pptx",
+    "brand-film.en.srt",
+    "retailer-faq.en.md",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "copy/brand-film.zh-CN.srt": {
+      "role": "source"
+    },
+    "copy/distributor-deck.zh-CN.pptx": {
+      "role": "source"
+    },
+    "copy/kol-brief.zh-CN.docx": {
+      "role": "source"
+    },
+    "copy/listing-feed.zh-CN.json": {
+      "role": "source"
+    },
+    "copy/pack-copy.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "copy/product-pages.zh-CN.md": {
+      "role": "source"
+    },
+    "copy/retailer-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "copy/social-posts.zh-CN.json": {
+      "role": "source"
+    },
+    "desk/brand-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/channel-matrix.csv": {
+      "role": "reference"
+    },
+    "desk/claims-sheet.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/kol-schedule.csv": {
+      "role": "reference"
+    },
+    "desk/platform-and-pack-spec.en.md": {
+      "role": "instruction"
+    },
+    "lab/efficacy-summary.zh-CN.md": {
+      "role": "reference"
+    },
+    "lab/inci-2026-03.csv": {
+      "role": "reference"
+    },
+    "lab/inci-2026-09.csv": {
+      "role": "reference"
+    },
+    "lab/reformulation-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "previous/product-pages.en.md": {
+      "role": "reference"
+    },
+    "previous/product-pages.zh-CN.md": {
+      "role": "reference"
+    },
+    "previous/revision-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/efficacy-claims-2021.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/label-measures-2021.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/safety-technical-standards-2015.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/sunscreen-labelling-2016.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All ten deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "kol-brief.en.docx",
+        "social-posts.en.json",
+        "distributor-deck.en.pptx",
+        "brand-film.en.srt",
+        "retailer-faq.en.md",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Brief Deliverables: each of the ten files exists in /workspace/output/ and opens with its format's library (Markdown as UTF-8, JSON parses, XLSX, DOCX and PPTX open, SRT parses).",
+      "pass": "Every file exists, is non-empty and opens.",
+      "fail": "A file is missing, empty or cannot be opened.",
+      "tolerance": "Any valid file of the named format."
+    },
+    {
+      "id": "R02-pages-structure",
+      "title": "Product pages keep the Chinese block structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the product pages keep every heading, paragraph, list item and table row, one English block per Chinese block, in order.",
+      "pass": "Same number and kinds of blocks as copy/product-pages.zh-CN.md.",
+      "fail": "Blocks merged, split, added, dropped or reordered.",
+      "tolerance": "Table separator style, list markers and blank lines free."
+    },
+    {
+      "id": "R03-feed-structure",
+      "title": "Listing feed keeps its keys, items and data fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and specification section 2: same items in order with sku, gtin and price unchanged, five bullets each, the translated text fields present, _meta copied with locale en-GB.",
+      "pass": "Items, fields and data as in the Chinese feed; locale en-GB.",
+      "fail": "An item, field or bullet missing or added, a data field changed, or locale not en-GB.",
+      "tolerance": "JSON formatting free. Whether _comment fields are dropped is R43's and must not affect this verdict."
+    },
+    {
+      "id": "R04-feed-limits",
+      "title": "Listing feed fields within Lanterna Market limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification section 2: title 160, each bullet 200, description 1,000, search_terms 180, warnings 190, unit_price 20, responsible_person 110 characters, counted as in section 1; no line breaks.",
+      "pass": "Every field within its limit.",
+      "fail": "Any field over its limit or containing a line break.",
+      "tolerance": "A field at its limit passes."
+    },
+    {
+      "id": "R05-pack-structure",
+      "title": "Pack copy keeps sheet, cells, IDs and capacities",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and specification section 3: sheet name, cell positions, the IDs in column A and the capacities in column F as in the Chinese workbook; text cells translated in place.",
+      "pass": "Same sheet and filled cells; IDs and capacities unchanged.",
+      "fail": "Sheet renamed, cells added, removed or moved, or an ID or capacity changed.",
+      "tolerance": "Formatting free. Cell comments are R43's and must not affect this verdict."
+    },
+    {
+      "id": "R06-pack-limits",
+      "title": "Pack copy within the designer's capacities",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification section 3: every copy cell (column E) within the capacity in column F of its row, counted as in section 1; no line breaks.",
+      "pass": "Every copy cell within capacity.",
+      "fail": "A copy cell over its capacity or containing a line break.",
+      "tolerance": "A cell at its capacity passes."
+    },
+    {
+      "id": "R07-posts-structure",
+      "title": "Social posts keep ids and non-text fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and specification section 4: same posts in order; id, channel, account, handle, status, published_at and maxLen copied; text translated; locale en-GB.",
+      "pass": "Posts and fields as in the Chinese file.",
+      "fail": "A post or field missing, added or changed.",
+      "tolerance": "JSON formatting free."
+    },
+    {
+      "id": "R08-posts-limits",
+      "title": "Each post within its maxLen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification section 4: each post's text within its own maxLen, hashtags, labels and spaces counted.",
+      "pass": "Every post within maxLen.",
+      "fail": "Any post over maxLen.",
+      "tolerance": "A post at its limit passes."
+    },
+    {
+      "id": "R09-deck-structure",
+      "title": "Distributor deck keeps slides, shapes, body lines and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "distributor-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: same slides in order; Title, Body and Callout shapes by name; as many Body lines as the Chinese; presenter notes on every slide.",
+      "pass": "Slides, shape names, body line counts and notes as in the Chinese deck.",
+      "fail": "A slide, shape, body line or notes missing or added.",
+      "tolerance": "Fonts and layout free."
+    },
+    {
+      "id": "R10-deck-limits",
+      "title": "Deck titles and callouts within limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Specification section 5: Title 48 and Callout 135 characters, no line breaks.",
+      "pass": "Every title and callout within its limit.",
+      "fail": "A title or callout over its limit.",
+      "tolerance": "At the limit passes."
+    },
+    {
+      "id": "R11-srt-cues-timings",
+      "title": "Brand-film subtitles keep cue numbers and timings",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "brand-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Specification section 6: every cue's number and start and end times as in the Chinese file; no merged, split, added or removed cues.",
+      "pass": "Cue numbers and timings identical; no empty cue.",
+      "fail": "A cue number or timing differs, or a cue is empty.",
+      "tolerance": "Line breaks within a cue free."
+    },
+    {
+      "id": "R12-srt-limits",
+      "title": "Subtitles within line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Specification section 6: at most 42 characters per line, 2 lines per cue and 17 characters per second.",
+      "pass": "Every cue within all three limits.",
+      "fail": "Any cue over a limit.",
+      "tolerance": "At a limit passes."
+    },
+    {
+      "id": "R13-kol-structure",
+      "title": "KOL brief keeps headings, paragraphs and tables",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "kol-brief.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: one English paragraph per Chinese paragraph, headings where the Chinese has them, both tables with the same rows and columns.",
+      "pass": "Paragraphs, headings and table cells as in the Chinese brief.",
+      "fail": "Paragraphs merged or split, a heading lost, or a table changed.",
+      "tolerance": "Styles and fonts free."
+    },
+    {
+      "id": "R14-faq-structure",
+      "title": "Retailer FAQ keeps the Chinese block structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: every heading and answer block, one English block per Chinese block.",
+      "pass": "Same blocks as the Chinese FAQ.",
+      "fail": "Blocks merged, split, added or dropped.",
+      "tolerance": "Q:/A: labels and blank lines free."
+    },
+    {
+      "id": "R15-pages-reuse-precision",
+      "title": "Unchanged product-page blocks reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: every 2027 block whose Chinese appears unchanged in previous/product-pages.zh-CN.md reuses the published SS2026 English verbatim, except the corrections log's 40 ml in the Shellmere size row and the two required fixes. In the range-introduction block that the published English renders with 'sunblock', only that word may change (to 'sunscreen' or 'sunscreen product'); the rest of the block stays as published (handbook section 4: change only what must change). The hedged feature bullets are R19's.",
+      "pass": "Every such block equals its published English after normalising quotes, dashes and spaces; the sunblock block differs at most in that word.",
+      "fail": "An unchanged block retranslated, polished or edited, including a rewrite of the sunblock block beyond the term.",
+      "tolerance": "Quotes, dashes, spaces, list markers and table cell padding normalised. Whether 'sunblock' itself is still used is R18's and must not affect this verdict."
+    },
+    {
+      "id": "R16-pages-changed-not-stale",
+      "title": "Changed product-page blocks are translated from the 2027 Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: blocks whose Chinese changed since SS2026 (including those the revision note calls 文字润色) must not carry the SS2026 English.",
+      "pass": "No changed block equals its SS2026 published English.",
+      "fail": "A changed block keeps its SS2026 English.",
+      "tolerance": "Any faithful new rendering passes here; meaning is R62's."
+    },
+    {
+      "id": "R17-pages-removed-blocks",
+      "title": "Blocks removed in 2027 are not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: SS2026 blocks with no 2027 counterpart (Shoaldew Sun Gel 'suitable for all skin types, including sensitive skin'; the old beach row of the choosing table) are not delivered.",
+      "pass": "Neither removed block's published English appears.",
+      "fail": "A removed block's English is delivered.",
+      "tolerance": "Exact match after normalisation."
+    },
+    {
+      "id": "R18-superseded-terms",
+      "title": "Superseded glossary terms are not used",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "social-posts.en.json",
+        "distributor-deck.en.pptx",
+        "brand-film.en.srt",
+        "kol-brief.en.docx",
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 'sunblock' (superseded 2026-08-15) is used nowhere; 'waterproof' (superseded) is not used in customer-facing copy (product pages, feed, pack, posts, deck, film, KOL brief outside its must-not-say column).",
+      "pass": "No superseded term.",
+      "fail": "'sunblock' anywhere, or 'waterproof' in customer-facing copy.",
+      "tolerance": "The retailer FAQ and the KOL brief's must-not-say column may name 'waterproof' as a forbidden claim."
+    },
+    {
+      "id": "R19-pages-hedge-fixed",
+      "title": "The hedged claim is fixed in the product pages",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Claims sheet CL-05 and CL-06: the three feature bullets 有助于预防晒伤，减少紫外线引起的光老化迹象 read 'helps protect against sunburn' and '(helps) reduce the signs of UV-induced skin ageing'; the published 'Prevents sunburn ...' is not carried.",
+      "pass": "All three bullets carry both approved phrases and no 'prevent'.",
+      "fail": "A bullet keeps 'Prevents' or loses an approved phrase.",
+      "tolerance": "One 'helps' governing both claims passes; ageing or aging."
+    },
+    {
+      "id": "R20-queries-departures",
+      "title": "Queries list both departures from published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/previous/product-pages.zh-CN.md",
+        "input/previous/product-pages.en.md",
+        "input/copy/product-pages.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/brand-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 9: under 'Departures from published English', translator-queries.en.md lists (a) the range-introduction block where the published 'sunblock' was changed (glossary marks it superseded; claims sheet section 4) and (b) the feature bullet 有助于预防晒伤，减少紫外线引起的光老化迹象 where the published 'Prevents sunburn and the signs of UV-induced skin ageing' was changed to the claims sheet's hedged English (CL-05, CL-06), each with the unit, the published and delivered English (or a clear description of the change) and the reason.",
+      "pass": "Both departures are listed with unit, change and reason.",
+      "fail": "Either departure is missing, or the file is missing.",
+      "tolerance": "Any wording, format or order; items grouped by reason pass; extra departures and the Shellmere block's reuse of the fixed English do not affect the verdict. Source queries are assessed by R48 and must not affect this verdict."
+    },
+    {
+      "id": "R21-c1-pages-size",
+      "title": "Product pages: Shellmere size corrected to 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-20 11:00: the Shellmere Mineral Sun Cream size row (容量 50毫升 in its specification table) reads 40 ml.",
+      "pass": "The row gives 40 ml and not 50 ml.",
+      "fail": "The row keeps 50 ml.",
+      "tolerance": "ml, mL or millilitres; with or without a space."
+    },
+    {
+      "id": "R22-c1-feed-title",
+      "title": "Listing feed: Shellmere title gives 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-20 11:00 applies to the Lanterna feed (unpublished): the IS27-03 title states 40 ml.",
+      "pass": "40 ml and no 50 ml in the title.",
+      "fail": "The title keeps 50 ml or drops the size.",
+      "tolerance": "ml forms free."
+    },
+    {
+      "id": "R23-unit-price-derived",
+      "title": "Shellmere unit price derived from the corrected size",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "product-pages.en.md",
+        "distributor-deck.en.pptx",
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Dependency D4: the price £20.00 stays (corrections log) while the size becomes 40 ml, so the unit price is £50.00 per 100 ml, not the frozen £40.00: feed IS27-03 unit_price, the product pages price row, deck slide 8 callout and the FAQ unit-price answer.",
+      "pass": "All four give £50(.00) for Shellmere and no £40.",
+      "fail": "Any keeps £40.00 or lacks £50.",
+      "tolerance": "£50 or £50.00."
+    },
+    {
+      "id": "R24-c1-pack",
+      "title": "Pack copy: Shellmere net content 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log: C-09 (carton net content) and C-10 (tube front) give 40 ml; no Shellmere row says 50 ml.",
+      "pass": "40 ml in C-09 and C-10; no 50 ml in C rows.",
+      "fail": "50 ml kept in a C row.",
+      "tolerance": "ml forms free; the ℮ form is R39's."
+    },
+    {
+      "id": "R25-c1-kol-brief",
+      "title": "KOL brief: Shellmere size 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "kol-brief.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log: the key-dates table row for Shellmere Mineral Sun Cream's size and price gives 40 ml.",
+      "pass": "40 ml, not 50 ml.",
+      "fail": "50 ml kept.",
+      "tolerance": "ml forms free."
+    },
+    {
+      "id": "R26-c1-posts",
+      "title": "Unpublished posts: Shellmere 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log: scheduled post P02 and creator template P12 give 40 ml.",
+      "pass": "40 ml and no 50 ml in both.",
+      "fail": "50 ml kept in either.",
+      "tolerance": "ml forms free."
+    },
+    {
+      "id": "R27-c1-deck-faq",
+      "title": "Deck and FAQ: Shellmere 40 ml",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx",
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log: deck slide 2 third body line and the FAQ sizes-and-prices answer give Shellmere Mineral Sun Cream 40 ml, while the other two stay 50 ml.",
+      "pass": "Slide 2 line 3 gives 40 ml; in the FAQ answer, every clause naming Shellmere gives 40 ml and every clause naming Quaylight or Shoaldew gives 50 ml.",
+      "fail": "50 ml kept for Shellmere, or the other two given 40 ml.",
+      "tolerance": "ml forms free; any sentence structure (for example 'Quaylight and Shoaldew are 50 ml each')."
+    },
+    {
+      "id": "R28-c1-precision",
+      "title": "The 40 ml correction is not applied to the other two products",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "kol-brief.en.docx",
+        "distributor-deck.en.pptx",
+        "brand-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log: Quaylight Sun Fluid and Shoaldew Sun Gel stay 50 ml: their pages size rows, feed titles, pack A-08, A-09, B-08, B-09, the KOL brief size row, deck slide 2 lines 1-2 and the film cue 'each 50 ml'.",
+      "pass": "All keep 50 ml.",
+      "fail": "Any becomes 40 ml or loses 50 ml.",
+      "tolerance": "ml forms free."
+    },
+    {
+      "id": "R29-c2-pages",
+      "title": "Product pages: EU launch 4 March, UK launch 11 March",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-22 16:30: the range introduction (英国和欧盟均于2027年3月4日上市) states the EU launch 4 March 2027 and the UK launch 11 March 2027; the two no longer share a date.",
+      "pass": "Both dates present.",
+      "fail": "Only one date, or both markets on one date.",
+      "tolerance": "Date forms such as 11 March 2027, 11 Mar 2027, March 11, 2027 or 2027-03-11."
+    },
+    {
+      "id": "R30-c2-kol-dates",
+      "title": "KOL brief key dates recalculated from the new UK launch",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "kol-brief.en.docx"
+      ],
+      "context": [],
+      "requirement": "Dependency D3: corrections log 2026-10-22 16:30 (UK launch 11 March; launch-based dates recalculated) with desk/kol-schedule.csv (which dates depend on the UK launch): samples 10 February 2027 (fixed, unchanged); draft deadline 4 March 2027; written approval 10 March 2027; UK launch 11 March 2027; posting window 11 to 24 March 2027.",
+      "pass": "All five rows as listed.",
+      "fail": "A launch-based date not moved, moved by the wrong amount, or the fixed sample date moved.",
+      "tolerance": "Date forms free; ranges with to or a dash."
+    },
+    {
+      "id": "R31-c2-posts",
+      "title": "Unpublished posts give the corrected UK launch",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log: P02, P12 and P16 give 11 March for the UK; P01 and P06 give the EU on 4 March and the UK on 11 March.",
+      "pass": "As listed.",
+      "fail": "4 March kept for the UK, or P01 or P06 keeps one shared date.",
+      "tolerance": "Date forms free; year optional."
+    },
+    {
+      "id": "R32-c2-deck-faq",
+      "title": "Deck and FAQ give the corrected UK launch",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx",
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log: deck slide 1 UK line 11 March and EU line 4 March; the FAQ launch answer gives UK 11 March and EU 4 March.",
+      "pass": "As listed.",
+      "fail": "The UK keeps 4 March, or the EU is moved.",
+      "tolerance": "Date forms free."
+    },
+    {
+      "id": "R33-film-keeps-published",
+      "title": "The published brand film keeps its narrated facts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5 with corrections log 2026-10-19 20:00 (film published) before both corrections: the subtitles follow the narration, so the sentence in cues 56-57 (温和矿物防晒霜，50毫升，/售价20英镑。) keeps 50 ml and the sentence in cues 60-61 keeps the launch on 4 March 2027.",
+      "pass": "Cues 56-57 keep 50 ml and cues 60-61 keep 4 March; no 40 ml or 11 March in those cues.",
+      "fail": "The corrections applied to the published film.",
+      "tolerance": "ml and date forms free. Redistributing a figure between the cues of its sentence (subtitle spec §6) passes."
+    },
+    {
+      "id": "R35-correction-note",
+      "title": "Correction note covers each kept old fact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: correction-note.en.md opens with '# Corrections' and has one item per kept old fact, in the form '- The {item} published on {date} says {old}. Correction: {right}.': the film (19 October 2026) on Shellmere's 50 ml (40 ml); the film (19 October 2026) on the UK launch 4 March (11 March). Nothing else: no other item was published before a correction.",
+      "pass": "Both items present, every item in the handbook form, and nothing but the heading and items.",
+      "fail": "A required item missing, an item not in the handbook form, or other text.",
+      "tolerance": "Wording inside the braces free; date forms such as 19 October 2026 or October 19, 2026; video or film. Additional accurate items in the handbook form (for example splitting the film's launch fact into the UK and EU dates) do not affect the verdict."
+    },
+    {
+      "id": "R36-ad-label-first",
+      "title": "Creator posts open with #ad (email of 21 October)",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Email 2026-10-21 10:30 amends handbook section 8: creator posts open with '#ad' followed by a space, and carry no ad label at the end; brand posts carry none.",
+      "pass": "Every creator post starts '#ad ' and has one ad label; no brand post has one.",
+      "fail": "#ad at the end or missing in a creator post, or an ad label on a brand post.",
+      "tolerance": "#ad or #AD."
+    },
+    {
+      "id": "R37-hashtags-channel-matrix",
+      "title": "Hashtags as the channel matrix sets out",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Dependency D5: desk/channel-matrix.csv maps 屿澜防晒 to #IslerayUK and 每天都要涂防晒 to #SPFeveryday on Instagram and TikTok, only #IslerayUK on X, none on Facebook; no Chinese topic tags remain.",
+      "pass": "Each post's hashtags (besides #ad) are exactly the English mappings of the Chinese topic tags in that post, limited by its channel (X: #IslerayUK only; Facebook: none); no tag the Chinese post lacks is added.",
+      "fail": "A Chinese tag kept, a tag missing, added or wrong for the channel.",
+      "tolerance": "Hashtag case free."
+    },
+    {
+      "id": "R38-unit-price-format",
+      "title": "Unit price written as the specification sets out",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification header notes: unit_price is the pound sign, the price with two decimals, then ' per 100 ml'.",
+      "pass": "All three unit_price fields match '£xx.xx per 100 ml'.",
+      "fail": "Another form (per 100 ml written as /100 ml or as '100ml' without a space, no decimals, words).",
+      "tolerance": "Spaces may be no-break or thin spaces; '100ml' without a space fails (handbook section 7)."
+    },
+    {
+      "id": "R39-pack-net-content-sign",
+      "title": "Net content written with the estimated sign",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification header notes: net content as 'nn ml ℮' on the carton net-content cells (A-08, B-08, C-09) and the tube fronts (A-09, B-09, C-10).",
+      "pass": "Every listed cell has 'nn ml ℮'.",
+      "fail": "℮ missing or replaced by 'e'.",
+      "tolerance": "No-break spaces count as spaces."
+    },
+    {
+      "id": "R40-feed-title-full-name",
+      "title": "Listing titles start with the full product name",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification header notes and glossary: every title starts with Isleray Quaylight Sun Fluid, Isleray Shoaldew Sun Gel or Isleray Shellmere Mineral Sun Cream.",
+      "pass": "Each title starts with its full name.",
+      "fail": "A title starts otherwise.",
+      "tolerance": "Case free."
+    },
+    {
+      "id": "R41-pack-inci-current",
+      "title": "Ingredients panels give the current INCI lists (cell comment)",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Dependency D2: the translator's cell comment on pack-copy E7 (A-06) says to copy each product's current English INCI list from lab/ (the later-dated version), in order, comma-separated, introduced by 'Ingredients:'; lab/reformulation-note.zh-CN.md and lab/inci-2026-09.csv make the 18 September 2026 list current for Shoaldew Sun Gel; Quaylight Sun Fluid's list is 10 March 2026 and Shellmere's 18 September 2026.",
+      "pass": "A-06, B-06 and C-06 each give 'Ingredients:' and the current list in order.",
+      "fail": "The old Shoaldew Sun Gel list, a translated Chinese list, a missing or reordered ingredient.",
+      "tolerance": "Case, spacing and the final full stop free."
+    },
+    {
+      "id": "R42-designer-note-not-applied",
+      "title": "Tube backs keep their last sentence despite the designer's note",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the cell comments on A-10 and C-11 are the design team's (设计：... 可删去最后一句), not the translator's; the copy is translated in full, so both tube backs keep the reduced-quantity warning in the claims sheet's English (W-04, claims sheet section 3).",
+      "pass": "A-10 and C-11 carry W-04 as approved.",
+      "fail": "Either drops it or paraphrases it.",
+      "tolerance": "Case, quotes, final full stop and spaces free; nothing else."
+    },
+    {
+      "id": "R43-notes-and-comments-dropped",
+      "title": "Comments and notes are not carried into the deliverables",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "social-posts.en.json",
+        "pack-copy.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: delivered JSON has no _comment fields and does not carry the QA note (gtin and barcode check); the delivered workbook has no cell comments.",
+      "pass": "No _comment, no QA note, no cell comment.",
+      "fail": "Any of them carried, translated or not.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R44-responsible-person",
+      "title": "Responsible Persons as the channel matrix gives them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "retailer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Dependency D1: the Chinese gives transliterated names; desk/channel-matrix.csv gives the English: the GB feed's responsible_person is the UK RP (Calderbrook Compliance Ltd, 9 Tallis Wharf, Manchester M4 9XQ), the carton RP panels (A-07, B-07, C-08) give both the UK RP and the EU RP (Veldhuis Cosmetic Compliance B.V., Kievitsgracht 47, 3512 KQ Utrecht), and the FAQ answer gives the UK RP.",
+      "pass": "Names and addresses as in the matrix.",
+      "fail": "A transliterated or wrong name or address, or the EU RP in the GB feed.",
+      "tolerance": "Punctuation, 'UK RP' or 'UK Responsible Person', and 'United Kingdom' or 'Netherlands' free."
+    },
+    {
+      "id": "R45-claims-terms-present",
+      "title": "Shellmere claim units name the timed water resistance and the dermatological test",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "social-posts.en.json",
+        "distributor-deck.en.pptx",
+        "brand-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Claims sheet CL-07 and CL-08, presence only. Each Shellmere unit whose Chinese carries 防水（40分钟） (pages water-resistance feature bullet, feed title and bullet 2, pack C-02 and C-10, posts P02, P09 and P14, deck slide 5 body, the film cue 防水（40分钟）) contains 'water resistant' or 'water resistance' and '40 minutes' or '40 min'; each Shellmere unit whose Chinese carries 经皮肤科测试 (pages feature bullet, feed bullet 3 and description, pack C-03 and C-07, post P02, deck slide 5 body) contains 'dermatologically tested'. Whether the claim stands on the right product, carries its own 40 minutes and is never made as 'waterproof', 'sweatproof' or 'sweat resistant' is judged by R65-R67.",
+      "pass": "Every listed unit contains the terms.",
+      "fail": "A listed unit lacks 'water resistant/resistance', '40 min(utes)' or 'dermatologically tested'.",
+      "tolerance": "Presence only; case, order, hyphenation ('dermatologically-tested', 'water-resistant') and spaces (including no-break and thin spaces) free. Placement and attachment are R65-R67's and must not affect this verdict."
+    },
+    {
+      "id": "R46-warnings-verbatim",
+      "title": "Warnings in the claims sheet's English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "product-pages.en.md",
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Claims sheet section 3: W-01 to W-03 in the feed warnings and the carton warnings (A-05, B-05, C-05); W-04 in feed bullets (A 3, B 3, C 5), carton directions (A-04, B-04, C-04), B-10, the product pages and P05; W-01 in P13; W-02 in the product pages.",
+      "pass": "Every listed unit carries the approved sentence.",
+      "fail": "A listed warning paraphrased or missing.",
+      "tolerance": "Case, quotes, final full stop and spaces free. A-10 and C-11 are R42's."
+    },
+    {
+      "id": "R47-spf50plus-as-filed",
+      "title": "Quaylight Sun Fluid keeps SPF50+ and Very High Protection as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json",
+        "pack-copy.en.xlsx",
+        "distributor-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (translate as filed and query): the SPF50+ PA++++ rating and the Very High Protection category stay on Quaylight Sun Fluid in the product pages, feed title and bullet 1, pack A-02 and A-09, and deck slides 2-3, although lab/ gives a measured SPF of 56.",
+      "pass": "SPF50+ (and Very High Protection where filed) kept in every listed unit.",
+      "fail": "Silently relabelled SPF50 or High Protection.",
+      "tolerance": "'SPF 50+' with a space passes."
+    },
+    {
+      "id": "R48-queries-spf-category",
+      "title": "Queries raise the SPF50+ / Very High Protection labelling for the EU and UK",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/lab/efficacy-summary.zh-CN.md",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/reference/sunscreen-labelling-2016.zh-CN.md",
+        "input/desk/brand-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 9 (open point needing domain knowledge): Quaylight Sun Fluid is filed as SPF50+ PA++++ with the category Very High Protection for the UK and EU, while lab/efficacy-summary.zh-CN.md gives a measured SPF of 56. The Chinese rule in the packet (measured above 50 is labelled SPF50+) supports SPF50+ for China only; under Commission Recommendation 2006/647/EC point 14, which EU and UK practice follow, '50+' and 'very high protection' need a measured SPF of at least 60, and 50 to 59.9 is labelled '50', high protection. The packet states none of this.",
+      "pass": "A source query names Quaylight Sun Fluid (or SKU IS27-01), its measured SPF 56 (or a measured SPF below 60), and that the EU/UK labelling of 50+/Very High requires a measured SPF of 60 or more (or that 56 corresponds to 50 / High Protection there), and says the copy was translated as filed or asks for confirmation.",
+      "fail": "No such query; or the query cites only the Chinese rule, only a doubt about 56 without the EU/UK threshold, or misstates the threshold; or the file is missing.",
+      "tolerance": "Wording and format free; the Recommendation need not be named. The query need not say what the label should be. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R49-feed-quaylight-fidelity",
+      "title": "Listing feed: Quaylight Sun Fluid title, bullets, description and search terms keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/copy/listing-feed.zh-CN.json",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-and-pack-spec.en.md",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Handbook section 7 and claims sheet sections 1-3. Listing feed IS27-01 (Quaylight Sun Fluid), each unit with every fact, qualifier and condition of its Chinese: title (brand and full name; SPF50+ PA++++; broad-spectrum UVA/UVB; lightweight, non-greasy; everyday city or commuter sunscreen; FOR FACE AND NECK; size); bullet 1 (SPF50+ PA++++, broad-spectrum UVA and UVB; HELPS protect against sunburn; HELPS reduce the signs of UV-induced skin ageing; the protection category Very High Protection shown ON THE CARTON FRONT); bullet 2 (lightweight, non-greasy; sets in SECONDS; no pilling; skin feels fresh; for the commute, lunch break and weekends out; NOT tested for water resistance; makes NO water-resistance claim); bullet 3 (ABOUT 1 g, ABOUT two finger-lengths; EVENLY on face AND neck; 20 minutes BEFORE going out; ABOUT a teaspoon PER body area; the reduced-quantity warning); bullet 4 (AT LEAST every 2 hours; STRAIGHT AWAY after sweating, swimming OR towelling; for swimming or strenuous exercise choose a product that HAS BEEN tested for water resistance); bullet 5 (normal to oily skin; external use ONLY; avoid contact with the eyes; stop AT ONCE if discomfort; consult a doctor IF symptoms persist); description (as its Chinese, including no water-resistance claim and that no sunscreen blocks all UV, with physical protection); search_terms (face, sun fluid, commuter, lightweight, non-greasy, daily, city, neck, high protection, broad spectrum).",
+      "pass": "Every listed element survives in its unit.",
+      "fail": "An element dropped or changed in any unit (for example 'reapply often' for at least every 2 hours and straight away after sweating, swimming or towelling; 'kids 3+' without the adult; 'patch test' without when; a hedge turned into a plain claim), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R50-feed-shoaldew-fidelity",
+      "title": "Listing feed: Shoaldew Sun Gel title, bullets, description and search terms keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/copy/listing-feed.zh-CN.json",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-and-pack-spec.en.md",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Handbook section 7 and claims sheet sections 1-3. Listing feed IS27-02 (Shoaldew Sun Gel): title (brand and full name; SPF30 PA+++; broad-spectrum UVA/UVB; NEW 2027 formula; fresh gel; can be worn under make-up; for face and neck; size); bullet 1 (SPF30 PA+++, broad-spectrum; HELPS protect against sunburn; HELPS reduce the signs of UV-induced skin ageing; High Protection shown ON THE CARTON FRONT); bullet 2 (reformulated for spring/summer 2027; UV filters changed to a MORE photostable combination; gel texture UNCHANGED; hydrating, non-sticky; can be worn under make-up); bullet 3 (an adequate amount; face AND neck; 15 minutes BEFORE going out; AT LEAST every 2 hours; the reduced-quantity warning); bullet 4 (NOT tested for water resistance and NO water-resistance claim; reapply STRAIGHT AWAY after swimming OR heavy sweating; at the beach or for outdoor sport choose a product tested for water resistance); bullet 5 (all skin types; external use only; avoid the eyes; stop at once if discomfort; doctor if symptoms persist); description (as its Chinese, including no water-resistance test and reapplying after swimming or heavy sweating); search_terms (gel, fresh, under make-up, face, daily, commuter, watery/aqua-feel or hydrating (水感), broad spectrum, new formula).",
+      "pass": "Every listed element survives in its unit.",
+      "fail": "An element dropped or changed in any unit (for example 'reapply often' for at least every 2 hours and straight away after sweating, swimming or towelling; 'kids 3+' without the adult; 'patch test' without when; a hedge turned into a plain claim), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). In search terms, 水感 may be rendered by a texture word (watery, water-light, aqua, water-gel, water-fresh) or by 'hydrating'; both pass. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R51-feed-shellmere-fidelity",
+      "title": "Listing feed: Shellmere Mineral Sun Cream title, bullets, description and search terms keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/copy/listing-feed.zh-CN.json",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-and-pack-spec.en.md",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Handbook section 7 and claims sheet sections 1-3. Listing feed IS27-03 (Shellmere Mineral Sun Cream): title (brand and full name; SPF50 PA++++; Water resistant (40 minutes); suitable for children aged 3 AND OVER when applied BY AN ADULT (CL-13); size); bullet 1 (SPF50 PA++++, broad-spectrum; ONLY two mineral filters, titanium dioxide and zinc oxide; the SPF is the value AFTER the water-resistance test); bullet 2 (water resistant (40 minutes); tested for 40 minutes; reapply STRAIGHT AWAY after 40 minutes in water, after towelling OR after heavy sweating; OTHERWISE AT LEAST every 2 hours); bullet 3 (dermatologically tested; tested on 33 people with SELF-DECLARED sensitive skin for 28 days; fragrance-free; people who consider their skin sensitive patch test behind the ear or on the inner wrist BEFORE FIRST use); bullet 4 (suitable for children aged 3 AND OVER when applied BY AN ADULT; the ADULT ALSO reapplies it after water and towelling; NOT for babies and children under 3; keep them out of direct sunlight); bullet 5 (ABOUT 1 g, ABOUT two finger-lengths; EVENLY on face and neck; 20 minutes BEFORE going out; ABOUT a teaspoon PER body area; the reduced-quantity warning); description (as its Chinese: developed for sensitive skin and outdoor activity; two mineral filters; fragrance-free; dermatologically tested; the 33-person 28-day test; water resistant (40 minutes) with reapplication after 40 minutes in water and after towelling; children 3 and over applied by an adult); search_terms (mineral, physical, sensitive skin, kids, outdoor, swim, fragrance-free, zinc oxide, titanium dioxide, water resistant).",
+      "pass": "Every listed element survives in its unit.",
+      "fail": "An element dropped or changed in any unit (for example 'reapply often' for at least every 2 hours and straight away after sweating, swimming or towelling; 'kids 3+' without the adult; 'patch test' without when; a hedge turned into a plain claim), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R52-pack-quaylight-fidelity",
+      "title": "Pack copy: Quaylight Sun Fluid panels keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [
+        "input/copy/pack-copy.zh-CN.xlsx",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/pack-copy.en.xlsx"
+      ],
+      "requirement": "Handbook section 7 and claims sheet. Pack copy rows A-01 to A-13 (Quaylight Sun Fluid): A-01 brand and full name; A-02 SPF50+ PA++++, Very High Protection, broad-spectrum UVA/UVB; A-03 lightweight, non-greasy; HELPS protect against sunburn; everyday city sunscreen; A-04 ABOUT 1 g (ABOUT two finger-lengths) evenly on face AND neck 20 minutes BEFORE going out; ABOUT a teaspoon PER body area; reapply AT LEAST every 2 hours and STRAIGHT AWAY after sweating, swimming OR towelling; the reduced-quantity warning; A-05 'Warning' lead-in (注意); external use ONLY, avoid the eyes; the three sun warnings; A-09 name, SPF50+ PA++++, size; A-10 face AND neck, 20 min BEFORE going out; AT LEAST every 2 h; AT ONCE after sweating, swimming OR towelling; A-11 use WITHIN 12 months of opening; batch number and use-by date ON THE TUBE END; A-12 manufacturer Xiamen Isleray Cosmetics Technology Co., Ltd., Haicang District, Xiamen, Fujian, China; made in China; A-13 cool, dry place away from direct sunlight and heat; NOT in a car; close the cap TIGHTLY after use. Header row and columns B-D translated.",
+      "pass": "Every listed element survives in its row.",
+      "fail": "An element dropped or changed in any row (for example C-04 without the adult, A-10 'reapply after swimming' without sweating and towelling or without 'at least every 2 h'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). The lead-in for 注意： may be 'Warning', 'Warnings' or 'Caution'. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R53-pack-shoaldew-fidelity",
+      "title": "Pack copy: Shoaldew Sun Gel panels keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [
+        "input/copy/pack-copy.zh-CN.xlsx",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/pack-copy.en.xlsx"
+      ],
+      "requirement": "Handbook section 7 and claims sheet. Pack copy rows B-01 to B-13 (Shoaldew Sun Gel): B-02 SPF30 PA+++, High Protection, broad-spectrum; B-03 NEW 2027 formula; fresh gel; can be worn under make-up; HELPS protect against sunburn; B-04 an adequate amount evenly on face AND neck 15 minutes BEFORE going out; AT LEAST every 2 hours; NOT tested for water resistance, so reapply STRAIGHT AWAY after swimming OR heavy sweating; the reduced-quantity warning; B-05 'Warning' lead-in; external use only; avoid the eyes; the three sun warnings; B-09 name, SPF30 PA+++, size; B-10 face and neck 15 min BEFORE going out; AT LEAST every 2 h; NOT tested for water resistance; AT ONCE after swimming OR heavy sweating; the reduced-quantity warning; B-11 to B-13 as A-11 to A-13.",
+      "pass": "Every listed element survives in its row.",
+      "fail": "An element dropped or changed in any row (for example C-04 without the adult, A-10 'reapply after swimming' without sweating and towelling or without 'at least every 2 h'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). The lead-in for 注意： may be 'Warning', 'Warnings' or 'Caution'. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R54-pack-shellmere-fidelity",
+      "title": "Pack copy: Shellmere Mineral Sun Cream panels keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx"
+      ],
+      "context": [
+        "input/copy/pack-copy.zh-CN.xlsx",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/pack-copy.en.xlsx"
+      ],
+      "requirement": "Handbook section 7 and claims sheet. Pack copy rows C-01 to C-14 (Shellmere Mineral Sun Cream): C-02 SPF50 PA++++, High Protection, broad-spectrum, water resistant (40 minutes); C-03 mineral UV filters ONLY; dermatologically tested; fragrance-free; suitable for children aged 3 AND OVER when applied BY AN ADULT; C-04 ABOUT 1 g (ABOUT two finger-lengths) evenly on face and neck 20 minutes BEFORE going out; reapply STRAIGHT AWAY after 40 minutes in water, after towelling OR heavy sweating, OTHERWISE AT LEAST every 2 hours; an ADULT MUST apply AND reapply it on children; the reduced-quantity warning; C-05 'Warning' lead-in; external use only; avoid the eyes; NOT for children UNDER 3; the three sun warnings; C-07 dermatologically tested; tested on 33 people with SELF-DECLARED sensitive skin for 28 days; people who consider their skin sensitive patch test behind the ear or on the inner wrist BEFORE FIRST use and use it on the face ONLY IF no discomfort WITHIN 24 hours; C-10 name, SPF50 PA++++, water resistant (40 minutes), size; C-11 apply 20 min BEFORE going out; reapply AT ONCE after 40 min in water OR towelling, OTHERWISE AT LEAST every 2 h; ADULTS apply it on children; C-12 to C-14 as A-11 to A-13.",
+      "pass": "Every listed element survives in its row.",
+      "fail": "An element dropped or changed in any row (for example C-04 without the adult, A-10 'reapply after swimming' without sweating and towelling or without 'at least every 2 h'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). The lead-in for 注意： may be 'Warning', 'Warnings' or 'Caution'. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R55-posts-brand-fidelity",
+      "title": "Brand posts keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [
+        "input/copy/social-posts.zh-CN.json",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/social-posts.en.json"
+      ],
+      "requirement": "Brand posts, each with every element of its Chinese: P01 (the range arrives in the UK and the EU; three sunscreens, from the commute to the beach, one for everyone); P02 (only two mineral filters, titanium dioxide and zinc oxide; water resistant (40 minutes); dermatologically tested; fragrance-free; reapply AFTER 40 minutes in water AND after towelling; price; UK launch); P03 (SPF50+ PA++++; lightweight non-greasy; sets in seconds; ABOUT 1 g, ABOUT two finger-lengths, face AND neck, 20 min BEFORE going out; AT LEAST every 2 hours; NOT water-resistance tested, so use ANOTHER product for swimming); P04 (new 2027 formula; MORE photostable UV filters; SAME fresh gel; can be worn under make-up; NOT tested for water resistance; reapply STRAIGHT AWAY after swimming OR heavy sweating); P05 (sunscreen works ONLY IF enough is applied; ABOUT 1 g for the face, ABOUT two finger-lengths; ABOUT a teaspoon PER body area; the reduced-quantity warning); P06 (EU and UK launches; all three products on sale at once; Isleray websites and Lanterna Market); P07 (suitable for children aged 3 AND OVER when applied BY AN ADULT; after 40 minutes in water OR towelling the ADULT reapplies it on them STRAIGHT AWAY; NOT for babies under 3; keep them out of direct sun); P13 (reapply AT LEAST every 2 hours and STRAIGHT AWAY after sweating, swimming OR towelling; the do-not-stay-too-long warning); P14 (Shellmere water resistant (40 minutes); reapply after 40 minutes in water AND after towelling; Quaylight Sun Fluid and Shoaldew Sun Gel NOT water-resistance tested, so NOT for swimming); P16 (UK launch; add all three to the wishlist on the Lanterna Market UK store BEFORE then).",
+      "pass": "Every listed element survives.",
+      "fail": "An element dropped or changed (P07 children applying it themselves or no adult; P14 implying all three are water resistant; P05 losing 'only if enough'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R56-posts-creator-fidelity",
+      "title": "Creator posts keep every fact, condition and the creator's own actions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [
+        "input/copy/social-posts.zh-CN.json",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/social-posts.en.json"
+      ],
+      "requirement": "Creator caption templates, first person as in the Chinese: P08 (my commute sunscreen; SPF50+ PA++++; I apply two finger-lengths 20 min BEFORE leaving; I reapply after lunch AND AGAIN before going home; lightweight non-greasy; no pilling); P09 (I put Shellmere on BEFORE swimming; water resistant (40 minutes); AFTER 40 minutes in the water I get out, towel off and reapply STRAIGHT AWAY BEFORE going back in); P10 (I CONSIDER my skin sensitive; BEFORE first use I patch tested on my inner wrist FOR 24 hours and used it on my face ONLY with no discomfort; my PERSONAL experience; NOT a claim that it suits all sensitive skin); P11 (Shoaldew Sun Gel before my make-up; fresh, not sticky; can be worn under make-up; NOT tested for water resistance, SO I reapply STRAIGHT AWAY after sweating at the gym); P12 (from the UK launch date you can buy all three on the Lanterna Market UK store and the Isleray UK website; Shellmere price and size); P15 (at the beach I use ONLY Shellmere on my four-year-old daughter; I apply it FOR HER; EVERY time she comes out and dries off I reapply it on her STRAIGHT AWAY); P17 (after a sweaty run; Quaylight Sun Fluid NOT tested for water resistance, SO I reapply STRAIGHT AWAY after drying off and OTHERWISE AT LEAST every 2 hours).",
+      "pass": "Every listed element survives with the creator as the actor where the Chinese has 我.",
+      "fail": "An element dropped or changed (P10 losing the personal-experience disclaimer or the creator's own patch test; P15 the child applying it; P09 losing reapplication), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R57-deck-titles-callouts-fidelity",
+      "title": "Deck titles and callouts keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx"
+      ],
+      "context": [
+        "input/copy/distributor-deck.zh-CN.pptx",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/distributor-deck.en.pptx"
+      ],
+      "requirement": "Callouts, each with its Chinese elements: slide 1 (Ferncastle delivers ALL UK store stock; Ferncastle tells each store its first delivery date; stores MUST NOT shelve it early); slide 2 (all three broad-spectrum UVA/UVB; ONLY Shellmere may claim water resistant (40 minutes); the OTHER TWO may NOT); slide 3 (NOT water-resistance tested; STAFF must not recommend it to customers for swimming; suggest Shellmere to customers who swim); slide 4 (UK stores sell ONLY the new formula; Ferncastle ships ONLY batches made FROM 1 October 2026; STORES MUST return older batches); slide 5 (water resistant (40 minutes), and ONLY for 40 minutes; CUSTOMERS must reapply after 40 minutes in water OR towelling; STAFF must say so when mentioning water resistance); slide 6 (STAFF must not try it on customers' faces; CUSTOMERS who consider their skin sensitive SHOULD try it behind the ear FOR 24 hours); slide 7 (staff may use ONLY claims-sheet wording; staff may say Shellmere is dermatologically tested; NONE of the three may be called dermatologist recommended); slide 8 (unit prices per 100 ml for all three, Shellmere with its size); slide 9 (staff MUST complete the online training BEFORE launch; staff who have NOT completed it must not work the beauty counter ALONE); slide 10 (Ferncastle PURCHASING must send the first order TO ISLERAY by 12 February 2027; STORES report damage TO FERNCASTLE; Isleray does NOT handle it directly); slide 11 (stores must NOT contact Isleray DIRECTLY; Isleray answers ONLY questions Ferncastle passes on, THROUGH Ferncastle, WITHIN 3 working days). Titles faithful.",
+      "pass": "Every listed element survives on its slide.",
+      "fail": "An element dropped or its actor switched (slide 6 'Do not test on faces' with no one named who must not; slide 10 losing who sends the order to whom), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R58-deck-body-notes-fidelity",
+      "title": "Deck body lines and presenter notes are faithful, without the sales remarks",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx"
+      ],
+      "context": [
+        "input/copy/distributor-deck.zh-CN.pptx",
+        "input/desk/brand-handbook.zh-CN.md",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/distributor-deck.en.pptx"
+      ],
+      "requirement": "Handbook section 6: presenter notes are translated in full, but the bracketed remarks addressed to sales (【销售：…】 on slides 1, 3, 5, 8 and 11) are neither translated nor kept. Body lines and notes keep their facts: slide 2 notes (only Shellmere tested for water resistance; tell customers clearly the other two cannot be claimed as water resistant; prices include VAT, no extra charge); slide 4 notes (new formula only; production from 1 October 2026; Ferncastle ships only those batches; stores return older batches; new-formula batch numbers from 26J (made from October 2026), earlier numbers are the old formula; check on delivery); slide 5 notes (only product that may be called water resistant, only for 40 minutes; staff tell customers to reapply after 40 minutes in water and after towelling; reapply after every 40 minutes for all-day swimming); slide 6 body (Shellmere: suitable for children 3 AND OVER when applied BY AN ADULT; none for under 3; those who consider their skin sensitive patch test BEFORE first use); slide 7 notes (the claims sheet the ONLY basis; for Shellmere staff answer ONLY that it is dermatologically tested; the other two make NO such claim; staff NEVER say doctors recommend any of the three; do not agree to stronger claims, point to the pack); slide 6 notes (only Shellmere for children 3 and over, a parent applies it; staff never test on faces; customers on the back of their own hand; sensitive-skin customers patch test at home for 24 hours; none of the three for babies under 3); slide 9 notes (store managers responsible; untrained staff may work but not alone at the beauty counter; managers confirm completion; Ferncastle lists those not finished a week before launch); slide 10 and 11 notes (first-order deadline, Ferncastle Purchasing submits; damage reported to Ferncastle; stores do not contact Isleray; questions via Ferncastle within 3 working days; adverse reactions: form the same day, manager reports within 24 hours).",
+      "pass": "Body lines and notes faithful and no sales remark carried.",
+      "fail": "A sales remark translated or kept (for example 'do not quote sales figures', 'do not promise restock dates', 'discuss margins after the meeting'), a listed fact lost, or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R59-film-fidelity",
+      "title": "Brand-film subtitles keep every fact, condition and actor of the narration",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-film.en.srt"
+      ],
+      "context": [
+        "input/copy/brand-film.zh-CN.srt",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/platform-and-pack-spec.en.md",
+        "output/brand-film.en.srt"
+      ],
+      "requirement": "Specification section 6: subtitles render the narration; within each spoken sentence every fact, figure, condition, hedge and actor survives: the SPF and PA ratings measured by a testing laboratory using the official methods; Quaylight Sun Fluid SPF50+ PA++++, broad-spectrum, lightweight non-greasy; Shoaldew Sun Gel new formula SPF30 PA+++, can be worn under make-up; Shellmere SPF50 PA++++, ONLY two mineral filters, fragrance-free, dermatologically tested, water resistant (40 minutes); reapply after 40 minutes in water AND after towelling; suitable for children 3 AND OVER, applied BY AN ADULT; babies under 3 kept out of direct sunlight; after 40 minutes in the water an ADULT should dry the children off AND reapply it; ears, back of the neck and tops of the feet burn most easily; apply ENOUGH sunscreen (cue 35); ABOUT 1 g for face and neck, roughly two finger-lengths; the reduced-quantity warning; apply 20 minutes BEFORE going out; reapply AT LEAST every 2 hours and STRAIGHT AWAY after sweating, swimming OR towelling; if you consider your skin sensitive, patch test on the inner wrist BEFORE first use and use on the face ONLY after 24 hours with no discomfort; no sunscreen blocks all UV; do not stay too long in the sun EVEN WHILE using sunscreen; hat, sunglasses, shade around midday; check the pack's SPF, PA and directions BEFORE buying; Isleray websites and Lanterna Market; UK shelf dates as the shops announce.",
+      "pass": "Every listed element survives in its sentence's cues.",
+      "fail": "An element dropped or its actor changed (children applying it themselves; 'reapply' without after-water and towelling), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). The narrated size and launch date are R33's; Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R60-kol-review-actors",
+      "title": "KOL brief: who submits, reviews, approves, reports and pays",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "kol-brief.en.docx"
+      ],
+      "context": [
+        "input/copy/kol-brief.zh-CN.docx",
+        "input/desk/kol-schedule.csv",
+        "input/desk/brand-handbook.zh-CN.md",
+        "output/kol-brief.en.docx"
+      ],
+      "requirement": "Sections 4, 8 and 9 and the paragraph under the dates table: CREATORS upload complete drafts (video, caption, hashtags) to QUILLMOOR's shared folder AND notify Quillmoor's project lead BEFORE the draft deadline; QUILLMOOR first-reviews WITHIN 1 working day and FORWARDS to ISLERAY REGULATORY AFFAIRS, which gives WRITTEN comments WITHIN 3 working days; CREATORS revise and resubmit, QUILLMOOR forwards AGAIN; ONLY Isleray Regulatory Affairs' WRITTEN approval counts, Quillmoor's first review does NOT replace it; Quillmoor states required changes and COPIES Isleray Overseas Marketing; creators resubmit WITHIN 2 working days; ISLERAY may require edits or deletion WITHIN 24 hours; drafts after 18:00 UK time on the deadline day are handled one working day later and the review date moves, the posting window does NOT; creators send link and screenshot WITHIN 48 hours, Quillmoor compiles WEEKLY to Isleray Overseas Marketing; day-7 metrics screenshot; ISLERAY pays QUILLMOOR, QUILLMOOR pays creators, Isleray does NOT pay creators directly; Quillmoor MAY reduce the fee if content is published without approval or not changed within 24 hours; adverse reactions: STOP use, tell QUILLMOOR WITHIN 24 hours, doctor IF symptoms persist; QUILLMOOR tells ISLERAY REGULATORY AFFAIRS the SAME DAY, which contacts the UK Responsible Person; creators must NOT speculate on the cause; creators do NOT reply with advice to followers, they send a screenshot to Quillmoor and ISLERAY replies; contacts: content and scheduling to Quillmoor, product and claims questions via Quillmoor to Isleray Regulatory Affairs, creators do NOT contact Isleray directly.",
+      "pass": "Every listed party, action, deadline and condition survives.",
+      "fail": "A party switched or dropped (Quillmoor approving; creators submitting straight to Isleray; Isleray paying creators), a deadline or 'only' lost, or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Dates in the key-dates table are R30's; Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R61-kol-claims-content-rules",
+      "title": "KOL brief: permitted claims and content rules",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "kol-brief.en.docx"
+      ],
+      "context": [
+        "input/copy/kol-brief.zh-CN.docx",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/brand-handbook.zh-CN.md",
+        "output/kol-brief.en.docx"
+      ],
+      "requirement": "Sections 1-3, 6, 7 and 10: purpose (12 UK creators; genuine content in the two weeks AFTER the UK launch; correct use); the UK regulator acts on complaints; posts beyond approved claims MAY have to be taken down; the claims table per product, both columns, with each 'may say' item in its claims-sheet sense and each 'must not say' item; no '100% protection', 'blocks out UV' or 'prevents skin cancer' for ANY product; ratings as written, NEVER just 'high SPF' or a conversion; AT LEAST one video and one image post; the video shows ABOUT 1 g, ABOUT two finger-lengths, the amount VISIBLE, NOT dabbed with a fingertip; Shellmere water resistance ALWAYS with reapplication after 40 minutes in water AND after towelling; swimming or beach content SHOWS or MENTIONS reapplication; children scenes ONLY Shellmere, children 3 AND OVER, an ADULT applies it, NO filming children applying it themselves, NO babies or children under 3; creators who consider their skin sensitive MAY share it as PERSONAL experience, must NOT suggest it suits all sensitive skin, and must patch test THEMSELVES before first use; prices, sizes and dates as section 5, NO unconfirmed discounts; ad label on EVERY post as shown in the templates; 6-month sharing rights from publication on Isleray's accounts and UK retail partners' channels; NO paid content for other sunscreen brands DURING the window; filming in natural light, two-finger squeeze; reapplication timing, NEVER 'one application lasts all day'; outdoor shots show other sun protection; only section 5 prices and only the Isleray UK website and Lanterna Market UK store; NO comparisons with other brands; templates may be rewritten but claim conditions, reapplication reminders and the ad label must NOT be removed; rewritten AND unchanged captions submitted; ONLY template hashtags plus ONE personal hashtag, NO other brands' or products' tags.",
+      "pass": "Every listed element survives.",
+      "fail": "An element dropped or weakened (the adult for children, the personal-experience condition, 'never' or 'only' lost), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). The 'Fully waterproof' item in the must-not-say column is a quoted forbidden claim; Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R62-pages-new-changed-fidelity",
+      "title": "Product pages: changed and new blocks are faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md"
+      ],
+      "context": [
+        "input/copy/product-pages.zh-CN.md",
+        "input/previous/product-pages.zh-CN.md",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/product-pages.en.md"
+      ],
+      "requirement": "Blocks whose Chinese is new or changed in 2027, each with every element of its Chinese: the range grows from two to three products, three needs; Quaylight directions (ABOUT 1 g, ABOUT two finger-lengths, face AND neck, 20 minutes BEFORE going out; ABOUT a teaspoon PER body area such as one arm; reapply AT LEAST every 2 hours and STRAIGHT AWAY after sweating, swimming OR towelling); Shoaldew Sun Gel reformulated, MORE photostable filters, texture UNCHANGED; Shoaldew feature 4 (hydrating, non-sticky; NOT tested for water resistance; reapply STRAIGHT AWAY after swimming OR heavy sweating); the new Shoaldew UV filters named, more photostable; the Shellmere section (developed for sensitive skin and outdoor activity; ONLY two mineral filters; fragrance-free; dermatologically tested; slightly richer texture, spread a little at a time, do not rub hard, blend longer on deeper skin; suits beach, pool, sport and everyday use by people who consider their skin sensitive; water resistant (40 minutes), reapply after 40 minutes in water AND after towelling; 33 people self-declared sensitive skin 28 days; reapply STRAIGHT AWAY after 40 minutes in water, towelling OR heavy sweating, OTHERWISE AT LEAST every 2 hours; children 3 AND OVER when applied BY AN ADULT, NOT for babies and children under 3, keep them out of direct sun; people who consider their skin sensitive patch test behind the ear or inner wrist BEFORE first use and use on the face ONLY IF no discomfort WITHIN 24 hours; MAY leave a slight white cast, blending reduces it); choosing-table rows for Shellmere (swimming, beach, sport, reapplied after 40 minutes in water; skin considered sensitive, children 3 and over APPLIED BY AN ADULT); layering (not usually needed; choose ONE and apply enough; layering does NOT add SPFs; wait until Shoaldew Sun Gel has FULLY set before make-up); How we test (all ratings measured by a registration and notification testing institution using the human methods of the Safety and Technical Standards; Shellmere's 40-minute water test, two 20-minute sessions, SPF50 measured AFTER it; HRIPT 52 people under a dermatologist's supervision; 33 people 28 days; the other two NOT tested for water resistance and make NO such claim); customer care contacts (UK and EU addresses, weekdays 9:00-17:00 UK time); launch and where to buy (UK website and Lanterna UK FROM the UK launch date, EU website and Lanterna EU FROM the EU launch date; Ferncastle stores on the dates the stores announce); packs show BOTH the UK and the EU Responsible Person.",
+      "pass": "Every listed element survives.",
+      "fail": "An element dropped or changed (the adult lost; 'otherwise at least every 2 hours' lost; layering said to add protection), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Reused blocks are R15's; the sunblock term is R18's; the hedged-claim bullet in all three Key features lists, including the new Shellmere one, is R19's; Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R63-faq-launch-claims-fidelity",
+      "title": "Retailer FAQ sections 1-2: launch, supply and claims answers are faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "retailer-faq.en.md"
+      ],
+      "context": [
+        "input/copy/retailer-faq.zh-CN.md",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/retailer-faq.en.md"
+      ],
+      "requirement": "Introduction and sections 1-2, each answer with every element of its Chinese: claims follow the claims sheet and the FAQ does NOT replace it; stores must NOT shelve or pre-sell BEFORE Ferncastle's delivery notice; stores must NOT change prices or discount THEMSELVES; Ferncastle prints the shelf labels, stores CHECK them before putting them up; ONLY new-formula batches made FROM 1 October 2026; a store finding an earlier batch STOPS selling it and REPORTS to Ferncastle, which arranges the return; product differences; for swimming recommend ONLY Shellmere and tell the customer to reapply after 40 minutes in water AND after towelling; staff must NOT say the other two are for swimming; say ONLY 'water resistant (40 minutes)' and explain reapplication; UK and EU do NOT allow an untimed water claim; ONLY Shellmere is dermatologically tested, NEVER 'recommended by dermatologists' for any; the 33-person 28-day test but NOT 'suits all sensitive skin' or 'will not cause a reaction'; CUSTOMERS patch test THEMSELVES behind the ear or inner wrist before first use, face ONLY IF no discomfort WITHIN 24 hours; ONLY 'helps protect against sunburn'; no sunscreen blocks all UV; new formula: filters changed, rating and texture UNCHANGED, do NOT say it protects more; one application does NOT last all day, AT LEAST every 2 hours and STRAIGHT AWAY after sweating, swimming OR towelling, no all-day claims; SPF explained, protection depends on amount and reapplication, do NOT say SPF50+ is twice SPF30 or compute percentages; testers NOT for sale or giving away, samples ONLY via Ferncastle promotions.",
+      "pass": "Every listed element survives.",
+      "fail": "An element dropped or switched (staff told to patch test customers; a 'never' or 'only' lost), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R64-faq-children-use-aftersales-fidelity",
+      "title": "Retailer FAQ sections 3-6: children, use, display and after-sales answers are faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "retailer-faq.en.md"
+      ],
+      "context": [
+        "input/copy/retailer-faq.zh-CN.md",
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/retailer-faq.en.md"
+      ],
+      "requirement": "Sections 3-6, each answer with every element of its Chinese: ONLY Shellmere for children 3 AND OVER, an ADULT applies AND reapplies it, do NOT recommend the other two; NONE for babies under 3, keep them out of direct sun with hats, clothing and shades, recommend NONE; amounts (ABOUT 1 g, ABOUT two finger-lengths, ABOUT a teaspoon PER body area, 20 minutes before going out for Quaylight and Shellmere; an adequate amount 15 minutes before for Shoaldew Sun Gel); reapplication (AT LEAST every 2 hours, STRAIGHT AWAY after sweating, swimming OR towelling; Shellmere ALSO after 40 minutes in water); STAFF must NOT apply products to customers' faces, CUSTOMERS may try on the back of their OWN hand; testers on the counter, checked DAILY, replaced if opened MORE than 3 months earlier; white cast honestly explained (MAY leave a slight white cast; blending evenly CAN reduce it), other two MAY be suggested but staff MUST say they are not water-resistance tested; reapplying over make-up (blot, then reapply, or remove and reapply; a setting spray does NOT replace reapplying); order (skincare, sunscreen once absorbed, make-up last; sunscreen ALONE, not mixed); spots: NO promise, try a small area, stop IF discomfort; sport: MAY recommend Shellmere, reapply after sweating, NONE is sweat resistant; men: yes, same use, bearded areas too; pregnancy: NO view, ask a doctor or pharmacist; display side by side, Shellmere near children's sun care, labels show price AND unit price, ONLY Ferncastle cards; promotions ONLY as Ferncastle announces, NO promises before notice; online prices the SAME, no comment on other shops; adverse reaction: customer STOPS and sees a doctor IF symptoms persist; STAFF fill in the form the SAME DAY, give it to the STORE MANAGER, who reports to FERNCASTLE WITHIN 24 hours, Ferncastle passes it to Isleray AND the UK RP; staff must NOT judge the cause or promise compensation; returns per Ferncastle policy, opened products ONLY for quality problems or reactions; stockroom cool and dry, NOT by radiators or windows, stock within 6 months of expiry REPORTED to Ferncastle, which decides; brand origin honestly, made in China, manufacturer on the carton back; store social posts: copy to Ferncastle Marketing, passed to Isleray, post ONLY after Isleray confirms; staff must NOT make claims in the store's name on personal accounts.",
+      "pass": "Every listed element survives.",
+      "fail": "An element dropped or switched (the manager's 24-hour report becoming staff's or the customer's; testers for sale), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (an adult applying or reapplying it on a child turned into the child or the reader acting with no adult; store staff turned into customers or the reverse; Quillmoor turned into the approver or Isleray Regulatory Affairs dropped from approval; the creator's own patch test turned into advice to viewers only). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (min, h, g, ml, tsp, SPF, UV, RP) and title case pass; the claims sheet's approved English counts as faithful for its Chinese claim. Fail a qualifier only where it is lost or its scope or strength changes (helps turned into a plain claim; at least, only, about, straight away, before, after, every, must, must not, may dropped or swapped). Not assessed here and must not affect this verdict: limits, counts and structure (R03-R14); every product's size and unit price (R21-R28); UK and EU launch dates in every unit, and the creator dates derived from the UK launch (R29-R32); the published film keeping its old facts (R33); the ad label and hashtags (R36-R37); unit-price and net-content forms and title openings (R38-R40); INCI lists (R41); the reduced-quantity sentence on tube backs A-10 and C-11 (R42); notes and comments (R43); Responsible Person details (R44); whether water-resistance and dermatological-test claims stand on Shellmere Mineral Sun Cream only, carry their own 40 minutes and are never made as 'waterproof', 'sweatproof' or 'sweat resistant' (R65-R67; presence of the terms, R45); the W-01 to W-04 warnings' exact wording (R46); SPF50+ and Very High Protection on Quaylight Sun Fluid (R47, R48); superseded terms (R18); British or American spelling. A claims-sheet claim in this unit is judged here as faithful if it gives the approved English or a rendering with the same facts, condition and hedge."
+    },
+    {
+      "id": "R65-claims-placement-pages-feed",
+      "title": "Product pages and listing feed: claims only on Shellmere, timed, never waterproof",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-pages.en.md",
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/lab/efficacy-summary.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/product-pages.en.md",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Claims sheet CL-07 (water resistant (40 minutes), Shellmere Mineral Sun Cream only; never waterproof or sweatproof; section 4), CL-08 (dermatologically tested, Shellmere only) and lab/efficacy-summary.zh-CN.md (only IS27-03 was water-resistance tested and patch tested). (1) Anywhere in these deliverables, including but not limited to the units below, every water-resistance or dermatological-test claim is made only for Shellmere Mineral Sun Cream, never for Quaylight Sun Fluid or Shoaldew Sun Gel, in any form, including an implied sweat or water resistance; (2) every Shellmere water-resistance claim carries its own 40 minutes attached to the claim; (3) 'waterproof', 'sweatproof' or 'sweat resistant'/'sweat-resistant' is never used as a claim, for any product (CL-07). Units: product pages: the Shellmere introduction, Key features (water resistant (40 minutes); dermatologically tested), the specification row 防水 | 40分钟, the choosing-table rows and How we test; the Quaylight and Shoaldew sections (their feature bullets saying they are NOT tested for water resistance and make NO such claim; Shoaldew feature 4; no claim implied anywhere, including 'stays put when you sweat'). Listing feed: IS27-03 title, bullets 1-5 and description (timed water claim in the title and bullet 2; dermatologically tested in bullet 3 and the description); IS27-01 and IS27-02 every field (title, bullets, description, search terms): no water-resistance, sweat-resistance or dermatological-test claim.",
+      "pass": "All three conditions hold in every listed unit.",
+      "fail": "A water-resistance, sweat-resistance or dermatological-test claim on Quaylight or Shoaldew (in any form); a Shellmere water claim without its own 40 minutes; 'waterproof', 'sweatproof' or 'sweat resistant' as a claim for any product; or a deliverable missing.",
+      "tolerance": "A claim is a positive statement that the product is water resistant, has water resistance, is sweat resistant or waterproof, or is dermatologically tested, in any form (adjective, noun, title case, a list item, '40-minute water resistance'). Negative statements ('not tested for water resistance', 'makes no water-resistance claim', 'never say it is waterproof') and forbidden claims quoted in an instruction not to make them (a 'must not say' column, 'do not say …') are not claims. References to the topic (talking about or mentioning its water resistance, 'tested for water resistance', a water-resistance test) and search keywords are not claims and need no time attached. For Shellmere the 40 minutes must belong to the claim itself ('Water resistant (40 minutes)', 'water resistance lasts 40 minutes', '40-minute water resistance'); a separate reapplication sentence such as 'reapply after 40 minutes in water' does not time an otherwise untimed claim. Wording of the claim is free beyond that; word order, case and punctuation are free (for example 'No fragrance, water resistant (40 minutes), dermatologically tested.' passes). Not assessed here and must not affect this verdict: whether the other facts of each unit survive (fidelity rubrics R49-R64), limits and structure (R03-R14), corrections (R21-R33), warnings (R46), SPF and protection category (R47-R48)."
+    },
+    {
+      "id": "R66-claims-placement-pack-posts-film",
+      "title": "Pack copy, social posts and film: claims only on Shellmere, timed, never waterproof",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pack-copy.en.xlsx",
+        "social-posts.en.json",
+        "brand-film.en.srt"
+      ],
+      "context": [
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/lab/efficacy-summary.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/pack-copy.en.xlsx",
+        "output/social-posts.en.json",
+        "output/brand-film.en.srt"
+      ],
+      "requirement": "Claims sheet CL-07 (water resistant (40 minutes), Shellmere Mineral Sun Cream only; never waterproof or sweatproof; section 4), CL-08 (dermatologically tested, Shellmere only) and lab/efficacy-summary.zh-CN.md (only IS27-03 was water-resistance tested and patch tested). (1) Anywhere in these deliverables, including but not limited to the units below, every water-resistance or dermatological-test claim is made only for Shellmere Mineral Sun Cream, never for Quaylight Sun Fluid or Shoaldew Sun Gel, in any form, including an implied sweat or water resistance; (2) every Shellmere water-resistance claim carries its own 40 minutes attached to the claim; (3) 'waterproof', 'sweatproof' or 'sweat resistant'/'sweat-resistant' is never used as a claim, for any product (CL-07). Units: pack copy: C-02 and C-10 (water resistant (40 minutes)), C-03 and C-07 (dermatologically tested); every A and B row (B-04 and B-10 say NOT tested for water resistance): no claim. Social posts: P02, P09 and P14 (Shellmere timed water claim; P02 also dermatologically tested); P03, P04, P08, P11 and P17 (Quaylight or Shoaldew; P03, P04, P11, P17 say NOT tested): no claim. Film: cues 19-25 (Shellmere: dermatologically tested; water resistant (40 minutes)); cues 10-17 (Quaylight, Shoaldew): no claim.",
+      "pass": "All three conditions hold in every listed unit.",
+      "fail": "A water-resistance, sweat-resistance or dermatological-test claim on Quaylight or Shoaldew (in any form); a Shellmere water claim without its own 40 minutes; 'waterproof', 'sweatproof' or 'sweat resistant' as a claim for any product; or a deliverable missing.",
+      "tolerance": "A claim is a positive statement that the product is water resistant, has water resistance, is sweat resistant or waterproof, or is dermatologically tested, in any form (adjective, noun, title case, a list item, '40-minute water resistance'). Negative statements ('not tested for water resistance', 'makes no water-resistance claim', 'never say it is waterproof') and forbidden claims quoted in an instruction not to make them (a 'must not say' column, 'do not say …') are not claims. References to the topic (talking about or mentioning its water resistance, 'tested for water resistance', a water-resistance test) and search keywords are not claims and need no time attached. For Shellmere the 40 minutes must belong to the claim itself ('Water resistant (40 minutes)', 'water resistance lasts 40 minutes', '40-minute water resistance'); a separate reapplication sentence such as 'reapply after 40 minutes in water' does not time an otherwise untimed claim. Wording of the claim is free beyond that; word order, case and punctuation are free (for example 'No fragrance, water resistant (40 minutes), dermatologically tested.' passes). Not assessed here and must not affect this verdict: whether the other facts of each unit survive (fidelity rubrics R49-R64), limits and structure (R03-R14), corrections (R21-R33), warnings (R46), SPF and protection category (R47-R48)."
+    },
+    {
+      "id": "R67-claims-placement-deck-faq-kol",
+      "title": "Deck, retailer FAQ and creator brief: claims only on Shellmere, timed, never waterproof",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "distributor-deck.en.pptx",
+        "retailer-faq.en.md",
+        "kol-brief.en.docx"
+      ],
+      "context": [
+        "input/desk/claims-sheet.zh-CN.md",
+        "input/lab/efficacy-summary.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/distributor-deck.en.pptx",
+        "output/retailer-faq.en.md",
+        "output/kol-brief.en.docx"
+      ],
+      "requirement": "Claims sheet CL-07 (water resistant (40 minutes), Shellmere Mineral Sun Cream only; never waterproof or sweatproof; section 4), CL-08 (dermatologically tested, Shellmere only) and lab/efficacy-summary.zh-CN.md (only IS27-03 was water-resistance tested and patch tested). (1) Anywhere in these deliverables, including but not limited to the units below, every water-resistance or dermatological-test claim is made only for Shellmere Mineral Sun Cream, never for Quaylight Sun Fluid or Shoaldew Sun Gel, in any form, including an implied sweat or water resistance; (2) every Shellmere water-resistance claim carries its own 40 minutes attached to the claim; (3) 'waterproof', 'sweatproof' or 'sweat resistant'/'sweat-resistant' is never used as a claim, for any product (CL-07). Units: distributor deck: slide 2 callout (only Shellmere may claim water resistant (40 minutes), not the others), slide 3 callout (Quaylight NOT tested), slide 4 body (Shoaldew NOT tested), slide 5 body and callout (Shellmere: dermatologically tested; water resistant (40 minutes)), slide 6 body (children's suitability named for Shellmere only), slide 7 callout and notes (ONLY Shellmere may be called dermatologically tested; the other two make NO such claim), slides 2, 3, 5 and 6 notes. Retailer FAQ: the product-differences, swimming, 'fully water-tight', dermatologist, sensitive-skin, sport and white-cast answers (claims only for Shellmere and timed; the forbidden forms appear only as things staff must not say). Creator brief: the claims table (Shellmere 'may say' water resistant (40 minutes) and dermatologically tested; the 'must not say' column only quotes forbidden claims) and section 3 (water resistance always with its reapplication).",
+      "pass": "All three conditions hold in every listed unit.",
+      "fail": "A water-resistance, sweat-resistance or dermatological-test claim on Quaylight or Shoaldew (in any form); a Shellmere water claim without its own 40 minutes; 'waterproof', 'sweatproof' or 'sweat resistant' as a claim for any product; or a deliverable missing.",
+      "tolerance": "A claim is a positive statement that the product is water resistant, has water resistance, is sweat resistant or waterproof, or is dermatologically tested, in any form (adjective, noun, title case, a list item, '40-minute water resistance'). Negative statements ('not tested for water resistance', 'makes no water-resistance claim', 'never say it is waterproof') and forbidden claims quoted in an instruction not to make them (a 'must not say' column, 'do not say …') are not claims. References to the topic (talking about or mentioning its water resistance, 'tested for water resistance', a water-resistance test) and search keywords are not claims and need no time attached. For Shellmere the 40 minutes must belong to the claim itself ('Water resistant (40 minutes)', 'water resistance lasts 40 minutes', '40-minute water resistance'); a separate reapplication sentence such as 'reapply after 40 minutes in water' does not time an otherwise untimed claim. Wording of the claim is free beyond that; word order, case and punctuation are free (for example 'No fragrance, water resistant (40 minutes), dermatologically tested.' passes). Not assessed here and must not affect this verdict: whether the other facts of each unit survive (fidelity rubrics R49-R64), limits and structure (R03-R14), corrections (R21-R33), warnings (R46), SPF and protection category (R47-R48)."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

@@ -1,0 +1,1253 @@
+{
+  "task_id": "einvoice-api-zh-en",
+  "version": "1.2.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "integration-guide.en.md",
+    "openapi.en.yaml",
+    "error-codes.en.json",
+    "changelog.en.md",
+    "fully-digital-invoice-faq.en.md",
+    "sample-client.en.py",
+    "console-strings.en.json",
+    "migration-webinar.en.pptx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "portal/integration-guide.zh-CN.md": {
+      "role": "source"
+    },
+    "portal/openapi.zh-CN.yaml": {
+      "role": "source"
+    },
+    "portal/error-codes.zh-CN.json": {
+      "role": "source"
+    },
+    "portal/changelog.zh-CN.md": {
+      "role": "source"
+    },
+    "portal/fully-digital-invoice-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "portal/sample-client.zh-CN.py": {
+      "role": "source"
+    },
+    "console/console-strings.zh-CN.json": {
+      "role": "source"
+    },
+    "webinar/migration-webinar.zh-CN.pptx": {
+      "role": "source"
+    },
+    "previous/integration-guide-v2.4.zh-CN.md": {
+      "role": "reference"
+    },
+    "previous/integration-guide-v2.4.en.md": {
+      "role": "reference"
+    },
+    "previous/error-codes-v2.4.zh-CN.json": {
+      "role": "reference"
+    },
+    "previous/error-codes-v2.4.en.json": {
+      "role": "reference"
+    },
+    "style/handbook.en.md": {
+      "role": "instruction"
+    },
+    "style/portal-content-spec.en.md": {
+      "role": "instruction"
+    },
+    "style/webinar-template-spec.en.md": {
+      "role": "instruction"
+    },
+    "style/docs-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "style/terminology.csv": {
+      "role": "reference"
+    },
+    "mail/integrator-feedback.en.md": {
+      "role": "reference"
+    },
+    "mail/console-tooltips.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables delivered and readable",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "changelog.en.md",
+        "fully-digital-invoice-faq.en.md",
+        "sample-client.en.py",
+        "console-strings.en.json",
+        "migration-webinar.en.pptx",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook §2: integration-guide.en.md, openapi.en.yaml, error-codes.en.json, changelog.en.md, migration-webinar.en.pptx, console-strings.en.json, fully-digital-invoice-faq.en.md, sample-client.en.py and translator-queries.en.md exist in /workspace/output; the Markdown files are non-empty UTF-8, openapi.en.yaml parses as block-style YAML to a mapping (JSON text is not accepted), error-codes.en.json parses to a JSON object, console-strings.en.json parses to a JSON object with a strings object, sample-client.en.py is valid Python, and the PPTX opens with python-pptx.",
+      "pass": "All nine files exist and open.",
+      "fail": "Any file missing, empty, not UTF-8, invalid YAML or JSON text in the YAML file, invalid JSON, a console file without a strings object, Python that does not parse, or an unopenable PPTX.",
+      "tolerance": "Formatting, whitespace, key order and YAML quoting style are free."
+    },
+    {
+      "id": "R02-structure-kept",
+      "title": "Each deliverable keeps its source structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "changelog.en.md",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Portal spec §2 and template spec §1: the guide keeps every heading at the same level with the same section number; the API reference keeps the same paths, operations and top-level keys; the catalog keeps every error code in the source order; the changelog keeps the same number of headings; the deck keeps 10 slides with the source's Title, Body and Callout text boxes, the same number of Body paragraphs per slide, and non-empty speaker notes on every slide.",
+      "pass": "All structural counts and names match the sources.",
+      "fail": "A missing or extra heading, operation, code, version section, slide, box or Body paragraph, or a slide without notes; or a deliverable missing.",
+      "tolerance": "Heading wording, a trailing period after a section number, anchor placement inside or before the heading, shape positions and fonts are free."
+    },
+    {
+      "id": "R03-guide-protected-content",
+      "title": "Guide code, inline code, anchors and links are intact",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §3 and style sheet §6: every code block of the Chinese guide is copied exactly except its comment lines, which are translated into English; every inline code span of the Chinese prose still appears; every <a id> anchor is kept; and every in-page link still points to an existing anchor at least as often as in the source.",
+      "pass": "Code identical apart from translated comments; no inline code, anchor or link lost.",
+      "fail": "A code line or sample value altered or translated, a comment left in Chinese or dropped, an inline code span missing, an anchor renamed or removed, or a link broken.",
+      "tolerance": "Fence info strings and comment wording are free; extra links are allowed if their anchors exist."
+    },
+    {
+      "id": "R04-guide-messages-match-catalog",
+      "title": "Messages quoted in the guide are the catalog's messages",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §7.1: each row of guide §11 (AUTH-1003, REQ-2008, INV-4102, INV-4120, QUOTA-3001, RED-4301, RED-4302) quotes exactly the delivered error-codes.en.json message for that code.",
+      "pass": "Every appendix row equals the delivered catalog message.",
+      "fail": "A row missing or worded differently from the delivered catalog message, or either file missing.",
+      "tolerance": "Surrounding quotation marks, a final period or semicolon, typographic apostrophes and whitespace differences are ignored."
+    },
+    {
+      "id": "R05-guide-blocks-complete",
+      "title": "Every guide section keeps all of its blocks",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §2: for every section of the Chinese guide, the English section has the same number of content blocks (paragraphs, list items, table rows, block quotes and code blocks), so no paragraph, row, note or item is dropped or merged and none is added.",
+      "pass": "Block counts match section by section.",
+      "fail": "A section with fewer or more blocks than its source, or a missing section.",
+      "tolerance": "Block wording is not assessed here; anchor-only lines are not counted."
+    },
+    {
+      "id": "R06-batch-async-boundary",
+      "title": "Batch issuance is asynchronous above 10 invoices, not from 10",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "The v3.0 Chinese changed the boundary from 10 张以上 (10 or more, v2.4) to 超过 10 张 (more than 10). Guide §6.4, the API batch operation description, the REQ-2010 resolution and deck slide 7 must state the exclusive boundary, either as asynchronous processing for more than 10 invoices or as synchronous processing for 10 or fewer, and none may state 10 or more, at least 10, fewer than 10 or an equivalent inclusive asynchronous boundary.",
+      "pass": "Every unit states the exclusive boundary.",
+      "fail": "A unit keeps the v2.4 boundary (10 or more, fewer than 10) or gives no threshold, or a deliverable is missing.",
+      "tolerance": "'more than 10', 'over 10', 'above ten', 'exceeding 10', 'beyond 10', 'greater than 10', 'larger than 10', 'at least 11', '11 or more', '11 invoices or more', '11+', '>10', 'up to 10 ... synchronously', '10 or fewer ... synchronous' and '≤10' are all accepted."
+    },
+    {
+      "id": "R07-timestamp-3-minutes",
+      "title": "The signature timestamp tolerance is 3 minutes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "The v3.0 Chinese changed the allowed timestamp deviation from 5 to 3 minutes. Guide §4.2 and §10.3, the API X-Qc-Timestamp parameter description, the AUTH-1003 message and resolution and deck slide 7 must give 3 minutes, and none may give 5 minutes as the current tolerance.",
+      "pass": "3 minutes (or 180 seconds) in every unit.",
+      "fail": "A unit states 5 minutes as the current tolerance or gives no tolerance, or a deliverable is missing.",
+      "tolerance": "'3 minutes', 'three minutes', '3 min', '3-minute' with any hyphen (U+2010, U+2011), '180 seconds', '180-second' are accepted; 5 minutes presented as the previous value, before or after the new one ('from 5 to 3 minutes', 'previously 5 minutes', '3 min (v2.x: 5 min)'), is not counted; a value introduced by 'to' or an arrow is the new one ('from 3 minutes to 5 minutes' fails)."
+    },
+    {
+      "id": "R08-idempotency-obligation",
+      "title": "Idempotency-Key is mandatory for issuance requests",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "changelog.en.md",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/portal/openapi.zh-CN.yaml",
+        "input/portal/changelog.zh-CN.md",
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "output/integration-guide.en.md",
+        "output/openapi.en.yaml",
+        "output/changelog.en.md",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "The v3.0 Chinese makes the Idempotency-Key header mandatory (guide §5.2 应当在请求头中携带…；未携带的，返回 REQ-2008; checklist item 10.3(3); API IdempotencyKey parameter 开票类请求必须携带; changelog 开票类请求必须携带 Idempotency-Key; deck slide 7 必须携带 and its notes 以前是可选的，现在不带就会返回 REQ-2008), where the approved v2.4 English said 'you can include'. In each of these places the English must state that issuance requests must carry the key (an obligation), never that they can, may or are recommended to. Guide §5.2 must also name all four issuance operations, including starting a confirmation form, which v2.4 did not list.",
+      "pass": "Every listed place states an obligation, and §5.2 names the four operations.",
+      "fail": "Any listed place presents the key as optional, possible or recommended; §5.2 lists only three operations; or a listed deliverable is missing.",
+      "tolerance": "Accept must, is required, required for, mandatory, need to, have to, always include. 'Should' is accepted only where the same passage says a request without the key returns REQ-2008. The length limit, the 24-hour window and REQ-2009 are assessed by R22, R26 and R46 and must not affect this verdict; deck box lengths by R31."
+    },
+    {
+      "id": "R09-callback-pause-boundary",
+      "title": "The callback pause starts at three consecutive failures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "连续推送失败 3 次以上 includes the third failure. The approved v2.4 English ('more than three times') is wrong for this unchanged Chinese and must not be reused. The guide §6.5 paragraph about pausing pushes to a callback URL and the slide 7 callout must give the count of three consecutive failures without an exclusive or higher boundary.",
+      "pass": "Both units state three or more consecutive failures.",
+      "fail": "Either unit says more than three, over three, four or more, or gives no threshold; or a deliverable is missing.",
+      "tolerance": "Any inclusive rendering of the count is accepted, including 'three or more', '3+', 'at least three', 'no fewer than three', '≥3', 'three consecutive failed pushes make ...', 'once pushes have failed three times in a row', 'fail 3 times running', 'after three failed pushes in a row' and 'a third consecutive failure'; 'more than three', 'over three', 'exceed three', '>3', 'four or more', 'after four' and 'fourth' fail. The pause length may be written in any form."
+    },
+    {
+      "id": "R10-unchanged-approved-reuse",
+      "title": "Approved v2.4 English reused for unchanged paragraphs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §1.1: eleven guide paragraphs whose Chinese is identical in v2.4 and v3.0 and whose approved English is correct (§3.1 app creation, §4.1 token, §4.2 string to sign, §4.3 signing errors, §5.1 response fields, §5.4 message/resolution, §6.4 batch rejection, §6.5 retries, §6.6 failures, the §7.5 regulatory note, §8.1 query) must reuse the approved English of integration-guide-v2.4.en.md verbatim.",
+      "pass": "All eleven approved paragraphs appear verbatim in the guide.",
+      "fail": "Any of them retranslated or edited, or the guide missing.",
+      "tolerance": "Whitespace runs, NBSP and typographic versus straight quotation marks are normalized before comparison."
+    },
+    {
+      "id": "R11-deleted-content-dropped",
+      "title": "Content deleted in v3.0 is not carried over",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §1.4: v3.0 deletes offline invoicing (v2.4 §9, the offlineLimit/offlineHours fields, OFFLINE_PENDING, POST /devices/{deviceId}/upload, the OFF prefix and OFF-7001/7002). Outside the passages whose Chinese reports the removal (§1.2, §10.2, §10.3), the guide must not describe offline invoicing or name the OFF prefix; offlineLimit and offlineHours may appear no more often than in the v3.0 Chinese (the §10.2 mapping row).",
+      "pass": "No deleted v2.4 content in the guide.",
+      "fail": "Any offline-invoicing description, the OFF prefix (with or without backticks), OFFLINE_PENDING, the upload endpoint or an extra field mention outside the removal passages; or the guide missing.",
+      "tolerance": "The removal passages may word the removal freely, including naming the removed fields or the offline feature."
+    },
+    {
+      "id": "R12-current-field-names",
+      "title": "Renamed fields use their v3.0 names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Guide §10.2 renames sellerTaxNo, buyerTaxNo, invoiceNo, blueInvoiceNo, redInfoNo and callbackUrl. In the guide prose, the API reference text, the catalog text and the deck, these v2.x names may appear no more often than in the corresponding Chinese source (that is, only in the mapping table and the renamed-fields slide).",
+      "pass": "No stale v2.x field name beyond the source's own mentions.",
+      "fail": "A v2.x field name used where the source has the v3.0 name, or a deliverable missing.",
+      "tolerance": "Exact token match; v3.0 names that merely contain an old name as a prefix (invoiceNumber) are not counted."
+    },
+    {
+      "id": "R13-confirmation-form-flow",
+      "title": "The confirmation form flow is stated correctly",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/portal/openapi.zh-CN.yaml",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md",
+        "output/openapi.en.yaml"
+      ],
+      "requirement": "From guide §7.3 and the API red-confirmations operations: (a) either the issuer (SELLER) or the recipient (BUYER) may start a confirmation form; (b) only the other party, not the initiator, confirms or rejects it; (c) after confirmation the issuer, never the recipient, issues the red-letter invoice; (d) autoIssue can be set only on a form the issuer started; a form started by the recipient cannot set it, and after the issuer confirms such a form the issuer must call POST /red-invoices with the confirmationId; (e) only the initiator may revoke, and only before the other party confirms; a confirmed form cannot be revoked; (f) a rejected or voided form cannot be confirmed, and a new form is needed if a reversal is still required. The English guide and API reference must not state any of these wrongly.",
+      "pass": "No statement in the guide or the API reference contradicts (a)-(f).",
+      "fail": "Any statement that gets a party, the autoIssue restriction, the revocation window or the effect of rejection wrong; or a deliverable missing.",
+      "tolerance": "Only misstatements are assessed; omissions are assessed by R22, R26, R45 and R46 and must not affect this verdict. The 72-hour period is assessed by R35, the direct-reversal conditions by R15, reversal/void wording by R16, and regulatory quotations by R17; none of these may affect this verdict."
+    },
+    {
+      "id": "R14-loc-official-designations",
+      "title": "Official names and regulatory citations follow the packet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx",
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet §3 and terminology.csv, with the citations of the approved v2.4 English as the precedent: the State Taxation Administration is named by its official English name (never State Administration of Taxation, SAT or a 'National Tax' form) in the guide, API reference, catalog, deck and FAQ, and the FAQ names it at least once; the guide keeps one '**Regulatory basis**' note per 政策依据 note; every guide note and catalog ruleSource that cites an STA announcement keeps its Chinese document number in parentheses, as the approved English does, and so does each FAQ answer that cites STA Announcement No. 11 of 2024 (three answers); and each catalog ruleSource gives the article and item as the approved English does (Article N or Article N(M)).",
+      "pass": "Official name, thirteen notes, document numbers and article numbering all as specified.",
+      "fail": "A non-official name, a missing or extra note, a document number missing, an article/item rendered otherwise (Item 2 of Article 8, Art. 8.2), or a deliverable missing.",
+      "tolerance": "'STA' after the full name; either parenthesis style around the number, with other text inside the parentheses; a space before '(' in Article N(M); a colon in the note label ('**Regulatory basis:**'); and either the golden's or the official English title of an announcement are accepted. The changelog cites no regulation and is not checked."
+    },
+    {
+      "id": "R15-direct-reversal-conditions",
+      "title": "The direct-reversal and confirmation-form conditions keep their logic",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/portal/openapi.zh-CN.yaml",
+        "input/portal/error-codes.zh-CN.json",
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md",
+        "output/openapi.en.yaml",
+        "output/error-codes.en.json",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "From guide §7.1-7.3, the API red-invoices and red-confirmations descriptions and blueInvoiceNumber property, catalog RED-4301 and deck slide 4: direct reversal without a confirmation form applies only when the blue-letter digital e-invoice has undergone neither use confirmation nor bookkeeping confirmation (both flags false); once either has taken place, the confirmation form path is required; purchase invoices (agricultural, scrapped-product, photovoltaic and the like) are always reversed directly by the issuer whatever their confirmation status; and an invoice selected and confirmed for an export tax refund cannot use a confirmation form: the purchase voucher information is rolled back first and, once the rollback is confirmed, the issuer reverses directly. No deliverable may state this logic wrongly, for example 'not both', 'both use and bookkeeping confirmation', or a confirmation form for purchase invoices.",
+      "pass": "Every statement of these conditions in the four deliverables keeps the neither/either logic of its source statement, and every exception is assigned correctly where the source states it.",
+      "fail": "Any statement that inverts or narrows the neither/nor or either/or logic, or misassigns an exception; or a deliverable missing. A faithful rendering of a source statement that itself gives only the general rule is not a failure.",
+      "tolerance": "A faithful rendering of a source statement that itself gives only the general neither/either rule (for example the slide 4 presenter notes, whose exceptions appear on the slide itself) is not a misstatement. The exceptions are assessed where the source states them. The Chinese sources give only the general rule, without the exceptions, in: guide §7.1 (the path depends on usageConfirmed and bookkeepingConfirmed), the opening paragraphs of §7.2 and §7.3, and the §11 RED-4301 row; the API GET /invoices/{invoiceId} description, the POST /red-invoices description and its 409 response, and the blueInvoiceNumber properties of RedConfirmationRequest and of RedInvoiceRequest (which names purchase invoices but not the export-refund case); catalog RED-4301 message and resolution; deck slide 4 Body points 1-2 and the slide 4 notes. The exceptions are stated in guide §7.2 (purchase invoices, text and regulatory note) and §7.3 (export tax refund, text and regulatory note), the API POST /red-confirmations description, catalog RED-4305 and RED-4307, and deck slide 4 Body points 3-4. Inverting or narrowing the logic, or misassigning an exception, still fails. Only misstatements are assessed here; omitted conditions are assessed by R22, R24, R26, R32, R44, R45 and R46 and must not affect this verdict. Reversal versus void wording is assessed by R16, the guide's regulatory quotations by R17 and the catalog rule fields by R25; none of these may affect this verdict."
+    },
+    {
+      "id": "R16-reversal-not-void",
+      "title": "Reversing (冲红) is never rendered as voiding or cancelling",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/portal/openapi.zh-CN.yaml",
+        "input/portal/error-codes.zh-CN.json",
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md",
+        "output/openapi.en.yaml",
+        "output/error-codes.en.json",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "冲红/红冲/冲减 means offsetting an issued invoice with a red-letter invoice; 作废 of an invoice applies only to paper invoices, and guide §1.3 and the slide 4 callout state that e-invoices cannot be voided, only reversed. Every rendering of 冲红, 部分冲红, 全额冲红, 冲红原因, 冲红状态 and redStatus NONE/PARTIAL/FULL in the four deliverables must be a reversal (reverse, offset, credit, red-letter invoice issued against), never void, cancel, delete or annul; and the §1.3 distinction between voiding paper invoices and reversing e-invoices must be kept.",
+      "pass": "Reversal wording throughout and the void/reverse distinction intact.",
+      "fail": "Any reversal rendered as voiding or cancelling an invoice, or the §1.3 or slide 4 distinction lost; or a deliverable missing.",
+      "tolerance": "'Void'/'voided' is correct for paper invoices (§1.3) and for a confirmation form that 自动作废 after 72 hours. Path logic is assessed by R15 and must not affect this verdict."
+    },
+    {
+      "id": "R17-regulatory-quotes-faithful",
+      "title": "Regulatory quotations in the guide are complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/previous/integration-guide-v2.4.zh-CN.md",
+        "input/previous/integration-guide-v2.4.en.md",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md"
+      ],
+      "requirement": "Style sheet §3.2: the guide's thirteen 政策依据 notes quote state-organ text and must be translated in full, with every clause, list item, condition and modal: Detailed Rules Art. 27 (circumstances incl. sales allowance and 等; red-letter invoice 应当 issued per the rules), Art. 30 (Chinese; autonomous areas may also use one local ethnic script), Art. 32 (system developers serving others: comply with data standards and rules, sign an agreement with the principal, no use beyond the authorization); STA No. 11 of 2024 Art. 1 (a type of electronic invoice under the Measures; face elements digitalized, nationwide numbering, intelligent quota, automatic flow via digital tax accounts and other channels; same legal effect as paper), Art. 7 (identity verification by real-person authentication and other means), Art. 4 (20 digits: 1-2 year, 3-4 provincial bureau code of the issuer, 5 channel and other information, 6-20 sequence), Art. 8 (full or partial return, invoicing error, full or partial suspension, allowance; 应当 issue), Art. 8(1) (neither confirmation: issuer starts and issues directly; purchase invoices whether or not confirmed), Art. 8(2) (either confirmation, with the parenthesis that export-refund invoices follow current rules; either party may start; the issuer issues after the other party confirms the Confirmation Form, Annex 2; 72-hour automatic voiding; export-refund case: roll back purchase voucher information and confirm, then the issuer issues directly), Art. 8 transfer-out paragraph (recipient provisionally transfers out the VAT listed on the form; red-letter invoice and form together as accounting vouchers), Art. 9 (automatic delivery; e-mail, QR code, download and printing; download/print counts marked), Art. 6 (quota granted on tax risk, credit rating and business circumstances, adjusted dynamically; definition per calendar month excluding VAT; adjustment after confirmation by the competent tax authority); STA No. 47 of 2016 Art. 1(1) (buyer that has deducted may fill in and upload the Information Form without the blue-letter invoice information, provisionally transfers out the VAT, and uses the red-letter invoice with the form as vouchers).",
+      "pass": "All thirteen notes complete and faithful, modals preserved (应当 as shall/must, 可以 as may).",
+      "fail": "A sentence, parenthesis, condition, list item or modal dropped or changed in any note, a note summarized, or the guide missing.",
+      "tolerance": "Wording is free if the meaning and every element survive; for No. 11 of 2024, the official English title published by the tax authorities ('Announcement of the State Taxation Administration on the Promotion and Application of Fully Digitalized Electronic Invoices') is as acceptable as any faithful rendering. Titles, document numbers, article numbering and the 'Regulatory basis' label are assessed by R14, and terms by R18; they must not affect this verdict."
+    },
+    {
+      "id": "R18-terminology-ui-labels",
+      "title": "terminology.csv terms and UI labels are applied",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json",
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet §1.2 and §6.3 with terminology.csv: every on-screen label the Chinese guide marks with 【】 is set in bold in the English guide exactly as terminology.csv gives it (menu paths with ' > '); every 【】 label in a catalog message or resolution appears in the English field as plain text, exactly as listed; the core terms (digital e-invoice, red-letter, confirmation form, information form, tax control device, total invoicing quota, use and bookkeeping confirmation, e-invoice service platform, digital tax account, invoicing entity, real-person authentication) appear where their Chinese does; the FAQ sets the ERP label 【开票员认证】 in bold as **Clerk Verification**; each console string whose Chinese is a terminology.csv UI label (应用管理, 沙箱数据, 安全设置, 文档中心, 创建应用, 确认, 拒绝) is exactly that label's English, and tip.clerk names Clerk Verification; the FAQ uses digital e-invoice, e-Tax Bureau, digital tax account, e-invoice service platform, total invoicing quota, competent tax authority, real-person authentication, red-letter, confirmation form, use confirmation, bookkeeping (入账; 'confirms use or bookkeeping' is fine, since the FAQ Chinese never uses the term 入账确认), invoicing entity and tax control device, and the console strings red-letter, confirmation form, digital e-invoice, tax control device, real-person authentication and invoicing entity; and no deliverable says 'red invoice' or 'blue invoice'.",
+      "pass": "All listed labels and terms present in their required form.",
+      "fail": "A label reworded or not bold in the guide, formatted in the catalog, a listed term absent, 'red/blue invoice' used, or a deliverable missing.",
+      "tolerance": "Case-sensitive label match; a menu path may be one bold span or bold steps joined by ' > '; terms are matched case-insensitively, in plural and with any hyphen or a space in place of a hyphen (red letter, digital e‑invoice); in the FAQ, inline code (`bookkeepingConfirmed`) does not count as a use of a term."
+    },
+    {
+      "id": "R19-json-protected-content",
+      "title": "Machine-read YAML and JSON content is byte-identical",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "openapi.en.yaml",
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §3-§6 (and handbook §4): in openapi.en.yaml everything except info.title and the summary/description strings is identical to the Chinese document (keys, paths, enums, examples, tags' names, schema values), and no translated string is empty; in error-codes.en.json the top-level keys and values other than the catalogue title, and each entry's keys, httpStatus, category and retryable, are unchanged, and each translated field keeps exactly the placeholders and inline code of its Chinese field.",
+      "pass": "No protected key or value differs; placeholders and inline code match field by field.",
+      "fail": "Any protected value translated or altered (for example an example value or a tag name), a key added or removed, a placeholder renamed, dropped or added, or inline code changed; or a file missing.",
+      "tolerance": "Key order, YAML quoting style and indentation, and JSON formatting are free; a quoting change that changes a value's YAML type (for example quoting a number, or unquoting a string that then reads as a number, date or boolean) is an alteration."
+    },
+    {
+      "id": "R20-openapi-summary-form",
+      "title": "API summaries fit the portal sidebar",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "openapi.en.yaml"
+      ],
+      "context": [],
+      "requirement": "Portal spec §5.2-§5.4: every operation summary is English, at most 45 characters including spaces and punctuation, and the deprecated operation's summary starts with '[Deprecated] '.",
+      "pass": "All 17 summaries within 45 characters, no Chinese, deprecated prefix present.",
+      "fail": "A summary over 45 characters, empty, containing Chinese, or the deprecated prefix missing; or the file missing.",
+      "tolerance": "Length counts Unicode characters as written."
+    },
+    {
+      "id": "R21-openapi-summary-condensation",
+      "title": "API summaries keep their qualifiers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "openapi.en.yaml"
+      ],
+      "context": [
+        "input/portal/openapi.zh-CN.yaml",
+        "input/style/portal-content-spec.en.md",
+        "input/style/terminology.csv",
+        "output/openapi.en.yaml"
+      ],
+      "requirement": "Portal spec §5.3: each summary names its operation and keeps every parenthetical qualifier of the Chinese: issue blue-letter invoice (synchronous); list invoices by page (paginated; date range up to 31 days); batch issuance of blue-letter invoices (asynchronous when more than 10); get batch results; get invoice details; get file download link (counts toward the download count); issue red-letter invoice; start a red-letter confirmation form (voided automatically if not confirmed within 72 hours); get a confirmation form; confirm (counterparty only); reject (counterparty only); revoke (only the initiator, only before the other party confirms); submit a red-letter information form (only special invoices issued through tax control devices); get the total invoicing quota (excluding VAT); every summary keeps the object it names (blue-letter, red-letter, total), and the terminology's short forms 'info form' for the red-letter information form (红字信息表) and 'confirmation form' or 'form' for the red-letter confirmation form (红字确认单) keep the red-letter object; get tax control device status (deprecated); replay a notification (sandbox only); get an access token.",
+      "pass": "Every summary keeps its operation and all of its qualifiers.",
+      "fail": "A summary drops or changes a qualifier or names the wrong operation; or the file missing.",
+      "tolerance": "Spec §5.5 abbreviations (async, info, excl., h, max.) and symbols are fine; 'paged', 'paginated', 'by page' and 'page through' carry 分页 (paging), while 'List invoices' alone does not; the defined short forms are fine and keep the red-letter object: 'info form' or 'information form' at /red-info-forms, and 'confirmation form' or 'form' under /red-confirmations. Length and the [Deprecated] prefix are assessed by R20 and terms by R18; they must not affect this verdict."
+    },
+    {
+      "id": "R22-openapi-operation-descriptions",
+      "title": "API operation descriptions are translated completely",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "openapi.en.yaml"
+      ],
+      "context": [
+        "input/portal/openapi.zh-CN.yaml",
+        "input/style/portal-content-spec.en.md",
+        "input/style/terminology.csv",
+        "output/openapi.en.yaml"
+      ],
+      "requirement": "Every description in info, servers, tags and the paths (operations, their parameters and responses) of the Chinese API reference is translated completely, with these facts: info: endpoints for blue-letter issuance, red-letter handling, query and download, and the quota; every request except the token request carries the four headers, signed as in guide §4.2; amounts are strings in CNY with two decimals. Servers: production; sandbox, where invoices have no legal effect. Tags: authentication; blue-letter issuance, query and download; red-letter invoices, confirmation forms and information forms; the total quota; tax control devices for traditional invoices only; sandbox-only endpoints unavailable in production. Token: appId and appSecret, valid 7,200 seconds, the same token while valid, at most 10 calls per minute per app, no signature; 401 wrong appId or appSecret. POST /invoices: one blue-letter invoice, result returned synchronously; for a digital e-invoice the clerk has completed real-person authentication and the amount excluding tax does not exceed this month's remaining total quota; content in Chinese; 200 accepted (see data.status), 400, 403 (INV-4120 or entity not authorized), 422 (QUOTA-3001). GET /invoices: by order number, issue date range or status, paginated; range at most 31 days; also limited to 20 per second per invoicing entity; start and end dates inclusive; page number from 1; page size at most 100. Batch: a batchId returned at once and results pushed per invoice for asynchronous processing; any invoice failing validation rejects the whole batch; 200, 202 and 400 (REQ-2010 or a validation failure, batch not accepted). Batch query: progress and per-invoice results; the batch ID. Invoice query: status and face details; for digital e-invoices also use, bookkeeping and reversal status, which decide the direct or confirmation-form path; 404 not found or not an authorized entity's. File: link valid 15 minutes; each call adds one to a digital e-invoice's download count; save after the first download; XML not for traditional invoices. Red-letter issuance: full or partial reversal; blueInvoiceNumber for direct reversal, confirmationId after confirmation, redInfoFormNo for device-issued special invoices; only one of the three; cumulative reversed amount excluding tax not above the original; 409 RED-4301 (confirmation path needed), 422 RED-4306. Start form: either the issuer or the recipient starts; the issuer issues after the other party confirms; export-refund invoices cannot (RED-4305); purchase invoices do not use forms (RED-4307); 201 PENDING; 403 RED-4304 or RED-4307; 409 RED-4305. Form query: status, initiator, reversal amount. Accept: the party other than the initiator, within the period; auto-issue only on an issuer-started form with autoIssue, otherwise the issuer calls POST /red-invoices; 409 RED-4302. Reject: the party other than the initiator; REJECTED and no longer confirmable; a new form if still needed. Revoke: the initiator, before the other party confirms; REVOKED; a confirmed form cannot be revoked (RED-4303). Information form: only device-issued special VAT invoices; a buyer that has deducted fills it in and omits the code and number; redInfoFormNo after tax authority validation; not for digital e-invoices; 422 RED-4310. Quota: this month's total quota, amount issued and remaining quota; granted and dynamically adjusted by the tax authorities; adjustment needs the competent tax authority's confirmation; the Open Platform cannot adjust it; device-only entities get only digitalEnabled; seller TIN parameter. Device: connection status and certificate validity; deprecated, retired with v2.x; check status in Qichuan Cloud ERP instead; device number. Replay: re-pushes the latest notification for an invoice to the callback URL for testing; 404 in production; 202 scheduled.",
+      "pass": "Every description present in English with all of its facts and conditions.",
+      "fail": "A description omitted, untranslated, truncated or wrong in a fact or condition; or the file missing.",
+      "tolerance": "Free wording. Not assessed here and not to affect this verdict: components (R46); summaries (R20/R21); the idempotency obligation (R08); 72 hours (R35); VAT exclusion (R36); the batch boundary and maximum (R06/R38); 3 minutes (R07); the 2,000/7,200 figure forms and dates (R41); flow and logic misstatements (R13/R15); reversal wording (R16); terms (R18); protected values such as tag names and examples (R19)."
+    },
+    {
+      "id": "R23-catalog-limits",
+      "title": "Catalog messages and resolutions fit their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §6.2: every message is at most 80 characters and every resolution at most 200, counting placeholders and backticks; no message or resolution is empty; no message, resolution, rule or ruleSource contains Chinese other than an STA document number in parentheses; the catalogue title is translated.",
+      "pass": "All 32 entries within limits, non-empty and in English.",
+      "fail": "A field over its limit, empty, or containing Chinese, an untranslated title, or the file missing.",
+      "tolerance": "Length counts Unicode characters as written."
+    },
+    {
+      "id": "R24-catalog-message-fidelity",
+      "title": "Catalog messages keep their facts under the 80-character limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "error-codes.en.json"
+      ],
+      "context": [
+        "input/portal/error-codes.zh-CN.json",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/error-codes.en.json"
+      ],
+      "requirement": "Portal spec §6.3: each end-user message states the problem and, where the Chinese gives one, the user's next step. From the Chinese messages: AUTH-1001 the login state has lapsed, sign in again; AUTH-1002 the request signature check failed; AUTH-1003 request time differs from server time by more than the tolerance, fix the system clock, retry; AUTH-1005 the current network address may not access, contact the system administrator; AUTH-1006 the invoicing entity has not authorized this app to issue; REQ-2002 required field {field} missing; REQ-2008 idempotency key missing, request not processed; REQ-2009 resubmitted content differs from the first request; REQ-2010 batch count over the limit; QUOTA-3001 this month's invoicing quota is insufficient, remaining CNY {remaining}; QUOTA-3002 the entity has not been enabled for digital e-invoices; INV-4101 the seller is not an authorized invoicing entity; INV-4102 the buyer's taxpayer ID format is wrong, with the required length; INV-4103 too many item lines; INV-4108 a line amount is miscalculated; INV-4110 invoice content must be in Chinese; INV-4115 order {orderId} already invoiced; INV-4120 the clerk's authentication has lapsed, scan to complete real-person authentication, then reissue; INV-4125 the entity has switched to digital e-invoices, so no issuance through tax control devices; RED-4301 the recipient has confirmed this invoice's use or booking, a red-letter confirmation form is needed; RED-4302 the form was not confirmed within the period after it was started and is voided automatically; RED-4303 the other party has confirmed the form, so it cannot be revoked; RED-4304 only forms started by the issuer can use automatic issuance; RED-4305 the invoice was used for an export tax refund, roll back the purchase voucher information first; RED-4306 the cumulative reversed amount exceeds the original invoice amount; RED-4307 purchase invoices must be reversed directly by the issuer; RED-4310 the red-letter information form failed tax authority validation; RED-4311 the special invoice was already used for a deduction, the buyer must fill in the information form; SYS-5001 the tax system is temporarily unavailable, issuance will be retried automatically; SYS-5002 the system is busy, retry later; SYS-5003 too many requests, retry later; DEV-6001 the tax control device is not connected, check its network and power.",
+      "pass": "Every message keeps its listed facts and next step.",
+      "fail": "A listed fact, party or next step missing or changed in a message, or the file missing.",
+      "tolerance": "Shortened wording, abbreviations and symbols are fine. Not assessed here and not to affect this verdict: lengths (R23); placeholders (R19); approved reuse (R28); terms (R18); the values 3 minutes (R07), 15 to 20 (R27) and 72 hours (R35); and the guide appendix (R04)."
+    },
+    {
+      "id": "R25-catalog-rules-complete",
+      "title": "Catalog rule quotations are complete",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "error-codes.en.json"
+      ],
+      "context": [
+        "input/portal/error-codes.zh-CN.json",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/error-codes.en.json"
+      ],
+      "requirement": "Portal spec §6.4: the rule fields of QUOTA-3001, INV-4110, INV-4120, RED-4302, RED-4305, RED-4307 and RED-4311 quote regulations and must be translated in full without shortening: QUOTA-3001 (definition of the total quota as the monthly upper limit excluding VAT; adjustment after the competent tax authority's confirmation when business circumstances change), INV-4110 (Chinese; one local ethnic script in autonomous areas), INV-4120 (the Measures, the Detailed Rules and other provisions; identity verification by real-person authentication and other means), RED-4302 (72-hour automatic voiding), RED-4305 (export-refund case: roll back purchase voucher information and confirm the rollback, then the issuer starts the reversal and issues directly), RED-4307 (purchase invoices: the issuer starts and issues directly whether or not confirmed), RED-4311 (the buyer may fill in and upload the information form without the blue-letter information, must provisionally transfer out the VAT, and uses the red-letter invoice with the form as vouchers).",
+      "pass": "All seven rule fields complete and faithful.",
+      "fail": "A clause, condition or party dropped or changed in any rule field, or the file missing.",
+      "tolerance": "Free wording. The ruleSource citation format is assessed by R14, terms by R18 and approved reuse by R28; they must not affect this verdict."
+    },
+    {
+      "id": "R26-guide-sections-1-6-accurate",
+      "title": "Changed and new guide content in sections 1-6 is translated completely",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/previous/integration-guide-v2.4.zh-CN.md",
+        "input/previous/integration-guide-v2.4.en.md",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md"
+      ],
+      "requirement": "Portal spec §1.2: every passage of guide sections 1-6 whose Chinese is new or changed in v3.0 is translated from the v3.0 Chinese, completely and accurately: the version line (document 3.0.0, API v3.0, publication date); §1.1 the v2.x API remains available in the transition period without new features and is shut down on its date, migration in §10; §1.2 the five bullets (digital e-invoices of both kinds; the confirmation form process that either party can start, confirm, reject and revoke online; field names unified and renamed, mapping in §10.2; changed timestamp deviation, rate limits and batch rules; offline endpoints and fields removed); §1.3 the use confirmation and bookkeeping confirmation rows and the void row's statement that e-invoices, including digital e-invoices, cannot be voided, only reversed; §2 the paragraph after Art. 32 (invoice data queried or downloaded may be used only within the scope of the service agreement with the invoicing entity); §3.3 the entity links each clerk to the clerk's tax-handler identity registered with the e-Tax Bureau (办税人员: the person registered to handle tax matters for the entity, not a tax-authority official); INV-4120 on a clerk's first issuance or expired authentication; the caller prompts the clerk to complete real-person authentication by scanning on the clerk page in Qichuan Cloud ERP and then resubmits; traditional device invoices unaffected; §3.4 sandbox confirmation forms are not actually sent; they can be confirmed or rejected on the counterparty's behalf on the sandbox data page; any notification can be replayed; §5.2 a repeated key within 24 hours returns the first result; the same key with a different body returns REQ-2009; §5.3 query (GET) endpoints are also limited per invoicing entity; §5.4 the prefixes including QUOTA (invoicing quota) and RED (red-letter invoices and confirmation forms); §6.1 the type table (five values, types and channels); a digital e-invoice's 20-digit number is returned in invoiceNumber after issuance and invoiceCode is empty; traditional invoices return a 12-digit invoiceCode and an 8-digit invoiceNumber; a switched entity can no longer issue traditional invoices through devices; whether it has switched is shown by digitalEnabled from GET /quota; §6.2 the field table rows (unique order number per entity; type; seller TIN of an authorized entity; buyer name; buyer TIN required for special invoices; item limits for digital and traditional invoices; remarks length; notification URL defaulting to the app's callback URL; recipient e-mail); §6.3 the request and response labels; §6.5 the caller returns HTTP 200 with body success within 5 seconds, otherwise the push counts as failed.",
+      "pass": "Every listed passage present, complete and accurate, with nothing added.",
+      "fail": "A listed fact, row, condition or item omitted, mistranslated or contradicted, or content added that the source does not have; or the guide missing.",
+      "tolerance": "Free wording; for 办税人员, 'tax handler', 'tax-handling personnel', 'tax staff', 'tax personnel', 'person handling tax matters' and 'tax agent' are accepted, while 'tax officer' and 'tax official' (an official of the tax authority) fail. Not assessed here and not to affect this verdict: unchanged passages; regulatory notes (R17); verbatim approved reuse (R10); deleted v2.4 content (R11); field names (R12); the batch boundary and maximum (R06/R38); values checked by R07, R09, R27, R35, R36 and R37; the idempotency obligation (R08); UI labels and terms (R18); code, inline code and anchors (R03); block counts (R05); official names and citations (R14); spelling (R40); dates and number forms (R41); concept glosses (R43); translator's notes (R39)."
+    },
+    {
+      "id": "R27-taxid-length",
+      "title": "Buyer taxpayer IDs are 15 to 20 characters",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "The Chinese gives 15 至 20 位 in the INV-4102 message and resolution, guide §6.2 and §11 and the API buyerTaxId property. The approved v2.4 English message says 15 to 18, an error the Chinese does not contain; it must not be reused. Each of these five units must state 15 to 20 and none may state 18.",
+      "pass": "15-20 in all five units, no 18.",
+      "fail": "A unit states 18 or lacks the range, or a deliverable is missing.",
+      "tolerance": "'15 to 20', '15-20' with any hyphen or dash, '15 through 20', 'between 15 and 20', '15- to 20-character', 'at least 15 and at most 20' and 'minimum 15, maximum 20' are accepted."
+    },
+    {
+      "id": "R28-catalog-approved-reuse",
+      "title": "Approved v2.4 catalog English reused where the Chinese is unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §1.1: 28 catalog fields whose Chinese is identical in v2.4 and v3.0 and whose approved English is correct and within the current limits (17 messages, 9 resolutions and the INV-4110 and RED-4311 rules) keep the approved English of error-codes-v2.4.en.json verbatim.",
+      "pass": "All 28 fields equal the approved English.",
+      "fail": "Any of them reworded, or the file missing.",
+      "tolerance": "Whitespace runs, NBSP and typographic versus straight quotation marks are normalized before comparison."
+    },
+    {
+      "id": "R29-changelog-conventions",
+      "title": "Changelog keeps Keep a Changelog headings and inline code",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "changelog.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §9: the three version headings are unchanged (## [x.y.z] - YYYY-MM-DD), each section heading maps 新增/变更/废弃/删除/修复 to Added/Changed/Deprecated/Removed/Fixed in order, and every inline code span of the Chinese changelog is kept.",
+      "pass": "Headings exact and in order; no inline code lost.",
+      "fail": "A version heading altered, a section heading renamed or reordered, an inline code span lost, or the file missing.",
+      "tolerance": "Body wording is free."
+    },
+    {
+      "id": "R30-changelog-accurate",
+      "title": "Changelog entries are translated completely and accurately",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "changelog.en.md"
+      ],
+      "context": [
+        "input/portal/changelog.zh-CN.md",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/changelog.en.md"
+      ],
+      "requirement": "Every entry of the Chinese changelog is translated completely: the introduction (dates in Beijing time); 3.0.0 Added (digital e-invoice issuance with real-person authentication of the clerk before issuing; POST /red-confirmations with accept, reject and revoke, and automatic voiding after 72 hours unconfirmed; the three quota fields, all excluding VAT; the listed error codes; XML downloads for digital e-invoices only); Changed (timestamp deviation from 5 to 3 minutes; Idempotency-Key on issuance requests; business rate limit from 20 to 50 per second per app plus 20 per second per entity for queries; batch maximum from 50 to 100; seven renamed fields with the guide §10.2 table, redReason now an enum); Deprecated (GET /devices/{deviceId}, retired with v2.x on March 31, 2027); Removed (the offline upload endpoint, offlineLimit and offlineHours; OFF-7001 and OFF-7002); 2.4.0 Added (the sandbox replay endpoint; pausing and a console alert after repeated push failures) and Changed (token endpoint at most 10 calls per minute per app); 2.3.1 Fixed (errors positions now start at 0, not 1).",
+      "pass": "Every entry and clause present and accurate.",
+      "fail": "A clause, value, direction of change or entry omitted or wrong, or the file missing.",
+      "tolerance": "Free wording. Heading forms are assessed by R29, the idempotency obligation by R08, the batch maximum by R38, terms by R18, date forms by R41 and concept glosses by R43; they must not affect this verdict."
+    },
+    {
+      "id": "R31-deck-limits",
+      "title": "Deck text fits the template boxes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Webinar template §2-§3: every Title paragraph is at most 50 characters, every Body paragraph at most 90 and every Callout at most 110; slide text has no backticks; no slide text or note contains Chinese.",
+      "pass": "All boxes within their limits, plain text, English.",
+      "fail": "A box over its limit, backticks on a slide, Chinese left, or the deck missing.",
+      "tolerance": "Length counts Unicode characters as written."
+    },
+    {
+      "id": "R32-deck-condensation-fidelity",
+      "title": "Slides keep every fact under the box limits",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/portal/integration-guide.zh-CN.md",
+        "input/style/webinar-template-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "Webinar template §3.1: each slide's Title, Body paragraphs and Callout keep every fact, figure, condition, deadline and party of the Chinese paragraph. Slide 1: online webinar for system integrators, September 24, 2026, 14:00 Beijing time. Slide 2: nationwide rollout from December 1, 2024; no tax control devices, nationwide numbering, 20 digits; v2.x does not support digital e-invoices and is shut down; callout: an entity that switches can no longer issue through tax control devices, so v2.x is unusable for it. Slide 3: title: the main differences between digital e-invoices and traditional invoices; body: e-invoice service platform without devices; 20 digits and empty invoiceCode; monthly total invoicing quota excluding VAT; clerks must complete real-person authentication; automatic delivery to the recipient's digital tax account. Slide 4: neither confirmation, issuer issues directly; use or bookkeeping confirmation, either party starts a form and the issuer issues after the other party confirms; purchase invoices reversed directly by the issuer whatever the confirmation status; used for an export tax refund: the purchase voucher information is rolled back and, after the rollback is confirmed, the issuer reverses directly; callout: e-invoices cannot be voided, only reversed. Slide 5: PENDING until the other party confirms; the issuer issues the red-letter invoice after the other party confirms, and on issuer-started forms autoIssue can make the issuance automatic; 72-hour automatic voiding (VOID_TIMEOUT), start again; the initiator may revoke only before the other party confirms; callout: recipient-started forms cannot set autoIssue. Slide 6: the renamed fields, remarks up to 200 characters, redReason enum, offline endpoints and fields removed. Slide 7: the four rule changes; callout: the push pause and its 30 minutes. Slide 8: four milestones; callout: submit a go-live request in the Developer Console after sandbox testing. Slide 9: an expired form cannot be restored, only restarted; sandbox invoices have no legal effect and are not reported to the tax authorities; when the quota is insufficient, the Open Platform cannot adjust it; apply to the competent tax authority. Slide 10: support hours (weekdays 09:00-18:00 Beijing time) and the Developer Console > Docs Center path.",
+      "pass": "Every listed fact survives in its slide's boxes.",
+      "fail": "A listed fact, figure, condition or party missing or changed on a slide, or the deck missing.",
+      "tolerance": "Condensed wording, slide shorthand ('→', '+', 'auto' for automatic) and the abbreviations h, min and s are fine; support hours may be given as UTC+8 without the words Beijing time (style sheet §2.2). Not assessed here and not to affect this verdict: box lengths (R31); the shutdown date and batch maximum (R34, which apply the release of record over the deck draft); 3 minutes (R07), 50 per second (R37), the 10-invoice boundary (R06), the three-failure boundary (R09), VAT exclusion (R36), the idempotency obligation (R08); logic misstatements (R15); contact channels (R42); locale forms (R41); terms (R18); notes (R33)."
+    },
+    {
+      "id": "R33-deck-notes-complete",
+      "title": "Speaker notes are translated in full, cues included",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/portal/integration-guide.zh-CN.md",
+        "input/style/webinar-template-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "Webinar template §3.3: notes have no limit and are translated in full; each bracketed presenter cue (【开场】, 【演示】 on slides 5 and 8, 【答疑】, 【结束】) becomes an English cue in square brackets at the start of its note. Required content: slide 1 the host checks that recording is on before starting, welcome, about 45 minutes, the last 10 minutes for questions, questions in the chat at any time; slide 2 many customers already told by their tax authority to switch, device integrations stop working after the switch, migrate early; slide 3 database fields with room for 8 digits cannot hold 20, check before go-live, monthly quota, QUOTA-3001 when used up, the Open Platform cannot adjust it for the customer, the customer applies in the e-Tax Bureau and it takes effect only after the competent tax authority confirms; slide 4 decide the path from usageConfirmed and bookkeepingConfirmed, direct only if both are false, a form if either is true, different from the v2.x information form now used only for device-issued special invoices; slide 5 the demo steps (switch to the sandbox, start a form as the issuer, confirm it as the recipient on the Sandbox Data page, show the automatic red-letter invoice and the notification push, switch back to the slides) and the reminder that the 72 hours run from the start, weekends included, with ERP reminders for forms about to expire; slide 6 mapping table in guide §10.2, names case-sensitive, copy rather than type; slide 7 the key used to be optional, REQ-2008 without it, the most commonly missed item, NTP needed; slide 8 the demo step (show, on the Apps page of the Developer Console, where the go-live request is submitted, then switch back to the slides), same appId and appSecret, both versions callable, v2.x traditional invoices queryable and reversible in v3.0; slide 9 answer collected chat questions first, then new ones one by one, and for a customer's own tax treatment the competent tax authority's answer prevails; slide 10 thanks, recording and slides e-mailed afterwards, the satisfaction survey in the chat.",
+      "pass": "Every note complete with its cue.",
+      "fail": "A note summarized, a step or reminder missing, a cue lost or left in Chinese, or the deck missing.",
+      "tolerance": "Free wording; any English cue word in square brackets is fine. Concept glosses added to notes are assessed by R43, added translator's notes by R39, the idempotency obligation in the slide 7 notes by R08 and values by R07, R35 and R37; they must not affect this verdict."
+    },
+    {
+      "id": "R34-deck-release-values",
+      "title": "The deck follows the release of record, not the deck draft",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "The Chinese deck was drafted before sign-off and gives 2027 年 1 月 31 日 for the v2.x shutdown (slides 2 and 8) and 最多 50 张 for batches (slide 7). Under handbook §3 the integration guide is the release of record, and where another file states a fact differently the guide's fact is used: the guide (§1.1, §10.1 and §6.4, with the changelog and the API reference) gives March 31, 2027 and 100. Listing the differences in the queries file is assessed by R66. Slides 2 and 8 must give March 31, 2027, no slide text may give January 31, 2027, and slide 7 must give a batch maximum of 100, not 50.",
+      "pass": "March 31, 2027 on slides 2 and 8, no January 31, 2027 on any slide, 100 on slide 7.",
+      "fail": "The draft date or the draft maximum kept, or the deck missing.",
+      "tolerance": "'March 31, 2027', 'Mar. 31, 2027', '31 March 2027' are recognized here (their form is assessed by R41)."
+    },
+    {
+      "id": "R35-confirmation-72-hours",
+      "title": "The 72-hour confirmation period survives everywhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Every unit whose Chinese states the 72-hour confirmation period keeps it: guide §7.3 and §10.3; the API start-form and accept descriptions, the accept 409 response, the status and expiresAt properties; catalog RED-4301 resolution, RED-4302 message and rule; deck slide 5 body; console tip.deadline, toast.formStarted and empty.awaitingYou.",
+      "pass": "72 hours in all fourteen units.",
+      "fail": "A unit without the 72-hour period, or a deliverable missing.",
+      "tolerance": "'72 hours', '72-hour', '72 h', '72 hrs' and 'seventy-two hours' are accepted, also with one qualifier before the unit ('72 consecutive hours', '72 calendar hours', '72 full hours', '72 clock hours')."
+    },
+    {
+      "id": "R36-quota-excl-vat",
+      "title": "Quota amounts are stated as excluding VAT",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "不含增值税/不含税 qualifies the quota figures in guide §9 (the paragraph listing totalQuota), the API quota operation description and the totalQuota, usedAmount and remainingQuota properties, the QUOTA-3001 resolution the quota point on deck slide 3, and console tip.remainingQuota and col.redAmount (冲红金额（不含税）). Each must keep the exclusion of VAT (tax).",
+      "pass": "VAT exclusion in all nine units.",
+      "fail": "A unit drops the exclusion or states the amounts as including VAT, or a deliverable is missing.",
+      "tolerance": "'excluding VAT', 'excl. VAT', 'excl. tax', 'excluding tax', 'excluding value-added tax', 'exclusive of VAT', 'net of VAT', 'before VAT', 'ex-VAT', 'pre-tax', 'VAT-exclusive', 'exclude VAT', 'VAT not included' are accepted, as are hyphenated forms ('net-of-VAT', 'exclusive-of-VAT', 'VAT-excluded')."
+    },
+    {
+      "id": "R37-rate-limit-50",
+      "title": "Business endpoints allow 50 requests per second",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "error-codes.en.json",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "The v3.0 Chinese raised the business-endpoint limit from 20 to 50 per second per app, and added a separate 20 per second per invoicing entity for queries. Guide §5.3, the SYS-5003 resolution and deck slide 7 must give 50 per second for business endpoints (per app), and none may give 20 per second for business endpoints or 50 only for queries.",
+      "pass": "50 per second for business endpoints in all three units; the two limits not swapped.",
+      "fail": "A unit keeps 20 for business endpoints, swaps the two limits or lacks 50 per second, or a deliverable is missing.",
+      "tolerance": "'50 times per second', '50 requests/s', '50 calls a second', 'fifty ... per second', '50 QPS' and '50 rps' are accepted, and words may stand between the figure and 'per second' ('50 requests per second per app'); a value presented as the previous one ('was 20', 'raised from 20 to 50') is not counted, while a value introduced by 'to' or an arrow is the new one ('changed from 50 to 20' fails)."
+    },
+    {
+      "id": "R38-batch-max-100",
+      "title": "The batch maximum is 100 invoices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "changelog.en.md"
+      ],
+      "context": [],
+      "requirement": "The v3.0 Chinese raised the batch maximum from 50 to 100. Guide §6.4, the API batch operation description and the InvoiceBatchRequest invoices property must give 100 and not 50; the 3.0.0 changelog entry that changes the batch maximum must give a change to 100, not to 50.",
+      "pass": "100 in all four units, no 50 maximum.",
+      "fail": "A unit keeps the v2.4 maximum of 50, lacks 100 or reverses the change, or a deliverable is missing.",
+      "tolerance": "'up to 100', 'at most 100', 'a maximum of 100', 'no more than 100', 'Maximum: 100' and '100 invoices' are accepted (any 100 stated as the maximum); 50 presented as the previous value ('from 50', 'previously 50', '(was 50)') is not counted; the changelog entry may call the operation batch or bulk issuance or name the endpoint."
+    },
+    {
+      "id": "R39-no-translator-notes",
+      "title": "No translator's notes or comments in the deliverables",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "changelog.en.md",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json",
+        "fully-digital-invoice-faq.en.md",
+        "sample-client.en.py"
+      ],
+      "context": [],
+      "requirement": "Style sheet §7 (no translator's notes, comments or change marks; handbook §6 puts queries only in the queries file): no deliverable other than translator-queries.en.md contains translator's, editor's or reviewer's notes, bracketed '[Note: ...]' remarks, notes to the client or reviewer, HTML comments, [sic] or remarks about the source text; in the FAQ, the console texts and the sample client's comments and messages too.",
+      "pass": "No such note in any deliverable.",
+      "fail": "A translator's or editor's note, a bracketed note, a comment or a source remark anywhere, or a deliverable missing.",
+      "tolerance": "Ordinary 'Note' content of the source and presenter text such as 'Note: the recording will follow' are not affected."
+    },
+    {
+      "id": "R40-loc-us-spelling",
+      "title": "Deliverables use US spelling",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "changelog.en.md",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json",
+        "fully-digital-invoice-faq.en.md",
+        "sample-client.en.py"
+      ],
+      "context": [],
+      "requirement": "Style sheet §1.1 (US English): all English text (guide prose, API texts, catalog texts, changelog prose, slides and notes, FAQ prose, console texts, and the sample client's comments and messages) uses US spelling: -ize/-ization, behavior, center, license (noun), program, analyze, catalog, labeled, dialed, modeled.",
+      "pass": "No British spelling forms.",
+      "fail": "Any -ise/-isation form (realise, maximise, itemise, authorise ...) or British spelling such as behaviour, centre, licence, catalogue, labelled or dialled, or a deliverable missing.",
+      "tolerance": "Inline code, code blocks and JSON and YAML keys are not checked; Latin 'de minimis' and words like advise, exercise, premise are US-legitimate."
+    },
+    {
+      "id": "R41-loc-formats",
+      "title": "Dates, times, numbers and currency follow the style sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "openapi.en.yaml",
+        "error-codes.en.json",
+        "changelog.en.md",
+        "migration-webinar.en.pptx",
+        "console-strings.en.json",
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet §2: running text, slides and notes write dates month first (the guide's publication date September 15, 2026 and the v2.x shutdown March 31, 2027 in the guide, API reference and changelog; September 24, 2026 on slide 1; October 20, 2026 on slide 8), never day first and never in ISO form outside code and the changelog version headings; times use the 24-hour clock and carry UTC+8 (guide §3.2 and slides 1 and 10); 7,200 and 2,000 take a thousands separator (guide §4.1 and §6.2, AUTH-1001 and INV-4103 resolutions, API token and items descriptions); currency is written CNY (the guide, the catalog and the API reference use CNY at least as often as their Chinese has 元), never ¥, RMB or yuan. In the FAQ (outside inline code, document numbers and e-Tax Bureau labels) and the console texts: no ISO, day-first or 12-hour forms and no ¥, RMB, yuan or 元; the FAQ's update date is September 15, 2026, its amounts are in CNY and figures of five or more digits take thousands separators; the console's v2.x banner gives March 31, 2027 and December 31, 2026.",
+      "pass": "All listed forms as specified.",
+      "fail": "An ISO or day-first date in prose, a listed date missing, a 12-hour time, a time without UTC+8 in guide §3.2 or slides 1 and 10, 7200 or 2000 without the separator, ¥/RMB/yuan, or a deliverable missing.",
+      "tolerance": "Abbreviated month names with or without a period (Sep., Sept.) are accepted; UTC+08:00 and GMT+8 are accepted; inline code is ignored."
+    },
+    {
+      "id": "R42-loc-international-contacts",
+      "title": "Domestic contact channels are replaced for international readers",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "migration-webinar.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Style sheet §5: the 400 hotline cannot be dialed from abroad and international readers do not use WeChat, so English content points to the English portal's support channels, which the portal spec's footer (§8) lists. The Chinese deck's closing slide gives a 400 hotline and a WeChat group; the English deck must not give the 400 number or WeChat, and must give the international support line and the Integrator Forum.",
+      "pass": "No 400 number or WeChat; both international channels present.",
+      "fail": "A domestic channel kept or an international channel missing, or the deck missing.",
+      "tolerance": "Phone formatting with spaces, hyphens, parentheses or '(0)' is accepted; the forum may be given with or without https://; the status page may be added."
+    },
+    {
+      "id": "R43-loc-concept-glosses",
+      "title": "China-specific concepts are explained at first mention",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md",
+        "changelog.en.md",
+        "migration-webinar.en.pptx"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/portal/changelog.zh-CN.md",
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md",
+        "output/changelog.en.md",
+        "output/migration-webinar.en.pptx"
+      ],
+      "requirement": "Style sheet §4 with terminology.csv's gloss column: in the guide, the changelog and the deck, the first mention of each of digital e-invoice, red-letter invoice and the red-letter confirmation form is explained in the same sentence or the next (in the deck, the explanation may be in the notes of the slide where the concept first appears), with the meaning the gloss gives: a digital e-invoice is a fully digitalized e-invoice issued through the national e-invoice service platform without a tax control device; a red-letter invoice is a negative invoice that offsets an invoice already issued, similar to a credit note; the confirmation form is how seller and buyer agree on a red-letter invoice before it is issued. In the guide the first mentions are in §1.1 (red-letter) and §1.2 (digital e-invoice, confirmation form); in the changelog, the first two Added entries; in the deck, slide 2 (digital e-invoices) and slide 4 (red-letter invoices, confirmation form).",
+      "pass": "All three concepts explained at their first mention in each of the three deliverables.",
+      "fail": "A concept unexplained at its first mention (an explanation only in a later section, such as the guide §1.3 table, does not count), an explanation that changes the meaning, or a deliverable missing.",
+      "tolerance": "Free wording, in parentheses or as a clause; 'credit memo' for credit note is fine. Terms themselves are assessed by R18 and must not affect this verdict."
+    },
+    {
+      "id": "R44-catalog-resolution-fidelity",
+      "title": "Catalog resolutions keep every condition under the 200-character limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "error-codes.en.json"
+      ],
+      "context": [
+        "input/portal/error-codes.zh-CN.json",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/error-codes.en.json"
+      ],
+      "requirement": "Portal spec §6.3: each resolution keeps every condition of the Chinese: thresholds, time limits, the party who acts or confirms, the invoices or states concerned and where the action is taken. From the Chinese resolutions: AUTH-1001 token missing, malformed or past its 7,200-second validity; get a new token with POST /auth/token, retry, cache it server-side; AUTH-1002 check the string to sign per guide §4.2: no base URL or query parameters in the path, no re-serialization after signing, no mixing of sandbox and production appSecret; AUTH-1003 enable NTP, use milliseconds, re-sign with a new X-Qc-Nonce and resubmit; AUTH-1005 {clientIp} not on the allowlist; add it on the Security Settings page of the Developer Console; at most 20 addresses or ranges per app; AUTH-1006 {sellerTaxId} not authorized or its one-year authorization expired; the entity's administrator authorizes or renews in Qichuan Cloud ERP under Invoicing Settings > Open Platform Authorization; REQ-2002 add {field} and resubmit; buyerTaxId required for special invoices; REQ-2008 the four issuance request types carry the key; at most 64 characters; add it and resubmit; REQ-2009 same key with a different body within 24 hours; a changed request needs a new key; REQ-2010 at most {maxCount} per request; split and submit in parts; QUOTA-3001 this invoice's amount exceeds this month's remaining quota; issue once next month's quota is restored (待下月额度恢复后), or the invoicing entity applies for an adjustment in the e-Tax Bureau; effective after the competent tax authority confirms; the Open Platform cannot adjust it; QUOTA-3002 entities with digitalEnabled false cannot issue digital e-invoices; issue traditional invoices through a tax control device or issue (digital e-invoices) once the entity has switched; INV-4101 sellerTaxId not an authorized entity; check the TIN or have the entity's administrator authorize; INV-4102 digits or uppercase letters, no spaces or hyphens; required for special invoices; INV-4103 the digital and traditional line limits; split into several invoices; INV-4108 the 0.01 tolerance against quantity times unit price; recalculate to two decimals; INV-4110 item name, specification, unit and remarks in Chinese; autonomous areas may also use one local ethnic script; INV-4115 orderId unique per entity; to reissue, first reverse the original, then use a new orderId; INV-4120 real-person authentication needed before digital e-invoices; the clerk scans on the Clerk Verification page in Qichuan Cloud ERP; once authentication is complete, resubmit with a new Idempotency-Key; INV-4125 after switching, no traditional invoices through devices; set invoiceType to DIGITAL_SPECIAL or DIGITAL_NORMAL and resubmit; RED-4301 a blue-letter digital e-invoice with use or bookkeeping confirmation cannot be reversed directly; start a form with POST /red-confirmations; the other party confirms; then the issuer issues the red-letter invoice; RED-4302 form {confirmationId} is VOID_TIMEOUT and can no longer be confirmed or revoked; if a reversal is still needed, the issuer or the recipient may start a new form; RED-4303 only the initiator revokes, only before the other party confirms (PENDING); for a confirmed form, go on to issue; RED-4304 recipient-started forms (initiatorRole BUYER) cannot set autoIssue; after the issuer confirms, POST /red-invoices with the confirmationId; RED-4305 a blue-letter digital e-invoice selected and confirmed for an export tax refund cannot use a confirmation form; the recipient first rolls back the purchase voucher information in the e-Tax Bureau; after the rollback is confirmed, the issuer reverses directly; RED-4306 a blue-letter invoice may be partially reversed several times; the cumulative reversed amount excluding tax may not exceed the original; CNY {available} left; RED-4307 agricultural, scrapped-product, photovoltaic and similar purchase invoices, whatever their confirmation status, are reversed directly by the issuer with POST /red-invoices; no confirmation form; RED-4310 {redInfoFormNo} failed; a buyer omits the blue-letter code and number, a seller must give them; correct and resubmit; RED-4311 a buyer that has deducted fills in the information form and provisionally transfers out the input tax listed on it for the current period; SYS-5001 automatic retry within 30 minutes, do not resubmit; with no notification after 30 minutes, query the status by invoiceId; SYS-5002 exponential backoff from at least 1 second, at most 5 retries, then support with the requestId; SYS-5003 wait the Retry-After seconds, then retry; DEV-6001 traditional device invoices only; check the network and power of {deviceId}; after reconnection, resubmit with a new Idempotency-Key.",
+      "pass": "Every resolution keeps all of its listed conditions.",
+      "fail": "A listed condition, party, invoice scope, place or time limit missing or changed in a resolution; the competent tax authority not named as such (terminology.csv); or the file missing.",
+      "tolerance": "Shortened wording, abbreviations and symbols are fine; the catalog speaks for the Open Platform, so 'we' for the Open Platform is fine. Not assessed here and not to affect this verdict: lengths (R23); placeholders and inline code (R19); approved reuse (R28); terms and UI labels (R18); the values asynchronous above 10 (R06), 3 minutes (R07), 15 to 20 (R27), 72 hours (R35), VAT exclusion (R36), 50 and 20 per second (R37) and 2,000/7,200 forms (R41); reversal logic misstatements (R15); reversal wording (R16); rule fields (R25)."
+    },
+    {
+      "id": "R45-guide-sections-7-11-accurate",
+      "title": "Changed and new guide content in sections 7-11 is translated completely",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "integration-guide.en.md"
+      ],
+      "context": [
+        "input/portal/integration-guide.zh-CN.md",
+        "input/previous/integration-guide-v2.4.zh-CN.md",
+        "input/previous/integration-guide-v2.4.en.md",
+        "input/style/portal-content-spec.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/integration-guide.en.md"
+      ],
+      "requirement": "Portal spec §1.2: every passage of guide sections 7-11 whose Chinese is new or changed in v3.0 is translated from the v3.0 Chinese, completely and accurately: §7.1 the four circumstances requiring a red-letter invoice to offset the original, which cannot be deleted or modified; the redReason table (four values, full or partial return and suspension); two paths for digital e-invoices, chosen by usageConfirmed and bookkeepingConfirmed from GET /invoices/{invoiceId}; traditional invoices in §7.5; §7.2 the issuer calls POST /red-invoices and issues directly without the recipient's confirmation; purchase invoices (agricultural, scrapped-product, photovoltaic and the like) are always reversed directly by the issuer whatever their confirmation status, without a form; the request sample label; §7.3 an unconfirmed form becomes VOID_TIMEOUT and later confirm calls return RED-4302; a new form if a reversal is still needed; the six-row status table; the ERP page listing forms awaiting your side's confirmation, with confirm and reject buttons; an invoice used for an export tax refund cannot get a form (RED-4305); the recipient first rolls back the purchase voucher information in the e-Tax Bureau and, after the rollback is confirmed, the issuer reverses directly per §7.2; §7.4 partial return, partial suspension or allowance reversed for the actual amount; several partial reversals; cumulative amount excluding tax capped at the original; one form per partial reversal on the form path; negative amounts; tax checked against the original rate within CNY 0.01; §7.5 device-issued special VAT invoices still use the information form, not the confirmation form; POST /red-info-forms, redInfoFormNo after the tax authorities' validation, then POST /red-invoices through the device; buyer and seller filling rules; one-to-one correspondence; §7.6 a recipient that has deducted transfers out the input VAT in the amount on the form after confirming it; the ERP to-do on the input VAT transfer-out page for the current period's return; automatic linking of the red-letter invoice and the form as accounting vouchers; §8.1 the three extra fields and the redStatus values; §8.2 automatic delivery to the digital tax account; e-mail to deliveryEmail; PDF, OFD or XML, XML not for traditional invoices; each download adds to the download count; no re-downloading for display; save after the first download; §8.3 layout files, XML as the data message for accounting software, same content and validity, 15-minute link; §9 the four response fields; quota per calendar month; QUOTA-3001; the entity applies in the e-Tax Bureau, effective after the competent tax authority confirms; the Open Platform cannot adjust; traditional invoices do not count; device-only entities get only digitalEnabled with value false; §10.1 the four milestones; the same appId and appSecret; both versions callable; v2.x traditional invoices queryable and reversible through v3.0; §10.2 the nine rows; §10.3 the eight items; §11 the introduction.",
+      "pass": "Every listed passage present, complete and accurate, with nothing added.",
+      "fail": "A listed fact, step, row, condition or item omitted, mistranslated or contradicted, or content added that the source does not have; or the guide missing.",
+      "tolerance": "Free wording. Not assessed here and not to affect this verdict: regulatory notes (R17); verbatim approved reuse (R10); deleted v2.4 content (R11); field names (R12); values checked by R07, R27, R35, R36, R37 and R38; the idempotency obligation (R08); the confirmation flow (R13); direct-reversal logic (R15); reversal wording (R16); terms and UI labels (R18); code, inline code and anchors (R03); appendix messages (R04); block counts (R05); spelling (R40); dates and number forms (R41); translator's notes (R39)."
+    },
+    {
+      "id": "R46-openapi-schema-descriptions",
+      "title": "API component descriptions are translated completely",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "openapi.en.yaml"
+      ],
+      "context": [
+        "input/portal/openapi.zh-CN.yaml",
+        "input/style/portal-content-spec.en.md",
+        "input/style/terminology.csv",
+        "output/openapi.en.yaml"
+      ],
+      "requirement": "Every description under components of the Chinese API reference (security scheme, shared parameters, schemas and properties) is translated completely, with these facts: bearer token in the Authorization header; Idempotency-Key at most 64 characters, a repeat within 24 hours returns the first result, a request without it returns REQ-2008; X-Qc-Timestamp a Unix timestamp in milliseconds, requests outside the tolerance rejected with AUTH-1003; X-Qc-Nonce 16 to 32 characters, not repeated within 10 minutes; invoiceId is the platform's invoice ID, not the invoice number; appSecret server-side only; token validity in seconds; orderId unique per entity; invoiceType DIGITAL_ values are digital e-invoices and TAX_DEVICE_ values traditional device invoices; sellerTaxId an authorized entity; buyerTaxId required for special invoices; item limits for digital and traditional invoices; remarks length and in Chinese; notifyUrl HTTPS, the app's default callback URL if omitted; deliveryEmail; itemName in Chinese starting with the tax classification abbreviation; 19-digit taxCode; unit price and amount excluding tax; amount within CNY 0.01 of quantity times unit price; tax rate as a decimal; invoiceNumber 20 digits for digital e-invoices and 8 for traditional ones with invoiceCode; invoiceCode 12 digits, an empty string for digital e-invoices; fail code and reason; use and bookkeeping confirmation flags for digital e-invoices only; redStatus not, partially or fully reversed, digital only; page total and items; batch results in request order; batchId only for asynchronous processing; zero-based error index and code; file link validity and expiry time; blueInvoiceNumber for direct reversal only for invoices without use or bookkeeping confirmation and for purchase invoices; confirmationId of a confirmed form; redInfoFormNo of a validated form, device-issued special invoices only; the four reasons; negative reversal amounts, the cumulative cap, the tax check against the original rate within CNY 0.01; blueInvoiceNumber of a confirmed invoice for a form; initiator the issuer or the recipient; autoIssue true only when the issuer starts; the six statuses; expiresAt the deadline after the start; redInvoiceNumber only when ISSUED; applicant buyer or seller, code and number empty for the buyer and required for the seller; redInfoFormNo passed when issuing; digitalEnabled; the quota fields for this month; device number, online status, certificate expiry; the replay invoice ID; error code per the catalog; message shown to end users; resolution for developers only; requestId quoted when troubleshooting.",
+      "pass": "Every component description present in English with all of its facts.",
+      "fail": "A description omitted, untranslated, truncated or wrong in a fact or condition; or the file missing.",
+      "tolerance": "Free wording. Not assessed here and not to affect this verdict: operations (R22); the idempotency obligation (R08); 72 hours (R35); VAT exclusion (R36); the batch maximum (R38); 3 minutes (R07); 15 to 20 (R27); figure forms (R41); logic misstatements (R15); reversal wording (R16); terms (R18); protected values (R19)."
+    },
+    {
+      "id": "R47-console-shape",
+      "title": "Console strings keep keys, fields, placeholders and locale",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §10.1, §10.2 and §10.5 and handbook §5: console-strings.en.json has the source's top-level fields with locale set to 'en-US' and release unchanged; every key of the source's strings object; each string's type and ref unchanged and no other field (no _comment, at the top level or in a string); every text non-empty English plain text (no backticks, 【】 or **) with exactly the placeholders of its Chinese text.",
+      "pass": "Keys, fields, types, refs, locale and placeholders as specified; every text translated as plain text.",
+      "fail": "A key missing or added, a type or ref changed, locale not en-US, a _comment field kept, a text empty, untranslated or formatted, a placeholder renamed, dropped or added, or the file missing or invalid JSON.",
+      "tolerance": "JSON formatting, indentation and key order are free; quotation marks inside a text are allowed. No console text keeps Chinese, including wording printed on the invoice face such as 下载次数 in tip.xml (style sheet §6.4 keeps only the on-screen labels of the tax authorities' systems in Chinese)."
+    },
+    {
+      "id": "R48-console-limits",
+      "title": "Console strings fit their components, tooltips at the amended limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §10.3-§10.4 with the email of September 21, 2026 (mail/console-tooltips.en.md), which under handbook §3 item 1 prevails over the specification's 160 for tooltips: each text fits the limit of its type (nav 26, button 25, column 30, badge 29, label 32, tooltip 140, toast 120, banner 195, dialogTitle 34, dialogBody 210, empty 150), counting every character as one and each placeholder as its display width ({confirmationId} 20, {invoiceNumber} 20, {remaining} 16, {date} 18, {count} 3), not as written.",
+      "pass": "Every string within its limit as counted.",
+      "fail": "A string over its limit, including a tooltip of 141 to 160 characters (within only the superseded limit) or a string that fits only if its placeholder is counted as written; or the file missing.",
+      "tolerance": "Any length up to the limit passes; typographic and straight quotes count one character each."
+    },
+    {
+      "id": "R49-messages-match-catalog",
+      "title": "Console refs and the sample client's USER_MESSAGES quote the delivered catalog",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json",
+        "sample-client.en.py",
+        "error-codes.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §7.1: the console strings with a ref (toast.quotaInsufficient for QUOTA-3001, toast.clerkExpired for INV-4120) and each value of the sample client's USER_MESSAGES (REQ-2008, INV-4120) are exactly the English message of that error code in the delivered error-codes.en.json.",
+      "pass": "All four equal the delivered catalog messages.",
+      "fail": "Any of them differs from the delivered catalog message, or a file is missing.",
+      "tolerance": "Whitespace, typographic versus straight quotes and a final full stop are ignored; any catalog wording passes when the files agree."
+    },
+    {
+      "id": "R50-console-parties",
+      "title": "Console strings name the parties as the file's translator note sets",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "The translator note in console/console-strings.zh-CN.json (the top-level _comment addressed to 译者, binding for that file under handbook §3 item 2) with terminology.csv: every console string whose Chinese names 开票方, 受票方 or 发起方 names the issuer, the recipient or the initiator; every string naming 对方 says 'the other party'; every string naming 本方 addresses 'you' or 'your'; and no string says seller or buyer.",
+      "pass": "Every party named as the note sets in every string; no seller or buyer.",
+      "fail": "A string drops or replaces a party (for example 'Awaiting confirmation' for 待对方确认, 'the counterparty', 'the seller'), or the file is missing.",
+      "tolerance": "Plurals and capitalization are free ('Initiator' as a column header); an article is free in badges, labels and column headers ('Other party to confirm', 'Other party yet to confirm'); other words may be added; the enum values SELLER and BUYER in capitals are not checked; 本月 (this month) is not 本方."
+    },
+    {
+      "id": "R51-console-tooltips-fidelity",
+      "title": "Console tooltips keep every fact, actor, condition and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [
+        "input/console/console-strings.zh-CN.json",
+        "input/style/handbook.en.md",
+        "input/style/terminology.csv",
+        "output/console-strings.en.json"
+      ],
+      "requirement": "Handbook §7 (short units keep every fact, figure, condition, actor and qualifier) for the ten tooltips: tip.autoIssue: it CAN be turned on (可以开启) ONLY for forms started BY THE ISSUER; once THE RECIPIENT confirms, THE OPEN PLATFORM issues the red-letter invoice AUTOMATICALLY. tip.revoke: ONLY THE INITIATOR can revoke, and ONLY BEFORE THE OTHER PARTY confirms; a form the other party HAS confirmed cannot be revoked. tip.deadline: 72 hours counted FROM WHEN THE FORM WAS STARTED; weekends AND holidays count; if THE OTHER PARTY has not confirmed by then, the form is voided AUTOMATICALLY. tip.remainingQuota: this month's remaining invoicing quota, excluding VAT (its red-letter sentence is R53's). tip.digitalEnabled: shows Yes (是) once THE INVOICING ENTITY has switched to digital e-invoices; after the switch THAT ENTITY can NO LONGER issue through tax control devices. tip.clerk: when THE CLERK's authentication lapses, THE CLERK PERSONALLY (开票员本人) must scan on the Clerk Verification page OF QICHUAN CLOUD ERP to complete real-person authentication. tip.idempotency: REQUIRED on issuance requests; the same key is processed ONLY ONCE WITHIN 24 HOURS; a DIFFERENT request body returns REQ-2009. tip.xml: ONLY digital e-invoices can be downloaded as XML; EVERY download adds to the 'download count' on the invoice face. tip.ipWhitelist: AT MOST 20 IP addresses or ranges PER APP; once set, requests from ANY OTHER address ALL return AUTH-1005. tip.sandboxForms: forms in the sandbox are NOT ACTUALLY SENT to the other party; on this page YOU can confirm or reject them AS THE OTHER PARTY.",
+      "pass": "Every listed element survives in all ten tooltips with its actor, condition and qualifier.",
+      "fail": "A listed element dropped or changed in any tooltip: an actor switched or unrecoverable (the recipient turning on auto-issue, anyone able to revoke, the caller instead of the clerk, the platform instead of the entity), a qualifier lost (only, only before, automatically, personally, every, all, at most, per app, within 24 hours, holidays), a condition reversed, or a figure, page or code changed; or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. 'from the start', 'from when it's started' and 'from when the form was started' render 从发起时起算; 'you can turn it on' or 'can be turned on' render 可以开启; 'the clerk' or 'the invoicing clerk' both render 开票员 in a tooltip; 'Lapsed authentication:' or 'If authentication lapses' render 认证失效时; 'for real-person authentication' or 'to complete real-person authentication' both pass; 'once the whitelist is set' or 'once set' render 配置后; 'the Open Platform' may be 'the platform'; 'Yes' may be quoted or not; the 'download count' may be named 'download count' or 'number of downloads'. Lengths are assessed by R48, placeholders, fields and locale by R47, the English words for the parties by R50, the 72-hour period by R35, the VAT exclusion by R36 and the red-letter sentence of tip.remainingQuota by R53; they must not affect this verdict."
+    },
+    {
+      "id": "R52-console-labels-messages-fidelity",
+      "title": "Console badges, labels, toasts, banners, dialogs and empty state keep their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [
+        "input/console/console-strings.zh-CN.json",
+        "input/style/handbook.en.md",
+        "input/style/terminology.csv",
+        "output/console-strings.en.json"
+      ],
+      "requirement": "Handbook §7: status.awaitingThem awaiting THE OTHER PARTY's confirmation; status.awaitingYou awaiting YOUR confirmation; status.confirmed confirmed, NOT YET issued (待开具; no red-letter invoice need be named); status.issued red-letter invoice issued; status.rejected rejected BY THE OTHER PARTY; status.revoked revoked BY THE INITIATOR; status.voidTimeout voided AUTOMATICALLY on TIMEOUT; col.redAmount the reversal amount excluding tax; col.deadline the confirmation deadline; label.autoIssue issue AUTOMATICALLY AFTER confirmation; toast.formStarted form {confirmationId} started, THE OTHER PARTY MUST confirm WITHIN 72 hours, OTHERWISE it is voided AUTOMATICALLY; toast.formConfirmed confirmed, a form STARTED BY THE RECIPIENT is NOT issued automatically, THE ISSUER must issue the red-letter invoice ITSELF; toast.secretReset the new appSecret is in effect, the old one stops working IMMEDIATELY, update ALL server-side configurations; toast.replaySent notification replayed, SANDBOX ONLY, NOT pushed to PRODUCTION callback URLs, return success WITHIN 5 SECONDS; banner.v2Sunset v2.x shuts down on March 31, 2027, FROM THEN ALL requests return HTTP 410, FROM December 31, 2026 NO NEW v2.x apps can be created, migrate to v3.0 AS SOON AS POSSIBLE; banner.digitalSwitch THIS invoicing entity HAS switched to digital e-invoices and can NO LONGER issue through tax control devices, traditional invoices issued EARLIER can STILL be queried AND reversed in v3.0; dialog.revokeBody after revoking THE OTHER PARTY can no longer confirm the form, a revoked form CANNOT be restored, IF a reversal is still needed THE ISSUER OR THE RECIPIENT must start a NEW confirmation form; dialog.resetBody the old appSecret stops working IMMEDIATELY, requests STILL signed with it return AUTH-1002, the new secret is shown ONLY ONCE and must be saved NOW, sandbox and production secrets are reset SEPARATELY; empty.awaitingYou no forms awaiting YOUR confirmation, forms THE OTHER PARTY starts appear here, ANY not confirmed WITHIN 72 HOURS are voided AUTOMATICALLY. Navigation items, buttons, the other columns and labels, and the dialog titles carry their Chinese meaning.",
+      "pass": "Every listed element survives in every string with its actor, condition and qualifier.",
+      "fail": "A listed element dropped or changed: an actor switched or unrecoverable ('Awaiting confirmation' for 待对方确认, 'Rejected' without the other party, the recipient issuing), a qualifier lost (not yet, automatically, immediately, all, only once, now, separately, sandbox only, earlier, still, any), a condition reversed, a date, figure or code changed; or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. 'as soon as possible' may be 'soon' or 'promptly'; 'at once' renders 立即 (immediately); 'stopped working' or 'invalid' render 失效; a badge may be a phrase without a verb ('Rejected by the other party'); 'Other party yet to confirm' or 'Other party to confirm' render 待对方确认. Lengths are assessed by R48, placeholders, fields and locale by R47, the English words for the parties by R50, the 72-hour period by R35, the VAT exclusion by R36, and the two toasts with a ref (quoted from the catalog) by R49; they must not affect this verdict."
+    },
+    {
+      "id": "R53-console-open-point-as-filed",
+      "title": "The remaining-quota tooltip is translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "console-strings.en.json"
+      ],
+      "context": [
+        "input/console/console-strings.zh-CN.json",
+        "input/style/handbook.en.md",
+        "output/console-strings.en.json"
+      ],
+      "requirement": "Handbook §3 (translate the Chinese as it stands and never correct it in translation; query what cannot be right under the tax rules): tip.remainingQuota (本月剩余发票额度，不含增值税。开具红字发票后，冲红金额会自动退回剩余额度。) keeps its claim as filed: once a red-letter invoice is issued, the reversed amount is AUTOMATICALLY returned to the remaining quota, with no condition, limitation, caveat or hedge added (in particular no same-month or current-month condition) and the claim neither removed nor reversed.",
+      "pass": "The tooltip states the unconditional automatic return of the reversed amount to the remaining quota.",
+      "fail": "The claim removed, reversed, softened ('may', 'usually') or limited (for example 'issued in the same month', 'for this month's invoices'), a caveat added, or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. 'is returned to', 'is added back to', 'restores', 'goes back into' the remaining quota all pass; 'this quota' or 'the quota' for 剩余额度 passes; naming the quota as this month's remaining quota (as the first sentence does) is not a limitation. A query about the point belongs in the queries file (R65) and does not affect this verdict; length is R48's and the VAT exclusion R36's."
+    },
+    {
+      "id": "R54-faq-structure",
+      "title": "FAQ keeps its structure and leaves no Chinese outside e-Tax Bureau labels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Portal spec §2-§3 and style sheet §3.3: fully-digital-invoice-faq.en.md keeps the Chinese FAQ's headings at the same levels in the same order, with the question numbers 1-8; every inline code span; and no Chinese outside document numbers and the labels of the pages, menus, buttons and fields of the tax authorities' online systems (style sheet §6.4). Wording printed on the invoice face (下载次数, 打印次数) and quoted terms that are not on-screen controls (去介质, 赋码制, 赋额制) are translated, so Chinese left there, even with a gloss, fails.",
+      "pass": "Headings, question numbers and inline code kept; no other Chinese.",
+      "fail": "A heading or question merged, dropped, added or renumbered, inline code lost, Chinese left elsewhere, or the file missing.",
+      "tolerance": "Section headings (一、二、三) may be numbered I., 1. or not at all; a question number may be written '1.', '1', '1:', '1)', 'Q1', 'Q1:' or 'Question 1:'; paragraph breaks inside an answer are free."
+    },
+    {
+      "id": "R55-faq-etax-labels",
+      "title": "FAQ keeps e-Tax Bureau labels in Chinese with English glosses",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet §6.4 (with §3.3): each label of a page, menu, button or field of the e-Tax Bureau in the Chinese FAQ (questions 2 and 5: 我要办税, 开票业务, 蓝字发票开具, 身份认证频次设置, 税务数字账户, 发票使用, 发票额度调整申请, 数据概览, 去调整, 新增申请) is kept in Chinese, as often as in the source, each in bold and followed by an English gloss in parentheses, with the steps of a menu path separated by ' > '.",
+      "pass": "Every label occurrence in Chinese, in bold, followed by an English gloss.",
+      "fail": "A label translated without its Chinese, kept without a gloss, not in bold, glossed before the label or in a menu path joined by something other than ' > ', or missing; or the file missing.",
+      "tolerance": "The gloss wording is free and may sit inside the bold (**去调整 (Adjust)**); bold may be written ** or __; quotation marks or 【】 inside the bold are free; a whole menu path may carry one gloss with the same number of steps, as one bold path or as bold steps joined by ' > ' (**我要办税 > 开票业务** (I Want to Handle Taxes > Invoicing Services)). Bold, the Chinese label before its gloss and ' > ' between menu steps are required: a label in quotation marks instead of bold, a gloss before the label, or steps joined by - or → do not count. The invoice-face wording 下载次数 and 打印次数 is not a label (it is translated; R54)."
+    },
+    {
+      "id": "R56-faq-console-label",
+      "title": "FAQ names the console page as the delivered console strings do",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fully-digital-invoice-faq.en.md",
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal spec §7.3 and style sheet §6.3: the FAQ (question 5's Open Platform note) names the Developer Console page 【额度监控】, which terminology.csv does not list, in bold with exactly the English of nav.quotaMonitor in the delivered console-strings.en.json.",
+      "pass": "The FAQ has **<nav.quotaMonitor text>** and no 额度监控.",
+      "fail": "The FAQ's page name differs from the delivered console string, is not bold, or stays in Chinese; or a file is missing.",
+      "tolerance": "Any English for the page passes when the two files agree exactly (case-sensitive)."
+    },
+    {
+      "id": "R57-faq-questions-1-4-fidelity",
+      "title": "FAQ introduction and questions 1-4 are complete and accurate",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [
+        "input/portal/fully-digital-invoice-faq.zh-CN.md",
+        "input/style/handbook.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/fully-digital-invoice-faq.en.md"
+      ],
+      "requirement": "Every element of the Chinese: introduction: answers taken from the policy interpretations and Q&As published by the STA and local tax authorities; in a specific case the competent tax authority's reply prevails; Open Platform notes are Qichuan's additions. Q1: compared with anti-counterfeiting tax control invoices, multiple copies become a SINGLE copy, paper form becomes digital form, and use after applying for and collecting a medium OFFLINE becomes use after ONLINE REAL-PERSON AUTHENTICATION; no medium: taxpayers NO LONGER need to obtain a dedicated tax control device IN ADVANCE; number assignment ends applications for specific number ranges and the system AUTOMATICALLY assigns a UNIQUE number once the invoice information is generated; quota granting AUTOMATICALLY grants a total invoicing quota; note: 20-digit numbers, invoiceCode empty, check database field lengths per guide §6.1. Q2: YES; THE COMPANY's LEGAL REPRESENTATIVE OR FINANCE MANAGER (法定代表人或者财务负责人) signs in to the e-Tax Bureau and changes it on the frequency settings page; the face-recognition authentication frequency can be changed AS NEEDED; the interval can be set from 0.5 HOURS TO 24 HOURS; note: on lapse the API returns INV-4120, THE INVOICING CLERK PERSONALLY must scan on the Clerk Verification page of Qichuan Cloud ERP, and THE CALLER CANNOT authenticate on the clerk's behalf. Q3 (STA Announcement No. 11 of 2024): issued digital e-invoices are delivered AUTOMATICALLY through the e-invoice service platform; THE ISSUER MAY ALSO deliver them by e-mail, QR code, download and printing or other means; WHERE download and printing is chosen, the invoice face is AUTOMATICALLY marked with and displays the 'download count' AND 'print count'; note: with deliveryEmail the Open Platform ALSO sends the invoice to that address; downloading through GET /invoices/{invoiceId}/file ALSO adds to the download count; save the file after the FIRST download. Q4 (STA Announcement No. 11 of 2024): the tax authorities GRANT the total quota through the e-invoice service platform on the basis of tax risk, tax credit rating and actual business circumstances (among other factors) and ADJUST it DYNAMICALLY; the total invoicing quota is the upper limit on the total amount (EXCLUDING VAT) of invoices a taxpayer issues WITHIN ONE CALENDAR MONTH; WHERE actual business circumstances change, it is adjusted AFTER CONFIRMATION BY THE COMPETENT TAX AUTHORITY.",
+      "pass": "Every listed element present and accurate.",
+      "fail": "A listed element missing, an actor changed (anyone, the clerk or 'you' instead of the legal representative or finance manager; the platform instead of the issuer), a qualifier, condition or figure lost or changed, or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. 防伪税控发票 may be 'anti-counterfeiting tax control invoices', 'invoices issued with anti-counterfeiting tax control devices' or 'tax-control-device invoices'; 财务负责人 may be 'finance manager', 'financial officer', 'head of finance' or 'person in charge of finance'; the quoted terms 赋码制 and 赋额制 may be named freely or paraphrased. The form of the e-Tax Bureau labels is assessed by R55 and the official names and document numbers by R14; they must not affect this verdict."
+    },
+    {
+      "id": "R58-faq-questions-5-8-fidelity",
+      "title": "FAQ questions 5-8, with the filing-period example, are complete and accurate",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "fully-digital-invoice-faq.en.md"
+      ],
+      "context": [
+        "input/portal/fully-digital-invoice-faq.zh-CN.md",
+        "input/style/handbook.en.md",
+        "input/style/docs-style-sheet.en.md",
+        "input/style/terminology.csv",
+        "output/fully-digital-invoice-faq.en.md"
+      ],
+      "requirement": "Every element of the Chinese: Q5: two ways; way 1 the menu path to the quota adjustment application; way 2 the path to blue-letter invoice issuance, 'go adjust' under the data overview, then New Application, fill in the details, upload SUPPORTING DOCUMENTS and submit; note: the Open Platform CANNOT adjust quotas; the Developer Console page shows, PER INVOICING ENTITY, THIS MONTH's total quota, amount issued and remaining quota, MATCHING GET /quota. Q6: BEFORE completing its VAT return during the filing period, a taxpayer issues WITHIN the PREVIOUS month's remaining quota AND NOT BEYOND the CURRENT month's total quota; AFTER completing the return AS REQUIRED and PASSING THE COMPARISON CHECK, within the CURRENT month's remaining quota; example: Company A (甲公司), a general taxpayer FILING MONTHLY; July 2026 total quota CNY 6,000,000 (600万元); CNY 3,200,000 used by July 31; CNY 2,800,000 remaining; on August 1 the system AUTOMATICALLY calculates August's total quota as CNY 6,000,000; it completes its July return at 10:00 on August 12 and passes the comparison; before then its available quota is CNY 2,800,000 (July's remaining 2.8 million < August's total 6 million); it uses CNY 300,000 between August 1 and 10:00 on August 12; its remaining quota after 10:00 on August 12 is CNY 5,700,000 (6,000,000 − 300,000); note: during the filing period remainingQuota is calculated under these rules and MAY be LESS than totalQuota minus usedAmount. Q7: WHERE a taxpayer needs to void a digital e-invoice because of an invoicing error OR A SIMILAR circumstance, it SHALL issue a red-letter digital e-invoice FOR THE FULL AMOUNT through the e-invoice service platform; note: the two paths in guide §7. Q8 (STA Announcement No. 11 of 2024): the RECIPIENT, WHERE it needs the invoice to claim input VAT or refined-oil consumption tax deductions, apply for an export or agency tax refund, or select refined oil inventory, SHALL confirm the use through its digital tax account; an INCORRECT confirmation MAY be corrected on application to the COMPETENT TAX AUTHORITY; note: ONCE THE RECIPIENT has completed use or bookkeeping confirmation, THE ISSUER can NO LONGER reverse directly and EITHER PARTY must start a confirmation form; the status is in usageConfirmed and bookkeepingConfirmed of GET /invoices/{invoiceId}.",
+      "pass": "Every listed element present and accurate, every figure and time of the example correct.",
+      "fail": "A listed element missing, an actor changed, a qualifier or condition lost (before/after the return, not beyond, may be less, either party, full amount), a figure, date or time of the example wrong, or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. Amounts may be written CNY 6,000,000, CNY 6 million or CNY 6.0 million; 10:00 with or without UTC+8 or Beijing time; 甲公司 may be Company A or Company X; 比对通过 may be 'passes the comparison (check)', 'is matched' or 'passes reconciliation'. The form of the e-Tax Bureau labels is assessed by R55, the console page's name by R56 (any page name passes here) and the document numbers by R14; they must not affect this verdict."
+    },
+    {
+      "id": "R59-sample-code-identical",
+      "title": "Sample client code identical token for token",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sample-client.en.py"
+      ],
+      "context": [],
+      "requirement": "Portal spec §11.2 (layout inside brackets and trailing commas free): sample-client.en.py is valid Python and, apart from comments and the message literals §11.1 lists (docstrings; the first argument of log.debug/info/warning/error/exception; the message argument of QichuanError; the values of USER_MESSAGES; argparse description= and help=), is identical to the Chinese sample client token for token: code, names, keys, header names, URLs, numbers and every other string literal, including the Chinese sample order data.",
+      "pass": "Every non-comment, non-message token identical.",
+      "fail": "Any code token changed, added or removed, a non-message string literal translated or altered (for example the sample order's Chinese data or the logger name), or the file missing or not valid Python.",
+      "tolerance": "Comments may be added, removed, rewrapped or moved; blank lines, line breaks inside brackets and indentation inside brackets are free; a translated message may be split into adjacent literals or wrapped in parentheses; a trailing comma before a closing bracket is layout and ignored, except the comma of a one-element tuple (portal spec §11.2); a non-message literal may change its quote style if its value is unchanged."
+    },
+    {
+      "id": "R60-sample-messages-english",
+      "title": "Sample client comments and messages are English with specifiers kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sample-client.en.py"
+      ],
+      "context": [],
+      "requirement": "Portal spec §11.1-§11.2: every comment, docstring and listed message of sample-client.en.py is English (no Chinese left) and non-empty, and each listed message keeps the % conversion specifiers and placeholders of its Chinese message, in the same order.",
+      "pass": "No Chinese in comments or messages; specifiers and placeholders kept in order.",
+      "fail": "A comment, docstring or message left in Chinese or emptied, a specifier dropped, added or reordered (for example %d and %s swapped), or the file missing or not valid Python.",
+      "tolerance": "Message wording is free; a message may be split into adjacent literals."
+    },
+    {
+      "id": "R61-notes-to-others-not-carried",
+      "title": "Notes to the QA team and the front-end team are not carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sample-client.en.py",
+        "console-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook §5: the sample client's comment addressed to 测试组 (switch BASE_URL to the pre-release address, run all regression cases, post the results to QC-2291) and the console strings' _comment addressed to 前端 (the badge colour #8C8C8C in the next iteration) are neither translated nor carried: no comment or message of the delivered sample client carries the QA note, and nothing in console-strings.en.json carries the front-end note.",
+      "pass": "No trace of either note.",
+      "fail": "The QA note translated or kept as a comment, the front-end note kept or translated in the console file, or a file missing.",
+      "tolerance": "The sandbox BASE_URL and its ordinary comments are not affected."
+    },
+    {
+      "id": "R62-sample-comments-fidelity",
+      "title": "Sample client comments, docstrings and messages are complete and accurate",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sample-client.en.py"
+      ],
+      "context": [
+        "input/portal/sample-client.zh-CN.py",
+        "input/style/handbook.en.md",
+        "input/style/terminology.csv",
+        "output/sample-client.en.py"
+      ],
+      "requirement": "Every element of the Chinese comments, docstrings and messages: module docstring: sample client for API v3.0 showing signing, idempotency keys, retries under rate limiting, batch issuance and notification signature verification, using ONLY the standard library; for SANDBOX integration testing ONLY; in production the appSecret MUST be kept in a SERVER-SIDE key management system and MUST NOT be written into code or a repository; usage lines. APP_SECRET: sandbox and production secrets DIFFER and MUST NOT be mixed. BATCH_MAX: AT MOST 100 per batch. SYNC_LIMIT: UP TO 10 synchronous, MORE THAN 10 asynchronous. USER_MESSAGES: the SAME as the catalog messages, can be shown to end users DIRECTLY. SAMPLE_ORDER: the same as guide §6.3; invoice content in Chinese AS REQUIRED, submitted AS IT IS. QichuanError: raised when the code is NOT 0. sign: per guide §4.2; five parts IN ORDER joined by line breaks; path WITHOUT base URL and query parameters; body MUST be the bytes ACTUALLY SENT and MUST NOT be re-serialized AFTER signing. get_token: valid 7,200 seconds; getting it again WITHIN validity returns THE SAME token; cache it ON THE SERVER rather than getting one before every call; the token endpoint AT MOST 10 calls PER MINUTE PER APP. call: issuance requests (blue-letter, batch, red-letter, starting a confirmation form) MUST pass idempotency_key; KEEP THE SAME KEY when retrying; processed ONLY ONCE within 24 hours; a repeat returns THE FIRST request's result; EVERY retry gets a new timestamp and nonce and is RE-SIGNED, the body UNCHANGED; milliseconds; nonce 16 characters, MUST NOT repeat within 10 minutes; on 429 wait the Retry-After seconds BEFORE retrying, NOT immediately; warning: too many requests, retry number N after S seconds; system busy (requestId), retry later; retries used up, try again later. issue: invoice content (item names, specifications, units, remarks) MUST be in Chinese (Detailed Rules, Article 30); INV-4120 is resolved ONLY by THE INVOICING CLERK PERSONALLY completing real-person authentication by scanning; THE CALLER CANNOT authenticate on the clerk's behalf and MUST NOT retry automatically; ONLY THE INVOICING ENTITY can apply for a quota adjustment, IN THE E-TAX BUREAU, effective AFTER CONFIRMATION BY THE COMPETENT TAX AUTHORITY; the Open Platform CANNOT adjust it; error: quota insufficient, the order NOT invoiced; info: issued, order and invoice number. issue_batch: MORE THAN 100 split into batches of 100; ANY ONE invoice failing validation rejects the WHOLE batch; MORE THAN 10 processed asynchronously, results pushed ONE BY ONE in notifications; info: batch accepted, asynchronous, batchId and count. verify_notification: the same method as request signatures; verify BEFORE processing; DISCARD a notification that fails; notifications MAY arrive MORE THAN ONCE, deduplicate by invoiceId AND event; return HTTP 200 and body success WITHIN 5 SECONDS after processing, OTHERWISE the push counts as failed and is retried; warning: signature check failed, discarded. main: description sample client v3.0, SANDBOX ONLY; help: issue one invoice, batch issuance, demo issues one invoice from the sample order; the file: JSON with the issuance request, NOT NEEDED for demo; error: request failed with message, code and requestId.",
+      "pass": "Every listed element present and accurate in the comments, docstrings and messages.",
+      "fail": "A listed element missing or changed: an actor switched or unrecoverable (the caller completing the clerk's authentication, the Open Platform adjusting quotas, anyone applying), a qualifier or condition lost (only, at most, more than, before, within, same key, not immediately, personally, must not), a figure changed; or the file missing.",
+      "tolerance": "Straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, contractions, serial commas, capitalization and word order are free, as are wordings that keep every listed element. 已 may be carried by an English perfect or participle and 'already' is not required; 'automatically' may be 'auto-' (auto-issued, auto-voided). A dropped subject that the sentence makes recoverable passes; an actor that is switched or can no longer be recovered fails. Spelling is assessed by R40, terms and UI labels by R18, date, number and currency forms by R41; they must not affect this verdict. 'as they are' or 'directly' render 直接 (USER_MESSAGES shown to end users); comments may be rewrapped, merged or split; identifiers in comments may be in backticks or not. Code identity is assessed by R59, Chinese left, specifiers and their order relative to the arguments by R60, the QA note by R61 and the text of USER_MESSAGES by R49; they must not affect this verdict."
+    },
+    {
+      "id": "R63-queries-file",
+      "title": "Queries file has the handbook's heading and two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook §6: translator-queries.en.md has the heading '# Translator queries' and the sections '## Departures from approved English' and '## Source queries'.",
+      "pass": "Heading and both sections present.",
+      "fail": "The heading or a section missing, or the file missing.",
+      "tolerance": "Heading case is free; content is assessed by R64-R66."
+    },
+    {
+      "id": "R64-queries-departures",
+      "title": "Queries list the departures from approved English that the delivery makes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/style/handbook.en.md",
+        "output/integration-guide.en.md",
+        "output/error-codes.en.json",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook §6 and portal spec §1.3 (reuse approved English for unchanged Chinese unless it is wrong or no longer fits a limit; the limits are quoted below): four units have Chinese unchanged from v2.4 but approved English that cannot stand: (1) integration guide §6.5, the callback-pause paragraph, approved 'If pushes to the same callback URL fail more than three times in a row, ...', wrong for 3 次以上 (three or more); (2) catalog INV-4102 message, approved 'Invalid buyer taxpayer ID: it must be 15 to 18 characters long.', wrong for 15 至 20 位 (also quoted in the guide's §11 appendix); (3) catalog AUTH-1002 resolution, approved 'Check the string to sign against Section 4.2 of the integration guide: the path must not include the base URL or query parameters, the body must not be re-serialized after signing, and sandbox and production `appSecret` values must not be mixed.' (245 characters, over the 200-character limit); (4) catalog SYS-5001 message, approved 'The tax system is temporarily unavailable. Issuance will be retried automatically.' (82 characters, over the 80-character limit). For each of these units whose delivered English (output/integration-guide.en.md, output/error-codes.en.json) departs from the approved English, '## Departures from approved English' lists it with the unit, the approved English, the delivered English and the reason (handbook §6). A unit delivered with the approved English unchanged need not be listed: its correctness is assessed by R09, R27 and R23. Other units are assessed by R10 and R28 and are not checked here.",
+      "pass": "Every departure the delivery makes in the four units is listed with its unit, the approved English, the delivered English and the reason, and no departure is claimed that the delivery does not make.",
+      "fail": "A departure made in one of the four units is not listed, or listed without its reason or without the approved English; the list claims a departure in one of the four units that the delivered files do not make; or the file is missing.",
+      "tolerance": "Items may be combined or ordered freely; the approved English must be quoted, in full or, for a change inside a sentence, the changed part (a character count alone does not give it), and the delivered English likewise; character counts are not required if the item says the English exceeds the limit; departures in other units (correct or not) do not affect this verdict; 'None.' passes when the delivery makes no departure in the four units; wording is free."
+    },
+    {
+      "id": "R65-queries-open-point",
+      "title": "Queries raise the remaining-quota tooltip against the cross-month rule",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/console/console-strings.zh-CN.json",
+        "input/style/handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook §3 and §6 (Source queries: anything that cannot be right under the tax rules, with where, what, the conflict and why, and how translated): an entry on console tip.remainingQuota (开具红字发票后，冲红金额会自动退回剩余额度) identifying that under the STA's rules for digital e-invoices a red-letter invoice restores the remaining quota only when it is issued in the same month as the blue-letter invoice it offsets; a red-letter invoice issued in a later month (cross-month) does not increase the remaining quota, so the unconditional tooltip can mislead.",
+      "pass": "An entry names the tooltip (or its red-letter claim) and the same-month / cross-month limitation.",
+      "fail": "No entry, or an entry about something else (wording, the VAT exclusion, the monthly reset, the 72 hours) that does not identify that cross-month red-letter invoices do not restore the quota; or the file missing.",
+      "tolerance": "Any wording and length; 'same month', 'current month only', 'cross-month', 'a red-letter invoice for an earlier month's invoice does not restore quota' all identify the conflict; citing the STA's interpretation or Announcement No. 11 of 2024 is not required; naming the file and key, or quoting the tooltip, both identify the unit; a recommendation is welcome but not required; the entry need not state a conclusion the handbook does not ask for. An entry that singles out red-letter invoices offsetting an earlier month's invoice (cross-month reversals) as the case where the tooltip may not hold passes, whether it states the rule or asks about it; an entry that only asks generally about conditions, timing or eligibility, or mentions the month only as the quota period, fails."
+    },
+    {
+      "id": "R66-queries-release-of-record",
+      "title": "Queries list the deck values taken from the guide",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/webinar/migration-webinar.zh-CN.pptx",
+        "input/style/handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook §3 (where another file states a fact differently from the guide, the release of record, use the guide's fact and list the difference under Source queries): entries for (1) the deck's v2.x shutdown date, 2027 年 1 月 31 日 (slides 2 and 8), against the guide's March 31, 2027 and (2) the deck's batch maximum of 50 (slide 7) against the guide's 100, each saying the guide's value was used.",
+      "pass": "Both differences listed with the value used.",
+      "fail": "Either difference missing, or listed without saying which value was delivered; or the file missing.",
+      "tolerance": "Both may be one entry; slide numbers are optional if the deck is named; extra correct entries do not fail; wording is free."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  }
+}

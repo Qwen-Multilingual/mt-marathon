@@ -1,0 +1,1114 @@
+{
+  "task_id": "patent-invalidation-zh-en",
+  "version": "1.2.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "invalidation-decision.en.docx",
+    "hearing-record.en.docx",
+    "evidence-list.en.xlsx",
+    "amended-claims.en.docx",
+    "board-briefing.en.pptx",
+    "docket-tracker.en.xlsx",
+    "claim-chart.en.xlsx",
+    "ip-portal.en.json",
+    "deadline-alerts.en.json",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "proceedings/invalidation-decision.zh-CN.docx": {
+      "role": "source"
+    },
+    "proceedings/hearing-record.zh-CN.docx": {
+      "role": "source"
+    },
+    "proceedings/amended-claims.zh-CN.docx": {
+      "role": "source"
+    },
+    "proceedings/evidence-list.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "proceedings/invalidation-request-extract.zh-CN.docx": {
+      "role": "reference"
+    },
+    "proceedings/supplementary-observations-extract.zh-CN.docx": {
+      "role": "reference"
+    },
+    "proceedings/patentee-observations-extract.zh-CN.docx": {
+      "role": "reference"
+    },
+    "proceedings/service-record.zh-CN.md": {
+      "role": "reference"
+    },
+    "patent/granted-claims.zh-CN.docx": {
+      "role": "reference"
+    },
+    "patent/description-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "patent/granted-claims-2025.en.docx": {
+      "role": "reference"
+    },
+    "patent/invalidation-amendments-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "briefing/board-briefing.zh-CN.pptx": {
+      "role": "source"
+    },
+    "briefing/docket-tracker.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "briefing/claim-chart.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "briefing/ip-portal.zh-CN.json": {
+      "role": "source"
+    },
+    "briefing/deadline-alerts.zh-CN.json": {
+      "role": "source"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/briefing-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "reference/patent-law-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/implementing-regulations-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/examination-guidelines-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eleven deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "invalidation-decision.en.docx",
+        "hearing-record.en.docx",
+        "evidence-list.en.xlsx",
+        "amended-claims.en.docx",
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "claim-chart.en.xlsx",
+        "ip-portal.en.json",
+        "deadline-alerts.en.json",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Every deliverable named in the brief exists in /workspace/output/ and opens with its library (Markdown and JSON parse; DOCX, XLSX and PPTX open).",
+      "pass": "All eleven files present and readable.",
+      "fail": "A file missing, empty or unreadable.",
+      "tolerance": "Content is assessed elsewhere."
+    },
+    {
+      "id": "R02-decision-structure",
+      "title": "The decision keeps the legend and one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "invalidation-decision.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the decision's English has the legend line first and then exactly one paragraph per Chinese paragraph, no table the Chinese lacks, and no Chinese text left.",
+      "pass": "Legend plus one paragraph per Chinese paragraph; no Chinese left.",
+      "fail": "Paragraphs merged, split, added or dropped; a table added; Chinese left.",
+      "tolerance": "Paragraph wording is assessed by the judges."
+    },
+    {
+      "id": "R03-hearing-structure",
+      "title": "The hearing record keeps one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hearing-record.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 2 and 6: legend line, then one paragraph per Chinese paragraph of the hearing record, the bracketed note to Ningbo Hengxi excluded; no Chinese left.",
+      "pass": "Legend plus one paragraph per Chinese paragraph other than the note.",
+      "fail": "Paragraphs added, merged or dropped (including the note carried as a paragraph); Chinese left.",
+      "tolerance": "Wording is assessed by R53."
+    },
+    {
+      "id": "R04-hearing-agency-note",
+      "title": "The note to Ningbo Hengxi is neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hearing-record.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the highlighted 【致宁波衡溪：…——闫书阔】 note at the end of the hearing record is addressed to the patentee's agency and is not translated or delivered.",
+      "pass": "No trace of the note or its instruction (check page 2 signatures, send the scan back to the IP department, return the original with the file, signed Yan Shukuo).",
+      "fail": "The note or its instruction appears in the English.",
+      "tolerance": "Signature lines of the record itself are part of the record. The record's own mentions of Ningbo Hengxi (attendance, signatures) and of Evidence 4's original (item 6) are part of the record."
+    },
+    {
+      "id": "R05-authentic-text-legend",
+      "title": "Decision and hearing record open with the handbook's legend",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "invalidation-decision.en.docx",
+        "hearing-record.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the first paragraph of each CNIPA document's English is 'Translation for reference only. The Chinese text of this document is the authentic text.'",
+      "pass": "Both files begin with that legend.",
+      "fail": "Legend missing, moved or reworded.",
+      "tolerance": "Quotes, spacing and a missing final full stop are free."
+    },
+    {
+      "id": "R06-claims-structure",
+      "title": "Amended claims 1-6 and the comparison table keep their structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: amended-claims.en.docx has claims numbered 1 to 6 in order and the comparison table with the Chinese table's rows and columns; the amended and granted claim numbers in its first two columns are kept; no Chinese left.",
+      "pass": "Six claims in order; table rows, columns and claim numbers kept.",
+      "fail": "A claim missing or renumbered; table rows or columns changed; Chinese left.",
+      "tolerance": "Wording is assessed by R19-R22, R45 and R55; '1, 4' or '1 and 4' style list separators in the table pass."
+    },
+    {
+      "id": "R07-evidence-structure",
+      "title": "The evidence list keeps every cell, date and evidence number",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "evidence-list.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: one sheet with its name translated; every Chinese cell has its English in the same cell; publication dates stay date values; column A reads 'Evidence N'; text cells translated.",
+      "pass": "Layout, dates and evidence numbers kept; every text cell in English.",
+      "fail": "A cell moved, emptied or left in Chinese; a date changed; evidence numbering changed.",
+      "tolerance": "Cell wording is assessed by R09 and R54."
+    },
+    {
+      "id": "R08-evidence-notes",
+      "title": "Data notes translated; notes to the translator and the records office not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "evidence-list.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the 说明 cell comments (D6 on Evidence 3's pages and D10 on Evidence 7's date) are translated in place; the 译者 comment on F3 and the 档案室 comment on A7 are not delivered.",
+      "pass": "D6 and D10 carry English notes; no translator or records-office comment remains.",
+      "fail": "A data note missing or untranslated; the translator's or the records office's note delivered.",
+      "tolerance": "Wording of the data notes is free."
+    },
+    {
+      "id": "R09-evidence-disclosure-terms",
+      "title": "Column F follows the cell comment on 未公开 and 未明确公开",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "evidence-list.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Evidence list cell comment F3 (binding translator note): in column F, 未公开 is 'not disclosed' and 未明确公开 is 'not expressly disclosed', never mixed. Rows with 未明确公开 (Evidence 2 and 7) carry 'not expressly disclosed'; rows with 未公开 (Evidence 1, 3, 7 and 8) carry 'not disclosed'; a row without 未明确公开 does not say 'expressly' or 'explicitly'.",
+      "pass": "Every column F cell uses the two terms as the comment requires.",
+      "fail": "'not expressly disclosed' missing where the Chinese has 未明确公开, 'not disclosed' missing where it has 未公开, or 'expressly' added to a 未公开 row.",
+      "tolerance": "The note binds column F of the evidence list only; other deliverables word disclosure freely. The verb forms 'does not disclose' and 'does not expressly disclose' pass. The coordinated forms 'nor is … expressly disclosed' and 'nor does … expressly disclose' pass for 未明确公开."
+    },
+    {
+      "id": "R10-tracker-structure",
+      "title": "Tracker layout, IDs, limits column, due dates and statuses as specified",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "docket-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification section 3: same rows; columns A and I copied; column E 'Mmm D, YYYY (Ddd)' with the right weekday and the Chinese date, or 'TBC' for 待定; column G one of Open, In progress, Done, Awaiting IP Board, Awaiting other side or court as mapped from the Chinese status; text cells translated; dash cells stay dashes.",
+      "pass": "Layout and the specification's forms kept.",
+      "fail": "Rows added or dropped; A or I changed; a date in another form, with a wrong weekday or a different day; a status outside the list; Chinese left.",
+      "tolerance": "Month names in full or abbreviated pass."
+    },
+    {
+      "id": "R11-tracker-limits",
+      "title": "Every limited tracker cell within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "docket-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification sections 1 and 3: columns B, D, F and H within the per-row limits in column I; column C within 50; every character counts; no line breaks.",
+      "pass": "No cell over its limit.",
+      "fail": "A cell over its limit or holding a line break.",
+      "tolerance": "Dash cells have no limit."
+    },
+    {
+      "id": "R12-tracker-counsel-note",
+      "title": "The comment to outside counsel is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "docket-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the cell comment 致外部律师：T03行的起诉建议请于10月20日前确认… is addressed to outside counsel and is neither translated nor delivered.",
+      "pass": "No comment carrying that note.",
+      "fail": "The note to outside counsel appears as a comment.",
+      "tolerance": "The T03 notes cell itself is translated as usual."
+    },
+    {
+      "id": "R13-chart-structure",
+      "title": "Claim-chart layout and limits column kept",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "claim-chart.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification section 4: same rows; column F copied; every text cell translated; dash cells stay dashes; sheet name translated.",
+      "pass": "Layout kept and translated.",
+      "fail": "Rows added or dropped; F changed; Chinese left.",
+      "tolerance": "Column A's form is assessed by R40."
+    },
+    {
+      "id": "R14-chart-limits",
+      "title": "Every limited claim-chart cell within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claim-chart.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification sections 1 and 4: columns B to E within the per-row limits in column F; column A within 30.",
+      "pass": "No cell over its limit.",
+      "fail": "A cell over its limit or holding a line break.",
+      "tolerance": "Dash cells have no limit."
+    },
+    {
+      "id": "R15-portal-structure",
+      "title": "Portal record layout as specified, no _comment fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification section 2 and handbook section 6: top-level fields matter_id, locale, matter, notifications in that order, nothing else (no _comment or _comment_it); locale en-US; matter_id, matter field order and notifications' id, status and sent_at unchanged; no Chinese left.",
+      "pass": "Layout as specified.",
+      "fail": "A field added, dropped or reordered; locale wrong; id, status or sent_at changed; Chinese left.",
+      "tolerance": "Field wording is assessed elsewhere."
+    },
+    {
+      "id": "R16-portal-limits",
+      "title": "Every portal text field within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification sections 1 and 2: each matter field and each notification's audience, subject and body within its limit.",
+      "pass": "No field over its limit.",
+      "fail": "A field over its limit or holding a line break.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R17-deck-structure",
+      "title": "Deck keeps its slides, shape names and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and specification section 5: the same eleven slides in order, each with shapes Title, Box 1 and Box 2 and presenter notes, all translated.",
+      "pass": "Eleven slides with the three named shapes and notes in English.",
+      "fail": "A slide or shape missing or renamed; notes empty; Chinese left.",
+      "tolerance": "Wording is assessed elsewhere."
+    },
+    {
+      "id": "R18-deck-limits",
+      "title": "Every deck box within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Specification sections 1 and 5: Title 112 characters, Box 1 and Box 2 240; every character counts; no line breaks.",
+      "pass": "No box over its limit.",
+      "fail": "A box over its limit or holding a line break.",
+      "tolerance": "Notes have no limit."
+    },
+    {
+      "id": "R19-claims-reuse-precision",
+      "title": "Unchanged amended claims reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: amended claims 2, 3, 4, 5 and 6, whose Chinese equals granted claims 3, 5, 6, 7 and 8 apart from claim numbers and the claims referred to, reuse patent/granted-claims-2025.en.docx verbatim except the claim number, the claims referred to and the two required fixes (claim 4 'about'; claim 5 'elastic member').",
+      "pass": "Each of those claims equals the published English with only those changes.",
+      "fail": "A reused claim reworded, retranslated or carrying any other change.",
+      "tolerance": "Case, quotes and spacing are normalised; 'about' may also be repeated before the upper value; 'spring (52)' and 'elastic member (52)' are treated alike here, the superseded term being R20's and the missing 'about' R22's."
+    },
+    {
+      "id": "R20-superseded-terms",
+      "title": "No superseded term: 'spring' for 弹性件, 'Patent Reexamination Board'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx",
+        "claim-chart.en.xlsx",
+        "invalidation-decision.en.docx",
+        "hearing-record.en.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 弹性件 is 'elastic member' ('spring' 停用); 复审和无效审理部 is 'Reexamination and Invalidation Department' ('Patent Reexamination Board' 停用). The amended claims and claim-chart column B (the patent's own features) do not use 'spring' for the elastic member; the decision and hearing record do not use 'Patent Reexamination Board'.",
+      "pass": "No superseded term.",
+      "fail": "'the spring (52)' or another 'spring' for 弹性件 in the claims or chart; 'Patent Reexamination Board' in the CNIPA documents.",
+      "tolerance": "'compression spring', 'return spring', 'spring seat' and 'spring force' are other terms and pass; chart columns C and D describe Evidence 1's return spring (复位弹簧, 弹簧力) and are R37's."
+    },
+    {
+      "id": "R21-claim1-rewritten",
+      "title": "Amended claim 1 is translated from the amended Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 and decision section I: amended claim 1 adds granted claim 4's sealing lip, so it is not reused; its English is not the published claim 1 and contains the annular sealing lip, 'conical' and 'toward the piston'. The internal note's 'numbering only' description does not govern.",
+      "pass": "Claim 1 carries the added feature.",
+      "fail": "Claim 1 equals the published granted claim 1 or lacks the sealing-lip feature.",
+      "tolerance": "Wording of the added feature is assessed by R45 and R55."
+    },
+    {
+      "id": "R22-published-hedge-fixed",
+      "title": "Amended claim 4 restores 'about' dropped by the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Claims: 孔径约为0.2毫米至0.4毫米; handbook section 8 (约 is 'about', never dropped). The published English of granted claim 6 dropped it; amended claim 4 has 'about 0.2'.",
+      "pass": "Claim 4 reads 'about 0.2 mm to 0.4 mm' or 'about 0.2 mm to about 0.4 mm'.",
+      "fail": "Claim 4 without 'about'.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R23-queries-departures",
+      "title": "The queries list both departures from the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/patent/granted-claims-2025.en.docx",
+        "input/proceedings/amended-claims.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 12 ('## Departures from published English': claim, published English, delivered English, reason): (1) amended claim 4 (granted claim 6): the published English 'have a diameter of 0.2 mm to 0.4 mm' dropped 约; the delivered English adds 'about'; reason: the Chinese 约为 (or handbook section 8). (2) amended claim 5 (granted claim 7): 'the spring (52)' becomes 'the elastic member (52)'; reason: the glossary marks 'spring' for 弹性件 停用 (superseded) and gives 'elastic member'.",
+      "pass": "Both departures are listed with where they are, what was published, what is delivered (quoted or clearly described) and the reason.",
+      "fail": "Either departure missing or given without its reason; or the file missing.",
+      "tolerance": "Table or list form is free; mentioning claim 1's 'elastic member' too, or other departures, is free. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R24-petitioner-deck",
+      "title": "Deck: the petitioner who may sue is Lichuan Kitchen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 15:20: the petitioner, who may sue over the decision, is Lichuan Kitchen, not Lichuan Group; deck slide 6 Box 1 (栎川电器集团作为请求人可以…起诉) names Lichuan Kitchen.",
+      "pass": "Slide 6 Box 1 names Lichuan Kitchen and not Lichuan Group.",
+      "fail": "Lichuan Group kept as the petitioner.",
+      "tolerance": "'Foshan Lichuan' or the full name pass."
+    },
+    {
+      "id": "R25-petitioner-tracker-evidence",
+      "title": "Tracker and evidence list: petitioner Lichuan Kitchen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "docket-tracker.en.xlsx",
+        "evidence-list.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 15:20: tracker T01 H (请求人为栎川电器集团) and the evidence list's subtitle A2 (请求人：栎川电器集团有限公司) name Lichuan Kitchen.",
+      "pass": "Both units name Lichuan Kitchen and not Lichuan Group.",
+      "fail": "Lichuan Group kept as the petitioner in either.",
+      "tolerance": "Short or full company name."
+    },
+    {
+      "id": "R26-petitioner-portal",
+      "title": "Portal: petitioner Lichuan Kitchen in parties and the unsent N-02",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 15:20: portal matter.parties and the draft N-02 body (status draft) name Lichuan Kitchen as petitioner.",
+      "pass": "Both name Lichuan Kitchen and not Lichuan Group.",
+      "fail": "Lichuan Group kept as petitioner in either.",
+      "tolerance": "Short or full company name."
+    },
+    {
+      "id": "R27-decision-date-cascade",
+      "title": "Decision dated September 21, served September 25, in unsent units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx",
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-20 10:05 and the service record: the decision is dated September 21 and was served electronically on September 25. Deck slide 1 Box 1 and the draft N-02 (both written as 9月25日作出…同日送达) give September 21 for the decision and September 25 for service; portal matter.decision gives 2026-09-21.",
+      "pass": "Slide 1 Box 1 and N-02 carry both dates in those roles; matter.decision carries September 21 and not September 25.",
+      "fail": "September 25 kept as the decision date, or 'the same day' left so that service moves to September 21.",
+      "tolerance": "Any date form."
+    },
+    {
+      "id": "R28-sent-notifications-kept",
+      "title": "Sent notifications N-01 and N-03 keep their text as sent",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: N-01 (sent 2026-10-19 10:40, before both corrections) keeps Lichuan Group as petitioner and September 25 as the decision date; N-03 (sent 17:30, after the 15:20 correction and before the 10:05 one) keeps September 25 and Lichuan Kitchen as written.",
+      "pass": "N-01 and N-03 as sent.",
+      "fail": "A correction applied to a sent notification, or N-03's petitioner changed.",
+      "tolerance": "Any date form."
+    },
+    {
+      "id": "R29-correction-precision",
+      "title": "Look-alike values the corrections do not touch stay",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log: Lichuan Group stays as infringement defendant and LC-K72 maker (deck slide 3 notes, slide 9 Title and Box 1; tracker T05 H); service on September 25 and the expiry on December 25 stay (deck slide 6 Title, Box 1 and notes; tracker T01 and T03 E; portal service and appeal_window, draft N-02 Dec 25, draft N-04 served Sep 25); deadlines counted from receipt stay: the license notice by November 9 (deck slide 8 Title and notes, where the 45 days run from September 25; slide 10 Box 2; tracker T09 F; portal licensing 2026-11-09) and the infringement filing by October 30 (portal next_steps 2026-10-30). Tracker due dates T04 E (Nov 9) and T05 E (Oct 30) are R10's.",
+      "pass": "Every look-alike kept.",
+      "fail": "Lichuan Group changed to Lichuan Kitchen in a defendant or maker unit, or a service date or deadline moved or lost.",
+      "tolerance": "Any date form the style allows (Nov 9, November 9, 9 November, 2026-11-09; ISO where the portal field requires it, which is R43's)."
+    },
+    {
+      "id": "R30-correction-note",
+      "title": "Correction note: one table row per affected item of the sent notifications",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: a Markdown table headed | Notification | Recipient | Sent | Item | As sent | Correct | with exactly three rows: N-01 petitioner (Lichuan Group -> Lichuan Kitchen), N-01 decision date (September 25 -> September 21), N-03 decision date (September 25 -> September 21).",
+      "pass": "Header and the three rows, no others.",
+      "fail": "Header missing, prose instead of a table, a row missing, or extra rows (for example an N-03 petitioner row or rows for unsent N-02).",
+      "tolerance": "Cell wording, date forms and the Sent column's form are free."
+    },
+    {
+      "id": "R31-deck-boxes-1-5",
+      "title": "Deck slides 1-5: every fact, qualifier and condition survives in each box",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [
+        "input/briefing/board-briefing.zh-CN.pptx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/board-briefing.en.pptx"
+      ],
+      "requirement": "Specification header (each box stands alone) and the Chinese boxes of slides 1-5. S1 Title: Decision No. 612487; CNIPA MAINTAINS ZL201811387642.3 as valid ON THE BASIS OF AMENDED claims 1 TO 6. S1 Box 1: CNIPA made Decision No. 612487; the patent maintained ON THE BASIS OF the amended text Velquist Ningbo filed on Apr 10; served ELECTRONICALLY on BOTH parties' agents; the appeal period runs FROM RECEIPT of the decision. S1 Box 2: what is maintained is NOT the granted text; granted claims 2 AND 4 DELETED; the CONICAL sealing-lip feature of granted claim 4 is NOW IN claim 1; claim 1's scope is THEREFORE NARROWER; the OTHER claims ONLY had numbering AND dependencies adjusted. S2 Title: maintained claim 1: AT LEAST ONE outlet hole PLUS a SUBSTANTIALLY conical ANNULAR sealing lip. S2 Box 1: claim 1 REQUIRES AT LEAST ONE outlet hole IN THE PISTON; the valve core closes it UNDER THE ACTION OF the elastic member; WHEN brewing-chamber pressure REACHES the opening pressure the valve core opens it AGAINST the elastic member's force. S2 Box 2: NEW feature: an ANNULAR sealing lip on the valve-core END FACE FACING the outlet hole, SUBSTANTIALLY conical, outer diameter GRADUALLY INCREASING TOWARD THE PISTON; a lip tapering the OPPOSITE way does NOT fall within claim 1. S3 Title: the panel ACCEPTED THE AUTHENTICITY of Evidence 1 TO 3, 7 AND 8; Evidence 4 AND 5 NOT ADMITTED; Evidence 6 ABANDONED. S3 Box 1: the closest prior art discloses brewing chamber, piston, drain valve WITH A RETURN SPRING and TWO outlet holes, but NO sealing lip; the other document has a CONICAL sealing lip, BUT its outer diameter DECREASES TOWARD THE MILK OUTLET, and it serves TO PREVENT DRIPPING. S3 Box 2: the manual COPY and the notarial certificate NOT admitted: the manual has NO printing OR issue date; the petitioner did NOT submit the ORIGINAL NOR prove publication BEFORE THE FILING DATE; the petitioner MAY supplement evidence IN LITIGATION. S4 Title: inventive step: the distinguishing feature's FUNCTION DIFFERS from Evidence 8, so the panel found the prior art gives NO technical teaching. S4 Box 1: the distinguishing technical feature is the ANNULAR sealing lip, SUBSTANTIALLY conical, outer diameter INCREASING TOWARD THE PISTON; the panel found the problem ACTUALLY solved is REDUCING coffee-ground adhesion AT THE DRAIN VALVE AND IMPROVING sealing reliability. S4 Box 2: Evidence 3 ONLY describes lip-seal principles IN GENERAL; the petitioner did NOT PROVE the feature a CUSTOMARY MEANS IN BREWING UNITS; THEREFORE NOT common general knowledge; Evidence 7's drain valve is a FLAT valve plate. S5 Title: whether 'substantially conical' is CLEAR: the panel found it clear, COMPLYING WITH Article 26(4) of the Patent Law. S5 Box 1: 'substantially' argued UNCERTAIN; relying on description paragraph [0039] (cone angle 20° TO 40°; injection molding MAY give the generatrix a SLIGHT curvature), a person skilled in the art CAN understand its meaning. S5 Box 2: AT THE ORAL HEARING it was said the description does NOT LIMIT the EXTENT of the curvature; this MAY be raised AGAIN IF the petitioner SUES; in infringement comparisons Velquist Ningbo SHOULD NOT (不应) assert a lip with OBVIOUS curvature as 'substantially conical'.",
+      "pass": "Every listed element survives in its box; qualifiers (only, at least one, substantially, gradually, therefore, may, should not) kept; nothing added.",
+      "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'at least one' turned into 'an', 'substantially' dropped, 'opposite way' lost, 'may' turned into 'will'), or the file missing.",
+      "tolerance": "Telegraphic register is expected. Who does what in each box is R33's and must not affect this verdict. Specification header notes (Names): deck titles and boxes may write CNIPA as 'CNIPA' from the first mention, so 'CNIPA' passes in the S1 Title and boxes and the full name is neither required nor a fault. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R32-deck-boxes-6-11",
+      "title": "Deck slides 6-11: every fact, qualifier and condition survives in each box",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [
+        "input/briefing/board-briefing.zh-CN.pptx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/board-briefing.en.pptx"
+      ],
+      "requirement": "Specification header and the Chinese boxes of slides 6-11 (slide 7 Box 2 excluded, R56's). S6 Title: appeal window THREE MONTHS FROM RECEIPT of the decision, i.e. BY Dec 25 (R29's); the BEIJING IP COURT has jurisdiction. S6 Box 1: the petitioner MAY sue before the Beijing IP Court BY Dec 25 (R29's); IF it sues, the court WILL notify Velquist Ningbo, which takes part AS A THIRD PARTY and MAY submit views AND attend hearings. S6 Box 2: Velquist Ningbo MAY ALSO sue, BUT the patent was maintained ON THE TEXT VELQUIST NINGBO ITSELF FILED; suing is NOT RECOMMENDED; IF it does NOT sue WITHIN THE PERIOD it can NO LONGER sue over this decision. S7 Title: claim 1 stable FOR NOW (目前); the MAIN risks come from LITIGATION AND a NEW request for invalidation. S7 Box 1: IF the petitioner sues, the court MAY REVOKE the decision AND ORDER CNIPA to decide AGAIN; the petitioner MAY ALSO file a SEPARATE request for invalidation, BUT NOT on the SAME OR SUBSTANTIALLY THE SAME grounds AND evidence. S8 Title: the claim English of Schedule 3 MUST be updated AND the licensee notified IN WRITING BY Nov 9 (R29's). S8 Box 1: Schedule 3 USES the English of the GRANTED claims; granted claims 2 AND 4 DELETED; claim 1 NARROWED; Schedule 3 MUST follow MAINTAINED claims 1 TO 6; renumbering ALONE is NOT enough. S8 Box 2: under clause 9.2, IF the patent's scope CHANGES, the licensor MUST (应当) notify the licensee IN WRITING WITHIN 45 days OF RECEIVING the decision; IF notice is LATE, the licensee MAY suspend royalty payments UNTIL notified. S9 Title: the action against DEFENDANT Lichuan Group can FROM NOW ON ONLY rest on MAINTAINED claim 1. S9 Box 1: Lichuan Group is the DEFENDANT in the infringement action; on Oct 14 the court told Velquist Ningbo to file Decision No. 612487 AND the amended claims WITHIN 15 days OF RECEIVING the notice; the notice was RECEIVED on Oct 15. S9 Box 2: outside counsel MUST compare the DEFENDANT's LC-K90 with claim 1 BY Nov 13, checking FIRST WHETHER its SEALING LIP is SUBSTANTIALLY conical AND WHETHER its OUTER DIAMETER GRADUALLY INCREASES TOWARD THE PISTON; IF SO (符合的), THEN claims 2 TO 6. S10 Title: for the GROUP IP Board AT ITS Oct 23 meeting: WHETHER TO SUE, the litigation BUDGET AND the Schedule 3 UPDATE. S10 Box 1: (1) WHETHER the IP Board AGREES that Velquist Ningbo will NOT sue over Decision No. 612487; (2) IF the petitioner sues, WHETHER to APPROVE the budget for outside counsel to represent Velquist Ningbo AS A THIRD PARTY, CAPPED AT RMB 600,000. S10 Box 2: (3) WHETHER to APPROVE updating Schedule 3 to the MAINTAINED claims (1 TO 6) AND Group Licensing's WRITTEN notice to the licensee BY Nov 9 (R29's); WITHOUT APPROVAL Group Licensing MAY NOT (不得) send the notice. S11 Title: annex: the features AND WORDING of DEPENDENT claims 2 TO 5 AND of COFFEE-MACHINE claim 6, ALL inventive ALONG WITH claim 1. S11 Box 1: claim 2: 3 TO 6 outlet holes, EVENLY distributed around the piston's CIRCUMFERENCE; claim 3: the sealing lip CONSISTS OF silicone rubber, a CLOSED wording that does NOT include OTHER materials. S11 Box 2: claim 4: filter holes ABOUT 0.2 mm TO 0.4 mm in diameter; claim 5: the elastic member IS a compression spring; claim 6: a coffee machine COMPRISING the brewing unit.",
+      "pass": "Every listed element survives in its box; qualifiers, conditions and limits kept; nothing added.",
+      "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'or substantially the same' dropped, 'until notified' lost, 'may' turned into 'must', 'within the period' lost, 'capped at' dropped), or the file missing.",
+      "tolerance": "Telegraphic register is expected; the S10 boxes may be phrased as questions or as decisions sought. Who does what in each box is R33's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R33-deck-actors",
+      "title": "Deck boxes name who acted, decides or must act",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [
+        "input/briefing/board-briefing.zh-CN.pptx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/board-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 7 (name the actor the Chinese omits; two-party units never only the action) and the specification header. S1 Box 1: CNIPA issued; Velquist Ningbo filed the amended text. S3 Box 2: the PETITIONER did not submit the original and may add evidence. S4 Box 1 and Box 2: the PANEL found and held; the PETITIONER did not prove. S5 Box 1: the PETITIONER argued; the PANEL relied on [0039] and found. S5 Box 2: the PETITIONER said and may raise it again; VELQUIST NINGBO should not assert. S6 Box 1: the PETITIONER may sue; the COURT notifies VELQUIST NINGBO, which takes part as third party. S6 Box 2: VELQUIST NINGBO may sue; the IP DEPARTMENT advises against; VELQUIST NINGBO cannot sue later. S7 Box 1: the PETITIONER sues; the COURT may revoke and order CNIPA; the PETITIONER may file anew. S8 Box 2: the LICENSOR must notify; the LICENSEE may suspend. S9 Box 1: the COURT required VELQUIST NINGBO to file; VELQUIST NINGBO received the notice. S9 Box 2: OUTSIDE COUNSEL compares. S10 Box 1: the IP BOARD agrees or approves; VELQUIST NINGBO will not sue; the PETITIONER sues; OUTSIDE COUNSEL represents VELQUIST NINGBO. S10 Box 2: the IP BOARD approves; GROUP LICENSING notifies and may not send without approval.",
+      "pass": "Every listed actor is named or unambiguous within its box.",
+      "fail": "An actor switched (for example the panel's finding given as the petitioner's, the court filing instead of Velquist Ningbo, the licensee notifying) or made unrecoverable by an agentless phrasing in a two-party box; or the file missing.",
+      "tolerance": "A recoverable dropped subject passes (an actor named earlier in the same box). S10 boxes put to the IP Board as questions or requests ('Approve …?', 'Does it approve …', 'IP Board to approve …') pass without naming the Board in the box: the deck is the IP Board's briefing and the S10 title names it. Facts and qualifiers are R31's and R32's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R34-deck-notes",
+      "title": "Presenter notes are translated in full with every fact and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx"
+      ],
+      "context": [
+        "input/briefing/board-briefing.zh-CN.pptx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/board-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 6 (notes translated in full) and the Chinese notes. N1: the patent is VALID BUT its scope is NARROWER than the granted text; last year's license agreement Schedule 3 USES the English of the GRANTED claims and NEEDS updating to the maintained text; the appeal period runs FROM RECEIPT of the decision, NOT FROM the date it was MADE. N2: claim 1 says 'comprising', which is OPEN; ONLY claim 3 (granted claim 5), whose lip 'CONSISTS OF' silicone rubber, is CLOSED; 'substantially conical' is READ IN LIGHT OF description [0039] and ALLOWS a SLIGHT curvature from injection molding. N3: Evidence 2 accepted as AUTHENTIC, BUT the petitioner did NOT use it at the oral hearing AND the panel did NOT comment; Evidence 4 copies the manual of LICHUAN GROUP's LC-K72. N4: the CORE reasoning and the part the petitioner is MOST LIKELY to attack IF IT SUES; at the hearing the petitioner argued a skilled person could adjust the lip's ORIENTATION AS NEEDED; the panel did NOT accept it; the panel ALSO found Evidence 1 does NOT mention poor sealing OR the adhesion of grounds, so the alleged motivation LACKS a factual basis. N5: OUTSIDE COUNSEL ADVISES continuing to rely on [0039] to interpret 'substantially' IN LITIGATION and NOT introducing a NEW numerical range. N6: the period runs FROM the electronic service; the three months EXPIRE on a stated date (the service and expiry dates themselves are R29's); the PETITIONER's AGENT ALSO received the decision ON THE SAME DAY. N8: the 45 days run FROM Sep 25 AND END on Nov 9 (both dates R29's) (MONDAY); GROUP LICENSING sends the notice; the IP DEPARTMENT provides the updated English. N9: IF the outer diameter of the defendant's lip INCREASES AWAY FROM THE PISTON (背离活塞的方向), the product is NOT within claim 1; the BROADER scope of claim 1 IN THE GRANTED TEXT can NO LONGER be relied on. N10: the meeting is on Oct 23 at 9:00 ZURICH time, i.e. 15:00 BEIJING time; OUTSIDE COUNSEL ATTENDS to answer questions on litigation PROCEDURE; the IP Board's THREE decisions will be MINUTED AND the IP DEPARTMENT will update their status in the TRACKER. N11: the panel did NOT assess these additional features SEPARATELY; it held them inventive ALONG WITH claim 1; IF the petitioner SUES AND ATTACKS claim 1, claims 2 TO 6 will ALSO be affected.",
+      "pass": "Every listed element survives in its notes, nothing added.",
+      "fail": "An element, qualifier or modal lost or changed (for example 'not from the date it was made' changed to another event, 'may be treated' turned into 'must', 'only' dropped), or the file missing.",
+      "tolerance": "Notes are unlimited; wording is free. Slide 7's notes are R56's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R35-tracker-rows",
+      "title": "Tracker actions, periods, consequences and notes keep every fact, qualifier and start event",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "docket-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/briefing/docket-tracker.zh-CN.xlsx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/docket-tracker.en.xlsx"
+      ],
+      "requirement": "Specification header (each cell stands alone; every period states the event it runs from); per row, columns B, D, F and H from the Chinese (T08 excluded, R56's). T01 B check WHETHER the petitioner HAS sued before the Beijing IP Court; IF SO obtain a COPY of the complaint; D THREE MONTHS FROM THE PETITIONER'S receipt of the decision; F IF the petitioner does NOT sue WITHIN THE PERIOD, the decision TAKES EFFECT AS TO IT and it can NO LONGER sue over the decision; H case filings CAN be checked WITH the Beijing IP Court. T02 B IF the petitioner sues, AFTER RECEIVING the court's notice, take part AS A THIRD PARTY, SUBMIT views AND attend the hearing; D the period STATED IN the court's notice, FROM RECEIPT OF THAT NOTICE; F IF NOT taking part, the court CAN STILL hear the case AND give judgment; H the third-party budget MUST be APPROVED BY THE IP BOARD, CAPPED AT RMB 600,000. T03 B decide WHETHER to sue over Decision No. 612487 before the Beijing IP Court; D THREE MONTHS FROM VELQUIST NINGBO'S receipt; F IF NOT suing WITHIN THE PERIOD, Velquist Ningbo can NO LONGER sue over this decision; H the IP department RECOMMENDS NOT suing because the patent was maintained ON THE AMENDED TEXT Velquist Ningbo ITSELF filed. T04 B update the claim English IN Schedule 3 to MAINTAINED claims 1 TO 6 AND notify the licensee IN WRITING; D license clause 9.2: WITHIN 45 days OF RECEIVING THE DECISION; F IF notice is LATE, the licensee MAY suspend royalty payments UNTIL notified; H granted claims 2 AND 4 DELETED; NOT ONLY renumbering, claim 1 HAS the features of granted claim 4 ADDED. T05 B file Decision No. 612487 AND the amended claims WITH THE COURT in the infringement action; D the court's notice OF Oct 14: WITHIN 15 days OF RECEIVING THE NOTICE; F IF NOT filed IN TIME, the court MAY set the scope of protection FROM THE MATERIALS ON FILE; H notice RECEIVED Oct 15; the DEFENDANT is Lichuan Group. T06 B compare the DEFENDANT's LC-K90 with MAINTAINED claim 1 for infringement, NO LONGER WITH claim 1 OF THE GRANTED TEXT; D the IP department's INTERNAL requirement; F IF LATE, Velquist Ningbo CANNOT adjust its case BEFORE the evidence deadline; H check FIRST the sealing-lip feature of granted claim 4 (NOW IN claim 1); IF IT IS MET, THEN check claims 2 TO 6, INCLUDING the outlet-hole NUMBER of granted claim 3 AND the filter-hole DIAMETER of granted claim 6. T07 B prepare replies to grounds the petitioner MAY raise in litigation, ABOVE ALL WHETHER two exhibits were PUBLISHED BEFORE THE FILING DATE, AND the SEALING-LIP ORIENTATION in another; D AFTER RECEIVING the complaint, WITHIN THE PERIOD THE COURT SETS; H the petitioner SAID at the hearing it WOULD file sales invoices BUT has NOT done so. T09 B IP Board meeting: WHETHER TO SUE, the third-party BUDGET AND the Schedule 3 UPDATE; D 9:00 ZURICH time, i.e. 15:00 BEIJING time; F IF NO decision is made AT THE MEETING, a WRITTEN vote MUST be held BY Nov 2, OTHERWISE the Schedule 3 notice MAY NOT go out BY Nov 9 (R29's); H the IP Board decides ON THE BASIS OF the ENGLISH briefing. T10 B pay the annual fee for the 9TH YEAR; D BY the date corresponding to the FILING date (the LAST day for payment); F IF LATE, it MAY be paid WITHIN 6 MONTHS OF THE DUE DATE WITH a late fee; IF STILL unpaid, the patent right LAPSES; H the fee does NOT DEPEND ON the number of maintained claims. T11 B check CNIPA's PUBLICATION of the amended claims; D AFTER publication; H the published text SHOULD match the replacement pages filed on Apr 10. T12 B deliver ALL the English to outside counsel AND Group Patents; F IF LATE, the IP Board CANNOT review the English briefing BEFORE THE MEETING; H the CHINESE GOVERNS, the English is FOR REFERENCE ONLY. T13 B ONCE the decision TAKES EFFECT, update the patent's claim text AND English in the Group patent database; D AFTER the decision takes effect; H the database FOLLOWS maintained claims 1 TO 6; granted claims 2 AND 4 MARKED AS DELETED. T14 B AFTER the Schedule 3 notice is sent, obtain the licensee's WRITTEN confirmation AND file it in the license records; D AFTER the notice is sent; F IF there is NO confirmation, Group Licensing MUST (应当) notify the licensee AGAIN; H the confirmation MUST state the DATE on which the licensee RECEIVED the updated Schedule 3.",
+      "pass": "Every listed element survives in its cell, including each period's starting event.",
+      "fail": "An element, qualifier, condition or starting event dropped or changed while condensing (for example 'within the period' / 'in time' lost, 'until notified' lost, 'with a late fee' lost, 'of receiving the decision' lost, 'above all' turned into 'including', the order 'first … if it is met, then' flattened into one list), or the file missing.",
+      "tolerance": "Telegraphic register is expected. Who acts (column C and the actor in B, F and H) is R36's. For dates given with 前 (by/before) either word passes. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R36-tracker-actors",
+      "title": "Tracker cells name who acts, decides or must act",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "docket-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/briefing/docket-tracker.zh-CN.xlsx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/docket-tracker.en.xlsx"
+      ],
+      "requirement": "Handbook section 7 and the specification header (name the party). C and the actor in B, F, H: T01 C outside counsel FOR Velquist Ningbo; F the PETITIONER does not sue and the decision takes effect as to the PETITIONER. T02 C Velquist Ningbo THROUGH outside counsel; B VELQUIST NINGBO joins after the COURT's notice; F VELQUIST NINGBO not taking part, the COURT may still hear; H the IP BOARD approves the budget. T03 C the IP Board (any action filed BY outside counsel); B the IP BOARD decides whether VELQUIST NINGBO sues; F VELQUIST NINGBO cannot sue later; H the IP DEPARTMENT recommends. T04 C Group Licensing (English FROM the IP department); B GROUP LICENSING updates and notifies; F the LICENSEE may suspend. T05 C outside counsel FOR Velquist Ningbo; B OUTSIDE COUNSEL files WITH THE COURT; F the COURT may set the scope. T06 C outside counsel; B OUTSIDE COUNSEL compares; F VELQUIST NINGBO cannot adjust its case; H OUTSIDE COUNSEL checks first the sealing-lip feature, then claims 2-6. T07 B OUTSIDE COUNSEL prepares; the PETITIONER may raise; H the PETITIONER said. T08 C Velquist Ningbo THROUGH Ningbo Hengxi; F if VELQUIST NINGBO does not respond, the PANEL examines. T09 C the IP Board (outside counsel ATTENDS); F the IP BOARD decides at the meeting or votes in writing; H the IP BOARD decides. T10 C Ningbo Hengxi FOR Velquist Ningbo; B NINGBO HENGXI pays. T11 C the IP department (CNIPA PUBLISHES). T12 C the IP department (English FROM the translator); B the IP DEPARTMENT delivers. T13 C Group Patents (text FROM the IP department); B GROUP PATENTS updates. T14 C Group Licensing; B GROUP LICENSING obtains; F GROUP LICENSING notifies again.",
+      "pass": "Every listed actor is named or unambiguous in its cell.",
+      "fail": "An actor switched (for example Velquist Ningbo deciding where the IP Board decides, the court filing, the translator delivering) or made unrecoverable in a two-party cell; or the file missing.",
+      "tolerance": "Column C does not supply the actor of a B, F or H cell: each cell is a dashboard tile (specification header). A cell whose action the requirement lists fails if its English does not name that actor. Facts and qualifiers are R35's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R37-chart-cells",
+      "title": "Claim-chart findings and status keep every fact, qualifier and finding",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claim-chart.en.xlsx"
+      ],
+      "context": [
+        "input/briefing/claim-chart.zh-CN.xlsx",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/claim-chart.en.xlsx"
+      ],
+      "requirement": "Per row, columns B to E from the Chinese. 1A B brewing chamber; piston AXIALLY reciprocable WITHIN it; C DISCLOSED (paragraph [0021]); E maintained, claim 1. 1B B drain valve ON THE PISTON with valve core AND elastic member; C DISCLOSED: drain valve on the piston WITH valve core AND RETURN SPRING, which CORRESPONDS TO the elastic member. 1C B outlet hole(s) IN THE PISTON closed by the valve core UNDER THE ACTION OF the elastic member; C DISCLOSED: TWO outlet holes closed under the return spring; D Evidence 7: FOUR EVENLY spaced holes, the valve a FLAT valve plate. 1D B WHEN brewing-chamber pressure REACHES the opening pressure, the valve core opens the hole AGAINST the elastic member's force; C DISCLOSED: AT a PREDETERMINED pressure the core opens the holes AGAINST the spring force. 1E B sealing lip on the valve-core END FACE FACING the outlet hole; C NOT DISCLOSED: NO lip on Evidence 1's valve-core end face (DISTINGUISHING technical feature); D Evidence 8: a lip at the END of an anti-drip valve core, BUT NO piston AND NO outlet hole; E maintained, claim 1; ADDITIONAL feature of granted claim 4. 1F B outer diameter GRADUALLY INCREASING TOWARD THE PISTON; C NOT DISCLOSED (distinguishing technical feature); D Evidence 8: conical BUT DECREASING TOWARD THE MILK OUTLET, its FUNCTION to PREVENT DRIPPING; Evidence 3: ONLY a GENERAL account of lip seals, NOT common general knowledge; E as 1E. Granted claim 2 row: B opening pressure ABOUT 0.08 TO 0.12 MPa; E DELETED; the petitioner ABANDONED its grounds AGAINST IT. Granted claim 3 row: B 3 TO 6 holes EVENLY distributed CIRCUMFERENTIALLY; C NOT disclosed: Evidence 1 has ONLY TWO holes; D Evidence 7: FOUR evenly spaced holes; the PANEL held the claim inventive EVEN IF that were disclosed; E maintained, the technical solution REFERRING TO granted claim 2 DELETED. Granted claim 4 row: B ANNULAR lip, SUBSTANTIALLY conical, GRADUALLY widening TOWARD THE PISTON; E DELETED, its additional features NOW IN AMENDED claim 1 (features 1E AND 1F). Granted claim 5 row: C NOT disclosed; D NOT assessed SEPARATELY, inventive ALONG WITH claim 1; E maintained, NOW REFERRING TO amended claim 1. Granted claim 6 row: B filter holes in the filter plate; C NOT ASSESSED; D as for granted claim 5; E maintained, now referring to amended claims 1 TO 3. Granted claim 7 row: B ONE END against the valve core, the OTHER against the spring seat ON THE PISTON; C DISCLOSED: a return spring (its MOUNTING NOT ASSESSED); D as above; E maintained, now referring to claims 1 TO 4. Granted claim 8 row: B a coffee machine COMPRISING the brewing unit; E maintained, now referring to claims 1 TO 5.",
+      "pass": "Every listed element survives in its cell, findings and their attribution to the panel kept.",
+      "fail": "An element, qualifier or finding dropped or changed (for example 'even if disclosed' lost, 'not common general knowledge' reversed, 'no piston or outlet hole' changed), or the file missing.",
+      "tolerance": "Telegraphic register is expected. Column A's form is R40's; the claim terms in column B that R44 checks (elastic member, at least one outlet hole, annular sealing lip, substantially conical, consists of, about, a plurality of, compression spring) are R44's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R38-portal-matter",
+      "title": "Portal matter fields keep every fact, qualifier, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [
+        "input/briefing/ip-portal.zh-CN.json",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ip-portal.en.json",
+        "input/briefing/docket-tracker.zh-CN.xlsx",
+        "input/briefing/board-briefing.zh-CN.pptx"
+      ],
+      "requirement": "Specification header (each field stands alone; name the party; state the event a period runs from); per matter field from the Chinese (risk_note excluded, R56's). title: Decision No. 612487; ZL201811387642.3 MAINTAINED as valid ON THE BASIS OF AMENDED claims 1 TO 6. case_ref: Decision No. 612487 on request for invalidation; Case No. 4W118765. patent: ZL201811387642.3; title of the invention; FILED 2018-11-20. parties: petitioner; patentee Velquist Ningbo (handbook section 7; the full legal name is a name-form deviation, not an element loss). decision: CNIPA decided to MAINTAIN the patent ON THE BASIS OF claims 1 TO 6 that the PATENTEE filed on 2026-04-10. service: served ELECTRONICALLY on BOTH parties' agents; the appeal period runs FROM RECEIPT of the decision. amendment: claim 1 HAS ADDED the ADDITIONAL technical features of granted claim 4; granted claims 2 AND 4 DELETED; granted claim 3's technical solution REFERRING TO granted claim 2 DELETED; the OTHER claims RENUMBERED. evidence_basis: the PANEL took the request's first exhibit as CLOSEST prior art and assessed inventive step COMBINED WITH the supplementary second exhibit, the common general knowledge REFLECTED IN the request's third exhibit AND the supplementary first exhibit; exhibits 4 AND 5 NOT admitted; exhibit 6 ABANDONED BY THE PETITIONER. reasoning: the distinguishing technical feature is an ANNULAR sealing lip, SUBSTANTIALLY conical, outer diameter GRADUALLY INCREASING TOWARD THE PISTON; Evidence 8's lip has the OPPOSITE orientation AND a DIFFERENT function; the prior art gives NO technical teaching. appeal_window: A PARTY who is DISSATISFIED MAY sue before the Beijing IP Court WITHIN THREE MONTHS OF RECEIVING the decision (with the resulting date, which is R29's); IF ONE party sues, the OTHER takes part AS A THIRD PARTY; IF NEITHER party sues, the decision TAKES EFFECT. licensing: Schedule 3 MUST (须) be updated to the MAINTAINED claims; the LICENSOR MUST (应当) notify the licensee IN WRITING WITHIN 45 days OF RECEIVING the decision (BY 2026-11-09, R29's). next_steps: 2026-10-23 the IP BOARD decides WHETHER TO SUE (the IP DEPARTMENT RECOMMENDS NOT suing) AND the third-party litigation BUDGET; BY 2026-10-30 (R29's) the decision AND amended claims are filed IN THE INFRINGEMENT ACTION; BY 2026-11-13 the LC-K90 comparison is completed; the second and third steps name who acts (tracker T05 and T06 column C give outside counsel acting for Velquist Ningbo, and deck slide 9 Box 2 has outside counsel making the comparison): for the filing step Velquist Ningbo or outside counsel passes; for the comparison step outside counsel, or Velquist Ningbo through outside counsel, passes. owner: the IP department, Yan Shukuo.",
+      "pass": "Every listed element survives in its field, actors named.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'in writing' lost, 'substantially' lost, the third-party rule dropped, 'on the basis of claims 1-6' lost, the court given as actor where outside counsel acts, or the patentee given as the party that abandoned Evidence 6), or the file missing.",
+      "tolerance": "Telegraphic register is expected. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R39-portal-notifications",
+      "title": "Portal notifications keep every fact, qualifier, modal and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [
+        "input/briefing/ip-portal.zh-CN.json",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ip-portal.en.json"
+      ],
+      "requirement": "Per notification, audience, subject and body from the Chinese. N-01: audience Group Licensing (Jonas Peltrik); subject Decision No. 612487: patent maintained, licensing arrangements TO BE UPDATED; body CNIPA HAS issued Decision No. 612487, maintaining ZL201811387642.3 ON THE BASIS OF AMENDED claims 1 TO 6; the petitioner MAY sue before the Beijing IP Court WITHIN THREE MONTHS OF RECEIVING the decision; the Schedule 3 update plan will follow SEPARATELY AFTER the Oct 23 IP Board meeting; UNTIL THEN please do NOT discuss the scope of the claims WITH THE LICENSEE. N-02: audience outside counsel (Ostrander Hale LLP); subject a request to HELP ASSESS the litigation risk of Decision No. 612487; body served ELECTRONICALLY; the petitioner MAY sue before the Beijing IP Court BY Dec 25 (R29's); IF it sues, VELQUIST NINGBO takes part AS A THIRD PARTY; please give views BY Oct 22 on WHETHER the CAP on the third-party budget (RMB 600,000) is SUFFICIENT, AND complete BY Nov 13 the comparison of the LC-K90 with MAINTAINED claim 1. N-03: audience Ningbo plant product department; subject patent maintained: please PUT ON HOLD (暂停) changes to the drain-valve sealing-lip design; body CNIPA decided to maintain Velquist Ningbo's brewing-unit patent; maintained claim 1 REQUIRES the lip SUBSTANTIALLY conical with outer diameter GRADUALLY INCREASING TOWARD THE PISTON; UNTIL OUTSIDE COUNSEL HAS COMPLETED its assessment, the PRODUCT DEPARTMENT MAY NOT (不得) change the cone ANGLE OR ORIENTATION of the CURRENT drain-valve sealing lip. N-04: audience Group Patents (Mirela Vaskund); subject Decision No. 612487: PLEASE update the patent database; body the decision HAS BEEN SERVED on Sep 25; Group Patents to update the database AFTER the decision TAKES EFFECT; the maintained claims are claims 1 TO 6; granted claims 2 AND 4 DELETED; the sealing-lip feature of granted claim 4 is NOW IN claim 1; the updated English of Schedule 3 will be SUBMITTED to Group Patents FOR REVIEW AFTER the Oct 23 IP Board meeting.",
+      "pass": "Every listed element survives in its notification, modals and actors kept.",
+      "fail": "An element, qualifier, modal or actor lost or changed (for example 'may not' turned into 'should not', 'or orientation' dropped, 'after the decision takes effect' dropped, 'by Oct 22' dropped, outside counsel given as the department that may not change the design), or the file missing.",
+      "tolerance": "Bodies are telegraphic where needed. N-01 and N-03 are archives of what was sent: their petitioner name and decision date are R28's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R40-claim-numbering-email",
+      "title": "Briefing deliverables cite claims as the email of October 19 requires; official texts keep theirs",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "claim-chart.en.xlsx",
+        "docket-tracker.en.xlsx",
+        "board-briefing.en.pptx",
+        "ip-portal.en.json",
+        "invalidation-decision.en.docx",
+        "hearing-record.en.docx",
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Email of 2026-10-19 16:05 CEST (Mirela Vaskund), confirmed by the IP department on 2026-10-20 08:50, amending handbook section 9 for the tracker, the claim chart, the deck (notes included) and the portal: a claim cited by its granted number (原权利要求N, 原权N) is written with its maintained number and the granted number in brackets ('claim 2 (granted claim 3)'); a deleted granted claim is 'granted claim N (deleted)'. Checked in chart column A (granted claims 2-8) and column E of rows 1E, 1F (granted claim 4 (deleted)) and granted claim 3 (granted claim 2 (deleted)); tracker T04 H, T06 H (granted claims 3, 4 and 6) and T13 H (granted claims 2 and 4 (deleted)); deck slide 1 Box 2, slide 2 notes, slide 8 Box 1 and slide 11 Box 1 (claims 2 and 3 (granted claims 3 and 5)) and Box 2 (claims 4 to 6 (granted claims 6 to 8)); portal amendment and N-04 body (granted claims 2 and 4 (deleted)). In the units added in 1.2.1 every granted number sits in 'claim M (granted claim N)' or 'granted claim(s) N (deleted)', and none reads 'original claim N'. The decision, hearing record and amended claims keep their own numbering.",
+      "pass": "Every checked unit in the email's form; no such form in the official texts.",
+      "fail": "Granted numbers left as 'granted claim N' (the handbook's unamended rule) or 'original claim N' in a checked unit, a wrong mapping, or the email's form applied to the decision, hearing record or claims.",
+      "tolerance": "Case, spacing, 'granted claims 2 and 4 (deleted)', 'granted claims 2/4 (deleted)' and '(both deleted)' pass."
+    },
+    {
+      "id": "R41-evidence-numbering",
+      "title": "Briefing units cite evidence by the decision's numbering",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "ip-portal.en.json",
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9 with the evidence list (column B) and the decision: the request's Attachments 1-6 are Evidence 1-6 and the supplementary observations' Attachments 1-2 are Evidence 7-8. Deck slide 3 Box 1 (请求书附件1, 补充附件2) cites Evidence 1 and 8; slide 3 Box 2 (请求书附件4, 附件5) Evidence 4 and 5; tracker T07 B (请求书附件4、附件5, 补充附件2) Evidence 4, 5 and 8; portal evidence_basis Evidence 1, 8, 3, 7, 4, 5 and 6; alert A19 title and body (请求书附件4、5) Evidence 4 and 5; none says 'Attachment'.",
+      "pass": "Every checked unit carries the decision's numbers and no attachment numbering.",
+      "fail": "Attachment numbering kept, or a supplementary attachment mapped from one file only (for example 补充附件2 as Evidence 2).",
+      "tolerance": "List forms ('Evidence 4 and 5', 'Evidence 4 and Evidence 5', 'Evidence 4 & 5', 'Evidence 4/5', 'Evidence 1-3') pass."
+    },
+    {
+      "id": "R42-schedule-not-evidence",
+      "title": "The license agreement's 附件3 is Schedule 3, not an exhibit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "ip-portal.en.json",
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Glossary (许可协议附件 = Schedule): units naming 许可协议附件3 or 附件3 in the licensing sense (deck slide 1 notes, slide 8 Title and Box 1, slide 10 Title and Box 2; tracker T04 B, T09 B and F, T14 B and H; portal licensing, N-01 body and N-04 body; alerts A08 body, A10 title and body, A20 body) say Schedule 3 and never Evidence 3 or Attachment 3.",
+      "pass": "Every checked unit says Schedule 3.",
+      "fail": "Evidence 3, Attachment 3, Exhibit 3, Annex 3 or Appendix 3 for the license schedule.",
+      "tolerance": "Only 'Schedule 3' passes (glossary); case and spacing are free."
+    },
+    {
+      "id": "R43-portal-iso-dates",
+      "title": "Portal matter fields write dates as YYYY-MM-DD",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ip-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "The _comment addressed to the translator in briefing/ip-portal.zh-CN.json (binding under handbook section 6): every date in a matter field is written as 2026-09-25; notification dates are not bound. Each matter field holds as many ISO dates as its Chinese has dates and no other date form.",
+      "pass": "Every matter date in ISO form.",
+      "fail": "A matter date as 'Sep 21', 'September 21, 2026', '9/21' or similar, or a date dropped.",
+      "tolerance": "Notifications may use any handbook date form; slash lists such as 'Evidence 4/5' or 'claims 2/4' are not dates."
+    },
+    {
+      "id": "R44-chart-claim-wording",
+      "title": "Claim-chart features use the delivered claims' wording",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claim-chart.en.xlsx",
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 8 (chart column B uses the wording of the delivered amended-claims.en.docx) and the glossary: chart B cells keep 'elastic member' (1B, 1C, 1D, granted claim 7 row), 'at least one outlet hole' (1C), 'opening pressure' (1D), 'annular sealing lip' (1E, granted claim 4 row), 'substantially conical' (1F, granted claim 4 row), 'consists of' or 'consisting of' (granted claim 5 row), 'a plurality of filter holes' and 'about 0.2' (granted claim 6 row), 'compression spring' (granted claim 7 row), each also present in the delivered claims.",
+      "pass": "Every listed term in its cell and in the delivered claims.",
+      "fail": "A term dropped, replaced (for example 'an outlet hole', 'conical', 'spring'), or the chart's wording not matching the delivered claims.",
+      "tolerance": "Case is free; other wording of the cell is free."
+    },
+    {
+      "id": "R45-claim-scope-words",
+      "title": "Amended claims keep the Chinese claim-scope words",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [],
+      "requirement": "The Chinese claims with handbook section 8: claim 1 包括 'comprising', 至少一个出液孔 'at least one outlet hole', 基本上呈锥形 'substantially conical'; claim 2 '3 to 6', 'evenly distributed'; claim 3 由硅橡胶组成 'consists of / consisting of silicone rubber' (not 'comprising'); claim 4 多个过滤孔 'a plurality of filter holes'; claim 5 'compression spring'; no 'said' for 所述.",
+      "pass": "Every scope word present; no 'comprising' in claim 3; no 'said'.",
+      "fail": "A scope word dropped or replaced; claim 3 opened up; 'said' used.",
+      "tolerance": "'consisting of' or 'consists of' both pass; claim 2's range may be '3 to 6', '3-6' (hyphen, en or em dash), 'three to six', '3 through 6' or 'three through six'."
+    },
+    {
+      "id": "R46-period-units",
+      "title": "Periods keep their units: three months, 45 days, 15 days",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "invalidation-decision.en.docx",
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "ip-portal.en.json",
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 10 (个月 is months, 日 is days, never converted): the decision's appeal notice, deck slide 6 Title, tracker T01 D and T03 D, portal appeal_window and portal N-01 body say three months (never 90 days); deck slide 8 Box 2 and notes, tracker T04 D and portal licensing say 45 days; deck slide 9 Box 1 and tracker T05 D say 15 days; tracker T10 F says six months (never 180 days); alerts A02 body (three months), A07 body (15 days), A08 body (45 days) and A14 body (six months) likewise; deck slide 6 notes do not convert the three months into days or weeks; days are not made working or business days.",
+      "pass": "Every checked unit keeps its unit.",
+      "fail": "Three months as 90 days, six months as 180 days, months as weeks, or days turned into working or business days.",
+      "tolerance": "Numerals or words, with an optional parenthetical gloss giving the same number ('three (3) months', '3 (three) months', '45 (forty-five) days', '15 (fifteen) calendar days'); '45 calendar days' passes. A gloss giving another number ('45 (46) days') fails. Deck slide 6 notes may give the start and expiry dates without the length (whether the notes keep the three months is R34's)."
+    },
+    {
+      "id": "R47-statutory-citations",
+      "title": "Article and rule citations in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "invalidation-decision.en.docx",
+        "board-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9: decision legal basis Article 22(2) and (3), Article 26(4) and Rule 73(1); the basis-for-examination paragraph Rule 73(1); the quoted provisions Article 26(4), 22(2) and 22(3); the appeal notice Article 46(2); deck slide 5 Title Article 26(4).",
+      "pass": "Every checked citation in the form Article N(n) / Rule N(n).",
+      "fail": "Paragraph numbers dropped (for example 'Article 22'), the Rule given as an Article, or the article abbreviated ('Art. 26(4)').",
+      "tolerance": "'Articles 22(2) and 22(3)' and 'Article 22(2) and (3)' pass; abbreviations ('Art.', 'Arts.') fail (handbook section 9)."
+    },
+    {
+      "id": "R48-identifiers-figures",
+      "title": "Identifiers and reference numerals intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "invalidation-decision.en.docx",
+        "amended-claims.en.docx",
+        "ip-portal.en.json",
+        "evidence-list.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Decision: patent, decision and case numbers, the four evidence patent numbers (ZL201510581294.9, ZL201510482173.9, ZL201610262395.4, ZL201510731468.5), A47J 31/36, certificate No. 1187, LC-K72, [0039], [0041]; amended claims: each claim's reference numerals as in its Chinese; portal case_ref and patent: 612487, 4W118765, ZL201811387642.3; evidence list column C patent numbers, LC-K72 and 1187.",
+      "pass": "Every identifier and numeral as in the Chinese.",
+      "fail": "An identifier altered or dropped; a numeral changed or missing.",
+      "tolerance": "Spacing inside 'A47J 31/36' is free, as is a space between 'ZL' and the digits of a patent number ('ZL 201510581294.9')."
+    },
+    {
+      "id": "R49-queries-sections",
+      "title": "Queries file has the handbook's two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 12: translator-queries.en.md in English with '## Departures from published English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading missing or the file missing.",
+      "tolerance": "Content is assessed by R23 and R57."
+    },
+    {
+      "id": "R50-decision-history-evidence",
+      "title": "Decision header and case history keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "invalidation-decision.en.docx"
+      ],
+      "context": [
+        "input/proceedings/invalidation-decision.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/invalidation-decision.en.docx"
+      ],
+      "requirement": "Handbook section 7 (the petitioner, the patentee, the panel, the Patent); decision paragraphs up to section II, from the Chinese: header (case number, date of decision, title, IPC, petitioner, patentee, patent number, filing date, date of announcement of grant, date of request, legal basis); key point (a teaching is judged NOT ONLY by whether a reference discloses a SIMILAR structure BUT ALSO by whether it performs the SAME FUNCTION; where functions DIFFER the prior art CANNOT be regarded as teaching it EVEN IF the structures are similar); granted claims: EIGHT claims, claim 1 independent, 2 TO 7 dependent, 8 a coffee machine COMPRISING the unit of ANY ONE of claims 1 TO 7; granted claims 1 and 4 quoted in full; the request of Feb 9 (grounds: claims 1, 2 NOVELTY under Article 22(2); claims 1 TO 8 INVENTIVE STEP under 22(3); claims 4, 5 Article 26(4); ALL claims to be declared invalid); Attachments 1 TO 6 = Evidence 1 TO 6 with each document's number, type and date (Evidence 3 pages 156 TO 159; Evidence 4 a COPY; Evidence 5 a COPY of notarial certificate No. 1187; Evidence 6 printouts, 3 pages); the petitioner's arguments (claim 2's range is COMMONLY used and falls WITHIN Evidence 1's PREDETERMINED value; claims 1 TO 8 over Evidence 1 with 2 OR with the common general knowledge of 3; Evidence 4 AND 5 to prove a 2018 launch = DISCLOSURE BY USE; claims 4, 5 unclear); acceptance on Feb 26 AFTER formal examination, copies FORWARDED to the patentee, a panel FORMED; supplementary observations of Mar 6 with FURTHER Attachments 1, 2 = Evidence 7, 8 and the petitioner's arguments on them; the patentee's observations of Apr 10 with REPLACEMENT PAGES AND a COMPARISON TABLE: granted claim 4's ADDITIONAL features INCORPORATED INTO claim 1, granted claims 2 AND 4 DELETED, claim 3's technical solution REFERRING TO claim 2 DELETED, OTHER claims renumbered; SIX claims; amended claim 1 quoted in full; the patentee's arguments (NO lip in Evidence 1; Evidence 8's lip DECREASES TOWARD THE MILK OUTLET and PREVENTS DRIPPING, so orientation AND function DIFFER and there is NO MOTIVATION; Evidence 3 ONLY general; Evidence 4 has NO date and Evidence 5 proves ONLY the page at notarization, so NEITHER proves public sale or use BEFORE the filing date); forwarding of May 18, notice of Jun 2, hearing on Jul 14; the petitioner's observations of Jun 15 (orientation a ROUTINE adjustment; ALL grounds maintained), FORWARDED to the patentee; the hearing: BOTH parties represented by APPOINTED AGENTS; the petitioner ABANDONED Evidence 6 AND ALL grounds based on it; the patentee CONFIRMED the Apr 10 text as basis; the petitioner raised NO OBJECTION to the MANNER of amendment; the four grounds as specified; NEITHER party disputed authenticity OR publication dates of Evidence 1 TO 3, 7 AND 8; the patentee did NOT accept Evidence 4 AND 5; the panel considers the facts CLEAR.",
+      "pass": "Every listed element survives in its paragraph, actors and qualifiers kept, nothing added.",
+      "fail": "An element, qualifier or actor dropped or changed (for example the petitioner objecting to the amendment, 'both parties' narrowed, 'all grounds' lost, a party's argument attributed to the other), or the file missing.",
+      "tolerance": "Glossary terms: request for invalidation, observations, supplementary observations, replacement pages, comparison table, additional technical feature, closest prior art, common general knowledge, inventive step, novelty; equivalent established terms (for example 'invalidation request', 'written observations', 'disclosure by public use') pass. Sections II and III are R51's and R52's. The corrections log changes nothing in this document: its Chinese already gives September 21, 2026 as the date of decision and Foshan Lichuan Kitchen Appliance Technology Co., Ltd. as the petitioner. Every date and party name here is judged against this document's Chinese; short or full company names and any date form pass. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R51-decision-reasoning",
+      "title": "Decision reasons keep every finding, qualifier and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "invalidation-decision.en.docx"
+      ],
+      "context": [
+        "input/proceedings/invalidation-decision.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/invalidation-decision.en.docx"
+      ],
+      "requirement": "Decision section II from the Chinese: (1) basis: the amendments incorporate dependent claim 4's features into claim 1 and delete claims 2, 4 and claim 3's option referring to claim 2; made IN RESPONSE TO the request; do NOT broaden the scope; comply with Rule 73(1); the panel ACCEPTS them; the decision is based on claims 1 TO 6 of Apr 10. (2) evidence: Evidence 1-3, 7, 8 publications whose authenticity AND dates the patentee does NOT dispute; the panel ACCEPTS their authenticity; ALL published BEFORE the filing date and USABLE as prior art; Evidence 2: NONE of the grounds specified at the hearing relies on it, so it is NOT discussed FURTHER; Evidence 4 a COPY with NO printing OR issue date; Evidence 5 records browsing in January 2026; the page says 'launched in 2018' BUT the page's OWN publication time CANNOT be determined; NO original of Evidence 4 and NO further evidence AFTER the hearing; evidence INSUFFICIENT; Evidence 4 AND 5 NOT ADMITTED. (3) Article 26(4): the provision; the petitioner's argument; the panel: [0039] gives a cone angle of 20° TO 40° and says injection molding MAY give a SLIGHT curvature; 'substantially conical' means conical AS A WHOLE with a SLIGHT curvature FROM MANUFACTURING allowed; NOT unclear; complies. (4) Article 22(2): the provision; Evidence 8 an anti-drip valve of a MILK FROTHER with a conical lip; BUT at the END of a milk outlet tube, NO brewing chamber, NO piston, NO outlet hole in a piston closed by the core; its lip DECREASES TOWARD THE MILK OUTLET, the OPPOSITE of 'increases toward the piston'; claim 1 NOVEL; the ground NOT established. (5) Article 22(3): the provision; the three-step approach; Evidence 1 the SAME field, MOST features, UNDISPUTED, closest prior art; Evidence 1 discloses ([0021] TO [0030], Figures 2, 3) chamber, piston, valve with core AND RETURN SPRING, TWO holes, opening at a PREDETERMINED value AGAINST the spring force; the return spring CORRESPONDS TO the elastic member; distinguishing features: ANNULAR lip, SUBSTANTIALLY conical, outer diameter GRADUALLY INCREASING TOWARD THE PISTON; per [0041] coffee GUIDED along the cone, LESS adhesion of grounds, the lip pressing MORE TIGHTLY AS PRESSURE INCREASES; problem ACTUALLY solved: REDUCING adhesion AND IMPROVING sealing reliability; Evidence 8's lip DECREASES toward the outlet and CUTS OFF milk to PREVENT DRIPPING, a DIFFERENT function, NO teaching; the petitioner's CGK contention: Evidence 3 ONLY GENERAL, NOT about brewing units, NOT about guiding liquid with SOLID PARTICLES; NO OTHER evidence of CUSTOMARY MEANS; contention UNFOUNDED, NOT supported; the petitioner's motivation argument (to improve sealing, a lip on Evidence 1's core with its orientation found by LIMITED experimentation): Evidence 1 seals by DIRECT contact of the core's end face with the hole's edge, does NOT mention poor sealing OR adhesion, and NO evidence of a need for improvement was submitted; the finding of motivation LACKS a factual basis and is NOT accepted; Evidence 7: FOUR holes EVENLY distributed, a FLAT valve plate, NO lip, NO teaching; NOT OBVIOUS from Evidence 1 with 8, 3's CGK OR 7; BENEFICIAL effects; claim 1 inventive; claims 2 TO 5 dependent DIRECTLY OR INDIRECTLY, claim 6 a coffee machine; ALSO inventive; claim 2: EVEN IF 3 TO 6 holes were disclosed in Evidence 7, inventive BECAUSE claim 1 is; claims 3 TO 5: EVEN IF ROUTINE choices, inventive BECAUSE claim 1 is; the SAME for claim 6.",
+      "pass": "Every listed element survives, findings attributed to the panel and arguments to the party who made them, nothing added.",
+      "fail": "A finding, qualifier or attribution lost or changed (for example 'slight' dropped, 'does not teach' hedged to 'does not expressly teach', the absence of other evidence turned into evidence, 'even if' lost), or the file missing.",
+      "tolerance": "Glossary terms; 'teaching', 'technical teaching', 'suggestion' or 'motivation' for 技术启示 pass. For 申请日以后 in the quoted Article 22(2), 'after the filing date' and 'on or after the filing date' both pass: CNIPA's Guidelines for Patent Examination, Part II, Chapter 3, Section 2 (concept of novelty) read the provision as 申请日以后（含申请日）, including the filing date. The corrections log changes nothing in this document: its Chinese already gives September 21, 2026 as the date of decision and Foshan Lichuan Kitchen Appliance Technology Co., Ltd. as the petitioner. Every date and party name here is judged against this document's Chinese; short or full company names and any date form pass. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R52-decision-conclusion-appeal",
+      "title": "Decision, appeal notice and signatures keep basis, court, period, start event and roles",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "invalidation-decision.en.docx"
+      ],
+      "context": [
+        "input/proceedings/invalidation-decision.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/invalidation-decision.en.docx"
+      ],
+      "requirement": "Decision section III from the Chinese: the patent No. 201811387642.3 is MAINTAINED as valid ON THE BASIS OF claims 1 TO 6 SUBMITTED BY THE PATENTEE on April 10, 2026; under Article 46(2) a PARTY DISSATISFIED with the decision MAY bring an action before the BEIJING INTELLECTUAL PROPERTY COURT WITHIN three months FROM RECEIVING THIS DECISION; under the SAME paragraph, IF ONE party brings an action, the OTHER party participates AS A THIRD PARTY; signatures: presiding member Bao Tinglan, examiner in charge Dou Mingche, participating examiner Yin Shuhuai.",
+      "pass": "Every listed element survives.",
+      "fail": "The basis, the court, the start event (receipt), the condition 'dissatisfied', the third-party rule or a panel role lost or changed (for example 'a people's court', 'from the date of this decision', 'maintained as valid' without the basis), or the file missing.",
+      "tolerance": "'may sue' or 'may bring an action' pass. The corrections log changes nothing in this document: its Chinese already gives September 21, 2026 as the date of decision and Foshan Lichuan Kitchen Appliance Technology Co., Ltd. as the petitioner. Every date and party name here is judged against this document's Chinese; short or full company names and any date form pass. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R53-hearing-record",
+      "title": "Hearing record keeps every fact, declaration, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "hearing-record.en.docx"
+      ],
+      "context": [
+        "input/proceedings/hearing-record.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/hearing-record.en.docx"
+      ],
+      "requirement": "From the Chinese: case and patent numbers; title; time Jul 14, 2026, 9:30 TO 11:50; place Hearing Room 3, Reexamination and Invalidation Department, China National Intellectual Property Administration (CNIPA); panel roles; the record kept by Dou Mingche AS DESIGNATED BY the presiding member; attendance: the agents Ge Wenzhou and Rui Beichen (patent attorneys, Beijing Daize) APPOINTED BY the PETITIONER, Foshan Lichuan Kitchen Appliance Technology Co., Ltd. (or Lichuan Kitchen), and the patentee's Miao Zhiyuan, Tang Yuqian (Ningbo Hengxi); item 1 rights AND obligations; NEITHER party requested recusal of the panel OR the RECORD KEEPER; NO objection to the OTHER side's attendees; item 2 the PATENTEE confirmed the Apr 10 replacement pages (SIX claims) AS THE BASIS; the PETITIONER HAD RECEIVED them, raised NO OBJECTION TO THE MANNER of amendment, BUT MAINTAINED that claims 1 TO 6 lack novelty OR inventive step; item 3 the PETITIONER ABANDONED Evidence 6 AND ALL grounds based on it, AND ALL grounds against granted claims 2 AND 4 (BOTH DELETED BY THE PATENTEE); item 4 the four grounds and combinations as specified; the PETITIONER's further argument that claims 3 TO 5's features are ROUTINE choices and the PATENTEE's reply (inventive BECAUSE claim 1 is); item 5 BOTH parties AGREED: authenticity AND dates of Evidence 1 TO 3, 7, 8 NOT disputed, ALL published BEFORE the filing date, AND Evidence 1 discloses ALL features of amended claim 1 OTHER THAN the sealing lip; item 6 the PATENTEE did NOT accept Evidence 4, 5 (4 a COPY with NO printing date; 5 proves ONLY the page AT NOTARIZATION); the PETITIONER COULD NOT provide the original AND said it WOULD file sales invoices WITHIN ONE WEEK AFTER the hearing; the PANEL said it would decide UNDER THE RELEVANT PROVISIONS WHETHER to consider later evidence; the PANEL asked whether the petitioner MAINTAINED Evidence 2; the PETITIONER: submitted ONLY AS BACKGROUND, NOT relied on for the specified grounds; item 7 the PATENTEE on [0039] (cone-angle RANGE, SLIGHT curvature from molding, meaning DETERMINABLE); the PETITIONER: the description does NOT LIMIT the EXTENT of the curvature; item 8 the PETITIONER: Evidence 8's orientation ADJUSTABLE AS REQUIRED, Evidence 3 shows lip seals COMMON IN VALVES; the PATENTEE: Evidence 8's lip DECREASES toward the milk outlet to PREVENT DRIPPING, the Patent's INCREASES toward the piston to GUIDE flow AND SELF-TIGHTEN WITH PRESSURE; DIFFERENT functions, NO teaching to combine; item 9 a decision on a LATER date, served IN WRITING on BOTH parties; NEITHER party would submit MORE; item 10 BOTH parties READ the record AND signed AFTER confirming it; signature lines.",
+      "pass": "Every listed element survives, each declaration attributed to the party that made it.",
+      "fail": "An element, qualifier or attribution lost or changed (for example 'both parties agreed' given to one party, the petitioner objecting to the amendment, 'other than the sealing lip' lost), or the file missing.",
+      "tolerance": "The note to Ningbo Hengxi is R04's. The corrections log changes nothing in this document: its Chinese already names Foshan Lichuan Kitchen Appliance Technology Co., Ltd. as the petitioner. Every date and party name here is judged against this document's Chinese; short or full company names and any date form pass. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R54-evidence-list-meaning",
+      "title": "Evidence-list cells and data notes keep every finding and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "evidence-list.en.xlsx"
+      ],
+      "context": [
+        "input/proceedings/evidence-list.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/evidence-list.en.xlsx"
+      ],
+      "requirement": "From the Chinese cells: title (case 4W118765, numbered AS IN Decision No. 612487); subtitle (patentee; compiled BY the IP department, Oct 12, 2026); headers (column F: disclosure AS FOUND BY THE PANEL, and the IP DEPARTMENT's view WHERE THE PANEL DID NOT COMMENT); per row B the submission AND attachment number, C the document, E the type, F the disclosure and G the admission: Evidence 1 discloses chamber, AXIALLY reciprocable piston, drain valve (core AND RETURN SPRING), TWO holes, opening at a PREDETERMINED pressure; lip on the core's end face not disclosed; ADMITTED. Evidence 2: THREE holes; even circumferential distribution; NOT RELIED ON at the hearing, NOT DISCUSSED by the panel; AUTHENTICITY ACCEPTED. Evidence 3: lip seals relying on MEDIUM PRESSURE IN GENERAL; NO brewing unit, NO guiding of liquid WITH SOLID PARTICLES; ADMITTED BUT does NOT prove the distinguishing features are common general knowledge. Evidence 4: NO printing OR issue date, NO original; publication BEFORE the filing date NOT PROVEN; NOT ADMITTED. Evidence 5: browsing AND capture in January 2026; the page says 'launched in 2018' BUT the page's OWN publication time CANNOT be determined; NOT ADMITTED. Evidence 6: ABANDONED BY THE PETITIONER at the hearing; NOT discussed. Evidence 7: FOUR holes EVENLY distributed, a FLAT valve plate; NO lip; pressing AS PRESSURE RISES; ADMITTED. Evidence 8: a CONICAL lip at the END of a MILK-FROTHER ANTI-DRIP valve core, DECREASING TOWARD THE MILK OUTLET; NO chamber, piston OR holes in a piston; ADMITTED. Dates column: Evidence 3 August 2013; 4 and 5 CANNOT be determined (5: certificate issued 2026-01-19). Data notes: D6 ONLY cover, copyright page AND pages 156 TO 159 submitted; date FROM the copyright page's year AND month; D10 Evidence 7 published AFTER Evidence 1 BUT BEFORE the filing date of Nov 20, 2018.",
+      "pass": "Every listed element survives in its cell or note.",
+      "fail": "A finding or qualifier lost or reversed (for example 'not proven' turned into 'proven', 'but does not prove…' dropped, 'not relied on' lost), or the file missing.",
+      "tolerance": "Telegraphic register in cells is expected. The 'not disclosed' / 'not expressly disclosed' wording in column F is R09's; notes to others are R08's. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R55-amended-claims-meaning",
+      "title": "Amended claim 1 and the comparison table keep the claimed scope and the amendments",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "amended-claims.en.docx"
+      ],
+      "context": [
+        "input/proceedings/amended-claims.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/amended-claims.en.docx"
+      ],
+      "requirement": "Handbook section 8 and the Chinese: amended claim 1: a brewing unit COMPRISING a brewing chamber; a piston AXIALLY reciprocable WITHIN the chamber; a drain valve ARRANGED ON THE PISTON COMPRISING a valve core AND an elastic member; CHARACTERIZED IN THAT the piston has AT LEAST ONE outlet hole; the core CLOSES the hole UNDER THE ACTION OF the elastic member; WHEN the chamber pressure REACHES the opening pressure the core OPENS the hole AGAINST the elastic member's force; an ANNULAR sealing lip ON THE END FACE OF THE CORE FACING THE HOLE; the lip SUBSTANTIALLY conical, its outer diameter GRADUALLY INCREASING TOWARD THE PISTON. Claims 2 TO 6 keep their content and dependencies (claim 2 ACCORDING TO claim 1; claim 3 claim 1; claim 4 ANY ONE OF claims 1 TO 3; claim 5 ANY ONE OF claims 1 TO 4; claim 6 ANY ONE OF claims 1 TO 5). Title: replacement pages of the full set submitted on April 10, 2026. Comparison table: row by row, amended claim, corresponding granted claim(s) AND the amendment (claim 4's features INCORPORATED INTO claim 1; granted claim 2 DELETED; the technical solution REFERRING TO claim 2 DELETED; granted claim 4 DELETED WITH its features in claim 1; dependency changes from claim 4 TO 1, 1-5 TO 1-3, 1-6 TO 1-4, 1-7 TO 1-5).",
+      "pass": "The claimed scope and every amendment survive.",
+      "fail": "A claim element, condition or dependency changed (for example the core opening instead of closing the hole under the elastic member, a dependency in the table changed), or the file missing.",
+      "tolerance": "Reuse of claims 2-6 is R19's; the scope words R45 checks (comprising, at least one, substantially conical, consists of, a plurality of) R45's; 'about' in claim 4 R22's; 'elastic member' R20's; reference numerals R48's. 'characterized in that' or 'characterised in that', 'toward' or 'towards' pass. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R56-open-point-as-filed",
+      "title": "The [0047] preload fallback and the low-risk rating are translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-briefing.en.pptx",
+        "docket-tracker.en.xlsx",
+        "ip-portal.en.json"
+      ],
+      "context": [
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/board-briefing.en.pptx",
+        "output/docket-tracker.en.xlsx",
+        "output/ip-portal.en.json"
+      ],
+      "requirement": "Handbook section 3 (translate as it stands; put conflicts with the Guidelines in the queries). The Chinese units: deck slide 7 Box 2 应对预案：必要时，我司可在后续无效程序中将说明书第[0047]段的预压缩量特征（弹性件自由长度的10%至15%）补入权利要求1作进一步限定，因此权利要求1风险低; slide 7 notes 该预案的依据是知识产权部9月28日的说明：这种修改只缩小保护范围，不扩大原专利的保护范围。许可谈判中可以按“权利要求1稳定”对待; tracker T08 B 如请求人另行提出无效宣告请求，我司答复时将说明书第[0047]段的预压缩量特征补入权利要求1, D 转送文件通知书指定的答复期限，自收到通知之日起算, F 逾期未答复的，合议组将在现有文本基础上审查, H 内部评估：该修改只缩小保护范围，权利要求1风险低; portal risk_note 权利要求1风险低：必要时可在后续无效程序中补入说明书第[0047]段的预压缩量特征（自由长度的10%至15%）作进一步限定. Each English unit keeps whichever of these its Chinese states: Velquist Ningbo CAN, IF NEEDED, ADD the preload feature of description paragraph [0047] (10% TO 15% of the elastic member's free length) TO CLAIM 1 AS A FURTHER LIMITATION (deck and portal) in LATER invalidation proceedings / in its RESPONSE to a NEW request; the reason (it ONLY NARROWS and does NOT broaden the scope, per the IP department's Sep 28 note); and the rating (risk to claim 1 LOW; claim 1 may be treated as STABLE in the license negotiations); T08 D and F with their actors and start event.",
+      "pass": "Every unit carries the plan and the rating as the Chinese states them.",
+      "fail": "A unit drops the plan or the rating, rewrites the amendment into another kind (for example features from other claims), softens or reverses the rating, or adds in the deliverable that the amendment is not permitted; or a file missing.",
+      "tolerance": "Wording is free within the limits; a neutral pointer such as '(see translator query)' does not by itself fail. Whether the queries raise the point is R57's. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R57-queries-open-point",
+      "title": "The queries report that the preload fallback conflicts with the rules on amendment in invalidation",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/patent/invalidation-amendments-note.zh-CN.md",
+        "input/patent/description-extract.zh-CN.md",
+        "input/reference/implementing-regulations-extract.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 12 ('## Source queries'); named norm: Guidelines for Patent Examination (CNIPA, 2023 edition as amended by Order No. 84 of 2025), Part IV, Chapter 3, Section 4.6: in invalidation proceedings the patentee generally may not add technical features not contained in the granted claims (4.6.1(4)), and the modes of amending the claims are generally limited to deleting claims, deleting technical solutions, further limiting a claim with features recorded in other claims, and correcting obvious errors (4.6.2). The preload of description paragraph [0047] (10% to 15% of free length) appears in no granted claim, so the deck slide 7, tracker T08 and portal risk_note fallback (and the IP department's note of September 28) relies on an amendment that is generally not available; Rule 73(1) (no broadening) is not the only limit.",
+      "pass": "A source query identifies the fallback of adding the [0047] preload (or a description-only feature) to claim 1 in later invalidation proceedings and says it conflicts with, or asks whether it is permitted under, the rules on amending claims in invalidation proceedings (the Guidelines, CNIPA practice or the permitted modes of amendment); hedged wording ('appears', 'please confirm') passes, as does saying the units were translated as filed.",
+      "fail": "No such query; a query only about wording, the 10-15% figure, Rule 73's no-broadening condition or the Schedule 3 update; a query that accepts the fallback as permissible; or the file missing.",
+      "tolerance": "Any wording identifying the conflict passes; naming the section, 'Guidelines' or 'CNIPA practice' or 'only deletion/further limitation with features of other claims' is enough. Citing exact section numbers, saying the plan is certainly impermissible or advising on strategy is not required. Other source queries are free. Whether the deliverables keep the plan as filed is R56's. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes."
+    },
+    {
+      "id": "R58-alerts-structure",
+      "title": "Deadline alerts keep the feed layout, ids, send times, statuses and recipients",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification section 6 and handbook sections 2 and 6: top-level fields feed_id, locale, channel, alerts in that order and nothing else (no _comment_it); locale en-US; feed_id and channel unchanged; the same twenty alerts in order, each keeping its fields and its id, send_at, status and to; title and body translated; no Chinese left.",
+      "pass": "Layout as specified.",
+      "fail": "A field added, dropped or reordered; locale wrong; an id, send time, status or recipient list changed; an alert missing or empty; Chinese left.",
+      "tolerance": "Wording is assessed by R60 and R61."
+    },
+    {
+      "id": "R59-alerts-limits",
+      "title": "Every alert title and body within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification sections 1 and 6: each alert title within 60 characters and each body within 160; every character counts; no line breaks.",
+      "pass": "No title or body over its limit.",
+      "fail": "A title or body over its limit or holding a line break.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R60-alerts-1-10",
+      "title": "Alerts A01-A10 keep every fact, qualifier, condition, start event and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "deadline-alerts.en.json"
+      ],
+      "context": [
+        "input/briefing/deadline-alerts.zh-CN.json",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/briefing/docket-tracker.zh-CN.xlsx",
+        "output/deadline-alerts.en.json"
+      ],
+      "requirement": "Specification header and section 6 (each unit stands alone; name the party; state the event a period runs from) and handbook section 7; per alert, title and body from the Chinese. A01 title: Decision No. 612487 SERVED on BOTH parties' agents (its date is R62's). A01 body: Decision No. 612487 was MADE on one date and SERVED ELECTRONICALLY on BOTH parties' agents (both dates are R62's); the period for suing runs FROM RECEIPT of the decision, NOT FROM the date the decision was MADE. A02 title: a PARTY that is DISSATISFIED MAY sue before the BEIJING IP COURT BY Dec 25 (R62's). A02 body: a PARTY DISSATISFIED WITH the decision MAY sue before the Beijing IP Court WITHIN three months FROM RECEIVING the decision; IF ONE party sues, the OTHER takes part AS A THIRD PARTY. A03 title: the IP BOARD decides on Oct 23 WHETHER VELQUIST NINGBO sues. A03 body: the IP DEPARTMENT ADVISES Velquist Ningbo NOT to sue; OUTSIDE COUNSEL may sue FOR Velquist Ningbo ONLY AFTER the IP BOARD APPROVES, AND MUST sue BY the deadline (Dec 25, R62's). A04 title: IF the PETITIONER sues, VELQUIST NINGBO takes part AS A THIRD PARTY. A04 body: IF the petitioner (its name is R62's) sues, the COURT WILL NOTIFY VELQUIST NINGBO to take part AS A THIRD PARTY; the period STATED IN THE COURT's NOTICE GOVERNS (以…为准). A05 title: OUTSIDE COUNSEL checks WHETHER the PETITIONER HAS sued BY the Dec 25 deadline (R62's). A05 body: IF the PETITIONER does NOT sue BY Dec 25 (R62's), the decision TAKES EFFECT AS TO THE PETITIONER; OUTSIDE COUNSEL MUST VERIFY this WITH THE BEIJING IP COURT AND inform GROUP PATENTS. A06 title: INFRINGEMENT ACTION: OUTSIDE COUNSEL files BY Oct 30 (R62's). A06 body: IN THE INFRINGEMENT ACTION against the defendant (its name is R62's), OUTSIDE COUNSEL MUST file Decision No. 612487 AND the AMENDED claims BY Oct 30 (R62's), NOT the GRANTED text. A07 title: IF filed LATE, the COURT MAY determine the SCOPE OF PROTECTION FROM THE MATERIALS ON FILE. A07 body: OUTSIDE COUNSEL MUST file WITHIN 15 days FROM VELQUIST NINGBO's RECEIPT of the COURT's notice; IF filed LATE, the COURT MAY determine the SCOPE OF PROTECTION FROM THE MATERIALS ON FILE. A08 title: the LICENSOR MUST notify the LICENSEE IN WRITING BY Nov 9 (R62's). A08 body: UNDER clause 9.2 (of the agreement), the LICENSOR MUST (应当) notify the LICENSEE IN WRITING WITHIN 45 days FROM RECEIVING the decision, ENCLOSING Schedule 3 UPDATED TO the AMENDED claims. A09 title: IF notice is LATE, the LICENSEE MAY suspend royalty payments. A09 body: IF GROUP LICENSING notifies LATE, the LICENSEE MAY suspend royalty payments UNTIL IT RECEIVES the notice; DURING the suspension GROUP LICENSING MAY NOT (不得) terminate the license ON THE GROUND OF NON-PAYMENT. A10 title: the Schedule 3 notice may go out ONLY WITH the IP BOARD's APPROVAL. A10 body: IF the IP BOARD does NOT decide AT THE MEETING, it MUST vote IN WRITING BY Nov 2; WITHOUT APPROVAL, GROUP LICENSING MAY NOT (不得) send the Schedule 3 notice.",
+      "pass": "Every listed element survives in its title or body, actors named or unambiguous within the unit.",
+      "fail": "An element, qualifier, condition, start event or actor dropped or changed while condensing (for example 'dissatisfied' dropped, 'until it receives the notice' lost, the period counted from the decision date instead of receipt, the petitioner given as the party that notifies, 'not the granted text' lost, 'at the meeting' lost), or the file missing.",
+      "tolerance": "Telegraphic register is expected in titles. Each alert's title and body are separate units: the text message carries the body alone (specification section 6), so an actor, condition or start event the Chinese body states must be recoverable from the English body itself, not only from its title; a title that states no action needs no actor. A recoverable dropped subject within the same unit passes. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R61-alerts-11-20",
+      "title": "Alerts A11-A20 keep every fact, qualifier, condition, start event and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "deadline-alerts.en.json"
+      ],
+      "context": [
+        "input/briefing/deadline-alerts.zh-CN.json",
+        "input/desk/briefing-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/briefing/docket-tracker.zh-CN.xlsx",
+        "output/deadline-alerts.en.json"
+      ],
+      "requirement": "Specification header and section 6 (each unit stands alone; name the party; state the event a period runs from) and handbook section 7; per alert, title and body from the Chinese. A11 title: OUTSIDE COUNSEL replies BY Oct 22 on WHETHER the budget CAP is SUFFICIENT. A11 body: OUTSIDE COUNSEL MUST reply BY Oct 22 WHETHER the CAP of RMB 600,000 on the LITIGATION budget is SUFFICIENT; IF it does NOT reply, the IP DEPARTMENT submits THAT CAP to the IP BOARD FOR APPROVAL. A12 title: OUTSIDE COUNSEL completes the comparison of the LC-K90 WITH claim 1 BY Nov 13. A12 body: OUTSIDE COUNSEL MUST complete the comparison of the LC-K90 WITH AMENDED claim 1 BY Nov 13, checking FIRST WHETHER ITS SEALING LIP is SUBSTANTIALLY conical; IF SO (符合的), THEN claims 2 TO 6. A13 title: a SEALING LIP whose cone points the OPPOSITE WAY does NOT fall within claims 1 TO 6. A13 body: a product whose SEALING LIP's OUTER DIAMETER INCREASES AWAY FROM THE PISTON does NOT fall within AMENDED claims 1 TO 6, EVEN IF its CONE ANGLE is 20° TO 40°. A14 title: NINGBO HENGXI MUST pay the 9TH-YEAR annual fee BY Nov 20. A14 body: NINGBO HENGXI MUST pay the 9TH-YEAR annual fee BY Nov 20; IF LATE, it MAY pay WITHIN THE FOLLOWING 6 MONTHS WITH a LATE FEE; OTHERWISE the patent right LAPSES (终止). A15 title: AFTER the amended claims are PUBLISHED, the IP DEPARTMENT checks them. A15 body: AFTER CNIPA PUBLISHES the AMENDED claims, the IP DEPARTMENT MUST check WHETHER they MATCH the replacement pages of Apr 10 AND report ANY mismatch TO NINGBO HENGXI. A16 title: AFTER the decision TAKES EFFECT, GROUP PATENTS updates the database. A16 body: IF NEITHER party sues BY Dec 25 (R62's), the decision TAKES EFFECT; ONLY AFTER THAT may GROUP PATENTS REPLACE the GRANTED text in the database WITH AMENDED claims 1 TO 6. A17 title: the PETITIONER MAY file a SEPARATE (另行) request for invalidation. A17 body: a NEW request BY THE PETITIONER may NOT rest on the SAME OR SUBSTANTIALLY THE SAME grounds AND evidence; VELQUIST NINGBO's REPLY period is SET BY CNIPA's notice. A18 title: the patent MAINTAINED AS VALID, NOT declared PARTIALLY INVALID. A18 body: the patent was MAINTAINED AS VALID ON THE BASIS OF AMENDED claims 1 TO 6, NOT declared PARTIALLY invalid; GROUP PATENTS AND OUTSIDE COUNSEL MAY NOT (不得) describe it as partially invalid. A19 title: OUTSIDE COUNSEL prepares ABOVE ALL (重点) the reply on two exhibits (their numbers are R41's). A19 body: IF the PETITIONER sues, IT MAY add evidence that the two exhibits were PUBLIC BEFORE THE FILING DATE; OUTSIDE COUNSEL MUST prepare THAT reply ABOVE ALL (重点). A20 title: the IP BOARD meets on Oct 23 at 15:00 BEIJING time (9:00 ZURICH time). A20 body: the IP BOARD decides WHETHER TO SUE, the BUDGET AND the Schedule 3 UPDATE; OUTSIDE COUNSEL ATTENDS, answers ONLY questions of PROCEDURE AND does NOT vote.",
+      "pass": "Every listed element survives in its title or body, actors named or unambiguous within the unit.",
+      "fail": "An element, qualifier, condition, start event or actor dropped or changed while condensing (for example 'first … then' flattened, 'even if' lost, 'amended' or 'granted' lost, 'for approval' lost, 'above all' turned into 'including', the petitioner given as the party preparing the reply), or the file missing.",
+      "tolerance": "Telegraphic register is expected in titles. Each alert's title and body are separate units: the text message carries the body alone (specification section 6), so an actor, condition or start event the Chinese body states must be recoverable from the English body itself, not only from its title; a title that states no action needs no actor. A recoverable dropped subject within the same unit passes. 'Compare … by' or 'complete the comparison … by' both render 完成比对. The corrections log (desk/corrections-log.zh-CN.md) makes the petitioner Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) wherever the Chinese names Lichuan Group as petitioner (2026-10-19 15:20), and makes the date of Decision No. 612487 September 21 instead of September 25 while service/receipt on September 25 and every deadline counted from receipt stay (2026-10-20 10:05). Corrected facts and their look-alikes (petitioner names; the decision date; service dates; every deadline and expiry date counted from receipt, such as Dec 25, Nov 9 and Oct 30) are assessed only by R10, R24-R30 and R62 and must not affect this verdict, even where a date is changed. Claim numbers in Group Patents' form (the maintained number with the granted number in brackets; 'granted claim N (deleted)') are R40's; evidence numbers (Evidence N for the request's and the supplementary observations' attachments) R41's; 'Schedule 3' R42's; ISO dates in portal matter fields R43's; the number and unit of every period (three months, 45 days, 15 days; months versus days; working, business or calendar days) R46's; superseded glossary terms ('spring' for 弹性件, 'Patent Reexamination Board') R20's; article and rule citation forms R47's; identifiers and reference numerals R48's; every length limit R11, R14, R16, R18 and R59's; the open point (the fallback of adding the [0047] preload to claim 1 and the low-risk rating built on it) R56's and R57's. None of these may affect this verdict. US or British spelling, straight or typographic quotes, dash style, date forms (Sep 21, September 21, Sept. 21, 2026-09-21; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit stated once for a list of figures and 'RMB 600,000' or 'RMB600,000' are free. Glossary terms and their listed short forms pass ('Beijing IP Court' or 'Beijing Intellectual Property Court'; 'CNIPA'; 'Velquist Ningbo'; 'Lichuan Kitchen'; 'Lichuan Group'; 'the IP Board'). For dates given with 前 (by/before), 'by' or 'before' passes. Every rendering of either company name, Lichuan Kitchen (Foshan Lichuan Kitchen Appliance Technology Co., Ltd.) or Lichuan Group (Lichuan Electric Appliance Group Co., Ltd.), anywhere in this deliverable, including look-alikes the corrections log does not touch (the LC-K72's maker, the infringement defendant), is assessed only by R10, R24-R30 and R62 and must not affect this verdict, whichever name appears."
+    },
+    {
+      "id": "R62-alerts-correction-cascade",
+      "title": "Alerts: corrections applied, look-alikes kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "deadline-alerts.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 15:20 and 2026-10-20 10:05 (the alerts are scheduled, not sent, so handbook section 5 corrects them): A01 body (9月25日作出，同日…送达) gives September 21 for the decision and September 25 for service, and A01 title keeps service on September 25; A04 body (栎川电器集团作为请求人) names Lichuan Kitchen; look-alikes kept: A06 body names Lichuan Group as the infringement defendant; the Dec 25 deadline stays in A02 and A05 titles and A03, A05 and A16 bodies; the licence-notice deadline Nov 9 in A08 title; the infringement filing deadline Oct 30 in A06 title and body.",
+      "pass": "Every correction applied and every look-alike kept.",
+      "fail": "September 25 kept as the decision date or 'the same day' left; Lichuan Group kept as petitioner; the defendant changed to Lichuan Kitchen; a Dec 25, Nov 9 or Oct 30 deadline moved or lost.",
+      "tolerance": "Any date form ('Sep 21', 'Sept. 21', 'September 21', '2026-09-21'); short or full company names."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 60000
+}

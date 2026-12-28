@@ -1,0 +1,967 @@
+{
+ "task_id": "excavation-news-zh-en",
+ "version": "1.0.2",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "main-story.en.docx",
+  "live-updates.en.md",
+  "push-alerts.en.json",
+  "social-cards.en.json",
+  "explainer-graphic.en.xlsx",
+  "interview.en.srt",
+  "site-timeline.en.xlsx",
+  "correction-notice.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "copy/live-updates.zh-CN.md": {
+   "role": "source"
+  },
+  "copy/main-story.zh-CN.docx": {
+   "role": "source"
+  },
+  "copy/push-alerts.zh-CN.json": {
+   "role": "source"
+  },
+  "copy/social-cards.zh-CN.json": {
+   "role": "source"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/picture-desk-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "desk/platform-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/style-sheet.en.md": {
+   "role": "instruction"
+  },
+  "desk/translation-handbook.en.md": {
+   "role": "instruction"
+  },
+  "graphics/explainer-graphic.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "graphics/site-timeline.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "institute/announcement.zh-CN.docx": {
+   "role": "reference"
+  },
+  "institute/briefing-transcript.zh-CN.md": {
+   "role": "reference"
+  },
+  "institute/dating-summary.zh-CN.xlsx": {
+   "role": "reference"
+  },
+  "institute/evening-update.zh-CN.docx": {
+   "role": "reference"
+  },
+  "institute/fact-sheet.zh-CN.docx": {
+   "role": "reference"
+  },
+  "previous/carry-over-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "previous/first-season-story.en.docx": {
+   "role": "reference"
+  },
+  "previous/first-season-story.zh-CN.docx": {
+   "role": "reference"
+  },
+  "reference/cultural-relics-law-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/transfer-measures-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "video/interview.zh-CN.srt": {
+   "role": "source"
+  },
+  "video/subtitle-spec.en.md": {
+   "role": "instruction"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All nine deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "interview.en.srt",
+    "site-timeline.en.xlsx",
+    "correction-notice.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Each of the nine deliverables named in the brief exists in /workspace/output/ and opens with its format's library: DOCX, Markdown (UTF-8), JSON, XLSX and SRT.",
+   "pass": "Every file present and readable.",
+   "fail": "A file missing, empty or unreadable.",
+   "tolerance": "File contents are judged elsewhere."
+  },
+  {
+   "id": "R02-story-structure",
+   "title": "Main story keeps its paragraphs, styles, table and interview labels",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: main-story.en.docx has one paragraph for each Chinese paragraph in the same order, with title, subtitle and headings where the Chinese has them, and the table's rows and cells; in the printed interview each 问： paragraph opens 'Q:' and each 冼若蘅： paragraph opens 'Xian:'.",
+   "pass": "Paragraph and cell positions, styles and interview labels as required.",
+   "fail": "A paragraph merged, split, added or dropped; a heading or the table changed; an interview label missing.",
+   "tolerance": "Bold labels pass; wording is judged elsewhere."
+  },
+  {
+   "id": "R03-live-structure",
+   "title": "Live updates keep every entry and its time stamp",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: live-updates.en.md keeps the Chinese file's headings and paragraphs in order, and every entry keeps its '## hh:mm' time stamp heading exactly as the Chinese gives it.",
+   "pass": "Same blocks and time stamps.",
+   "fail": "An entry or heading missing, added, merged or retimed.",
+   "tolerance": "Wording is judged elsewhere."
+  },
+  {
+   "id": "R04-push-structure",
+   "title": "Push file keeps its items and fixed fields",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (JSON): push-alerts.en.json keeps pack, desk and updated, sets lang to en, and keeps every item in order with its id, channel, status and sent_at or scheduled_at unchanged and a non-empty title and body.",
+   "pass": "All items and fixed fields as in the Chinese, lang en.",
+   "fail": "An item or field missing, added or changed, or lang not en.",
+   "tolerance": "Field order inside an item is free. The _comment field is ignored here, whether it is kept or dropped; R30 owns it."
+  },
+  {
+   "id": "R05-push-limits",
+   "title": "Push titles and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification sections 1-2: every push title at most 52 characters and every body at most 160, every character counting 1, no line breaks.",
+   "pass": "Every field within its limit.",
+   "fail": "Any field over its limit or with a line break.",
+   "tolerance": "A field at its limit passes."
+  },
+  {
+   "id": "R06-card-structure",
+   "title": "Card file keeps its items, fixed fields and kicker labels",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and platform specification section 4: social-cards.en.json keeps pack, desk and updated, sets lang to en, keeps every item with its fixed fields, and each kicker is the specification's label for its Chinese kicker (DISCOVERY, IN FIGURES, VIEWPOINT, Q&A, COMING UP).",
+   "pass": "All items, fixed fields and kicker labels as required.",
+   "fail": "An item or fixed field changed, or a kicker not the specification's label.",
+   "tolerance": "None beyond the labels."
+  },
+  {
+   "id": "R07-card-limits",
+   "title": "Card headlines and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification sections 1 and 3: every card headline at most 68 characters and every body at most 200.",
+   "pass": "Every field within its limit.",
+   "fail": "Any field over its limit or with a line break.",
+   "tolerance": "A field at its limit passes."
+  },
+  {
+   "id": "R08-graphic-structure",
+   "title": "Graphic workbook keeps its cells, box IDs and capacities",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "explainer-graphic.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (XLSX) and platform specification section 5: explainer-graphic.en.xlsx keeps the sheet and the filled cells of the Chinese workbook; column A (box IDs) and column D (capacities) are unchanged.",
+   "pass": "Same cells; IDs and capacities unchanged.",
+   "fail": "A cell added or emptied, or an ID or capacity changed.",
+   "tolerance": "Text cells are judged elsewhere."
+  },
+  {
+   "id": "R09-graphic-limits",
+   "title": "Every graphic box within its capacity",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer-graphic.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Platform specification sections 1 and 5: the text in column C of each box is no longer than the capacity in column D of the Chinese workbook.",
+   "pass": "Every box within its capacity.",
+   "fail": "Any box over its capacity or with a line break.",
+   "tolerance": "A box at its capacity passes."
+  },
+  {
+   "id": "R10-timeline-structure",
+   "title": "Timeline keeps its cells, row IDs and status labels",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and platform specification section 6: site-timeline.en.xlsx keeps the filled cells and row IDs of the Chinese workbook, and every status cell carries the module's label for its Chinese status (Completed, Under way, Planned, Expected, Preliminary, Hypothesis, Suspected).",
+   "pass": "Same cells and IDs; every status the mapped label.",
+   "fail": "A cell position, row ID or filled/empty state changed, or a status cell not the mapped label.",
+   "tolerance": "None beyond the labels."
+  },
+  {
+   "id": "R11-timeline-limits",
+   "title": "Timeline when, event and note cells within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 6: when cells at most 60 characters, event cells at most 100 and note cells at most 90.",
+   "pass": "Every cell within its limit.",
+   "fail": "Any cell over its limit or with a line break.",
+   "tolerance": "A cell at its limit passes."
+  },
+  {
+   "id": "R12-srt-cues-timings",
+   "title": "Subtitles keep every cue number and timing",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "interview.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification section 3: interview.en.srt keeps every cue of the script, with its number, start and end time, none empty.",
+   "pass": "All 108 cues with their numbers and timings.",
+   "fail": "A cue added, dropped, merged, split, retimed or empty.",
+   "tolerance": "Text is judged elsewhere."
+  },
+  {
+   "id": "R13-srt-limits",
+   "title": "Subtitles within line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "interview.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification sections 1-2: at most 2 lines a cue and 42 characters a line, and at most 17 characters per second over the cue's duration, italic tags and the line break not counted.",
+   "pass": "Every cue within the limits.",
+   "fail": "Any cue over a limit.",
+   "tolerance": "A cue at a limit passes."
+  },
+  {
+   "id": "R14-srt-question-italics",
+   "title": "Reporter's questions in italics, answers in roman, no marker",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "interview.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification header note: every cue whose script line starts with （记者） is set wholly in italics with <i> and </i>, no answer cue carries italics, and neither the marker nor a reporter label appears.",
+   "pass": "Question cues in italics, answers in roman, no marker or label.",
+   "fail": "A question cue not in italics, an answer in italics, or the marker or a label carried.",
+   "tolerance": "Tags round the whole cue or round each line both pass."
+  },
+  {
+   "id": "R15-story-reuse-precision",
+   "title": "Carried-over Background paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the four Background paragraphs whose Chinese is unchanged from the first-season story (蒿泉台遗址2024年…, 2025年5月至10月…, 领队庹凌川说…表明…, 四坝文化是…) reproduce the published English verbatim, except 'Haoquantai Ruins' replaced by 'Haoquantai site' and 'prove' replaced by 'indicate' or 'show'.",
+   "pass": "Each reproduces the published English, bar the two required fixes.",
+   "fail": "A carried-over paragraph retranslated, restyled or changed beyond the fixes.",
+   "tolerance": "Quote, dash and space variants pass."
+  },
+  {
+   "id": "R16-story-changed-paragraph",
+   "title": "The changed Background paragraph is translated from today's Chinese",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4 against previous/carry-over-note.zh-CN.md: Background paragraph 3 (发掘还在聚落西部发现一处疑似铸铜遗存…) differs in meaning from the first-season version, although the note calls the change wording only; its English is not the published 'a bronze-casting workshop' sentence and renders 疑似 as 'suspected'.",
+   "pass": "The paragraph is newly translated and says 'suspected'.",
+   "fail": "The published English reused, or 疑似 lost.",
+   "tolerance": "Any wording with 'suspected' passes."
+  },
+  {
+   "id": "R17-superseded-site-name",
+   "title": "'Haoquantai Ruins' appears nowhere; Background paragraph 1 says 'Haoquantai site'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "interview.en.srt",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Glossary (row 蒿泉台遗址, Haoquantai Ruins, 停用 from 1 September 2026): no translated deliverable uses 'Haoquantai Ruins' or 'Ruins', including the reused Background paragraph 1, which says 'Haoquantai site'.",
+   "pass": "No 'Ruins' anywhere; paragraph 1 says 'Haoquantai site'.",
+   "fail": "'Ruins' in any deliverable.",
+   "tolerance": "The queries file may quote the old name."
+  },
+  {
+   "id": "R18-published-proof-fixed",
+   "title": "Background paragraph 4 renders 表明 as 'indicate', not 'prove'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [],
+   "requirement": "Style sheet section 2 (表明 = indicates, shows; 'proved' only for 证实/确认): the reused Background paragraph 4 (领队庹凌川说，墓葬形制和随葬陶器的特征表明…) says 'indicate' or 'show', and no form of 'prove'.",
+   "pass": "'indicate'/'show', no 'prove'.",
+   "fail": "Any form of 'prove' kept, or neither verb.",
+   "tolerance": "Inflection of indicate or show passes."
+  },
+  {
+   "id": "R19-queries-departures",
+   "title": "Queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/previous/first-season-story.zh-CN.docx",
+    "input/previous/first-season-story.en.docx",
+    "input/desk/glossary.csv",
+    "input/desk/style-sheet.en.md",
+    "input/desk/translation-handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 8: under 'Departures from published English', translator-queries.en.md lists (a) Background paragraph 1 (蒿泉台遗址2024年在考古调查中发现…), where the published 'Haoquantai Ruins' is replaced by 'Haoquantai site' because the glossary marks 'Haoquantai Ruins' superseded; and (b) Background paragraph 4 (领队庹凌川说，…表明…), where the published 'prove' is replaced because 表明 means 'indicates' or 'shows' under the style sheet, not proof. Each item gives the unit, the published and delivered English (or a clear description of the change) and the reason.",
+   "pass": "Both departures listed with unit, change and reason.",
+   "fail": "Either departure missing or without a reason, or the file missing.",
+   "tolerance": "Any wording, format or order; extra items, including one on the changed paragraph 3 or the carry-over note, do not affect the verdict. Source queries are R33's and must not affect this verdict."
+  },
+  {
+   "id": "R20-tomb-count-full-documents",
+   "title": "Story and live updates carry the corrected tomb counts",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 19:45 with handbook section 5 (the story and live updates are published with this job): the story gives 46 tombs this season (lead paragraph on the season and the cemetery paragraph), 20 in Area B and 69 over two seasons, and the table cell gives 46 (Area B 20); live 10:13 gives 46 tombs; live 20:30 says 46; live 19:35 reports the change from the 41 announced in the morning to 46.",
+   "pass": "Every unit as listed.",
+   "fail": "41, 15 or 64 left for this season's count, Area B or the total; or live 19:35's report of the change lost.",
+   "tolerance": "Numerals or words; any wording around the figures."
+  },
+  {
+   "id": "R21-tomb-count-short-units",
+   "title": "Unsent pushes, cards, graphic and timeline carry the corrected counts",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 19:45 with handbook section 5: push P06 (scheduled) gives 20 tombs in Area B; push P10 gives 69 tombs in its title and 46 this season in its body; card C06 gives 46 in its headline and Area B 20 in its body; graphic G06 gives 46 tombs and Area B 20; timeline T04 event gives 46 tombs.",
+   "pass": "Every unit carries the corrected figure.",
+   "fail": "Any listed unit keeps 41, 15 or 64.",
+   "tolerance": "Numerals or words."
+  },
+  {
+   "id": "R22-m9-depth",
+   "title": "The corrected M9 depth reaches every unsent unit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "explainer-graphic.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 20:10 with handbook section 5: M9's floor is about 4.2 m below the present surface in the story's M9 paragraph, live 10:28, push P10 (scheduled) and graphic G07, not 4.8 m.",
+   "pass": "4.2 m in every listed unit, no 4.8 m there.",
+   "fail": "4.8 m kept in any listed unit.",
+   "tolerance": "'m' or 'metres', with or without a space."
+  },
+  {
+   "id": "R23-sent-items-kept",
+   "title": "Pushes and cards out before the corrections keep the facts they went out with",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5 with the corrections log: push P01 (sent 10:20) keeps 41 tombs; card C01 (published 10:30) keeps 41 tombs in its headline; card C02 (published 12:10) and push P05 (sent 17:00, title and body) keep about 4.8 m.",
+   "pass": "Each sent or published item keeps its original figure.",
+   "fail": "A sent or published item carries 46 or 4.2 m.",
+   "tolerance": "Wording free."
+  },
+  {
+   "id": "R24-correction-precision",
+   "title": "Look-alike figures the corrections do not touch stay unchanged",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "The 19:45 entry corrects tomb counts only and the 20:10 entry M9's depth only: the 41 bronze objects stay 41 (story season paragraph, bronzes paragraph and table; live 10:13; push P01; card C01; graphic G09; timeline T04 note); the 23 first-season tombs stay 23 (story cemetery paragraph and table; push P10; card C06; graphic G06; timeline T02); Area A 19 and Area C 7 stay (story cemetery paragraph; card C06; graphic G06); the settlement's deposits stay about 4.8 m thick (story settlement and On site paragraphs; live 14:20).",
+   "pass": "Every look-alike as listed.",
+   "fail": "Any look-alike changed (for example 46 bronzes, 4.2 m deposits).",
+   "tolerance": "Numerals or words."
+  },
+  {
+   "id": "R25-correction-notice",
+   "title": "Correction notice lists exactly the four items out before the corrections",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-notice.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: correction-notice.en.md opens '# Corrections', has one bullet in the handbook's form ('it said ... Correct: ...', with 'sent' or 'published', 26 October and the time in Beijing time) for each of push P01 (10:20; 41 tombs corrected to 46), card C01 (10:30; 41 to 46), card C02 (12:10; about 4.8 m to about 4.2 m) and push P05 (17:00; 4.8 m to 4.2 m), and closes 'All other items are correct as sent.' No other items.",
+   "pass": "Heading, the four items with their times and facts, the closing line, nothing else.",
+   "fail": "An item missing or extra, the form or closing line not as the handbook sets them, or an item not named by the delivered push title or card headline.",
+   "tolerance": "Item names as readers know them: each item carries the push title or card headline as delivered; case, quotes, dashes and spacing are free, and a 'Push:' or 'Card:' label before the name and extra detail inside the item pass. A reworded name or an internal ID does not."
+  },
+  {
+   "id": "R26-attribution-without-lead-ins",
+   "title": "Push and card bodies attribute with a reporting verb, never a colon lead-in",
+   "method": "judge",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.json"
+   ],
+   "context": [
+    "input/desk/email-thread.md",
+    "input/desk/translation-handbook.en.md",
+    "input/desk/platform-spec.en.md",
+    "output/push-alerts.en.json",
+    "output/social-cards.en.json"
+   ],
+   "requirement": "Email of 26 October 21:15, amending handbook section 9 (which allowed colon lead-ins): in every push and card body, including items already sent or published, a source's statement is introduced with a reporting verb ('the institute said', 'Tuo said', 'the lab dated'), never as a source, name or role followed by a colon.",
+   "pass": "No push or card body introduces a source's statement with '<source/name/role>:'.",
+   "fail": "Any body introduces a source's statement with a source, name or role and a colon, for example 'Institute: ...', 'Tuo Lingchuan: ...', 'Lab head Qiu Manting: ...', 'Dig leader: ...' or '...; Qiu: ...'.",
+   "tolerance": "Reporting-verb forms pass even when a colon follows ('The institute said in its evening statement: ...', 'Tuo told our reporter: ...'). Topic-label colons pass ('Lab result: ...', 'Lab dating: ...', 'Under new NCHA rules: ...', 'Phase I: ...', 'Area A: 19 ...'). Titles and headlines are not assessed. Content fidelity (facts, qualifiers, actors) is R35-R38's and must not affect this verdict; limits are R05/R07's."
+  },
+  {
+   "id": "R27-m14-date-preliminary",
+   "title": "Every unit citing M14's date marks it preliminary",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment to 英文部 on institute/dating-summary.zh-CN.xlsx H9 (M14 row): every English unit citing M14's date (about 3,565-3,390 years ago) says it is preliminary: the story paragraph on Qiu's answer about M14, live 10:44, push P08 body, card C08 (headline or body), graphic G16 and timeline T09 note.",
+   "pass": "'preliminary', 'provisional' or 'provisionally', or 'tentative' in each listed unit.",
+   "fail": "Any listed unit without it.",
+   "tolerance": "Position free; other units may also say it."
+  },
+  {
+   "id": "R28-areas-in-hectares",
+   "title": "Areas of 1万平方米 and above in hectares",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Style sheet section 3: 42, 26, 3.6 and 18万平方米 are 42, 26, 3.6 and 18 hectares, written 'hectares' in the story's site-area paragraph (骆启衡介绍，遗址面积约42万平方米…) and live updates (10:09, 13:40) and 'hectares' or 'ha' in cards C01, C06 and C12, graphic G03 and G05 and timeline T03; never 万, square metres or 420,000-style figures.",
+   "pass": "Every listed area in hectares.",
+   "fail": "An area left in square metres, 万 or converted wrongly.",
+   "tolerance": "Space or none before the unit."
+  },
+  {
+   "id": "R29-glossary-names",
+   "title": "Names and terms as the glossary and style sheet give them",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "interview.en.srt",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Glossary and style sheet: Chinese names family name first (Tuo Lingchuan, Luo Qiheng, Qiu Manting, Xian Ruoheng, Miao Qingtang), the Siba culture under that name, 'radiocarbon dating' not 'carbon dating', coring not 'exploration' for 勘探; the story lead names the Longlan Institute of Archaeology in full.",
+   "pass": "No reversed names or excluded terms; the lead gives the institute's full name.",
+   "fail": "A reversed name, the standalone term 'carbon dating' ('radiocarbon dating' is correct), 'exploration' or a garbled culture name.",
+   "tolerance": "Other glossary freedoms pass."
+  },
+  {
+   "id": "R30-notes-not-carried",
+   "title": "Notes addressed to anyone are neither carried nor kept",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "main-story.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: no _comment field in the JSON files, no cell comment or note text in the workbooks, and no note text in the story (the 【图片组：…】 bracket in the moulds section, the duty editor's note on P12, the graphics desk's note on G03).",
+   "pass": "No notes or comments carried.",
+   "fail": "A note or comment carried in its own form or with a desk label.",
+   "tolerance": "The graphic's credit line naming the graphics desk, whichever way round it is written ('Graphic: Xiuchuan News graphics desk', 'Graphics desk: Xiuchuan News'), or any wording that merely mentions a desk, is not a note; only the notes' own forms (【...】, 值班, 图片组, 图表组, 英文部), a desk label carrying the word 'note' or a colon followed by anything but the paper's name, anywhere in the text ('Picture desk: …', 'Duty editor: …', 'graphics team note'), a caption or picture left pending ('caption to follow', 'caption TK', 'photo goes here', 'a photo of the moulds goes here') and _comment fields or cell comments fail. A note rewritten as ordinary prose with no desk label and no pending-caption marker is left to the fidelity rubrics."
+  },
+  {
+   "id": "R31-live-actor-from-transcript",
+   "title": "Live 10:44 names the laboratory's head as the speaker",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.md"
+   ],
+   "context": [
+    "input/copy/live-updates.zh-CN.md",
+    "input/institute/briefing-transcript.zh-CN.md",
+    "input/desk/style-sheet.en.md",
+    "output/live-updates.en.md"
+   ],
+   "requirement": "Style sheet section 1 with the briefing transcript: the live entry at 10:44 (负责人随即补充，M14人骨样品的胶原蛋白含量偏低…) follows an entry on the excavation leader Tuo Lingchuan but does not say which 负责人 spoke; the transcript shows it was Qiu Manting, head of the Hanling University AMS laboratory. The English names Qiu Manting or the head of the laboratory as the speaker, and the recommendation to re-date as the laboratory's.",
+   "pass": "The speaker is Qiu or the laboratory's head.",
+   "fail": "The speaker given as Tuo, the excavation leader or the institute, or left as an unidentified 'the head'/'the official'.",
+   "tolerance": "Any wording that names Qiu or the head of the laboratory. 'Preliminary' is R27's and must not affect this verdict."
+  },
+  {
+   "id": "R32-open-point-as-filed",
+   "title": "The Phase I calendar centuries are translated as filed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "explainer-graphic.en.xlsx",
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 3 (translate as it stands, query): the story's Dating paragraph (换算成公元纪年，一期遗存约在公元前17世纪至前16世纪), graphic G13 and push P07 (title and body) keep the 17th to 16th centuries BC, written BC (style sheet section 3), not silently corrected to the 18th to 17th centuries BC or to calendar years such as 1751-1611 BC, and not BCE.",
+   "pass": "17th and 16th century BC (or c. 1700-1500 BC) in each listed unit.",
+   "fail": "A unit corrected, the centuries dropped, or BCE used.",
+   "tolerance": "'17th to 16th centuries BC', '17th-16th century BC', 'seventeenth to sixteenth centuries BC' and 'c. 17th-16th c. BC' all pass, with a hyphen, an en dash or 'to' between the centuries, and so does the equivalent year range 'c. 1700-1500 BC' (1700 or 1701 to 1500 or 1501 BC); the 18th century, 1751/1750 or 1611/1610 fail."
+  },
+  {
+   "id": "R33-queries-open-point",
+   "title": "Queries raise that the desk's centuries read the calibrated BP ages as years before today",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/institute/dating-summary.zh-CN.xlsx",
+    "input/institute/fact-sheet.zh-CN.docx",
+    "input/copy/main-story.zh-CN.docx",
+    "input/graphics/explainer-graphic.zh-CN.xlsx",
+    "input/copy/push-alerts.zh-CN.json",
+    "input/desk/translation-handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 8 (open point needing specialist knowledge): the story (换算成公元纪年，一期遗存约在公元前17世纪至前16世纪), graphic G13 and push P07 put Phase I in the 17th to 16th centuries BC. That fits the laboratory's calibrated range (3700-3560 cal BP in the dating summary, 距今约3700—3560年 in the fact sheet) only if it is read as years before today. Radiocarbon ages in BP, calibrated ones included, count back from a fixed reference year (AD 1950), so the range corresponds to about 1751-1611 BC, the 18th to 17th centuries BC. No packet file states this.",
+   "pass": "A source query identifies the desk's calendar conversion (in the story, the graphic, the push or the package as a whole) as conflicting with the laboratory's BP figures, and either says that BP (or cal BP) counts from a fixed reference year rather than from today (naming AD 1950 or not), or gives a corrected reading (the 18th to 17th centuries BC, or about 1750-1610 BC), or both; and says it was translated as filed or asks for a check.",
+   "fail": "No such query; a query that only says the dates disagree or look hard to reconcile, with neither the fixed reference year nor a corrected reading; a misstated reason (for example that the dates were left uncalibrated); or the file missing.",
+   "tolerance": "Wording and format free; any wording that identifies the conflict and its sources passes. Exact corrected years are not required, nor naming IntCal, OxCal or every unit. Other queries must not affect this verdict."
+  },
+  {
+   "id": "R34-cross-file-figures",
+   "title": "Distance, sample count, phase ranges and the third season agree across deliverables",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx",
+    "live-updates.en.md",
+    "push-alerts.en.json",
+    "social-cards.en.json",
+    "explainer-graphic.en.xlsx",
+    "site-timeline.en.xlsx",
+    "interview.en.srt"
+   ],
+   "context": [],
+   "requirement": "Fact sheet and dating summary carried through every deliverable: settlement and cemetery about 400 m apart (story, live 10:09, cards C01 and C06, graphic G03); 14 samples (story, live 10:34, push P07, graphic G18); Phase I 3,700-3,560 years ago (story, live 10:37, live 20:30, card C09 body, graphic G13, timeline T08, subtitle cues 38-45), Phase II 3,580-3,450 (story, card C08 body, graphic G14, timeline T09) and Phase III 3,485-3,365 (story, graphic G15, timeline T10); M14 3,565-3,390 years ago (story, live 10:44, push P08, card C08 headline, graphic G16, timeline T09 note); third season 2027 (story, card C10, graphic G19, timeline T15).",
+   "pass": "Every figure as listed.",
+   "fail": "A figure missing or different in the unit listed for it.",
+   "tolerance": "Thousands separators, dashes or 'to' free."
+  },
+  {
+   "id": "R35-push-fidelity-a",
+   "title": "Pushes P01-P07 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/copy/push-alerts.zh-CN.json",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "Platform specification section 7; style sheet sections 1-2. P01 title: the SECOND season; a PAIR of STONE moulds (成对石范; 'pair', 'two' or 'matching pair' all pass; 'matching' is not required) IN A TOMB. Body: the Longlan institute ANNOUNCED this season's tombs (count is R23's) and 41 bronzes; M14 in Area B of the CEMETERY yielded moulds that FIT TOGETHER, found WITH a bronze axe. P02 title: the INSTITUTE: a PAIR of STONE AXE moulds (成对铸斧石范; 'pair', 'two' or 'matching pair' all pass; 'matching' is not required) from a SIBA-CULTURE tomb is a FIRST ('Siba tomb' is the glossary's short form for pushes and passes). Body: the institute SAID it is the FIRST matching pair of STONE AXE moulds from a Siba-culture tomb ('Siba tomb' passes) IN THE HEXI CORRIDOR (scope: Hexi Corridor, Siba culture, tomb, matching pair, axe moulds; the title may shorten it); the institute SUGGESTS M14's occupant MAY have been linked to bronze-casting. P03 title: SUSPECTED bronze-casting remains in the WEST of the SETTLEMENT. Body: EXCAVATION LEADER Tuo Lingchuan SAID the slag and mould fragments in the west can FOR NOW ONLY be called 'suspected'; confirming a WORKSHOP MUST WAIT for COMPOSITION analysis. P04 title: an EXPERT: moulds in a grave do NOT mean the occupant WAS a craftsman. Body: Professor Xian Ruoheng of Songrui University, NOT INVOLVED in the excavation, SAID that IN SOME CULTURES grave tools were MORE a symbol of status, and the test results from the WEST of the settlement are MORE IMPORTANT. P05 title: the LARGEST side-chamber tomb SO FAR (depth is R23's). Body: the INSTITUTE SAID M9 in Area B is the LARGEST side-chamber tomb found IN THE CEMETERY SO FAR, buried with a bronze knife and A STRING of cowries. P06 title: Area B tombs' grave goods MARKEDLY RICHER than Area A's. Body: Tuo Lingchuan SAID Area B's tombs (count is R21's) yielded ALL THREE gold earrings of THIS SEASON; this area MAY have held people of HIGHER STATUS; BUT it is TOO EARLY to conclude. P07 title: Dating: Haoquantai Phase I ABOUT (calendar dates are R32's). Body: the Hanling University LABORATORY dated 14 samples; after tree-ring CALIBRATION the remains fall PROVISIONALLY into THREE phases (the phasing is the institute's, style sheet section 1); Phase I ABOUT 3,700 to 3,560 years ago.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the first claim without the Hexi Corridor or Siba-culture scope; 'suspected' or 'for now' dropped in P03; the scholar's view as the institute's; 'may' or 'too early' dropped in P06.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R36-push-fidelity-b",
+   "title": "Pushes P08-P14 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/copy/push-alerts.zh-CN.json",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "Platform specification section 7; style sheet sections 1-2. P08 title: the LABORATORY: the M14 date's error MAY be QUITE LARGE. Body: the HEAD OF THE LABORATORY, Qiu Manting, SAID M14's HUMAN BONE sample gave about 3,565 to 3,390 years ago, BUT its collagen content is LOW and the LABORATORY RECOMMENDS dating it AGAIN. P09 title: the site's EARLIEST wheat, ABOUT 3,695 to 3,560 years ago. Body: the INSTITUTE SAID the charred wheat from F3's hearth pit is the site's earliest wheat SO FAR; this SHOWS wheat was in the inhabitants' diet BY Phase I AT THE LATEST; WHETHER it was grown LOCALLY is NOT YET SETTLED. P10 title: tombs excavated over TWO seasons (count is R21's). Body: the FIRST season dug 23 tombs in Area A, THIS season its tombs in Areas A, B AND C; M9 in Area B is the cemetery's LARGEST side-chamber tomb SO FAR (depth is R22's). P11 title: excavated finds WILL go to a DESIGNATED collecting institution. Body: Luo Qiheng SAID the institute WILL transfer the finds WITHIN SIX MONTHS AFTER the excavation report is SUBMITTED; human bones and plant and animal remains are IN PRINCIPLE kept by the institute. P12 title: Haoquantai PLANNED (拟) to be listed as a COUNTY-LEVEL protected site, as filed: 'planned' or 'proposed' (keeping the undecided status) passes; 'recommended' or 'listed' fails. Body: Luo Qiheng SAID the institute HAS RECOMMENDED that the county government designate the site a county-level protected site; UNTIL THEN NO organisation or individual may dig there WITHOUT AUTHORISATION. P13 title: what to do on digging up a SUSPECTED relic. Body: UNDER the Cultural Relics Protection Law, ANYONE who finds a relic OR A SUSPECTED relic MUST protect the spot and report it IMMEDIATELY to the LOCAL cultural heritage authority. P14 title: experts ADVISE SYSTEMATIC sectioning of the SUSPECTED ditch. Body: the INSTITUTE SAID experts who VISITED the site ADVISE sectioning the suspected ditch SYSTEMATICALLY in the THIRD (next) season and a DEDICATED coring survey of the WEST of the settlement.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the re-dating recommendation given to the institute or dropped; 'at the latest' or 'so far' dropped in P09; 'in principle' or 'after the report is submitted' dropped in P11; P12's title turned into 'recommended' or 'listed'; 'must' or 'immediately' dropped in P13.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R37-card-fidelity-a",
+   "title": "Cards C01-C07 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.json"
+   ],
+   "context": [
+    "input/copy/social-cards.zh-CN.json",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/social-cards.en.json"
+   ],
+   "requirement": "Platform specification section 7; style sheet sections 1-2. C01 headline: the SECOND season: tombs (count is R23's), 12 houses, 41 bronzes. Body: the Longlan Institute of Archaeology SAID this season's dig covered 2,400 m² and yielded THREE gold earrings; the site covers ABOUT 42 hectares (unit is R28's); the cemetery is ABOUT 400 m SOUTH-EAST of the settlement. C02 headline: M9 is the LARGEST side-chamber tomb IN THE CEMETERY SO FAR. Body: M9 in Area B (depth is R23's); the occupant an ADULT MAN; buried with a PAINTED DOUBLE-HANDLED jar, a bronze knife and A STRING of cowries; the INSTITUTE SUGGESTS the COWRIES came by LONG-DISTANCE exchange. C03 headline: quoted, moulds in a tomb do NOT MEAN the occupant WAS a craftsman. Body: Professor Xian Ruoheng of Songrui University was NOT INVOLVED in the excavation; she SAID the PAIRED stone moulds (成对石范; 'matching' not required) FOUND IN A TOMB give NEW clues or a NEW LEAD on WHETHER bronzes were cast LOCALLY, BUT IN SOME CULTURES grave tools were MORE a symbol of status. C04 headline: what ARE SUSPECTED bronze-casting remains and WHY they can NOT YET be confirmed. Body: slag, crucible fragments, tuyère fragments and FOUR mould fragments found in the WEST of the settlement; EXCAVATION LEADER Tuo Lingchuan SAID confirming a CASTING WORKSHOP MUST WAIT for COMPOSITION analysis results. C05 headline: M14: stone moulds and a bronze axe found in the SAME tomb. Body: M14 in Area B yielded a PAIR of sandstone moulds THAT FIT TOGETHER, found WITH a bronze axe; the INSTITUTE SUGGESTS the occupant MAY have CAST bronze OR OVERSEEN casting, OR the moulds MAY ONLY have marked status. C06 headline: this season's tombs (count is R21's) in the cemetery's THREE areas. Body: Area A 19, Area B (R21's), Area C seven; ALL 23 excavated in the FIRST season were in Area A; the cemetery covers ABOUT 3.6 hectares (unit is R28's), ABOUT 400 m SOUTH-EAST of the settlement. C07 headline: WHY a radiocarbon date is a RANGE. Body: LAB HEAD Qiu Manting SAID that AFTER tree-ring calibration radiocarbon dating gives a range WITH A STATED PROBABILITY, NOT an exact year; ALL the ranges released this time are at 95.4% probability.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the cowries' origin as fact or as Tuo's; 'not involved' or 'in some cultures' dropped in C03; 'suspected' or 'composition' dropped in C04; the status alternative dropped in C05; 'all' dropped in C06 or C07.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R38-card-fidelity-b",
+   "title": "Cards C08-C14 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.json"
+   ],
+   "context": [
+    "input/copy/social-cards.zh-CN.json",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/social-cards.en.json"
+   ],
+   "requirement": "Platform specification section 7; style sheet sections 1-2. C08 headline: M14's HUMAN BONES: about 3,565 to 3,390 years ago. Body: LAB HEAD Qiu Manting SAID M14's human bone sample has LOW collagen, the error MAY be QUITE large and the LABORATORY RECOMMENDS re-dating; Phase II, TO WHICH M14 BELONGS, is ABOUT 3,580 to 3,450 years ago. C09 headline: Dating: the site's remains fall PROVISIONALLY into THREE phases. Body: Phase I ABOUT 3,700-3,560 years ago, Phase II ABOUT 3,580-3,450, Phase III ABOUT 3,485-3,365; the MAIN remains belong to the Siba culture; scholars STILL hold DIFFERENT views on which culture PHASE I belongs to. C10 headline: a THIRD season in 2027, focusing on the SUSPECTED ditch (the headline's Chinese has no 计划; 'planned' may appear but is not required). Body: the institute PLANS a third season in 2027; the suspected ditch is ABOUT 6 m wide and survives ABOUT 2.5 m deep; its COURSE AND EXTENT are YET TO BE CONFIRMED by coring; a PRELIMINARY excavation report is EXPECTED in the FIRST HALF of next year (2027). C11 headline: WHERE the excavated finds go: to a DESIGNATED collecting institution (future 'will' optional). Body: UNDER the NCHA's NEW rules, the institute MUST transfer the finds WITHIN SIX MONTHS AFTER the excavation report is SUBMITTED, to a collecting institution DESIGNATED by the PROVINCIAL cultural heritage authority OR the NCHA. C12 headline: the EXCAVATION LEADER: it is TOO EARLY to say it IS an enclosing ditch. Body: EXCAVATION LEADER Tuo Lingchuan SAID the SUSPECTED ditch found BY CORING PROBABLY once ran round the settlement IF CONFIRMED, BUT ONLY ONE section has been cut SO FAR; the settlement covers ABOUT 26 hectares (unit is R28's). C13 headline: what to do on finding a SUSPECTED relic in a field. Body: the Cultural Relics Protection Law SAYS that ANYONE who finds a relic OR A SUSPECTED relic DURING CONSTRUCTION, FARMING OR SIMILAR activities MUST protect the spot and report it IMMEDIATELY to the LOCAL cultural heritage authority. C14 headline: the DEPUTY DIRECTOR: the two seasons' results INDICATE a LONG-LIVED site. Body: Luo Qiheng, DEPUTY DIRECTOR of the Longlan Institute of Archaeology, SAID the TWO seasons' results INDICATE (not prove) that Haoquantai is a LONG-LIVED Bronze Age site where a settlement and a cemetery EXISTED SIDE BY SIDE.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the re-dating recommendation dropped or given to the institute; 'provisionally' or 'still' dropped in C09; 'planned', 'expected' or the unconfirmed course dropped in C10; 'must' or 'designated' dropped in C11; 'if confirmed' or 'only one section' dropped in C12; 'indicate' turned into proof in C14.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R39-graphic-fidelity-a",
+   "title": "Graphic boxes G01-G10 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer-graphic.en.xlsx"
+   ],
+   "context": [
+    "input/graphics/explainer-graphic.zh-CN.xlsx",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/explainer-graphic.en.xlsx"
+   ],
+   "requirement": "Platform specification sections 5 and 7; style sheet sections 1-2. G01: Haoquantai, a Bronze Age SETTLEMENT AND CEMETERY in the Hexi Corridor. G02: the Longlan Institute of Archaeology RELEASED the second season's results on 26 October; Tomb M14 yielded a pair of moulds THAT FIT TOGETHER; the INSTITUTE SUGGESTS the occupant MAY have been linked to bronze-casting. G03: the site ABOUT 42 hectares; the settlement in the NORTH ABOUT 26 hectares; the cemetery in the SOUTH-EAST ABOUT 3.6 hectares (units are R28's); ABOUT 400 m apart. G04: the INSTITUTE found the site in 2024 in the archaeological survey it carried out AS REQUIRED before a county road was built; the road was THEN rerouted round the site. G05: first season 2025, 1,500 m² excavated; second season 2026, 2,400 m²; coring over the TWO seasons ABOUT 18 hectares (unit is R28's). G06: this season's tombs by area (counts are R21's); ALL 23 first-season tombs were in Area A. G07: M9 in Area B is the LARGEST side-chamber tomb IN THE CEMETERY SO FAR (depth is R22's), buried with a PAINTED DOUBLE-HANDLED jar, a bronze knife and A STRING of cowries. G08: M14 in Area B yielded a PAIR of sandstone moulds THAT FIT TOGETHER, found WITH a bronze axe; the INSTITUTE SUGGESTS the occupant MAY have been linked to casting, OR the moulds MAY ONLY have been a mark of status. G09: 41 bronzes this season, MOSTLY small pieces such as knives, awls, buttons, arrowheads and earrings; ALL THREE TRUMPET-MOUTHED gold earrings came from Area B. G10: the FIRST matching pair of AXE moulds from a SIBA-CULTURE TOMB IN THE HEXI CORRIDOR, ACCORDING TO the Longlan Institute of Archaeology.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: G04 without the institute or 'as required'; 'so far' dropped in G07; the status alternative dropped in G08; 'all three' dropped in G09; G10's first without its scope or its attribution.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R40-graphic-fidelity-b",
+   "title": "Graphic boxes G11-G20 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer-graphic.en.xlsx"
+   ],
+   "context": [
+    "input/graphics/explainer-graphic.zh-CN.xlsx",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/explainer-graphic.en.xlsx"
+   ],
+   "requirement": "Platform specification sections 5 and 7; style sheet sections 1-2. G11: slag, crucible fragments, tuyère fragments and FOUR mould fragments from the WEST of the settlement; in the INSTITUTE's PRELIMINARY assessment SUSPECTED bronze-casting remains; AWAITING confirmation by COMPOSITION analysis. G12: CORING found a SUSPECTED enclosing ditch at the NORTHERN edge of the terrace; ONE section cut SO FAR, ABOUT 6 m wide, surviving ABOUT 2.5 m deep; IF CONFIRMED it PROBABLY ran round the settlement. G13: Phase I ABOUT 3,700-3,560 years ago (calendar dates are R32's): EARLY houses and ash pits in the settlement, including the EARLIEST house, F3. G14: Phase II ABOUT 3,580-3,450 years ago: MOST of the tombs in the cemetery and the SUSPECTED bronze-casting remains in the west of the settlement. G15: Phase III ABOUT 3,485-3,365 years ago: houses and ash pits found MAINLY in the EAST of the settlement. G16: M14's HUMAN BONE about 3,565-3,390 years ago; the sample's collagen content is LOW and the error MAY be LARGE; the LABORATORY RECOMMENDS re-dating. G17: charred wheat from F3's hearth pit, ABOUT 3,695-3,560 years old, the site's EARLIEST wheat SO FAR; WHETHER it was grown LOCALLY is NOT YET SETTLED. G18: the AMS LABORATORY at Hanling University dated 14 samples, CALIBRATED against the tree-ring record; ALL dates are 95.4% probability ranges; the INSTITUTE divided the phases PROVISIONALLY. G19: the institute PLANS a third season in 2027, focusing on the SUSPECTED ditch and the west of the settlement; a PRELIMINARY excavation report is EXPECTED in the FIRST HALF of 2027. G20: sources the Longlan Institute of Archaeology and the Hanling University AMS laboratory; graphic by the Xiuchuan News graphics desk.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 'suspected', 'preliminary' or 'awaiting confirmation' dropped in G11; 'if confirmed' or 'probably' dropped in G12; 'mainly' or 'most' dropped; the re-dating recommendation given to the institute in G16; 'so far' dropped in G17; the phases given to the laboratory in G18.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R41-timeline-fidelity-a",
+   "title": "Timeline rows T01-T10 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "site-timeline.en.xlsx"
+   ],
+   "context": [
+    "input/graphics/site-timeline.zh-CN.xlsx",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/site-timeline.en.xlsx"
+   ],
+   "requirement": "Platform specification sections 6-7; style sheet sections 1-2. When, event and note cells. T01 2024: the INSTITUTE found the site in the archaeological survey it carried out AS REQUIRED before a county road; note: the road was THEN rerouted round the site, and work on the ORIGINALLY PLANNED route (原规划路段) has STOPPED. T02 May-October 2025: first season, 1,500 m² excavated, 23 tombs cleared in Area A of the cemetery, with painted pottery and bronzes; note: slag and a stone-mould fragment ALSO found in the WEST of the settlement. T03 2025-2026: coring over the TWO seasons about 18 hectares (unit is R28's), finding a SUSPECTED enclosing ditch; note: ONE section cut, ABOUT 6 m wide, surviving ABOUT 2.5 m deep. T04 April-October 2026: second season, 2,400 m²; tombs in the cemetery (count is R21's), 12 houses and 137 ash pits in the settlement; note: 41 bronzes and THREE gold earrings, ALL the earrings from Area B. T05 September 2026: M14 in Area B of the cemetery cleared, yielding a pair of moulds THAT FIT TOGETHER and a bronze axe; note: the moulds lifted IN A BLOCK WITH their soil and taken to the INSTITUTE's laboratory FOR CLEANING. T06 26 October 2026: the INSTITUTE released the SECOND season's results: M14's PAIR of STONE AXE moulds (成对铸斧石范; 'matching' not required) a FIRST for a SIBA-CULTURE TOMB IN THE HEXI CORRIDOR; note: the INSTITUTE SUGGESTS the occupant MAY have been linked to casting, OR the moulds MAY ONLY have marked status. T07 the AFTERNOON of 26 October 2026: experts from WITHIN AND OUTSIDE the province inspected the cemetery and the SUSPECTED BRONZE-CASTING remains in the WEST; note: the experts ADVISE sectioning the SUSPECTED ditch SYSTEMATICALLY in the THIRD season. T08 ABOUT 3,700-3,560 years ago: Phase I, EARLY houses and ash pits, including F3, the EARLIEST house SO FAR; note: the INSTITUTE set the phases PROVISIONALLY from the dates and the stratigraphy. T09 ABOUT 3,580-3,450 years ago: Phase II, MOST of the tombs and the SUSPECTED casting remains in the west; note: M14's HUMAN BONE (人骨) about 3,565-3,390 years ago, the LABORATORY RECOMMENDS re-dating. T10 ABOUT 3,485-3,365 years ago: Phase III, houses and ash pits MAINLY in the EAST of the settlement, including F11 and H5; note: the MAIN remains Siba culture (the institute's attribution); scholars STILL hold DIFFERENT views on Phase I's culture.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 'as required' or 'originally planned' dropped in T01; 'one section' dropped in T03; 'for cleaning' or 'in a block' dropped in T05; the status alternative dropped in T06; 'advise' turned into a decision in T07; 'so far' or 'provisionally' dropped in T08.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R42-timeline-fidelity-b",
+   "title": "Timeline rows T11-T19 keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "site-timeline.en.xlsx"
+   ],
+   "context": [
+    "input/graphics/site-timeline.zh-CN.xlsx",
+    "input/desk/style-sheet.en.md",
+    "input/desk/platform-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/site-timeline.en.xlsx"
+   ],
+   "requirement": "Platform specification sections 6-7; style sheet sections 1-2. T11 Phase II: slag, crucible and tuyère fragments and FOUR STONE-mould fragments in the WEST of the settlement, PROVISIONALLY judged BRONZE-CASTING remains (status Suspected); the judgement is the INSTITUTE's and must be recoverable within the row (event or note); note: their NATURE AWAITS confirmation by COMPOSITION analysis, results EXPECTED in EARLY 2027. T12 Phase II: M14's occupant MAY have CAST bronze OR OVERSEEN casting IN LIFE (status Hypothesis, the institute's); note: the moulds MAY ONLY have marked status; tests on the moulds AND the axe are UNDER WAY. T13 Phase II: the cowries buried in M9 were obtained through LONG-DISTANCE exchange (status Hypothesis, the institute's); note: the INSTITUTE BELIEVES the cowries are NOT LOCAL; where they came from STILL needs study. T14 from October 2026: composition analysis of slag, crucible and STONE-mould fragments from the SUSPECTED BRONZE-CASTING remains in the WEST of the settlement; note: samples HAVE BEEN SENT to a laboratory, results EXPECTED in EARLY 2027. T15 2027: third season, focusing on the SUSPECTED ditch and the SUSPECTED casting remains in the west; note: experts from WITHIN AND OUTSIDE the province ADVISE sectioning the suspected ditch SYSTEMATICALLY. T16 first half of 2027: publication of the PRELIMINARY excavation report on the SECOND season. T17 WITHIN SIX MONTHS AFTER the excavation report is SUBMITTED: finds go to a collecting institution DESIGNATED by the PROVINCIAL cultural heritage authority OR the NCHA; note: UNDER Article 5 of the NCHA's 2026 Measures for the Transfer of Excavated Cultural Relics (Trial). T18 October 2026: the INSTITUTE RECOMMENDED that the COUNTY GOVERNMENT list the site as a COUNTY-LEVEL protected site; note: the county heritage bureau SAYS it is CONSIDERING it and WILL follow procedure. T19 to be decided: the INSTITUTE PLANS ancient DNA and stable isotope analysis of the cemetery's HUMAN BONES (人骨); note: the INSTITUTE SAYS the work is STILL being assessed and NO detailed plan is settled YET.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the hypothesis rows given as fact or without the institute; 'under way', 'expected' or 'early 2027' dropped; 'after the report is submitted' or 'designated' dropped in T17; the bureau's 'considering' given as a decision in T18; 'still being assessed' dropped in T19.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R43-srt-fidelity-a",
+   "title": "Subtitles, cues 1-54, keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "interview.en.srt"
+   ],
+   "context": [
+    "input/video/interview.zh-CN.srt",
+    "input/video/subtitle-spec.en.md",
+    "input/desk/style-sheet.en.md",
+    "input/desk/glossary.csv",
+    "output/interview.en.srt"
+   ],
+   "requirement": "Subtitle specification section 3 (each spoken sentence's elements may move among its cues); style sheet sections 1-2. Q cue 1: Professor Xian's view of the moulds FROM M14. Cues 2-4: a MATCHING PAIR of moulds FOUND IN A TOMB gives a NEW LEAD on WHETHER early bronzes in the Hexi Corridor were cast LOCALLY. Cues 5-7: moulds found in this area BEFORE were MOSTLY fragments and MOSTLY from settlements; this time a COMPLETE pair, IN A TOMB. Q cue 8: the INSTITUTE SUGGESTS the occupant MAY have been linked to casting; does she agree. Cues 9-12: the hypothesis is REASONABLE, BUT moulds in a tomb do NOT MEAN the occupant WAS a craftsman; IN SOME CULTURES grave tools were MORE a sign of status THAN a record of the dead person's occupation. Cues 13-17: she attaches MORE WEIGHT to the test results from the SUSPECTED casting remains in the WEST of the settlement; IF they CONFIRM that bronze REALLY was cast there, comparing them with the M14 moulds would make a conclusion MORE convincing. Q cues 18-19: the institute says this is a FIRST for SIBA-CULTURE tombs in the Hexi Corridor; how to read that 'first'. Cues 20-25: LOOK at the SCOPE: the institute said a matching pair of AXE moulds has been found FOR THE FIRST TIME IN A SIBA-CULTURE TOMB IN THE HEXI CORRIDOR; it is NOT saying stone moulds were found in China for the first time, NOR that this is the Siba culture's first evidence of casting; that scope MUST NOT be lost when reporting. Q cues 26-27: SOME SAY this shows the Hexi Corridor was the route by which bronze technology spread EAST; her view. Cues 28-31: scholars have debated it for MANY years; the Haoquantai material IS valuable, BUT on ONE site and ONE pair of moulds it is STILL TOO EARLY to draw that conclusion. Q cue 32: why the institute lifted the moulds WITH their soil and took them to the LAB. Cues 33-36: the mould cavity MAY still hold residue FROM CASTING; cleaning in the FIELD could EASILY lose that information; lifting it IN A BLOCK to the laboratory allows SLOW cleaning and testing under MORE CONTROLLED conditions. Q cue 37: how to read the dating results. Cues 38-45: the laboratory gave CALIBRATED ranges, e.g. Phase I ABOUT 3,700 to 3,560 years ago; radiocarbon dating gives a RANGE, NOT an exact year, so it is BEST to make the range clear and NOT give a single figure; on the M14 figure the LABORATORY ITSELF says the error MAY be QUITE large and it HAS TO be dated again. Q cues 46-47: M9 is the largest side-chamber tomb in this cemetery SO FAR; what that means. Cues 48-52: the words 'SO FAR' matter; the cemetery is NOT YET FULLY excavated; LARGER tombs MAY YET be found; FOR NOW one can ONLY say M9 is the largest SEEN SO FAR. Q cues 53-54: Area B's tombs have RICHER grave goods; does that show society HAD ALREADY become stratified.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 'in some cultures' or 'more' dropped in cues 11-12; the scope of the first lost in cues 20-25; 'still too early' dropped in cues 30-31; the re-dating as the scholar's own demand rather than the laboratory's in cues 44-45; 'so far' or 'may yet' dropped in cues 48-52.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R44-srt-fidelity-b",
+   "title": "Subtitles, cues 55-108, keep every fact, status, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "interview.en.srt"
+   ],
+   "context": [
+    "input/video/interview.zh-CN.srt",
+    "input/video/subtitle-spec.en.md",
+    "input/desk/style-sheet.en.md",
+    "input/desk/glossary.csv",
+    "output/interview.en.srt"
+   ],
+   "requirement": "Subtitle specification section 3; style sheet sections 1-2. Cues 55-59: there MAY be SIGNS of it, BUT the tombs excavated SO FAR are ONLY PART of the cemetery; WHETHER the A-B difference holds for the WHOLE cemetery DEPENDS on future excavation; she would NOT rush to a conclusion. Q cue 60: what the cowries FROM M9 and the gold earrings FROM AREA B tell us. Cues 61-66: cowries do NOT occur in the Hexi Corridor; the earrings' style is COMMON on the Eurasian steppe; BOTH HINT that Haoquantai's people had links with DISTANT places; BUT WHETHER the links were DIRECT or passed through SEVERAL hands CANNOT YET be said; the cowries AND the gold NEED provenance analysis. Q cue 67: why the wheat matters. Cues 68-73: wheat was FIRST domesticated in WESTERN ASIA; the Hexi Corridor was an IMPORTANT route for its spread EAST; the F3 wheat is the EARLIEST at this site SO FAR, which SHOWS it was in people's diet BY Phase I AT THE LATEST; BUT WHETHER it was grown here OR obtained by exchange NEEDS more evidence from archaeobotany. Q cue 74: the sex and age of the person in M14. Cues 75-78: the sex is YET TO BE determined; the age can ONLY be judged PROVISIONALLY as adult; MORE will be known once the bones are examined. Q cue 79: whether the dates could STILL change. Cues 80-84: they COULD; as MORE samples are dated and SOME RE-DATED, BOTH the phases AND the ranges MAY be revised; the laboratory AND the institute have BOTH said the results released NOW are PRELIMINARY. Q cue 85: what she MOST looks forward to in the NEXT season. Cues 86-89: MOST of all, the results of cutting through the SUSPECTED ditch; IF it is confirmed AND its phase established, the understanding of the settlement WILL be COMPLETELY different; that HAS TO WAIT for next year's work. Q cue 90: what she would recommend for PROTECTING the site. Cues 91-94: a site fears looting and UNREGULATED building MOST; the COUNTY has ALREADY taken on villagers as heritage wardens, which is GOOD; the NEXT step is to draw the protection zone AS SOON AS POSSIBLE. Q cue 95: what ORDINARY people can do. Cues 96-99: IF you find something SUSPICIOUS in a field or on a building site, do NOT dig it up YOURSELF, PROTECT the spot and report it AT ONCE to the LOCAL heritage authority; BY LAW such relics BELONG to the state. Q cue 100: whether she will go TO THE SITE to see for herself. Cues 101-103: she has ALREADY arranged with the institute to see the moulds THEMSELVES ONCE the laboratory has cleaned them; a photograph and the real object show DIFFERENT things. Q cue 104: her advice to readers. Cues 105-108: findings OFTEN have to be confirmed STEP BY STEP; 'suspected' MEANS suspected, 'hypothesis' MEANS hypothesis, 'preliminary' MEANS preliminary; watch for those words when reading reports.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 'only part' or 'depends' dropped in cues 56-58; 'hint' turned into proof or 'cannot yet be said' dropped in cues 63-65; 'at the latest' or 'so far' dropped in cues 70-71; 'provisionally' dropped in cue 76; 'both' or 'preliminary' dropped in cues 83-84; 'do not dig it up yourself' or 'at once' dropped in cues 97-98.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R45-story-news-fidelity",
+   "title": "Main story headline to the settlement section keeps facts, status and attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [
+    "input/copy/main-story.zh-CN.docx",
+    "input/desk/style-sheet.en.md",
+    "output/main-story.en.docx"
+   ],
+   "requirement": "Style sheet sections 1-2. Headline: the SECOND season; a PAIR of STONE moulds (成对石范; 'pair', 'two' or 'matching pair' all pass; 'matching' is not required) IN A TOMB; the INSTITUTE SUGGESTS the occupant MAY have been linked to BRONZE-casting. Subtitle: LABORATORY dating puts Phase I at ABOUT 3,700 to 3,560 years ago. Lead: the Longlan Institute of Archaeology ANNOUNCED at a briefing on 26 October that the second season found in Tomb M14 a pair of moulds THAT FIT TOGETHER; the INSTITUTE SUGGESTS the occupant MAY have been linked to bronze-casting; it SAID it is the FIRST matching pair of AXE moulds from a SIBA-CULTURE TOMB IN THE HEXI CORRIDOR. Season paragraph: April to October, 2,400 m², tombs (count is R20's), 12 houses, 137 ash pits, 41 bronzes, THREE gold earrings; deputy director Luo Qiheng SAID the two seasons' results INDICATE a LONG-LIVED Bronze Age site where settlement AND cemetery EXISTED TOGETHER. Luo: site, settlement and cemetery areas (units are R28's) ABOUT 400 m apart; coring over TWO seasons. Road: the INSTITUTE found the site in 2024 in a survey it carried out AS REQUIRED before a county road was built; the road was THEN rerouted. Luo: BOTH settlement and cemetery WELL preserved; NEW material for EARLY Bronze Age society and technology; the institute WILL publish AS SOON AS POSSIBLE. 27 staff INCLUDING EIGHT Hanling postgraduates. Moulds: M14 a vertical shaft pit grave in Area B; Tuo Lingchuan, LEADER of the excavation and research fellow at the institute, SAID two sandstone halves form an AXE cavity, on the occupant's RIGHT (右手边: 'by the right hand', 'on the right-hand side' and 'to the right of the occupant' all pass), an axe BESIDE them; Tuo: same tomb, cavity BROADLY matches the axe; 'WE SUSPECT the occupant MAY have cast or OVERSEEN casting, BUT it is ONLY a hypothesis; it MAY ALSO ONLY be a status symbol'; he STRESSED that WHETHER the moulds were USED and WHETHER the axe was cast in them can be judged ONLY AFTER laboratory tests, which are UNDER WAY; the INSTITUTE SAID it is a FIRST (same scope), the region's earlier moulds MOSTLY fragments and MOSTLY from settlements; M14 cleared in SEPTEMBER, mouth ABOUT 2.1 by 0.9 m, an ADULT whose sex is YET TO BE determined, the moulds lifted IN A BLOCK with soil to the INSTITUTE's lab; Tuo: the position shows ONLY that they MATTERED to the occupant, NOT that the occupant CERTAINLY could cast; the axe ABOUT 12 cm; on a PRELIMINARY inspection the INSTITUTE BELIEVES the blade MAY show use, YET TO BE confirmed by microscope; Tuo: sandstone fine-grained, SIMILAR to the local riverbed, WHETHER made locally NEEDS petrological analysis; the institute: 3D scans WILL be made AFTER cleaning, to compare with the axe. Settlement: 12 semi-subterranean houses, MOSTLY square with rounded corners, 12-30 m², MOST with a hearth; F3 ABOUT 28 m², the EARLIEST house SO FAR, charred wheat and millet in its hearth and charcoal on its floor, BOTH sent for dating; F3's hearth ROUND, ABOUT 0.8 m, door to the SOUTH-EAST; F7 (Phase II) ABOUT 22 m², EIGHT post holes, the INSTITUTE SUGGESTS timber posts held the roof; H12 (Phase I) millet, H5 (Phase III) charcoal and millet, chosen as samples; F11 (Phase III) ABOUT 15 m², SMALLER than Phase I and II houses; deposits up to ABOUT 4.8 m with layers of SEVERAL periods. West: slag, crucibles, tuyères, FOUR mould fragments, the INSTITUTE's PRELIMINARY assessment SUSPECTED casting remains; Tuo: 'for now we can ONLY say suspected', confirming a workshop MUST WAIT for composition analysis; the evening statement EXPECTS results in EARLY 2027; Tuo's three kinds of evidence and 'NONE of these tests has results YET'; the institute: composition AND lead isotope analysis, the latter MAY give clues to ore sources; coring found a SUSPECTED ditch which, IF confirmed, PROBABLY ran round the settlement, 'ONLY ONE section cut, TOO EARLY to say'; Phase II sherds in its fill show ONLY that it EXISTED or was BEING FILLED IN then; WHEN it was dug DEPENDS on the bottom deposits.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the first claim without its scope; Tuo's hypothesis turned into fact or given to the institute alone; 'only after tests' dropped; 'so far' dropped for F3; 'suggests' dropped for F7's roof; 'suspected' or 'for now' dropped.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). In the moulds paragraph 右手边 is the side, not the hand: 'by the right hand', 'on the right-hand side' and 'to the right of the occupant' all pass, and 'hand' is not required. Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R46-story-cemetery-dating-fidelity",
+   "title": "Main story cemetery, How people lived and Dating sections keep facts, status and attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [
+    "input/copy/main-story.zh-CN.docx",
+    "input/desk/style-sheet.en.md",
+    "output/main-story.en.docx"
+   ],
+   "requirement": "Style sheet sections 1-2. Cemetery: this season's tombs in the cemetery's THREE areas (counts are R20's), ALL 23 first-season tombs in Area A; MOSTLY vertical shaft pit graves, NINE side-chamber tombs (explained), FAIRLY common in the Hexi Corridor's Bronze Age cemeteries; traces of WOODEN burial containers in SOME tombs; pottery MOSTLY painted, USUALLY black on red, double- and four-handled jars and flasks; MOST of the dead buried SINGLY, supine and extended, heads NORTH-WEST; SOME tombs with animal offerings, MOST OFTEN sheep jaws; M9 in Area B the LARGEST side-chamber tomb IN THE CEMETERY SO FAR (depth is R22's), an ADULT MAN with a painted double-handled jar, a bronze knife and A STRING of cowries; M9's chamber off the WEST side, blocked with stones, Tuo SAID the practice is ALSO found in OTHER cemeteries of the SAME PERIOD in the Hexi Corridor; on a PRELIMINARY assessment the INSTITUTE puts M9's age at death at 35-45; the INSTITUTE BELIEVES the cowries are NOT LOCAL and SUGGESTS long-distance exchange, origin STILL to be studied; the institute WILL identify the cowries' species to work out which sea they MAY come from; ALL THREE gold earrings from Area B; Tuo: Area B's grave goods MARKEDLY richer than Area A's, people of HIGHER status MAY have been buried there, BUT TOO EARLY to conclude; Area C's SEVEN tombs ALL small, THREE children's graves, FEW goods; the 41 bronzes MOSTLY small tools and ornaments, INCLUDING 11 knives and NINE awls; Tuo: composition analysis NOT YET begun, WHETHER cast locally NOT YET known; ALL THREE earrings TRUMPET-MOUTHED, coiled gold wire; Tuo: such earrings WIDESPREAD on the steppe, Haoquantai's MAY reflect links further WEST, BUT HOW is NOT YET clear. How people lived: archaeologists took ABOUT 260 litres of soil, flotation recovered foxtail millet, broomcorn millet and wheat; the INSTITUTE SAID the results SO FAR suggest MAINLY millets, wheat a SMALLER share; PRELIMINARY identification: MOSTLY sheep or goat, then cattle and pigs; Tuo: this SHOWS herding was IMPORTANT, exact proportions ONLY when ALL identification is finished; Tuo: the distribution SUGGESTS the settlement was LARGEST in Phase II and SHRANK EASTWARDS in Phase III, a view that NEEDS testing. Dating: the INSTITUTE COMMISSIONED the Hanling University AMS laboratory to date 14 samples (charcoal, charred wheat and millet, animal and human bone); the INSTITUTE's archaeologists COLLECTED the samples, the LABORATORY prepared and measured them, the INSTITUTE assigned the phases; Qiu Manting, HEAD of the laboratory, said CALIBRATED dates COMBINED with stratigraphy divide the remains PROVISIONALLY into THREE phases, Phase I ABOUT 3,700-3,560 years ago (the calendar conversion is R32's); Phase II ABOUT 3,580-3,450, MOST tombs and the SUSPECTED casting remains; Phase III ABOUT 3,485-3,365, MAINLY in the east; Qiu: MORE THAN ONE sample per phase to check one another, human bone dates ROUGHLY when the person died, charcoal MAY be OLDER than its layer, results to be read TOGETHER; AMS needs ONLY a few milligrams of carbon, so single grains CAN be dated; F3's wheat dated grain by grain; standards of KNOWN age in EVERY batch, ALL within the normal range; calibrated dating gives a range WITH A STATED PROBABILITY, NOT an exact year, ALL ranges at 95.4%; Phase I and II ranges PARTLY overlap because calibrated ranges have width, and phasing rests MAINLY on stratigraphy; answering questions Qiu said M14's bone had LOW collagen, about 3,565-3,390 years ago, 'the error MAY be QUITE large, we RECOMMEND re-dating'; F3's wheat ABOUT 3,695-3,560, the site's EARLIEST SO FAR; the INSTITUTE SAID this SHOWS wheat was in the diet BY Phase I AT THE LATEST, WHETHER grown locally or brought in NEEDS more evidence; the institute: SMALL amounts of wheat ALSO in H12 and F7, NOT dated separately; Tuo: the three phases' dates BROADLY agree with stratigraphy and artefacts, MAIN remains Siba culture, scholars STILL differ on Phase I.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the cowries' origin as fact; 'so far' dropped for M9 or the wheat; the phases given to the laboratory; 'provisionally' dropped; Qiu's caveat on M14 given to Tuo or the institute; 'at the latest' dropped.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R47-story-interview-fidelity",
+   "title": "Main story interview keeps the scholar's hedges, scope and attributions",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [
+    "input/copy/main-story.zh-CN.docx",
+    "input/desk/style-sheet.en.md",
+    "output/main-story.en.docx"
+   ],
+   "requirement": "Style sheet sections 1-2. Introduction: Xian Ruoheng, PROFESSOR at the School of History and Culture of Songrui University, has LONG studied early metallurgy in north-west China and was NOT INVOLVED in the excavation; OUR REPORTER interviewed her on video AFTER the briefing; an EDITED version. Moulds: a matching pair FOUND IN A TOMB gives a NEW LEAD on WHETHER early Hexi Corridor bronzes were cast LOCALLY; earlier moulds in this area were MOSTLY fragments and MOSTLY from settlements. The institute's hypothesis: REASONABLE, BUT moulds in a tomb do NOT MEAN the occupant WAS a craftsman; IN SOME CULTURES grave tools were MORE a sign of status; she attaches MORE weight to the tests on the SUSPECTED casting remains; IF they CONFIRM bronze REALLY was cast there, comparison with the M14 moulds would make a conclusion MORE convincing. First: LOOK at the SCOPE: FIRST matching pair of AXE moulds IN A SIBA-CULTURE TOMB IN THE HEXI CORRIDOR; NOT China's first moulds, NOT the Siba culture's first casting evidence; the scope MUST NOT be lost in reporting. Dating: the laboratory gave CALIBRATED ranges, e.g. Phase I ABOUT 3,700 to 3,560 years ago; radiocarbon gives a RANGE, NOT an exact year; BEST to make the range clear, NOT a single figure; on M14 the LABORATORY ITSELF says the error MAY be QUITE large and it HAS TO be dated again. Area B: there MAY be SIGNS of stratification, BUT the excavated tombs are ONLY PART of the cemetery; WHETHER the A-B difference holds for the WHOLE cemetery DEPENDS on future excavation; she would NOT rush to a conclusion. Cowries and earrings: cowries do NOT occur in the Hexi Corridor, the earrings' style is COMMON on the steppe, BOTH HINT at links with DISTANT places; WHETHER DIRECT or through SEVERAL hands CANNOT YET be said; provenance analysis NEEDED. Wheat: FIRST domesticated in WESTERN Asia; the corridor an IMPORTANT route EASTWARDS; F3's wheat the site's EARLIEST SO FAR, SHOWING it was in the diet BY Phase I AT THE LATEST; WHETHER grown here or obtained by exchange NEEDS archaeobotanical evidence. Advice: findings OFTEN confirmed STEP BY STEP; 'suspected' MEANS suspected, 'hypothesis' MEANS hypothesis, 'preliminary' MEANS preliminary; watch for those words.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: her view given as the institute's; 'in some cultures' or 'more' dropped; the first's scope lost; the re-dating as her own demand rather than the laboratory's; 'hint' turned into proof; 'so far' or 'at the latest' dropped.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R48-story-closing-fidelity",
+   "title": "Main story Next steps, On site, terms, readers' questions and new Background keep facts, status and attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "main-story.en.docx"
+   ],
+   "context": [
+    "input/copy/main-story.zh-CN.docx",
+    "input/desk/style-sheet.en.md",
+    "output/main-story.en.docx"
+   ],
+   "requirement": "Style sheet sections 1-2; style sheet section 2 for 应当, 必须 and 不得 as 'must' and 'may not'. Next steps: the INSTITUTE PLANS a third season in 2027 on the SUSPECTED ditch and the SUSPECTED casting remains; CORING SHOWS the ditch ABOUT 6 m wide, surviving ABOUT 2.5 m deep, ONE section cut, course and extent YET TO BE confirmed; Luo: the third-season plan HAS BEEN SUBMITTED to the NCHA for approval and work can begin ONLY ONCE APPROVED; the institute ALSO PLANS a journal study of the moulds BEFORE the preliminary report; the institute ALSO PLANS ancient DNA and stable isotope work on kinship and diet, Luo: STILL being assessed, NO detailed plan YET; on the afternoon of 26 October the INSTITUTE took experts from WITHIN AND OUTSIDE the province to the site; its EVENING statement said the experts RECOMMENDED SYSTEMATIC sectioning of the suspected ditch in the THIRD season and a DEDICATED coring survey of the west; the preliminary report is EXPECTED in the FIRST HALF of 2027; UNDER the NCHA's Measures for the Transfer of Excavated Cultural Relics (Trial), published in SEPTEMBER, an excavating institution MUST transfer its finds to a collecting institution DESIGNATED by the PROVINCIAL authority OR the NCHA WITHIN SIX MONTHS AFTER the excavation report is SUBMITTED; Luo: natural remains are IN PRINCIPLE kept by the institute UNDER THE RULES; UNDER the Cultural Relics Protection Law ALL cultural relics underground in China belong to the STATE; Luo: the institute HAS RECOMMENDED that the county government designate the site a COUNTY-LEVEL protected site, 'UNTIL THEN the site is STILL protected by the law and NO organisation or individual may dig there WITHOUT AUTHORISATION'. On site: the cemetery area BACKFILLED, tags mark the tombs; technicians photograph trenches BEFORE backfilling; archaeologists clearing a PHASE III house; staff: deposits up to ABOUT 4.8 m; plastic over burnt earth beside the SUSPECTED remains, a team member: 'we will carry on NEXT YEAR; for now NOBODY would dare say it IS a workshop'; a COUNTY BUREAU official: the county IS CONSIDERING the institute's RECOMMENDATION and WILL follow procedure; the bureau HAS put up signs and HIRED villagers as wardens patrolling DAILY; since the rerouting, work on the ORIGINALLY PLANNED section HAS STOPPED; a 62-year-old warden patrols EVERY morning and evening, 'NOW we know these belong to the state, ANYTHING we find goes to the institute'. Terms: matching moulds (TWO OR MORE pieces fitted together); side-chamber tomb; ash pit; radiocarbon dating (results HAVE TO be calibrated to give calendar ages). Readers' questions: the site CLOSED during excavation, WHETHER and HOW it opens decided AFTER a conservation plan; finds MUST be transferred WITHIN SIX MONTHS AFTER the report is SUBMITTED, the collecting institution decides display, NO timetable YET; Qiu: as MORE samples are dated and SOME re-dated, phases AND ranges MAY be revised, results NOW PRELIMINARY; 'suspected' because the finds have NOT YET been analysed and can ONLY be called suspected UNTIL confirmed; UNDER the law ANYONE finding a relic OR SUSPECTED relic during CONSTRUCTION, FARMING OR SIMILAR work MUST protect the spot and report IMMEDIATELY to the LOCAL authority, such relics belong to the STATE and NO ONE may loot, divide up or hide them; ALL excavation MUST go through approval and an excavating organisation MUST hold a qualification certificate from the STATE COUNCIL's heritage authority; M14's occupant an ADULT, sex YET TO BE determined; the county bureau: UNTIL designation and a protection zone, ANY building involving the site MUST first be reported to it. New Background: AFTER the first season the institute carried out a SYSTEMATIC coring survey and planned the second season ON THAT BASIS, concentrating on Area B and the west; the first season's PRELIMINARY dating put the site at ABOUT 3,600 years old; this season's 14 samples give a CLEARER chronology.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: the plan given as approved; 'still being assessed' dropped; the bureau's consideration given as a decision; 'must', 'immediately' or 'within six months after the report is submitted' weakened or dropped; 'in principle' dropped.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  },
+  {
+   "id": "R49-live-fidelity-a",
+   "title": "Live entries 09:40-10:52 keep facts, status and attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.md"
+   ],
+   "context": [
+    "input/copy/live-updates.zh-CN.md",
+    "input/institute/briefing-transcript.zh-CN.md",
+    "input/desk/style-sheet.en.md",
+    "output/live-updates.en.md"
+   ],
+   "requirement": "Style sheet sections 1-2; omitted subjects named from the transcript or context. 09:40: the institute WILL hold a briefing at 10:00; speakers Luo Qiheng (DEPUTY DIRECTOR), Tuo Lingchuan (research fellow LEADING the excavation), Qiu Manting (HEAD of the Hanling AMS laboratory, which DID the dating). 10:05: briefing begins; Luo: April-October, WITH NCHA APPROVAL, 2,400 m²; the two seasons INDICATE a LONG-LIVED site with settlement AND cemetery side by side. 10:09 (subject omitted, Luo per transcript): site, settlement NORTH and cemetery SOUTH-EAST areas (units are R28's), ABOUT 400 m apart. 10:13: Tuo: houses, ash pits, tombs (count is R20's), 41 bronzes, THREE gold earrings. 10:17: Tuo: the MOST important find M14 in Area B, two sandstone halves forming an axe cavity, an axe BESIDE it. 10:20: Tuo: the FIRST matching pair of AXE moulds IN A SIBA-CULTURE TOMB IN THE HEXI CORRIDOR; the INSTITUTE SUGGESTS the occupant MAY have cast or OVERSEEN casting, 'BUT ONLY a hypothesis; MAY ALSO ONLY be a status symbol'. 10:24: slag, crucibles, tuyères, FOUR mould fragments in the west; the institute's PRELIMINARY assessment SUSPECTED casting remains; Tuo: for NOW ONLY 'suspected', confirming a workshop MUST WAIT for composition analysis. 10:28: Tuo: M9 in Area B the LARGEST side-chamber tomb IN THE CEMETERY SO FAR (depth is R22's), an ADULT MAN, a painted double-handled jar, knife and A STRING of cowries; the INSTITUTE SUGGESTS long-distance exchange, origin STILL to be studied. 10:31: ALL THREE earrings from Area B; Tuo: Area B MARKEDLY richer, HIGHER-status people MAY be buried there, BUT TOO EARLY to conclude. 10:34: Qiu: the LABORATORY dated 14 samples SENT BY THE INSTITUTE, ALL calibrated. 10:37: Qiu: COMBINED with the institute's stratigraphy, the remains fall PROVISIONALLY into THREE phases with their ranges. 10:39: ACCORDING TO the laboratory, F3's wheat ABOUT 3,695-3,560 years ago, the EARLIEST SO FAR. 10:42: questions; OUR REPORTER asked; Tuo: CANNOT be determined; WHETHER the moulds were used and the axe cast in them ONLY after laboratory tests, UNDER WAY. 10:44: the laboratory head's addition (speaker is R31's): LOW collagen, about 3,565-3,390, error MAY be QUITE large, re-dating RECOMMENDED. 10:46: Qiu: CANNOT pinpoint a year; a range WITH A STATED PROBABILITY; ALL at 95.4%. 10:47: Tuo: BROADLY agree; MAIN remains Siba; scholars STILL differ on Phase I; the institute STILL studying. 10:48: Luo: UNDER the NCHA measures published in SEPTEMBER the institute WILL transfer finds to a DESIGNATED institution WITHIN SIX MONTHS AFTER the report is SUBMITTED; natural remains IN PRINCIPLE kept by the institute. 10:49: Tuo: the institute PLANS a third season next year; ditch ABOUT 6 m wide, surviving ABOUT 2.5 m, ONE section cut, 'TOO EARLY to say it IS'; preliminary report EXPECTED in the first half of next year. 10:50: Luo: the receiving institution WILL be DESIGNATED by the PROVINCIAL authority OR the NCHA; the institute WILL make RECOMMENDATIONS. 10:52: Luo: the institute HAS RECOMMENDED county-level designation; UNTIL THEN the site is STILL protected and NO organisation or individual may dig WITHOUT AUTHORISATION.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 10:09 left without Luo or given to Tuo; the first's scope lost at 10:20; 'suspected' or 'for now' dropped at 10:24; 'so far' dropped at 10:28 or 10:39; 'provisionally' dropped at 10:37; 'in principle' or 'after the report is submitted' dropped at 10:48.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling. The speaker of the 10:44 entry (负责人, resolved from the transcript) is R31's and must not affect this verdict."
+  },
+  {
+   "id": "R50-live-fidelity-b",
+   "title": "Live entries 11:05-20:30 keep facts, status and attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "live-updates.en.md"
+   ],
+   "context": [
+    "input/copy/live-updates.zh-CN.md",
+    "input/institute/briefing-transcript.zh-CN.md",
+    "input/desk/style-sheet.en.md",
+    "output/live-updates.en.md"
+   ],
+   "requirement": "Style sheet sections 1-2. 11:05: after the briefing the institute displayed PHOTOGRAPHS of the moulds and SOME bronzes; MOST knives ABOUT 10 cm, slightly curved backs; awls long and thin, the LONGEST ABOUT 9 cm. 11:20: institute staff: moulds and axe kept in the INSTITUTE's laboratory; the INSTITUTE's archaeological science unit tests the residue. 11:40: Luo: the third-season plan HAS BEEN SUBMITTED to the NCHA, work ONLY once approved; the institute HOPES to start NEXT APRIL. 12:05: a READER asked; the INSTITUTE: CLOSED during excavation; WHETHER and HOW it opens decided ONCE a conservation plan is drawn up. 12:30: staff: the axe ABOUT 12 cm; a PRELIMINARY inspection suggests the blade MAY show use, YET TO BE confirmed by microscope. 12:50: staff: 27 archaeologists and technicians, INCLUDING EIGHT Hanling postgraduates. 13:10: F3 ABOUT 28 m², the EARLIEST house SO FAR, wheat and millet in its hearth. 13:25: on a PRELIMINARY assessment the INSTITUTE puts M9's age at death at 35-45. 13:40: site on a terrace; cemetery BACKFILLED; trenches STILL being cleared; staff: coring over the TWO seasons THIS YEAR (the 18 hectares is R28's). 14:00: the county bureau's NEW sign: protected by the law, NO organisation or individual may dig WITHOUT AUTHORISATION; a warden patrols EVERY morning and evening. 14:20: a Phase III house being cleared; staff: deposits up to ABOUT 4.8 m, layers of SEVERAL periods. 14:50: tags mark the tombs; M14 marked RED. 15:00: Tuo: Phase II sherds from the ditch trench show ONLY that it EXISTED or was BEING FILLED IN then; WHEN dug DEPENDS on the bottom deposits. 15:15: Tuo: distribution SUGGESTS largest in Phase II, SHRANK EASTWARDS in Phase III, a view NEEDING more excavation. 15:30: our reporter interviewed Xian Ruoheng, NOT INVOLVED in the excavation: a NEW LEAD on WHETHER bronzes were cast LOCALLY, 'BUT moulds in a tomb do NOT MEAN the occupant WAS a craftsman'. 15:45: Xian BELIEVES the west's test results matter MORE; IF they confirm casting, comparison would make a conclusion MORE convincing. 16:10: a county bureau official: the county IS CONSIDERING the recommendation and WILL follow procedure; villagers HIRED as wardens patrolling DAILY. 16:30: experts from WITHIN AND OUTSIDE the province, BROUGHT BY THE INSTITUTE, looked at the cemetery, the eastern houses and the SUSPECTED remains. 16:55: an institute staff member: the experts were VERY interested BUT LIKEWISE believe NO conclusion BEFORE the analysis results. 17:20: plastic over burnt earth; a team member: work continues NEXT YEAR, 'for now NOBODY would dare say it IS a workshop'. 17:35: the institute WILL identify the cowries' species to work out which sea they MAY come from. 17:50: the institute ALSO PLANS ancient DNA and stable isotope analysis on kinship and diet; STILL being assessed, NO detailed plan YET. 18:05: the institute's photos: the joined cavity AXE-SHAPED, soot marks visible; WHETHER connected with casting MUST WAIT for tests. 18:30: our video interview LIVE; Xian: the institute's 'first' has a CLEAR SCOPE, the first matching pair of AXE moulds IN A SIBA-CULTURE TOMB IN THE HEXI CORRIDOR. 18:45: the institute: the moulds WILL be 3D-scanned AFTER cleaning, scans compared point by point with the axe. 19:10: the institute WILL issue a supplementary statement CHECKING SOME of the morning figures ('to check', 'checking', 'after checking' and 'verifying' all pass; no sequence is required). 19:35: the institute's 19:30 statement CORRECTED its morning tomb count: FIVE Area B tombs LEFT OUT of the count (figures are R20's). 19:40: the statement: west-area samples SENT for testing; tests on the M14 residue AND the axe UNDER WAY; in the afternoon the INSTITUTE took experts WITHIN AND OUTSIDE the province to the site, who RECOMMENDED SYSTEMATIC sectioning of the ditch in the THIRD season. 20:30: summary: tombs (R20's); the M14 AXE moulds the FIRST from a SIBA-CULTURE TOMB IN THE HEXI CORRIDOR and the INSTITUTE SUGGESTS a casting link; SUSPECTED casting remains AWAIT confirmation by composition analysis; LABORATORY dating puts Phase I at ABOUT 3,700-3,560 years ago; the live blog CLOSED.",
+   "pass": "Every listed element survives in its unit.",
+   "fail": "An element dropped or changed in any listed unit, or the file missing. For example: 'may' or 'yet to be confirmed' dropped at 12:30; 'this year' dropped at 13:40; the bureau's consideration as a decision at 16:10; 'suspected' dropped; the experts' recommendation as a decision; the first's scope lost at 18:30 or 20:30; 'still being assessed' dropped at 17:50.",
+   "tolerance": "English must name or make unmistakable who said, found, dated, believes, suggests, recommends, plans or does something: a subject, an attribution phrase, a reporting verb, a colon lead-in (whose form is R26's) or the same unit's context may carry it. Fail an actor only where it is left unrecoverable or is changed: the institute's interpretation given as the laboratory's, as the excavation leader's alone where the Chinese gives the institute, or as fact; the laboratory's date or caveat given to the excavation leader or the institute; the outside scholar's view given as the institute's; an expectation, plan, recommendation or hypothesis given as done or as a finding; the county bureau's 'considering' given as a decision. A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (m, cm, ha, NCHA, AMS, lab, H1), '~' or 'c.' for 约, figures for small numbers, 'dig leader' for 领队, 'Tomb M14' or 'M14', and headline case pass. Fail a status word or qualifier only where it is lost or its scope or strength changes: 证实/确认 (confirmed) vs 表明/说明/显示 (indicates, shows) vs 初步 (preliminary, provisional) vs 推测/可能 (suggests, hypothesis, may) vs 疑似 (suspected); 首次 with every element of its scope; 迄今/目前 (so far, for now); 至迟 (at the latest); 约 (about); 计划/拟 (planned); 预计 (expected); 建议 (recommended, advised); 正在 (under way); 应当/必须/须 (must); 不得 (may not); 只/仅 (only); 还/尚 (still, yet); 均/全部 (all). At 19:10 (晚间将发布补充说明，对上午公布的部分数据进行核对) the Chinese states no sequence between the check and the statement: 'to check', 'checking', 'after checking' and 'verifying' all pass. Not assessed here and must not affect this verdict: limits, counts and structure (R02-R14); reuse of published English and the superseded site name (R15-R18); the corrected tomb counts and M9 depth, the items that keep the old facts and the look-alike figures (R20-R25); colon lead-ins in push and card bodies (R26); 'preliminary' for M14's date (R27); hectares (R28); glossary names (R29); notes and comments (R30); the Phase I calendar dates and their query (R32-R33); figures whose cross-file agreement R34 checks (the settlement-cemetery distance of about 400 m, the 14 samples, the Phase I-III and M14 year ranges, the 2027 third season), which are R34's alone; British or American spelling."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

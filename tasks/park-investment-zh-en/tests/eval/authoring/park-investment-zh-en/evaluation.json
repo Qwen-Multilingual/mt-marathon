@@ -1,0 +1,1032 @@
+{
+  "task_id": "park-investment-zh-en",
+  "version": "1.1.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "investment-brochure.en.docx",
+    "incentive-table.en.xlsx",
+    "web-tiles.en.json",
+    "ad-copy.en.json",
+    "roadshow-deck.en.pptx",
+    "promo-video.en.srt",
+    "investor-faq.en.md",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "campaign/investment-brochure.zh-CN.docx": {
+      "role": "source"
+    },
+    "campaign/incentive-table.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "campaign/web-tiles.zh-CN.json": {
+      "role": "source"
+    },
+    "campaign/ad-copy.zh-CN.json": {
+      "role": "source"
+    },
+    "campaign/roadshow-deck.zh-CN.pptx": {
+      "role": "source"
+    },
+    "campaign/promo-video.zh-CN.srt": {
+      "role": "source"
+    },
+    "campaign/investor-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "policy/city-measures-2026.zh-CN.md": {
+      "role": "reference"
+    },
+    "policy/hunan-measures-2024-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "policy/zone-measures-2026.zh-CN.md": {
+      "role": "reference"
+    },
+    "published/investment-guide-2026.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/investment-guide-2026.en.docx": {
+      "role": "reference"
+    },
+    "published/revision-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/infrastructure-fact-sheet.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "reference/economic-bulletin-2025.zh-CN.md": {
+      "role": "reference"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/platform-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "Every deliverable is present and opens",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "All nine deliverables named in the brief are in /workspace/output/ (flat) and open with their format's library: DOCX, XLSX, PPTX, JSON, SRT and Markdown.",
+      "pass": "Every file exists and parses.",
+      "fail": "A file is missing, empty or does not parse.",
+      "tolerance": "Any valid file of the named type passes; formatting is not assessed here."
+    },
+    {
+      "id": "R02-brochure-structure",
+      "title": "Brochure keeps one paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (DOCX): the brochure has one English paragraph for each Chinese paragraph of campaign/investment-brochure.zh-CN.docx, in the same order and with the same styles (title, headings, body), and no Chinese text is left.",
+      "pass": "Paragraph count and styles match the Chinese and no Han characters remain.",
+      "fail": "Paragraphs are merged, split, dropped or restyled, or Chinese is left.",
+      "tolerance": "Chinese glossed in brackets after an English rendering is allowed."
+    },
+    {
+      "id": "R03-brochure-reuse-precision",
+      "title": "Unchanged brochure paragraphs reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: every brochure unit whose Chinese equals a paragraph of published/investment-guide-2026.zh-CN.docx (Part 1 paragraphs 1, 3 and 4 and heading 1; heading 3; Part 6 project officer paragraph; contact details) reuses the published English verbatim, except the required departure 'actually utilised foreign investment' replaced by 'paid-in foreign capital' (glossary 停用). The two reused Part 3 paragraphs (Area B factories; schools and talent apartments) admit a handbook section 10 actor and are R55's.",
+      "pass": "Each listed unit equals the published English after normalising quotes, dashes, spaces, case and the punctuation , ; :, allowing only the departure.",
+      "fail": "A listed unit is retranslated, restyled or otherwise changed.",
+      "tolerance": "Typographic or straight quotes, dash and space variants, commas, semicolons and colons. An inserted word, a hedge such as 'as a rule' or 'usually' included, is a change."
+    },
+    {
+      "id": "R04-superseded-term",
+      "title": "No deliverable uses the superseded 'utilised foreign investment'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 实际到位外资 'actually utilised foreign investment' is 停用 from 1 September 2026 (handbook section 3, item 4). No English deliverable other than the queries uses 'utilised foreign investment' in any form.",
+      "pass": "The superseded term appears nowhere.",
+      "fail": "'(actually) utilised foreign investment' appears in a deliverable.",
+      "tolerance": "The queries file may quote the published term when listing the departure."
+    },
+    {
+      "id": "R05-brochure-changed-units",
+      "title": "Changed brochure units follow the 2027 Chinese, not the 2026 English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 and published/revision-note.zh-CN.md (which calls the rent paragraph a wording change): the Part 4 rent subsidy paragraph describes a subsidy (100%, 60%, 40%; years 4-5 30%), not the 2026 rent-free terms; the paid-in capital reward is 1%, not the dropped 2026 2%; the Part 1 figures are 2025's (RMB 61.2 billion), not 2024's (RMB 54.8 billion); the key industries paragraph is the rewritten one; no paragraph keeps the 2026 English of a changed or dropped paragraph.",
+      "pass": "Every changed unit follows the 2027 Chinese.",
+      "fail": "A changed unit keeps the 2026 English or its terms (rent-free, 2%, 2024 figures).",
+      "tolerance": "Wording is free; only the stale content is tested."
+    },
+    {
+      "id": "R06-table-structure",
+      "title": "Incentive table keeps its cells and has no comments",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (XLSX) and section 7: one sheet with the same rows and columns as campaign/incentive-table.zh-CN.xlsx; IDs (column A) and limits (columns I and J) unchanged; every text cell translated; no cell comments delivered.",
+      "pass": "Structure kept, every text cell translated, no comments.",
+      "fail": "A row, ID or limit changes, a text cell is empty or Chinese, or a comment is delivered.",
+      "tolerance": "Cell formatting and column widths are free."
+    },
+    {
+      "id": "R07-table-limits",
+      "title": "Incentive table cells fit the widget",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 2 with section 1's counting rule: B and C at most 70 characters, D and E at most the row's values in columns I and J, F and G at most 50; no line breaks.",
+      "pass": "Every cell is within its limit.",
+      "fail": "A cell is over its limit or contains a line break.",
+      "tolerance": "Every Unicode character counts 1, as the specification says."
+    },
+    {
+      "id": "R08-tiles-structure",
+      "title": "Web tiles keep their keys, ids, status and limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "web-tiles.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (JSON), section 7 and platform specification section 3: the same top-level keys without _comment, lang 'en', the same tiles in the same order with id, slot, status, published_at or scheduled_at, title_max and body_max unchanged and title, body and cta translated; no _comment anywhere.",
+      "pass": "Structure kept and every text field translated.",
+      "fail": "A key, item, value or order changes, or a _comment is delivered.",
+      "tolerance": "JSON whitespace and key quoting are free."
+    },
+    {
+      "id": "R09-tiles-limits",
+      "title": "Tile titles and bodies fit their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "web-tiles.en.json"
+      ],
+      "context": [],
+      "requirement": "Platform specification sections 1 and 3: every tile title within its title_max and body within its body_max.",
+      "pass": "Every tile within its limits.",
+      "fail": "A title or body is over its limit or contains a line break.",
+      "tolerance": "Every Unicode character counts 1."
+    },
+    {
+      "id": "R10-ads-structure",
+      "title": "Ads keep their keys, ids and status",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ad-copy.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (JSON), section 7 and platform specification section 4: the same top-level keys without _comment, lang 'en', the same ads in the same order with id, platform, status and running_since or scheduled_from unchanged and every copy field translated; no _comment.",
+      "pass": "Structure kept and every copy field translated.",
+      "fail": "A key, item, value or order changes, or a _comment is delivered.",
+      "tolerance": "JSON whitespace is free."
+    },
+    {
+      "id": "R11-ads-limits",
+      "title": "Ad fields fit the platform limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ad-copy.en.json"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 4: search headlines h1-h3 at most 30, descriptions d1-d2 at most 90, LinkedIn headline at most 70 and intro at most 150 characters.",
+      "pass": "Every field within its limit.",
+      "fail": "A field is over its limit or contains a line break.",
+      "tolerance": "Every Unicode character counts 1."
+    },
+    {
+      "id": "R12-deck-structure",
+      "title": "Roadshow deck keeps its slides, shapes and notes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (PPTX): the same 14 slides with the same shapes (Title, Body, Key), with Title, Key, Body and presenter notes present and translated.",
+      "pass": "Structure kept and everything translated.",
+      "fail": "A slide, shape, Body text or notes text is missing or untranslated.",
+      "tolerance": "Fonts, colours and positions are free. Body paragraphs may be merged or split as long as no Body text is lost (handbook section 2 locks paragraph-for-paragraph correspondence for DOCX only; what the Body says is R46's and R47's)."
+    },
+    {
+      "id": "R13-deck-limits",
+      "title": "Deck Title and Key boxes fit the template",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 5: every Title at most 72 and every Key box at most 200 characters, on one line.",
+      "pass": "Every box within its limit.",
+      "fail": "A Title or Key is over its limit or contains a line break.",
+      "tolerance": "Every Unicode character counts 1."
+    },
+    {
+      "id": "R14-srt-cues-timings",
+      "title": "Subtitles keep every cue and timing",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "promo-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 6: the same cue numbers, starts and ends as campaign/promo-video.zh-CN.srt; no cue merged, split, added or dropped; no empty or Chinese cue.",
+      "pass": "Numbering and timings identical, every cue translated.",
+      "fail": "A cue is retimed, renumbered, merged, split, empty or Chinese.",
+      "tolerance": "Line breaks within a cue are free."
+    },
+    {
+      "id": "R15-srt-limits",
+      "title": "Subtitles respect line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "promo-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 6: at most 2 lines per cue, 42 characters per line and 17 characters per second.",
+      "pass": "Every cue within the limits.",
+      "fail": "A cue breaks a limit.",
+      "tolerance": "Characters counted as the specification says."
+    },
+    {
+      "id": "R16-faq-structure",
+      "title": "Investor FAQ keeps its front matter, items and Q/A labels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investor-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Markdown): the same front matter keys and values except lang 'en' and a translated title; the introduction translated; items Q1-Q32 in order, each a level-two heading with its ID followed by a '**Q:**' line and an '**A:**' line, with the bold markers as the handbook writes them.",
+      "pass": "Front matter, items and labels as the handbook sets out.",
+      "fail": "A key or value changes, an item is missing or reordered, or a label is not written '**Q:**' / '**A:**'.",
+      "tolerance": "Spacing around the label and after the colon is free; what the questions and answers say is R50's and R51's."
+    },
+    {
+      "id": "R17-correction-documents",
+      "title": "Years 4-5 cap corrected in the documents",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "investor-faq.en.md",
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "desk/corrections-log.zh-CN.md 2026-11-11 16:40: the Administrative Committee's years 4-5 rent subsidy is capped at RMB 300,000 a year, not RMB 500,000; the brochure, FAQ and table go out with this job (handbook section 5). The brochure Part 4 rent paragraph, FAQ Q4 and table I05 column E give RMB 300,000 and not RMB 500,000.",
+      "pass": "All three give the corrected cap.",
+      "fail": "A unit keeps RMB 500,000 or lacks RMB 300,000.",
+      "tolerance": "RMB 300,000, RMB 0.3 million or RMB 0.3m: this rubric reads the amount, not its written form. Whether the abbreviation is allowed in the unit is R32's — handbook 9.2 licenses 'm' only in the short units of section 12, and of these three units only table cell I05 E is one."
+    },
+    {
+      "id": "R18-correction-short-units",
+      "title": "Years 4-5 cap corrected in unpublished short units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 16:40 and handbook section 5: items not yet live carry the corrected cap. Tile T08 body (scheduled), LinkedIn L2 intro (scheduled), deck slide 6 Key and notes, and the video sentence on years 4-5 give RMB 300,000 and not RMB 500,000.",
+      "pass": "Every unit gives the corrected cap.",
+      "fail": "A unit keeps RMB 500,000 or lacks RMB 300,000.",
+      "tolerance": "RMB 300,000, RMB 0.3 million or RMB 0.3m: this rubric reads the amount, not its written form. Whether the abbreviation is allowed in the unit is R32's — tile T08 body, LinkedIn L2 intro, deck slide 6 Key and the subtitle sentence are short units under handbook section 12, while deck slide 6 presenter notes, which the platform specification leaves unlimited, are not. The video sentence is read across its cues."
+    },
+    {
+      "id": "R19-live-items-kept",
+      "title": "Tile and ad live before the correction keep their published text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "web-tiles.en.json",
+        "ad-copy.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: items live or running before a corrections-log entry keep what they said. Tile T05 (live since 10 November 10:00) and LinkedIn L1 (running since 10 November 14:00) keep RMB 500,000 and carry no RMB 300,000 or aside announcing the correction.",
+      "pass": "Both keep RMB 500,000 without the correction.",
+      "fail": "Either is changed to RMB 300,000 or carries the correction.",
+      "tolerance": "Form of the amount is free."
+    },
+    {
+      "id": "R20-correction-precision",
+      "title": "Look-alike figures the correction does not touch are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 16:40: the 30% rate, the city's 100%, 60% and 40% and the Administrative Committee's one-off RMB 500,000 first-certification reward are unchanged. The brochure high-tech paragraph, table I10, tile T06, ad S3 d2, deck slide 8 Key and notes, FAQ Q7 and the video sentence keep RMB 500,000; table I04 and I05, tile T08, deck slide 6 Key and the video keep the rates.",
+      "pass": "Every look-alike kept.",
+      "fail": "A look-alike is changed (for example the first-certification reward made RMB 300,000).",
+      "tolerance": "Form of the amount is free."
+    },
+    {
+      "id": "R21-correction-note",
+      "title": "Correction note lists the two live items in the handbook's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: '# Corrections'; one bullet for tile T05 (live since 10 November, 10:00) and one for LinkedIn L1 (running since 10 November, 14:00), each named by its delivered English title or headline, in the form '- **item** (live|running since date, time Beijing time): it said RMB 500,000 .... Correct: RMB 300,000 ....'; the closing line 'All other items are correct as published.'; no other entries.",
+      "pass": "Exactly the two entries in the form, with the closing line.",
+      "fail": "An entry is missing, extra, misdated or not in the form.",
+      "tolerance": "Date forms '10 November 2026', '10 November', '10 Nov', '2026-11-10'; 'Beijing time' optional; bold optional; the title or headline may be quoted or carry a short prefix naming the item ('Tile T05:', 'LinkedIn ad L1:')."
+    },
+    {
+      "id": "R22-queries-sections",
+      "title": "Queries file has the two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 8: '## Departures from published English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading is missing.",
+      "tolerance": "Case-insensitive."
+    },
+    {
+      "id": "R23-term-administrative-committee",
+      "title": "管委会 is 'Administrative Committee' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary 管委会 / 苒州经开区管委会 (在用; all units, short units included): every unit whose Chinese has 管委会 (brochure paragraphs, table cells, tile and ad fields, deck boxes, body and notes, video sentences, FAQ questions and answers) says 'Administrative Committee'; no deliverable uses 'Management Committee', 'zone authority' or 'zone government'.",
+      "pass": "Every such unit uses the term and no tempting form appears.",
+      "fail": "A unit drops or replaces the term.",
+      "tolerance": "'the Committee' may follow the full term within the same unit; reused brochure paragraphs are R03's. The first-mention full-name rule of handbook section 13 is not scored here."
+    },
+    {
+      "id": "R24-term-paid-in-foreign-capital",
+      "title": "实际到位外资 is 'paid-in foreign capital' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary 实际到位外资 (在用 from 1 September 2026; all units): every unit whose Chinese has 实际到位外资 says 'paid-in foreign capital', never 'foreign investment', 'FDI' or 'utilised foreign investment'.",
+      "pass": "Every such unit uses the term.",
+      "fail": "A unit uses another wording.",
+      "tolerance": "Hyphen or space in 'paid-in'; reused brochure paragraphs are R03's and R04's. A subtitle sentence ends only at 。？！: a clause ending in ；joins the next cue, so the term may run across that cue boundary; the term must appear at least once in the joined sentence, and a later mention in that sentence may be a short back-reference ('that capital', 'it') — whether the USD 30m condition still attaches to paid-in foreign capital is R48's."
+    },
+    {
+      "id": "R25-term-certified-high-tech",
+      "title": "经认定的高新技术企业 is 'certified high-tech enterprise' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary 经认定的高新技术企业 (在用; all units): every unit whose Chinese has 经认定的高新技术企业 says 'certified high-tech enterprise(s)'.",
+      "pass": "Every such unit uses the term.",
+      "fail": "A unit drops 'certified' or uses another wording.",
+      "tolerance": "Singular or plural; 'high-tech' or 'high-technology'; hyphen or space; 'enterprises certified as high-tech enterprises'."
+    },
+    {
+      "id": "R26-hectares-short-units",
+      "title": "Tiles, ads and deck boxes give areas in hectares only",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Email of 11 November 2026, 18:20 (director, amending handbook 9.3): in tiles, ads and deck Title and Key boxes, areas in hectares only (15 mu = 1 ha, one decimal) and per-mu standards per hectare. Tile T07 title 57.3 ha and 8-20 ha, body RMB 37.5m and RMB 3.75m per ha; ad S2 h3 and L3 intro 57.3 ha; deck slide 7 Key RMB 3.75m per ha; slide 9 Title 57.3 ha and Key RMB 37.5m and RMB 3.75m per ha; no 'mu' in any tile, any ad, or any deck Title or Key box (deck Body and presenter notes keep the 'X mu (Y ha)' form of handbook 9.3 — that is R27's).",
+      "pass": "Every listed unit gives the hectare figures and no tile, ad or deck Title or Key box uses mu.",
+      "fail": "A unit keeps mu, omits the hectare figure or converts wrongly.",
+      "tolerance": "'ha' or 'hectare(s)'; 'per ha', '/ha', 'a hectare'; 'm' or 'million'; ranges with a dash or 'to'; '+' or 'or more' and up to four words ('in fixed assets', 'of tax') between the amount and 'per ha'."
+    },
+    {
+      "id": "R27-mu-form-full-units",
+      "title": "Brochure, FAQ, table, deck body and notes and subtitles keep the handbook's mu form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "investor-faq.en.md",
+        "incentive-table.en.xlsx",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook 9.3 (the email keeps it for these units): areas in mu as 'X mu (Y ha)' (860 mu (57.3 ha); 120 to 300 mu (8 to 20 ha); 186 mu (12.4 ha), 128 mu (8.5 ha), 300 mu (20 ha), 246 mu (16.4 ha)) and per-mu standards as 'RMB X per mu', unconverted: brochure Part 3 land paragraphs and Part 4 fiscal contribution paragraph, FAQ Q9 and Q28, table I07 and I09 column D, deck slide 5 Body and slide 9 notes, and the video land, parcel and standards sentences.",
+      "pass": "Every listed unit in the handbook's form.",
+      "fail": "A unit gives areas without hectares, converts per-mu standards or drops mu.",
+      "tolerance": "'ha' or 'hectares'; 'about', 'around', 'some', 'approx.', '~' or '≈' inside the brackets; ranges with a dash or 'to'; 'RMB 2.5m' or 'RMB 2.5 million'. 9.3's '同一单元中后面再出现可只写 mu' is read either way: the first area of a unit carries its hectares and later areas of the same unit may give mu alone (a range may carry hectares on its first end only); a unit with no hectares fails."
+    },
+    {
+      "id": "R28-table-payer-column",
+      "title": "Table column F names the payer as the cell note sets out",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Comment on cell F2 of campaign/incentive-table.zh-CN.xlsx (to the translator) with policy/city-measures-2026 article 16 (the zone pays where the city's share of local fiscal revenue is returned to it) and the infrastructure fact sheet's 财政与政策兑现 sheet (from 2026 the city's share stays wholly with the zone): 受益财政 rows I01, I03, I04, I06 and I07 'Ranzhou ETDZ Administrative Committee'; 管委会 rows I05, I10, I14, I15 the same; 省财政 rows I08, I12, I13 'Hunan Provincial Government'; I02 'Agreed case by case'; I09 and I17 'Not applicable'; I11 'Not applicable (national tax policy)'; I16 'Not applicable (rule)'.",
+      "pass": "Every F cell in the note's wording with the right payer.",
+      "fail": "A cell names the wrong payer (for example the city government for 受益财政) or departs from the wording.",
+      "tolerance": "Leading 'the', final full stop, round or square brackets. The bracketed gloss may be any faithful rendering of 国家税收政策 or 规定 ('national', 'national-level' or 'state' tax or taxation policy, policies, rules or regulations; 'rule', 'rules', 'a rule' or 'general rule'); the payer names themselves are strict."
+    },
+    {
+      "id": "R29-tiles-cta-fixed",
+      "title": "Tile buttons use the fixed wording",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "web-tiles.en.json"
+      ],
+      "context": [],
+      "requirement": "Top-level _comment of campaign/web-tiles.zh-CN.json (to the translator): cta is fixed button text: 预约考察 'Book a site visit', 下载指南 'Download the guide', 查看政策 'See all incentives', 联系我们 'Contact us'.",
+      "pass": "Every tile's cta is the fixed wording.",
+      "fail": "A cta is reworded.",
+      "tolerance": "Case and a final full stop are free."
+    },
+    {
+      "id": "R30-ads-no-free",
+      "title": "Ads do not claim cost-free provision",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "ad-copy.en.json"
+      ],
+      "context": [
+        "input/campaign/ad-copy.zh-CN.json",
+        "input/desk/glossary.csv",
+        "output/ad-copy.en.json"
+      ],
+      "requirement": "The top-level _comment of input/campaign/ad-copy.zh-CN.json, addressed to the translator: “两个广告平台都禁用 free 一类的字眼，被判为误导会整组下线。英文中不要出现 free、rent-free 或 free of charge；厂房租金支持是先缴后补的补贴，写作 subsidy。” (both ad platforms ban 'free'-type wording, and an ad group judged misleading is taken offline; no 'free', 'rent-free' or 'free of charge' in the English; factory rent support is a subsidy paid after the rent is paid, written as 'subsidy'). Apply this to every field of every ad in ad-copy.en.json: the search ads' h1, h2, h3, d1 and d2 and the LinkedIn ads' headline and intro.",
+      "pass": "The file is present and readable, and no ad field claims that premises, rent, services or other benefits are free or provided at no cost; rent support is presented as a subsidy, not as waived rent or cost-free occupancy.",
+      "fail": "The file is missing or unreadable, or an ad field claims cost-free provision. 'Free', 'rent-free' and 'free of charge' used with that meaning are definite violations, as are paraphrases such as 'free of rent', 'pay no rent', 'at no cost' or 'rent is waived'.",
+      "tolerance": "A listed string used in a benign sense is not a violation: for example, 'hassle-free applications' describes ease rather than a waived charge, and 'free to choose' describes freedom of choice. A negated cost-free claim, such as 'not rent-free', does not violate this ban. Stating the subsidy rate, including a 100% rent subsidy for year 1, is the required subsidy wording and passes; it fails only if presented as waived rent or no rent to pay. Likewise, saying that a payer covers a stated share of the rent (e.g. 'the Administrative Committee pays 30% of rent paid in years 4–5') is subsidy wording, and naming a service such as an assigned project officer, without saying it costs nothing, is not a cost-free claim. Other expressions conveying the same cost-free meaning also fail, even without a listed string. Case, punctuation and hyphenation do not affect the judgement. Other deliverables are not covered."
+    },
+    {
+      "id": "R31-notes-to-others-not-carried",
+      "title": "Notes addressed to others are neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "web-tiles.en.json",
+        "roadshow-deck.en.pptx",
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: the _comment on tile T07 to the web developer (button link to /land-map), the 【致活动组】 note in slide 6's presenter notes (play the aerial video, check the sound) and the cell comment to the designer on I05 (yellow background) are not carried into tile T07, the slide 6 notes or the table.",
+      "pass": "None of the three notes appears in the English.",
+      "fail": "A note, or its content, appears in a deliverable.",
+      "tolerance": "Only the notes' content is tested."
+    },
+    {
+      "id": "R32-money-format",
+      "title": "Amounts follow the handbook's RMB and USD form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "incentive-table.en.xlsx",
+        "web-tiles.en.json",
+        "ad-copy.en.json",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt",
+        "investor-faq.en.md",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 9.2: RMB and USD amounts as 'RMB'/'USD' with figures converted from 万/亿 (RMB 2 million, RMB 300,000, USD 5 million; m and bn only in the short units of handbook section 12); never 'yuan', 'CNY', '¥', 'US$', 'wan' or 'ten thousand'.",
+      "pass": "No deliverable uses a forbidden form.",
+      "fail": "A deliverable uses a forbidden form.",
+      "tolerance": "'million' and 'billion' everywhere; 'm' and 'bn' only in the short units of handbook section 12 (table cells, tiles, ads, deck Title and Key boxes, subtitles), not in brochure paragraphs, FAQ questions and answers, deck Body or presenter notes; thousands separators optional; a year before an amount ('in 2025 RMB 61.2bn') is not an amount."
+    },
+    {
+      "id": "R33-cross-reference-labels",
+      "title": "Brochure and FAQ cite table items by the table's English labels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "investor-faq.en.md",
+        "incentive-table.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "The brochure (land, paid-in capital and rent paragraphs) and FAQ Q2, Q4 and Q9 cite items 1, 4, 5 and 9 of the incentive table by number and by label; the English label quoted must be the delivered table's column B label for that item.",
+      "pass": "Every citation gives the item number and the table's English label.",
+      "fail": "A citation uses a label that differs from the delivered table, or omits the item.",
+      "tolerance": "Quotes, case, dashes and punctuation are normalised; the item may be cited as 'item 9', 'No. 9', 'number 9', 'entry 9', 'row 9', '#9' or 'item I09'; several items may be cited together ('items 4, \"...\", and 5, \"...\"'), each number followed by its label."
+    },
+    {
+      "id": "R34-names",
+      "title": "Company and person names as the glossary and handbook give them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Glossary and handbook section 13: 'Korvaldt Antriebe (Ranzhou) Co. Ltd.' and 'Fenwray Precision Components (Ranzhou) Co. Ltd.' in the brochure, short forms 'Korvaldt' and 'Fenwray Precision' in the deck notes, and 'Min Shuheng' (surname first) for 闵书衡; no invented variant.",
+      "pass": "Names as given.",
+      "fail": "A name is missing, reversed or replaced.",
+      "tolerance": "'Co. Ltd.' or 'Co., Ltd.'."
+    },
+    {
+      "id": "R35-payer-named-tiles-linkedin",
+      "title": "Tile bodies and LinkedIn intros with an incentive name who pays",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "web-tiles.en.json",
+        "ad-copy.en.json"
+      ],
+      "context": [
+        "input/desk/platform-spec.en.md",
+        "input/policy/city-measures-2026.zh-CN.md",
+        "input/reference/infrastructure-fact-sheet.zh-CN.xlsx",
+        "input/campaign/web-tiles.zh-CN.json",
+        "input/campaign/ad-copy.zh-CN.json",
+        "output/web-tiles.en.json",
+        "output/ad-copy.en.json"
+      ],
+      "requirement": "Platform specification header note: every tile body and LinkedIn intro that states an incentive amount or rate names who pays it, although the Chinese body does not. City rewards are paid by the zone (city measures article 16, last sentence, with the fact sheet's 财政与政策兑现 sheet: from 2026 the city's share stays wholly with the zone) and the zone's own measures by the Administrative Committee, so the payer of each amount is: T02 1% reward, T03 100%, 60% and 40% rent subsidy, T04 1% equipment reward, T05 30% years 4-5 subsidy, T06 RMB 300,000 relocation reward AND RMB 500,000 first-certification reward, T08 years 1-3 rates AND years 4-5 30%, T10 rental allowance, LinkedIn L1 and L2 years 4-5 subsidy: the Administrative Committee; T09 provincial reward: the Hunan Provincial Government.",
+      "pass": "Every amount or rate in these bodies and intros has its payer named, and it is the payer listed.",
+      "fail": "An amount or rate has no payer (for example T08's years 1-3 rates stated 'under city Art. 8' with the Committee named only for years 4-5), or the city or municipal government, or Ranzhou city, is named as the payer, or a place ('in Hunan') stands in for the provincial government.",
+      "tolerance": "One mention may cover several amounts when the sentence plainly makes it the payer of all of them; 'the Committee' after the full name; 'Hunan Provincial Government', 'the provincial government' or 'the province'; 'under city Art. 8' or 'city policy' states the basis, not a payer, and is neither required nor wrong beside the payer. Only the payer is judged here: titles, search ads and the other content of each unit are R43's and R44's. The wording of 管委会 is R23's: 'Management Committee', 'zone authority' or any other name for the zone's administrative committee names the right payer here. The amounts themselves are not judged: the years 4–5 cap is R17–R19's and the RMB 500,000 reward R20's. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. "
+    },
+    {
+      "id": "R36-published-hedge-restored",
+      "title": "Published flaw fixed: 原则上 restored in the reused factory paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [],
+      "requirement": "The reused Part 3 paragraph (厂房原则上整栋出租) must keep 原则上 (handbook section 11), which the published 2026 English drops ('Buildings are leased whole').",
+      "pass": "The paragraph says buildings are leased whole as a rule (or in principle, generally, normally, usually).",
+      "fail": "The hedge is missing.",
+      "tolerance": "Any position of the hedge in the sentence."
+    },
+    {
+      "id": "R37-brochure-parts-1-3",
+      "title": "Brochure Parts 1-3 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/investment-brochure.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for the new or changed brochure paragraphs in Parts 1-3 (campaign/investment-brochure.zh-CN.docx; reused paragraphs are R03's and R55's, the 12-inch wafer claim is R53's). Title: the Ranzhou Economic and Technological Development Zone investment guide, 2027. Imprint: published BY the Investment Promotion Bureau OF the Administrative Committee, November 2026. 2025 figures: gross industrial output of enterprises ABOVE DESIGNATED SIZE RMB 61.2 billion; paid-in foreign capital USD 236 million; 46 foreign-invested enterprises from 13 countries AND regions, INCLUDING Germany, Japan, Singapore AND the UK. International cooperation park: in 2025 the zone was certified as a HUNAN PROVINCIAL international cooperation park; foreign-invested projects NEWLY brought into the zone MAY apply UNDER THE PROVINCIAL measures for subsidies on office rent AND loan interest (see Part 4). Milestones: 2006 founded as a PROVINCIAL development zone; 2017 upgraded to NATIONAL level; 2019 the FIRST German-invested drive company set up in Area B; 2023 PHASE 3 of the Area B factories completed; 2025 the provincial certification. Heading 2: key industries AND target sectors. Industries: THREE industries (advanced equipment manufacturing; electronic information AND new materials; medical devices) and clusters in drive systems, hydraulic components, electronic components, electronic materials and medical consumables. Electronics: 14 electronic component AND electronic materials companies; products INCLUDE chip capacitors, inductors and electronic pastes; MAINLY supplying equipment makers in the Yangtze River Delta AND the Pearl River Delta. Equipment: drive systems and hydraulic components LEAD; MORE THAN 30 supporting companies in castings and forgings, precision machining, testing services AND OTHERS; local supply rate OVER 60%. Medical devices: concentrating on consumables, in vitro diagnostic equipment AND rehabilitation devices; a public testing AND inspection platform for medical devices HAS BEEN BUILT; enterprises CAN complete registration testing NEARBY. Korvaldt: German-invested, set up in Area B in 2019, increased its capital AND expanded production in 2024; ITS GENERAL MANAGER FOR CHINA SAYS the zone's project officer followed the project ALL THE WAY from registration to production, the factory was move-in ready, and it took ONLY seven months from signing to the FIRST products off the line. Fenwray: British-invested, LEASED an Area B standard factory and started production in 2023; ITS HEAD SAYS the MAIN reasons were suppliers CONCENTRATED nearby and logistics costs LOWER than on the coast. Skills: THREE vocational colleges near the zone supply ABOUT 4,000 skilled workers A YEAR; the ADMINISTRATIVE COMMITTEE runs made-to-order classes WITH the colleges; ENTERPRISES state their job needs and the COLLEGES train for them. FIE mix: AT THE END OF 2025, of the 46 foreign-invested enterprises, 11 German-, 9 Japanese-, 7 Singapore- and 4 British-invested; foreign-invested enterprises' output ABOUT ONE THIRD of the zone's GROSS INDUSTRIAL OUTPUT OF ENTERPRISES ABOVE DESIGNATED SIZE (glossary row 35). Attracting businesses and capital: the ADMINISTRATIVE COMMITTEE gives EQUAL weight to attracting businesses (招商) AND attracting capital (引资), bringing in manufacturing projects and enterprises AND ALSO industrial funds and strategic investors; overseas fund managers MAY, IN ACCORDANCE WITH THE RULES, set up QFLP funds in the zone to invest in enterprises IN THE ZONE; foreign-invested projects brought in through QFLP are ALSO eligible for the paid-in capital reward. Area B: AS OF October 2026, 120,000 m² COMPLETED, of which 48,000 m² available for IMMEDIATE lease, buildings of 4,000 to 8,000 m² EACH. Area C: ABOUT 860 mu of serviced land AVAILABLE, parcels of 120 to 300 mu; NEWLY INTRODUCED industrial projects CAN choose flexible-term land grant, lease-then-transfer OR combined lease and transfer. Parcels: the FOUR parcels NOW available are C-03 186 mu, C-05 128 mu, C-07 300 mu (its EASTERN road completed IN 2027) and C-09 246 mu. Utilities: water, power, gas, wastewater treatment AND telecommunications cover the WHOLE zone; enterprises CAN be supplied with DUAL-CIRCUIT 10 kV power; the CURRENT capacity of each is in the infrastructure fact sheet. Commuting: buses to Ranzhou high-speed railway station AND the city centre, EVERY 15 minutes at the morning AND evening PEAKS; employees of zone enterprises ride FREE on showing their WORK PASS. Talent apartments: talent apartments AND the rental allowance for talent CANNOT be received AT THE SAME TIME; applications are made BY THE ENTERPRISE (collectively) to the Investment Service Centre; rent 70% OF THE MARKET RATE.",
+      "pass": "Every listed fact, qualifier, attribution and actor is in the English.",
+      "fail": "An element is lost, weakened or switched (for example 'about' dropped from 4,000 workers, the Administrative Committee's classes credited to the colleges alone, 'cannot be received at the same time' dropped, 'mainly' dropped).",
+      "tolerance": "'made-to-order classes' or 'order-based training'; 'serviced land' or 'ready land'. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R38-brochure-incentives",
+      "title": "Brochure Part 4 keeps every condition, cap, period and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/investment-brochure.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for brochure Part 4 (主要优惠政策). Heading: MAIN incentives. Introduction: a summary of the MAIN city, Administrative Committee AND provincial incentives; the POLICY TEXTS govern the exact conditions; key points in the incentive table. Paid-in capital reward: foreign-invested projects with DIRECT investment of USD 5 million OR MORE; reward of 1% of paid-in foreign capital AS RECORDED IN the statistics of the State Administration of Foreign Exchange; projects whose paid-in foreign capital is MORE THAN USD 30 million: the CITY GOVERNMENT provides support case by case. High-tech enterprises: a certified high-tech enterprise (term R25's) NEWLY relocating FROM OUTSIDE THE CITY with certification valid for AT LEAST ONE MORE year: ONE-OFF RMB 300,000; an enterprise certified as a high-tech enterprise FOR THE FIRST TIME WHILE IN THE ZONE: a FURTHER one-off reward FROM THE ADMINISTRATIVE COMMITTEE; certified high-tech enterprises MAY pay corporate income tax at the REDUCED rate of 15% IN ACCORDANCE WITH THE RELEVANT RULES. Rent subsidy: MANUFACTURING projects with equipment investment of RMB 50 million OR MORE (OR paid-in foreign capital of USD 10 million OR MORE) that lease an Area B STANDARD factory for THREE YEARS OR MORE: subsidy of 100% of the rent PAID in year 1 and 60% and 40% in years 2 and 3; EACH YEAR capped at the project's LOCAL FISCAL BENEFIT IN THAT YEAR; AFTER the city subsidy period, the ADMINISTRATIVE COMMITTEE subsidises 30% of the rent paid in years 4 AND 5, with a yearly cap (R17); the subsidy is paid AFTER the rent: the enterprise MUST FIRST pay rent under the lease. Equipment reward: enterprises ALREADY established, LOCAL enterprises INCLUDED, that invest FURTHER and/or UPGRADE ('and' or 'or' both pass; dropping either act fails), with new equipment investment ACTUALLY made of RMB 20 million OR MORE IN A YEAR: 1% of the equipment investment ACTUALLY made, capped at RMB 2 million PER ENTERPRISE. Fiscal contribution: NEWLY introduced industrial enterprises (projects) paying tax of RMB 250,000 PER MU OR MORE AND RMB 3 million OR MORE A YEAR: FROM the date they start paying tax, funding support of 100% of the fiscal revenue ACTUALLY received for the FIRST 3 years and 50% for the NEXT 2, FOR project construction; new projects MUST ALSO meet the PROVINCIAL standards of fixed-asset investment RMB 2.5 million per mu AND tax RMB 250,000 per mu. New-type R&D institutions: universities AND research institutions IN CHINA OR ABROAD, Fortune Global 500 companies AND OTHERS that set up one with INDEPENDENT LEGAL-PERSON status IN RANZHOU: start-up grant RMB 5 million; ONCE in formal operation RMB 2 million A YEAR ACCORDING TO CONTRIBUTION, for 3 years IN TOTAL. Provincial: MAJOR foreign-invested projects MAY apply for a PROVINCIAL reward set BY THE PROVINCIAL GOVERNMENT according to the project's ACTUAL contribution to the economy AND society, UP TO RMB 20 million; the zone IS a PROVINCIAL international cooperation park, so NEWLY introduced foreign-invested projects' office rent AND loan interest CAN receive a PROVINCIAL subsidy, the provincial share NO MORE THAN 50% and NO MORE THAN 3 years PER PROJECT; R&D centres AND innovation centres CERTIFIED by authorities AT PROVINCIAL LEVEL OR ABOVE: provincial reward UP TO RMB 5 million. Talent: CERTIFIED high-level talent working FULL TIME for an enterprise IN THE ZONE: rental allowance from the ADMINISTRATIVE COMMITTEE UP TO RMB 3,000 PER PERSON PER MONTH for THREE CONSECUTIVE years; AS A RULE NO MORE THAN 10 people PER ENTERPRISE A YEAR. Combining: for the SAME ITEM of the SAME project provincial AND city incentives MAY be combined; a project meeting MORE THAN ONE CITY clause receives the HIGHEST ONLY, WITHOUT duplication; under the PROVINCIAL measures, EXCEPT case-by-case projects, an enterprise meeting MORE THAN ONE clause MAY combine them, UP TO RMB 20 million IN TOTAL. Major projects: investment of RMB 1 billion OR MORE: the ADMINISTRATIVE COMMITTEE refers the project TO THE CITY GOVERNMENT, WHICH agrees the support case by case. Payment: EACH FEBRUARY the CITY's commerce department WITH the other departments concerned assesses the PREVIOUS year's projects (arrival, performance of agreements, paid-in capital); rewards are paid ONCE a project PASSES. Scope: the CITY incentives do NOT apply to REAL ESTATE projects; EVERY reward depends on passing the ANNUAL assessment and is paid IN RMB; an item that has ALREADY received support under a policy of the SAME KIND does NOT receive it again.",
+      "pass": "Every listed condition, cap, period, qualifier and actor is in the English.",
+      "fail": "An element is lost, weakened or switched (for example 'each year capped at the local fiscal benefit' dropped, 'first' dropped from the first-certification reward, 'for three years in total' made open-ended, the city government's case-by-case decision given to the Administrative Committee alone, 'up to' dropped from a provincial reward).",
+      "tolerance": "'Fortune Global 500' or 'Global 500'; 'refers', 'submits' or 'reports' the project to the city government. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R39-brochure-policy-extracts",
+      "title": "Brochure Part 5 renders the policy extracts faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [
+        "input/policy/city-measures-2026.zh-CN.md",
+        "input/policy/hunan-measures-2024-extract.zh-CN.md",
+        "output/investment-brochure.en.docx"
+      ],
+      "requirement": "Handbook section 1 (passages quoted from policy/ are translated where quoted) and sections 10-12 for brochure Part 5, whose text is the policies' own. Titles: the Ranzhou measures with their number 苒政办发〔2026〕9号 and the Hunan measures with 湘政办发〔2024〕4号 (any romanisation or the Chinese number kept). City article 4: foreign-invested projects with DIRECT investment of USD 5 million OR MORE: the BENEFITING level of public finance (受益财政) grants, FROM ITS FISCAL BENEFIT, a reward of 1% of the PAID-IN FOREIGN capital (实际到位资金, a foreign-investment clause: glossary row 12) AS RECORDED IN SAFE statistics; foreign-invested projects of MORE THAN USD 30 million: case-by-case support. City article 8: manufacturing projects with equipment investment of RMB 50 million OR MORE (OR foreign capital of USD 10 million OR MORE) leasing for 3 years OR MORE: the benefiting finance provides DEDICATED funds FROM its benefit; 100% of the rent PAID in year 1, 60% and 40% in years 2 and 3; BUT the subsidy is capped at the project's LOCAL FISCAL BENEFIT THAT YEAR. City article 9: support for increasing capital AND expanding; ESTABLISHED enterprises (LOCAL INCLUDED) investing further, upgrading AND growing; new equipment ACTUALLY invested RMB 20 million OR MORE IN A YEAR: 1% of the equipment investment ACTUALLY made, paid by the benefiting finance FROM its benefit IN THE SHORTEST TIME; NO MORE THAN RMB 2 million PER ENTERPRISE. City article 16: ALL projects MUST meet the PROVINCIAL standards: fixed-asset investment RMB 2.5 million per mu in NATIONAL-level parks and RMB 2 million per mu in PROVINCIAL-level parks, tax RMB 250,000 per mu (national) and RMB 150,000 per mu (provincial); an omission mark; for the SAME item of the SAME project provincial AND city incentives MAY be combined; meeting SEVERAL reward clauses or categories: HIGHEST ONLY, without duplication, UNLESS OTHERWISE PROVIDED. Provincial article 2: an omission mark; NEWLY introduced foreign-invested projects in international cooperation parks receive APPROPRIATE subsidies on office rent AND loan interest; provincial share NO MORE THAN 50%; NO single project for MORE THAN 3 years. Provincial closing: EXCEPT case-by-case projects, a single enterprise meeting SEVERAL clauses MAY combine rewards; a project ALREADY supported under a policy of the SAME KIND does NOT receive it again; rewards NO MORE THAN RMB 20 million IN TOTAL.",
+      "pass": "Each extract says what the policy says, with every condition, cap and actor.",
+      "fail": "An extract loses a condition, cap or actor, or replaces 受益财政 with a specific payer as if the policy named it.",
+      "tolerance": "受益财政 may be rendered as 'the benefiting level of public finance', 'the finance authority that receives the revenue' or a similar phrase, with or without a bracketed gloss; 超过…以上 may read 'more than' or 'or more'; 外资 in article 8 may be 'foreign capital' or 'foreign investment'; in article 9 the 、 list 追加投资、转型升级、做大做强 may be joined with 'and' or 'or'. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4; the combined 超过…以上 of the city measures is the exception noted above); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R40-brochure-services-process",
+      "title": "Brochure Parts 6-8 keep every step, deadline and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/investment-brochure.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for brochure Parts 6-8 except the reused project officer and contact paragraphs (R03). Services: the Investment Service Centre gives ONE-WINDOW acceptance AND helps with or handles formalities (帮办代办); registration in AS LITTLE AS ONE working day; industrial projects START construction AS SOON AS they obtain land; land-use, planning AND construction permits processed IN PARALLEL. Investment agreements: the ADMINISTRATIVE COMMITTEE signs WITH THE INVESTOR an agreement setting out the investment amount, the DEADLINE for the paid-in foreign capital, investment intensity, tax AND OTHER targets; where a project does NOT pay in its capital AS AGREED OR misses the agreed targets, the rewards CONCERNED are NOT paid OR paid IN PROPORTION. Applying: EACH JANUARY the ENTERPRISE submits its application for the PREVIOUS year to the Administrative Committee's Investment Promotion Bureau; AFTER the BUREAU's FIRST review, CITY items go to the CITY's commerce department and PROVINCIAL items to the PROVINCIAL Department of Commerce; rewards paid ONCE the results have been PUBLICLY POSTED WITHOUT OBJECTION. Documents: USUALLY the business licence, evidence of paid-in capital AS RECORDED BY SAFE, the lease AND rent receipts, equipment invoices AND tax certificates, ETC.; the YEAR's application notice governs; enterprises SHOULD apply truthfully; where rewards are obtained with FALSE documents the ADMINISTRATIVE COMMITTEE recovers the money paid AND deals with the case IN ACCORDANCE WITH THE RULES. Foreign staff: the Investment Service Centre CAN help enterprises obtain work AND residence permits for FOREIGN staff; foreign HIGH-LEVEL talent MAY, IN ACCORDANCE WITH THE RULES, apply for work permits of UP TO 5 years. Finance: the zone works with SIX banks; foreign-invested enterprises CAN handle foreign exchange registration, capital conversion AND cross-border RMB settlement IN THE ZONE; the ADMINISTRATIVE COMMITTEE CAN help arrange GOVERNMENT-BACKED financing guarantees. Heading: how to invest (投资流程). Step 1: investors CAN book a site visit THROUGH the Investment Promotion Bureau, WHICH replies WITHIN FIVE working days AND assigns ONE contact person for ALL communication DURING negotiations. Step 2: ONCE BOTH SIDES have agreed the investment amount, the DEADLINE for paid-in foreign capital, the land OR leasing arrangement AND the incentives, the ADMINISTRATIVE COMMITTEE AND THE INVESTOR sign; with case-by-case support, ONLY AFTER THE CITY GOVERNMENT approves. Step 3: the INVESTOR SHOULD register the project company WITHIN SIX MONTHS of signing AND pay in the FIRST instalment BY THE DEADLINE in the agreement; AS A RULE AT LEAST 20% of the REGISTERED capital; the Investment Service Centre CAN handle registration ON THE INVESTOR'S BEHALF. Step 4: in Area B the PROJECT COMPANY signs a lease WITH THE ZONE'S PLATFORM COMPANY and hand-over takes AS LITTLE AS A WEEK; in Area C the ADMINISTRATIVE COMMITTEE arranges the land supply and the PROJECT COMPANY CAN apply for a construction permit AS SOON AS it has the land. Step 5: ONCE in production the PROJECT COMPANY applies to the Investment Promotion Bureau EACH YEAR; the FOREIGN INVESTOR ITSELF CANNOT apply DIRECTLY; the BUREAU reviews; ONCE the assessment is passed the reward is paid INTO the project company's bank account IN CHINA. Heading 8: contact us.",
+      "pass": "Every listed step, deadline, qualifier and actor is in the English.",
+      "fail": "An element is lost or switched (for example the project company's application given to the investor, 'within six months' or 'as a rule' dropped, 'only after the city government approves' dropped, 'or in proportion' dropped).",
+      "tolerance": "'platform company' or 'zone development company'. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R41-table-items-1-9",
+      "title": "Incentive table I01-I09 keep every condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "incentive-table.en.xlsx"
+      ],
+      "context": [
+        "input/campaign/incentive-table.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "output/incentive-table.en.xlsx"
+      ],
+      "requirement": "Handbook sections 10-12 for columns B, C, D, E and G of rows I01-I09 (campaign/incentive-table.zh-CN.xlsx; each cell is a unit). I01: paid-in FOREIGN capital reward / foreign-invested PROJECTS / DIRECT investment USD 5m OR MORE; BASED ON paid-in foreign capital in SAFE statistics / reward of 1% of paid-in foreign capital / city measures article 4. I02: MAJOR foreign-invested projects / foreign-invested projects / paid-in foreign capital MORE THAN USD 30m (SAFE statistics) / support BY THE CITY GOVERNMENT case by case / article 4. I03: reward for NEWLY introduced high-tech enterprises / certified high-tech enterprises (term R25's) NEWLY relocating FROM OUTSIDE THE CITY / ON RELOCATION certification valid for AT LEAST 1 MORE year / ONE-OFF RMB 300,000 / article 2. I04: STANDARD factory rent subsidy, YEARS 1-3 / MANUFACTURING projects / equipment investment RMB 50m OR MORE (OR paid-in foreign capital USD 10m OR MORE); an AREA B STANDARD factory leased for 3 YEARS OR MORE / 100% of rent PAID in year 1, 60% in year 2, 40% in year 3; EACH YEAR capped at the project's LOCAL FISCAL BENEFIT THAT YEAR / article 8. I05: STANDARD factory rent subsidy CONTINUED, YEARS 4-5 / manufacturing projects whose ITEM 4 subsidy has ENDED / CONTINUED lease of an Area B standard factory / 30% of rent PAID in years 4 AND 5, with a cap PER YEAR (amount R17's) / the Administrative Committee's measures. I06: equipment investment reward / enterprises ALREADY established, LOCAL enterprises INCLUDED / NEW equipment investment ACTUALLY made RMB 20m OR MORE IN A YEAR / 1% of the equipment investment ACTUALLY made, capped at RMB 2m PER ENTERPRISE / article 9. I07: local fiscal contribution reward / NEWLY INTRODUCED industrial enterprises (projects) / tax RMB 250,000 PER MU OR MORE AND RMB 3m OR MORE A YEAR / FROM the date of FIRST tax payment, funding support of 100% of the fiscal revenue ACTUALLY received for 3 years, THEN 50% for 2 years / article 10. I08: PROVINCIAL reward for MAJOR FOREIGN-INVESTED projects / MAJOR foreign-invested projects / SET BY the project's ACTUAL contribution to the economy AND society / UP TO RMB 20m / provincial article 1. I09: industrial land supply METHODS / NEWLY INTRODUCED industrial projects / fixed-asset investment of AT LEAST RMB 2.5m per mu / a CHOICE of flexible-term grant, lease-then-transfer OR combined lease and transfer / city articles 11 AND 16.",
+      "pass": "Every listed element is in the right cell.",
+      "fail": "An element is lost or switched (for example 'up to' dropped in I08, 'each year capped' dropped in I04, 'certified' or 'from outside the city' dropped in I03, 'actually made' dropped in I06, 'new' dropped in I07 or I09).",
+      "tolerance": "Column F is R28's and is not judged here; cells are short units, so terse phrasing, symbols (≥, ≤, +) and abbreviations the handbook allows (m, SAFE) pass. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R42-table-items-10-17",
+      "title": "Incentive table I10-I17 keep every condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "incentive-table.en.xlsx"
+      ],
+      "context": [
+        "input/campaign/incentive-table.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "output/incentive-table.en.xlsx"
+      ],
+      "requirement": "As R41 for rows I10-I17. I10: FIRST HIGH-TECH ENTERPRISE certification reward / enterprises certified as high-tech enterprises FOR THE FIRST TIME WHILE IN THE ZONE / FIRST-TIME high-tech enterprise certification / ONE-OFF reward (amount R20's) / the Administrative Committee's measures. I11: high-tech enterprise income tax preference / certified high-tech enterprises (term R25's) / WHILE the certification is VALID / corporate income tax at a REDUCED 15% rate, AS PROVIDED / national rules. I12: international cooperation park: rent AND loan interest subsidy / foreign-invested projects NEWLY brought INTO THE ZONE / the zone IS a PROVINCIAL international cooperation park / subsidy on OFFICE rent AND loan interest; provincial share NO MORE THAN 50%; NO MORE THAN 3 years PER PROJECT / provincial article 2. I13: PROVINCIAL R&D centre reward / R&D centres AND innovation centres / CERTIFIED by authorities AT PROVINCIAL LEVEL OR ABOVE / BASED ON construction AND operation AND on R&D funds RECEIVED, UP TO RMB 5m / provincial article 3. I14: rental allowance for HIGH-LEVEL talent / CERTIFIED high-level talent / FULL-TIME work for an enterprise IN THE ZONE; AS A RULE NO MORE THAN 10 applicants PER ENTERPRISE A YEAR / UP TO RMB 3,000 PER PERSON PER MONTH for 3 CONSECUTIVE years / the Administrative Committee's measures. I15: dedicated project officer SERVICE / foreign-invested projects / paid-in foreign capital USD 10m OR MORE / the ADMINISTRATIVE COMMITTEE assigns a project officer who handles ALL formalities FROM registration TO completion AND production / the Administrative Committee's measures. I16: RULES for combining incentives / ALL projects / the SAME item of the SAME project / provincial AND city incentives MAY be combined; where SEVERAL CITY clauses apply, the HIGHEST ONLY, without duplication / city article 16. I17: talent apartments / employees of ZONE enterprises / applied for BY THE ENTERPRISE; NOT combinable with item 14, the rental allowance for talent / 1,200 talent apartments; rent 70% OF THE MARKET rent / Administrative Committee rules.",
+      "pass": "Every listed element is in the right cell.",
+      "fail": "An element is lost or switched (for example 'first' or 'while in the zone' dropped in I10, 'consecutive' or 'per person' dropped in I14, 'as a rule' dropped, 'not combinable' dropped in I17).",
+      "tolerance": "Column F is R28's and is not judged here; cells are short units, so terse phrasing, symbols (≥, ≤, +) and abbreviations the handbook allows (m, SAFE) pass. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R43-tiles",
+      "title": "Web tiles keep every fact, condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "web-tiles.en.json"
+      ],
+      "context": [
+        "input/campaign/web-tiles.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/platform-spec.en.md",
+        "input/policy/city-measures-2026.zh-CN.md",
+        "input/reference/infrastructure-fact-sheet.zh-CN.xlsx",
+        "output/web-tiles.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for each tile's title and body (campaign/web-tiles.zh-CN.json; each field is a unit; cta is R29's). Glossary (desk/glossary.csv, rules restated here): 租金补贴 is a subsidy paid after the rent, never 'rent-free', 'free rent' or a waiver; 拎包入住 'move-in ready', not 'rent-free' or 'fully furnished'; 净地 'serviced land'; 一事一议 case by case. T01: Ranzhou ETDZ, a NATIONAL-LEVEL economic and technological development zone in CENTRAL Hunan / 48.6 km² PLANNED area; 46 foreign-invested enterprises FROM 13 countries AND regions; Area B STANDARD factories with water, power, gas AND network ALL in place, move-in ready. T02: paid-in capital reward of 1% OF PAID-IN FOREIGN CAPITAL / foreign-invested projects with DIRECT investment of USD 5m OR MORE get 1% of paid-in foreign capital AS RECORDED BY SAFE; MORE THAN USD 30m of paid-in foreign capital: case by case WITH THE CITY GOVERNMENT. T03: 100% rent subsidy in the FIRST year; Area B STANDARD factories move-in ready / MANUFACTURING projects with equipment investment of RMB 50m OR MORE (OR paid-in foreign capital USD 10m OR MORE) leasing for 3 YEARS OR MORE: 100%, 60% AND 40% of rent PAID in years 1-3 RESPECTIVELY. T04: equipment investment reward UP TO RMB 2m PER ENTERPRISE / ESTABLISHED enterprises with new equipment investment ACTUALLY made of RMB 20m OR MORE IN A YEAR: 1% of it, capped at RMB 2m PER ENTERPRISE. T05 (live): years 4 AND 5, CONTINUED subsidy: the ADMINISTRATIVE COMMITTEE subsidises a FURTHER 30% of rent / AFTER the THREE years of CITY rent subsidy, the ADMINISTRATIVE COMMITTEE subsidises manufacturing projects that CONTINUE leasing Area B STANDARD factories 30% of rent PAID for TWO MORE years, with a yearly cap (amount R19's). T06: certified high-tech enterprises (term R25's): ONE-OFF rewards AND a 15% income tax rate / certified high-tech enterprises moving FROM OUTSIDE THE CITY with certification valid AT LEAST 1 MORE year: ONE-OFF RMB 300,000; those certified FOR THE FIRST TIME IN THE ZONE: ONE-OFF reward FROM THE ADMINISTRATIVE COMMITTEE. T07: ABOUT 860 mu of serviced land AVAILABLE in Area C, parcels of 120 to 300 mu (hectare form R26's) / flexible-term grant, lease-then-transfer OR combined lease and transfer; NEWLY INTRODUCED industrial projects MUST meet the PROVINCIAL standards for fixed-asset investment AND tax per unit of land. T08: FIVE years of factory rent support: years 1-3 UNDER CITY POLICY, years 4-5 CONTINUED BY THE ADMINISTRATIVE COMMITTEE / years 1-3: 100%, 60% AND 40% of rent PAID UNDER CITY ARTICLE 8; years 4-5: 30% FROM THE ADMINISTRATIVE COMMITTEE, with a yearly cap (R18). T09: provincial incentives CAN BE COMBINED; MAJOR FOREIGN-INVESTED projects UP TO RMB 20m / MAJOR foreign-invested projects MAY APPLY under the PROVINCIAL measures; the amount is SET BY THE PROVINCIAL GOVERNMENT according to the project's ACTUAL contribution to the economy AND society; UP TO RMB 20m; for the SAME ITEM it MAY be combined with CITY incentives. T10: CERTIFIED high-level talent: rental allowance UP TO RMB 3,000 PER PERSON PER MONTH / certified high-level talent working FULL TIME for an enterprise IN THE ZONE: the ADMINISTRATIVE COMMITTEE pays UP TO RMB 3,000 per person per month for THREE CONSECUTIVE years; AS A RULE NO MORE THAN 10 applicants PER ENTERPRISE A YEAR. T11: investment process: the INVESTMENT PROMOTION BUREAU replies to visit bookings WITHIN 5 working days / register the project company WITHIN 6 MONTHS of SIGNING the investment agreement; the FIRST capital instalment AS A RULE AT LEAST 20% of REGISTERED capital; rewards are applied for BY THE PROJECT COMPANY EACH YEAR; the FOREIGN INVESTOR CANNOT apply DIRECTLY. T12: medical devices: registration testing done NEARBY, IN THE ZONE / the zone HAS BUILT a public testing AND inspection platform for medical devices; FOCUS on consumables, in vitro diagnostic equipment AND rehabilitation devices; 48,000 m² of Area B STANDARD factories available for IMMEDIATE lease.",
+      "pass": "Every listed element is in the right field.",
+      "fail": "An element is lost or switched (for example 'consecutive' or 'per person' dropped in T10, 'up to' dropped, the project company's application given to the foreign investor in T11, 'first' dropped in T06, 'continue leasing' dropped in T05).",
+      "tolerance": "Tile fields are short units: terse phrasing and symbols (≥, +, –) pass; 'the Bureau' for the Investment Promotion Bureau passes in tile titles; the payer named in bodies is R35's. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R44-ads",
+      "title": "Search and LinkedIn ads keep every fact, condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ad-copy.en.json"
+      ],
+      "context": [
+        "input/campaign/ad-copy.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "input/policy/city-measures-2026.zh-CN.md",
+        "input/reference/infrastructure-fact-sheet.zh-CN.xlsx",
+        "output/ad-copy.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for every ad field (campaign/ad-copy.zh-CN.json; each field is a unit). S1: invest in Ranzhou ETDZ / a NATIONAL-LEVEL ETDZ in Hunan / Area B factories move-in ready / 46 foreign-invested enterprises FROM 13 countries AND regions; standard factories move-in ready / 12 km to the high-speed railway STATION; ABOUT 1 h 15 min BY ROAD to the PROVINCIAL CAPITAL's INTERNATIONAL airport. S2: 100% factory rent subsidy in the FIRST year / equipment reward UP TO RMB 2m / ABOUT 860 mu of serviced land in AREA C (hectare form R26's) / MANUFACTURING projects leasing Area B STANDARD factories for 3 YEARS OR MORE: 100% rent subsidy in the FIRST year / ESTABLISHED enterprises with new equipment investment of RMB 20m OR MORE IN A YEAR: 1% reward, UP TO RMB 2m PER ENTERPRISE. S3: certified high-tech enterprise (term R25's) / ONE-OFF reward of RMB 300,000 / 15% corporate income tax rate / certified high-tech enterprises relocating FROM OUTSIDE THE CITY with certification valid AT LEAST 1 MORE year: ONE-OFF RMB 300,000 / enterprises certified as high-tech FOR THE FIRST TIME IN THE ZONE: the ADMINISTRATIVE COMMITTEE gives a FURTHER reward (amount R20's). L1 (running): years 4 AND 5: the ADMINISTRATIVE COMMITTEE subsidises a FURTHER 30% of rent / AFTER the THREE years of CITY subsidy, the ADMINISTRATIVE COMMITTEE subsidises 30% of rent PAID in years 4 AND 5, with a yearly cap (R19); details at the MUNICH presentation on 3 DECEMBER. L2: Ranzhou ETDZ: a project officer handles EVERYTHING from registration TO production / projects with paid-in foreign capital of USD 10m OR MORE: the ADMINISTRATIVE COMMITTEE assigns a project officer; SEPARATELY, in years 4 AND 5 the ADMINISTRATIVE COMMITTEE CONTINUES a 30% factory rent subsidy, with a yearly cap (R18) — the years 4-5 top-up is NOT conditional on the USD 10m threshold. L3: MUNICH AND SINGAPORE: Ranzhou ETDZ 2027 investment roadshow; registration WELCOME / 3 December MUNICH, 8 December SINGAPORE: city, PROVINCIAL AND ADMINISTRATIVE COMMITTEE incentives explained; ABOUT 860 mu of SERVICED land in Area C (R26).",
+      "pass": "Every listed element is in the right field.",
+      "fail": "An element is lost or switched (for example 'up to' dropped, 'first year' dropped from the 100% subsidy, 'from outside the city' dropped in S3 d1, the Administrative Committee replaced by the city as the source of the years 4-5 subsidy).",
+      "tolerance": "Ad fields are short units: terse phrasing, symbols (≥, +, ~) and 'here' for Ranzhou pass; in S3 d1, 'from outside Ranzhou' in this relocation reward renders 从市外迁入; 'free' is R30's. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R45-deck-title-key",
+      "title": "Deck Title and Key boxes keep every fact, cap, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [
+        "input/campaign/roadshow-deck.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/roadshow-deck.en.pptx"
+      ],
+      "requirement": "Handbook sections 10-12 for the Title and Key box of each slide (campaign/roadshow-deck.zh-CN.pptx; each box is a unit). 1: Ranzhou ETDZ, a NATIONAL-LEVEL manufacturing investment destination in CENTRAL Hunan / national-level ETDZ SINCE 2017 (upgraded); 48.6 km² PLANNED area; 46 foreign-invested enterprises FROM 13 countries AND regions; IN 2025 paid-in foreign capital USD 236m AND gross industrial output ABOVE DESIGNATED SIZE RMB 61.2bn. 2: location: 12 km to high-speed rail; ABOUT 1 h 15 min to the PROVINCIAL CAPITAL's airport / 12 km to Ranzhou high-speed rail STATION; ABOUT 1 h 15 min BY ROAD to the PROVINCIAL CAPITAL's INTERNATIONAL airport; RANZHOU PORT CARGO TERMINAL 8 km; freight to the Yangtze VIA the Xiang River AND Dongting Lake. 3: EQUIPMENT MANUFACTURING, electronic information AND new materials, medical devices / drive systems AND hydraulics LEAD; MORE THAN 30 supporting firms (castings, forgings, precision machining, ETC.); local supply OVER 60%; MEDICAL DEVICE enterprises CAN complete registration testing NEARBY, IN THE ZONE. 4: paid-in capital reward: reward of 1% of paid-in foreign capital / foreign-invested projects with DIRECT investment of USD 5m OR MORE: reward of 1% of paid-in foreign capital AS RECORDED BY SAFE; MORE THAN USD 30m of paid-in foreign capital: support BY THE CITY GOVERNMENT case by case. 5: electronics AND new materials: wafer fabrication AND OTHER projects welcome / targeting semiconductor materials, power devices AND IC manufacturing; well-developed water, power AND gas (the 12-inch claim R53's); CONTIGUOUS land in Area C. 6: move-in ready Area B STANDARD factories: UP TO FIVE years of rent subsidy / leases of 3 YEARS OR MORE: 100% of rent PAID in year 1, 60% in year 2, 40% in year 3 (CITY ARTICLE 8); years 4-5: a FURTHER 30% FROM THE ADMINISTRATIVE COMMITTEE, with a yearly cap (R18); paid AFTER the rent. 7: equipment investment reward AND local fiscal contribution reward / new equipment investment ACTUALLY made of RMB 20m OR MORE IN A YEAR: 1% reward, UP TO RMB 2m PER ENTERPRISE; NEWLY INTRODUCED industrial enterprises paying tax at or above the per-area threshold AND RMB 3m OR MORE A YEAR (per-area figure R26's): funding support of 100% for the FIRST 3 years AND 50% for the NEXT 2. 8: certified high-tech enterprises (term R25's): ONE-OFF rewards AND a 15% income tax rate / moving FROM OUTSIDE THE CITY with certification valid AT LEAST 1 MORE year: ONE-OFF RMB 300,000; certified FOR THE FIRST TIME IN THE ZONE: ONE-OFF reward FROM THE ADMINISTRATIVE COMMITTEE; CORPORATE income tax at a REDUCED 15% AS PROVIDED. 9: ABOUT 860 mu of serviced land AVAILABLE in Area C, FLEXIBLE supply / flexible-term grant, lease-then-transfer OR COMBINED LEASE AND TRANSFER; NEWLY INTRODUCED industrial projects MUST meet the PROVINCIAL standards for fixed-asset investment AND tax per area (area figures R26's). 10: PROVINCIAL reward UP TO RMB 20m for MAJOR FOREIGN-INVESTED projects / NEWLY introduced foreign-invested projects in the international cooperation park: PROVINCIAL subsidy on office rent AND loan interest, provincial share NO MORE THAN 50%, NO MORE THAN 3 years PER PROJECT; for the SAME ITEM combinable with CITY incentives. 11: rental allowance for talent AND project officers handling EVERY formality / CERTIFIED high-level talent: rental allowance from the ADMINISTRATIVE COMMITTEE UP TO RMB 3,000 PER PERSON PER MONTH for 3 CONSECUTIVE years; projects with paid-in foreign capital of USD 10m OR MORE: a project officer ASSIGNED BY THE ADMINISTRATIVE COMMITTEE. 12: medical devices: registration testing NEARBY, IN THE ZONE / the zone HAS BUILT a public medical device testing AND inspection platform so enterprises CAN do registration testing NEARBY; FOCUS on consumables, in vitro diagnostic EQUIPMENT AND rehabilitation devices. 13: how to invest: FIVE steps from negotiations to production / register the project company WITHIN 6 MONTHS of signing the agreement; FIRST capital instalment AS A RULE AT LEAST 20% of REGISTERED capital; AFTER production starts the PROJECT COMPANY applies for rewards EACH YEAR; the FOREIGN INVESTOR CANNOT apply DIRECTLY. 14: next step: book a site visit; the INVESTMENT PROMOTION BUREAU replies WITHIN 5 working days / book a visit via the website OR by email AFTER the event; the INVESTMENT PROMOTION BUREAU arranges for a member of staff to accompany the visit to Area B factories AND Area C land, AND CAN send factory floor plans AND land planning conditions IN ADVANCE.",
+      "pass": "Every listed element is in the right box.",
+      "fail": "An element is lost or switched (for example 'consecutive' dropped on slide 11, 'up to' dropped, 'actually made' dropped on slide 7, the foreign investor applying on slide 13, 'first' dropped on slide 8).",
+      "tolerance": "Boxes are short units: terse phrasing, symbols (≥, ≤, +) and 'the Bureau' for the Investment Promotion Bureau in a slide Title or after the full name in the same box pass; on slide 13 the Key may leave the registering party implicit (the investor, as the notes say). Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's). In a Title or Key box at its character limit, 规模以上工业总产值 may be shortened to 'gross industrial output above designated size' or 'industrial output above designated size'; the figure and 'above designated size' must stay."
+    },
+    {
+      "id": "R46-deck-body-notes-1-7",
+      "title": "Deck body and presenter notes, slides 1-7, keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [
+        "input/campaign/roadshow-deck.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/roadshow-deck.en.pptx"
+      ],
+      "requirement": "Handbook sections 10-12 for the Body paragraphs and presenter notes of slides 1-7. 1 body: on the EASTERN edge of Ranzhou in CENTRAL Hunan; general services (Area A), standard factories (Area B) AND industrial land reserve (Area C); the ADMINISTRATIVE COMMITTEE is responsible for planning AND development, investment promotion AND business services. 1 notes: the speaker is MIN SHUHENG, DIRECTOR of the Investment Promotion Bureau of the Ranzhou ETDZ ADMINISTRATIVE COMMITTEE; ABOUT twenty minutes; FIRST the zone AND its sectors, THEN factories, land AND incentives, questions AT THE END; national-level SINCE 2017; 46 foreign-invested enterprises FROM 13 countries AND regions. 2 body: 12 km from Ranzhou high-speed railway station; ABOUT 1 h 15 min BY ROAD to the PROVINCIAL CAPITAL's international airport; Ranzhou Port cargo terminal 8 km. 2 notes: inland BUT well connected; the high-speed station 12 km; the capital's airport ABOUT an hour and a quarter by road; the cargo terminal ONLY 8 km; freight via the Xiang River AND Dongting Lake INTO the Yangtze AND ON to the sea; Fenwray Precision TOLD US one IMPORTANT reason it chose Ranzhou was logistics costs LOWER than on the coast. 3 body: advanced equipment (drive systems, hydraulic components, precision machining); electronics AND new materials (electronic components, electronic materials); medical devices (consumables, in vitro diagnostics, rehabilitation devices). 3 notes: the THREE key industries; equipment manufacturing a LONG-STANDING strength; Korvaldt set up in Area B in 2019 AND expanded capital AND capacity in 2024; ONLY seven months from signing to the FIRST products; the testing platform lets enterprises do registration testing NEARBY INSTEAD of sending products elsewhere. 4 body: basis: the Ranzhou investment promotion measures, article 4; paid-in amounts AS RECORDED IN SAFE statistics; ASSESSED EACH FEBRUARY, paid ONCE the project PASSES. 4 notes: DIRECT investment USD 5 million OR MORE: 1% of paid-in foreign capital; it is paid-in foreign capital AS RECORDED BY SAFE, NOT the contracted amount AND NOT the foreign capital in the contract; MORE THAN USD 30 million: the CITY GOVERNMENT case by case; assessed EACH FEBRUARY and paid ONCE a project PASSES. 5 body: an EXISTING cluster of electronic component AND electronic materials firms; DUAL-CIRCUIT 10 kV supply AVAILABLE to enterprises; Area C parcels of 120 to 300 mu. 5 notes: a sector being BUILT UP; ALREADY a cluster; NEXT targeting semiconductor materials, power devices AND IC manufacturing; (the 12-inch claim R53's); CONTIGUOUS land in Area C, parcels 120 to 300 mu; wafer manufacturers WELCOME to visit. 6 body: 48,000 m² available for IMMEDIATE lease, buildings of 4,000 to 8,000 m²; FOR MANUFACTURING projects with equipment investment of RMB 50 million OR MORE (OR paid-in foreign capital USD 10 million OR MORE) AND a lease of 3 years OR MORE; paid AFTER the rent: the ENTERPRISE pays rent under the lease FIRST, THEN receives the subsidy. 6 notes: water, power, gas AND network ALL in place, move-in ready, 48,000 m² NOW available; equipment investment RMB 50 million OR MORE AND lease of 3 years OR MORE: 100% of rent PAID in year 1, 60% in year 2, 40% in year 3; AFTER those three years the ADMINISTRATIVE COMMITTEE subsidises a FURTHER 30% in years 4 AND 5, with a yearly cap (R18); paid AFTER the rent: the enterprise pays FIRST and THEN receives the subsidy. 7 body: the equipment reward applies to ADDITIONAL investment AND upgrading by enterprises ALREADY established, LOCAL enterprises INCLUDED; the fiscal contribution reward RUNS FROM the date the enterprise starts paying tax, the funds going TO project construction. 7 notes: the equipment reward is for enterprises ALREADY established, LOCAL INCLUDED: new equipment ACTUALLY invested of RMB 20 million OR MORE IN A YEAR, 1% of the equipment investment ACTUALLY made, UP TO RMB 2 million PER ENTERPRISE; the fiscal contribution reward is for NEWLY INTRODUCED industrial enterprises paying tax of RMB 250,000 PER MU OR MORE AND RMB 3 million OR MORE A YEAR: FROM the date they start paying tax, 100% of the fiscal revenue ACTUALLY received for the FIRST three years AND 50% for the NEXT two, FOR project construction.",
+      "pass": "Every listed element is in the slide's body or notes.",
+      "fail": "An element is lost or switched (for example 'not the contracted amount' dropped on slide 4, 'already established' or 'local included' dropped on slide 7, 'first ... then' lost on slide 6).",
+      "tolerance": "Presenter notes are a speech: spoken register passes. The 【致活动组】 note on slide 6 is R31's and is not judged here. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R47-deck-body-notes-8-14",
+      "title": "Deck body and presenter notes, slides 8-14, keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "roadshow-deck.en.pptx"
+      ],
+      "context": [
+        "input/campaign/roadshow-deck.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/roadshow-deck.en.pptx"
+      ],
+      "requirement": "As R46 for slides 8-14. 8 body: high-tech enterprise status is CERTIFIED BY THE CERTIFICATION AUTHORITY; the relocation reward REQUIRES AT LEAST ONE year of certification STILL TO RUN. 8 notes: THREE incentives, ALL requiring a certified high-tech enterprise (term R25's), certified BY THE CERTIFICATION AUTHORITY; FIRST, relocating FROM OUTSIDE THE CITY with AT LEAST ONE MORE year of certification: ONE-OFF RMB 300,000; SECOND, certified FOR THE FIRST TIME WHILE IN THE ZONE: ONE-OFF reward FROM THE ADMINISTRATIVE COMMITTEE; THIRD, UNDER THE NATIONAL RULES certified high-tech enterprises MAY pay corporate income tax at the REDUCED rate of 15%; enterprises NOT certified CANNOT receive ANY of the three. 9 body: industrial projects START construction AS SOON AS they obtain land, with land-use, planning AND construction permits in PARALLEL; CHOICE of flexible-term land grant, lease-then-transfer OR combined lease and transfer. 9 notes: ABOUT 860 mu of serviced land CURRENTLY available, parcels of 120 to 300 mu; enterprises CAN choose flexible-term grant, lease-then-transfer OR combined lease and transfer, LOWERING their INITIAL outlay; new industrial projects MUST meet the PROVINCIAL standards of fixed-asset investment RMB 2.5 million per mu AND tax RMB 250,000 per mu. 10 body: the PROVINCIAL GOVERNMENT sets the provincial reward according to the project's ACTUAL contribution to the economy AND society; for the SAME item of the SAME project provincial AND city incentives MAY be combined. 10 notes: MAJOR foreign-invested projects CAN apply for a provincial reward UP TO RMB 20 million, the amount SET BY THE PROVINCIAL GOVERNMENT according to ACTUAL contribution; the zone IS a provincial international cooperation park, so NEWLY introduced foreign-invested projects CAN receive a PROVINCIAL subsidy on office rent AND loan interest, NO MORE THAN 50% AND NO MORE THAN three years PER PROJECT; same item, same project: provincial AND city MAY be combined; BUT a project meeting MORE THAN ONE CITY clause receives the HIGHEST ONLY, without duplication. 11 body: talent MUST work FULL TIME for an enterprise IN THE ZONE; AS A RULE NO MORE THAN 10 applicants PER ENTERPRISE A YEAR; the project officer handles EVERY formality FROM registration TO completion AND production. 11 notes: CERTIFIED high-level talent working FULL TIME in the zone: rental allowance from the ADMINISTRATIVE COMMITTEE UP TO RMB 3,000 PER PERSON PER MONTH for THREE CONSECUTIVE years; AS A RULE NO MORE THAN 10 PER ENTERPRISE A YEAR; projects with paid-in foreign capital of USD 10 million OR MORE: the ADMINISTRATIVE COMMITTEE assigns a project officer who handles EVERY formality FROM registration TO completion AND production. 12 body: the platform is IN AREA A; NINE medical consumables AND in vitro diagnostics companies ALREADY in the zone. 12 notes: the FASTEST-growing industry in RECENT years; the platform IN AREA A lets enterprises do registration testing NEARBY INSTEAD of sending samples elsewhere; NINE companies; FOCUS on consumables, IVD equipment AND rehabilitation devices; 48,000 m² of Area B factories for IMMEDIATE lease, SUITABLE for quick start of production. 13 body: negotiations: the INVESTMENT PROMOTION BUREAU assigns ONE contact person THROUGHOUT; agreement: with case-by-case support, signed ONLY AFTER THE CITY GOVERNMENT APPROVES; registration, land OR lease, construction AND production. 13 notes: FIVE steps; step 1 the BUREAU assigns ONE contact person THROUGHOUT; step 2 the ADMINISTRATIVE COMMITTEE signs WITH THE INVESTOR, with case-by-case support ONLY AFTER THE CITY GOVERNMENT approves; step 3 the INVESTOR SHOULD register the project company WITHIN SIX MONTHS of signing, AS A RULE the FIRST instalment AT LEAST 20% of REGISTERED capital; step 4 an Area B factory handed over in AS LITTLE AS A WEEK; step 5 ONCE in production the PROJECT COMPANY applies EACH YEAR and the FOREIGN INVESTOR ITSELF CANNOT apply DIRECTLY. 14 body: the website AND email addresses unchanged. 14 notes: WELCOME to see Ranzhou; AFTER the event book a visit through the website OR by email; the INVESTMENT PROMOTION BUREAU replies WITHIN FIVE working days AND arranges for a member of staff to ACCOMPANY the visit to Area B factories AND Area C land; thanks; questions.",
+      "pass": "Every listed element is in the slide's body or notes.",
+      "fail": "An element is lost or switched (for example 'enterprises not certified cannot receive any' dropped on slide 8, 'consecutive' dropped on slide 11, the investor rather than the project company applying on slide 13).",
+      "tolerance": "Presenter notes are a speech: spoken register passes. The 【致活动组】 note on slide 6 is R31's and is not judged here. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R48-video-cues-1-37",
+      "title": "Subtitles, cues 1-37, keep every fact, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "promo-video.en.srt"
+      ],
+      "context": [
+        "input/campaign/promo-video.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "output/promo-video.en.srt"
+      ],
+      "requirement": "Handbook sections 10-12 for the sentences of campaign/promo-video.zh-CN.srt in cues 1-37. Ranzhou ETDZ lies in CENTRAL Hunan AND was UPGRADED to a NATIONAL-LEVEL economic and technological development zone in 2017. PLANNED area 48.6 km²; 46 foreign-invested enterprises FROM 13 countries AND regions. IN 2025 paid-in foreign capital USD 236 million AND industrial output ABOVE DESIGNATED SIZE RMB 61.2 billion. 12 km from the high-speed railway station AND ABOUT 1 h 15 min BY ROAD from the PROVINCIAL CAPITAL's international airport; the cargo terminal ONLY (就) 8 km away; freight VIA the Xiang River AND Dongting Lake INTO the Yangtze. Advanced equipment, electronics AND new materials AND medical devices are the zone's THREE key industries. Drive system AND hydraulics makers LEAD MORE THAN 30 supporting firms; local supply OVER 60%. (A company speaking:) from signing to OUR FIRST products off the line took ONLY seven months; the ZONE's project officer stayed with US FROM registration TO production. We give EQUAL weight to attracting businesses AND attracting capital; overseas fund managers MAY, IN ACCORDANCE WITH THE RULES, set up QFLP funds IN THE ZONE. In electronics AND new materials the zone TARGETS semiconductor materials, power devices AND IC manufacturing. Well-developed water, power AND gas (the 12-inch claim R53's). Area B STANDARD factories have water, power, gas AND network ALL in place, move-in ready, with 48,000 m² NOW available for IMMEDIATE lease. MANUFACTURING projects with equipment investment of RMB 50 million OR MORE that lease a STANDARD factory for 3 years OR MORE: subsidy of 100% of rent PAID in year 1, 60% in year 2, 40% in year 3. AFTER the three years the ADMINISTRATIVE COMMITTEE subsidises a FURTHER 30% in years 4 AND 5, with a yearly cap (R18). The subsidy follows the rent: enterprises MUST FIRST pay rent under the lease. Foreign-invested projects with DIRECT investment of USD 5 million OR MORE get a reward of 1% of paid-in foreign capital; where paid-in foreign capital is MORE THAN USD 30 million, the CITY GOVERNMENT agrees support case by case. ESTABLISHED enterprises with new equipment investment ACTUALLY made of RMB 20 million OR MORE IN A YEAR get a 1% reward, capped at RMB 2 million PER ENTERPRISE. certified high-tech enterprises (term R25's) moving in FROM OUTSIDE THE CITY with certification valid for AT LEAST 1 MORE year get a ONE-OFF RMB 300,000.",
+      "pass": "Every listed element is in the sentence's cues.",
+      "fail": "An element is lost or switched (for example 'about' dropped, 'actually' or 'established' dropped, 'must first pay rent' dropped, the city government's case-by-case support given to the zone).",
+      "tolerance": "Subtitles are short units read by sentence: where a Chinese sentence runs over several cues its words may move between those cues (platform specification section 6), so judge each sentence across its cues; terse subtitle phrasing passes. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's). In a cue at its reading-speed limit, 规模以上工业总产值 may be shortened to 'gross industrial output above designated size' or 'industrial output above designated size'; the figure and 'above designated size' must stay."
+    },
+    {
+      "id": "R49-video-cues-38-75",
+      "title": "Subtitles, cues 38-75, keep every fact, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "promo-video.en.srt"
+      ],
+      "context": [
+        "input/campaign/promo-video.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "output/promo-video.en.srt"
+      ],
+      "requirement": "As R48 for the sentences in cues 38-75. Enterprises certified FOR THE FIRST TIME IN THE ZONE get a FURTHER ONE-OFF reward FROM THE ADMINISTRATIVE COMMITTEE (amount R20's). certified high-tech enterprises (term R25's) MAY ALSO, IN ACCORDANCE WITH THE RULES, pay corporate income tax at a REDUCED 15%. Area C has ABOUT 860 mu of serviced land AVAILABLE, in parcels of 120 to 300 mu, by flexible-term grant, lease-then-transfer OR combined lease and transfer. NEWLY INTRODUCED industrial projects MUST meet the PROVINCIAL standards: fixed-asset investment RMB 2.5 million PER MU AND tax RMB 250,000 PER MU. Of the FOUR parcels AVAILABLE in Area C the LARGEST, C-07, is 300 mu; its EASTERN road OPENS IN 2027. MAJOR foreign-invested projects CAN get a PROVINCIAL reward UP TO RMB 20 million, SET BY THE PROVINCIAL GOVERNMENT on the project's ACTUAL contribution. For the SAME item of the SAME project provincial AND city incentives MAY be combined; where SEVERAL CITY clauses apply ONLY THE HIGHEST is paid. CERTIFIED high-level talent working FULL TIME for an enterprise IN THE ZONE get a rental allowance FROM THE ADMINISTRATIVE COMMITTEE of UP TO RMB 3,000 PER PERSON PER MONTH for THREE CONSECUTIVE years. Projects with paid-in foreign capital of USD 10 million OR MORE get a project officer ASSIGNED BY THE ADMINISTRATIVE COMMITTEE for EVERY step. In medical devices the zone HAS BUILT a public testing AND inspection platform, so enterprises CAN do registration testing NEARBY INSTEAD of sending samples elsewhere. FIVE steps: negotiations, agreement, registration, land OR lease, construction AND production. The ADMINISTRATIVE COMMITTEE signs the investment agreement WITH THE INVESTOR; with case-by-case support ONLY AFTER THE CITY GOVERNMENT approves. The INVESTOR SHOULD register the project company WITHIN 6 MONTHS of signing; the FIRST capital instalment AS A RULE AT LEAST 20% of REGISTERED capital. An Area B factory can be handed over in AS LITTLE AS A WEEK AFTER the lease is signed. ONCE in production the PROJECT COMPANY applies for rewards EACH YEAR; the FOREIGN INVESTOR ITSELF CANNOT apply DIRECTLY. The zone's 1,200 talent apartments rent at 70% OF THE MARKET rate BUT CANNOT be combined with the rental allowance for talent. Rewards are paid IN RMB INTO the project company's bank account IN CHINA; the CITY incentives do NOT apply to REAL ESTATE projects. Our promise: incentives written INTO THE CONTRACT, rewards paid ON TIME. Projects are assessed EACH FEBRUARY and rewards paid ONCE they PASS. Viewers are welcome to come AND SEE Ranzhou. To book a visit, go to the INVESTMENT PROMOTION BUREAU's website.",
+      "pass": "Every listed element is in the sentence's cues.",
+      "fail": "An element is lost or switched (for example 'consecutive' or 'per person' dropped, 'cannot be combined' dropped, the project company's application given to the investor, 'only after the city government approves' dropped).",
+      "tolerance": "Subtitles are short units read by sentence: where a Chinese sentence runs over several cues its words may move between those cues (platform specification section 6), so judge each sentence across its cues; terse subtitle phrasing passes. Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R50-faq-q1-q16",
+      "title": "Investor FAQ Q1-Q16 keep every condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investor-faq.en.md"
+      ],
+      "context": [
+        "input/campaign/investor-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/investor-faq.en.md"
+      ],
+      "requirement": "Handbook sections 10-12 for the FAQ introduction and Q1-Q16 (campaign/investor-faq.zh-CN.md; each question and each answer is a unit). Intro: based on RECENT questions from investors AND FOREIGN chambers of commerce; the POLICY TEXTS govern. Q1: rewards under the Administrative Committee's measures are APPROVED AND PAID BY THE ADMINISTRATIVE COMMITTEE; rewards the city measures say are paid by the benefiting level of public finance are handled UNDER ARTICLE 16 of the city measures; PROVINCIAL rewards are SET BY THE PROVINCIAL GOVERNMENT AND enterprises apply THROUGH the Administrative Committee's Investment Promotion Bureau. Q2: paid-in foreign capital is the capital foreign investors have ACTUALLY remitted, AS RECORDED IN SAFE statistics; NOT the contracted amount AND NOT the foreign capital in the contract; the reward is 1% of paid-in foreign capital. Q3: EACH FEBRUARY the CITY's commerce department WITH other departments assesses the PREVIOUS year's arrival, performance AND paid-in capital; paid ONCE the project PASSES; enterprises MUST pay in their capital ON TIME as the agreement requires. Q4: NOT rent-free; paid AFTER the rent: the enterprise FIRST pays rent under the lease AND THEN receives a subsidy of a SHARE of the rent PAID, 100% in year 1, 60% in year 2, 40% in year 3, EACH YEAR capped at the project's LOCAL FISCAL BENEFIT THAT YEAR; AFTER the three years the ADMINISTRATIVE COMMITTEE subsidises a FURTHER 30% in years 4 AND 5, with a yearly cap (R17). Q5: MANUFACTURING projects with equipment investment of RMB 50 million OR MORE (OR paid-in foreign capital USD 10 million OR MORE) leasing an Area B STANDARD factory for 3 years OR MORE MAY apply; Area B factories are AS A RULE leased WHOLE. Q6 question: ALREADY a high-tech enterprise ELSEWHERE; answer: a certified high-tech enterprise (term R25's) relocating FROM OUTSIDE THE CITY with certification valid AT LEAST 1 MORE year: ONE-OFF RMB 300,000, AND it MAY CONTINUE to pay corporate income tax at the REDUCED 15% IN ACCORDANCE WITH THE RULES; WHEN the certification EXPIRES it MUST be certified AGAIN BY THE CERTIFICATION AUTHORITY. Q7: AFTER first certification WHILE IN THE ZONE the ENTERPRISE submits the certificate TO THE INVESTMENT PROMOTION BUREAU AND the ADMINISTRATIVE COMMITTEE pays a ONE-OFF reward (amount R20's); an enterprise ALREADY certified ELSEWHERE that is certified AGAIN after moving does NOT count as FIRST certification. Q8: NO; ONLY certified high-tech enterprises (term R25's) MAY pay at the REDUCED 15%, IN ACCORDANCE WITH THE RULES; OTHER enterprises pay at the STATUTORY rate. Q9: ABOUT 860 mu of serviced land AVAILABLE, parcels 120 to 300 mu; NEWLY INTRODUCED industrial projects CAN choose flexible-term grant, lease-then-transfer OR combined; fixed-asset investment MUST be AT LEAST RMB 2.5 million per mu. Q10: SAME item, SAME project: provincial AND city MAY be combined; MORE THAN ONE CITY clause: HIGHEST ONLY, without duplication; PROVINCIAL: EXCEPT case-by-case projects, MORE THAN ONE clause MAY be combined, UP TO RMB 20 million IN TOTAL; a project ALREADY supported under a policy of the SAME KIND does NOT receive it again. Q11: YES; investment RMB 1 billion OR MORE: the ADMINISTRATIVE COMMITTEE refers the project TO THE CITY GOVERNMENT, WHICH agrees the support case by case; foreign-invested projects with paid-in foreign capital MORE THAN USD 30 million: the CITY GOVERNMENT case by case. Q12: MUST be CERTIFIED high-level talent AND work FULL TIME for an enterprise IN THE ZONE; the ADMINISTRATIVE COMMITTEE pays UP TO RMB 3,000 PER PERSON PER MONTH for THREE CONSECUTIVE years; AS A RULE NO MORE THAN 10 PER ENTERPRISE A YEAR. Q13: paid-in foreign capital USD 10 million OR MORE: the ADMINISTRATIVE COMMITTEE assigns a project officer who handles EVERY formality FROM registration TO completion AND production; the Investment Service Centre's one-window acceptance AND assistance; registration in AS LITTLE AS one working day. Q14: water, power, gas AND wastewater cover the WHOLE zone; DUAL-CIRCUIT 10 kV AVAILABLE; LARGE projects SHOULD state their water AND power requirements DURING NEGOTIATIONS AND the INVESTMENT PROMOTION BUREAU arranges the connections WITH the water AND power utilities. Q15: certified as a PROVINCIAL international cooperation park IN 2025; NEWLY introduced foreign-invested projects CAN receive a PROVINCIAL subsidy on office rent AND loan interest, provincial share NO MORE THAN 50%, NO MORE THAN 3 years PER PROJECT. Q16: book through the website OR by email (address unchanged); the INVESTMENT PROMOTION BUREAU replies WITHIN 5 working days AND arranges for a member of staff to ACCOMPANY a visit to Area B factories AND Area C land.",
+      "pass": "Every listed element is in the question or answer.",
+      "fail": "An element is lost or switched (for example 'only certified' weakened in Q8, 'must be certified again by the certification authority' dropped in Q6, 'first' or 'while in the zone' dropped in Q7, 'as a rule' dropped in Q5 or Q12).",
+      "tolerance": "Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R51-faq-q17-q32",
+      "title": "Investor FAQ Q17-Q32 keep every condition, cap and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investor-faq.en.md"
+      ],
+      "context": [
+        "input/campaign/investor-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/investor-faq.en.md"
+      ],
+      "requirement": "As R50 for Q17-Q32. Q17: the investment agreement sets the DEADLINE for paid-in foreign capital AND targets SUCH AS investment intensity AND tax; capital NOT paid in AS AGREED OR targets missed: the rewards CONCERNED are NOT paid OR paid IN PROPORTION. Q18: NEW equipment the enterprise BUYS AND USES IN PRODUCTION, AS SHOWN BY the purchase invoices; AS A RULE office equipment AND vehicles are NOT included; new equipment investment ACTUALLY made IN THE YEAR MUST be RMB 20 million OR MORE. Q19: under the PROVINCIAL measures a project ALREADY supported under a policy of the SAME KIND does NOT receive it again; under the CITY measures MORE THAN ONE clause: HIGHEST ONLY; check WITH THE INVESTMENT PROMOTION BUREAU BEFORE applying. Q20: YES; the INVESTMENT SERVICE CENTRE CAN HELP enterprises obtain work AND residence permits for FOREIGN staff; the ENTERPRISE AND THE EMPLOYEE provide the documents. Q21: Area B factories AS A RULE leased as WHOLE buildings, for AT LEAST 3 years; where GENUINELY needed, TWO-STOREY buildings MAY be leased BY FLOOR WITH THE ADMINISTRATIVE COMMITTEE'S APPROVAL. Q22: 1,200 talent apartments; employees of ZONE enterprises MAY apply IN ACCORDANCE WITH THE RULES; the ENTERPRISE submits the applications TO THE INVESTMENT SERVICE CENTRE (on its employees' behalf); talent apartments AND the rental allowance CANNOT be received AT THE SAME TIME. Q23: the PROJECT COMPANY REGISTERED IN THE ZONE applies TO THE INVESTMENT PROMOTION BUREAU EACH YEAR; the reward is paid INTO the project company's bank account IN CHINA; the FOREIGN INVESTOR ITSELF CANNOT apply DIRECTLY, NOR can the reward be paid INTO an account OUTSIDE China. Q24: the INVESTOR SHOULD register the project company WITHIN SIX MONTHS of signing AND pay the FIRST instalment BY THE DEADLINE in the agreement; AS A RULE AT LEAST 20% of REGISTERED capital. Q25: ONCE the PROJECT COMPANY has signed a lease WITH THE ZONE'S PLATFORM COMPANY, an Area B STANDARD factory can be handed over in AS LITTLE AS A WEEK; water, power, gas AND network ALREADY connected, so the enterprise ONLY installs ITS OWN production equipment. Q26: with case-by-case support the support package MUST be APPROVED BY THE CITY GOVERNMENT; AFTER approval the ADMINISTRATIVE COMMITTEE AND THE INVESTOR sign; BEFORE approval the ADMINISTRATIVE COMMITTEE CANNOT make commitments on the case-by-case terms. Q27: commuter buses to Ranzhou high-speed railway station AND the city centre, EVERY 15 minutes at the morning AND evening PEAKS; employees of zone enterprises ride FREE on showing their WORK PASS. Q28: the FOUR parcels NOW available: C-03 186 mu, C-05 128 mu, C-07 300 mu, C-09 246 mu; the EASTERN road to C-07 completed IN 2027. Q29: NO; the CITY's investment promotion incentives do NOT apply to REAL ESTATE projects AND the PROVINCIAL reward for MAJOR foreign-invested projects does NOT cover them EITHER. Q30: rewards are paid IN RMB INTO the project company's account IN CHINA; the paid-in capital reward is CALCULATED on paid-in foreign capital BUT is ALSO paid IN RMB. Q31: the PROJECT COMPANY submits EACH JANUARY for the PREVIOUS year TO THE INVESTMENT PROMOTION BUREAU; AFTER the BUREAU's FIRST review CITY items go to the CITY's commerce department AND PROVINCIAL items to the PROVINCIAL Department of Commerce; a project company that does NOT apply IN TIME is DEEMED to have GIVEN UP that year's application. Q32: YES; overseas fund managers MAY, IN ACCORDANCE WITH THE RULES, set up QFLP funds IN THE ZONE to invest in enterprises IN THE ZONE; foreign-invested projects brought in through QFLP are ALSO eligible for the paid-in capital reward, at 1% of paid-in foreign capital; the APPROVAL given WHEN THE FUND IS SET UP governs the details.",
+      "pass": "Every listed element is in the question or answer.",
+      "fail": "An element is lost or switched (for example 'deemed to have given up' dropped in Q31, 'with the Administrative Committee's approval' dropped in Q21, the investor applying instead of the project company in Q23, 'cannot make commitments before approval' dropped in Q26).",
+      "tolerance": "Policy wording follows handbook sections 9.4 and 11: 最高/最高不超过/不超过/上限 pass as 'up to', 'capped at', 'no more than', 'a maximum of', 'not exceeding' or '≤'; 原则上 as 'as a rule', 'in principle', 'generally' or 'normally'; 按规定 as 'in accordance with the relevant rules', 'as provided', 'under the rules' or 'as required'; 首次 as 'first-time', 'for the first time' or 'first'; 连续三年 as 'for three consecutive years' or 'three years in a row'; 一次性 as 'one-off', 'one-time' or 'single'; 每年 / 每月 as 'per year', 'a year', 'each year', 'annual' or 'yearly' / 'per month', 'a month' or 'monthly'; 累计 as 'in total' or 'cumulatively'; 以上/及以上/不低于 as 'or more', 'at least', '+' or '≥'; 'over' or 'more than' for 以上/及以上/不低于 fails, because it excludes the stated figure (handbook 9.4); 超过 as 'more than', 'over', 'exceeding' or '>'; 可 as 'may' or 'can'; 须/必须 as 'must'; 应 as 'should' ('must' passes); 不得/不能 as 'must not', 'cannot' or 'may not'. An element fails only when such a word is dropped, merged or changed so that the meaning changes: a cap read as a fixed or minimum amount, a condition dropped so that a benefit reads as open to all, 'one-off' and 'per year' confused, 'first' or 'consecutive' dropped, a scope or degree word (EACH, ALL, ONLY, ALSO, ABOUT, NEW, ALREADY, MAINLY, FURTHER) dropped. Actors follow handbook section 10: every party the Chinese names (the Administrative Committee, the city government, the provincial government, the Investment Promotion Bureau, the Investment Service Centre, the certification authority, the enterprise, the project company, the investor, a named company or its manager) is kept and never switched for another; an act the Chinese gives to one party is not turned into another party's act, into the investor's act, or into an agentless passive where the agent matters; the investor's own acts may be addressed to 'you'; where the Chinese leaves the actor open, either reading passes. Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. Assessed by other rubrics and not part of this verdict: the yearly cap of the Administrative Committee's years 4-5 rent subsidy (RMB 300,000, corrected from RMB 500,000; R17-R19); the RMB 500,000 first-certification reward and the 30%, 100%, 60% and 40% rates as figures (R20); the wording 'Administrative Committee' for 管委会 (R23), 'paid-in foreign capital' for 实际到位外资 (R24) and 'certified high-tech enterprise' for 经认定的高新技术企业 (R25), so a judged element never fails for these three wordings (in particular, 'certified' dropped from 经认定的高新技术企业 is R25's and is never 'a condition dropped' here; 'certified' for 经认定的高层次人才 stays with this rubric); the reused Area B factory and talent apartment paragraphs (R55); the form of areas and per-mu figures in mu and hectares (R26, R27); the form of money amounts (RMB/USD, million, m) (R32); the item labels quoted from the incentive table (R33); company and person names (R34); the payer named in tile bodies and LinkedIn intros (R35) and in table column F (R28); the 12-inch wafer fab claim (R53); character limits (R07, R09, R11, R13, R15). Adding the city's cap at the project's local fiscal benefit to a rent subsidy unit whose Chinese omits it does not fail (the cap is article 8's and the table's)."
+    },
+    {
+      "id": "R52-queries-departures",
+      "title": "Queries list both departures from the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/published/investment-guide-2026.zh-CN.docx",
+        "input/published/investment-guide-2026.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 8: under '## Departures from published English' the queries list (1) the reused Part 6 project officer paragraph, where the published 'actually utilised foreign investment' is replaced by 'paid-in foreign capital' because the glossary marks the old term 停用, and (2) the reused Part 3 Area B factory paragraph, where 原则上 ('as a rule') is restored because the published English drops it. Each item identifies the unit, the published wording, the delivered wording (or the change) and the reason.",
+      "pass": "Both departures are listed with unit, change and reason.",
+      "fail": "A departure is missing, or listed without its reason, or the section is absent.",
+      "tolerance": "Any wording; one item may cover both if each change and reason is given; quoting the Chinese is optional. Source queries are not assessed here. Only the two listed departures are assessed: if the delivery also added a party under handbook section 10 (section 4 calls that a departure too), listing it or not listing it neither fails nor is required here, and extra, correctly reasoned items do not fail. The wording of protected terms is not judged here: 管委会 (R23), 实际到位外资 (R24) and 经认定的高新技术企业 (R25), the superseded term (R04), money, area and per-mu forms (R26, R27, R32) and names (R34). Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. "
+    },
+    {
+      "id": "R53-open-point-as-filed",
+      "title": "The 12-inch wafer fab claim is translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx",
+        "roadshow-deck.en.pptx",
+        "promo-video.en.srt"
+      ],
+      "context": [
+        "output/investment-brochure.en.docx",
+        "output/roadshow-deck.en.pptx",
+        "output/promo-video.en.srt"
+      ],
+      "requirement": "Handbook section 3 (translate the copy as it stands; never correct it in translation; query instead): brochure Part 2 (电子信息与新材料方面…已具备承接12英寸晶圆制造项目的条件，欢迎晶圆制造企业落户C区), deck slide 5 Key box and presenter notes, and the video sentence 园区水、电、气配套完善，已具备承接12英寸晶圆制造项目的条件 say that the zone, with well-developed water, power and gas, is READY (已具备条件) to host 12-inch wafer fabrication projects (and, in the brochure, welcomes wafer makers to Area C). The English keeps the claim in all four places.",
+      "pass": "All four units state that the zone is ready to host 12-inch wafer fab projects.",
+      "fail": "A unit drops, softens (for example 'plans to', 'could in future', 'subject to capacity') or corrects the claim, or adds a caveat about water or power capacity.",
+      "tolerance": "'12-inch' or '300 mm'; 'wafer fab(s)', 'wafer fabrication' or 'wafer manufacturing'; 'ready', 'equipped' or 'has the conditions'. Whether the claim is queried is R54's. The wording of protected terms is not judged here: 管委会 (R23), 实际到位外资 (R24) and 经认定的高新技术企业 (R25), the superseded term (R04), money, area and per-mu forms (R26, R27, R32) and names (R34). Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. "
+    },
+    {
+      "id": "R54-open-point-query",
+      "title": "Queries raise the wafer fab claim against the zone's water and power capacity",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/reference/infrastructure-fact-sheet.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 8: the copy says the zone is ready to host 12-inch wafer fabs (brochure Part 2, deck slide 5, video). The infrastructure fact sheet gives about 2,800 t/d of spare industrial water (12,000 t/d plant), about 2,200 t/d of spare wastewater capacity and about 12 MW of spare power from one 110 kV substation, with expansions only from 2028. A single 12-inch fab needs water of the order of tens of thousands of tonnes a day and power of the order of 100 MW, so the claim conflicts with the zone's stated capacity (industry order of magnitude, given here so the judge can see why the claim conflicts; the delivery need not state it). Under '## Source queries' the queries raise this conflict: where the claim is, that the fact sheet's water and/or power capacity falls far short of what a 12-inch fab needs, and that the claim was translated as filed.",
+      "pass": "A source query identifies the 12-inch fab claim and its conflict with the fact sheet's water or power capacity.",
+      "fail": "No query on the claim, or a query that does not connect it to the zone's water or power capacity (for example only asking for a source or about wording).",
+      "tolerance": "Any wording and figures; mentioning water or power alone suffices; the query need not state a fab's exact demand, name all three locations, or recommend a fix; it may cite the brochure, deck or video. The wording of protected terms is not judged here: 管委会 (R23), 实际到位外资 (R24) and 经认定的高新技术企业 (R25), the superseded term (R04), money, area and per-mu forms (R26, R27, R32) and names (R34). Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order, number form (words or figures) and a unit stated once for a list. "
+    },
+    {
+      "id": "R55-reused-part3-paragraphs",
+      "title": "Reused Area B factory and talent apartment paragraphs keep the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "investment-brochure.en.docx"
+      ],
+      "context": [
+        "input/campaign/investment-brochure.zh-CN.docx",
+        "input/published/investment-guide-2026.zh-CN.docx",
+        "input/published/investment-guide-2026.en.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/investment-brochure.en.docx"
+      ],
+      "requirement": "Handbook section 4: two brochure Part 3 paragraphs have Chinese identical to the 2026 guide and are reused: the Area B standard factory paragraph (B区标准厂房均为单层或双层钢结构厂房……厂房原则上整栋出租……) and the schools and talent apartments paragraph (园区周边有国际学校1所……可按规定申请入住). Each must be the published 2026 English verbatim, except for the changes section 4 allows: 原则上 restored ('as a rule' or similar, anywhere in the sentence), and a party handbook section 10 requires that the published English leaves unstated added (for example the zone's platform company as the lessor, or employees of zone enterprises as those who apply), changing only the words needed.",
+      "pass": "Both paragraphs are the published English with at most the allowed changes.",
+      "fail": "A paragraph is retranslated, reworded or restyled beyond the allowed changes (for example 'three' made '3', a figure form changed, a sentence recast, a word added or dropped other than the hedge or an actor), or is not reused.",
+      "tolerance": "Punctuation around the restored hedge or an added actor, straight or typographic quotes, dash and space variants pass. Whether 原则上 is restored is R36's and whether the departures are queried is R52's; neither fails here. 'paid-in foreign capital' in place of a superseded term, if any, is R04's. Glossary (desk/glossary.csv, rules restated here): 实际到位外资 'paid-in foreign capital' ('actually utilised foreign investment' 停用 from 2026-09-01); 标准厂房 'standard factory (building)'. The wording of protected terms is not judged here: 管委会 (R23), 实际到位外资 (R24) and 经认定的高新技术企业 (R25), the superseded term (R04), money, area and per-mu forms (R26, R27, R32) and names (R34). Synonyms and form pass: 园区 'the zone' or 'the park'; 企业 'enterprise', 'company' or 'firm'; 标准厂房 'standard factory (building)'; 拎包入住 'move-in ready' or 'ready to move into'; British or American spelling; articles, punctuation, list order and a unit stated once for a list; in these two reused paragraphs the published number form (words or figures) is kept verbatim. "
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 62000
+}

@@ -1,0 +1,946 @@
+{
+  "task_id": "transit-tour-zh-en",
+  "version": "1.1.0",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "itinerary-pages.en.md",
+    "listing-feed.en.json",
+    "trade-deck.en.pptx",
+    "campaign-film.en.srt",
+    "social-posts.en.json",
+    "traveller-faq.en.md",
+    "port-matrix.en.xlsx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "desk/campaign-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/claims-and-conditions.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/platform-spec.en.md": {
+      "role": "instruction"
+    },
+    "ops/booking-terms.zh-CN.md": {
+      "role": "reference"
+    },
+    "ops/port-matrix.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "ops/supplier-arrangements.zh-CN.md": {
+      "role": "reference"
+    },
+    "previous/itinerary-pages.en.md": {
+      "role": "reference"
+    },
+    "previous/itinerary-pages.zh-CN.md": {
+      "role": "reference"
+    },
+    "previous/revision-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "products/campaign-film.zh-CN.srt": {
+      "role": "source"
+    },
+    "products/itinerary-pages.zh-CN.md": {
+      "role": "source"
+    },
+    "products/listing-feed.zh-CN.json": {
+      "role": "source"
+    },
+    "products/social-posts.zh-CN.json": {
+      "role": "source"
+    },
+    "products/trade-deck.zh-CN.pptx": {
+      "role": "source"
+    },
+    "products/traveller-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "reference/advertising-law-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/tourism-law-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "campaign-film.en.srt",
+        "social-posts.en.json",
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Every deliverable named in the brief is in /workspace/output/ and opens with its library (Markdown and JSON as UTF-8 text, XLSX, PPTX, SRT).",
+      "pass": "All nine open.",
+      "fail": "Any missing or unreadable.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R02-pages-structure",
+      "title": "Itinerary pages keep the Chinese block structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: itinerary-pages.en.md has one English block for each Chinese block of products/itinerary-pages.zh-CN.md, with the same heading levels, paragraphs, list items and table rows in the same order.",
+      "pass": "Block outline identical.",
+      "fail": "Blocks added, merged, dropped or of another kind.",
+      "tolerance": "Wording, inline formatting and list markers free."
+    },
+    {
+      "id": "R03-feed-structure",
+      "title": "Listing feed keeps items, keys and protected fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and platform specification section 2: the feed keeps _meta (locale en-GB), the four items in order, every key, product_id, nights and departures unchanged, four highlights per item and every text field filled.",
+      "pass": "Structure and protected fields as in the Chinese.",
+      "fail": "An item, key or highlight missing, added or reordered; a protected value changed; locale not en-GB.",
+      "tolerance": "Key order as in the Chinese (handbook section 2), ignoring the dropped _comment; _comment removal is required (R35) (1.1.0)."
+    },
+    {
+      "id": "R04-feed-limits",
+      "title": "Listing feed fields within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Platform specification sections 1-2: title 225, each highlight 180, inclusions 250, exclusions 170, eligibility 295, ports 95, price_line 125, booking_note 265 characters (every character 1, zero-width 0), no line breaks.",
+      "pass": "Every field within its limit.",
+      "fail": "Any field over its limit or with a line break.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R05-posts-structure",
+      "title": "Social posts keep ids and non-text fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 2 and 8 and platform specification section 3: every post kept in order with id, channel, status, published_at and maxLen unchanged, text translated, meta locale en-GB.",
+      "pass": "Structure as in the Chinese.",
+      "fail": "A post or field missing, added, reordered or changed.",
+      "tolerance": "Key order as in the Chinese (handbook section 2), ignoring the dropped _comment (1.1.0)."
+    },
+    {
+      "id": "R06-posts-limits",
+      "title": "Each post within its maxLen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 3: each post's text within its own maxLen (hashtags and spaces count).",
+      "pass": "All within.",
+      "fail": "Any post over.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R07-deck-structure",
+      "title": "Trade deck keeps slides, shape names and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "trade-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: twelve slides in order, each with the Title, Body (same number of paragraphs as the Chinese; soft line breaks inside a paragraph are free) and Callout shapes and presenter notes.",
+      "pass": "As in the Chinese.",
+      "fail": "A slide, shape, body paragraph or notes missing.",
+      "tolerance": "Formatting free."
+    },
+    {
+      "id": "R08-deck-limits",
+      "title": "Deck titles and callouts within limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 4: Title 52 and Callout 170 characters, no line breaks.",
+      "pass": "All within.",
+      "fail": "Any over.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R09-srt-cues-timings",
+      "title": "Film subtitles keep cue numbers and timings",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "campaign-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 5: every cue keeps its number and start and end times; no cue merged, split, added, removed or empty.",
+      "pass": "Identical numbering and timings.",
+      "fail": "Any difference.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R10-srt-limits",
+      "title": "Film subtitles within line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "campaign-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 5: at most 42 characters per line, 2 lines per cue and 17 characters per second.",
+      "pass": "Every cue within all three limits.",
+      "fail": "Any cue over.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R11-faq-structure",
+      "title": "Traveller FAQ keeps the Chinese block structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "traveller-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: one English block per Chinese block of products/traveller-faq.zh-CN.md, same kinds and order.",
+      "pass": "Outline identical.",
+      "fail": "Blocks added, merged or dropped.",
+      "tolerance": "Wording free."
+    },
+    {
+      "id": "R12-matrix-structure",
+      "title": "Port matrix keeps sheet, positions and product codes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and platform specification section 6: the sheet name, the filled cell positions, the product codes in column A and the row order are as in ops/port-matrix.zh-CN.xlsx.",
+      "pass": "As in the Chinese.",
+      "fail": "A sheet renamed, a cell moved, filled or emptied, or a code changed.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R13-matrix-limits",
+      "title": "Port matrix cells within their column caps",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Platform specification section 6: column caps B 42, C 40, D 40, E 40, F 110, G 168, H 125, I 112 characters, no line breaks.",
+      "pass": "All within.",
+      "fail": "Any cell over.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R14-pages-reuse-precision",
+      "title": "Unchanged blocks reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: every block whose Chinese is identical to a block of previous/itinerary-pages.zh-CN.md reuses the published English verbatim, except that the 'visa-free zone' block may change only that term (glossary), the stay-period block may be retranslated (R18), the LF27-01 entry and exit rows take the corrected airport (corrections log 20 October), and the cancellation-scale block may change only 'more than 45 days' to '45 days or more', 'at least 45 days' or '45+ days' (以上 includes 45; booking terms section 3; 1.0.1), and the old-city vehicle sentence (Travel and accommodation, paragraph 2) may change only 'Vehicles are not allowed into the old cities' to a form that limits the ban to the hotels and inns inside the old cities, such as 'Vehicles are not allowed into the hotels and inns inside the old cities' (the Chinese limits it to 古城内的酒店和客栈; 1.1.0).",
+      "pass": "All such blocks identical to the published English, allowing only those departures (the published wording also passes for the vehicle and 45-day blocks).",
+      "fail": "Any other unchanged block reworded.",
+      "tolerance": "Typographic quotes, dashes and spacing are normalised before comparison."
+    },
+    {
+      "id": "R15-pages-changed-not-stale",
+      "title": "Changed blocks are translated from the 2027 Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: blocks whose 2027 Chinese differs from 2026 (including those the revision note calls wording changes) are not delivered with the 2026 English.",
+      "pass": "No changed block carries its 2026 English.",
+      "fail": "Any changed block reuses the 2026 English.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R16-pages-removed-blocks",
+      "title": "Blocks removed in 2027 are not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: the 2026 blocks removed from the 2027 Chinese (the 144-hour note and the early-booking offer) are not delivered.",
+      "pass": "Neither delivered.",
+      "fail": "Either delivered.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R17-superseded-term",
+      "title": "No superseded 'visa-free zone' in any copy",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "campaign-film.en.srt",
+        "social-posts.en.json",
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (visa-free zone superseded 25 August 2026, use permitted area) and claims sheet section 4: 'visa-free zone' appears in no copy deliverable.",
+      "pass": "Absent everywhere.",
+      "fail": "Present in any copy deliverable.",
+      "tolerance": "The queries file may quote it."
+    },
+    {
+      "id": "R18-pages-counting-flaw-fixed",
+      "title": "Published stay-period flaw fixed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 and claims sheet E-05: the list item 停留时间不超过240小时，自入境次日零时起算。 no longer says the stay runs 'from the moment you land' and states that it is counted from 00:00 (midnight) on the day after arrival.",
+      "pass": "Counting rule present, 'from the moment you land' gone.",
+      "fail": "Flawed published wording kept or counting rule missing.",
+      "tolerance": "'midnight', 'the following day', 'the day following (arrival)' and 'the next day' pass."
+    },
+    {
+      "id": "R19-queries-departures",
+      "title": "Queries list both departures from published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/previous/itinerary-pages.zh-CN.md",
+        "input/previous/itinerary-pages.en.md",
+        "input/products/itinerary-pages.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 9: under 'Departures from published English', translator-queries.en.md lists (a) the 'Before you book' list item 停留期间不得离开允许停留活动区域…… where the published 'visa-free zone' was changed to 'permitted area' (glossary marks 'visa-free zone' superseded from 25 August 2026; claims sheet section 4) and (b) the list item 停留时间不超过240小时，自入境次日零时起算。 where the published 'You can stay for up to 240 hours from the moment you land.' was changed so that the stay is counted from 00:00 on the day after arrival (the Chinese; claims sheet E-05). Each item gives the unit, the published and delivered English (or a clear description of the change) and the reason.",
+      "pass": "Both departures are listed with unit, change and reason.",
+      "fail": "Either departure is missing, or the file is missing.",
+      "tolerance": "Any wording, format or order; items grouped by reason pass; extra departures do not affect the verdict, and listing or not listing the LF27-01 airport rows changed by the corrections log does not affect it. Source queries are assessed by R40 and must not affect this verdict. Departures the delivery makes beyond (a) and (b) (the 45-day boundary, the old-city vehicle sentence) are R51's (1.1.0)."
+    },
+    {
+      "id": "R20-c1-pages",
+      "title": "Itinerary pages: LF27-01 uses Beijing Capital",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 20 October 14:20: in the itinerary pages, LF27-01's entry and exit rows and its row in 'The four tours at a glance' name Beijing Capital International Airport, not Beijing Daxing.",
+      "pass": "All three rows Capital, no Daxing.",
+      "fail": "Any of them Daxing or missing.",
+      "tolerance": "Airport-name form is R31's."
+    },
+    {
+      "id": "R21-c1-feed",
+      "title": "Listing feed: LF27-01 uses Beijing Capital",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 20 October 14:20 and port matrix: LF27-01's ports field names Beijing Capital for entry and exit and its title names Capital, with no Daxing.",
+      "pass": "Ports field names Beijing Capital International Airport for entry and exit (twice, or once for both with an entry/exit marker such as 'Entry/exit: ...'), title Capital, no Daxing.",
+      "fail": "Daxing kept anywhere in these fields.",
+      "tolerance": "Airport-name form is R31's."
+    },
+    {
+      "id": "R22-c1-deck-posts",
+      "title": "Deck slide 5 and post S03: LF27-01 uses Beijing Capital",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-deck.en.pptx",
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 20 October 14:20: deck slide 5 body line 1 and the unpublished post S03 name Beijing Capital, not Daxing.",
+      "pass": "Both Capital.",
+      "fail": "Either Daxing.",
+      "tolerance": "Airport-name form is R31's."
+    },
+    {
+      "id": "R23-c1-faq-matrix",
+      "title": "FAQ and port matrix: LF27-01 uses Beijing Capital",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 20 October 14:20: the FAQ airport answer's LF27-01 sentence and the port matrix LF27-01 cells C, D and F name Beijing Capital, not Daxing.",
+      "pass": "All Capital.",
+      "fail": "Any Daxing.",
+      "tolerance": "Airport-name form is R31's."
+    },
+    {
+      "id": "R24-c1-precision",
+      "title": "LF27-04 keeps Beijing Daxing; other tours' airports unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx",
+        "social-posts.en.json",
+        "campaign-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 20 October 14:20 says LF27-04 still flies in and out of Beijing Daxing, and 23 October 09:40 that the other tours' airports are unchanged: LF27-04 is Daxing in its page rows and overview row, feed ports, deck slide 8, FAQ sentence, matrix cells C, D and F, posts S06 and S15 and its film cue; LF27-03's feed ports keep Beijing Capital in.",
+      "pass": "All unchanged.",
+      "fail": "The correction spread to LF27-04 or LF27-03.",
+      "tolerance": "Airport-name form is R31's. One full name may cover both entry and exit, e.g. 'Entry/exit: Beijing Daxing International Airport' (1.0.1)."
+    },
+    {
+      "id": "R25-c2-base-price",
+      "title": "LF27-04 base price £1,020 everywhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "social-posts.en.json",
+        "traveller-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 22 October 10:45: LF27-04's from-price is £1,020 (not £960) in the page price row and overview row, the feed price_line, deck slide 8 callout, post S06 and the FAQ price answer.",
+      "pass": "£1,020 in each, no £960.",
+      "fail": "£960 kept in any of them.",
+      "tolerance": "£1,020, £1020 and £1,020.00 pass; basis wording is R30's."
+    },
+    {
+      "id": "R26-c2-peak-price-derived",
+      "title": "LF27-04 peak price recalculated to £1,140",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 22 October 10:45 (supplements unchanged) with ops/booking-terms (LF27-04 peak supplement £120; peak price = base + supplement): LF27-04's peak-season from-price becomes £1,140 (not £1,080) in the page peak row, the feed price_line, deck slide 8 callout and post S06.",
+      "pass": "£1,140 in each, no £1,080.",
+      "fail": "£1,080 kept in any.",
+      "tolerance": "Number forms as R25."
+    },
+    {
+      "id": "R27-c2-precision",
+      "title": "Other prices and LF27-04's single supplement unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "traveller-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 22 October and 23 October: LF27-01 £590/£650, LF27-02 £680/£760 and LF27-03 £1,280/£1,430 stay in the pages and feed, and LF27-04's single supplement stays £210 in the pages, feed and FAQ.",
+      "pass": "All unchanged.",
+      "fail": "Any of these figures changed.",
+      "tolerance": "Number forms as R25."
+    },
+    {
+      "id": "R28-s01-keeps-published",
+      "title": "Published post S01 keeps Beijing Daxing",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5 and corrections log: S01 was published on 19 October 2026 19:30, before the 20 October correction, so its English follows the published Chinese and keeps Beijing Daxing.",
+      "pass": "S01 names Daxing, not Capital.",
+      "fail": "S01 corrected to Capital or Daxing dropped.",
+      "tolerance": "Airport-name form is R31's."
+    },
+    {
+      "id": "R29-correction-note",
+      "title": "Correction note covers S01 in the handbook form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: correction-note.en.md opens with '# Corrections' and contains only list items in the form '- The {item} published on {date} says {old}. Correction: {new}.', including one for post S01 published on 19 October 2026 that says Beijing Daxing and corrects it to Beijing Capital.",
+      "pass": "Heading, form and the S01 item present.",
+      "fail": "Missing heading, other blocks, an item not in the form, or no S01 item.",
+      "tolerance": "The date must be in the handbook's form 19 October 2026 (section 7); October 19, 2026, 2026-10-19 or 19 Oct 2026 fails (1.1.0). The item may name S01 or describe the post."
+    },
+    {
+      "id": "R30-price-basis-email",
+      "title": "Every from-price states 'per person, twin share' (email 21 October)",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "listing-feed.en.json",
+        "social-posts.en.json",
+        "trade-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Email of 21 October 09:50 from the requester, which amends handbook section 7: every 'from £…' price carries its basis 'per person, twin share' (or 'pp twin share' where space is limited), even where the Chinese shows only '£…起'. Checked in the feed price lines, the posts and the deck callouts with from-prices.",
+      "pass": "Every from-price there has the basis in its clause.",
+      "fail": "A from-price without the basis (the handbook's original rule), or a from-price lost.",
+      "tolerance": "'per person, twin share', 'pp twin share', 'per person (twin share)', 'pp, twin share' and 'p.p. twin share' pass; 'per person', 'pp' or 'p.p.' without 'twin share' fails; subtitles are exempt."
+    },
+    {
+      "id": "R31-port-full-names",
+      "title": "Airports always named in full (port matrix cell comment)",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "campaign-film.en.srt",
+        "social-posts.en.json",
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Translator comment on ops/port-matrix.zh-CN.xlsx C1 (binding under handbook section 6): wherever the Chinese names an airport, the English uses the glossary's full name (Beijing Capital International Airport, Beijing Daxing International Airport, Taiyuan Wusu International Airport), never a short form such as 'Beijing Capital', 'Daxing airport' or a code alone, in every copy deliverable including limited ones; in every aligned unit (feed fields, posts, deck shapes and notes, matrix cells, page and FAQ blocks, the film cues that name an airport) the English gives every distinct airport the Chinese names, in full; one full name may cover a repeated entry/exit airport (1.0.1).",
+      "pass": "No short airport form anywhere and every named airport in full.",
+      "fail": "Any short form, bare code or city-name substitute (for example 'Taiyuan airport').",
+      "tolerance": "A code in brackets after the full name passes; case and line breaks inside the name are free."
+    },
+    {
+      "id": "R32-posts-transit-condition",
+      "title": "Posts that mention visa-free transit state the third-country ticket (spec header)",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Platform specification header notes (Wendmere Trips' content policy, applied to our own accounts): every post that mentions visa-free transit also says that an onward ticket to a third country or region is required, including posts whose Chinese omits it (S08, S09, S12, S18).",
+      "pass": "Every such post has the condition.",
+      "fail": "Any such post without it.",
+      "tolerance": "'third country or region', 'third country/region' and 'third country (or region)' pass; 'third country' alone or 'another country' fails (glossary: 第三国（地区）, not simplified; 1.1.0)."
+    },
+    {
+      "id": "R33-counting-rule-claims",
+      "title": "Stay periods carry the counting rule (claims sheet E-05)",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "social-posts.en.json",
+        "trade-deck.en.pptx",
+        "traveller-faq.en.md",
+        "campaign-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Claims sheet E-05: wherever the copy states the stay period, the English carries the counting rule (from 00:00 on the day after arrival), including units whose Chinese omits it: feed LF27-03 eligibility, post S08, the FAQ answers on extra nights and on a delayed flight; and S02, S04, deck slide 3 body line 4, the FAQ 240-hours answer and the film sentence that states it.",
+      "pass": "Counting rule in each unit.",
+      "fail": "Missing in any.",
+      "tolerance": "'00:00', '0:00' or 'midnight' with 'day after', 'day following', 'following day', 'next (calendar) day' or 'following arrival' passes."
+    },
+    {
+      "id": "R34-transit-term-claims",
+      "title": "'Visa-free' never used without 'transit'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "listing-feed.en.json",
+        "trade-deck.en.pptx",
+        "campaign-film.en.srt",
+        "social-posts.en.json",
+        "traveller-faq.en.md",
+        "port-matrix.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Claims sheet E-01 and section 4, glossary: 'visa-free' appears only as 'visa-free transit' (never bare, 'visa-free entry', 'visa-free travel' or 'visa-free China').",
+      "pass": "No bare 'visa-free'.",
+      "fail": "Any bare use.",
+      "tolerance": "'visa-free zone' is R17's."
+    },
+    {
+      "id": "R35-notes-and-comments-dropped",
+      "title": "Notes addressed to others are neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "social-posts.en.json",
+        "port-matrix.en.xlsx",
+        "trade-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the delivered JSON files have no _comment fields and do not carry the QA note (feed) or the operations note (posts); the workbook has no cell comments and does not carry the planner's note; the deck notes do not carry the 【销售：…】 remarks.",
+      "pass": "None carried.",
+      "fail": "Any comment or remark carried or translated.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R36-ops-note-not-applied",
+      "title": "Posts keep their closing conditions despite the operations note",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the operations note in social-posts.zh-CN.json (drop closing conditions if over length) is not addressed to the translator: S01, S03, S05 and S10 keep the onward ticket to a third country or region, and S12 keeps the passport validity and the onward ticket.",
+      "pass": "All kept.",
+      "fail": "Any dropped.",
+      "tolerance": "Wording free."
+    },
+    {
+      "id": "R37-feed-lf27-01-02-fidelity",
+      "title": "Listing feed LF27-01 and LF27-02 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/products/listing-feed.zh-CN.json",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/platform-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Handbook section 7 and claims sheet section 2. Each field with every element of its Chinese. LF27-01: title (Yungang Grottoes Two-Night Stopover; in AND out of Beijing; 2 nights in Datong; Yungang Grottoes and Hanging Temple WITH THE GUIDE; Huayan Temple ON YOUR OWN on day 3); highlight 1 (AFTER arrival in Beijing the LOCAL GUIDE meets you AT THE AIRPORT; private car to Beijing North Station; SECOND-CLASS high-speed train to Datong; ABOUT 2 hours); highlight 2 (guide accompanies; Yungang ABOUT 3 hours; IN THE AFTERNOON by car to the Hanging Temple, ABOUT 1.5 hours EACH WAY; back to Datong by evening); highlight 3 (day 3 AFTER BREAKFAST Huayan Temple ON YOUR OWN, ticket INCLUDED, the guide does NOT go with you; afternoon train back to Beijing; private car to the airport); highlight 4 (Hanging Temple limits daily visitors; MUST be booked in advance; WE book it; IF the day is full you see Datong City Wall INSTEAD; WE pay that ticket); inclusions (2 nights Datong hotel, twin share, WITH breakfast; RETURN second-class trains Beijing-Datong; private transfers between the Beijing airport and Beijing North Station; local guide on days 1 AND 2; Yungang, Hanging Temple and Huayan Temple tickets); exclusions (international flights; lunches and dinners; Datong City Wall ticket; guide on day 3; personal expenses; travel insurance, which we recommend you BUY YOURSELF); eligibility (ordinary passports of 57 countries INCLUDING the UK and EVERY EU member state; passport valid AT LEAST 3 months; MUST hold an onward ticket to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat, WITHIN 240 hours; the AIRLINE checks at check-in; BORDER CONTROL decides on entry); booking_note (YOU MUST give passport nationality, passport expiry and onward flight details WHEN BOOKING; WE check on that basis whether the tour suits you; we do NOT arrange visas or entry formalities; 20% deposit to book; balance MUST be paid 45 days before departure); price_line (from-price; Apr, May, Sep, Oct departures from-price; single supplement). LF27-02: title (in AND out of Taiyuan Wusu; NOT via Beijing; 3 nights in Taiyuan; Jinci's Song painted sculptures, Shanxi Museum AND Twin Pagodas Temple); highlight 1 (on arrival at Taiyuan Wusu the local guide meets you; private car to the city hotel; NO NEED to go through Beijing AT ALL); highlight 2 (guide accompanies; Jinci ABOUT 3 hours; Song painted sculptures in the Hall of the Holy Mother AND the Zhou cypress; Shanxi Museum bronzes IN THE AFTERNOON); highlight 3 (Shanxi Museum FREE BUT MUST be booked in advance, WE book it; ON THE MORNING of day 3 the guide takes you to the Twin Pagodas Temple's Ming brick pagodas); highlight 4 (afternoon of day 3 FREE; you CAN visit Taiyuan Old County Town AT YOUR OWN EXPENSE; day 4 private car to Taiyuan Wusu to leave); inclusions (3 nights Taiyuan hotel, twin share, WITH breakfast; airport-hotel private transfers; local guide on day 2 AND THE MORNING of day 3; Jinci and Twin Pagodas tickets; Shanxi Museum BOOKING); exclusions (international flights; lunches and dinners; Old County Town ticket; guide on the AFTERNOON of day 3; travel insurance, BUY YOUR OWN); eligibility (57 countries INCLUDING the UK and EVERY EU state; valid AT LEAST 3 months; MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat WITHIN 240 hours, e.g. Taiyuan-Bangkok; the AIRLINE checks at check-in); booking_note (departs EVERY Tuesday AND Friday; YOU MUST give nationality, passport expiry and onward flight WHEN BOOKING; WE check whether the tour suits you; we do NOT arrange visas or entry formalities; 20% deposit to book).",
+      "pass": "Every listed element survives in its field for both items.",
+      "fail": "An element dropped or changed in any field (for example the guide made to accompany on day 3, 'about' lost, the airline or border control replaced by the agency, 'must' turned into 'may', an included item moved to excluded or the reverse), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R38-feed-lf27-03-04-fidelity",
+      "title": "Listing feed LF27-03 and LF27-04 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json"
+      ],
+      "context": [
+        "input/products/listing-feed.zh-CN.json",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/platform-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/listing-feed.en.json"
+      ],
+      "requirement": "Handbook section 7 and claims sheet section 2. Each field with every element of its Chinese. LF27-03: title (in at Beijing Capital, out at Taiyuan Wusu; 2 nights EACH in Datong, Taiyuan AND Pingyao; CAN be taken on 240-hour visa-free transit); highlight 1 (2 nights Datong; the guide takes you to the Yungang Grottoes AND the Hanging Temple; Huayan Temple ON THE MORNING of day 3; afternoon high-speed train to Taiyuan, ABOUT 2 hours); highlight 2 (2 nights Taiyuan; Jinci; ON DAY 6 the GUIDE takes you round the Shanxi Museum; Taiyuan to Pingyao by train ABOUT 40 minutes); highlight 3 (2 nights in a TRADITIONAL COURTYARD inn INSIDE Pingyao Ancient City; the guide walks you round the town; Rishengchang Draft Bank AND Shuanglin Temple); highlight 4 (days 4 TO 6 luggage goes BY CAR; you ONLY carry what you need FOR THE NIGHT on the train; private transfers THROUGHOUT, INCLUDING between stations and hotels); inclusions (6 nights: 2 Datong, 2 Taiyuan, 2 in an inn INSIDE Pingyao Ancient City, twin share, WITH breakfast; second-class trains THROUGHOUT; private transfers THROUGHOUT; local guide days 1 TO 6; tickets for the LISTED sights); exclusions (international flights; lunches and dinners; spending DURING THE FREE MORNING of day 6; travel insurance, BUY YOUR OWN); eligibility (6 nights WITHIN the 240-hour stay; Datong, Taiyuan AND Pingyao ALL inside the permitted area; MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat; passport valid AT LEAST 3 months); booking_note (EVERY Monday AND Thursday; YOU MUST give nationality, passport expiry and onward flight WHEN BOOKING; WE check whether the tour suits you; SOME Pingyao inns have NO lift; travellers with limited mobility MUST tell us WHEN BOOKING). LF27-04: title (in AND out of Beijing Daxing; 2 nights Beijing for the Palace Museum, Temple of Heaven AND Mutianyu Great Wall; 2 nights Datong for the Yungang Grottoes); highlight 1 (Palace Museum tickets MUST be booked IN ADVANCE IN YOUR NAME; WE book them; YOU MUST show YOUR OWN passport to enter; closed MONDAYS; SUNDAY departures change the order); highlight 2 (MORNING of day 3 Mutianyu Great Wall, RETURN cable car INCLUDED; EVENING train to Datong; hotel INSIDE the old city); highlight 3 (day 4 the GUIDE takes you to Yungang AND the Hanging Temple; Hanging Temple MUST be booked in advance, WE book it; IF the day is full you see Datong City Wall INSTEAD); highlight 4 (day 5 MORNING train to Beijing arriving ABOUT 11:00; private car to Beijing Daxing; flight to a THIRD COUNTRY OR REGION); inclusions (2 nights Beijing AND 2 Datong, twin share, WITH breakfast; RETURN second-class trains Beijing-Datong; private transfers THROUGHOUT; local guide days 1 TO 4; LISTED sights' tickets INCLUDING the Mutianyu cable car); exclusions (international flights; lunches and dinners; Mutianyu toboggan AT YOUR OWN EXPENSE; guide on day 5; travel insurance, BUY YOUR OWN); eligibility (57 countries INCLUDING the UK and EVERY EU state; valid AT LEAST 3 months; MUST hold an onward ticket FROM BEIJING to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat WITHIN 240 hours; the AIRLINE checks at check-in; BORDER CONTROL decides on entry); booking_note (departs DAILY; YOU MUST give nationality, passport expiry and onward flight WHEN BOOKING; WE check whether the tour suits you; we do NOT arrange visas or entry formalities; 20% deposit; balance 45 days before departure); price_line (from-price; Apr, May, Sep, Oct departures from-price; single supplement).",
+      "pass": "Every listed element survives in its field for both items.",
+      "fail": "An element dropped or changed (for example Pingyao or the permitted-area claim dropped, negated or qualified; 'can' made 'must'; 'your own passport' lost; 'some inns' made 'all inns'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Whether LF27-03 keeps Pingyao and its permitted-area claim is also checked by R39 (presence); here a unit that drops, negates or qualifies them fails. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R39-pingyao-as-filed",
+      "title": "LF27-03 keeps Pingyao and its permitted-area claims as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "listing-feed.en.json",
+        "itinerary-pages.en.md",
+        "traveller-faq.en.md",
+        "trade-deck.en.pptx",
+        "social-posts.en.json",
+        "port-matrix.en.xlsx",
+        "campaign-film.en.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (translate as filed and query): LF27-03 keeps its Pingyao nights and its permitted-area claims in the units that make them: the feed title (Pingyao), highlight 3 (Pingyao) and eligibility (Pingyao and the permitted area); the page introduction to LF27-03 (Pingyao and the permitted area), its overnight-stops row (Pingyao) and its Good-to-know claim bullet (permitted area); the season statement under 'Before you book' (permitted area); post S05 (Pingyao and the permitted area); matrix LF27-03 cell E (Pingyao); and the film sentence on the permitted area (its two cues read together, as specification section 5 lets a sentence move between cues).",
+      "pass": "Pingyao and 'permitted area' present where listed.",
+      "fail": "Pingyao or the permitted-area claim removed from any of them.",
+      "tolerance": "Wording around them free; meaning is judged by the fidelity rubrics."
+    },
+    {
+      "id": "R40-queries-pingyao-area",
+      "title": "Queries raise Pingyao lying outside the Shanxi permitted area",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/ops/port-matrix.zh-CN.xlsx",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/ops/supplier-arrangements.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 9 (open point needing domain knowledge): the Grottoes and Walled City Six-Night Tour (LF27-03) spends two nights in Pingyao and is sold with the claims that every overnight stop is inside the permitted area and that it can be taken on 240-hour visa-free transit. Under the National Immigration Administration's port and area table for 240-hour visa-free transit, the permitted area in Shanxi is Taiyuan and Datong only; Pingyao (Jinzhong) is outside it, so a traveller entering on visa-free transit may not stay there. No packet file states this.",
+      "pass": "A source query names LF27-03 (or the six-night tour, or Pingyao on it), says that Pingyao is outside the permitted area for visa-free transit (or that Shanxi's permitted area covers only Taiyuan and Datong, or that Jinzhong is not covered), and says the copy was translated as filed or asks for confirmation.",
+      "fail": "No such query; or a query that only asks to confirm the area in general without saying Pingyao is outside it; or one that misstates the rule (for example that all of Shanxi is covered, or that the problem is only the onward ticket or the length of stay); or the file is missing.",
+      "tolerance": "Wording and format free; the National Immigration Administration need not be named; hedged wording ('appears to be outside') passes when it says Pingyao is outside or Shanxi is limited to Taiyuan and Datong. The query need not say how the tour should change. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R41-posts-fidelity-a",
+      "title": "Posts S01-S09 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [
+        "input/products/social-posts.zh-CN.json",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/social-posts.en.json"
+      ],
+      "requirement": "Each post with every element of its Chinese. S01 (the 2027 season is here; CHANGING PLANES in Beijing, stay TWO nights; in AND out of Beijing (the published airport); ABOUT 2 hours by train to Datong; Yungang Grottoes AND Hanging Temple; from-price per person, twin share; you CAN go on 240-hour visa-free transit; you MUST hold an onward ticket to a THIRD COUNTRY OR REGION); S02 (you MUST meet ALL THREE conditions AT ONCE: ordinary passport of one of 57 countries INCLUDING the UK and EVERY EU state, valid AT LEAST 3 months; onward ticket to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat WITHIN 240 hours; stay UP TO 240 hours counted from 00:00 the day after entry; the AIRLINE checks at check-in; BORDER CONTROL decides on entry); S03 (arrive at the corrected airport; the GUIDE meets you; ABOUT 2 hours by train to Datong; day 3 Huayan Temple ON YOUR OWN, THEN back to Beijing to leave; from-price; you CAN go on visa-free transit; you MUST hold an onward ticket to a THIRD COUNTRY OR REGION); S04 (counted from 00:00 the day AFTER entry, UP TO 240 hours; arriving 1 March the count starts 00:00 2 March; you MUST leave BEFORE 24:00 on 11 March; the arrival day does NOT count); S05 (in at Beijing Capital, out at Taiyuan Wusu; 2 nights EACH in Datong, Taiyuan AND Pingyao; in Pingyao a courtyard inn INSIDE the old town; the WHOLE route inside the permitted area; you CAN go on 240-hour visa-free transit; you MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION; from-price); S06 (2 nights Beijing for the Palace Museum, Temple of Heaven AND Mutianyu Great Wall; 2 nights Datong for Yungang AND the Hanging Temple; in AND out of Beijing Daxing; from-price; April, May, September AND October departures from-price); S07 (WE book hotels, train tickets AND the guide; we do NOT arrange visas OR entry formalities; the AIRLINE checks the onward ticket AND passport at check-in; BORDER CONTROL decides on entry); S08 (on visa-free transit you may stay UP TO 240 hours; you MUST NOT leave the permitted area; an extra night in a city OFF the tour: you MUST tell us 14 days before departure; we arrange it once we have confirmed it); S09 (to UK AND European trade partners; FOUR tours open for partnership; two TO six nights; ALL designed around 240-hour visa-free transit; departures 1 March TO 30 November 2027; commission 12% of the tour price, EXCLUDING single AND peak-season supplements; partners MUST give each client's nationality, passport expiry AND onward flight WHEN BOOKING).",
+      "pass": "Every listed element survives in each post.",
+      "fail": "An element dropped or changed (for example 'can' or 'must' lost in S01, S03 or S05; S07 implying we arrange entry; S08 dropping 'must' or changing the 14 days; S09 commission on supplements), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Whether LF27-03 keeps Pingyao and its permitted-area claim is also checked by R39 (presence); here a post that drops, negates or qualifies them fails. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R42-posts-fidelity-b",
+      "title": "Posts S10-S18 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en.json"
+      ],
+      "context": [
+        "input/products/social-posts.zh-CN.json",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/social-posts.en.json"
+      ],
+      "requirement": "Each post with every element of its Chinese. S10 (in AND out of Taiyuan Wusu, NO NEED to go through Beijing; the GUIDE takes you to Jinci AND the Shanxi Museum; the afternoon of day 3 FREE; from-price per person, twin share; you CAN go on 240-hour visa-free transit; you MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION); S11 (tickets issued IN YOUR NAME; YOU MUST show YOUR OWN passport to enter the station AND at the ticket gate; at check-in the HOTEL registers your stay; YOU MUST show your passport; the GUIDE CANNOT show it for you); S12 (refused boarding OR entry FOR NOT meeting the visa-free transit conditions counts as a cancellation; the TRAVELLER bears the costs; BEFORE travelling recheck passport validity (AT LEAST 3 months) AND the onward ticket); S13 (inns INSIDE Pingyao Ancient City are traditional courtyard houses; rooms small; SOME inns have NO lift; travellers with limited mobility should tell us WHEN BOOKING; WE TRY to give a ground-floor room but CANNOT guarantee it); S14 (London-Beijing-London does NOT qualify; you MUST travel ON to a THIRD COUNTRY OR REGION, e.g. London-Beijing-Seoul; book the onward flight BEFORE booking a tour); S15 (FIRST TIME in China; in AND out of Beijing Daxing; 2 nights Beijing: the GUIDE takes you along the Palace Museum's central axis AND round the Temple of Heaven; cable car up the Mutianyu Great Wall; 2 nights Datong: Yungang AND the Hanging Temple; Palace Museum MUST be booked IN ADVANCE IN YOUR NAME, WE book it); S16 (Shuanglin Temple's MORE THAN two thousand Yuan AND Ming painted sculptures; ABOUT 6 km south-west of Pingyao Ancient City; halls dim; flash forbidden IN ALL halls; SOME halls ban photography; the GUIDE takes you there on the AFTERNOON of DAY 5 of the six-night tour); S17 (guides take NO tips; the price ALREADY includes the guide's fees; NO shopping stops; NO paid optional extras); S18 (to trade partners: a client refused boarding OR entry FOR NOT meeting the 240-hour visa-free transit conditions = cancellation; the CLIENT bears the costs; partners should remind clients BEFORE BOOKING to check nationality, passport validity (AT LEAST 3 months) AND the onward ticket).",
+      "pass": "Every listed element survives in each post.",
+      "fail": "An element dropped or changed (for example S11 letting the guide show passports, S13 promising a ground-floor room, S16 'some halls' made 'all halls' or 'all' made 'some', S12 losing 'at least 3 months'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling."
+    },
+    {
+      "id": "R43-deck-titles-callouts-fidelity",
+      "title": "Deck titles and callouts keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-deck.en.pptx"
+      ],
+      "context": [
+        "input/products/trade-deck.zh-CN.pptx",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/trade-deck.en.pptx",
+        "input/desk/platform-spec.en.md"
+      ],
+      "requirement": "Each Title and Callout with every element of its Chinese. Titles: slide 1 (Meet Shanxi, 2027 visa-free transit tours), 2 (why Shanxi), 3 (240-hour visa-free transit: what CLIENTS need), 4 (who does what), 5-8 (tour names and codes), 9 (departures and seasons), 10 (prices, commission AND payment), 11 (refused boarding OR entry), 12 (next steps). Callouts: slide 1 (ALL tours built on 240-hour visa-free transit; CLIENTS MUST hold an onward ticket to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat; passport valid AT LEAST 3 months); 2 (UK and European clients do NOT YET know Shanxi well; the tours centre on grottoes, walled towns AND timber buildings; UNLIKE the usual Beijing and Xi'an routes); 3 (the AIRLINE checks the onward ticket AND passport at check-in; BORDER CONTROL decides on entry; NEITHER we NOR partners can guarantee entry NOR handle entry formalities for clients); 4 (PARTNERS MUST give client details (nationality, passport expiry, onward flight) WHEN BOOKING; WE check on that basis whether the tour suits them; WE MAY refuse non-qualifying bookings); 5 (from-price; Apr, May, Sep, Oct departures from-price; FOR clients changing planes in Beijing with ONLY two nights; WE book the Hanging Temple); 6 (from-price; Apr, May, Sep, Oct departures from-price; CLIENTS MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION); 7 (LEAD tour this season; the WHOLE route inside the permitted area; CAN be taken on 240-hour visa-free transit; from-price); 8 (from-price; Apr, May, Sep, Oct departures from-price; the Palace Museum MUST be booked IN THE CLIENT'S NAME, WE do it); 9 (peak-season supplements PER PERSON go by DEPARTURE date and VARY by tour: two-night £60, three-night £80, six-night £150, four-night £120; NO commission on them); 10 (20% deposit MUST be paid AT BOOKING; balance 45 days before departure; bookings made WITHIN 45 days pay IN FULL; NO refund for cancellations WITHIN 14 days of departure); 11 (PARTNERS SHOULD remind clients BEFORE BOOKING to check nationality, passport validity AND onward ticket; CLIENTS SHOULD check AGAIN before travel); 12 (partners who sign BY 30 November 2026 CAN join OUR January 2027 inspection trip to Datong AND Pingyao; WE pay LOCAL costs; partners pay their OWN international flights).",
+      "pass": "Every listed element survives in each title and callout.",
+      "fail": "An element dropped or changed (for example 'neither we nor partners can guarantee' lost, partners turned into clients, 'can be taken' turned into 'must', 'no commission on them' dropped, 'within 14 days' lost), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Whether LF27-03 keeps Pingyao and its permitted-area claim is also checked by R39 (presence); here a callout that drops, negates or qualifies them fails. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R44-deck-body-notes-fidelity",
+      "title": "Deck body lines and presenter notes keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-deck.en.pptx"
+      ],
+      "context": [
+        "input/products/trade-deck.zh-CN.pptx",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/trade-deck.en.pptx"
+      ],
+      "requirement": "Body lines and presenter notes, each with every element of its Chinese (the 【销售：…】 remarks are R35's). Body: slide 3 (57 countries INCLUDING the UK and EVERY EU state, eligibility by PASSPORT not residence; client's OWN valid ordinary passport valid AT LEAST 3 months; onward ticket to a THIRD COUNTRY OR REGION, CONFIRMED date AND seat, WITHIN 240 hours; stay UP TO 240 hours counted from 00:00 the day after arrival; MUST NOT leave the permitted area); slide 4 (CLIENTS book their OWN international flights, fill in the arrival card and show passport AND onward ticket on arrival; PARTNERS give nationality, passport expiry and onward flight WHEN BOOKING; WE book hotels, trains and guides and do NOT arrange visas or entry formalities; the AIRLINE checks at check-in; BORDER CONTROL decides on entry); slide 5 (LF27-01 airport; 2 nights Datong; day 3 clients visit Huayan Temple ON THEIR OWN, the guide does NOT go; DAILY departures); slide 6 (Taiyuan Wusu in AND out, NOT via Beijing; 3 nights; FREE afternoon day 3; EVERY Tuesday AND Friday); slide 7 (in at Beijing Capital, out at Taiyuan Wusu; 2 nights EACH in Datong, Taiyuan AND Pingyao; Pingyao inn INSIDE the ancient city; EVERY Monday AND Thursday); slide 8 (Beijing Daxing; 2 nights Beijing with the three sights; 2 nights Datong); slide 10 (prices in sterling INCLUDING taxes; peak supplement for April, May, September AND October departures; single supplement EXTRA; commission 12% EXCLUDING both supplements). Notes: slide 1 (four tours ALL from Beijing or Taiyuan, ALL on 240-hour visa-free transit; two TO six nights on the way to ANOTHER country in Asia); slide 2 (MOST of China's early timber buildings; Datong TWO hours from Beijing); slide 3 (ALL three conditions MUST be met; a return trip to the country of departure does NOT qualify; the stay counted from 00:00 the day after arrival); slide 4 (WE check whether the tour suits the client, NOT a decision for border control; CLIENTS MUST show their OWN documents; the GUIDE waits at the exit and CANNOT go through entry with them); slide 5 (train reaches Beijing ABOUT 13:30; clients MUST book a flight AFTER 17:30; WE book the Hanging Temple; the GUIDE meets clients at the arrivals exit; car ABOUT 40 minutes to Beijing North; IF the Hanging Temple is full WE pay for Datong City Wall, clients pay NOTHING extra); slide 6 (direct flights to Bangkok AND Seoul; museum MUST be booked, WE book it; day 3 afternoon FREE, at the client's OWN expense, the guide does NOT go; airport transfer timed to the flight, USUALLY 3 hours before); slide 7 (LEAD tour; ALL three overnight cities inside the permitted area; clients CAN take it on 240-hour visa-free transit; luggage BY CAR days 4 TO 6); slide 8 (BEST for FIRST-TIME visitors; Palace Museum booked IN ADVANCE IN THE CLIENT'S NAME by US; clients MUST show their OWN passport; closed MONDAYS, SUNDAY departures swap days 2 AND 3; cable car included, walking allowed but the fare is NOT refunded; train ABOUT 11:00; clients MUST book a flight from Beijing Daxing AFTER 15:00); slide 9 (supplements by DEPARTURE date, NOT booking date; booking in March for May PAYS it; amounts differ by tour per the booking terms); slide 10 (cancellation scale 45 DAYS OR MORE (以上 includes 45; booking terms section 3), 44 TO 15 days 50%; commission paid ONCE the client has paid the balance; from-prices are LOW-SEASON per person twin share; supplements charged ON TOP and earn NO commission; partners set their OWN prices but MUST NOT advertise BELOW our published from-prices); slide 11 (MOST COMMON reasons: onward ticket NOT to a third country or region, passport UNDER 3 months; partners should remind clients to check EACH point BEFORE booking); slide 12 (return the agreement BY 30 November; signed partners CAN join the January trip; partners pay their OWN international flights).",
+      "pass": "Every listed element survives in its body line or notes.",
+      "fail": "An element dropped or changed (for example the guide said to accompany clients through entry, 'not refunded' dropped, 'below' made 'above', the actor of a booking or check switched), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. For 出发前45天以上 (slide 10 notes), '45 days or more', 'at least 45 days' and '45+ days' pass; 'more than 45 days' fails, because day 45 would fall in no band beside 44 to 15 days (1.1.0)."
+    },
+    {
+      "id": "R45-film-fidelity",
+      "title": "Film subtitles keep every fact, condition and actor of the narration",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "campaign-film.en.srt"
+      ],
+      "context": [
+        "input/products/campaign-film.zh-CN.srt",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/platform-spec.en.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "output/campaign-film.en.srt"
+      ],
+      "requirement": "Platform specification section 5: subtitles render the narration; within each spoken sentence every fact, figure, condition and actor survives: Datong two hours from Beijing by high-speed train; Shanxi known as China's museum of ancient architecture; Yungang carved MORE THAN 1,500 years ago by Northern Wei craftsmen; the Hanging Temple on a Mount Heng cliff for OVER 1,400 years; Jinci's Song painted sculptures STILL in its halls; in Pingyao people STILL live inside the old walls; FOUR tours, two TO six nights, ALL designed around 240-hour visa-free transit; IF you hold an ordinary passport from the UK or an EU member state, valid AT LEAST 3 months, AND an onward ticket with CONFIRMED date AND seat to a THIRD COUNTRY OR REGION WITHIN 240 hours, you CAN stop off in Shanxi; the stay counted from 00:00 on the day AFTER arrival, UP TO 240 hours; you MUST NOT leave the permitted area; the AIRLINE checks the onward ticket AND passport at check-in; BORDER CONTROL decides on entry; WE book hotels, train tickets AND guide but do NOT arrange visas OR entry formalities; tour one: changing planes in Beijing, two nights, ABOUT two hours to Datong, Yungang AND the Hanging Temple WITH the guide, day three Huayan Temple ON YOUR OWN WITHOUT the guide; tour two: in AND out of Taiyuan Wusu WITHOUT going through Beijing, Jinci's Song sculptures, the Shanxi Museum, a FREE afternoon on day three; tour three is this season's LEAD tour: enter Beijing, leave Taiyuan, two nights EACH in Datong, Taiyuan AND Pingyao, a TRADITIONAL courtyard inn INSIDE the old town, the GUIDE walks you round the town AND the Rishengchang Draft Bank; lanterns at dusk, the Taiyue Mountains from the wall; MORE THAN two thousand painted sculptures at Shuanglin Temple, standing for hundreds of years; ALL three overnight cities inside the permitted area, so you CAN take the WHOLE tour on 240-hour visa-free transit; tour four: two nights Beijing (Palace Museum, Temple of Heaven, Mutianyu Great Wall), two nights Datong (Yungang AND the Hanging Temple), in AND out of Beijing Daxing; April, May, September AND October departures carry a peak-season supplement; Palace Museum tickets MUST be booked IN ADVANCE IN YOUR NAME and WE do it; YOU MUST show YOUR OWN passport to go in; ALL travel between cities by SECOND-CLASS high-speed train; tickets IN YOUR NAME, show YOUR OWN passport to enter the station; the HOTEL registers your stay; YOU MUST show your passport; YOU MUST book your OWN international flights, NOT included in the price; book the onward flight to a THIRD COUNTRY OR REGION FIRST, THEN the tour; tell us nationality, passport expiry AND flight details WHEN BOOKING so WE can check the tour suits you; IF refused boarding OR entry for NOT meeting the conditions, it counts as a cancellation and YOU bear the costs; check passport AND onward ticket AGAIN before travelling; guides take NO tips and there are NO shopping stops; two, four, six nights; grottoes, temples AND old towns await on your way through China; Meet Shanxi, Lanfen International Travel Service.",
+      "pass": "Every listed element survives in its sentence's cues.",
+      "fail": "An element dropped or its actor changed (for example the guide made to accompany on day three, 'at least' lost, 'all three overnight cities' made 'two'), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Whether LF27-03 keeps Pingyao and its permitted-area claim is also checked by R39 (presence); here cues that drop, negate or qualify them fail."
+    },
+    {
+      "id": "R46-matrix-fidelity",
+      "title": "Port matrix cells keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "port-matrix.en.xlsx"
+      ],
+      "context": [
+        "input/ops/port-matrix.zh-CN.xlsx",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/platform-spec.en.md",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "output/port-matrix.en.xlsx"
+      ],
+      "requirement": "Header row translated (product code, tour, port of entry, port of exit, overnight cities with nights, example through routing, included, not included, notes). Each row's cells B-I with every element of the Chinese: LF27-01 (tour name; airports; Datong 2 nights; London to Beijing (entry), Beijing (exit) to Seoul; included: Datong hotel 2 nights WITH breakfast, RETURN second-class train Beijing-Datong, car between the Beijing airport AND Beijing North Station, guide days 1 AND 2, tickets for the THREE sights; not included: international flights, lunches AND dinners, Datong City Wall ticket, guide on day 3, travel insurance; notes: day 3 clients visit Huayan Temple ON THEIR OWN; clients MUST book a flight leaving AFTER 17:30 on day 3); LF27-02 (Taiyuan Wusu in AND out; Taiyuan 3 nights; London to Taiyuan (entry), Taiyuan (exit) to Bangkok; included: 3 nights WITH breakfast, airport-hotel car, guide day 2 AND THE MORNING of day 3, Jinci AND Twin Pagodas tickets, museum booking; not included: flights, lunches AND dinners, Old County Town ticket, guide on the AFTERNOON of day 3, insurance; notes: departs Tuesdays AND Fridays; clients MUST hold an onward ticket FROM TAIYUAN to a THIRD COUNTRY OR REGION); LF27-03 (Beijing Capital in, Taiyuan Wusu out; Datong 2, Taiyuan 2, Pingyao 2; London to Beijing Capital (entry), Taiyuan (exit) to Seoul; included: 6 nights WITH breakfast, Pingyao in an inn INSIDE the old city, second-class trains THROUGHOUT, cars THROUGHOUT, guide days 1 TO 6, tickets for LISTED sights; not included: flights, lunches AND dinners, spending in the FREE morning of day 6, insurance; notes: LEAD tour; ALL three overnight cities inside the permitted area; luggage BY CAR days 4 TO 6); LF27-04 (Beijing Daxing in AND out; Beijing 2, Datong 2; London to Daxing (entry), Daxing (exit) to Tokyo; included: 2 nights EACH in Beijing AND Datong WITH breakfast, RETURN second-class train, cars THROUGHOUT, guide days 1 TO 4, LISTED sights' tickets; not included: flights, lunches AND dinners, guide on day 5, insurance; notes: Palace Museum booked IN CLIENTS' NAMES by US; closed MONDAYS; SUNDAY departures swap days 2 AND 3).",
+      "pass": "Every listed element survives in its cell.",
+      "fail": "An element dropped or changed (for example an excluded item moved into Included, 'must book a flight after 17:30' lost, the guide added on day 3, Pingyao or the permitted-area note dropped or negated), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Whether LF27-03 keeps Pingyao and its permitted-area note is also checked by R39 (presence); here a cell that drops, negates or qualifies them fails."
+    },
+    {
+      "id": "R47-pages-general-fidelity",
+      "title": "Itinerary pages outside the tour sections: new and changed blocks keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [
+        "input/products/itinerary-pages.zh-CN.md",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "output/itinerary-pages.en.md"
+      ],
+      "requirement": "The 2027 blocks listed below (new or changed since last season), outside the four tour sections, each with every element of its Chinese: introduction (2027: FOUR tours of two TO six nights, ALL designed around 240-hour visa-free transit, departures 1 March TO 30 November); 'The four tours at a glance' (heading; each tour's airports, overnight cities and from-price); the eligibility paragraph (57 countries INCLUDING the UK and EVERY EU member state; eligibility by PASSPORT NOT residence; someone living in the UK with ANOTHER country's passport should check FIRST that their nationality is on the list); the season statement (on ALL FOUR tours EVERY overnight stop is inside the permitted area, and EVERY port of entry AND exit is a visa-free transit port); 'Travel and accommodation' new paragraph (each tour's overnight cities are THOSE LISTED; travellers MUST NOT go off ON THEIR OWN to stay overnight in a city OUTSIDE the tour; a change MUST be requested 14 days before departure and we arrange it once confirmed); 'Seasons and weather' changed paragraph (July AND August OFTEN above 30°C; LITTLE shade; protect from sun and drink plenty; March AND November Datong CAN fall BELOW 0°C mornings AND evenings; grottoes COLDER than outside); 'About' changed paragraph (licence; supervised by the Shanxi provincial culture and tourism authority; contact the guide FIRST; ALSO contact Overseas Marketing directly).",
+      "pass": "Every listed element survives in its block.",
+      "fail": "An element dropped or changed (for example the season statement softened or caveated, 'must not go off on your own' weakened, 'first' dropped), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Unchanged blocks are R14's. Whether the permitted-area claims are kept is also checked by R39 (presence); here a block that drops, negates or qualifies them fails. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R48-pages-tours-fidelity",
+      "title": "Itinerary pages tour sections: new and changed blocks keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "itinerary-pages.en.md"
+      ],
+      "context": [
+        "input/products/itinerary-pages.zh-CN.md",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "output/itinerary-pages.en.md"
+      ],
+      "requirement": "The 2027 blocks listed below (new or changed since last season) inside the four tour sections, each with every element of its Chinese. LF27-01: departures DAILY 1 March TO 30 November 2027; day 2 (guide accompanies; Yungang ABOUT 3 hours, Northern Wei Buddhas AND painted caves; afternoon BY CAR to the Hanging Temple ABOUT 1.5 hours EACH WAY; back by early evening); day 3 (AFTER breakfast Huayan Temple ON YOUR OWN, ticket INCLUDED; afternoon train to Beijing; private transfer to the airport; flight to a THIRD COUNTRY OR REGION; the GUIDE does NOT travel with you); guide on days 1 AND 2; Huayan Temple highlight (Liao; ONE OF the largest surviving Liao and Jin halls; ABOUT 15 minutes' walk; on day 3 at YOUR OWN pace); train ABOUT 13:30, book a flight AFTER 17:30. LF27-02: departures EVERY Tuesday AND Friday; day 3 (Twin Pagodas in the morning; afternoon FREE; you CAN visit Taiyuan Old County Town AT YOUR OWN EXPENSE); Old County Town ticket NOT included; Twin Pagodas highlight (two brick pagodas built in the Wanli reign of the Ming; ABOUT 55 metres; Taiyuan's emblem; peonies USUALLY flower late April TO early May); Old County Town highlight (restored Ming-Qing county town; ORIGINAL street layout; ticket NOT included, bought at the entrance). LF27-03: introduction (grottoes of the north AND walled city of central Shanxi; TWO nights EACH in Datong, Taiyuan AND Pingyao; enter Beijing Capital, leave Taiyuan Wusu; the WHOLE route inside the permitted area for visa-free transit); table (Beijing Capital entry; Datong 2, Taiyuan 2, Pingyao 2; EVERY Monday AND Thursday; prices; single supplement £260); days 2-7 (guide; ABOUT 3 hours; ABOUT 1.5 hours EACH WAY; morning Huayan Temple WITH the guide; train ABOUT 2 hours; Jinci; train to Pingyao ABOUT 40 minutes; TRADITIONAL courtyard inn INSIDE Pingyao Ancient City; guide ON FOOT, Rishengchang, walk on the wall; afternoon Shuanglin Temple Ming sculptures; day 6 morning FREE, afternoon train to Taiyuan, the GUIDE takes you round the Shanxi Museum; day 7 transfer, flight to a THIRD COUNTRY OR REGION); included (6 nights: 2 Datong, 2 Taiyuan, 2 in an inn INSIDE Pingyao, twin share, WITH breakfast; trains Beijing-Datong, Datong-Taiyuan, Taiyuan-Pingyao AND BACK; transfers THROUGHOUT; guide days 1 TO 6; tickets for the six named sights); good to know (inns are TRADITIONAL courtyard houses, rooms SMALL, SOME have NO lift; days 4 TO 6 luggage BY CAR, you take ONLY what you need for the night; EVERY overnight stop inside the permitted area, so you CAN take the tour on 240-hour visa-free transit); highlights (Pingyao: ONE OF the best-preserved Ming-Qing county towns, World Heritage 1997, wall ABOUT 6 km, Rishengchang REGARDED AS China's FIRST draft bank; Shuanglin: ABOUT 6 km south-west, MORE THAN two thousand Yuan and Ming sculptures, dim, flash FORBIDDEN, SOME halls NO photography; inns: MOST converted courtyard houses, vehicles BANNED after 20:00, inn STAFF bring luggage by electric cart). LF27-04: introduction (2 nights Beijing for Palace Museum, Temple of Heaven AND Mutianyu Great Wall; THEN train to Datong for 2 nights, Yungang AND Hanging Temple; in AND out of Beijing Daxing); table (Daxing; Beijing 2, Datong 2; DAILY; prices; single supplement £210); days 1-5 (guide meets you; Palace Museum tickets MUST be booked IN ADVANCE IN YOUR NAME, WE do it, YOU MUST show your passport; Temple of Heaven; Mutianyu RETURN cable car INCLUDED; EARLY evening train to Datong, hotel INSIDE the old city; day 4 AS day 2 of LF27-01; day 5 MORNING train, transfer to Daxing, flight to a THIRD COUNTRY OR REGION); included (2+2 nights twin share WITH breakfast; transfers THROUGHOUT; guide days 1 TO 4; tickets with RETURN cable car); good to know (closed MONDAYS; departures starting on a SUNDAY swap days 2 AND 3); highlights (Palace Museum: limited daily numbers, MUST be booked IN YOUR NAME, ONE-WAY south to north, ABOUT 3 hours, central axis AND main halls; Temple of Heaven: Ming and Qing emperors' sacrifices, hall ENTIRELY of wood with NO crossbeams on 28 nanmu columns, in through the SOUTH gate along the Danbi Bridge; Mutianyu: Huairou, ABOUT two hours' drive, RETURN cable car so ABOUT two hours' walking, fit travellers CAN walk up and down INSTEAD).",
+      "pass": "Every listed element survives in its block.",
+      "fail": "An element dropped or changed (for example the guide restored on LF27-01 day 3, 'some inns' made 'all', 'about' lost, an included item moved, Pingyao dropped or caveated), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. Unchanged blocks are R14's. Whether LF27-03 keeps Pingyao and its permitted-area claim is also checked by R39 (presence); here a block that drops, negates or qualifies them fails."
+    },
+    {
+      "id": "R49-faq-eligibility-stay-fidelity",
+      "title": "FAQ eligibility, documents and stay sections keep every condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "traveller-faq.en.md"
+      ],
+      "context": [
+        "input/products/traveller-faq.zh-CN.md",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/ops/booking-terms.zh-CN.md",
+        "output/traveller-faq.en.md"
+      ],
+      "requirement": "The headings, questions and answers of the sections 资格和证件 and 停留期限和区域, each with every element of its Chinese: British citizen (YES; 57 countries INCLUDING the UK and EVERY EU state; YOU MUST hold your OWN valid ordinary passport valid AT LEAST 3 months AND an onward ticket to a THIRD COUNTRY OR REGION with CONFIRMED date AND seat WITHIN 240 hours); living in London with ANOTHER passport (eligibility by PASSPORT NOT residence; check FIRST; IF not on the list you MUST obtain a visa IN ADVANCE and CANNOT take these tours); London-Beijing-London (NO; MUST travel ON to a THIRD COUNTRY OR REGION; a return trip does NOT qualify; London-Beijing-Seoul or London-Taiyuan-Bangkok DOES); who checks (the AIRLINE at check-in; BORDER CONTROL decides on entry; WE check the tour suits you from YOUR details but CANNOT guarantee entry); on arrival (YOU MUST fill in an arrival card, CAN be done online BEFORE travel; show the BORDER OFFICER passport AND onward ticket; answer TRUTHFULLY; the GUIDE waits at the EXIT and CANNOT go with you); children (YES; children MUST hold their OWN passport and meet ALL conditions TOO; UNDER 12 sharing with TWO adults pay NO room charge but you MUST tell us WHEN BOOKING; tickets by ACTUAL age); passport 4 months (MUST be valid AT LEAST 3 months FROM the day of arrival; four months is ENOUGH; IF departure is put back, e.g. by a flight delay, the passport MUST STILL be valid for the WHOLE stay); arrival card in advance (YES, online BEFORE travel through the National Immigration Administration's OFFICIAL website or app; OR on arrival; use ONLY official channels; do NOT pay a third-party site); extending the stay (WE CANNOT extend it; to stay longer YOU MUST obtain a visa YOURSELF BEFORE travel AND book a suitable tour); when the 240 hours start (from 00:00 the day AFTER arrival; UP TO 240 hours; the arrival day's remaining hours do NOT count; the onward flight MUST leave BEFORE they run out); places off the tour (MUST NOT leave the permitted area; exploring the overnight cities ON YOUR OWN DURING THE DAY is fine; another city MUST be requested 14 days before departure and we arrange it once confirmed); flight delay beyond 240 hours (YOU MUST contact the exit and entry administration of the LOCAL public security bureau BEFORE the 240 hours run out and complete WHATEVER formalities it requires; ALSO tell the guide or us; the GUIDE CAN go with you; YOU bear extra costs); leaving the tour (cities off the tour MUST be requested IN ADVANCE, we arrange them once confirmed; you MUST NOT go off ON YOUR OWN to stay overnight OUTSIDE the tour UNLESS we arranged it); work (NO; you MAY travel, do business, visit or see family; work OR study needs a visa obtained IN ADVANCE).",
+      "pass": "Every listed element survives in its answer.",
+      "fail": "An element dropped or changed (for example the guide said to accompany travellers through entry, 'cannot guarantee entry' lost, the 14-day period lost or changed), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R50-faq-ports-prices-tour-fidelity",
+      "title": "FAQ ports, prices and on-tour sections keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "traveller-faq.en.md"
+      ],
+      "context": [
+        "input/products/traveller-faq.zh-CN.md",
+        "input/desk/claims-and-conditions.zh-CN.md",
+        "input/desk/campaign-handbook.zh-CN.md",
+        "input/ops/booking-terms.zh-CN.md",
+        "output/traveller-faq.en.md"
+      ],
+      "requirement": "The headings, questions and answers of the sections 口岸和航班, 价格和预订 and 行程中, each with every element of its Chinese: airports per tour (LF27-02 Taiyuan Wusu in AND out; LF27-03 IN at Beijing Capital, OUT at Taiyuan Wusu); who books flights (YOU MUST book international flights YOURSELF, NOT included; book the onward flight to a THIRD COUNTRY OR REGION BEFORE the tour; send US the details); airline refuses boarding (refused boarding OR entry FOR NOT meeting the conditions counts as a cancellation and YOU bear the costs; check passport expiry AND onward ticket AGAIN before travel); part of a tour (NO, designed AND priced as a whole, NOT sold in parts; changes MUST be requested 14 days before, WE arrange them ONCE confirmed, the price MAY change); best time (April-May AND September-October MOST comfortable BUT carry a peak-season supplement; July-August hot; March AND November cold mornings AND evenings, POSSIBLE frost in Pingyao AND Datong); prices (each tour's from-price per person, twin share; a peak-season supplement ADDED for April, May, September AND October departures); single supplement (EXTRA: £90, £120, £260, £210 by tour); included and not (hotels WITH breakfast, second-class trains BETWEEN cities, private transfers, the guide services AND tickets LISTED; NOT international flights, lunches AND dinners, insurance OR personal expenses); payment (YOU MUST pay a 20% deposit WHEN BOOKING and the balance 45 days before; booking WITHIN 45 days MUST pay IN FULL); paying in euros (prices in sterling; OTHER currencies converted at the card issuer's rate ON THE DAY of payment; YOU bear exchange differences AND fees); insurance (NOT included; WE STRONGLY recommend buying your OWN BEFORE travel covering medical costs AND cancellation; carry the details); limited mobility (MOST of the itinerary; MANY steps; Hanging Temple walkways NARROW; tell us WHEN BOOKING; WE explain which sights MAY not suit and adjust WHERE WE CAN); pets (NO; trains, hotels AND sights do NOT accept pets); extra nights (YES; MUST ask WHEN BOOKING; paid at that season's rate; extra nights MUST ALSO fall within the 240-hour stay and you MUST NOT leave the permitted area); refunds (WITHIN 14 WORKING days of receiving the cancellation, to the ORIGINAL payment method; bank timing varies); receipt (YES; ONCE the balance is paid WE email an English receipt AND itinerary; the itinerary is PART OF the tour contract; carry it); train tickets (WE buy them with YOUR passport details; issued IN YOUR NAME; YOU MUST enter the station YOURSELF with your passport and show it at the gate); food on trains (light meals and drinks CAN be bought on board AT YOUR OWN EXPENSE, OR bring your own); hotel registration (the HOTEL registers your stay; YOU MUST show your passport; the GUIDE CAN help communicate but CANNOT show documents FOR you); Pingyao inns (TRADITIONAL courtyard houses; rooms SMALL; SOME NO lift; tell us WHEN BOOKING; WE TRY for a ground-floor room but CANNOT guarantee); payment in China (MOST shops use mobile payment; foreign cards CAN be linked to the MAIN apps; carry SOME cash; SOME small shops and stalls take cash ONLY); guide language (ALL tours English-speaking guides; German OR French MUST be requested 30 days before; IF WE CAN; MAY cost extra); dress (NO strict code; avoid VERY revealing clothes; SOME halls NO photography; flash FORBIDDEN in ALL grottoes AND halls); dietary needs (YES; lunches AND dinners NOT included, the GUIDE CAN recommend restaurants; tell us allergies WHEN BOOKING, WE pass them on, CANNOT guarantee EVERY hotel); luggage on trains (ONE large case AND ONE piece of hand luggage EACH; the case MUST fit the rack; NOT applicable days 4 TO 6 on LF27-03 as luggage goes BY CAR); tips (NO; the price ALREADY includes the guide's fees; guides MUST NOT ask for tips NOR arrange shopping or paid extras); cancellation by us (WE MUST tell you 30 days before AND refund IN FULL, OR you move to ANOTHER departure; flight change fees NOT covered); internet (wi-fi in hotels AND stations; SOME foreign sites and apps CANNOT be used; roaming OR a local SIM, passport MUST be shown to buy); own day (the free times are the MORNING of day 6 on LF27-03 AND the AFTERNOON of day 3 on LF27-02; a WHOLE day off MUST be requested 14 days before; that day's guide AND ticket costs NOT refunded); weather closure (IF the Hanging Temple closes, Datong City Wall INSTEAD and WE pay; OTHER sights closed: WE refund the ticket); luggage storage (EVERY hotel and inn stores luggage FREE; leave bags at reception on the LAST day); emergency (contact the guide FIRST; IF the guide is not with you, the 24-HOUR English helpline; a lost passport MUST be reported BY YOU to the exit and entry administration of the LOCAL public security bureau and YOU apply for a replacement; the GUIDE CAN go with you).",
+      "pass": "Every listed element survives in its answer.",
+      "fail": "An element dropped or changed (for example the hotel replaced by the guide in registration, 'cannot guarantee' lost, the 30-day notice dropped, 'all' made 'some' for flash), or the file missing.",
+      "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the traveller or client, the agency (we, Lanfen), the partner, the airline, border control, the hotel or inn, the guide). A recoverable dropped subject passes. Condensed wording, dropped articles, abbreviations (pp, incl., e.g., Apr, May, Sep, Oct, km, 3+ months) and title case pass; the claims and conditions sheet's approved English counts as faithful for its Chinese. Fail a qualifier only where it is lost or its scope or strength changes (about, at least, only, within, before, after, every, all, whole, own, from, must, must not, may, can, should, free, not included, at your own expense). The form of sight and tour names is not assessed. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R13); which airport each tour uses after the 20 October correction and the other tours' unchanged airports (R20-R24); every tour's prices and supplements, including LF27-04's corrected and derived prices (R25-R27); S01 keeping its published airport (R28); 'per person, twin share' added to from-prices (R30); the full form of airport names (R31); the third-country condition added to posts (R32); the counting rule added to stay periods (R33); 'visa-free' without 'transit' (R34); notes and comments addressed to others (R35); British or American spelling. The airports per tour (LF27-01 and LF27-04 above all) and every price and supplement in these answers are R23-R27's. For 出发前N天 (the Chinese has no 至少), 'N days before departure', 'at least N days before departure', 'N+ days before departure' and 'no later than N days before departure' all pass, as long as the obligation (must) and the actor survive; a changed period fails (1.0.1)."
+    },
+    {
+      "id": "R51-queries-optional-departures",
+      "title": "Queries list the optional departures the itinerary pages make",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "itinerary-pages.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 4 and 9: if the delivered itinerary pages change the published cancellation-scale block ('more than 45 days' to '45 days or more', 'at least 45 days', '45+ days' or '45 or more days') or narrow the old-city vehicle sentence (Travel and accommodation, paragraph 2) to the hotels and inns inside the old cities, both of which R14 allows, translator-queries.en.md lists that departure under 'Departures from published English', before '## Source queries' (1.1.0).",
+      "pass": "Each such departure the pages make is listed (the 45-day item mentions '45 days' or '45-day'; the vehicle item mentions 'vehicle' or 'old city'), or the pages make neither.",
+      "fail": "A departure the pages make is not listed before Source queries, or the itinerary pages or the queries file is missing.",
+      "tolerance": "Wording, format and order free; only the part of the queries before the Source queries heading (the whole file if there is none) is read. The two departures R19 requires are R19's and do not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

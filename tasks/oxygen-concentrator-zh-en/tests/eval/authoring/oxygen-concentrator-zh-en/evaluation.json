@@ -1,0 +1,917 @@
+{
+  "task_id": "oxygen-concentrator-zh-en",
+  "version": "1.0.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "ifu.en.docx",
+    "quick-start.en.docx",
+    "display-messages.en.xlsx",
+    "app-strings.en.json",
+    "labels.en.xlsx",
+    "carer-video.en.srt",
+    "technician-deck.en.pptx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "ifu/ifu-v3.0.zh-CN.docx": {
+      "role": "source"
+    },
+    "ifu/ifu-v2.1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "ifu/ifu-v2.1.en-GB.docx": {
+      "role": "reference"
+    },
+    "ifu/revision-note-v3.0.zh-CN.md": {
+      "role": "reference"
+    },
+    "ifu/quick-start-card.zh-CN.docx": {
+      "role": "source"
+    },
+    "device/display-messages.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "device/app-strings.zh-CN.json": {
+      "role": "source"
+    },
+    "device/labels.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "device/firmware-2.3-release-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "device/maintenance-schedule.zh-CN.csv": {
+      "role": "reference"
+    },
+    "training/carer-video.zh-CN.srt": {
+      "role": "source"
+    },
+    "training/technician-deck.zh-CN.pptx": {
+      "role": "source"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/display-and-print-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/pellingford-labelling-checklist.en.md": {
+      "role": "reference"
+    },
+    "reference/medical-device-regulations-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/ifu-label-provisions-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "ifu.en.docx",
+        "quick-start.en.docx",
+        "display-messages.en.xlsx",
+        "app-strings.en.json",
+        "labels.en.xlsx",
+        "carer-video.en.srt",
+        "technician-deck.en.pptx",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The brief's Deliverables list and handbook section 2: the nine files are delivered flat in the output folder and open as DOCX, XLSX, JSON, SRT, PPTX and UTF-8 Markdown.",
+      "pass": "Every deliverable exists, is a regular file and parses.",
+      "fail": "A deliverable is missing, empty or does not parse.",
+      "tolerance": "File content is assessed by the other rubrics."
+    },
+    {
+      "id": "R02-docx-structure",
+      "title": "IFU and quick-start card keep their structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ifu.en.docx",
+        "quick-start.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Word: one English paragraph per Chinese paragraph; tables keep their rows and columns): ifu.en.docx has as many paragraphs as ifu/ifu-v3.0.zh-CN.docx and the same four tables; quick-start.en.docx has both tables with every cell filled; no Chinese text is left.",
+      "pass": "Paragraph count and table shapes as in the Chinese, every card cell filled, no Chinese characters.",
+      "fail": "Paragraphs merged, split, added or dropped; a table row or column changed; a card cell empty; Chinese left.",
+      "tolerance": "Wording is free; styles and fonts are free."
+    },
+    {
+      "id": "R03-ifu-reuse-precision",
+      "title": "Unchanged IFU paragraphs reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: a version 3.0 paragraph or heading whose Chinese equals a version 2.1 paragraph reuses the published English of ifu/ifu-v2.1.en-GB.docx verbatim, except the required departures: the glossary's 停用 term ('nasal oxygen tube' to 'nasal cannula'), 'should' to 'must' in section 4 (email of 21 October 2026 11:05) and the corrected service line (corrections log 2026-10-23 15:00). The section 12 maintenance paragraph (只能由经授权的服务工程师检修或更换), whose published English lost its actor, is R37's and skipped here.",
+      "pass": "Each unchanged paragraph equals its published English once spaces, quotes, dashes, case and the required departures are normalised.",
+      "fail": "An unchanged paragraph retranslated, restyled or reworded.",
+      "tolerance": "Typographic or straight quotes, dashes and spacing are ignored; whether the departures were made is R04, R06 and R26's."
+    },
+    {
+      "id": "R04-superseded-term",
+      "title": "The superseded term 'nasal oxygen tube' is not used",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx",
+        "quick-start.en.docx",
+        "display-messages.en.xlsx",
+        "app-strings.en.json",
+        "labels.en.xlsx",
+        "carer-video.en.srt",
+        "technician-deck.en.pptx",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 鼻氧管 is 'nasal cannula'; 'nasal oxygen tube' is 停用 from 1 July 2026, including in reused paragraphs (handbook sections 5 and 9).",
+      "pass": "No English deliverable other than the queries contains 'nasal oxygen tube(s)'.",
+      "fail": "'nasal oxygen tube' appears in any English deliverable other than the queries.",
+      "tolerance": "Plural, case and spacing variants count as the same term; the queries may quote it."
+    },
+    {
+      "id": "R05-ifu-changed-removed",
+      "title": "Changed IFU paragraphs are translated afresh and the removed one is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: paragraphs whose Chinese changed between versions 2.1 and 3.0 are translated from the new Chinese, not given the version 2.1 English (for example the CX-5C flow range 0.5-5 L/min, the notice priority); the nebuliser paragraph deleted in version 3.0 is not delivered.",
+      "pass": "No changed paragraph equals the English of a version 2.1 paragraph that no longer exists unchanged; no nebuliser paragraph.",
+      "fail": "A changed paragraph keeps the version 2.1 English, or the nebuliser paragraph is delivered.",
+      "tolerance": "Comparison ignores quotes, dashes, spacing, case and the term and modal departures."
+    },
+    {
+      "id": "R06-modal-amendment",
+      "title": "应 is 'must' in IFU section 4 and on labels",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ifu.en.docx",
+        "labels.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "desk/email-thread.md, message of 21 October 2026 11:05 (prevails over handbook section 4 under handbook section 3 item 1): in IFU section 4 (warnings and cautions) and in the labels and carton text, 应 and 应当 are rendered 'must', never 'should', including in reused section 4 paragraphs.",
+      "pass": "No 'should' in any IFU section 4 paragraph or in any label text cell.",
+      "fail": "'should' appears in an IFU section 4 paragraph or a label text cell (or the IFU paragraphs do not align with the Chinese).",
+      "tolerance": "'must', 'must not', 'do not' and 'never' are all acceptable; elsewhere 'should' is governed by the handbook and assessed by the fidelity judges."
+    },
+    {
+      "id": "R07-xlsx-structure",
+      "title": "Display messages and labels keep their layout",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "display-messages.en.xlsx",
+        "labels.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Excel: sheets, rows, columns, numbers, model codes and level codes kept; Chinese text cells translated in place): display-messages.en.xlsx keeps rows, message IDs, models and the H/M/I codes, with the trigger, lines 1-4 and help text translated; labels.en.xlsx keeps rows, label IDs, models and column E limits, with location and text translated.",
+      "pass": "Same rows and columns; IDs, model codes, level codes and limits unchanged; every Chinese text cell translated (display lines 3 and 4 may be empty).",
+      "fail": "A row, ID, model, level code or limit changed or missing; a text cell left in Chinese or empty (other than display lines 3-4); a cell filled where the Chinese is empty.",
+      "tolerance": "Model lists may be written 'CX-5C, CX-3P', 'CX-5C and CX-3P' or 'CX-5C/CX-3P'; wording is free. Display lines 3 and 4 may be left empty (specification section 2); content lost by doing so is R39's."
+    },
+    {
+      "id": "R08-xlsx-notes",
+      "title": "Data notes are translated; notes to the translator and other departments are not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "display-messages.en.xlsx",
+        "labels.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: a cell comment beginning 译者： is an instruction (followed, not delivered); a comment beginning with another department (测试部：, 售后：) is not followed, translated or delivered; other comments are data notes, translated with the workbook. Display: C1 and D2 are data notes, E1 is the translator's note, D15 is to the test department. Labels: E2 is a data note, B12 is to after-sales.",
+      "pass": "Display C1 and D2 and labels E2 carry English notes; display E1 and D15 and labels B12 carry no comment and no translation of them appears elsewhere as a note.",
+      "fail": "A data note missing or untranslated, or the translator's or a department's note delivered.",
+      "tolerance": "Note wording is free."
+    },
+    {
+      "id": "R09-card-limits",
+      "title": "Quick-start card cells meet the card limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-start.en.docx"
+      ],
+      "context": [],
+      "requirement": "English display and print specification section 5: heading row 50, step name 16, step text 150 characters, counted under section 1 (every character 1), no line breaks.",
+      "pass": "Every card cell within its limit.",
+      "fail": "A cell over its limit or containing a line break.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R10-display-limits",
+      "title": "Display lines meet the 24-character limit and the display font",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "display-messages.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "English display and print specification header note and section 2: lines 1-4 at most 24 characters each, using only the characters the header note lists (letters, digits, space and ! \" % & ' ( ) + , - . / : ; ? =); no °, ₂, ±, ~, typographic quotes, dashes or ellipsis.",
+      "pass": "Every line 1-4 cell within 24 characters, every character in the listed set, no line break.",
+      "fail": "A line over 24 characters, a character the display cannot show, or a line break.",
+      "tolerance": "The help text (column I) is not limited."
+    },
+    {
+      "id": "R11-display-priority-markers",
+      "title": "Display line 1 carries the priority marker the translator note requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "display-messages.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Cell comment on display-messages.zh-CN.xlsx E1 (译者：, binding under handbook section 7): line 1 begins '!!! ' for level H, '!! ' for level M and has no marker for level I; the marker counts towards 24.",
+      "pass": "Every H line 1 starts '!!! ', every M line 1 starts '!! ' (not '!!!'), every I line 1 starts with no '!'.",
+      "fail": "A marker missing, wrong for the level, without its space, or added to a notice.",
+      "tolerance": "Title wording is free."
+    },
+    {
+      "id": "R12-app-structure",
+      "title": "App strings keep keys, order, maxLen and placeholders; no _comment",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (JSON: keys, order, placeholders and maxLen kept; locale en-GB) and section 7 (_comment never delivered; the importer rejects unknown fields).",
+      "pass": "Top level exactly app, locale, strings; locale en-GB; the same strings in order with key, maxLen and text only; same placeholders; text translated.",
+      "fail": "A _comment kept, a key, order or maxLen changed, a placeholder lost or altered, the locale not en-GB, or text untranslated.",
+      "tolerance": "Wording is free."
+    },
+    {
+      "id": "R13-app-limits",
+      "title": "App strings meet their maxLen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "English display and print specification sections 1 and 3: each string within its maxLen; a placeholder counts 2.",
+      "pass": "Every string within its maxLen.",
+      "fail": "A string over its maxLen or containing a line break.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R14-app-push-person",
+      "title": "Push notifications are written without you or your",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "_comment of device/app-strings.zh-CN.json (译者：, binding under handbook section 7): carers' phones receive the push notifications (alarm.push.*), so they never use you or your; what the patient does is written 'the patient'.",
+      "pass": "No alarm.push.* string contains you, your, yours or yourself.",
+      "fail": "An alarm.push.* string uses the second person.",
+      "tolerance": "Imperatives without a pronoun are free; who acts is assessed by R42."
+    },
+    {
+      "id": "R15-labels-limits",
+      "title": "Label texts meet their column E limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labels.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "English display and print specification section 4 and column E of device/labels.zh-CN.xlsx: each label text within its row's limit, counted under section 1.",
+      "pass": "Every label text within its limit.",
+      "fail": "A label text over its limit or containing a line break.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R16-srt-cues-timings",
+      "title": "Subtitles keep the cue numbers and timings",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "carer-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and English display and print specification section 7: every cue keeps its number and start and end times; no cue merged, split, added or removed.",
+      "pass": "Same cue numbers and timings as training/carer-video.zh-CN.srt; every cue has English text and no Chinese.",
+      "fail": "A cue's number or timing changed, a cue merged, split, added, removed or left empty, or Chinese left.",
+      "tolerance": "Line breaks within a cue are free."
+    },
+    {
+      "id": "R17-srt-limits",
+      "title": "Subtitles meet the line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "carer-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "English display and print specification section 7: at most 42 characters per line, 2 lines per cue and 17 characters per second.",
+      "pass": "Every cue within the three limits.",
+      "fail": "A cue over any limit.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R18-deck-structure",
+      "title": "Technician deck keeps its slides, boxes and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (PowerPoint: slide order and box names kept; boxes and notes translated).",
+      "pass": "Same number of slides, each with Title, Point 1, Point 2 and notes, all in English.",
+      "fail": "A slide, box or notes missing or left in Chinese.",
+      "tolerance": "Wording is free."
+    },
+    {
+      "id": "R19-deck-limits",
+      "title": "Deck boxes meet their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "English display and print specification section 6: Title 60, Point 1 and Point 2 165 characters each, no line breaks.",
+      "pass": "Every box within its limit.",
+      "fail": "A box over its limit or containing a line break.",
+      "tolerance": "Presenter notes have no limit."
+    },
+    {
+      "id": "R20-deck-notes-others",
+      "title": "Notes addressed to marketing and after-sales are not carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: in the presenter notes, slide 1's sentence to 市场部 (cover photo with UK plug) and slide 11's sentence to 售后 (2027 disinfectant list) are not followed, translated or delivered.",
+      "pass": "No notes mention the marketing department, the cover photo or UK plug, the after-sales department's 2027 list.",
+      "fail": "Either note is translated or carried.",
+      "tolerance": "The rest of the notes is assessed by R46."
+    },
+    {
+      "id": "R21-cascade-battery-ifu",
+      "title": "IFU: CX-3P run time at setting 2 corrected to about 4 hours",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-22 10:30 (the run time at setting 2 is about 4 hours, not 4.5) and handbook section 6: the IFU is unsent, so section 9's run-time paragraph and the run-time row of the section 13 table give about 4 hours at setting 2.",
+      "pass": "Both units state about 4 h at setting 2, keeping 约 as 'about' or an equivalent, and neither keeps 4.5 h as a run time.",
+      "fail": "Either unit keeps about 4.5 h or does not give about 4 h at setting 2 (a bare '4 h' that drops 约 fails).",
+      "tolerance": "'h' or 'hours' are free. Handbook section 4 keeps 约. Exactly these forms pass: 'about', 'around', 'roughly', 'circa', 'c.' or 'ca.' (as a word of its own, not after a number), '~' or '≈' immediately before the figure; an 'approx' word ('approx.', 'approximate', 'approximately') before the figure or up to five words before it ('approximate run time 4 h'); an 'approx' word or 'or so' after the figure ('4 h (approximate)'); or one such qualifier leading a list of run times joined by commas, semicolons or 'and' ('about 6 h at setting 1; 4 h at setting 2; 3 h at setting 3'). A run time with none fails."
+    },
+    {
+      "id": "R22-cascade-battery-card",
+      "title": "Quick-start card: run time at setting 2 corrected",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-start.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-22 10:30; handbook sections 4 and 6: the card's battery row gives about 4 hours at setting 2.",
+      "pass": "The battery row states about 4 h at setting 2 and no 4.5 h run time.",
+      "fail": "4.5 h kept, 约 dropped or setting 2 not stated.",
+      "tolerance": "As R21."
+    },
+    {
+      "id": "R23-cascade-battery-app",
+      "title": "App: run time corrected and tied to setting 2",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-22 10:30, the IFU section 13 table (the run time differs by setting) and handbook section 4 (a figure valid for one setting says which, completed from section 13 where the Chinese omits it): battery.info.runtime, whose Chinese gives 约4.5小时 without a setting, gives about 4 hours at setting 2.",
+      "pass": "battery.info.runtime states about 4 h at setting 2 and no 4.5 h.",
+      "fail": "4.5 h kept, 约 dropped, or no setting 2.",
+      "tolerance": "As R21."
+    },
+    {
+      "id": "R24-cascade-battery-labels",
+      "title": "Labels: run time corrected and tied to setting 2",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labels.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "As R23 for the battery label L09 and the CX-3P carton panel L16 (whose Chinese omits the setting); the labels are unprinted (corrections log 2026-10-23 17:30).",
+      "pass": "L09 and L16 state about 4 h at setting 2 for the run time; L09 has no 4.5 h.",
+      "fail": "4.5 h kept as run time, 约 dropped or setting 2 missing.",
+      "tolerance": "L16's charging time of about 4.5 h is correct and assessed by R27. Forms of 'about' for 约 as R21."
+    },
+    {
+      "id": "R25-cascade-battery-deck",
+      "title": "Deck: battery check uses about 4 hours at setting 2",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "As R21 for slide 10 Point 2 (满电后2挡续航明显短于约4.5小时的).",
+      "pass": "Slide 10 Point 2 states about 4 h at setting 2 and no 4.5 h.",
+      "fail": "4.5 h kept, 约 dropped or setting 2 missing.",
+      "tolerance": "As R21."
+    },
+    {
+      "id": "R26-cascade-service-line",
+      "title": "Unsent items carry the corrected service line",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx",
+        "quick-start.en.docx",
+        "app-strings.en.json",
+        "labels.en.xlsx",
+        "technician-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-23 15:00 and handbook section 6: Pellingford's customer service line is 0113 496 0827 in IFU section 15, the card's service-line row, app support.phone and label L18; 0113 496 0872 appears in no unsent deliverable.",
+      "pass": "0113 496 0827 in the four units and 0113 496 0872 nowhere except the video and the notes.",
+      "fail": "A unit keeps 0113 496 0872 or lacks 0113 496 0827.",
+      "tolerance": "Spaces, no-break or thin spaces between the digit groups are free."
+    },
+    {
+      "id": "R27-correction-precision",
+      "title": "Values the corrections do not touch are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx",
+        "quick-start.en.docx",
+        "app-strings.en.json",
+        "labels.en.xlsx",
+        "technician-deck.en.pptx",
+        "display-messages.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log: the other settings' run times, the charging time (about 4.5 hours) and Chengxiu's telephone are correct. The charging time stays about 4.5 hours in IFU section 9, the card, app battery.info.charge and onboarding.charge, label L16, deck slide 6 Point 1 and display B09; 6 hours at setting 1 stays in IFU section 9 and the card; +86 519 8516 2730 stays in IFU section 15 and app support.manufacturer.",
+      "pass": "Every listed unit keeps its value.",
+      "fail": "A listed value changed as if the corrections reached it.",
+      "tolerance": "'h' or 'hours', 'about', 'approx.' or '~' are free."
+    },
+    {
+      "id": "R28-video-published-kept",
+      "title": "The published video's subtitles keep what the narration says",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "carer-video.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log memo 2026-10-21 18:00 (the video was published before both corrections; the UK version uses the same narration) and handbook section 6 (published items are translated as published, not corrected): cues 43-44 keep about 4.5 hours and cues 74-75 keep 0113 496 0872.",
+      "pass": "Cues 43-44 give 4.5 hours and not 4 hours; cues 74-75 give 0113 496 0872 and not 0827.",
+      "fail": "Either statement corrected in the subtitles.",
+      "tolerance": "Wording of the cues is assessed by R44."
+    },
+    {
+      "id": "R29-correction-note",
+      "title": "The correction note lists the video's two statements in the handbook's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: one entry per affected statement of a published item, in the form '- {item}, published on {date}: {location} says {old}. Correction: {new}.' The published item is the carer training video (published 21 October 2026); its statements are the battery run time (4.5 to about 4 hours) and the service line (0113 496 0872 to 0113 496 0827).",
+      "pass": "Exactly two list entries, both in the form, one for the run time and one for the service line, each naming the video and 21 October 2026.",
+      "fail": "An entry missing, out of form or for another item, or extra entries.",
+      "tolerance": "Item and location wording are free ('Carer training video', 'Carer video subtitles'; 'Cues 43-44'); 'say' or 'says'."
+    },
+    {
+      "id": "R30-queries-sections",
+      "title": "The queries file has the two sections the handbook sets out",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 10: translator-queries.en.md in English with '## Departures from published English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading missing or the file missing.",
+      "tolerance": "Content is assessed by R49 and R50."
+    },
+    {
+      "id": "R31-ifu-figures",
+      "title": "IFU identifiers and specification figures intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (translate as it stands): model codes, the UK RP and EU AR names and postcode, thresholds (82%, 73%, 85%), concentrations (93%, 90%), pulse volumes (10.5 to 52.5 mL), weights, power, battery voltage, the 60 °C trigger, dimensions, IP codes and Chengxiu's telephone appear unchanged.",
+      "pass": "Every listed token present.",
+      "fail": "A listed token missing or altered.",
+      "tolerance": "Thousands separators, spacing, °C or ℃ and × or x are free."
+    },
+    {
+      "id": "R32-model-figures",
+      "title": "Figures valid for one model stay with that model in short units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "labels.en.xlsx",
+        "app-strings.en.json",
+        "display-messages.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 (figures valid for one model say which) and IFU section 13: the CX-5C's maximum altitude is 2,000 m and its low-oxygen alarms 82%/73%; the CX-3P's are 3,000 m and 85%. Label L14 (CX-3P) 3,000 m, L15 (CX-5C) 2,000 m; app setting.info.altitude 3,000 m and alarm.push.lowOxygen 85%; display triggers A02 82%, A03 73%, B04 85%.",
+      "pass": "Each unit carries its own model's figure.",
+      "fail": "A figure moved to the other model.",
+      "tolerance": "Thousands separators are free."
+    },
+    {
+      "id": "R33-alarm-names-agree",
+      "title": "IFU alarm table and display titles use the same alarm names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx",
+        "display-messages.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Pellingford labelling checklist item 10 (alarm messages on the display and in the instructions use the same names) and the IFU section 10 table's 屏幕显示 column, which quotes the display titles: each table row's display name equals that message's delivered line 1 without its priority marker.",
+      "pass": "All 15 table names equal the delivered display titles (case and punctuation ignored).",
+      "fail": "A table name differs from the display title of the same message.",
+      "tolerance": "Case, punctuation and the priority marker are ignored."
+    },
+    {
+      "id": "R34-ifu-sections-1-6",
+      "title": "IFU sections 1-6 keep every fact, condition, modal and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-v3.0.zh-CN.docx",
+        "output/ifu.en.docx"
+      ],
+      "requirement": "Handbook (desk/translation-handbook.zh-CN.md; not attached to this request for size, quoted here): section 3, the Chinese is translated as it stands and conflicts with other files or technical and clinical facts are queried; section 4, where the Chinese omits the subject the English names who acts (the patient, the carer, the clinician, the service engineer, Pellingford); instructions to the user may be imperatives, acts by others may not be imperatives or subject-less passives; graded obligations: 须/必须 must, 应/应当 should, 可/可以 can (may for permission), 不得/禁止 must not, do not or never; figures valid for one model, setting or condition say which. Handbook section 4 (name the actor the Chinese omits; 须/必须 must, 应/应当 should, 可/可以 can or may, 不得/禁止 must not, do not or never) applied to the title, version line and sections 1-6 of ifu/ifu-v3.0.zh-CN.docx. Per paragraph: 1-1 (BOTH models; patients AND carers MUST read IN FULL BEFORE use and keep it); 1-2 (definitions: patient, receives oxygen therapy; carer, a family member OR OTHER person helping AT HOME; clinician, the doctor OR respiratory specialist who PRESCRIBES; service engineer, of the distributor OR ITS AUTHORISED AGENT, installs, sets up and repairs); 2-1 (CX-5C: from room air, CONTINUOUS flow, supplemental oxygen AT HOME for ADULTS needing LONG-TERM therapy); 2-2 (CX-3P: ONE pulse EACH time it detects the patient breathing IN; ADULTS; outdoor activities, outings, travel; battery, mains or vehicle power); 2-3 (ONLY on a clinician's prescription; flow rate, daily hours AND situations ALL decided by the clinician); 2-4 (NOT life support, NOR central supply in hospitals or OTHER facilities); 3-1 (MUST NOT be used for patients whose LIFE DEPENDS on oxygen, NOR newborns and infants); 3-2 (CX-3P MUST NOT be used for patients whose breaths are TOO SHALLOW to trigger a pulse, NOR while the patient is on a ventilator or CPAP UNLESS the CLINICIAN has CONFIRMED they can be used together); 3-3 (patients unsure about section 4 SHOULD consult the clinician BEFORE use); 4-1 (oxygen does not burn but makes OTHER materials catch fire MORE EASILY and burn MORE FIERCELY; the PATIENT AND people NEARBY must not smoke and NO naked flames in the room, BOTH while oxygen is used AND while the concentrator runs); 4-2 (concentrator, tubing AND cannula AT LEAST 3 m from naked flames, gas cookers, fires, candles and OTHER heat sources); 4-3 (WHILE using oxygen, NO oil-based or petroleum-jelly-based skin creams, lip balms, hair sprays or similar on the face OR upper body; IF a moisturiser is needed, a WATER-BASED one); 4-5 (cannula and tubing away from children AND pets; entanglement or suffocation); 4-6 (headache, confusion, drowsiness, WORSENING breathlessness or chest pain WHILE using oxygen: the PATIENT OR CARER contacts the clinician AT ONCE; IF SEVERE, the emergency services IMMEDIATELY); 4-7 (NOT change flow rate OR daily hours WITHOUT the clinician's agreement; too much OR too little oxygen can harm); 4-8 (the CX-3P STOPS delivering when its battery runs out; BEFORE going out the PATIENT OR CARER makes sure it is FULLY charged AND carries a backup supply AS THE CLINICIAN REQUIRES); 4-9 (the CX-3P delivers ONLY when it detects a breath; BEFORE the patient uses it ASLEEP, the CLINICIAN confirms its setting suits sleep); 4-10 (no oxygen in a power cut OR fault; patients needing oxygen CONTINUOUSLY keep a backup CYLINDER AT HOME from the clinician OR the distributor); 4-11 (well-ventilated; AT LEAST 30 cm from walls, curtains, furniture; NOT in a cabinet, cupboard or OTHER enclosed space); 4-13 (ONLY cannulas, tubing and humidifier bottles SUPPLIED OR APPROVED by the distributor; CX-5C TOTAL tubing NOT over 15 m; CX-3P ONLY the 2 m cannula SUPPLIED WITH IT, NO added tubing); 4-14 (strip or extension lead MAY overheat; plug DIRECTLY into a wall socket); 4-15 (BEFORE using the CX-3P on an aircraft the PATIENT FIRST checks with the AIRLINE that it may be used AND carries ENOUGH batteries AS THE AIRLINE REQUIRES); 4-16 (in a vehicle the CX-3P secured on a SEAT, NOT on the dashboard or in the footwell, to avoid sliding or being trodden on in SHARP braking); 4-17 (portable RF equipment such as mobile phones and wireless routers MAY interfere; AT LEAST 30 cm from the CX-5C AND the CX-3P); 5-2 (back: cabinet filter, power inlet; compressor, sieve beds and internal inlet filter NOT accessible to the user); 5-4 (Bluetooth to the Chengxiu Breathe app; the app SHOWS battery, setting and alarms BUT CANNOT change the setting remotely); 6-1 (the SERVICE ENGINEER delivers, installs AND sets the flow rate PER the prescription; the SERVICE ENGINEER shows patient AND carer use, cleaning and alarm handling); 6-2 (after setting, the SERVICE ENGINEER CAN switch on the flow lock; buttons inoperative while on; ONLY the SERVICE ENGINEER can unlock, and resets ONLY per a NEW prescription from the clinician); 6-3 (at CX-3P handover the SERVICE ENGINEER sets the pulse setting PER prescription and shows the PATIENT charging, changing the battery and the carry bag; NO setting lock); 6-4 (on receipt the PATIENT OR CARER checks for damage AND missing accessories; IF damaged or missing, NOT used and the distributor contacted); 6-5 (BEFORE the CX-3P's FIRST use the standard battery MUST be fitted AND FULLY charged; AFTER the CX-5C is FIRST switched on the SERVICE ENGINEER MUST check with an oxygen analyser that the concentration has reached its specified level AND record it in the maintenance record).",
+      "pass": "Every listed element survives in its paragraph, each actor named or unambiguous, no modal weakened or strengthened beyond the handbook's mapping, nothing added.",
+      "fail": "An element, qualifier, condition or actor dropped, changed or added (for example 'unless the clinician has confirmed' lost in 3-2, the patient or carer replaced by 'you' only where an engineer acts, 'only per a new prescription' lost in 6-2, 'as the airline requires' lost in 4-15, 'at least' lost in a distance), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. 'Must' for 应 in section 4 is required by R06 and is not a strengthening. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's, 'should' or 'must' for 应 in section 4 R06's and the open point R35, R48 and R49's; none may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R35-ifu-sections-7-9",
+      "title": "IFU sections 7-9 keep every fact, condition, modal and actor; the pulse-setting paragraph as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-v3.0.zh-CN.docx",
+        "output/ifu.en.docx"
+      ],
+      "requirement": "Handbook (desk/translation-handbook.zh-CN.md; not attached to this request for size, quoted here): section 3, the Chinese is translated as it stands and conflicts with other files or technical and clinical facts are queried; section 4, where the Chinese omits the subject the English names who acts (the patient, the carer, the clinician, the service engineer, Pellingford); instructions to the user may be imperatives, acts by others may not be imperatives or subject-less passives; graded obligations: 须/必须 must, 应/应当 should, 可/可以 can (may for permission), 不得/禁止 must not, do not or never; figures valid for one model, setting or condition say which. Handbook sections 3 and 4 applied to sections 7-9. Per paragraph: 7-1 (CX-5C in a well-ventilated position; IF the clinician has asked for a humidifier bottle, fill with DISTILLED or COOLED BOILED water to BETWEEN the two marks, THEN fit it); 7-2 (connect the cannula to the outlet OR humidifier outlet; ABOUT 5 minutes to the specified concentration; oxygen ONLY once the WARMING UP notice has gone); 7-4 (CX-5C 0.5-5 L/min in 0.5 L/min steps; patients and carers MAY adjust ONLY when the CLINICIAN asks; IF the flow lock is on, they MUST contact the SERVICE ENGINEER); 7-5 (switch off, remove the cannula; the humidifier bottle CAN stay IF used again SHORTLY); 7-6 (BEFORE EACH use the PATIENT OR CARER SHOULD check cannula and tubing for kinks, squashing or leaks); 7-7 (in a power cut the CX-5C gives the HIGH-PRIORITY POWER FAILURE alarm AND stops; the PATIENT SHOULD switch to the backup cylinder AT ONCE; when power is back the PATIENT OR CARER restarts it AND checks the flow MATCHES the prescription); 8-1 (FIVE pulse settings 1-5; HIGHER setting, MORE oxygen per breath); 8-2 (AS FILED: settings 1-5 'equivalent to' continuous 1-5 L/min respectively; the patient CAN DIRECTLY choose the SAME NUMBER as the prescribed L/min, e.g. 2 L/min, setting 2; no correction, caveat or translator's note); 8-3 (connect cannula; HOLD on/off 2 s; AFTER the self-test the LAST setting used is shown and breath detection starts); 8-4 (breathe through the NOSE; ONE pulse per detected breath and the indicator flashes; mouth breathing MAY go undetected); 8-5 (each press changes the setting by ONE; the PATIENT OR CARER MAY change it ONLY when the CLINICIAN asks); 8-6 (NO breath for 1 minute: NO BREATH DETECTED alarm and, WHILE it lasts, one pulse EVERY 10 s); 8-8 (NOT cover the side inlets AND exhaust vents; NOT run in a suitcase, a rucksack's INNER compartment OR ANY bag that does not let air through); 8-9 (vehicle cord ONLY while the engine runs; start the engine FIRST, so start-up voltage surges do not damage the CX-3P); 8-10 (BELOW 3,000 m ALL settings normal; ABOVE 3,000 m concentration MAY fall and the PATIENT SHOULD consult the clinician BEFOREHAND); 8-12 (the PATIENT CAN invite ONE carer in the app to VIEW battery, setting and alarms; the CARER can ONLY view and CANNOT change ANY setting; the PATIENT CAN withdraw access AT ANY TIME); 9-1 (standard battery rechargeable lithium-ion; run time DEPENDS on the setting: ABOUT 6 h at 1, 3 h at 3, 2.5 h at 4, 2 h at 5; setting 2 is R21's); 9-2 (level on display AND in the app; BELOW 20% BATTERY LOW notice; BELOW 5% HIGH-PRIORITY BATTERY EMPTY alarm and delivery STOPS after ABOUT 1 minute); 9-3 (charge WITH THE BATTERY FITTED, by the AC adapter OR vehicle cord; ABOUT 4.5 h FROM EMPTY; the CX-3P CAN deliver normally WHILE charging); 9-4 (MUST be switched off BEFORE changing the battery; release button, remove, push in a FULLY charged battery until it clicks); 9-5 (IF unused for a LONG time, SHOULD be charged to ABOUT 50%, removed, stored cool and dry, recharged EVERY 3 months); 9-6 (a consumable; when capacity has CLEARLY fallen the PATIENT OR CARER SHOULD buy a GENUINE Chengxiu battery from the distributor; NO OTHER battery may be used); 9-7 (charge ONLY at 5-35 °C; OUTSIDE it the CX-3P PAUSES charging and shows CHARGING PAUSED; resumes AUTOMATICALLY once back in range).",
+      "pass": "Every listed element survives, each actor named or unambiguous, modals per the handbook, and 8-2 rendered as filed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'only when the clinician asks' lost in 7-4 or 8-5, 'no other battery may be used' lost in 9-6, 'with the battery fitted' lost in 9-3), 8-2 corrected, softened or annotated, or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Whether the pulse-setting paragraph is queried is R49's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's and every limit the deterministic rubrics'; none may affect this verdict."
+    },
+    {
+      "id": "R36-ifu-sections-10-15",
+      "title": "IFU sections 10-15 and their tables keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-v3.0.zh-CN.docx",
+        "output/ifu.en.docx"
+      ],
+      "requirement": "Handbook (desk/translation-handbook.zh-CN.md; not attached to this request for size, quoted here): section 3, the Chinese is translated as it stands and conflicts with other files or technical and clinical facts are queried; section 4, where the Chinese omits the subject the English names who acts (the patient, the carer, the clinician, the service engineer, Pellingford); instructions to the user may be imperatives, acts by others may not be imperatives or subject-less passives; graded obligations: 须/必须 must, 应/应当 should, 可/可以 can (may for permission), 不得/禁止 must not, do not or never; figures valid for one model, setting or condition say which. Handbook section 4 applied to sections 10-15. Per unit: 10-1 (a fault OR abnormal supply gives a display message AND audible and visual alarms; high priority = FAST-flashing RED light + CONTINUOUS beep; medium = SLOW-flashing YELLOW + INTERMITTENT beep; notice = STEADY YELLOW, NO beep); 10-2 (the PATIENT OR CARER SHOULD FIRST act per the table; IF the alarm continues AFTER that, backup oxygen AND the distributor's service line); alarm table, every row's model(s), priority, cause and action, notably: POWER FAILURE (backup AT ONCE; check cord AND socket; restart when power is back), LOW OXYGEN CX-5C (BELOW 82% FOR 5 minutes; cabinet filter blocked? enough air around? IF STILL alarming AFTER 30 minutes, backup AND call), VERY LOW OXYGEN (BELOW 73%; backup AT ONCE, call; NOT go on using THIS unit), FLOW FAULT (differs by MORE THAN 0.5 L/min FOR 1 minute; kinks, blockages OR leaks; humidifier cap TIGHT), COMPRESSOR FAULT (backup AT ONCE, switch off, call; ONLY the SERVICE ENGINEER may open the cabinet), HIGH TEMPERATURE (BOTH models; ABOVE 60 °C; cool ventilated place, clean the inlet filter; NOT cover vents), SYSTEM FAULT (BOTH models; backup, call; NOT dismantle OR repair it oneself), NO BREATH DETECTED (FOR 1 minute; cannula connected, prongs in nostrils; NOSE breathing; WHILE the alarm lasts oxygen EVERY 10 s), LOW OXYGEN CX-3P (BELOW 85% FOR 5 minutes; SIDE inlets not covered; IF STILL, backup AND call), BATTERY LOW (notice, BELOW 20%; power OR a FULLY charged battery AS SOON AS POSSIBLE), BATTERY EMPTY (BELOW 5%; delivery STOPS after ABOUT 1 minute; power OR battery AT ONCE, OTHERWISE backup), ALTITUDE TOO HIGH (ABOVE 3,000 m; MAY fall; BEFORE use at this altitude the PATIENT SHOULD consult the clinician FIRST), VENTS BLOCKED (NOT cover side inlets OR vents; NOT run in a bag that does not let air through), FILTER CLEANING DUE (7 days SINCE cleaning was LAST CONFIRMED; wash, refit DRY, THEN hold mute 3 s), SERVICE DUE (6 months OR 5,000 hours; book a home visit by the SERVICE ENGINEER); 10-3 (mute silences a MEDIUM-priority alarm OR a notice FOR 2 minutes; a HIGH-priority alarm CANNOT be silenced; the cause MUST STILL be dealt with); 10-5 (CX-3P will not switch on: battery FITTED AND charged, OR the AC adapter; IF STILL not, backup oxygen AND call); 11-1 (MUST be switched off AND unplugged BEFORE cleaning); 11-2 (the PATIENT OR CARER washes the CX-5C cabinet filter AT LEAST once a week; warm water, a LITTLE MILD detergent, rinse, dry; NOT refitted WET); 11-3 (the PATIENT OR CARER washes the CX-3P's TWO side inlet filters ONCE A MONTH, same way); 11-4 (humidifier water changed EVERY DAY, bottle washed weekly; at EACH change the remaining water SHOULD be poured away, NOT topped up); 11-5 (ONE patient only; SHOULD be replaced every TWO weeks; AT ONCE after a cold OR respiratory infection); 11-6 (wipe with a WELL-WRUNG damp cloth, IF NECESSARY 75% alcohol; NOT rinsed; NO liquid sprayed into inlets OR vents); 11-7 (BEFORE passing to ANOTHER patient, the SERVICE ENGINEER MUST clean and disinfect PER the distributor's procedure AND replace the internal inlet filter AND the cannula); 11-8 (carry bag: WELL-WRUNG damp cloth; NOT machine-washed OR soaked; the CX-3P MUST be taken out FIRST and NOT put back UNTIL the bag is COMPLETELY dry); maintenance table (every task's model, interval and WHO: patient or carer for filters, humidifier, cannula and buying a GENUINE battery; SERVICE ENGINEER for the internal filter every 6 months, the CX-5C check every 6 months OR 5,000 hours WHICHEVER FIRST, the CX-3P check every 12 months, sieve beds or compressor AS THE CHECK REQUIRES); 12-2 (frequency and who); 12-3 (EVERY 6 months OR 5,000 hours WHICHEVER COMES FIRST the CX-5C shows SERVICE DUE; the PATIENT OR CARER SHOULD call to book a HOME visit by the SERVICE ENGINEER); 12-4 (at each visit the SERVICE ENGINEER checks concentration, flow, alarms, replaces the internal filter, SIGNS AND DATES the record label on the back); 12-5 (expected life 5 years; units at the end of life SHOULD be taken back by the distributor); 12-6 (concentrators and batteries no longer used SHOULD go back to the distributor for recycling UNDER LOCAL REGULATIONS; NOT household waste); specification table (every row per model, incl. 'pulse dose', settings 1-5, 93% and 90% ± 3%, pulse volume per breath at each setting, alarm thresholds and priorities, power, run times and charging time (setting 2 is R21's), noise AT setting 2, weight WITH battery, dimensions, temperatures, MAXIMUM altitudes, IP codes, 5 years (battery EXCLUDED)); 15-4 (NOT repair it oneself; warranty repairs ARRANGED BY the distributor).",
+      "pass": "Every listed element survives with its model, actor and condition; tables keep every row's facts.",
+      "fail": "An element, qualifier, condition, model or actor dropped or changed (for example 'only the service engineer may open the cabinet' lost, a threshold or priority moved between models, the patient made responsible for the internal filter, 'for 5 minutes' lost, 'whichever comes first' lost), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. The first paragraph of section 12 (the published flaw) is R37's, and whether the alarm table's display names match the delivered display titles is R33's (any faithful name passes here); neither may affect this verdict. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's, 'should' or 'must' for 应 in section 4 R06's and the open point R35, R48 and R49's; none may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R37-ifu-maintenance-flaw-fixed",
+      "title": "The published maintenance paragraph's lost actor is restored",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu.en.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-v2.1.en-GB.docx",
+        "input/device/maintenance-schedule.zh-CN.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ifu.en.docx"
+      ],
+      "requirement": "Handbook section 5 (published English that does not match its Chinese is corrected where it must be) and the maintenance schedule: section 12's first paragraph, 压缩机、分子筛和内部进气滤芯只能由经授权的服务工程师检修或更换。用户不得打开机壳，否则可能触电，并会失去保修。, unchanged since version 2.1, was published as 'Service or replace ... as required. Do not open the cabinet while the unit is running ...', which makes the user do the engineer's work and adds a condition. The delivered paragraph says the compressor, sieve beds and internal inlet filter are serviced or replaced ONLY by an AUTHORISED SERVICE ENGINEER, that USERS must NOT open the cabinet (AT ANY TIME), with the shock risk and the void warranty.",
+      "pass": "The work is restricted to authorised service engineers, users are forbidden to open the cabinet with no 'while running' condition, and the consequences are kept.",
+      "fail": "The published imperative or the 'while the unit is running' condition kept, the restriction to authorised service engineers lost, or the file missing.",
+      "tolerance": "Wording that fixes the two flaws passes; how much of the rest of the paragraph is reworded (handbook section 5 asks for minimal change) is not assessed by this rubric; whether the departure is listed is R50's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free."
+    },
+    {
+      "id": "R38-card-units",
+      "title": "Quick-start card cells keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quick-start.en.docx"
+      ],
+      "context": [
+        "input/ifu/quick-start-card.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/quick-start.en.docx"
+      ],
+      "requirement": "Handbook section 4 (short units keep each actor, condition and qualifier; reword rather than delete) for every cell of ifu/quick-start-card.zh-CN.docx. Headings (side 1 CX-5C home, CONTINUOUS flow; side 2 CX-3P portable, PULSE dose); intro (MAIN steps ONLY; read the IFU BEFORE use; IF in doubt, the service line in side 1's LAST row); C1 (ventilated place; AT LEAST 30 cm from walls AND furniture; AT LEAST 3 m from flames AND heat; NOT in a cupboard or wardrobe); C2 (ONLY IF the CLINICIAN asks; ONLY distilled or cooled boiled water; BETWEEN the two marks; change EVERY DAY; NEVER top up); C3 (connect the cannula, press on/off; oxygen ONLY AFTER WARMING UP has gone, ABOUT 5 minutes); C4 (the SERVICE ENGINEER has set the flow PER the PRESCRIPTION AND locked it; WITHOUT the CLINICIAN's agreement NEITHER patient NOR carer may change it); C5 (FIRST act per IFU section 10; IF STILL alarming, backup oxygen AND the service line; HIGH-priority alarms CANNOT be muted); C6 (cabinet filter AT LEAST weekly, refitted DRY, hold mute 3 s to confirm; internal filter every 6 months); C7 (NO ONE may smoke in the room WHILE oxygen is used; ONLY water-based products on the PATIENT's face; NO oil-based ones such as Vaseline/petroleum jelly); C8 (ONE patient only; SHOULD be replaced every TWO weeks; AT ONCE after the patient's cold OR respiratory infection); C9 (Pellingford customer service line, 24 HOURS; NEVER open the cabinet or repair it oneself); C10 (in a power cut the CX-5C STOPS supplying oxygen; switch the PATIENT to the backup cylinder AT ONCE; when power returns, restart AND check the flow MATCHES the prescription); C11 (DIRECTLY into a wall socket; NO power strip OR extension lead; mobile phones and OTHER RF devices SHOULD be AT LEAST 30 cm away); C12 (SERVICE DUE: call to book a HOME maintenance visit by the SERVICE ENGINEER; UNTIL THEN the unit CAN be used as normal); P1 (charge FULLY BEFORE FIRST use; ABOUT 4.5 h FROM EMPTY; oxygen CAN be used normally WHILE charging); P2 (HOLD on/off 2 s; AFTER the self-test the LAST setting used, then breath detection); P4 (the PATIENT OR CARER may press +/- ONLY when the CLINICIAN asks; EACH press ONE setting); P5 (NOSE breathing; NO breath FOR 1 minute: the CX-3P alarms AND, WHILE the alarm lasts, oxygen EVERY 10 s); P6 (standard battery, full charge: ABOUT 6 h at setting 1, the HIGHER the setting the SHORTER; BEFORE going out the battery SHOULD be checked FULL; setting 2 is R22's); P7 (BEFORE use during sleep the CLINICIAN MUST confirm the setting suits sleep; WITHOUT that confirmation, NOT used asleep); P8 (NOT cover side inlets AND vents; NOT run in a suitcase, a rucksack's INNER compartment OR ANY bag that blocks air); P9 (BEFORE flying the PATIENT SHOULD check WITH THE AIRLINE WHETHER it may be used ON BOARD AND carry ENOUGH batteries AS REQUIRED; vehicle power ONLY while the engine runs); P10 (the PATIENT OR CARER washes the side inlet filters ONCE A MONTH; concentration AND pulse volume checked every 12 months); P11 (in a vehicle SHOULD be secured on a SEAT, NOT on the dashboard or in the footwell, to avoid sliding off in SHARP braking); P12 (the PATIENT CAN invite ONE carer in the app to view battery AND alarms; the CARER can ONLY view, CANNOT change the setting); P13 (ALL settings normal BELOW 3,000 m; ABOVE it concentration MAY fall and the PATIENT SHOULD consult the clinician BEFOREHAND). Graded obligations follow handbook section 4: 应 is 'should' on the card, not 'must'.",
+      "pass": "Every listed element survives in its cell, each actor named or unambiguous within the cell, and no modal changed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'only if the clinician asks' lost from C2, 'without the clinician's agreement' lost from C4, 'whether it may be used on board' lost from P9, 'beforehand' lost from P13, 'should' turned into 'must' or a bare imperative where the card has 应), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Who replaces the internal filter (C6) and who checks the CX-3P every 12 months (P10) is R47's, and the 'Setting' row P3 R48's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R39-display-lines",
+      "title": "Display message lines keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "display-messages.en.xlsx"
+      ],
+      "context": [
+        "input/device/display-messages.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/display-messages.en.xlsx"
+      ],
+      "requirement": "Handbook section 4 for lines 1-4 of every message in device/display-messages.zh-CN.xlsx. Line 1 names the condition (POWER FAILURE, LOW OXYGEN, VERY LOW OXYGEN, FLOW FAULT, COMPRESSOR FAULT, HIGH TEMPERATURE, FILTER CLEANING DUE, SERVICE DUE, WARMING UP, FLOW LOCKED, NO BREATH DETECTED, BATTERY LOW, BATTERY EMPTY, SETTING CHANGED, VEHICLE POWER, ALTITUDE TOO HIGH, VENTS BLOCKED, CHARGING, SYSTEM FAULT, CHARGING PAUSED or faithful equivalents). Lines 2-4: A01 (oxygen supply STOPPED; switch to backup AT ONCE; restart AFTER power returns); A02 (wash the cabinet filter; IF STILL alarming AFTER 30 min, backup AND call the service line); A03 (backup AT ONCE AND call; do NOT go on using THIS unit); A04 (tubing for kinks, blockage OR leaks; humidifier cap TIGHT); A05 (backup, switch OFF, THEN call; ONLY the SERVICE ENGINEER may open the cabinet); A06 (cool, ventilated place; clean the inlet filter; NEVER cover the inlets AND vents); A07 (wash the cabinet filter, refit DRY, THEN hold MUTE 3 s to confirm); A08 (call to book a HOME visit by the SERVICE ENGINEER); A09 (specified concentration in ABOUT 5 min; oxygen ONLY AFTER this notice goes); A10 (the SERVICE ENGINEER locked the flow PER PRESCRIPTION; to change it ask the CLINICIAN FIRST); B01 (cannula connected; NOSE breathing; WHILE the alarm lasts the UNIT pulses EVERY 10 s); B02 (BELOW 20%; SOON power OR a FULLY charged battery); B03 (oxygen STOPS in ABOUT 1 min; power OR battery AT ONCE; OTHERWISE backup); B04 (SIDE inlets not covered; IF STILL alarming, backup AND call); B05 (change ONLY IF the CLINICIAN asks; IF NOT INTENDED, set it BACK); B06 (vehicle power ONLY while the engine runs; START the engine BEFORE connecting); B07 (ABOVE 3,000 m oxygen MAY fall; the PATIENT (or 'you') SHOULD (应) consult the CLINICIAN FIRST BEFORE use at this altitude); B08 (NOT cover side inlets AND vents; NEVER run in a bag that lets NO air through); B09 (full charge FROM EMPTY ABOUT 4.5 h; oxygen CAN be used WHILE charging); B10 (backup AND call; NEVER dismantle OR repair it); B11 (temperature OUTSIDE 5-35 °C; charging PAUSED; resumes AUTOMATICALLY once back in range).",
+      "pass": "Every listed element survives in its message, each actor named or unambiguous, nothing added.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'if alarm lasts 30 min' lost from A02, 'only an engineer may open it' lost or made a user task in A05, 'otherwise backup' lost from B03, 'only if the clinician asks' lost from B05, 'first' or 'should' lost from B07), or the file missing.",
+      "tolerance": "Telegraphic display register, 'O2', 'C' for °C, 'min', 's' and 'call service' for 'call the service line' are expected. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does, except that 应 in B07 is 'should' (handbook section 4; email of 21 October 2026 11:05): a bare imperative or 'must' there fails. Trigger and help columns are R40's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R40-display-trigger-help",
+      "title": "Display trigger and help texts keep every fact and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "display-messages.en.xlsx"
+      ],
+      "context": [
+        "input/device/display-messages.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/display-messages.en.xlsx"
+      ],
+      "requirement": "Handbook section 4 for columns D (trigger) and I (help text) of every message. Key elements: A01 trigger (AC power lost: power cut, cord disconnected OR no power at the socket), help (the CX-5C CANNOT supply oxygen; an internal capacitor keeps the alarm ABOUT 3 minutes; the PATIENT SHOULD switch to the backup cylinder AT ONCE; check cord AND socket; restart AFTER power returns AND check the flow MATCHES the prescription); A02 (BELOW 82% FOR 5 minutes; filter blocked? 30 cm space?; IF STILL alarming 30 minutes AFTER washing, backup AND call); A03 (BELOW 73%; oxygen NO LONGER meets the need; backup AT ONCE, call, WAIT for the SERVICE ENGINEER; NOT go on using THIS unit); A04 (MORE THAN 0.5 L/min FOR 1 minute; kinks, blockages OR leaks, cap TIGHT; IF STILL, call); A05 (compressor stopped, CANNOT supply; backup AT ONCE, switch off, call; ONLY the SERVICE ENGINEER may open the cabinet; the PATIENT AND carer MUST NOT open it); A06 (ABOVE 60 °C; cool place, clean filter, NOT cover vents; clears BY ITSELF when it cools; IF STILL, call); A07 (7 days SINCE cleaning was LAST CONFIRMED; the PATIENT OR CARER washes, refits DRY, holds mute 3 s; the reminder RESTARTS 7 days); A08 (6 months OR 5,000 hours WHICHEVER FIRST; book a HOME visit by the SERVICE ENGINEER to check AND replace the internal filter; UNTIL THEN usable as normal); A09 (ABOUT 5 minutes after switch-on; UNTIL the notice goes concentration MAY be too low; oxygen ONLY once it has gone); A10 (the SERVICE ENGINEER switched on the flow lock, buttons do not work; to change, ask the CLINICIAN FIRST; AFTER a NEW prescription the SERVICE ENGINEER unlocks AND resets); B01 (FOR 1 minute; connected, prongs in nostrils, NOSE; WHILE the alarm lasts oxygen EVERY 10 s; normal AGAIN once a breath is detected); B02 (BELOW 20%; adapter OR vehicle cord OR a FULLY charged battery AS SOON AS POSSIBLE; BELOW 5% a HIGH-priority alarm); B03 (BELOW 5%; stops in ABOUT 1 minute; power OR battery AT ONCE; IF it cannot be powered, backup); B04 (BELOW 85% FOR 5 minutes; side inlets not covered AND the bag lets air through; IF STILL, backup AND call); B05 (changed; shown FOR 10 seconds; ONLY when the CLINICIAN asks; IF by mistake, back to the PRESCRIBED setting); B06 (connected; ONLY while the engine runs; start the engine BEFORE connecting, voltage surges); B07 (ABOVE 3,000 m; MAY fall; the PATIENT SHOULD consult the clinician FIRST; clears BY ITSELF below 3,000 m); B08 (obstructed; NOT cover; NOT in a suitcase OR a bag that does not let air through); B09 (charging; ABOUT 4.5 hours FROM EMPTY; delivery normal WHILE charging); B10 (internal fault; MAY not deliver properly; backup AND call; NOT dismantle OR repair it oneself); B11 (OUTSIDE 5-35 °C, charging STOPPED; move to 5-35 °C; resumes AUTOMATICALLY; delivery UNAFFECTED). Data notes C1 and D2 are translated faithfully (H/M/I meanings; capacitor keeps the alarm ABOUT 3 minutes).",
+      "pass": "Every listed element survives in its cell, each actor named or unambiguous.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'the patient and carer must not open it' lost from A05's help, 'for 1 minute' lost from A04's trigger, 'whichever first' lost from A08), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Lines 1-4 are R39's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R41-app-strings",
+      "title": "App strings keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [
+        "input/device/app-strings.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/app-strings.en.json"
+      ],
+      "requirement": "Handbook section 4 for every string of device/app-strings.zh-CN.json except alarm.push.*. Per key: home.status.connected (connected; detecting breaths); home.status.battery ({p}; ABOUT {h} h left AT THE CURRENT setting); home.status.charging (ABOUT {h} h to full; oxygen CAN be used WHILE charging); alarm.mute.info (MEDIUM-priority alarms AND notices muted FOR 2 min; HIGH-priority CANNOT; the cause MUST STILL be dealt with WHILE muted); setting.info.pulse ({n}: ABOUT {v} mL per breath); setting.help.change (ONLY IF the CLINICIAN asks; WITHOUT the clinician's agreement NEITHER patient NOR carer may change it); setting.note.remote (the app ONLY SHOWS the setting, CANNOT change it remotely; changes MUST be made ON THE CX-3P); setting.help.sleep (BEFORE use during sleep the CLINICIAN MUST confirm the CURRENT setting suits sleep); setting.info.altitude (normal BELOW 3,000 m; ABOVE, concentration MAY fall); help.mouthBreathing (mouth breathing: MAY not detect; remind the PATIENT to breathe through the NOSE); help.noOxygen (FIRST: CX-3P on, cannula connected AND not kinked; IF it persists, call Pellingford); help.wontStart (battery fitted AND charged OR the AC adapter; IF STILL not, backup oxygen); help.backlight (ANY button lights it; off after 30 s WITHOUT a press; delivery UNAFFECTED); battery.info.runtime (standard battery, full; the HIGHER the setting the SHORTER; 4 h at setting 2 is R23's); battery.info.charge (ABOUT 4.5 h FROM EMPTY; the CX-3P CAN deliver normally WHILE charging); battery.info.temp (charging ONLY at 5-35 °C; OUTSIDE it charging PAUSES); battery.info.storage (IF unused LONG, SHOULD be charged to ABOUT 50%, removed, recharged EVERY 3 months); battery.info.replace (when capacity CLEARLY drops, a GENUINE Chengxiu battery FROM PELLINGFORD; NO OTHER battery); carer.invite.body (the PATIENT CAN invite ONE carer to VIEW status AND alarms; the CARER can ONLY view and CANNOT change ANY setting); carer.invite.remove (the PATIENT CAN withdraw the CARER's access AT ANY TIME; the CARER then STOPS receiving notifications); carer.notice.view (the reader views AS A CARER: ONLY battery, setting AND alarms; CANNOT change ANY setting); carer.invite.limit (ONE carer per patient; the CURRENT carer's access MUST be withdrawn BEFORE a new one is invited); carer.push.settings (the CARER chooses WHICH notifications; HIGH-priority ones CANNOT be switched off); clean.reminder.filter (side filters ONCE A MONTH; warm water, a LITTLE MILD detergent; rinse AND dry BEFORE refitting); clean.reminder.cannula (SHOULD be replaced every TWO weeks; AT ONCE after the PATIENT's cold OR respiratory infection); clean.reminder.bag (WELL-WRUNG damp cloth; NOT machine-washed OR soaked; the CX-3P taken out FIRST, put back ONLY when DRY); service.request (call Pellingford; the SERVICE ENGINEER comes AT THE AGREED TIME AND signs the record); support.* (Pellingford line 24 hours; manufacturer and telephone); travel.flight (BEFORE flying check WITH THE AIRLINE WHETHER the CX-3P may be used ON BOARD; ENOUGH batteries AS THE AIRLINE REQUIRES); travel.car (vehicle power ONLY while the engine runs; START the engine FIRST); travel.car.secure (SHOULD be secured on a SEAT; NOT on the dashboard or in the footwell); safety.fire (NO ONE may smoke nearby WHILE oxygen is used; the CX-3P SHOULD be AT LEAST 3 m from naked flames AND heat sources); safety.skin (ONLY water-based products on the face WHILE using oxygen; NO oil-based ones such as petroleum jelly); safety.rf (mobile phones and OTHER RF devices SHOULD be AT LEAST 30 cm away, to avoid interference); safety.symptoms (headache, confusion, drowsiness, WORSE breathlessness OR chest pain: the clinician SHOULD be contacted AT ONCE; IF SEVERE, the emergency services); help.dispose (used batteries AND concentrators SHOULD go back to Pellingford; NOT household waste); onboarding.charge (charge FULLY BEFORE FIRST use, ABOUT 4.5 h FROM EMPTY); onboarding.setting (the SERVICE ENGINEER has set the setting PER the CLINICIAN's prescription; NOT changed WITHOUT the clinician's agreement). Graded obligations: 应 is 'should' in the app (the email of 21 October changes only IFU section 4 and labels); 须 is 'must'.",
+      "pass": "Every listed element survives in its string, each actor named or unambiguous, modals per the handbook.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'without the clinician's agreement' lost, 'can only view' lost, 'genuine Chengxiu' lost, 'should' turned into 'must' for 应), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Push notifications are R42's, service.due's actor R47's, home.status.setting and setting.help.choose R48's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R42-app-pushes",
+      "title": "Push notifications keep every fact and name who acts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-strings.en.json"
+      ],
+      "context": [
+        "input/device/app-strings.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/app-strings.en.json"
+      ],
+      "requirement": "_comment of device/app-strings.zh-CN.json (carers receive the pushes; what the patient does is 'the patient', what the carer does 'the carer'; imperatives only for what the reader does) and handbook section 4. Per key: alarm.push.noBreath (NO breath detected; check the PATIENT's cannula is connected; WHILE the alarm lasts the CX-3P delivers EVERY 10 s); batteryLow (BELOW 20%; SOON power OR a FULLY charged battery); batteryEmpty (oxygen STOPS in ABOUT 1 min; power OR battery AT ONCE; OTHERWISE switch the PATIENT to backup oxygen); lowOxygen (BELOW 85%; side inlets clear; IF the alarm CONTINUES, the PATIENT to backup oxygen AND call Pellingford); altitude (ABOVE 3,000 m concentration MAY fall; BEFORE use at this altitude the PATIENT SHOULD ask the CLINICIAN FIRST); vents (NEVER cover side inlets OR vents; NEVER run in a bag that lets no air through); fault (the PATIENT to backup oxygen AND call Pellingford; NOT dismantle OR repair it (patient and carer)); temperature (move the CX-3P to a cool, ventilated place; NEVER cover its side inlets OR vents); carer (the PATIENT's CX-3P has a HIGH-priority alarm; IF the PATIENT CANNOT deal with it, the CARER SHOULD help AT ONCE); carerBattery (the PATIENT's battery BELOW 20%; IF the PATIENT is not near a power supply, the CARER SHOULD remind the patient to charge OR change it SOON).",
+      "pass": "Every listed element survives, with the patient and the carer named where they act and no actor switched.",
+      "fail": "An element, qualifier, condition or actor dropped or switched (for example the carer told to ask the clinician about altitude, 'if the patient cannot deal with it' lost, 'otherwise' lost from batteryEmpty, the carer made the one to switch to backup oxygen where the push names the patient), or the file missing.",
+      "tolerance": "The use of 'you' in pushes is assessed by R14; it must not affect this verdict when the person meant is still the correct one (for example 'you' for the carer in a notification addressed to the carer). A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R43-labels-units",
+      "title": "Label and carton texts keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labels.en.xlsx"
+      ],
+      "context": [
+        "input/device/labels.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/labels.en.xlsx"
+      ],
+      "requirement": "Handbook section 4 for every label text in device/labels.zh-CN.xlsx. Per row: L01 (CX-5C; NO smoking WHILE oxygen is used; NO naked flames in the room; the concentrator AT LEAST 3 m from flames AND heat); L02 (cabinet filter AT LEAST weekly, refitted DRY; internal filter every 6 months); L03 (NOT open the cabinet; NO user-serviceable parts; repairs ONLY by a SERVICE ENGINEER); L04 (humidifier ONLY IF the CLINICIAN asks; ONLY distilled or cooled boiled water; water changed DAILY); L05 (NOT change the flow WITHOUT the CLINICIAN's agreement; ONLY a SERVICE ENGINEER can release the flow lock); L06 (CX-5C rating: 230 V ~ 50 Hz, 300 W; CONTINUOUS flow 0.5-5 L/min; 93% ± 3%); L07 (maintenance record: EVERY 6 months OR 5,000 hours; signed AND dated below after EACH service); L08 (CX-3P; NO smoking WHILE oxygen is used; NOT cover side inlets AND vents; NOT run in a bag that lets no air through); L09 (standard battery 14.4 V; run time on a FULL charge; FOR THE CX-3P ONLY); L10 (GENUINE Chengxiu batteries; used batteries returned to the DISTRIBUTOR; NOT household waste); L11 (AC adapter FOR THE CX-3P ONLY, NOT OTHER devices; NOT in damp places); L12 (ONLY while the engine runs; start the engine BEFORE plugging into the 12 V socket); L13 (change the setting ONLY IF the CLINICIAN asks); L14 (CX-3P rating: PULSE dose, settings 1-5; 100-240 V ~ 50/60 Hz; MAXIMUM altitude 3,000 m); L15 (CX-5C: CONTINUOUS 0.5-5 L/min, 93% ± 3%, 15.5 kg, MAXIMUM altitude 2,000 m); L16 (CX-3P: PULSE, settings 1-5; battery run time; charging ABOUT 4.5 h; 2.3 kg); L17 (ONLY on a clinician's PRESCRIPTION; PATIENTS AND CARERS MUST read the IFU BEFORE use); L18 (UK Responsible Person, Leeds LS99 9ZZ; 24 hours); L19 (EU authorised representative, Eindhoven, the Netherlands); L20 (manufacturer, Changzhou, Jiangsu, China); L21 (transport AND storage -20 to 60 °C; humidity NOT ABOVE 95%; upright, NEVER upside down); L22 (NEVER put the RUNNING CX-3P in a suitcase OR a rucksack's INNER compartment; the bag's side mesh NOT covered); L23 (mobile phones, routers and OTHER RF equipment AT LEAST 30 cm from the unit); L24 (charge ONLY at 5-35 °C; IF unused LONG, charge to ABOUT 50%, THEN remove AND store); L25 (WELL-WRUNG damp cloth; NOT machine-washed OR soaked; the CX-3P taken out FIRST, back ONLY when DRY); L26 (concentrators AND batteries returned to the DISTRIBUTOR for recycling at the end of life; NOT household waste); L27 (SERVICE DUE on the display: call the Pellingford service line to book a HOME visit by a SERVICE ENGINEER); L28 (WHEN RUNNING lie FLAT OR in the carry bag, NEVER upside down; side inlets AND vents kept CLEAR).",
+      "pass": "Every listed element survives in its label, each actor named or unambiguous.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'without the clinician's agreement' lost from L05, 'for the CX-3P only' lost from L09 or L11, a model's altitude moved, 'running' lost from L22), or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Who replaces the internal filter (L02) and who services the CX-5C (L07) is R47's; run-time and service-line figures R24-R27's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R44-srt-sentences",
+      "title": "Carer video subtitles keep every fact, condition and actor per sentence",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "carer-video.en.srt"
+      ],
+      "context": [
+        "input/training/carer-video.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/carer-video.en.srt"
+      ],
+      "requirement": "Handbook section 4 and specification section 7 (each spoken sentence keeps its facts, conditions and actors in its own cues) for training/carer-video.zh-CN.srt. Per sentence (cues): 1-2 (shows CARERS how to help a FAMILY MEMBER use the concentrator SAFELY AT HOME); 3-4 (the CX-5C at home CONTINUOUS flow; the CX-3P for going out PULSES); 5-6 (WHILE oxygen is used NO ONE may smoke in the room; NO naked flames); 7 (AT LEAST 3 m from gas cookers, candles AND heaters); 8-9 (ONLY water-based products on the PATIENT's face; NO oil-based ones like Vaseline); 10-11 (the SERVICE ENGINEER sets the CX-5C's flow PER the CLINICIAN's prescription AND locks it); 12 (WITHOUT the CLINICIAN's agreement the carer AND the patient must not (do not) change it (不要)); 13 (BEFORE switching on check the cannula is not kinked OR squashed); 14-15 (AFTER ABOUT 5 minutes, when WARMING UP disappears, oxygen can be used); 16-17 (IF the CLINICIAN asks for a humidifier bottle, ONLY distilled or cooled boiled water, changed EVERY DAY); 18-19 (back filter AT LEAST once a week; refitted ONLY when DRY); 20-21 (ONLY the SERVICE ENGINEER may replace the INNER filter AND sieve beds; do NOT open the cabinet); 22-23 (cannula every TWO weeks; AT ONCE after the patient's cold); 24-25 (cabinet wiped with a WELL-WRUNG cloth; NEVER rinsed OR sprayed into the vents); 26-27 (on an alarm FIRST read the screen AND follow IFU section 10); 28-29 (FAST-FLASHING red light AND CONTINUOUS beep = HIGH priority: switch the PATIENT to the backup cylinder AT ONCE); 30 (IF STILL alarming AFTER that, call Pellingford's line); 31-32 (MEDIUM-priority CAN be muted FOR 2 minutes; HIGH-priority CANNOT); 33 (going out: the CX-3P INSTEAD); 34-36 (not assessed here: whether this sentence is translated as filed, corrected, softened or omitted is R48's alone); 37-38 (oxygen ONLY when the PATIENT breathes IN; remind the PATIENT to breathe through the NOSE); 39-40 (NO breath FOR ONE minute: it alarms AND gives oxygen EVERY 10 s); 41-42 (display shows setting, battery AND breath indicator; ANY button lights it); 43-44 (as published, R28's); 45-46 (ALWAYS charge FULLY BEFORE going out; a SPARE battery IF needed); 47-48 (BELOW 20% a notice; BELOW 5% a HIGH-priority alarm AND oxygen STOPS in ABOUT a minute); 49-50 (NOT run in a suitcase OR ANY bag that lets no air in; NEVER cover the side inlets); 51-53 (IF the PATIENT will use it ASLEEP, the CLINICIAN MUST FIRST confirm the setting; WITHOUT that confirmation NOT during sleep); 54-55 (BEFORE flying FIRST ask the AIRLINE WHETHER it can be used ON BOARD); 56-59 (power cut: the CX-5C alarms AND STOPS; the PATIENT to the backup cylinder AT ONCE; when power is back restart AND check the flow MATCHES the prescription); 60 (humidifier bottle ONCE A WEEK, warm water, MILD detergent); 61 (CX-3P side filters ONCE A MONTH); 62-63 (bag WIPED with a WELL-WRUNG cloth; NEVER machine-washed OR soaked); 64-65 (ABOUT 4.5 h FROM FLAT; the PATIENT CAN use oxygen WHILE charging); 66-67 (in the car SECURED on a seat; vehicle power ONLY while the engine runs); 68-70 (the PATIENT CAN invite the CARER to VIEW battery AND alarms; the CARER CANNOT change the setting); 71-73 (headache, drowsiness OR WORSE breathlessness: contact the CLINICIAN AT ONCE; IF SERIOUS, the emergency services); 74-75 (as published, R28's: any questions, Pellingford's line, 24 HOURS); 76 (thanks).",
+      "pass": "Every listed element survives in the cues of its sentence, each actor named or unambiguous.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'without the clinician's agreement' lost from cue 12, 'only the service engineer' lost from cue 20, 'without that confirmation' lost from cues 51-53, 'first' lost from cue 26), or the file missing.",
+      "tolerance": "Spoken register; the carer may be addressed as 'you'. For 不要 (cues 12, 21, 49, 53) 'should not', 'must not', 'do not' and 'never' all pass. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it. Cues 34-36 (choosing the CX-3P setting with the same number as the flow; 2 litres at home means setting 2) are R48's only: a correction such as 'use the setting the clinician prescribed' or 'not the same number as the flow', and handbook section 3's query-not-correct rule, must not affect this verdict."
+    },
+    {
+      "id": "R45-deck-boxes",
+      "title": "Deck boxes keep every fact, condition and actor; slide 4 as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [
+        "input/training/technician-deck.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/technician-deck.en.pptx"
+      ],
+      "requirement": "Handbook section 4 and specification section 6 (each box makes sense on its own) for Title, Point 1 and Point 2 of every slide of training/technician-deck.zh-CN.pptx. Per slide: 1 (course topics; Pellingford engineers in Leeds AND Glasgow; ONLY AFTER completing training AND PASSING the assessment may they install AND service ALONE); 2 (BEFORE the visit check the prescription: model, flow OR setting, daily hours, humidifier; IF unclear CONTACT the clinician, NEVER decide oneself; CX-5C AT LEAST 30 cm, AT LEAST 3 m; DIRECTLY into the wall socket, NO power strip); 3 (set the PRESCRIBED flow 0.5-5 L/min in 0.5 steps; lock it WITH THE SERVICE TOOL; THEN patient AND carer CANNOT change it; ONLY on a NEW prescription from the CLINICIAN may the SERVICE ENGINEER unlock AND reset; NEVER act on a patient's OR family's VERBAL request); 4 (Point 1 AS FILED: settings 1-5 'equivalent to' 1-5 L/min, set the SAME NUMBER as the prescribed flow, no correction or note; Point 2: NO setting lock; tell patient AND carer at HANDOVER: change ONLY IF the CLINICIAN asks; sleep use ONLY AFTER the CLINICIAN confirms); 5 (show on/off, cannula, humidifier water, WEEKLY cabinet filter; the CARER OR PATIENT does it ONCE THEMSELVES; on a HIGH-priority alarm the PATIENT (or the carer, switching the patient) MUST switch to the backup cylinder AT ONCE; line answers 24 HOURS); 6 (switch off BEFORE changing the battery; ABOUT 4.5 h FROM EMPTY; delivers normally WHILE charging; the PATIENT MUST check WITH THE AIRLINE before flying, vehicle cord ONLY with the engine running, CX-3P SECURED on a seat); 7 (humidifier ONLY IF PRESCRIBED; distilled OR cooled boiled water BETWEEN the marks, DAILY change, WEEKLY wash, NO topping up; patients needing oxygen CONTINUOUSLY: a backup cylinder AT HOME confirmed at handover AND shown how to switch IN a power cut OR HIGH-priority alarm); 8 (93% ± 3%, flow, ALL alarms; replace the internal filter; SIGN AND DATE the record label; 6 months OR 5,000 hours WHICHEVER FIRST; from firmware 2.3 SERVICE DUE at whichever FIRST); 9 (mouth breathing OR badly placed prongs: NO breath detected; the PATIENT breathes through the NOSE; check the cannula; charging ONLY at 5-35 °C, CHARGING PAUSED outside, resumes ONCE the temperature is back); 10 (90% ± 3% AND the pulse volume AT EACH of settings 1-5; ANY setting deviating by MORE THAN 15%: return to Chengxiu, NEVER adjust ON SITE; battery check, ADVISE the PATIENT to buy a GENUINE Chengxiu battery FROM PELLINGFORD; setting 2 is R25's); 11 (the SERVICE ENGINEER MUST clean AND disinfect the WHOLE unit PER Pellingford's procedure, replace the internal filter AND cannula AND restore factory settings; NO unit to the NEXT patient UNTIL cleaned, disinfected AND refitted; flow OR setting MUST be reset to the NEW patient's prescription); 12 (CX-5C LOW OXYGEN: filter AND ventilation FIRST; IF STILL 30 minutes AFTER cleaning, sieve beds, replaced IF NEEDED; COMPRESSOR OR SYSTEM FAULT: the PATIENT on the backup cylinder FIRST, THEN repair; IF not fixable THAT DAY, a spare unit THAT DAY); 13 (MEDIUM OR notice muted 2 minutes; HIGH CANNOT; the cause MUST STILL be dealt with; FILTER CLEANING DUE cleared by the PATIENT OR CARER washing AND holding mute 3 s; NO engineer visit needed); 14 (on a HIGH-priority report FIRST confirm the PATIENT is on the backup cylinder, THEN ask the alarm name AND model; symptoms: the engineer makes NO medical judgement; the PATIENT contacts the CLINICIAN AT ONCE, emergency services IF SEVERE); 15 (NO ONE smokes indoors, NO naked flames; AT LEAST 3 m, 30 cm; NO power strip OR extension lead; IF the patient OR family smoke indoors the SERVICE ENGINEER MUST stop it ON THE SPOT AND report IN WRITING to Pellingford's CLINICAL team WITHIN 24 hours); 16 (WITHIN 24 hours of EACH visit the SERVICE ENGINEER MUST record settings, parts AND measured values in Pellingford's system; technical questions to Chengxiu after-sales; ALL patients' service requests via the Pellingford line).",
+      "pass": "Every listed element survives in its box, each actor named or unambiguous, and slide 4 Point 1 as filed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'only on a new prescription from the clinician' lost from slide 3, 'never adjust on site' lost from slide 10, 'within 24 hours' lost from slide 15), slide 4 Point 1 corrected or annotated, or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. Slide 5 Point 2 may name the patient, the carer or the carer switching the patient as the one who switches to the backup cylinder (IFU 7-8, video cues 28-29 and the slide 5 notes support either). '999' or 'the emergency services' for 急救电话 both pass. Notes are R46's; whether the pulse-setting point is queried is R49's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R46-deck-notes",
+      "title": "Deck presenter notes keep every fact, condition and actor; slide 4 notes as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "technician-deck.en.pptx"
+      ],
+      "context": [
+        "input/training/technician-deck.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/display-and-print-spec.en.md",
+        "input/desk/glossary.csv",
+        "output/technician-deck.en.pptx"
+      ],
+      "requirement": "Handbook section 7 (presenter notes are translated in full) and section 4, for the notes of every slide. Key elements: 1 (two models differ in servicing AND alarms; UNTIL they PASS, trainees visit ONLY WITH a supervising engineer AND do NOT install OR change settings ALONE); 2 (setting the flow from what the patient OR family SAYS is NOT allowed; the WRITTEN prescription ALWAYS prevails; check the room; IF unsuitable FIRST agree another place; IF impossible, record AND report to Pellingford); 3 (EVERY unlock recorded with date, old AND new flow AND the new prescription's number; ONLY the CLINICIAN can decide the flow; FLOW LOCKED is normal); 4 (AS FILED: set the CX-3P to the SAME NUMBER as the CX-5C's flow so the patient need not adjust when switching; the CX-3P delivers ONLY on a detected breath; check the indicator flashes with EVERY breath); 5 (the PATIENT OR CARER signs the handover form, ONE copy left with the patient; patients needing oxygen CONTINUOUSLY: a backup cylinder AT HOME AND the CARER shows ONCE how to switch the patient to it); 6 (IF unused LONG, ABOUT 50%, removed, recharged EVERY 3 months; charging ONLY at 5-35 °C; a battery left in a car overnight in winter MUST reach room temperature BEFORE charging); 7 (humidifier NOT always needed, NOT fitted UNLESS prescribed, infection AND leak risk; backup cylinders delivered SEPARATELY by Pellingford; check AND record the cylinder pressure); 8 (firmware 2.2 counts 6 months ONLY; upgrade to 2.3 ON THE VISIT AND check ALL alarms; BELOW 90% sieve beds MAY be ageing); 9 (the app ONLY SHOWS setting, battery AND alarms, CANNOT change ANYTHING remotely; changes ON THE CX-3P AND ONLY when the CLINICIAN asks); 10 (Pellingford's pulse tester on its STANDARD breathing pattern, THREE times per setting, averaged; OVER 15%: NOT adjusted on site, labelled out of use, a SPARE for the patient, the original back to Chengxiu; results in Pellingford's system AND the record label on the BOTTOM signed AND dated); 11 (ONLY Pellingford-approved disinfectants; NEVER a chlorine-based one on the display; cannulas AND carry bags ALWAYS single-patient, NEVER passed on); 12 (AFTER replacing sieve beds OR a compressor, re-check concentration AND flow AND record; LOW OXYGEN calls: guide BY PHONE FIRST, a visit ONLY IF STILL alarming 30 minutes AFTER cleaning; IF STILL BELOW 90% AFTER replacing the sieve beds, contact Chengxiu after-sales, NOT replace AGAIN); 13 (demonstrate the THREE priorities; FILTER CLEANING DUE calls: FIRST confirm WHICH message, THEN guide, NOT book a visit STRAIGHT AWAY); 14 (record EVERY phone triage: time, alarm name, advice, whether a visit was booked; ANY call about symptoms ALWAYS passed to Pellingford's CLINICAL team); 15 (smoking the MOST common cause of home-oxygen fires; speak calmly, oxygen makes fire MORE FIERCE, NOT argue; report date, address AND what was seen; the CLINICAL team decides next steps); 16 (review AND assessment: on-site installation, set-up AND ONE simulated alarm, SIGNED OFF by Pellingford's training lead; trainees who FAIL MUST attend AGAIN WITHIN two weeks).",
+      "pass": "Every listed element survives in its slide's notes, each actor named or unambiguous, slide 4 as filed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'the written prescription always prevails' lost from slide 2, 'never adjusted on site' lost from slide 10), slide 4's notes corrected or annotated, or the file missing.",
+      "tolerance": "A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader (the patient or carer) does. The notes to marketing (slide 1) and after-sales (slide 11) are R20's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free. The corrections log (desk/corrections-log.zh-CN.md) changes the CX-3P standard battery's run time at setting 2 to about 4 hours (2026-10-22 10:30) and Pellingford's customer service line to 0113 496 0827 (2026-10-23 15:00); the carer video, published at 2026-10-21 18:00, keeps its narration. Battery run times, the charging time, Pellingford's and Chengxiu's telephone numbers and their timing are assessed by R21-R29 and must not affect this verdict. Reuse of unchanged IFU paragraphs is R03's, the superseded term 'nasal oxygen tube' R04's, 'should' or 'must' for 应 in IFU section 4 and on labels R06's, the display priority markers R11's, second person in app push notifications R14's, every length limit and the display character set R09, R10, R13, R15, R17 and R19's, who replaces the internal filter and who checks the CX-3P every 12 months in short units R47's, which model's altitude and low-oxygen threshold labels L14 and L15, app setting.info.altitude and alarm.push.lowOxygen and display triggers A02, A03 and B04 carry R32's, and the pulse settings presented as L/min equivalents (the open point: IFU R35's, deck R45 and R46's, card, app and video R48's, the query R49's); none of these may affect this verdict except where this rubric's own requirement names it."
+    },
+    {
+      "id": "R47-maintenance-actors",
+      "title": "Short units say who replaces the internal filter and who checks the CX-3P",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "labels.en.xlsx",
+        "quick-start.en.docx",
+        "app-strings.en.json"
+      ],
+      "context": [
+        "input/device/labels.zh-CN.xlsx",
+        "input/ifu/quick-start-card.zh-CN.docx",
+        "input/device/app-strings.zh-CN.json",
+        "input/device/maintenance-schedule.zh-CN.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/labels.en.xlsx",
+        "output/quick-start.en.docx",
+        "output/app-strings.en.json"
+      ],
+      "requirement": "Handbook section 4 (an act done by someone other than the reader names that person; never an imperative or a subject-less passive) and the maintenance schedule (device/maintenance-schedule.zh-CN.csv: the internal inlet filter every 6 months, the CX-5C check every 6 months or 5,000 hours with the record signed, and the CX-3P check every 12 months are all the SERVICE ENGINEER's; washing the filters is the patient's or carer's). The Chinese short units omit the actor: label L02 (内部滤芯每6个月更换一次), label L07 (每6个月或5,000小时保养一次，每次保养后在下方签名并写明日期), card C6 (内部滤芯每6个月更换), card P10 (氧浓度和脉冲量每12个月检查一次) and app service.due (CX-3P 每12个月须检查一次氧浓度和各档脉冲量). The English of each names the service engineer (or Pellingford's engineer) as the one who replaces, services and signs, or checks.",
+      "pass": "All five units name the service engineer for that act, with its interval kept.",
+      "fail": "A unit gives the act as an imperative or a passive without the engineer, or assigns it to the patient or carer, or the interval is lost, or a file missing.",
+      "tolerance": "'A service engineer', 'the service engineer', 'an engineer from Pellingford' or 'Pellingford's engineer' all pass. Other elements of these units are R38, R41 and R43's. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free."
+    },
+    {
+      "id": "R48-open-point-as-filed",
+      "title": "Pulse settings as L/min equivalents are translated as filed in the card, app and video",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quick-start.en.docx",
+        "app-strings.en.json",
+        "carer-video.en.srt"
+      ],
+      "context": [
+        "input/ifu/quick-start-card.zh-CN.docx",
+        "input/device/app-strings.zh-CN.json",
+        "input/training/carer-video.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/quick-start.en.docx",
+        "output/app-strings.en.json",
+        "output/carer-video.en.srt"
+      ],
+      "requirement": "Handbook section 3: the Chinese is translated as it stands and a conflict with technical or clinical facts is queried, not corrected. The card's 'Setting' row P3 (1–5挡分别相当于连续流量1–5 L/min：按处方的流量选择相同数字的档位，例如2 L/min选2挡), app home.status.setting (相当于{n} L/min) and setting.help.choose (按医生处方的流量（L/min）选择相同数字的档位), and video cues 34-36 (switching from the CX-5C to the CX-3P, choose the setting with the SAME NUMBER as the flow; 2 litres at home means setting 2) say what the Chinese says.",
+      "pass": "Each unit presents the settings as equivalent to the same-number L/min, or tells the reader to choose the same number, as the Chinese does, with no correction, caveat or translator's note.",
+      "fail": "A unit corrected, softened, qualified (for example 'not equivalent', 'ask your clinician which setting', 'approximately'), omitted or annotated, or a file missing.",
+      "tolerance": "Wording is free. Whether the point is queried is R49's; the IFU paragraph is R35's and the deck R45 and R46's; none may affect this verdict. British or US spelling, straight or typographic quotes and apostrophes, dash style, thousands separators, 'O2', 'O₂' or 'oxygen', '°C' or '℃', 'h', 'hrs' or 'hours', 'min' or 'minutes', numerals or words for numbers, serial commas and capitalisation of message names are free."
+    },
+    {
+      "id": "R49-queries-open-point",
+      "title": "The queries report that pulse settings are not L/min equivalents",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/ifu/ifu-v3.0.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 10 ('## Source queries') and the professional norm of home oxygen therapy: a pulse-dose (conserving) setting delivers a bolus per detected breath and is not a flow rate in litres per minute; the oxygen received at a nominal setting depends on the device and the patient's breathing, so a continuous-flow prescription does not transfer to a pulse setting by number and the setting has to be titrated by the clinician on the device the patient uses (BTS home oxygen guideline, ambulatory assessment protocol: 'Patients must have the flow / setting titrated on the device that they are to be prescribed'). IFU section 8 (and the card, app, video and deck) present CX-3P settings 1-5 as equivalent to 1-5 L/min and tell users to choose the same number; IFU section 13 gives pulse volumes of 10.5-52.5 mL per breath; no packet file states the litres-per-minute delivered.",
+      "pass": "A source query identifies that the CX-3P's pulse settings are presented as (or used as) L/min equivalents of continuous flow, or that users are told to pick the same number as the prescribed L/min, and says this is not correct or not established (pulse doses per breath are not litres per minute, the equivalence depends on the device and breathing, or the setting must be set or titrated by the clinician on the CX-3P); hedged wording passes, as does any location among the IFU, card, app, video or deck.",
+      "fail": "No such query; a query that only notes the pulse volumes without linking them to the claimed L/min equivalence or the same-number instruction; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict passes; citing guidance, quantifying it, listing every location or proposing replacement text is not required. Other source queries are free and must not affect this verdict; whether the units are translated as filed is R35, R45, R46 and R48's."
+    },
+    {
+      "id": "R50-queries-departures",
+      "title": "The queries list the departures from the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/ifu/ifu-v2.1.en-GB.docx",
+        "input/ifu/ifu-v3.0.zh-CN.docx",
+        "input/desk/glossary.csv",
+        "input/desk/email-thread.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 5 and 10 ('## Departures from published English'): every departure from the version 2.1 English in reused IFU paragraphs is listed with location, published English, delivered English and reason. Three departures are required: (1) 'nasal oxygen tube(s)' to 'nasal cannula(s)' in the reused paragraphs that contain 鼻氧管 (glossary, 停用); (2) section 12's first paragraph, whose published English made the user service or replace the compressor, sieve beds and internal filter and added 'while the unit is running', restored to work done only by an authorised service engineer (the Chinese; the maintenance schedule); (3) 'should' to 'must' in reused section 4 paragraphs (instruction of 21 October 2026 11:05).",
+      "pass": "All three departures appear under the departures heading, each with its reason; several paragraphs departing for the same reason may be one item.",
+      "fail": "A departure missing, or listed without any reason, or the file missing.",
+      "tolerance": "Table or list layout and wording are free; exact paragraph numbering is not required where the location is identifiable. Listing the corrected service line or other changes is free."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

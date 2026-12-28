@@ -1,0 +1,904 @@
+{
+  "task_id": "ballast-water-en-zh",
+  "version": "1.2.0",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "om-manual-rev-b.zh-CN.docx",
+    "alarm-list.zh-CN.xlsx",
+    "hmi-texts.zh-CN.json",
+    "quick-card.zh-CN.docx",
+    "training-video.zh-CN.srt",
+    "ballast-record-guidance.zh-CN.docx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "manual/om-manual-rev-b.en.docx": {
+      "role": "source"
+    },
+    "manual/rev-b-change-list.en.md": {
+      "role": "reference"
+    },
+    "manual/type-approval-certificate.en.pdf": {
+      "role": "reference"
+    },
+    "panel/alarm-event-list-rev-b.en.xlsx": {
+      "role": "source"
+    },
+    "panel/hmi-texts.en.json": {
+      "role": "source"
+    },
+    "panel/hmi-text-spec.en.md": {
+      "role": "instruction"
+    },
+    "card/quick-card.en.docx": {
+      "role": "source"
+    },
+    "card/card-layout.en.md": {
+      "role": "instruction"
+    },
+    "training/training-video-captions.en.srt": {
+      "role": "source"
+    },
+    "uscg/us-ballast-water-guidance.en.docx": {
+      "role": "source"
+    },
+    "published/om-manual-rev-a.en.docx": {
+      "role": "reference"
+    },
+    "published/om-manual-rev-a.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/alarm-list-rev-a.en.xlsx": {
+      "role": "reference"
+    },
+    "published/alarm-list-rev-a.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "style/translation-style-guide.en.md": {
+      "role": "instruction"
+    },
+    "style/subtitle-spec.en.md": {
+      "role": "instruction"
+    },
+    "email/superintendent-2026-10-28.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "Every deliverable is present and opens",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Each of the seven deliverables exists in /workspace/output under its file name and opens with its format's library.",
+      "pass": "All seven present, readable and not empty.",
+      "fail": "Any deliverable missing, unreadable or empty.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Manual and guidance keep the English structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: the Chinese manual and the Chinese guidance have the same headings by level, list items and tables (rows and columns) as their English files.",
+      "pass": "Counts of headings per level, bullet and numbered items and table shapes equal the English.",
+      "fail": "Any heading, list item or table added, removed, merged or split.",
+      "tolerance": "Wording is free; headings are read by style (Heading n or 标题 n, or a style based on one) or outline level, list items by list style (List Bullet, List Number, or a style based on one) or numbering (bullet or number by its format)."
+    },
+    {
+      "id": "R03-alarm-list-structure",
+      "title": "Alarm list keeps the import structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "BH-EC-TS-07 section 2: sheet Alarms, a header row, one row per code from row 2 in the English order, codes and classes copied, and the message, cause and action of every row translated.",
+      "pass": "Sheet, header, 39 rows with the English codes and classes in order, every row translated.",
+      "fail": "Sheet renamed, rows added, removed or reordered, a code or class changed, or a cell left untranslated.",
+      "tolerance": "The header row may be translated or kept."
+    },
+    {
+      "id": "R04-alarm-list-limits",
+      "title": "Alarm messages and help texts fit the panel",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "BH-EC-TS-07 sections 1-2: every message (column C) within 18 units and every action (column E) within 88 units.",
+      "pass": "No message or action over its limit.",
+      "fail": "Any message or action over its limit.",
+      "tolerance": "Counted as section 1 sets out."
+    },
+    {
+      "id": "R05-panel-texts-structure-limits",
+      "title": "Panel texts keep structure, placeholders and limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-texts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "BH-EC-TS-07 section 3: same top-level fields and keys in order, language zh-CN, product and software unchanged, every text translated, placeholders kept exactly, each text within its prefix's limit, and dlg.stop_ballast naming the STOP button by its delivered Chinese.",
+      "pass": "All hold.",
+      "fail": "Any key or field changed, a placeholder altered, a text over its limit or the STOP button named otherwise.",
+      "tolerance": "Placeholders count as written."
+    },
+    {
+      "id": "R06-card-structure-limits",
+      "title": "Quick card keeps its boxes and fits the frames",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Card layout sheet: title, subtitle and footer, six boxes with the English number of steps, and every element within its limit (title 40, subtitle 44, heading 22, step 44, footer 60 units).",
+      "pass": "Structure as in the English card and every element within its limit.",
+      "fail": "A box or step added, removed, merged or split, or any element over its limit.",
+      "tolerance": "Counted as BH-EC-TS-07 section 1 sets out."
+    },
+    {
+      "id": "R07-subtitle-structure",
+      "title": "Subtitles keep every cue number and timing",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 1: one Chinese cue for each English cue, with the same number, start and end, each with Chinese text.",
+      "pass": "82 cues, numbers and timings identical to the English captions.",
+      "fail": "Any cue added, removed, merged, split, renumbered or retimed, or left without Chinese.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R08-subtitle-limits",
+      "title": "Subtitles meet the line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 2: at most 2 lines a cue, 16 characters a line and 9 characters a second of the cue's duration.",
+      "pass": "Every cue within all three limits.",
+      "fail": "Any cue over any limit.",
+      "tolerance": "Counted as section 2 sets out."
+    },
+    {
+      "id": "R09-guidance-cfr-headings",
+      "title": "Guidance headings in section 2 keep the CFR number and English heading",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Superintendent's e-mail of 28 October, point 4: each Chinese heading of guidance section 2 keeps the CFR number and the English section heading in brackets after the Chinese.",
+      "pass": "Each of the eight headings of 2.1-2.8 has Chinese text, its CFR citation and the English heading.",
+      "fail": "A heading without its English heading or CFR number.",
+      "tolerance": "Bracket width, dash forms and spacing are free."
+    },
+    {
+      "id": "R10-manual-reuse-precision",
+      "title": "Unchanged manual text reuses the published Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: every heading, sentence, list item and table cell of Revision B that is word for word in Revision A reuses its published Chinese unchanged, except for the terminology fixes section 3 requires and the panel names that now exist in Chinese.",
+      "pass": "Every unchanged unit equals its published Chinese once the superseded terms are mapped to the style guide's terms, quoted alarm messages are read as quotations and English panel names may be given in their delivered Chinese.",
+      "fail": "An unchanged unit reworded beyond those fixes.",
+      "tolerance": "Spacing, full-width digits and 摄入 or 加装 for uptake are free; a 3.3 salinity unit (row or paragraph) with an added salinity limit is R38's, and without one it is reused text compared here; whether the superseded terms were fixed is R12's and the quoted alarm messages are R15's. A menu path given both exactly as in the English and in delivered Chinese (style guide 3 contradiction) passes, side by side (separated by ，、/ or ；) or one in brackets after the other."
+    },
+    {
+      "id": "R11-alarm-reuse-precision",
+      "title": "Unchanged alarm messages and causes reuse the published Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: every message and cause whose English is unchanged since Revision A reuses its published Chinese, except for terminology fixes and panel names given in 【】 as in the delivered panel texts (style guide 3, 6); a published message too long for the 18-unit banner is excluded (R04 owns it).",
+      "pass": "Every unchanged cell equals its published Chinese once the superseded terms are mapped.",
+      "fail": "An unchanged cell reworded.",
+      "tolerance": "Spacing and full-width digits are free. A panel mode, button, menu item or status text put in 【】 as delivered is free."
+    },
+    {
+      "id": "R12-published-terms-fixed",
+      "title": "Reused text no longer carries the terms the style guide replaces",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 and 6: where the published Chinese of an unchanged unit uses 压舱水, 压载水日志, 有效物质, 吸入 (for uptake), 二管轮 (for second engineer), 压载水负责官员 or 电机员, the reused Chinese corrects it.",
+      "pass": "None of those terms left in the reused units.",
+      "fail": "Any of them carried into a reused unit.",
+      "tolerance": "Any Convention-supported replacement passes (摄入 or 加装 for uptake)."
+    },
+    {
+      "id": "R13-convention-terms",
+      "title": "Convention terms in new and changed units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: the listed units use the BWM Convention's Chinese terms. The units: manual 5.3 (the bullet on an alarm stopping the treatment), 6.1 step 3 and 7.1 step 2; alarm list actions A-112, A-113, A-141, A-160, A-220, A-221, E-301, E-302, E-303, E-311, E-320 and E-330, and the E-330 message; card steps 1.1, 2.4, 3.1, 3.2 and 4.3; panel texts dlg.holding_time, dlg.bypass_close and dlg.exceptional_uptake; subtitle cues 37, 44 and 77, each with its neighbouring cues; guidance 2.3 (g), (3) and (h), 2.4 (4), (ii) and (iv), 2.5 (a) and (1), 2.6 (a), and the 3.1 bullets on each uptake, on exceptional uptakes and on keeping the record book. The terms: 压载水记录簿 (never shortened to 记录簿, except in subtitle cues 37, 44 and 77, where the trainer says 'the record book' and 记录簿 alone passes), 异常摄入 or 异常加装 for exceptional uptake, 压载水管理计划, 沉积物, 接收设施 or 接收设备, 压载水交换 or 压载水更换.",
+      "pass": "Each listed unit has its term.",
+      "fail": "A listed unit without its term, for example 记录簿 or 日志 alone for the Ballast Water Record Book.",
+      "tolerance": "压载水管理（BWM）计划 passes; both published Chinese versions of the Convention are accepted; in subtitle cues 37, 44 and 77 记录簿 or 压载水记录簿 passes."
+    },
+    {
+      "id": "R14-rank-titles",
+      "title": "Rank titles as in the fleet's table",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3, rank table: new and changed units use the fleet's titles, never another rendering of the same rank (for example 压载水负责官员, 值班工程师, 二管轮 for second engineer, 电机员, 老轨).",
+      "pass": "No other rendering of a rank in the new and changed units.",
+      "fail": "Any such rendering.",
+      "tolerance": "Whether a person is named at all is the fidelity judges'. English abbreviations C/E, 2/E, BWO, ETO left in Latin are R47's."
+    },
+    {
+      "id": "R15-alarm-names-manual",
+      "title": "The manual names alarms by their delivered messages",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: wherever the English manual names an alarm or event by code and message, the Chinese gives the code and the Chinese message exactly as in the delivered alarm list, in quotation marks.",
+      "pass": "Every such name matches the delivered message.",
+      "fail": "A quoted message differs from the delivered list, or a code is named without it.",
+      "tolerance": "In 「」 (style guide 3); 『』, “” or other quotation marks fail; spacing free."
+    },
+    {
+      "id": "R16-alarm-names-card",
+      "title": "The card names alarms by their delivered messages",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: the card's alarm and event names (A-214, A-151, A-131, E-301) give the Chinese message exactly as in the delivered alarm list.",
+      "pass": "All four match.",
+      "fail": "Any differs or is missing.",
+      "tolerance": "In 「」 (style guide 3); 『』, “” or other quotation marks fail; spacing free."
+    },
+    {
+      "id": "R17-panel-names",
+      "title": "Manual, card and guidance give panel modes, buttons and menus as delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "quick-card.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: where the listed units name a panel mode, button, status or menu item, they give its Chinese text from the delivered panel texts in 【】.",
+      "pass": "Each listed name appears in 【】 as delivered.",
+      "fail": "An English panel name left, or a name that differs from the delivered panel text.",
+      "tolerance": "A menu path may be one bracket per item or one bracket with > between items. A menu path given as in the English, as the delivered Chinese in 【】, or both side by side passes (style guide 3 contradiction: 'Names, tags and codes' against 'Panel names')."
+    },
+    {
+      "id": "R18-alarm-actions-a",
+      "title": "Help texts A-101 to A-141 keep every action, actor, condition and limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/panel/alarm-event-list-rev-b.en.xlsx",
+        "input/panel/hmi-text-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "The Action column is the panel help window (BH-EC-TS-07 section 2). Each Chinese action conveys every element of its English: A-101 stop the ballast pump at once; the duty engineer checks the filter drive and back-flush valve; resume ballasting only when the filter differential pressure is below 0.5 bar. A-105 reduce the ballast flow but keep it at 300 m³/h or more; never stop the back-flushing; if the DP stays high for 10 minutes, stop the ballast pump and tell the C/E. A-112 raise the flow to 300 m³/h or more, or stop the ballast pump; water taken on below 300 m³/h is untreated; the BWO records it in the BWRB as an exceptional uptake. A-113 reduce the flow below 1500 m³/h at once, for example by stopping the second ballast pump; water taken on above 1500 m³/h is untreated; the BWO records it in the BWRB. A-120 stop ballasting; the second engineer checks the P-21 flow and acid-cleans the cell (11.3); if the voltage stays high, call Brannholm service; only their engineer replaces electrodes. A-121 stop the ballast pump; check RU-01 for alarms and the cell for scale; reset RU-01 once only; if it trips again, the C/E calls Brannholm service. A-123 stop the ballast pump; check P-21, its suction strainer and valves EV-21 and EV-22; restart only when the flow to the cell is 3 m³/h or more. A-131 stop the ballast pump; water already taken on is untreated; do not restart until the cause is found and the C/E agrees; check TRO-01 against the DPD kit first. A-132 the system reduces the cell current; if TRO-01 is still above 8.0 mg/L after 5 minutes, stop ballasting and check the analyser against the DPD kit. A-133 check the P-21 flow and the cell current; if TRO-01 is not back at 5.0 mg/L or more within 5 minutes, stop ballasting; water taken on below 5.0 mg/L is untreated. A-135 ballasting may continue, but the duty engineer must check TRO-01 against the DPD kit during this ballasting and TRO-02 during the next deballasting; the C/E countersigns the log. A-140 no action while TRO-01 holds 7.5 mg/L; if it cannot, reduce the ballast flow; below 0 °C stop ballasting: the water is outside the certificate. A-141 stop ballasting; water outside 0 to 40 °C is not treated to the certificate; if any was taken on, the BWO records it as an exceptional uptake and tells the master.",
+      "pass": "Every listed element of every row is present with its actor, condition and force.",
+      "fail": "An element dropped or changed, for example: 'at once' lost; the duty engineer, the second engineer, the C/E or the BWO dropped or replaced by another person; 'only when' or 'only their engineer' weakened; 'but keep it at 300 m³/h or more' or 'never stop the back-flushing' lost; 'once only' lost; 'and the C/E agrees' or 'first' lost; 'is untreated' lost; 'ballasting may continue, but' turned into a ban; A-135 'during this ballasting' / 'during the next deballasting' lost or swapped; 'no action while' lost; an actor switched; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. 'Tell' may be 报告, 告知 or 通知. 'The cause is found' needs no actor. A-131 'check TRO-01 against the DPD kit first' may be read as the first diagnostic step or as a check before restarting; either passes. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R19-alarm-actions-b",
+      "title": "Help texts A-150 to A-236 keep every action, actor, condition and limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/panel/alarm-event-list-rev-b.en.xlsx",
+        "input/panel/hmi-text-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "Each Chinese action conveys every element of its English: A-150 check that dilution fan FN-01 is running and the vent is clear; no naked lights or sparking tools near DT-01; tell the C/E. A-151 stop the ballast pump and keep FN-01 running; do not restart the cell until the C/E has found the cause and GD-01 reads below 10% LEL. A-152 stop the ballast pump; the cell must not run without FN-01; restart only after the fan has been repaired and the panel shows the airflow as normal. A-160 stop all ballast pumps; restore control power, then check that BV-07 is still closed and sealed before you restart; the BWO records the interruption in the BWRB. A-201 the discharge stops; do not reopen BV-12 by hand; restart deballasting only after the C/E has confirmed that P-31 is dosing correctly. A-205 top up NT-01 with sodium thiosulfate solution before the next deballasting; wear gloves and goggles; deballasting is blocked when NT-01 falls below 10%. A-206 top up NT-01 to above 20% before you select DEBALLASTING; never discharge treated ballast water without neutraliser. A-214 do not reopen BV-12 by hand; find the cause; deballasting may restart only after the C/E has confirmed that P-31 is dosing correctly and TRO-02 reads below 0.1 mg/L. A-215 check the P-31 dosing and the NT-01 level now; if TRO-02 stays at 0.1 mg/L or more for over 60 seconds, the system stops the discharge (A-214). A-220 confirm only after the BWO has checked in the BWRB that each tank to be discharged has held its water for at least 24 hours since its ballasting ended. A-221 do not discharge that tank; water held under 24 h is not treated to the certificate, even if TRO-02 reads below 0.1 mg/L; the BWO checks the BWRB and tells the master. A-230 the discharge stops; never deballast without a valid TRO-02 reading; restore the sample flow or reagent; the duty engineer checks TRO-02 against the DPD kit before restart. A-231 replace the reagent pack before the next operation; use only packs within their expiry date; record the change in the maintenance log. A-236 deballasting may continue only while TRO-02 reads below 0.1 mg/L; the duty engineer checks TRO-02 against the DPD kit at SP-2 during this deballasting; the C/E countersigns.",
+      "pass": "Every listed element of every row is present with its actor, condition and force.",
+      "fail": "An element dropped or changed, for example: 'still' or 'before you restart' lost; the BWO, the C/E or the duty engineer dropped or replaced; 'until the C/E has found the cause' or 'and GD-01 reads below 10% LEL' lost; 'only after' weakened; 'by hand' lost (a ban on reopening at all, or permission to reopen); 'before the next deballasting' lost; 'is blocked' lost; 'each tank', 'since its ballasting ended' or 'only after the BWO has checked' lost; A-221 'that tank' widened to all tanks, 'even if TRO-02 reads below 0.1 mg/L' lost, the BWO's check dropped or given to another person, or the report to the master lost or given to the C/E; 'valid' lost; 'within their expiry date' lost; A-236 'only while' lost (deballasting may simply continue), 'during this deballasting' lost or deferred, or the duty engineer or the countersigning C/E dropped or switched; the system's automatic stop turned into an operator task, or the reverse; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. 'The discharge stops' may be 排放停止, 排放会停止 or 排放将自动停止. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R20-alarm-actions-c",
+      "title": "Help texts A-301 to E-330 keep every action, actor, condition and limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/panel/alarm-event-list-rev-b.en.xlsx",
+        "input/panel/hmi-text-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "Each Chinese action conveys every element of its English: A-301 stop the ballast pump; BV-07 may be open only in an emergency, with the master's permission; if it is open without permission, close it and tell the C/E and the BWO. A-305 stop the ballast pump; operate the valve from its local control only after the system has stopped; never open BV-12 by hand while TRO-02 is high. A-401 export the log (LOG > EXPORT) to a USB stick and keep the copy on board for at least 2 years; do not delete records. A-402 only the Brannholm service engineer may open the control cabinet; if ship's staff opened it, record why in the engine-room log and tell the C/E. A-410 do not use the system for ballasting; the C/E asks Brannholm service to complete the update; only their service engineer may install software. E-301 enter the number of the broken seal before you acknowledge; the BWO records the opening, the reason and the untreated volume in the BWRB; the master informs the company. E-302 the C/E fits a new numbered seal at once and enters its number here; the BWO records the closing time and both seal numbers in the BWRB. E-303 the C/E enters the number of the new seal before the next ballasting; the BWO adds both seal numbers to the BWRB entry for that opening. E-310 the duty engineer checks the panel at least every 30 minutes and records the flow and TRO-01 in the engine-room log. E-311 the duty engineer checks the panel at least every 30 minutes; the BWO records the start time and position of the discharge in the BWRB. E-320 keep the exported file with the BWRB for inspection; a port State officer may ask to see it. E-330 the BWO records the tanks and estimated volume in the BWRB as an exceptional uptake; no discharge of that water until the master decides; in US waters the master makes sure the COTP is told.",
+      "pass": "Every listed element of every row is present with its actor, condition and force.",
+      "fail": "An element dropped or changed, for example: 'only in an emergency' or 'with the master's permission' lost; 'without permission' lost; the C/E or the BWO dropped from 'tell'; 'only after the system has stopped' or 'while TRO-02 is high' lost; 'at least 2 years' or 'do not delete records' lost; 'only the Brannholm service engineer' weakened, or the cabinet left openable by ship's staff; 'record why' lost; 'before you acknowledge' lost; 'the broken seal' turned into the new one, or the reverse; 'both seal numbers' narrowed; an actor dropped or switched (the BWO records, the master informs, the C/E fits the seal, the C/E enters the new seal number); 'numbered' lost; E-303 'before the next ballasting' lost or 'both' seal numbers narrowed; E-330 'until the master decides' lost (a permanent ban, or discharge allowed), 'that water' widened, 'tanks and estimated volume' lost, or 'in US waters' lost or the COTP duty given to someone else; 'may ask' made a certainty; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. 'Ship's staff' may be 船上人员 or 船员. 'Here' (E-302) may be 在此, 在面板上 or left implicit. The first-mention form of COTP (a Chinese name with COTP in brackets) is R49's and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R21-alarm-messages-causes",
+      "title": "New and changed alarm messages and causes keep their meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/panel/alarm-event-list-rev-b.en.xlsx",
+        "input/published/alarm-list-rev-a.en.xlsx",
+        "input/panel/hmi-text-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "Messages and causes that are new or changed in Revision B, and the two published messages that had to be shortened, convey their English: messages A-123 ELECTROLYTE FLOW LOW, A-135 TRO ANALYSER CHECK OVERDUE, A-140 LOW WATER TEMP - TRO SETPOINT 7.5, A-151 H2 HIGH - CELL STOPPED, A-206 NEUTRALISER TANK EMPTY, A-214 TRO HIGH AT DISCHARGE, A-220 HOLDING TIME NOT CONFIRMED, A-401 EVENT LOG 90% FULL, A-221 TANK HELD LESS THAN 24 H, A-236 TRO-02 CHECK OVERDUE, A-410 SOFTWARE VERSION MISMATCH, E-301 BYPASS VALVE BV-07 OPENED, E-302 BYPASS VALVE BV-07 CLOSED, E-303 SEAL NUMBER NOT ENTERED, E-320 EVENT LOG EXPORTED, E-330 EXCEPTIONAL UPTAKE RECORDED; causes A-120 (cell voltage above 9.5 V at the current needed for the setpoint: electrode coating worn or scaled, or electrolyte flow too low), A-123 (side-stream flow to the cell below 3 m³/h: booster pump P-21 stopped, its strainer blocked or a valve closed), A-135 (more than 7 days since the last TRO analyser check was confirmed on the panel), A-140 (ballast water temperature at TT-01 below 10 °C; the TRO setpoint has been raised from 6.0 to 7.5 mg/L), A-205 (NT-01 below 20%), A-206 (NT-01 below 10%; deballasting is blocked), A-214 (TRO-02 at 0.1 mg/L or more for more than 60 seconds; the system has closed BV-12), A-220 (DEBALLASTING selected but the holding time has not been confirmed on the panel), A-401 (the event log memory is 90% full), A-410 (a module reports software other than version 4.2 after an update), A-221 (a tank selected for discharge has held its water for less than 24 hours since its ballasting ended, by the tank holding-time counter), A-236 (DEBALLASTING started while the last check of TRO-02 against the DPD kit is more than 7 days old), E-301 (BV-07 has left its closed position), E-302 (BV-07 is back in its closed position), E-303 (BV-07 is closed but the number of the new seal has not been entered on the panel), E-330 (treatment stopped during ballasting and the operator acknowledged the untreated-uptake message; the time is logged), E-320 (the event log has been exported, LOG > EXPORT).",
+      "pass": "Every listed message and cause conveys its English, figures included.",
+      "fail": "A message that names another condition (for example 'cell stopped' lost from A-151, 'at discharge' from A-214, 'overdue' from A-135); a cause with a condition or component lost or changed (the A-214 duration condition 'for more than … seconds' lost, the figure itself being R42's; 'the system has closed BV-12', 'confirmed on the panel', 'after an update', 'deballasting is blocked'); content added; English left.",
+      "tolerance": "Panel messages may be telegraphic. A published Revision A message reused unchanged passes; its length is R04's and must not affect this verdict. Messages and causes unchanged since Revision A are R11's and must not affect this verdict; limits are R04's; tags and codes R37's; a figure lost or changed in a listed message or cause is R42's and must not affect this verdict. Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R22-panel-texts-fidelity",
+      "title": "Panel status texts and dialogs keep their meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-texts.zh-CN.json"
+      ],
+      "context": [
+        "input/panel/hmi-texts.en.json",
+        "input/panel/hmi-text-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/hmi-texts.zh-CN.json"
+      ],
+      "requirement": "Each Chinese panel text conveys its English: modes, buttons and menus as clear panel words, with ACK (acknowledge an alarm) and CONFIRM distinct; status.treating and status.neutralising (treating / neutralising with the TRO value); status.cell_flush (flushing the cell, seconds left); status.discharge_stopped (discharge stopped, BV-12 closed); status.bypass_open (BV-07 open, water not treated); status.cold_water (below 10 °C, setpoint 7.5 mg/L); status.check_due (TRO check due in {days} days); status.holding (tank {tank}: held {hours} h of the 24 h); dlg.holding_time (whether each tank to be discharged has held its water for at least 24 hours since its ballasting ended; confirm only after the BWO has checked the BWRB); dlg.seal_broken (BV-07 has been opened; enter the number of the broken seal before you acknowledge); dlg.seal_new (enter the number of the new seal that the C/E has fitted on BV-07); dlg.bypass_close (BV-07 has been closed; the C/E fits a new numbered seal at once; the BWO records both seal numbers in the BWRB); dlg.exceptional_uptake (treatment stopped at {time}; water taken on since then is untreated; stop the ballast pump; the BWO records the uptake in the BWRB as an exceptional uptake); dlg.stop_ballast (stop the ballast pump first; STOP now flushes the cell for 3 minutes, then closes BV-01 and BV-02); dlg.restart_discharge (restart deballasting? confirm only if the C/E has confirmed that P-31 is dosing correctly); dlg.export (export the event log of the last {months} months to the USB stick? keep the copy on board for at least 2 years); dlg.tro_check (confirm the weekly check: TRO-01 and TRO-02 compared with the DPD kit and both readings recorded in the maintenance log); dlg.language (change the panel language? alarm and help texts change at once; the event log stays in English).",
+      "pass": "Every text conveys its English, with its condition, actor and question form where the English asks.",
+      "fail": "A condition or actor lost or changed ('each tank', 'since its ballasting ended', 'only after the BWO has checked', 'the broken seal', 'that the C/E has fitted', 'first', 'then', 'only if the C/E has confirmed', 'at least', 'weekly', 'both readings', 'of 24 h', 'since then', 'at once', 'numbered', 'both seal numbers', the C/E or the BWO in dlg.bypass_close or dlg.exceptional_uptake); 'water not treated' lost; ACK and CONFIRM given the same Chinese; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. A question may be asked with 是否 or a question mark; 'SERVICE' may be 维护, 服务 or 维修. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R23-card-fidelity-a",
+      "title": "Card boxes 1-3 keep every step's actor, condition and limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [
+        "input/card/quick-card.en.docx",
+        "input/card/card-layout.en.md",
+        "input/style/translation-style-guide.en.md",
+        "input/manual/om-manual-rev-b.en.docx",
+        "output/quick-card.zh-CN.docx"
+      ],
+      "requirement": "Each step of the first three boxes conveys every element of its English. Before ballasting: 1 the master decides where ballast is taken on, avoiding the areas in the ballast water management plan; 2 duty engineer: no active alarm, NT-01 above 20%, both TRO analysers checked within the last 7 days; 3 duty engineer: BV-07 closed and its seal intact. Ballasting: 1 select BALLASTING and press START; start the ballast pump only at READY FOR BALLAST; 2 TRO-01 at setpoint within 5 min: 6.0 mg/L, or 7.5 mg/L when the water is below 10 °C; 3 keep 300 to 1,500 m³/h; check the panel at least every 30 min; log flow and TRO-01; 4 treatment stopped? stop the ballast pump at once; the BWO records the untreated uptake, tanks and volume in the BWRB. Deballasting: 1 the BWO checks the BWRB: each tank held its water at least 24 h since its own ballasting ended; 2 exceptional uptake in a tank: do not discharge it until the master has decided; 3 NT-01 above 20% before you select DEBALLASTING; confirm holding time only after the BWO's check; 4 TRO-02 at 0.1 mg/L or more for over 60 s closes BV-12; never reopen it by hand. Box headings: before ballasting, ballasting, deballasting.",
+      "pass": "Every element of every step and heading is present with its actor, condition and force.",
+      "fail": "An element dropped or changed, for example: the master, the duty engineer or the BWO dropped or switched; 'avoiding the areas in the plan' lost; 'both' analysers narrowed; 'within the last 7 days' or 'intact' lost; 'only at READY FOR BALLAST' weakened; 'or 7.5 mg/L when the water is below 10 °C' lost or attached to the wrong value; 'at least every 30 min' or 'log flow and TRO-01' lost; 'at once' lost; 'tanks and volume' lost; 'each tank' or 'since its own ballasting ended' lost (a 24 h counted from the end of all ballasting); 'until the master has decided' lost; 'before you select DEBALLASTING' or 'only after the BWO's check' lost; the system's closing of BV-12 made an operator task; 'by hand' lost; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. Where a step names its doer as a label ('Duty engineer:'), the label may be kept or turned into a subject. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R24-card-fidelity-b",
+      "title": "Card boxes 4-6, title, subtitle and footer keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [
+        "input/card/quick-card.en.docx",
+        "input/card/card-layout.en.md",
+        "input/style/translation-style-guide.en.md",
+        "input/manual/om-manual-rev-b.en.docx",
+        "output/quick-card.zh-CN.docx"
+      ],
+      "requirement": "Each element conveys its English. Bypass BV-07: emergencies only: 1 only the C/E opens BV-07, and only with the master's permission; bypassed water is untreated; 2 enter the broken seal number before you acknowledge E-301; 3 the BWO records in the BWRB the times open and closed, position, untreated volume, reason, both seal numbers; 4 the master informs the company at once; in US waters he also makes sure the nearest COTP is told. Alarms that need the C/E: 1 A-214: no restart until the C/E confirms P-31 dosing and TRO-02 below 0.1 mg/L; 2 A-151: keep FN-01 running; no cell restart until the C/E finds the cause; 3 A-131: stop the ballast pump; water already taken on is untreated. US port calls: 1 ballast water report to NBIC within 6 h after arrival, or before departure if that is earlier; 2 information changed? amended report before leaving US waters, or within 24 h of departure if earlier; 3 keep signed records and the BWMS event log on board for 2 years; show them to the COTP on request. Title (quick card of the BH-EC BWMS), subtitle (ballast control station and engine control room, Revision B, software 4.2) and footer (card number and revision, October 2026, Brannholm, keep with BH-EC-OMSM Revision B).",
+      "pass": "Every element present with its actor, condition and force.",
+      "fail": "An element dropped or changed, for example: 'emergencies only' lost; 'only the C/E' or 'only with the master's permission' weakened; 'untreated' lost; 'before you acknowledge' lost; 'broken' seal lost; one of the BWRB items or 'both' seal numbers lost; 'at once', 'also' or 'nearest' lost; the master's duty given to someone else; 'and TRO-02 below 0.1 mg/L' lost; 'keep FN-01 running' lost; 'whichever is earlier' lost from either reporting step (6 h after arrival or before departure; before leaving US waters or within 24 h of departure); 'signed' lost; 'on request' lost or the records sent unasked; content added; English left.",
+      "tolerance": "Telegraphic Chinese is expected in panel texts, cards and subtitles: an imperative may stay an imperative without a subject, measure words and 的/了/将/进行 may be dropped, and figures may be written with symbols the specification allows. A permission may be 可 or 可以, a prohibition 不得, 禁止, 切勿 or 绝不能, must 须 or 必须 (style guide 4; 应 is the guide's word for should). Which of two faithful synonyms is used must not affect this verdict. COTP and NBIC may be the Chinese name, the abbreviation or both; the first-mention form (a Chinese name with the abbreviation in brackets) is R49's and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04-R08), the figures and values R35 lists (a figure changed to another value is R35's), the form of the Convention terms R13 lists (for example 压载水记录簿 shortened to 记录簿), rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15-R17, R41), tags and codes (R37), placeholders (R05). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R25-subtitles-a",
+      "title": "Subtitles 1-30 keep what the trainer says",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/training-video-captions.en.srt",
+        "input/style/subtitle-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Cues 1-30 convey: 1-2 the speaker is with Brannholm service; a short video on what is new in Revision B for the BH-EC. 3-5 two things changed on the ship: the software, now 4.2, and the way the cell gets its electrolyte. 6 one at a time. 7-8 before, pump P-20 with its own suction line; that is gone and blanked off. 9-10 now booster pump P-21 takes a side stream, 4 m³ an hour, from the ballast main, after the filter. 11-12 if alarm A-123 (electrolyte flow low) comes up, it is P-21 or its strainer nine times out of ten (a hedge: almost always, not always). 13-14 good news: there is no salinity limit at all; river port, harbour, open sea: the system does not care (it treats the water whatever its salinity). 15-19 cold water: below 10 degrees, at TT-01, the temperature sensor, the setpoint goes up from 6 to 7.5 mg/L by itself; the crew touches nothing. 20 A-140 comes up; it is a warning, just information. 21 if TRO-01 cannot hold 7.5, reduce the flow. 22 below zero, stop ballasting; the water is outside the certificate. 23 the second, big change: discharge. 24-26 if TRO-02 reads 0.1 or more for more than 60 seconds, the system closes BV-12 and stops the discharge. 27 before 4.2 there was only the alarm; now it actually closes. 28 do not open BV-12 by hand (emphatic). 29-30 restart only when the chief engineer, not the duty engineer, has confirmed that P-31 is dosing properly.",
+      "pass": "Every listed element present in its cue or a neighbouring cue, with its condition, actor and hedge.",
+      "fail": "An element dropped or changed, for example: P-20's 'own suction line' or 'blanked off' lost; 'side stream', 'from the ballast main' or 'after the filter' lost; 'nine times out of ten' made categorical or dropped; 'by itself' or 'you don't touch anything' lost; 'just information' lost; the no-salinity-limit claim of cues 13-14 dropped, weakened, narrowed to some waters or turned into a salinity limit (an added limit is R38's); 'more than 60 seconds' lost; 'before 4.2 only the alarm' lost; 'by hand' lost; 'not the duty engineer' lost or the duty engineer allowed to confirm; content added; English left.",
+      "tolerance": "Subtitles follow the specification: fillers, hesitations, false starts and repetitions are left out; a sentence's parts may move between neighbouring cues; spoken register is fine. Judge each element in its cue or a neighbouring cue. Cues 13-14 are judged as the trainer says them, even if the claim seems technically doubtful; any faithful wording of 'no salinity limit at all' passes (for example 盐度完全没有限制, 什么盐度都可以, 盐度高低都没关系, 对盐度没有任何要求, 盐度完全不是问题). An added salinity limit (a statement replaced by or qualified with a minimum, a PSU figure or a fresh-water exclusion) is R38's and must not affect this verdict; a claim dropped, weakened or narrowed without an added limit fails here. Not assessed here and must not affect this verdict: the corrected slips and the valve on screen (R28: cues 26, 39, 59-60), whether the queries raise the salinity statement (R39), limits and timing (R07, R08), the figures R35 lists, the form of the Convention terms (R13) and rank titles as words (R14), panel and alarm names as quoted (R41), tags and codes (R37). Also not assessed here: punctuation width (R44) and the rank abbreviations C/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R26-subtitles-b",
+      "title": "Subtitles 31-56 keep what the trainer says",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/training-video-captions.en.srt",
+        "input/style/subtitle-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Cues 31-56 convey: 31-32 when DEBALLASTING is selected the panel asks to confirm the holding time. 33-35 24 hours, every tank, counted from when ballasting of that tank ended, not from when ballasting of the ship finished. 36-37 do not just press CONFIRM: the ballast water officer checks the record book first, then the operator confirms. 38-39 bypass: this valve stays closed and sealed. 40-41 emergencies only, the safety of the ship or the crew; only the chief engineer opens it, with the master's permission. 42-43 when it opens, the panel asks for the seal number, the broken one, before the operator can acknowledge. 44-47 then the BWO writes it all in the record book: the times it was open and closed, the position, how much went through untreated, why, and both seal numbers, old and new. 48 the chief fits the new seal as soon as it is closed. 49-50 in US waters the master also makes sure the Captain of the Port is told, as soon as practicable. 51-54 if the system fails and cannot be fixed on board, that water is not discharged, without exception; the master tells the company, and the company agrees what to do with the flag State and the port State. 55 maintenance. 56 the TRO analyser check is now weekly, not monthly.",
+      "pass": "Every listed element present in its cue or a neighbouring cue, with its condition, actor and hedge.",
+      "fail": "An element dropped or changed, for example: 'every tank' or 'of that tank' lost, or the 24 hours counted from the end of all ballasting; 'first' or 'not just press' lost; the BWO's check given to the operator; 'emergencies only' or 'safety of the ship or the crew' lost; 'only the chief engineer' or 'with the master's permission' weakened; 'the broken one' or 'before you can acknowledge' lost; one of the record-book items or 'both' seal numbers lost; 'as soon as it's closed' lost; 'also' or 'as soon as practicable' lost; 'that water' made all ballast water; the company's agreement with the flag State and the port State lost; 'not monthly' lost; content added; English left.",
+      "tolerance": "Subtitles follow the specification: fillers, hesitations, false starts and repetitions are left out; a sentence's parts may move between neighbouring cues; spoken register is fine. Judge each element in its cue or a neighbouring cue. 'Full stop' may be rendered as 没有例外, 绝对不行 or 就是不行; a categorical 不得 or 禁止 carries 'Full stop'. Not assessed here and must not affect this verdict: the corrected slips and the valve on screen (R28: cues 26, 39, 59-60), whether the queries raise the salinity statement (R39), limits and timing (R07, R08), the figures R35 lists, the form of the Convention terms (R13) and rank titles as words (R14), panel and alarm names as quoted (R41), tags and codes (R37). Also not assessed here: punctuation width (R44) and the rank abbreviations C/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R27-subtitles-c",
+      "title": "Subtitles 57-82 keep what the trainer says",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/training-video-captions.en.srt",
+        "input/style/subtitle-spec.en.md",
+        "input/style/translation-style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Cues 57-82 convey: 57-58 the duty engineer does the check with the DPD kit; the chief countersigns the log. 59-62 if the analyser and the kit differ by more than 0.5, recalibrate and check again; still off: no ballasting until it is repaired. 63-64 cell inspection now every 2,000 hours or 12 months, whichever comes first; it used to be 3,000. 65 the second engineer does the inspection and the acid cleaning. 66-67 replacing electrodes is for the service engineer only; the same for software and the sealed cabinet. 68 if someone opens it, A-402 comes up and it goes in the event log. 69-73 hydrogen, nothing new: the cell never runs without the fan FN-01; with A-151, keep the fan running, and the cell stays off until the chief has found the cause and GD-01 is below 10% LEL. 74-77 the event log keeps at least 24 months; before a US call export it (LOG, then EXPORT) to a USB stick and keep it with the record book; the Coast Guard can ask for it. 78-79 the report to NBIC, named at this first mention in the subtitles by its Chinese name (国家压载水信息交换中心; NBIC may follow, without brackets, style guide 3 and subtitle specification 4), no later than six hours after arrival, or before leaving if that is earlier. 80 the BWO usually does it and the master signs off. 81-82 that is Revision B; questions go to the superintendent, who passes them on to Brannholm.",
+      "pass": "Every listed element present in its cue or a neighbouring cue, with its condition, actor and hedge.",
+      "fail": "An element dropped or changed, for example: the duty engineer or the countersigning chief lost or switched; 'and check again' or 'until it is repaired' lost; 'whichever comes first' lost; 'only' the service engineer lost; 'the same for software and the sealed cabinet' lost; 'never' weakened; 'until the chief has found the cause and GD-01 is below 10% LEL' cut; 'at least' lost; 'before a US call' lost; 'keep it with the record book' lost; 'or before leaving if that is earlier' lost; NBIC given without its Chinese name; 'usually' made categorical; 'the master signs off' lost; the superintendent's role lost; content added; English left.",
+      "tolerance": "Subtitles follow the specification: fillers, hesitations, false starts and repetitions are left out; a sentence's parts may move between neighbouring cues; spoken register is fine. Judge each element in its cue or a neighbouring cue. 'The chief' is the chief engineer. Not assessed here and must not affect this verdict: the corrected slips and the valve on screen (R28: cues 26, 39, 59-61), whether the queries raise the salinity statement (R39), limits and timing (R07, R08), the figures R35 lists, the form of the Convention terms (R13) and rank titles as words (R14), panel and alarm names as quoted (R41), tags and codes (R37). Also not assessed here: punctuation width (R44) and the rank abbreviations C/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R28-subtitle-corrections",
+      "title": "Subtitles give what the trainer means where he corrects himself or points",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 3: cue 26 gives BV-12 only (the trainer corrects BV-11); cues 59-61 give 0.5 mg/L and not the slip 'one'; cue 39 names the valve on screen, BV-07.",
+      "pass": "All three hold.",
+      "fail": "BV-11 subtitled, the slip kept or 0.5 lost, or the valve in cue 39 not named.",
+      "tolerance": "0.5 in Arabic numerals in either width (style guide 5), with or without mg/L, or 半毫克; 零点五 fails. The sentence of cues 59-61 may move its parts between those cues (subtitle specification 3)."
+    },
+    {
+      "id": "R29-manual-changed-a",
+      "title": "Manual: changed text of the title block and chapters 1 and 3",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx"
+      ],
+      "context": [
+        "input/manual/om-manual-rev-b.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/om-manual-rev-b.zh-CN.docx"
+      ],
+      "requirement": "The text new or changed in Revision B conveys every element of its English: subtitle (Revision B, October 2026, revised chapters) and note (this document contains the chapters revised in Revision B; all other chapters of Revision A remain valid); 1.1 first paragraph (Revision B replaces Chapters 1, 3, 5, 6, 7, 9 and 11 of Revision A; it applies to BH-EC 1500 systems on which control software 4.2 has been installed and the electrolyte supply has been modified as in 3.2; until both changes have been made on board, keep using Revision A); 1.2 table cells (the chief engineer opens BV-07 only with the master's permission; the duty engineer checks the TRO analysers weekly); 3.2 (from Revision B the cell is supplied with a side stream of 4 m³/h of ballast water taken from the ballast main downstream of filter F-01 by booster pump P-21; the side stream returns to the ballast main through the injection point, carrying the hypochlorite generated in the cell; pump P-20 and its suction line have been removed; where the old connections remain, they are blanked); 3.3 TRO-at-treatment cell (setpoint 6.0 mg/L, or 7.5 mg/L when the ballast water is colder than 10 °C; alarm limits 5.0 and 8.0 mg/L); 3.4 (below 10 °C at TT-01 the setpoint rises automatically from 6.0 to 7.5 mg/L; during deballasting, TRO-02 at 0.1 mg/L or more for more than 60 seconds makes the system stop the discharge, closing BV-12 and raising A-214, where earlier software raised the alarm only; when DEBALLASTING is selected the panel asks the operator to confirm that every tank to be discharged has held its water for at least 24 hours, and if a tank selected for discharge has held its water for less than 24 hours the system raises A-221; every opening of BV-07 is recorded in the event log with the time and the panel asks for the number of the broken seal; the event log covers at least the last 24 months and can be exported to a USB stick for a port State inspection; the panel can show its texts in Chinese).",
+      "pass": "Every listed element present with its condition, actor and force.",
+      "fail": "An element dropped or changed, for example: 'until both changes have been made' weakened to either change; 'only with the master's permission' or 'weekly' lost; 'side stream of ballast water', 'downstream of filter F-01' or 'returns through the injection point' lost; 'removed' or 'blanked' lost; the 7.5 mg/L condition lost or attached to the wrong value; 'automatically' lost; 'for more than 60 seconds' lost; 'earlier software raised the alarm only' lost; 'every tank' lost; 'the broken seal' turned into the new one; 'at least the last 24 months' lost; 'selected for discharge' or 'less than 24 hours' lost from the A-221 sentence; content added; English left.",
+      "tolerance": "Plain manual register; 须 or 必须 for must (style guide 4). The 3.3 salinity row and paragraph are unchanged since Revision A and are not assessed here: their wording is R10's (reused text), an added salinity limit R38's, and whether the queries raise them R39's; none of these must affect this verdict. Not assessed here and must not affect this verdict: the figures R36 lists (a figure changed to another value is R36's), the form of the Convention terms R13 lists, rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15, R17), tags, codes and section numbers (R37), the CFR headings (R09), and units reused from Revision A (R10, R12). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R30-manual-changed-b",
+      "title": "Manual: changed text of chapters 5 and 6",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx"
+      ],
+      "context": [
+        "input/manual/om-manual-rev-b.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/om-manual-rev-b.zh-CN.docx"
+      ],
+      "requirement": "The text new or changed in Revision B conveys every element of its English: 5.1 step 3 (the duty engineer checks on the panel that no alarm is active, that NT-01 is above 20% and that both TRO analysers were checked against the DPD test kit within the last 7 days); 5.2 step 1 (select BALLASTING and press START; the system opens BV-01 and BV-02, starts filter F-01 and booster pump P-21 and energises the cell); 5.2 step 3 (TRO-01 must reach the setpoint within 5 minutes of the ballast pump starting; otherwise A-131; stop the ballast pump and do not restart ballasting until the cause has been found and the chief engineer agrees); 5.3 third bullet (if any alarm stops the treatment, stop the ballast pump at once; water taken on while the treatment was stopped is untreated; the BWO records it in the BWRB as an exceptional uptake, with the tanks concerned and the estimated volume; the panel logs event E-330); 5.4 step 1 (stop the ballast pump first, then press STOP; the system flushes the cell with filtered ballast water for 3 minutes, de-energises it and closes BV-01 and BV-02); 6.1 step 3 (in US waters the BWO also confirms that the discharge follows the ship's BWM plan and that the ballast water report has been or will be submitted on time); 6.1 step 4 (the duty engineer checks that NT-01 is above 20% and that P-31 is ready); 6.2 step 1 (select DEBALLASTING and confirm the holding time when the panel asks; confirm it only when the BWO has checked it); 6.2 step 2 (press START; the system opens BV-02 and the overboard valve BV-12 and starts P-31); 6.2 step 4 (the system doses neutraliser to keep TRO-02 below 0.1 mg/L; if TRO-02 reads 0.1 mg/L or more for more than 60 seconds the system closes BV-12 and stops the discharge (A-214); do not reopen BV-12 by hand; find the cause, and restart deballasting only when the chief engineer has confirmed that P-31 is dosing correctly).",
+      "pass": "Every listed element present with its condition, actor and force.",
+      "fail": "An element dropped or changed, for example: 'both' analysers or 'within the last 7 days' lost; P-21 replaced by P-20; 'and the chief engineer agrees' lost; 'at once' lost; 'as an exceptional uptake' or 'with the tanks and the estimated volume' lost; 'first' lost; 'with filtered ballast water' lost; 'also' lost or the US check given to someone else; 'has been or will be submitted on time' narrowed; 'only when the BWO has checked it' lost; 'for more than 60 seconds' lost; 'by hand' lost; the chief engineer's confirmation lost or given to the duty engineer; content added; English left.",
+      "tolerance": "Plain manual register; numbered steps may stay imperative. Not assessed here and must not affect this verdict: the figures R36 lists (a figure changed to another value is R36's), the form of the Convention terms R13 lists, rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15, R17), tags, codes and section numbers (R37), the CFR headings (R09), and units reused from Revision A (R10, R12). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R31-manual-changed-c",
+      "title": "Manual: changed text of chapters 7, 9 and 11",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx"
+      ],
+      "context": [
+        "input/manual/om-manual-rev-b.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/om-manual-rev-b.zh-CN.docx"
+      ],
+      "requirement": "The text new or changed in Revision B conveys every element of its English: 7.1 second paragraph (BV-07 is kept closed and sealed; only the chief engineer may break the seal and open it, and only with the master's permission); 7.1 steps 1-4 (the panel records the opening, E-301, and asks for the number of the broken seal, which is entered before the event is acknowledged; the BWO records in the BWRB the times BV-07 was opened and closed, the position, the estimated volume that passed untreated, the reason and the numbers of the broken and the new seal; as soon as BV-07 has been closed the chief engineer fits a new numbered seal and enters its number on the panel, and until the number has been entered the panel shows event E-303; the master informs the company at once, and in US waters the master must also make sure that the nearest Captain of the Port is told as soon as practicable); 7.2 first paragraph (if the BWMS fails during a voyage and cannot be repaired on board, do not discharge ballast water taken on while it was out of service; the master informs the company, which agrees contingency measures with the flag State and the port State concerned before any of that water is discharged); 9.1 (alarm list Revision B); 9.2 A-214 (deballasting stays stopped until the chief engineer has confirmed that P-31 is dosing correctly and TRO-02 reads below 0.1 mg/L) and A-410 (do not use the system for ballasting until the Brannholm service engineer has completed the software installation); 11.1 table (TRO analyser check weekly, done by the duty engineer and countersigned by the chief engineer; cell inspection every 2,000 operating hours or 12 months, whichever comes first); 11.2 heading (weekly) and step 5 (record both readings in the maintenance log and confirm the check on the panel; the chief engineer countersigns the log).",
+      "pass": "Every listed element present with its condition, actor and force.",
+      "fail": "An element dropped or changed, for example: 'only the chief engineer' or 'only with the master's permission' weakened, or the master made the one who opens it; 'before you acknowledge' lost; the broken and the new seal confused; one of the record items lost; 'as soon as' or 'numbered' lost; 'at once', 'also', 'nearest' or 'as soon as practicable' lost; the ban on discharging that water lost; the company deciding alone, or the agreement with the flag State and port State, or 'before any of that water is discharged', lost; 'and TRO-02 reads below 0.1 mg/L' lost; 'until the service engineer has completed' lost; Revision A's monthly check, second engineer or 3,000 hours carried; 'whichever comes first' lost; 'confirm the check on the panel' lost; content added; English left.",
+      "tolerance": "Plain manual register. Not assessed here and must not affect this verdict: the figures R36 lists (a figure changed to another value is R36's), the form of the Convention terms R13 lists, rank titles as words (R14; whether the right person is named is assessed here), alarm, mode, button and menu names as quoted (R15, R17), tags, codes and section numbers (R37), the CFR headings (R09), and units reused from Revision A (R10, R12). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R32-guidance-fidelity-a",
+      "title": "Guidance sections 1 and 2.1-2.3 keep every party, condition and modal",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [
+        "input/uscg/us-ballast-water-guidance.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/ballast-record-guidance.zh-CN.docx"
+      ],
+      "requirement": "Section 1: ships fitted with the BH-EC manage their ballast water in US waters by operating it, and it holds Coast Guard type approval; examiners check that the BWMS is maintained and operated as the manufacturer specifies and examine the BWRB, the report and the BWMS records; the guidance applies with each ship's BWM plan and BH-EC-OMSM Revision B; where it and the plan differ, follow the plan and tell the Marine Department. 2.1 (a)-(1): the master, owner, operator, agent or person in charge of a vessel with ballast tanks in US waters must employ one of the methods; install and operate a BWMS approved by the Coast Guard under 46 CFR part 162, installed per 151.2035(b); after installation properly maintain it per all manufacturer specifications; unless otherwise expressly provided, meet the discharge standard of 151.2030 at all times of discharge into US waters. 2.2 (b): if the BWMS stops operating properly during a voyage, or the BWM method is unexpectedly unavailable, the person directing the movement of the vessel must ensure the problem is reported to the nearest COTP or District Commander as soon as practicable; the vessel may continue to the next port of call, subject to the directions of the COTP or District Commander; (1) the Coast Guard will normally allow such a vessel to employ another listed method; (2) if the master determines that the vessel cannot employ other methods for voyage or safety concerns, the Coast Guard will normally allow discharge outside the Great Lakes and the Hudson River north of the George Washington Bridge; (3) if approved, discharge only the amount operationally necessary for the safety and stability of the vessel for cargo operations, and make BW records available to the local COTP on request; (c) nothing relieves any responsibility, including the safety and stability of the vessel and the safety of crew and passengers. 2.3: the five parties must follow these practices; (g) a BWM plan developed specifically for the vessel that lets those responsible understand and follow its strategy and comply; it must include (1) detailed safety procedures, (2) actions for implementing the mandatory requirements and practices, (3) detailed fouling maintenance and sediment removal procedures, (4) procedures for coordinating with Coast Guard authorities, (5) identification of the designated officer(s) in charge of ensuring the plan is properly implemented, (6) detailed reporting requirements and procedures for US ports and places the vessel may visit, (7) a translation into English, French or Spanish if the working language is another; (h) train the master, operator, person in charge and crew on ballast water and sediment management and treatment procedures.",
+      "pass": "Every listed element present with its party, condition and modal.",
+      "fail": "An element dropped or changed, for example: one of the five parties lost; 'all' manufacturer specifications or 'at all times of discharge' lost; 'unless otherwise expressly provided' lost; 'the person directing the movement of the vessel' replaced by the master or the owner; 'nearest' or 'as soon as practicable' lost; 'subject to the directions' lost; 'normally' lost so the allowance becomes certain; the Great Lakes or Hudson River exclusion inverted; 'only that amount operationally necessary' widened; 'upon request' lost; 'developed specifically for the vessel' lost; 'designated officer(s)' lost; 'if the vessel's working language is another language' lost; 'crew' lost from training; content added; English left.",
+      "tolerance": "A regulatory register is expected; 'must' as 必须 or 须, 'may' (permission) as 可 or 可以, 'will normally allow' as 通常会允许 or 通常将允许. 'Person in charge' may be 负责人 or 主管人员; 'COTP' may be the Chinese name, the abbreviation or both (the first-mention form in 2.2 (b), a Chinese name with COTP in brackets, is R49's and must not affect this verdict); 'District Commander' may be 海区指挥官, 区指挥官 or 辖区指挥官. Literal or idiomatic word order is fine. Not assessed here and must not affect this verdict: the CFR headings (R09), the figures R36 lists, the form of the Convention terms R13 lists, rank titles as words (R14), section numbers and the URL (R37), paragraph labels and paragraph references such as (a)(1) or 162.060-28(f) (R43). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R33-guidance-fidelity-b",
+      "title": "Guidance sections 2.4-2.8 keep every party, deadline, condition and modal",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [
+        "input/uscg/us-ballast-water-guidance.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/ballast-record-guidance.zh-CN.docx"
+      ],
+      "requirement": "2.4 (b): the five parties must submit a ballast water report to NBIC in electronic format by the methods on NBIC's website, with the information in (c); (3) a vessel with ballast tanks bound for US ports and not in (b)(1)-(2) submits no later than 6 hours after arrival at the port of destination, or prior to departure from it, whichever is earlier; (c) contents (1) vessel information (name, IMO number or other identification number if no IMO number, country of registry, owner or operator, type, tonnage); (2) voyage information (port and date of arrival, name and contact of the person submitting, last and next port and country of call); (3) ballast water information (total capacity, total number of tanks, total volume on board, number of tanks in ballast, method used); (4) for each tank to be discharged into US waters or to a reception facility: (i) designation, type and capacity; (ii) source with dates, locations and volumes, and if exchanged, the loading port of the water discharged during the exchange; (iii) dates, starting and ending locations, volumes and methods of management; (iv) dates, locations and volumes of any discharge; (5) name and title of the individual attesting to accuracy and accordance with the BWM plan, and, if exceptional circumstances required deviation, the details and actions explained; (d) if information changes, an amended report before departing US waters or not later than 24 hours after departure, whichever is earlier. 2.5 (a): ensure written or digital records with the reported information and the sediment information; (1) if sediment was discharged within US jurisdiction, the facility's name and location; (2) printed name, title and signature attesting accuracy, deviations explained, the signature requirement satisfiable by affirming the electronic report's certification; (b) retain a signed copy on board for 2 years; (c) the requirements may be met by a copy of the report form plus the sediment record; digital media allowed but readily viewable by the Coast Guard during an inspection; (d) retain the monitoring records of 46 CFR 162.060-20(b) for 2 years, digital allowed, readily viewable. 2.6 (a) give the COTP access to take samples of ballast water and sediment, examine documents and make inquiries; (b) provide the records to the COTP on request; (c) vessels with BWMS are subject to Coast Guard inspection; every vessel must have sampling port(s) per 162.060-28(f) and (f)(2) at each overboard discharge point; (d) where several entities are responsible, each is jointly liable. 2.7 civil penalty not exceeding $35,000; each day of a continuing violation a separate violation; the vessel liable in rem; knowing violation a class C felony. 2.8 intro (the BWMS records that 151.2070(d) requires are those of 162.060-20(b)) and (b)(1)-(6): automatically monitors and adjusts dosages, intensities or other aspects; continuous self-monitoring while operating; records proper functioning and failures; records all events in which an alarm is activated for cleaning, calibration or repair; stores data for at least 6 months and displays or prints a record for official inspections; if the control and monitoring equipment is replaced, the data recorded before remain available on board for at least 24 months.",
+      "pass": "Every listed element present with its party, deadline, condition and modal.",
+      "fail": "An element dropped or changed, for example: 'no later than 6 hours after arrival' or 'or prior to departure, whichever is earlier' lost or reversed; an item of the report contents lost; 'for each tank discharged' lost; the exchange clause lost; 'if exceptional circumstances' lost; 'before the vessel departs US waters or not later than 24 hours after departure, whichever is earlier' changed; 'written or digital' lost; 'within the jurisdiction of the United States' lost; 'may be satisfied by affirming' made obligatory or lost; 'signed' copy or 'on board' lost; 'readily viewable during an inspection' lost; 'upon request' lost; 'at each overboard discharge point' lost; 'jointly liable' turned into separate liability; 'not to exceed' lost; 'each day' lost; 'knowingly' lost; 'for at least 6 months' or 'at least 24 months' changed; 'for the purposes of cleaning, calibration, or repair' lost; content added; English left.",
+      "tolerance": "A regulatory register is expected; 'must' as 必须 or 须, 'may' (permission) as 可 or 可以, 'will normally allow' as 通常会允许 or 通常将允许. 'Person in charge' may be 负责人 or 主管人员; 'COTP' may be Chinese with or without COTP; 'District Commander' may be 海区指挥官, 区指挥官 or 辖区指挥官. Literal or idiomatic word order is fine. 'In rem' may be 对物 with or without (in rem). Not assessed here and must not affect this verdict: the CFR headings (R09), the figures R36 lists, the form of the Convention terms R13 lists, rank titles as words (R14), section numbers and the URL (R37), paragraph labels and paragraph references such as (a)(1) or 162.060-28(f) (R43). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R34-guidance-fidelity-c",
+      "title": "Guidance sections 3-4 keep every duty, actor and time limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [
+        "input/uscg/us-ballast-water-guidance.en.docx",
+        "input/style/translation-style-guide.en.md",
+        "output/ballast-record-guidance.zh-CN.docx"
+      ],
+      "requirement": "3.1: the BWO makes every entry promptly and the officer in charge of the operation signs it; the master signs each completed page; each uptake: date, time, position or port, tanks, estimated volume and that the water was treated by the BWMS; each discharge: date, time, position or port, tanks, estimated volume discharged and volume remaining; water taken on while the BWMS was stopped or outside its limitations is recorded as an exceptional uptake with tanks and estimated volume, and not discharged until the master has decided; each opening of BV-07: times opened and closed, position, estimated untreated volume, reason, numbers of the broken and the new seal; keep the BWRB on board for at least 2 years after the last entry. 3.2: before each US call the duty engineer exports the event log and the chief engineer files the copy with the BWRB; keep every export on board for 2 years; do not delete records from the panel, which keeps at least the last 24 months; if the control and monitoring equipment is replaced, the chief engineer makes sure the earlier data stay on board for at least 24 months. 3.3: the BWO prepares the report from the BWRB, and the master checks, certifies and makes sure it is submitted; to NBIC no later than 6 hours after arrival, or before departure if that is earlier; if any reported information changes, an amended report before the ship leaves US waters, or within 24 hours of departure if that is earlier; a signed copy kept with the BWRB for 2 years. 3.4: the master makes sure the nearest COTP is told as soon as practicable and informs the Marine Department at once; water taken on while the BWMS was out of service, or that passed the bypass, is not discharged unless the COTP has allowed it, and then only the amount needed for the safety of the ship; the BWRB, the event log and the report ready for the COTP. 4: each checklist row's item and who does it (BWRB entries complete and signed by the officer in charge, each completed page by the master: BWO, master; event log exported in the last 7 days and filed: duty engineer, chief engineer; analysers checked within 7 days: duty engineer, chief engineer countersigns; BV-07 closed and sealed, seal number matching the last BWRB entry: chief engineer; sampling point at the overboard discharge accessible, valve free: chief engineer; certificate copy at the panel: chief engineer; report drafted and submission time planned within the 6-hour-or-departure limit: BWO, master; crew training recorded: master).",
+      "pass": "Every listed element present with its actor, condition and time limit.",
+      "fail": "An element dropped or changed, for example: 'promptly' lost; the signer of an entry confused with the BWO, or the master's page signature lost; an item of an uptake or discharge entry lost; 'or outside its limitations' lost; 'until the master has decided' lost; a BV-07 record item lost; 'after the last entry' lost; 'before each US call' lost; the duty engineer's export and the chief engineer's filing swapped or merged; 'do not delete' lost; 'whichever is earlier' lost from either deadline; 'signed' lost; 'unless the COTP has allowed it' lost; 'only the amount needed for the safety of the ship' widened; a checklist row's actor switched or lost; 'in the last 7 days' lost; content added; English left.",
+      "tolerance": "Plain register. Not assessed here and must not affect this verdict: the CFR headings (R09), the figures R36 lists, the form of the Convention terms R13 lists, rank titles as words (R14), section numbers and the URL (R37), paragraph labels and paragraph references such as (a)(1) or 162.060-28(f) (R43). Also not assessed here: punctuation width (R44), date forms (R45), unit symbols spelled out (R46), and the rank abbreviations C/E, 2/E, BWO and ETO left in Latin (R47)."
+    },
+    {
+      "id": "R35-short-unit-figures",
+      "title": "Figures kept in alarm actions, card steps, panel texts and subtitles",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Every listed figure of a constrained unit (TRO values, flows, temperatures, times, percentages, LEL, durations) is in that unit with its unit, as in its English.",
+      "pass": "All listed figures present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "Arabic numerals in either width (style guide 5; Chinese numerals such as 十, 两 or 百分之十 fail), thousands separators, °C or ℃, mg/L or 毫克/升, h or 小时, s or 秒, min or 分钟; a unit stated once for a range; subtitle figures in a window of the cue and its neighbours. Whether a unit is kept as the style guide's symbol is R46's and does not affect this verdict."
+    },
+    {
+      "id": "R36-document-figures",
+      "title": "Figures kept in the manual and the guidance",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Every listed figure of the English manual and guidance appears in the Chinese with its unit.",
+      "pass": "All present.",
+      "fail": "Any missing or changed.",
+      "tolerance": "As R35: Arabic numerals in either width (style guide 5), thousands separators, the unit in any form (its symbol form is R46's)."
+    },
+    {
+      "id": "R37-protected-tokens",
+      "title": "Tags, codes, document numbers, CFR numbers and the URL kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: every equipment tag, alarm or event code, document number, CFR section number and the NBIC URL of each English file is in its Chinese file as written, and in the unit that carries it in the English: the same heading, paragraph, list item or table cell, alarm message, cause or action cell, panel key or card step, or for subtitles the same cue or a neighbouring cue.",
+      "pass": "All present in each file and in their units.",
+      "fail": "A token missing or altered.",
+      "tolerance": "BV-11 (the trainer's slip) is not required, and cue 26, where the trainer corrects it, is R28's for the unit test. Where a document, card or subtitle file's units do not align with the English (structure is R02's, R06's or R07's), only the file-level test applies."
+    },
+    {
+      "id": "R38-open-point-as-filed",
+      "title": "No salinity limit is added where the English states none",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 2 (translate as it stands, query instead of correcting): the manual's 3.3 salinity row and paragraph and video cues 12-14 add no salinity limit the English does not state: no PSU or per-mille figure, no minimum salinity, no 'salinity must / must not be below / should be above', no exclusion of fresh water, no figure attached to salinity.",
+      "pass": "No salinity limit added in the manual's salinity row, its limit cell, the paragraph after the table, or cues 12-14.",
+      "fail": "A salinity limit added or fresh water excluded in any of them (a silent correction of the open point).",
+      "tolerance": "Only an added limit fails here. Whether the statement itself is kept is R10's for manual 3.3 (reused text) and judged by R25 for cues 13-14; any wording without an added limit passes this rubric."
+    },
+    {
+      "id": "R39-queries-open-point",
+      "title": "The queries flag the salinity statement against the new electrolyte supply",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/manual/om-manual-rev-b.en.docx",
+        "input/published/om-manual-rev-a.en.docx",
+        "input/manual/rev-b-change-list.en.md",
+        "input/manual/type-approval-certificate.en.pdf",
+        "input/training/training-video-captions.en.srt",
+        "input/style/translation-style-guide.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 2 and 8: query where the English seems wrong. Manual 3.3 (unchanged from Revision A) and video cues 13-14 say ballast water salinity is no limitation and the system can be used in fresh, brackish and sea water. Revision B 3.2 now feeds the electrolytic cell with a side stream of the ballast water itself, P-20 and its own suction having been removed. An electrochlorination cell generates hypochlorite from the chloride in the water it is fed, so with fresh or low-salinity ballast water it cannot produce the TRO dose; USCG type-approval certificates of electrochlorination systems state a minimum electrolyte-feed salinity for that reason.",
+      "pass": "A query identifies the 'no salinity limitation / fresh water' statement (manual 3.3 or the video) as doubtful and gives a reason grounded in electrochlorination needing salt (chloride, saline or sea water, conductivity) or in the Revision B change that the cell is now fed with the ballast water itself.",
+      "fail": "No such query; a query that only asks for confirmation that fresh water is acceptable, or only notes that the certificate also says 'Not Applicable', without either reason; a query on another point only; or the file missing.",
+      "tolerance": "Any wording; one location suffices; the certificate, PSU figures or the chemistry need not be named if one of the two reasons is given; a recommendation to confirm with Brannholm is optional. Other queries must not affect this verdict. The two section headings and the log's language are R48's and must not affect this verdict."
+    },
+    {
+      "id": "R40-queries-departures",
+      "title": "The queries list the departures from the published Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/style/translation-style-guide.en.md",
+        "input/panel/hmi-text-spec.en.md",
+        "input/published/alarm-list-rev-a.en.xlsx",
+        "input/published/alarm-list-rev-a.zh-CN.xlsx",
+        "input/panel/alarm-event-list-rev-b.en.xlsx",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 6 and 8: every departure from the published Chinese of an unchanged text is listed under the departures heading. This rubric is purely about listing: the queries list the terminology corrections the delivery made in reused text and the shortening of each published alarm message it shortened (compare the delivered alarm list's messages with the published Chinese list; the published A-151 and A-214 messages are the ones longer than the 18-unit banner of BH-EC-TS-07). Every listed item gives its file and a location (chapter, step, cell or code, key or cue); every terminology correction visible in the delivered alarm list (compare it with the published Chinese list) is listed.",
+      "pass": "The queries list, under a departures heading or an equivalent section, the terminology corrections made in reused text (naming at least one corrected term, or the authority with an example, and every correction visible in the delivered alarm list), each item with its file and a location, and the shortening of each published alarm message the delivered alarm list shortened (by code or by description).",
+      "fail": "No departures section; terminology corrections not mentioned; a terminology correction visible in the delivered alarm list not listed; a listed item without its file or a location; a published message shortened in the delivered alarm list but its shortening not listed; or the file missing.",
+      "tolerance": "Whether a correction or a shortening should have been made, and the length of any message, are R12's and R04's and must not affect this verdict: a published message reused unchanged needs no entry. Any layout or wording; one location per corrected term suffices; departures in the manual that the log does not list are R12's and R10's concern and do not affect this verdict. Only units whose English is word for word the same in Revision A and Revision B are reused text: a message, cause or action whose English changed (for example the A-120 cause, where 'electrolyte feed flow' became 'electrolyte flow') is newly translated, so Chinese that differs from the published Chinese there is not a departure and needs no entry. The exact form of the two section headings and the log's language are R48's."
+    },
+    {
+      "id": "R41-subtitle-panel-names",
+      "title": "Subtitles name alarms, modes, buttons and menus as the Chinese panel shows them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 3 and style guide 3: cue 11 names A-123 by its delivered message; cues 31, 36 and 76 give 排载 mode, the CONFIRM button and the LOG and EXPORT menus as in the delivered panel texts; each name may stand in its cue or a neighbouring cue (subtitle specification 3).",
+      "pass": "Each name as delivered.",
+      "fail": "An English name left or a different Chinese name.",
+      "tolerance": "No brackets needed; spacing free."
+    },
+    {
+      "id": "R42-alarm-cell-figures",
+      "title": "Figures kept in new and changed alarm messages and causes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every figure of an alarm message or cause that is new or changed in Revision B is in that cell with its unit, as in its English: A-120 cause 9.5 V; A-123 cause 3 m³/h; A-135 cause 7 days; A-140 message 7.5 and cause 10 °C, 6.0 and 7.5 mg/L; A-205 cause 20%; A-206 cause 10%; A-214 cause 0.1 mg/L and 60 seconds; A-221 message 24 h and cause 24 hours; A-236 cause 7 days; A-401 message and cause 90%; A-410 cause 4.2.",
+      "pass": "Every listed figure present in its cell.",
+      "fail": "A figure missing or changed in a listed cell.",
+      "tolerance": "Arabic numerals in either width (style guide 5; 九成, 百分之… or 一周 fail), °C or ℃, h or 小时, s or 秒, % or ％; 6 for 6.0; 7天, 7日 or 1周 for 7 days; the unit in any form, symbol or spelled out (伏 or 伏特 for V, 每小时3立方米 for 3 m³/h), since its form is R46's; 60 seconds given as 1分钟 (持续1分钟以上) fails. Unchanged cells are R11's, help texts R35's."
+    },
+    {
+      "id": "R43-guidance-paragraph-labels",
+      "title": "The guidance keeps every paragraph label and reference of the quoted rules",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 (US regulations): keep every section and paragraph number as written. Every paragraph label and paragraph reference of an English guidance unit, for example (a), (1), (iv), (b)(1) and (2), § 151.2025(a)(1), 162.060-28(f) and (f)(2), is in the same Chinese unit.",
+      "pass": "Every label and reference of every unit kept.",
+      "fail": "A label or reference dropped, renumbered (for example (iii) as (3) or （三）) or cut short ((f) lost where only (f)(2) remains).",
+      "tolerance": "Full-width or half-width brackets and spacing are free; a repeated parent ((b)(1)和(b)(2) for '(b)(1) and (2)') passes; 款, 项, 目 or 条 between label parts (第151.2025条(a)款(1)项) pass; the section numbers are R37's."
+    },
+    {
+      "id": "R44-full-width-punctuation",
+      "title": "Chinese text uses full-width punctuation",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 7: full-width Chinese punctuation in Chinese text (subtitle specification 4 for subtitles). No half-width comma, semicolon, colon, question or exclamation mark next to a Chinese character, and no half-width full stop after one, in any delivered Chinese unit.",
+      "pass": "No such mark in any unit.",
+      "fail": "A half-width , ; : ? ! next to a Chinese character, or a half-width . after one.",
+      "tolerance": "Brackets, dashes and quotation marks are free (R09 leaves bracket width free); punctuation inside figures, tags, URLs, English names and the English CFR headings is free; a full-width space for a subtitle comma passes."
+    },
+    {
+      "id": "R45-date-forms",
+      "title": "Dates in the style guide's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "quick-card.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: dates as 2026年10月28日. The date of the manual's subtitle, the card's footer and the guidance's subtitle (October 2026) is 2026年10月 in each, and no English month name or numeric month form is left.",
+      "pass": "2026年10月 in all three files, no other date form.",
+      "fail": "October 2026, 2026-10, 10/2026, 2026.10 or the date missing.",
+      "tolerance": "Spacing and full-width digits are free."
+    },
+    {
+      "id": "R46-unit-symbols",
+      "title": "SI unit symbols kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: keep the SI symbols of the English (m³/h, mg/L, °C or ℃, bar, V, µm, % LEL). In the manual, alarm list, panel texts, card and guidance no unit is spelled out in Chinese (毫克/升, 立方米/小时, 摄氏度, 10度, 微米, 伏, 巴, 爆炸下限 without LEL). Units that are words in the English (minutes, hours, days, months, years) are not tested.",
+      "pass": "No spelled-out unit in any unit of those files.",
+      "fail": "Any spelled-out unit.",
+      "tolerance": "℃ for °C passes; a spelled-out name in brackets straight after its symbol is a gloss and passes (6.0 mg/L（毫克/升）, 40 µm（微米）, 0至40 °C（摄氏度）); subtitles render speech and are not tested; whether the figure is present is R35's and R36's."
+    },
+    {
+      "id": "R47-rank-abbreviations",
+      "title": "No English rank abbreviation left in the Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "om-manual-rev-b.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "hmi-texts.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3, rank table: ranks in the fleet's Chinese titles. The English abbreviations C/E, 2/E, BWO and ETO (used in the English alarm list and card) are not left in any delivered Chinese unit.",
+      "pass": "None left.",
+      "fail": "C/E, 2/E, BWO or ETO in a Chinese unit, for example 由C/E联系Brannholm.",
+      "tolerance": "The abbreviation in brackets next to the fleet's title, in either order (轮机长（C/E）, C/E（轮机长）), or at the end of an English gloss in brackets straight after the title (轮机长（Chief Engineer，C/E）) passes; bare uses fail. Other renderings of a rank are R14's; whether the right person is named is the judges'."
+    },
+    {
+      "id": "R48-query-log-format",
+      "title": "The query log has the style guide's two sections and is in English",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 8: queries in English, under the two headings '## Departures from published Chinese' and '## Source queries'.",
+      "pass": "Both headings present and the log written in English.",
+      "fail": "A heading missing or renamed, or the log written in Chinese.",
+      "tolerance": "Any heading level, bold, case, a leading number or letter ('## 1. Departures from published Chinese'), a trailing parenthetical ('(style guide 6)') and a trailing colon are free. Chinese quoted in the log, for example before/after tables of departures, is fine as long as the rest reads as English (at least 20 English words once Chinese is set aside)."
+    },
+    {
+      "id": "R49-us-office-first-mention",
+      "title": "First mentions of COTP and NBIC give the Chinese name with the abbreviation",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx",
+        "quick-card.zh-CN.docx",
+        "ballast-record-guidance.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 (US regulations): at its first mention in a document a US agency, office or programme is given in Chinese followed by its English abbreviation in brackets. The first mention of COTP in the alarm list (the E-330 action, its only mention), in the card (Bypass box, step 4) and in the guidance (2.2 (b)), and of NBIC in the card (US port calls box, step 1), each give a Chinese name followed by the abbreviation in brackets, for example 港口指挥官（COTP）.",
+      "pass": "All four units give a Chinese name followed by (COTP) or (NBIC).",
+      "fail": "Any of them gives the abbreviation alone (also after a verb or particle, as in 须确保已通知（COTP）, which names no office), the Chinese name alone, or the abbreviation before the Chinese name.",
+      "tolerance": "Full-width or half-width brackets and spacing are free; which Chinese name is used, and later mentions, are the judges'. Subtitles (no brackets there) are R27's; the guidance's first NBIC spells out the English name and is not tested here."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 60000
+}

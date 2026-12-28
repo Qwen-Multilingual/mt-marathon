@@ -1,0 +1,504 @@
+{
+  "_meta": {
+    "system": "Wisp 2 分级告警",
+    "release": "1.4.0",
+    "locale": "zh-CN",
+    "frozen": "2026-10-12T18:00+08:00"
+  },
+  "prompts": [
+    {
+      "id": "W-101",
+      "severity": "critical",
+      "trigger": "NFZ_AT_TAKEOFF",
+      "title": "禁飞区",
+      "message": "当前位置在禁飞区内，无法起飞。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 60,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-102",
+      "severity": "critical",
+      "trigger": "RESTRICTED_ZONE_ENTERED",
+      "title": "限飞区",
+      "message": "已进入限飞区，正在自动降落。可推杆调整降落位置。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 121,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-103",
+      "severity": "warning",
+      "trigger": "CTR_AT_TAKEOFF",
+      "title": "管制空域",
+      "message": "未获批准不得在此起飞。已获批准的，请先导入批准文件。",
+      "action": "导入批准",
+      "limits": {
+        "title": 24,
+        "message": 83,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-104",
+      "severity": "warning",
+      "trigger": "CTR_BOUNDARY",
+      "title": "管制空域边界",
+      "message": "已到管制空域边界，飞行器悬停，不会飞入。请改变航线。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 95,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-105",
+      "severity": "warning",
+      "trigger": "ZONE_DB_OUTDATED",
+      "title": "限飞区数据库过期",
+      "message": "数据库须更新后才能起飞。更新需联网约 1 分钟。",
+      "action": "立即更新",
+      "limits": {
+        "title": 24,
+        "message": 79,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-106",
+      "severity": "notice",
+      "trigger": "CROWD_DETECTED",
+      "title": "前方人群",
+      "message": "前方可能有人群。飞越集会人群上空须事先申请。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 85,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-107",
+      "severity": "notice",
+      "trigger": "RESTRICTED_ZONE_NEAR",
+      "title": "附近有限飞区",
+      "message": "{dist} 外有限飞区。飞行器进入后会自动降落。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 84,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-201",
+      "severity": "warning",
+      "trigger": "LOW_BATTERY_RTH",
+      "title": "低电量",
+      "message": "电量仅够返航，10 秒后自动返航。可取消，但须尽快手动飞回。",
+      "action": "取消返航",
+      "limits": {
+        "title": 24,
+        "message": 119,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-202",
+      "severity": "critical",
+      "trigger": "CRITICAL_BATTERY_LAND",
+      "title": "严重低电量",
+      "message": "电量低于 8%，正在强制降落，不能取消。请推杆避开障碍物。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 102,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-203",
+      "severity": "warning",
+      "trigger": "BATTERY_COLD",
+      "title": "电池温度低",
+      "message": "电池低于 5 °C，续航会缩短。请预热到 15 °C 以上再起飞。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 82,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-204",
+      "severity": "critical",
+      "trigger": "BATTERY_OVERHEAT",
+      "title": "电池过热",
+      "message": "电池温度过高，飞行器将自动返航。请勿取消。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 85,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-205",
+      "severity": "warning",
+      "trigger": "BATTERY_LOW_TAKEOFF",
+      "title": "电量不足",
+      "message": "电量低于 20%，无法起飞。请更换电池。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 74,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-206",
+      "severity": "warning",
+      "trigger": "RC_BATTERY_LOW",
+      "title": "遥控器电量低",
+      "message": "遥控器电量低于 10%。请尽快降落并给遥控器充电。",
+      "action": "知道了",
+      "limits": {
+        "title": 32,
+        "message": 66,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-301",
+      "severity": "notice",
+      "trigger": "RC_SIGNAL_WEAK",
+      "title": "遥控信号弱",
+      "message": "遥控信号弱。请调整天线并向返航点飞近。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 77,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-302",
+      "severity": "critical",
+      "trigger": "RC_SIGNAL_LOST",
+      "title": "遥控信号丢失",
+      "message": "信号中断超过 6 秒。GNSS 良好时自动返航，否则原地悬停。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 93,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-303",
+      "severity": "notice",
+      "trigger": "VIDEO_SIGNAL_WEAK",
+      "title": "图传信号弱",
+      "message": "图传信号弱，画面可能卡顿。请调整天线。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 66,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-304",
+      "severity": "notice",
+      "trigger": "RC_SIGNAL_RESTORED",
+      "title": "信号已恢复",
+      "message": "遥控信号已恢复。飞行器继续返航，您可以取消返航并恢复操控。",
+      "action": "取消返航",
+      "limits": {
+        "title": 24,
+        "message": 114,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-401",
+      "severity": "warning",
+      "trigger": "WIND_HIGH",
+      "title": "强风",
+      "message": "风速过大，飞行器可能无法悬停。请降低高度并立即返航。",
+      "action": "立即返航",
+      "limits": {
+        "title": 24,
+        "message": 84,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-402",
+      "severity": "warning",
+      "trigger": "COMPASS_INTERFERENCE",
+      "title": "指南针干扰",
+      "message": "指南针受干扰，飞行器已切换到姿态模式，不会自动保持位置。请手动操控。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 109,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-403",
+      "severity": "critical",
+      "trigger": "IMU_ERROR",
+      "title": "IMU 异常",
+      "message": "IMU 异常，无法起飞。请重启飞行器并校准 IMU。",
+      "action": "去校准",
+      "limits": {
+        "title": 24,
+        "message": 80,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-404",
+      "severity": "critical",
+      "trigger": "ATTI_MODE",
+      "title": "姿态模式",
+      "message": "飞行器不会自动保持位置，将随风漂移。请立即手动操控降落。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 114,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-405",
+      "severity": "warning",
+      "trigger": "GNSS_WEAK",
+      "title": "GNSS 信号弱",
+      "message": "卫星少于 10 颗，返航点可能不准确。建议不要起飞。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 85,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-406",
+      "severity": "warning",
+      "trigger": "VISION_POSITIONING_LOST",
+      "title": "下视定位失效",
+      "message": "下视定位不可用，飞行器只靠 GNSS 定位。请避免低空飞行。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 78,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-407",
+      "severity": "warning",
+      "trigger": "GIMBAL_BLOCKED",
+      "title": "云台受阻",
+      "message": "云台受阻，画面可能倾斜。请降落后检查云台。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 74,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-408",
+      "severity": "notice",
+      "trigger": "HIGH_ELEVATION",
+      "title": "高海拔",
+      "message": "当前海拔较高，续航和动力都会下降。请预留更多返航电量。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 85,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-501",
+      "severity": "critical",
+      "trigger": "NOT_REGISTERED",
+      "title": "未实名登记",
+      "message": "未完成实名登记，无法起飞。须由所有者登记。",
+      "action": "去登记",
+      "limits": {
+        "title": 24,
+        "message": 99,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-502",
+      "severity": "critical",
+      "trigger": "FIRMWARE_OUTDATED",
+      "title": "固件过旧",
+      "message": "固件版本过旧，App 已禁止起飞。请更新固件。",
+      "action": "立即更新",
+      "limits": {
+        "title": 24,
+        "message": 73,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-503",
+      "severity": "notice",
+      "trigger": "NEAR_HEIGHT_LIMIT",
+      "title": "接近限高",
+      "message": "距限高不足 5 米，飞行器将停止上升。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 76,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-504",
+      "severity": "notice",
+      "trigger": "HEIGHT_LIMIT_REACHED",
+      "title": "已达限高",
+      "message": "已达限高 {h}，飞行器停止上升。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 64,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-505",
+      "severity": "notice",
+      "trigger": "DISTANCE_LIMIT_REACHED",
+      "title": "已达限距",
+      "message": "已达限距 {dist}，飞行器不会再飞远。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 67,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-506",
+      "severity": "notice",
+      "trigger": "RTH_ALTITUDE_LOW",
+      "title": "返航高度过低",
+      "message": "返航高度 {h} 可能低于周围障碍物。默认值为 100 米。",
+      "action": "去设置",
+      "limits": {
+        "title": 24,
+        "message": 76,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-507",
+      "severity": "warning",
+      "trigger": "HOME_POINT_NOT_SET",
+      "title": "返航点未记录",
+      "message": "返航点未记录，失联时飞行器不会返航。请等待 GNSS 信号良好。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 87,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-508",
+      "severity": "warning",
+      "trigger": "BATTERY_END_OF_LIFE",
+      "title": "电池寿命不足",
+      "message": "电池寿命不足，续航明显缩短。建议更换电池后再飞行。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 103,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-601",
+      "severity": "notice",
+      "trigger": "NIGHT_FLIGHT",
+      "title": "夜间飞行",
+      "message": "夜间飞行须开启夜航灯。",
+      "action": "去设置",
+      "limits": {
+        "title": 24,
+        "message": 60,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-602",
+      "severity": "warning",
+      "trigger": "LANDING_UNSAFE",
+      "title": "降落点不安全",
+      "message": "地面不适合降落，飞行器已悬停。请选择其他降落点。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 83,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-603",
+      "severity": "critical",
+      "trigger": "PROPELLER_FAULT",
+      "title": "桨叶异常",
+      "message": "检测到桨叶异常，请立即降落并检查桨叶。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 65,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-604",
+      "severity": "critical",
+      "trigger": "MOTOR_OVERHEAT",
+      "title": "电机过热",
+      "message": "电机过热，飞行器将在 30 秒后自动降落。请飞到安全区域。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 80,
+        "action": 16
+      }
+    },
+    {
+      "id": "W-605",
+      "severity": "warning",
+      "trigger": "RC_MOVING",
+      "title": "遥控器在移动",
+      "message": "检测到遥控器在移动。不要在行驶中的车辆或船只上起飞或操控。",
+      "action": "知道了",
+      "limits": {
+        "title": 24,
+        "message": 85,
+        "action": 16
+      }
+    }
+  ]
+}

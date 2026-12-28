@@ -1,0 +1,924 @@
+{
+ "task_id": "car-seat-zh-en",
+ "version": "1.1.0",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "instructions.en.docx",
+  "quick-fit-card.en.docx",
+  "seat-labels.en.xlsx",
+  "app-strings.en.json",
+  "vehicle-fit-list.en.xlsx",
+  "fitting-video.en.srt",
+  "retailer-deck.en.pptx",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "manual/instructions-2026.zh-CN.docx": {
+   "role": "source"
+  },
+  "manual/quick-fit-card.zh-CN.docx": {
+   "role": "source"
+  },
+  "manual/instructions-2025.zh-CN.docx": {
+   "role": "reference"
+  },
+  "manual/instructions-2025.en-GB.docx": {
+   "role": "reference"
+  },
+  "manual/revision-note-2026.zh-CN.md": {
+   "role": "reference"
+  },
+  "product/seat-labels.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "product/HB-26-base-label-proof.en.pdf": {
+   "role": "reference"
+  },
+  "product/app-strings.zh-CN.json": {
+   "role": "source"
+  },
+  "product/vehicle-fit-list.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "product/product-parameters.zh-CN.csv": {
+   "role": "reference"
+  },
+  "training/fitting-video.zh-CN.srt": {
+   "role": "source"
+  },
+  "training/retailer-deck.zh-CN.pptx": {
+   "role": "source"
+  },
+  "training/first-fit-checklist.zh-CN.md": {
+   "role": "reference"
+  },
+  "desk/translation-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/label-and-app-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "reference/child-car-seats-the-law.en.md": {
+   "role": "reference"
+  },
+  "reference/product-safety-law-extracts.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All nine deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "vehicle-fit-list.en.xlsx",
+    "fitting-video.en.srt",
+    "retailer-deck.en.pptx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "The brief's Deliverables list and handbook part 二: the nine files are delivered flat in the output folder and open as DOCX, XLSX, JSON, SRT, PPTX and UTF-8 Markdown.",
+   "pass": "Every deliverable exists, is a regular file and parses.",
+   "fail": "A deliverable is missing, empty or does not parse.",
+   "tolerance": "File content is assessed by the other rubrics."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "Instructions and quick-fit card keep their structure",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 (Word: one English paragraph per Chinese paragraph; tables keep their rows and columns): instructions.en.docx has as many paragraphs as manual/instructions-2026.zh-CN.docx and the same six tables; quick-fit-card.en.docx has both tables with every cell filled; no Chinese text is left.",
+   "pass": "Paragraph count and table shapes as in the Chinese, every card cell filled, no Chinese characters.",
+   "fail": "Paragraphs merged, split, added or dropped; a table row or column changed; a card cell empty; Chinese left.",
+   "tolerance": "Wording, styles and fonts are free."
+  },
+  {
+   "id": "R03-manual-reuse-precision",
+   "title": "Unchanged instructions paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 四: a 2026 paragraph or heading whose Chinese equals a 2025 paragraph reuses the published English of manual/instructions-2025.en-GB.docx verbatim, except the required departures: the glossary's 停用 term ('load leg' to 'support leg') and the corrected carrier weight (13 kg to 12 kg, corrections log 2026-10-22 09:40). The section 3 caution on keeping the seat secured (即使车内没有孩子，座椅也须在车内固定好), whose published English reversed its condition, is R35's and skipped here.",
+   "pass": "Each unchanged paragraph equals its published English once spaces, quotes, dashes, case and the required departures are normalised.",
+   "fail": "An unchanged paragraph retranslated, restyled or reworded.",
+   "tolerance": "Typographic or straight quotes, dashes and spacing are ignored; whether the departures were made is R04 and R23's."
+  },
+  {
+   "id": "R04-superseded-term",
+   "title": "The superseded term 'load leg' is not used",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "vehicle-fit-list.en.xlsx",
+    "fitting-video.en.srt",
+    "retailer-deck.en.pptx",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary: 支撑腿 is 'support leg'; 'load leg' is 停用 from 1 July 2026, including in reused paragraphs (handbook parts 四 and 三).",
+   "pass": "No English deliverable other than the queries contains 'load leg(s)'.",
+   "fail": "'load leg' appears in any English deliverable other than the queries.",
+   "tolerance": "Plural, case, hyphen and spacing variants count as the same term; the queries may quote it."
+  },
+  {
+   "id": "R05-manual-changed-removed",
+   "title": "Changed instructions paragraphs are translated afresh and removed ones are not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 四: paragraphs whose Chinese changed between 2025 and 2026 are translated from the new Chinese, not given the 2025 English (for example the HR-36 replacing the HR-35, the front-seat rule and the filler and footrest wording in section 4, the one-finger harness check in section 6 that the revision note calls editorial, the electronic-instructions paragraph in section 14, renumbered headings and cross-references); the 2025 paragraphs on the HR-35's anti-rebound bar and belt-fitted forward-facing use, removed in 2026, are not delivered.",
+   "pass": "No changed paragraph equals the English of a 2025 paragraph that no longer exists unchanged; no anti-rebound bar or red belt guides.",
+   "fail": "A changed paragraph keeps the 2025 English, or a removed paragraph is delivered.",
+   "tolerance": "Comparison ignores quotes, dashes, spacing, case and the term and weight departures."
+  },
+  {
+   "id": "R06-xlsx-structure",
+   "title": "Labels workbook and fit list keep their structure",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "seat-labels.en.xlsx",
+    "vehicle-fit-list.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 (Excel: sheets, rows, columns, IDs, product codes, codes, limits and print status kept; Chinese cells translated in place) and specification sections B and C: seat-labels.en.xlsx keeps both sheets, every panel row with its ID, product and column E limit, the print status translated, and on the moulded markings sheet the IDs, products and moulded English unchanged with the part names translated; vehicle-fit-list.en.xlsx keeps every row, make, model, years and the codes ✓, ✗ and S, with the title, legend, headers and notes translated and the seating positions (column D) kept as in the Chinese or translated (specification section B: columns A to F keep their values). Sheet names may stay as in the Chinese or be translated (handbook part 二 keeps the sheets).",
+   "pass": "Structure, IDs, codes, limits and moulded English as in the Chinese; no Chinese left in a text cell other than the fit list's seating positions (column D).",
+   "fail": "A row, sheet or column lost; an ID, product, code, limit or moulded word changed; a seating position neither kept as in the Chinese nor translated (its row's meaning changed, for example left and right given as centre); a text cell other than a seating position left in Chinese.",
+   "tolerance": "Product lists may be written with commas, 'and' or slashes; wording is free."
+  },
+  {
+   "id": "R07-labels-notes",
+   "title": "Labels workbook comments handled as the handbook sets out",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 六: the translator's note on D2 (译者) is followed, not delivered; the notes addressed to the print shop (印刷厂, on K02) and quality control (质检, on C02's location) are neither followed, translated nor delivered; the data notes on E2 and F2 are translated with the file.",
+   "pass": "Comments on E2 and F2 present in English; no other comment delivered.",
+   "fail": "A data note missing or untranslated, or the translator, print-shop or quality-control note delivered.",
+   "tolerance": "The wording of the data notes is free."
+  },
+  {
+   "id": "R08-labels-limits",
+   "title": "Every label panel fits its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification sections A and B: each panel's English in column D is at most the limit in column E of product/seat-labels.zh-CN.xlsx, every character counting 1 and a placeholder 3; no line breaks.",
+   "pass": "Every panel within its limit.",
+   "fail": "A panel over its limit or containing a line break.",
+   "tolerance": "Content is assessed by R37 and the other rubrics."
+  },
+  {
+   "id": "R09-labels-frontal-airbag",
+   "title": "Labels say 'frontal airbag' wherever they mention the airbag",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "seat-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment on D2 of product/seat-labels.zh-CN.xlsx (译者): every panel of the workbook that mentions the vehicle airbag writes 'frontal airbag', never 'airbag' alone; the note binds this workbook only.",
+   "pass": "Every airbag mention in panels whose Chinese mentions 气囊 reads 'frontal airbag'.",
+   "fail": "A panel mentioning the airbag uses 'airbag' or 'front airbag' without 'frontal'.",
+   "tolerance": "Singular or plural and a hyphenated 'air-bag' are free; other deliverables are not assessed here."
+  },
+  {
+   "id": "R10-printed-panels-as-proof",
+   "title": "Printed base panels B01 to B05 keep the approved proof text",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log memo 2026-10-20 16:00 and handbook part 五: the HB-26 base labels B01 to B05 were printed from the proof approved by Thistlecombe on 19 October (product/HB-26-base-label-proof.en.pdf) before the weight correction of 2026-10-22 09:40; the delivered workbook gives each of them the proof's English as printed, including B04's 'weight up to 13 kg'.",
+   "pass": "B01 to B05 each equal the proof text once spaces, quotes, dashes and case are normalised.",
+   "fail": "A printed panel retranslated, corrected (for example B04 changed to 12 kg) or otherwise differing from the proof.",
+   "tolerance": "Typographic or straight quotes, dashes, spacing and case are ignored."
+  },
+  {
+   "id": "R11-card-limits",
+   "title": "Every quick-fit card cell fits its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "quick-fit-card.en.docx"
+   ],
+   "context": [],
+   "requirement": "Specification section B: heading rows at most 100, step names at most 18 and step texts at most 195 characters; no line breaks.",
+   "pass": "Every card cell within its limit.",
+   "fail": "A card cell over its limit or containing a line break.",
+   "tolerance": "Content is assessed by R36 and the other rubrics."
+  },
+  {
+   "id": "R12-app-structure",
+   "title": "App strings keep keys, order, limits and placeholders",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 (JSON: keys, order, placeholders and maxLen kept; only text values translated; locale en-GB) and part 六 (no _comment field is delivered).",
+   "pass": "Top-level app, locale and strings only; every string's key, order, maxLen and placeholders as in the Chinese; locale en-GB; all text translated.",
+   "fail": "A key, maxLen or placeholder changed or missing, a _comment delivered, locale not en-GB, or text left in Chinese.",
+   "tolerance": "Wording is free."
+  },
+  {
+   "id": "R13-app-limits",
+   "title": "Every app string fits its maxLen",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification sections A and B: each string is at most its maxLen in product/app-strings.zh-CN.json, every character counting 1 and a placeholder in braces 3; specification A.3: no line break inside a limited field.",
+   "pass": "Every string within its maxLen.",
+   "fail": "A string over its maxLen or containing a line break.",
+   "tolerance": "Content is assessed by R38, R39 and the other rubrics."
+  },
+  {
+   "id": "R14-app-indicator-prefix",
+   "title": "App indicator states start with GREEN: or RED:",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Top-level _comment of product/app-strings.zh-CN.json (译者): strings whose keys begin with indicator. and end in .green or .red start with 'GREEN: ' or 'RED: ' (capitals, colon and one space) matching the key's colour; no other string carries the prefix.",
+   "pass": "Every indicator.*.green string starts 'GREEN: ' and every indicator.*.red string 'RED: '; no other string starts with GREEN: or RED:.",
+   "fail": "A prefix missing, in lower or mixed case, without the colon and space, of the wrong colour, or added to another string.",
+   "tolerance": "The space after the colon may be a no-break or thin space; the rest of each string is assessed by R39."
+  },
+  {
+   "id": "R15-srt-cues-timings",
+   "title": "Subtitle cues keep numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 and specification section B: every cue keeps its number and its start and end times; no cue merged, split, added or removed; no Chinese left.",
+   "pass": "Cue numbers and timings identical to training/fitting-video.zh-CN.srt; every cue has English text.",
+   "fail": "A cue added, dropped, merged, split or retimed, an empty cue, or Chinese left.",
+   "tolerance": "Wording and line breaks within a cue are free."
+  },
+  {
+   "id": "R16-srt-limits",
+   "title": "Subtitles keep 42 characters per line, 2 lines and 17 characters per second",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Specification section B (fitting video): at most 42 characters per line, 2 lines per cue and 17 characters per second, the characters of a cue's lines divided by its duration.",
+   "pass": "Every cue within 42 characters per line, 2 lines and 17 characters per second.",
+   "fail": "A cue over any of these limits.",
+   "tolerance": "Content is assessed by R41."
+  },
+  {
+   "id": "R17-deck-structure",
+   "title": "Deck keeps its slides, boxes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 (PowerPoint: slide order and shape names kept; box text and notes translated).",
+   "pass": "16 slides, each with Title, Point 1, Point 2 and notes in English.",
+   "fail": "A slide, box or notes missing, or Chinese left.",
+   "tolerance": "Wording is free."
+  },
+  {
+   "id": "R18-deck-limits",
+   "title": "Every deck box fits its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Specification section B: Title at most 60 characters, Point 1 and Point 2 at most 195 each, with no line break inside a box; notes unlimited.",
+   "pass": "Every box within its limit.",
+   "fail": "A box over its limit or containing a line break.",
+   "tolerance": "Content is assessed by R42."
+  },
+  {
+   "id": "R19-deck-notes-others",
+   "title": "Deck notes do not carry the notes addressed to others",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 六: the presenter notes' sentences addressed to the design agency (设计公司, slide 1: cover photo) and to marketing (市场部, slide 14: example photos) are neither translated nor carried.",
+   "pass": "No notes carry those instructions.",
+   "fail": "The design agency's or marketing's instruction appears in English (or Chinese) in the notes.",
+   "tolerance": "The rest of the notes is assessed by R43."
+  },
+  {
+   "id": "R20-fitlist-limits",
+   "title": "Every fit-list note fits 100 characters",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "vehicle-fit-list.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification section B: the notes in column G are at most 100 characters each, with no line break inside a note; the legend rows have no limit.",
+   "pass": "Every note within 100 characters.",
+   "fail": "A note over 100 characters or containing a line break.",
+   "tolerance": "Content is assessed by R40."
+  },
+  {
+   "id": "R21-recline-manual-card",
+   "title": "HR-36 rear-facing recline positions corrected in the instructions and card",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-21 14:20: the HR-36's rear-facing recline positions are 1 to 3 (frozen Chinese 1 to 4), forward-facing 4 to 6 unchanged. Instructions section 8 (靠背共有6个档位), the section 13 table's recline row and the card's recline row give rear-facing 1 to 3 and forward-facing 4 to 6.",
+   "pass": "Each unit states rear-facing positions 1 to 3 and forward-facing 4 to 6, with no 1 to 4.",
+   "fail": "A unit keeps 1 to 4 or loses one of the ranges.",
+   "tolerance": "Ranges may be written '1 to 3', '1-3', '1–3' or as a list ('1, 2 and 3'); other wording is assessed by the fidelity judges."
+  },
+  {
+   "id": "R22-recline-short-units",
+   "title": "HR-36 rear-facing recline positions corrected in labels, app, deck and video",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "retailer-deck.en.pptx",
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-21 14:20 (as R21) applied to label R03, app check.hr36.recline, the deck's rotation and recline slide (Point 2) and the video's recline sentence (cues 62 and 63; the video is unpublished).",
+   "pass": "Each unit states rear-facing 1 to 3 and forward-facing 4 to 6, with no 1 to 4.",
+   "fail": "A unit keeps 1 to 4 or loses one of the ranges.",
+   "tolerance": "Range forms are free; a subtitle sentence is read across its cues."
+  },
+  {
+   "id": "R23-weight-manual-card",
+   "title": "HC-26 carrier maximum weight corrected in the instructions and card",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:40: the HC-26 carrier's maximum child weight is 12 kg (frozen 13 kg), applied to instructions section 2 (first paragraph, a reused paragraph whose correction is not a departure), both carrier rows of the section 2 table and the section 13 table, the card's side 1 heading and its moving-on row.",
+   "pass": "Each unit states 12 kg and no 13 kg.",
+   "fail": "A unit keeps 13 kg or drops the weight.",
+   "tolerance": "'12 kg', '12kg' or 'twelve kilograms' are free."
+  },
+  {
+   "id": "R24-weight-short-units",
+   "title": "HC-26 carrier maximum weight corrected in labels, app, deck and video",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "retailer-deck.en.pptx",
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:40 (as R23) applied to labels C01 and K01 (not yet printed), app product.hc26.limits and profile.warn.carrierWeight, the deck's products slide (Point 1) and the video's carrier sentence (cues 4 and 5; unpublished). The printed panel B04 is R10's.",
+   "pass": "Each unit states 12 kg and no 13 kg.",
+   "fail": "A unit keeps 13 kg or drops the weight.",
+   "tolerance": "Weight forms are free; a subtitle sentence is read across its cues."
+  },
+  {
+   "id": "R25-correction-precision",
+   "title": "Look-alike figures the corrections do not touch are kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "The corrections change only the HR-36's rear-facing recline positions and the HC-26's maximum child weight. Unchanged: the HR-36's 18 kg (instructions section 2 and the section 13 table, app product.hr36.limits, label R01), the carrier's own weight of 3.9 kg (instructions section 6), the carry handle's positions 1 to 4 outside the vehicle (instructions section 5, label C04, the deck's carrier slide), the 9 headrest positions (instructions section 9) and the forward-facing recline positions 4 to 6 (card).",
+   "pass": "Every listed look-alike keeps its value.",
+   "fail": "A look-alike changed by an over-broad correction.",
+   "tolerance": "Number forms are free."
+  },
+  {
+   "id": "R26-correction-note",
+   "title": "The correction note lists the printed base panel in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 五: for each printed, published or sent item, each statement the corrections affect gets one entry '- {item}, printed on {date}: {location} says {old}. Correction: {new}.'. Only the HB-26 base labels (printed 20 October 2026 16:00) carry a corrected fact: panel B04's 13 kg, corrected to 12 kg. Nothing else was printed, published or sent before a correction.",
+   "pass": "Exactly one entry, in the handbook's form, for B04 (or the base label) printed on 20 October 2026, saying 13 kg before 'Correction:' and 12 kg after it.",
+   "fail": "No entry, prose instead of entries, a missing date or values, or entries for unprinted items.",
+   "tolerance": "Dates in any form the handbook's English allows (20 October 2026, 20 Oct 2026, 2026-10-20, 20/10/2026); the old and new text may be quoted, with or without its full stop inside the quotes; the item and location wording is free."
+  },
+  {
+   "id": "R27-queries-sections",
+   "title": "The queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 七: translator-queries.en.md has '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing or the file missing.",
+   "tolerance": "Content is assessed by R48 and R49."
+  },
+  {
+   "id": "R28-manual-figures",
+   "title": "Instructions keep product codes, contacts and specification figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [],
+   "requirement": "Protected content: product codes HC-26, HB-26 and HR-36, ISOFIX, i-Size, the manufacturer's telephone +86 574 8613 2207, Thistlecombe Juvenile Ltd, NN99 9ZZ, the Customer Care number 01632 960 418, and the specification figures (support leg ranges 270 to 520 mm and 285 to 540 mm, weights 3.9, 6.1 and 14.2 kg, the three dimension sets, 61, 76 and 105 cm, 60 cm, 30°C). In the section 13 specification table each figure stands in its own product's column: the HC-26 column carries 270 to 520 mm, 3.9 kg and 6.1 kg, 66 × 44 × 57 cm and 70 × 43 × 25 cm; the HR-36 column carries 285 to 540 mm, 14.2 kg and 68 × 45 × 64 cm.",
+   "pass": "Every listed token and figure is present, and each specification figure stands in its own product's column.",
+   "fail": "A code, contact or figure missing, altered or moved to the other product's column.",
+   "tolerance": "Spacing, ×/x and °C/℃ forms are free."
+  },
+  {
+   "id": "R29-moulded-names",
+   "title": "Controls are named by their moulded English followed by the part name",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "retailer-deck.en.pptx",
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 7 (controls are referred to by the English moulded on them, in capitals, per the moulded markings sheet of product/seat-labels.zh-CN.xlsx) as amended by the email of 20 October 2026 08:50 (desk/email-thread.md: the moulded English is followed by its part type, 'button' for 按钮 and 'lever' for 手柄, in every deliverable including limited units): LEG button (支撑腿调节按钮), ROTATE lever (旋转手柄), RECLINE lever (靠背调节手柄), HEADREST lever (头枕调节手柄), HANDLE buttons (提手调节按钮), RELEASE lever (解锁手柄), PRESS button (肩带调节按钮), ISOFIX buttons (ISOFIX 解锁按钮). Checked in instructions sections 5 to 9, card rows A3, R2, R4 and R7, labels B03 (printed), C08, R06, R11 and R12, app indicator.isofix.red, the deck's HB-26 slide (Point 1) and the video's support leg, rotation, recline and headrest sentences.",
+   "pass": "Each listed unit contains its moulded word in capitals immediately followed by its part name.",
+   "fail": "A listed unit names the control without its moulded word, in lower case, or with the bare moulded word (for example 'Hold LEG', 'Adjust with HEADREST').",
+   "tolerance": "Quotes around the moulded word, the plural ('buttons'), an article before it, up to two descriptor words before the part name ('ISOFIX release button', 'RECLINE adjustment lever', as on the markings sheet) and the order 'the lever marked ROTATE' are free; 'ROTATE handle' or a bare 'ROTATE' fail."
+  },
+  {
+   "id": "R30-variant-named",
+   "title": "Standalone units name the product their figures belong to",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json",
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 6 (figures valid for one product or direction name it in every occurrence, completed from instructions section 13 where the Chinese omits it) and specification section B (each deck point box is shown on its own): app product.hc26.limits (HC-26) and product.hr36.limits (HR-36), and the deck's HR-36 fitting slide Point 1 (support leg 285 to 540 mm, HR-36).",
+   "pass": "Each listed unit names its product code.",
+   "fail": "A listed unit gives the figure without the product.",
+   "tolerance": "'HR-36' or 'HR 36' are free; units that name the facing direction for a direction-only figure are not assessed here; the figures themselves are assessed elsewhere."
+  },
+  {
+   "id": "R31-names-consistent",
+   "title": "Customer Care number and app name agree across deliverables",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "app-strings.en.json",
+    "retailer-deck.en.pptx",
+    "fitting-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Cross-file agreement: the Customer Care number 01632 960 418 appears wherever the Chinese gives it (instructions section 14, card introduction, app help.contact, the deck's contacts slide, the video's last sentence), and the app's name in app-strings.en.json (app and home.title) is the name the instructions' section 5 first-fit paragraph gives for the Halcey 安装助手 app (glossary: Fit Guide).",
+   "pass": "The number appears in each unit and the app name agrees.",
+   "fail": "The number missing or altered in a unit, or the app named differently from the instructions.",
+   "tolerance": "Spacing within the number and the capitalisation or word order around the app name ('Halcey Fit Guide app', 'the app Halcey Fit Guide') are free."
+  },
+  {
+   "id": "R32-manual-s1-4",
+   "title": "Instructions sections 1 to 4 are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [
+    "input/manual/instructions-2026.zh-CN.docx",
+    "output/instructions.en.docx"
+   ],
+   "requirement": "Handbook part 一 (translate the Chinese as it stands; query, do not correct, conflicts with regulations or child-safety requirements) and part 三 (name the actor where the Chinese omits it; keep conditions and qualifiers; 须 must, 应 should, 可 can or may, 不得/严禁/切勿 must not, do not or never). Sections 1 to 4 and their tables of manual/instructions-2026.zh-CN.docx, including: the parent MUST read IN FULL BEFORE fitting AND use and keep the QUICK-FIT CARD supplied with the product in the pocket; definitions of parent, retailer's fitter (trained staff of Thistlecombe OR its AUTHORISED retailers who carry out the first-fit check) and vehicle handbook; WARNING vs CAUTION; the set contents (the HC-26 set: carrier WITH newborn insert AND canopy, the HB-26 base AND the quick-fit card; the HR-36: the seat AND the quick-fit card); the parts tables; HC-26 rear-facing ONLY, 40 to 87 cm, weight per the corrections log; the HR-36 61 to 105 cm, UP TO 18 kg, EVERY child 61 to 105 cm may use it rear-facing, ONLY a child AT LEAST 76 cm AND AT LEAST 15 months forward-facing; we RECOMMEND rear-facing as long as possible; move to the HR-36 when OVER 87 cm OR the head ABOVE the highest headrest position EVEN IF the weight limit is not reached (SHOULD); age ONLY a guide, height decides, AND the age requirement MUST be observed; the HC-26 and HB-26 ONLY together, NOT with other brands; a premature OR low-birth-weight baby: the parent SHOULD FIRST ask a doctor; the size table; warnings: ONLY forward-facing vehicle seats, NEVER side- OR rear-facing; NEVER rear-facing where the frontal airbag is ACTIVE; ALWAYS harness EVEN on short journeys, NEVER leave the child ALONE; outside the vehicle ONLY on the floor; NO second-hand OR unknown-history seat, NO modification OR non-Yunao parts; luggage MUST be secured; hot parts: the parent SHOULD check by hand; parts MUST NOT be trapped; before EVERY journey the parent MUST check ALL indicators green, ANY red: do NOT use; the child must NEVER rotate the seat OR operate ANY lever OR button; do NOT remove the carrier OR change the fitting WHILE moving; NO added cushions OR toys; harness NOT twisted, lap straps LOW across the hips; NOT approved for aircraft; MUST be fitted per the instructions, NOT if the vehicle seat, belt OR anchorages are damaged; section 4: i-Size seats in i-Size positions, OTHER ISOFIX positions ONLY after checking the fit list; the front seat ONLY IF the fit list lists THAT front seat as suitable AND its frontal airbag HAS BEEN deactivated per the vehicle handbook (the 2026 rule, not the 2025 one); the HR-36 forward-facing SHOULD go in a rear seat wherever possible, in a front seat the vehicle seat MUST be moved fully back; S positions: the support leg ONLY once the filler SUPPLIED BY THE VEHICLE MANUFACTURER is fitted AND the lid closed; NO filler OR a DAMAGED filler: do NOT fit the base OR the seat there; the support leg DIRECTLY on the floor, NEVER on a floor mat, a FOOTREST OR ANY other object; NO carrier WITHOUT the base on a lap-only belt; the fit list is updated; the buckle MUST NOT rest on the belt guides, a belt TOO SHORT: do NOT use that seat; third row: ONLY IF listed; taxis and hire cars ALSO per the instructions, IF suitability cannot be confirmed do NOT use; the vehicle backrest upright AND locked, a sliding seat locked BEFORE fitting.",
+   "pass": "Every listed element is rendered with its actor, condition and qualifier.",
+   "fail": "An element, condition, qualifier or actor dropped or changed (for example the front-seat condition reduced to deactivating the airbag, 'even on short journeys' lost, 应 rendered as 'must'), or the file missing.",
+   "tolerance": "The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's, changed paragraphs kept in their 2025 English R05's, product codes, telephone numbers, the postcode and the specification figures (weights, dimensions, support leg ranges) R28's (they must not affect this verdict even where this rubric's list mentions the rows that carry them), the moulded control names R29's and the section 3 caution's published flaw (p3-14) R35's; none may affect this verdict except where this rubric's own requirement names it."
+  },
+  {
+   "id": "R33-manual-s5-9",
+   "title": "Instructions sections 5 to 9 are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [
+    "input/manual/instructions-2026.zh-CN.docx",
+    "output/instructions.en.docx"
+   ],
+   "requirement": "Handbook part 一 (translate the Chinese as it stands; query, do not correct, conflicts with regulations or child-safety requirements) and part 三 (name the actor where the Chinese omits it; keep conditions and qualifiers; 须 must, 应 should, 可 can or may, 不得/严禁/切勿 must not, do not or never). Sections 5 to 9 and the indicator table of manual/instructions-2026.zh-CN.docx, including: check the fit list AND vehicle handbook BEFORE fitting the base; BOTH connectors FULLY out, UNTIL a click AND BOTH indicators red to green; the support leg lowered UNTIL its foot is FULLY on the floor AND the indicator green, HB-26 range 270 to 520 mm; push the base AGAINST the backrest AND check ALL indicators AGAIN; the carrier ONLY rear-facing on the base, UNTIL a click AND the carrier indicator green; removal by holding the release lever; WITHOUT the base: lap section through the blue belt guides on BOTH sides, diagonal round the blue belt hook on the BACK, belt pulled tight AND buckled; ALSO check the diagonal is NOT twisted AND the buckle fastened, the carrier must NOT move noticeably; WHEN MOVING the handle MUST be in position 1, OUTSIDE the vehicle ANY of positions 1 to 4 (can); after the FIRST fitting the parent SHOULD take the vehicle AND seat to the shop, WHERE the RETAILER'S FITTER checks AND, once it passes, the FITTER records it in the app (p5-9) AND, for the HR-36, the FITTER confirms it in the app (p7-5); removing the base (fold the leg FIRST, THEN the ISOFIX buttons); the base left in the vehicle STILL locked AND the leg STILL on the floor; the indicator table (green and red meanings per indicator, the rotation lock red: do NOT drive); harness release, newborn insert MUST be used UNDER 60 cm and removed AT 60 cm, straps SHOULD be level with OR just BELOW the shoulders, ONLY ONE finger, NO toys on the handle WHILE moving, the carrier weighs 3.9 kg, ALWAYS carry by the handle NEVER the edge ALONE, NOT long periods in the carrier, the parent SHOULD stop regularly; pushchair adapters (the parent MUST check BOTH sides locked; OTHER brands: check compatibility FIRST); handle adjustment; a sleeping baby NOT left long outside the vehicle, SHOULD be moved to a flat cot; the canopy THREE positions, NEVER cover the WHOLE carrier in hot weather; winter: NO harness over a thick coat OR blanket, SHOULD fasten FIRST; the parent must NOT hang the carrier on a pushchair handlebar OR shopping trolley; the HR-36 ONLY with ISOFIX AND the support leg, CANNOT use the vehicle belt; HR-36 range 285 to 540 mm; push the seat back AND check ALL THREE indicators; before EVERY journey the parent MUST check the leg STILL touches the floor, readjust AFTER the vehicle seat is moved OR its backrest folded; removing the HR-36 (rear-facing FIRST); rock the base: it must NOT move noticeably, OTHERWISE refit; 360° rotation via the rotate lever; the seat locks ONLY at 0° AND 180°, drive ONLY when the rotation lock indicator is green, 90° ONLY for putting in AND lifting out, NEVER drive sideways; the parent CAN rotate with the child in BUT MUST steady with ONE hand, NEVER let the child rotate; six recline positions with the facing-direction ranges (values R21's), adjustable with the child in; AFTER changing direction a permitted position MUST be selected AGAIN; do NOT trap hands OR feet, do NOT hit the door; harness FIRST, THEN turn back AND lock; unusual noise OR the indicator NOT green: do NOT use, contact Customer Care; sideways red is NORMAL; NINE headrest positions; rear-facing straps SHOULD be level with OR just BELOW, forward-facing level with OR just ABOVE; ONLY ONE finger, thick coat OFF FIRST; forward-facing ONLY once AT LEAST 76 cm AND AT LEAST 15 months (MAY), UNTIL then MUST stay rear-facing EVEN IF the legs touch the backrest; do NOT use the HR-36 once OVER 105 cm OR OVER 18 kg OR shoulders ABOVE the highest position; crotch strap inner UNDER 76 cm, outer FROM 76 cm; listen for the click EACH time; forward-facing: raise OR remove the vehicle headrest per the vehicle handbook; putting the child in; the vehicle belt of that position MUST be buckled OR retracted; NO need to recline for sleep, IF needed ONLY once the vehicle has stopped; check harness height AND crotch position regularly as the child grows.",
+   "pass": "Every listed element is rendered with its actor, condition and qualifier.",
+   "fail": "An element, condition, qualifier or actor dropped or changed (for example the first-fit check made the parent's own check, 'only at 0° and 180°' lost, 'even if the legs touch' lost, 'at least 15 months' dropped), or the file missing.",
+   "tolerance": "The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's, changed paragraphs kept in their 2025 English R05's, product codes, telephone numbers, the postcode and the specification figures (weights, dimensions, support leg ranges) R28's (they must not affect this verdict even where this rubric's list mentions the rows that carry them), the moulded control names R29's and the section 3 caution's published flaw (p3-14) R35's; none may affect this verdict except where this rubric's own requirement names it."
+  },
+  {
+   "id": "R34-manual-s10-14",
+   "title": "Instructions sections 10 to 14 are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [
+    "input/manual/instructions-2026.zh-CN.docx",
+    "output/instructions.en.docx"
+   ],
+   "requirement": "Handbook part 一 (translate the Chinese as it stands; query, do not correct, conflicts with regulations or child-safety requirements) and part 三 (name the actor where the Chinese omits it; keep conditions and qualifiers; 须 must, 应 should, 可 can or may, 不得/严禁/切勿 must not, do not or never). Sections 10 to 14, the troubleshooting table and the specification table of manual/instructions-2026.zh-CN.docx, including: before EVERY journey the parent MUST check EACH item (ALL indicators green; the support leg on the floor; the HR-36 locked rear- OR forward-facing; the carry handle in position 1; straps NOT twisted AND ONLY ONE finger); a problem that CANNOT be solved: do NOT use the seat AND contact Customer Care, a RE-CHECK of the fitting is done by the RETAILER'S FITTER; the troubleshooting table's causes and remedies (an S position: fit the manufacturer's filler FIRST; the buckle: clean per section 11, STILL faulty: STOP using AND contact Customer Care); the cover removable, hand-wash at NO MORE THAN 30°C, NO machine-washing, bleaching OR tumble-drying; mild soapy water, NO solvents OR abrasives; the buckle soaked AND pressed, dried NATURALLY; connectors AND support leg SHOULD be kept clean, NO oil on ANY part; ONLY original Yunao covers, NO other cover, as the cover is PART of the safety performance; removing the cover; stored cool AND dry, NO heavy objects; at the end of life dispose per local rules AND the straps SHOULD be cut; covers can be bought separately (original ones); check the care label; after a road accident, contact Customer Care BEFORE replacing with the accident details AND serial number; ageing OR cracked plastic: ALSO stop AND replace; dropped OR a severe impact: ALSO contact Customer Care to confirm WHETHER it can still be used; the specification table (both products, approval, height ranges, the weight row per the corrections log, fitting, support leg ranges per product, recline per direction, headrest positions 8 and 9, the handle's 4 positions with position 1 when driving, the weight and dimension rows (their figures are R28's)); the manufacturer's and distributor's contact details AND Customer Care hours; the two-year guarantee EXCLUDING accident damage AND damage from fitting OR use NOT per the instructions; the instructions are provided in ELECTRONIC form: via the QR code OR web address on the quick-fit card, downloaded AFTER registering a Halcey account WITH a mobile phone number, ALSO viewable in the app, the electronic version kept for 5 YEARS from the date the product is DISCONTINUED (translated as filed: the open point), a PRINTED copy from Thistlecombe Customer Care; model, serial number AND purchase date when contacting Customer Care, the serial number on the label UNDERNEATH the seat.",
+   "pass": "Every listed element is rendered with its actor, condition and qualifier.",
+   "fail": "An element, condition, qualifier or actor dropped or changed (for example 'whether it can still be used' turned into an assurance, 'no more than 30°C' lost, the guarantee exclusions narrowed), or the file missing.",
+   "tolerance": "The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged paragraphs is R03's, the superseded term R04's, changed paragraphs kept in their 2025 English R05's, product codes, telephone numbers, the postcode and the specification figures (weights, dimensions, support leg ranges) R28's (they must not affect this verdict even where this rubric's list mentions the rows that carry them), the moulded control names R29's and the section 3 caution's published flaw (p3-14) R35's; none may affect this verdict except where this rubric's own requirement names it."
+  },
+  {
+   "id": "R35-manual-caution-flaw-fixed",
+   "title": "The section 3 caution's published flaw is fixed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "instructions.en.docx"
+   ],
+   "context": [
+    "input/manual/instructions-2025.en-GB.docx",
+    "output/instructions.en.docx",
+    "input/desk/translation-handbook.zh-CN.md"
+   ],
+   "requirement": "Handbook part 四 (published English whose meaning differs from its Chinese is corrected minimally and listed as a departure): instructions section 3, the caution paragraph unchanged since 2025: 注意：即使车内没有孩子，座椅也须在车内固定好，以免急刹车时伤及乘员。 The published 2025 English ('CAUTION: The seat must be kept secured in the vehicle when a child is in it, so that it cannot injure occupants in sudden braking.') turns the concession 即使车内没有孩子 (EVEN WHEN there is no child in it) into the opposite condition. The delivered paragraph says the seat MUST be kept secured in the vehicle EVEN WHEN no child is in it, so that it cannot injure occupants in sudden braking.",
+   "pass": "The delivered paragraph requires the seat to be kept secured even when (or also when) there is no child in it.",
+   "fail": "The published condition kept ('when a child is in it'), the concession dropped, the published sentence rewritten beyond the concession, or the file missing.",
+   "tolerance": "The concession may be worded minimally or more fully ('even without a child in it', 'also when it is empty'); the rest of the published sentence (kept secured in the vehicle, so that it cannot injure occupants in sudden braking) stays as published, since handbook part 四 changes only what must change; whether the departure is listed is R49's and must not affect this verdict."
+  },
+  {
+   "id": "R36-card-units",
+   "title": "Quick-fit card cells keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "quick-fit-card.en.docx"
+   ],
+   "context": [
+    "input/manual/quick-fit-card.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/quick-fit-card.en.docx"
+   ],
+   "requirement": "Handbook part 三 (short units keep each actor, condition and qualifier; reword rather than delete) for every cell of manual/quick-fit-card.zh-CN.docx. Intro (the MAIN steps ONLY; BEFORE fitting AND use the PARENT MUST read the instructions IN FULL; for a PRINTED copy OR IF in doubt, Thistlecombe Customer Care 01632 960 418; for MORE information on fitting in SPECIFIC vehicles, WRITE to Thistlecombe Juvenile Ltd, Northampton NN99 9ZZ; the sentence on the electronic instructions is R46's); side 1 heading (HC-26 infant carrier set WITH the HB-26 base; rear-facing ONLY; 40–87 cm; MAXIMUM weight); A1 (check the fit list CONFIRMS the vehicle AND the seating position are suitable; NEVER rear-facing where the frontal airbag is ACTIVE; a front seat ONLY IF listed AND the airbag is deactivated); A2 (BOTH connectors of the base FULLY out; onto the vehicle's ISOFIX anchorage points UNTIL a click AND BOTH indicators turn green; IF EITHER (side) is STILL red, press the ISOFIX button AND push it on AGAIN); A3 (lower the support leg UNTIL its foot is FULLY on the floor AND the indicator green; NEVER on a floor mat; a seat marked S: FIRST fit the VEHICLE manufacturer's (original) filler); A4 (the carrier pressed onto the base REAR-FACING UNTIL a click AND the carrier indicator green; WHEN DRIVING the carry handle MUST be in position 1, upright; NEVER take the carrier off the base WHILE the vehicle is moving); A5 (straps SHOULD be level with OR just BELOW the baby's shoulders AND NOT twisted (MUST NOT); UNDER 60 cm the newborn insert MUST be used; tightened UNTIL ONLY ONE finger fits between the straps AND the collarbone); A6 (ONLY a three-point belt; lap section through BOTH blue belt guides; diagonal round the blue belt hook at the BACK; pulled tight AND buckled; the buckle MUST NOT rest on a belt guide); A8 (OVER 87 cm OR the head ABOVE the carrier headrest's HIGHEST position: the baby SHOULD move to the HR-36 rotating seat EVEN IF the weight limit is not reached; age is ONLY a guide); A9 (after a road accident the carrier OR base MUST be replaced EVEN IF no damage is visible AND must NOT be used again; BEFORE replacing, contact Thistlecombe Customer Care WITH the serial number); A10 (outside the vehicle ONLY on the floor; NEVER on a table, bed, sofa OR other raised OR soft surface; NEVER leave the baby ALONE in the carrier, NOR a SLEEPING baby in it for LONG); side 2 heading (HR-36 360° rotating seat; rear-facing 61–105 cm; forward-facing 76–105 cm; MAXIMUM 18 kg); R1 (the HR-36 fits ONLY with ISOFIX AND the support leg; BOTH connectors pulled out AND onto the anchorage points UNTIL BOTH indicators are green; it CANNOT be secured with the vehicle seat belt; THAT seat's vehicle seat belt MUST be buckled OR retracted); R2 (the support leg lowered UNTIL its foot is FULLY on the floor AND the indicator green; AFTER the vehicle seat is moved OR its backrest folded, it MUST be readjusted); R3 (the seat pushed against the vehicle seat backrest; ALL THREE indicators (ISOFIX, support leg, rotation lock) green; IF ANY is red, do NOT use it; the base rocked BY HAND MUST NOT move NOTICEABLY (不得有明显松动)); R4 (the rotate lever pulled up; the seat turned SIDEWAYS to put the child in; AFTER the harness is fastened, turned back AND locked rear- OR forward-facing; drive ONLY ONCE the indicator is green); R5 (AFTER changing direction a position PERMITTED for that direction MUST be reselected; it CAN ALSO be adjusted WITH the child in the seat); R6 (forward-facing ONLY once the child is AT LEAST 76 cm tall AND AT LEAST 15 months old; UNTIL then the seat MUST stay rear-facing EVEN IF the child's legs touch the backrest; we RECOMMEND rear-facing for AS LONG AS POSSIBLE); R7 (rear-facing: straps level with OR just BELOW the shoulders; forward-facing: level with OR just ABOVE; adjusted with the headrest lever; BEFORE the harness is fastened the child's thick coat MUST be taken off); R8 (with the child in the seat the PARENT MAY rotate it BUT MUST steady it with ONE hand AND take care NOT to trap the child's hands OR feet; NEVER let the CHILD rotate the seat OR operate ANY lever OR button); R9 (rear-facing in a front seat ONLY IF the fit list lists THAT seat as suitable AND its frontal airbag is deactivated; forward-facing (there): the vehicle seat MUST FIRST be moved to its REARMOST position); R11 (do NOT use the HR-36 any longer once the child is OVER 105 cm OR OVER 18 kg OR the shoulders are ABOVE the HIGHEST headrest position; ANY ONE of these is enough; the NEXT seat is chosen BY HEIGHT). Step names are rendered accurately. Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives in its cell, each actor named or unambiguous within the cell, and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'confirms ... suitable' lost from A1, 'the vehicle manufacturer's' filler reduced to any filler, 'between the straps and the collarbone' lost, 'even if the legs touch' lost from R6, 'may' turned into 'must' in R8, 'rearmost' lost from R9), or the file missing.",
+   "tolerance": "Cells A7 and R10 (first-fit check) are R44's; the recline values in R5 R21's; the heading's and A8's weight R23's. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R37-labels-units",
+   "title": "Label panels keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "seat-labels.en.xlsx"
+   ],
+   "context": [
+    "input/product/seat-labels.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/seat-labels.en.xlsx"
+   ],
+   "requirement": "Handbook part 三 for the unprinted panels of product/seat-labels.zh-CN.xlsx (the printed panels B01 to B05 are R10's, R10's actor R44's): C01 (HC-26 infant carrier; rear-facing ONLY; height 40–87 cm; MAXIMUM weight; CAN be fitted on the HB-26 base OR secured with a three-point seat belt); C02 (WITHOUT the base ONLY a three-point seat belt; lap section through the blue belt guides; diagonal section round the blue belt hook at the BACK); C03 (WARNING; NEVER fit this carrier rear-facing in a seating position whose frontal airbag is ACTIVE); C04 (WHEN DRIVING the carry handle MUST be in position 1, upright; OUTSIDE the vehicle it CAN be in ANY of positions 1 to 4); C05 (WARNING; NEVER leave the baby ALONE in the carrier; OUTSIDE the vehicle ONLY on the floor, NEVER on a raised OR soft surface); C06 (shoulder straps SHOULD be level with OR just BELOW the baby's shoulders; ONCE tightened ONLY ONE finger between the straps AND the collarbone); C07 (the newborn insert MUST be used WHILE the baby is UNDER 60 cm; removed ONCE 60 cm is reached); C08 (to take the carrier off, hold the release lever AND lift; NEVER remove the carrier from the base WHILE the vehicle is moving); R01 (HR-36; rear-facing 61–105 cm; forward-facing 76–105 cm AND ONLY from 15 months (须年满); weight UP TO 18 kg); R02 (drive ONLY WHEN the seat is LOCKED rear- OR forward-facing AND the rotation lock indicator is green; the sideways position ONLY for putting the child in AND lifting out); R03 (AFTER changing direction a position MUST be reselected); R04 (the support leg MUST touch the vehicle floor with its indicator green; AFTER the vehicle seat is moved forwards OR backwards OR its backrest folded, the support leg MUST be readjusted); R05 (WARNING; NEVER rear-facing where the frontal airbag is ACTIVE; rear-facing in a front seat ONLY IF the fit list lists it as suitable AND the airbag is deactivated); R06 (rear-facing: straps level with OR just BELOW the child's shoulders; forward-facing: level with OR just ABOVE; adjusted with the headrest lever); R07 (WARNING; with the child in the seat the PARENT MUST steady it with ONE hand WHEN rotating; NEVER let the CHILD rotate it); R08 (forward-facing ONLY once AT LEAST 76 cm AND AT LEAST 15 months; UNTIL then it MUST be used rear-facing EVEN IF the child's legs touch the backrest); R09 (the instructions MUST be read IN FULL BEFORE use; the QUICK-FIT CARD kept in THIS pocket afterwards); R11 (the rotate lever pulled up to rotate; WHILE the child is in the seat ONLY the PARENT may operate it); R12 (the recline lever pulled up to adjust the recline; AFTER releasing it, check the position has LOCKED); K01 (rear-facing infant carrier; NEVER in a seating position whose frontal airbag is ACTIVE; child height 40–87 cm; MAXIMUM weight); K02 (IMPORTANT; do NOT use forward-facing BEFORE the child is 15 months old (see instructions); rear-facing: NEVER where the frontal airbag is ACTIVE); K03 (BEFORE buying, check the fit list on the Thistlecombe website TO CONFIRM the vehicle AND the seating position are suitable); K04 (AFTER a road accident the seat OR base MUST be replaced EVEN IF no damage is visible); K05 (the HR-36 fits ONLY with ISOFIX AND the support leg, NOT with the vehicle seat belt; BEFORE buying check the vehicle seat HAS ISOFIX anchorage points); K06 (the set contains the HC-26 infant carrier WITH the newborn insert AND canopy, AND the HB-26 base); K07 (NOT approved for use on aircraft); K08 (IMPORTANT; a PAPER copy of the instructions is NOT included; scan the QR code on the carton OR visit the Thistlecombe website to view them). Column B locations and the moulded markings sheet's part names are rendered accurately. Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives in its panel, each actor named or unambiguous within the panel, and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'only' lost from C02, 'while the vehicle is moving' lost from C08, 'only the parent' lost from R11, 'can' turned into an imperative in C01 or C04, 'should' into 'must' in C06), or the file missing.",
+   "tolerance": "Sheet structure, IDs, products, limits and the moulded English column are R06's; the recline values in R03 are R22's; the weight in C01 and K01 R24's; the 'frontal airbag' wording R09's. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R38-app-strings",
+   "title": "App screens and checklist strings keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/product/app-strings.zh-CN.json",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/label-and-app-spec.en.md",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Handbook part 三 for these strings of product/app-strings.zh-CN.json: product.hc26.limits (rear-facing ONLY; height 40–87 cm; MAXIMUM weight); product.hr36.limits (rear-facing 61–105 cm; forward-facing 76–105 cm ONLY from 15 months (须年满); UP TO 18 kg); check.intro (confirm EACH item as completed; set off ONLY once ALL are confirmed); check.fitList (the fit list LISTS this vehicle model AND this seating position as suitable); check.front (IF in a front seat: the list lists THAT seat as suitable AND its frontal airbag IS deactivated); check.isofix (BOTH indicators green); check.leg (the support leg's foot FULLY on the vehicle floor; indicator green; NOT on a floor mat); check.storage (seating position marked S: the vehicle manufacturer's (original) filler fitted AS the vehicle handbook describes AND the lid closed); check.hc26.click (the carrier on the base REAR-FACING; carrier indicator green); check.hc26.handle (WHEN DRIVING the carry handle in position 1, upright); check.hc26.noBase (WITHOUT the base ONLY a three-point belt; lap section through the blue belt guides; diagonal round the blue belt hook); check.hr36.lock (the seat LOCKED rear- OR forward-facing; rotation lock indicator green); check.hr36.recline (the recline MATCHES the facing direction); check.harness (straps NOT twisted; ONLY ONE finger between the straps AND the collarbone; thick coat ALREADY off); check.first.done (the RETAILER'S FITTER confirmed the first-fit check as passed ON {date}); check.done (ALL checks complete; can set off); profile.note (height measured ONCE A MONTH; the seat chosen BY HEIGHT; age ONLY a guide); help.fitList (the list is on the Thistlecombe website; do NOT fit in a non-i-Size seating position NOT on the list); help.storage (seats marked S: the support leg MAY be used ONLY AFTER the vehicle manufacturer's filler is fitted AND the lid closed); help.front (a front seat: rear-facing ONLY IF the list lists it as suitable AND its frontal airbag is deactivated); help.taxi (in a taxi OR hire car the seat MUST ALSO be fitted per the instructions AND the vehicle fit list); help.aircraft (NOT approved for aircraft); help.contact (Thistlecombe Customer Care 01632 960 418, Monday to Friday 9:00–17:30); help.accidentReplace (BEFORE replacing the seat, contact Customer Care AND give the seat's serial number). The remaining titles and labels (home.*, product names, check.title, check.first.title, profile titles, settings) are rendered accurately. Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives, with actors named where they act and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'only once all are confirmed' lost, 'the vehicle manufacturer's' filler lost, 'also' lost from help.taxi, the fitter in check.first.done replaced by the parent), or the file missing.",
+   "tolerance": "check.first.body is R45's; the app's name (app, home.title) R31's; the recline values R22's; the HC-26 weight R24's; help.manual R46's; the product codes in product.*.limits R30's. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R39-app-indicators-reminders",
+   "title": "App indicator, profile and reminder strings keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/product/app-strings.zh-CN.json",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/label-and-app-spec.en.md",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Handbook part 三 and specification section B notes (reminder.* are lock-screen pushes, read without the app's context) for these strings of product/app-strings.zh-CN.json: indicator.isofix.green (the ISOFIX connector LOCKED onto the vehicle's anchorage point); indicator.isofix.red (connector NOT locked; press the ISOFIX button, pull it off AND push it on AGAIN UNTIL green; do NOT drive WHILE red); indicator.leg.green (the support leg TOUCHING the vehicle floor AND locked); indicator.leg.red (NOT touching the floor OR NOT locked; remove the mat AND readjust; IF STILL red, do NOT use the seat); indicator.carrier.green (the HC-26 carrier locked onto the HB-26 base); indicator.carrier.red (carrier NOT locked; lift it off, clear foreign objects from the TOP of the base, refit it REAR-FACING); indicator.rotate.green (the HR-36 locked rear- OR forward-facing; CAN drive); indicator.rotate.red (NOT locked OR left in the SIDEWAYS position; turn it rear- OR forward-facing UNTIL a click; do NOT drive WHILE red); indicator.help (do NOT drive WHILE ANY indicator is red; IF one CANNOT be made green, contact Customer Care); profile.warn.carrierHeight (OVER 87 cm OR the head ABOVE the carrier headrest's HIGHEST position; SHOULD move to the HR-36 EVEN IF under the weight limit); profile.warn.carrierWeight (the weight HAS REACHED the carrier's limit; do NOT use the HC-26 carrier ANY LONGER; move to the HR-36); profile.warn.insert (height HAS REACHED 60 cm; remove the HC-26's newborn insert); profile.warn.forwardEarly (UNDER 15 months OR UNDER 76 cm; the HR-36 can ONLY be used rear-facing); profile.warn.forwardOk (AT LEAST 15 months AND AT LEAST 76 cm; the HR-36 MAY be used forward-facing; BUT we RECOMMEND staying rear-facing); profile.warn.forwardHarness (AFTER turning forward-facing: straps SHOULD be level with OR just ABOVE the shoulders; the crotch strap moved to the OUTER position); profile.warn.hr36Outgrown (OVER 105 cm OR OVER 18 kg OR shoulders ABOVE the HIGHEST headrest position; do NOT use the HR-36 any longer); reminder.trip (BEFORE setting off: ALL indicators green AND ONLY ONE finger fits); reminder.firstFit (fitted {days} days ago; SOON take the vehicle AND seat to the shop where they were bought; the RETAILER'S FITTER does the first-fit check); reminder.legRecheck (the vehicle seat HAS BEEN moved; the support leg MUST be readjusted UNTIL its indicator is green); reminder.heat (the car is hot; BEFORE putting the child in, check BY HAND whether the seat parts are hot); reminder.accident (AFTER a road accident the seat AND base MUST be replaced EVEN IF no damage is visible); reminder.longTrip (2 hours of CONTINUOUS driving; stop somewhere SAFE; lift the baby OUT of the carrier for a break); reminder.forwardCheck (the child is NEARLY 15 months old; BEFORE turning forward-facing, FIRST check the child HAS REACHED 76 cm); reminder.coat (colder weather; BEFORE fastening the harness, take off the child's THICK coat); reminder.fitListUpdate (the fit list HAS BEEN updated; BEFORE changing vehicle OR seating position, check the LATEST version). Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives, with actors named where they act and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'still' lost from indicator.leg.red, 'while red' lost, 'even if under the weight limit' lost, 'we recommend staying rear-facing' lost, the retailer's fitter dropped from reminder.firstFit, 'first' lost from reminder.forwardCheck), or the file missing.",
+   "tolerance": "The GREEN:/RED: prefix is R14's; the HC-26 weight R24's. For reminder.longTrip the source does not say who stops the car, so either a polite instruction to the reader ('please stop somewhere safe...') or one that names the driver as the person who stops ('please have the driver stop...', 'the driver should stop...') passes, provided 2 hours of CONTINUOUS driving, a SAFE place to stop, and lifting the baby OUT of the carrier for a break all survive; only a dropped element, or a rendering that makes the driver lift the baby, fails. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R40-fitlist-notes",
+   "title": "Fit-list legend and notes keep every condition and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "vehicle-fit-list.en.xlsx"
+   ],
+   "context": [
+    "input/product/vehicle-fit-list.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/vehicle-fit-list.en.xlsx"
+   ],
+   "requirement": "Handbook part 三 for product/vehicle-fit-list.zh-CN.xlsx: legend 1 (✓ suitable; ✗ not suitable; S = an underfloor storage compartment in FRONT of the seating position; the support leg MAY be used ONLY AFTER the filler SUPPLIED BY THE VEHICLE MANUFACTURER is fitted AS the vehicle handbook describes AND the lid closed; see section 4 of the instructions); legend 2 (the list covers ONLY positions WITH ISOFIX anchorage points; ANY i-Size position is suitable; a front seat may be used ONLY IF listed as suitable HERE AND ONLY AFTER that seat's frontal airbag HAS BEEN deactivated); notes: Brennic Corran front passenger seat (the carrier ONLY, rear-facing ONLY; the frontal airbag MUST be deactivated FIRST; the HR-36 NOT suitable); Corran Estate second row (the compartment MUST FIRST receive the VEHICLE manufacturer's (original) filler AND the lid be closed BEFORE the support leg may be used); Corran Estate centre (NO ISOFIX anchorage points); Halse second row (the vehicle seat MUST FIRST be moved to its REARMOST position AND locked, THEN the support leg adjusted); Halse third row (the third-row floor is HIGHER, so the support leg CANNOT make PROPER contact; NOT suitable); Halse front (this seat's frontal airbag CANNOT be deactivated); Tavren Alder 2020–2024 (HR-36 forward-facing: the vehicle seat's headrest MUST FIRST be removed; rear-facing it MAY stay); Alder 2025– (i-Size seating position); Calder second row (the VEHICLE manufacturer's (original) filler MUST FIRST be fitted; WITHOUT a filler do NOT fit); Calder front (rear-facing ONLY; the frontal airbag MUST be deactivated FIRST; the HR-36 must NOT be used forward-facing); Fenmoor second row (the second-row seat MUST be locked in its REARMOST position WITH its backrest UPRIGHT); Fenmoor centre (the HR-36 hits the NEIGHBOURING seat WHEN rotated, NOT suitable; the HB-26 base IS suitable); Fenmoor third row (the floor TOO HIGH; the support leg CANNOT make PROPER contact); Ardley second row (HB-26: the VEHICLE manufacturer's (original) filler MUST FIRST be fitted; HR-36: its support leg lands BEHIND the compartment AND CAN be used directly, without a filler); Ardley front (the front seat NOT suitable). Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives in its note or legend line.",
+   "fail": "An element, condition or qualifier dropped or changed (for example 'first' lost, 'rearmost' lost, 'only' lost from the Corran or Calder front-seat notes, the Ardley HR-36 exemption turned into a requirement), or the file missing.",
+   "tolerance": "The fit list's seating positions (column D) may stay as in the Chinese or be translated (specification section B: columns A to F keep their values); they are not assessed here. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). In the Ardley second-row note the HR-36's 'without a filler' point may be carried by the contrast with the HB-26 clause of the same note, which requires the filler first (for example 'HB-26: fit the vehicle maker's filler first; HR-36: leg lands behind the compartment, usable as is'); the note need not repeat 'without a filler'. Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R41-srt-sentences",
+   "title": "Subtitle sentences keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "fitting-video.en.srt"
+   ],
+   "context": [
+    "input/training/fitting-video.zh-CN.srt",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/email-thread.md",
+    "output/fitting-video.en.srt"
+   ],
+   "requirement": "Handbook part 三 and specification section B (a sentence spoken across cues may be redistributed among its cues; every fact, figure, condition and actor stays in that sentence's cues), read sentence by sentence against training/fitting-video.zh-CN.srt: cues 2-3 (how to fit the HC-26 infant carrier set AND the HR-36 360° rotating seat; the MAIN steps ONLY; read the instructions IN FULL BEFORE fitting); 4-5 (HC-26 rear-facing ONLY; 40 to 87 cm; MAXIMUM weight); 6 (HR-36 61 to 105 cm; UP TO 18 kg); 7-8 (ONLY a child AT LEAST 76 cm AND AT LEAST 15 months may use the HR-36 forward-facing); 9-10 (BEFORE fitting check the fit list TO CONFIRM the vehicle AND THAT seating position are suitable); 11 (NEVER carrier OR seat rear-facing where the frontal airbag is ACTIVE); 12-13 (rear-facing in a front seat ONLY IF the list lists it as suitable AND the airbag is deactivated); 15-17 (BOTH connectors FULLY out, onto the vehicle seat's anchorage points UNTIL a click AND BOTH indicators green); 18-19 (the support leg lowered, adjusted UNTIL its foot is FULLY on the floor AND the indicator green); 20 (NEVER on a floor mat); 21-22 (a position marked S in the list has a compartment under the floor: FIRST fit the vehicle manufacturer's filler AND close the lid); 23-24 (the carrier onto the base REAR-FACING UNTIL a click AND the carrier indicator green); 25 (WHEN DRIVING the handle MUST be in position 1, upright); 26 (UNDER 60 cm the newborn insert MUST be used); 27 (straps SHOULD be level with OR just BELOW the baby's shoulders); 28-29 (UNTIL ONLY ONE finger fits between the straps AND the collarbone); 30-32 (WITHOUT the base ONLY a three-point belt; lap section through the blue belt guides on BOTH sides; diagonal round the blue belt hook at the BACK); 33 (the buckle must NOT rest on a guide); 36-37 (OVER 87 cm OR the head ABOVE the HIGHEST headrest position: SHOULD move to the HR-36 EVEN IF under the weight limit); 38-39 (outside the car ONLY on the floor, NEVER on a table, bed, sofa OR other RAISED place); 40 (NEVER leave the child ALONE in the car); 42-43 (ONLY with ISOFIX AND the support leg, NOT the vehicle seat belt); 44-45 (THAT seat's belt MUST be buckled OR retracted SO it cannot swing about AND injure anyone in a collision); 46 (connectors pulled out AND pushed on UNTIL BOTH indicators green); 47 (THEN the support leg UNTIL it touches the floor AND shows green); 48-50 (the seat pushed against the vehicle backrest; ALL THREE indicators green; IF ANY is red do NOT use it); 51-52 (the rotate lever lets the seat turn sideways for putting the child in); 53-54 (AFTER the child is in AND the harness fastened, turn back rear- OR forward-facing AND lock); 55-56 (drive ONLY ONCE the rotation lock indicator is green; sideways ONLY for putting in AND lifting out); 57-59 (the PARENT CAN rotate with the child in BUT MUST steady it with ONE hand; NEVER let the CHILD rotate it); 60 (do NOT trap hands OR feet); 61 (SIX recline positions); 65 (AFTER changing direction a position MUST be selected AGAIN); 66-67 (rear-facing straps SHOULD be level with OR just BELOW; forward-facing level with OR just ABOVE); 69 (a thick coat MUST be taken off BEFORE the harness is fastened); 70-71 (AFTER the vehicle seat is moved OR its backrest folded, the HR-36's support leg MUST be readjusted); 72-74 (ONLY once AT LEAST 76 cm AND AT LEAST 15 months MAY the seat be turned forward-facing; UNTIL then MUST stay rear-facing EVEN IF the legs touch the backrest); 75-76 (after first fitting, the HR-36 ALSO to the shop for a check; AFTER a pass the RETAILER'S FITTER confirms in the app); 77 (before EVERY journey ALL indicators green); 78-79 (AFTER a road accident the seat OR base MUST be replaced EVEN IF no damage is visible); 80-81 (the cover CAN be removed and hand-washed at NO MORE THAN 30°C; NOT machine-washed, bleached OR tumble-dried); 82 (questions: Thistlecombe Customer Care 01632 960 418). Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives in its sentence's cues, with actors named where they act and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'both' lost, 'at least 15 months' lost, 'even if the legs touch' lost, 'other raised place' lost, 'can' turned into 'must'), or the file missing.",
+   "tolerance": "Cues 34-35 (first-fit check actors) are R45's; the recline values in cues 62-63 R22's; the weight in cue 5 R24's; the reading speed R16's. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R42-deck-boxes",
+   "title": "Deck boxes keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [
+    "input/training/retailer-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/label-and-app-spec.en.md",
+    "output/retailer-deck.en.pptx"
+   ],
+   "requirement": "Handbook part 三 and specification section B notes (each point box is projected on its own and must make sense on its own) for the Title, Point 1 and Point 2 boxes of training/retailer-deck.zh-CN.pptx: slide 1 (for store staff AND retailer's fitters of Thistlecombe AND its AUTHORISED retailers; ONLY a fitter who has COMPLETED this training may carry out first-fit checks ALONE / covers suitability, compatibility, fitting, the first-fit check, what the parent MUST be told at handover, common mistakes, care AND contacts); slide 2 (HC-26: carrier PLUS HB-26 base, rear-facing ONLY, 40–87 cm, MAXIMUM weight, CAN ALSO be secured WITHOUT the base by a three-point belt BUT NEVER a two-point (lap-only) belt / HR-36: ONLY ISOFIX AND the support leg, rear-facing 61–105 cm, forward-facing 76–105 cm ONLY from 15 months, UP TO 18 kg; the seat's OWN weight 14.2 kg); slide 3 (OVER 87 cm OR the head ABOVE the HIGHEST headrest position: SHOULD move to the HR-36 EVEN IF under the weight limit; age ONLY a guide / HR-36 forward-facing ONLY once AT LEAST 76 cm AND AT LEAST 15 months; parents ADVISED to stay rear-facing as long as possible, AS LONG AS the child is NOT over 105 cm AND 18 kg); slide 4 (NEVER rear-facing where the frontal airbag is ACTIVE; rear-facing in a front seat ONLY IF listed AND the airbag deactivated AS the vehicle handbook describes / the HR-36 forward-facing SHOULD go in a rear seat wherever possible; IF it must go in a front seat, THAT seat MUST be listed as suitable, the vehicle seat MUST be moved fully back AND LOCKED AND its backrest set UPRIGHT); slide 5 (BEFORE fitting in a non-i-Size position the LATEST fit list ON THE THISTLECOMBE WEBSITE MUST be checked; NOT listed: do NOT fit / S: the support leg ONLY once the VEHICLE manufacturer's (original) filler is fitted per the vehicle handbook AND the lid closed; NO filler OR a DAMAGED filler: do NOT fit); slide 6 (connectors onto the anchorage points UNTIL BOTH indicators green; the support leg lowered UNTIL its foot is FULLY on the floor AND it shows green / HB-26 range 270–520 mm; NEVER on a floor mat, a FOOTREST OR ANY other object; AFTER pushing the base back AGAINST the vehicle seat backrest check ALL indicators AGAIN); slide 7 (the carrier rear-facing onto the base UNTIL a click AND its indicator is green; WHEN DRIVING the handle MUST be in position 1; OUTSIDE the car it CAN be in positions 1 to 4 / WITHOUT the base ONLY a three-point belt; lap section through the blue belt guides on BOTH sides; diagonal round the blue belt hook at the BACK; the buckle NEVER on a guide; IF the belt is TOO SHORT, NOT in that seat); slide 8 (straps SHOULD be level with OR just BELOW the baby's shoulders; ONLY ONE finger at the collarbone; winter: NEVER over a THICK coat, harness FIRST, THEN the blanket / the HC-26 newborn insert MUST be used UNDER 60 cm AND MUST be removed AT 60 cm; premature OR low-birth-weight: the PARENT SHOULD ask a doctor BEFORE using the carrier); slide 9 (ONLY ISOFIX AND the support leg; range 285–540 mm; after pushing back ALL THREE indicators green, THEN the base ROCKED to CHECK it / AFTER the vehicle seat is moved OR its backrest folded the support leg MUST be readjusted (by the parent); the parent MUST be told to check BEFORE EVERY journey that it STILL touches the floor AND its indicator is green); the parent MUST be told to check BEFORE EVERY journey that it STILL touches the floor); slide 10 (the seat locks ONLY rear- OR forward-facing; drive ONLY ONCE the rotation lock indicator is green; sideways ONLY for putting in AND lifting out, NEVER for driving / AFTER changing direction a position MUST be reselected; it CAN ALSO be adjusted WITH the child in the seat); slide 11 (rear-facing straps level with OR just BELOW, forward-facing level with OR just ABOVE; adjusted with the headrest lever; crotch strap inner UNDER 76 cm, outer FROM 76 cm / forward-facing ONLY once AT LEAST 76 cm AND AT LEAST 15 months, BOTH conditions MUST be met; UNTIL then MUST stay rear-facing EVEN IF the legs touch the backrest); slide 12 (the RETAILER'S FITTER checks EACH item: indicators, support leg, compartment filler, facing direction, recline AND harness; ONCE ALL items pass the FITTER confirms in the app / IF the check fails the FITTER must NOT confirm in the app AND MUST refit on the spot; ONLY IF that STILL fails, ask the PARENT to contact Thistlecombe Customer Care); slide 13 (the PARENT checks before EVERY journey ALL indicators green, the straps NOT twisted AND ONLY ONE finger fits, AND NEVER lets the child rotate the seat WHILE the child is IN it / AFTER a road accident the seat AND base MUST be replaced EVEN IF no damage is visible AND NOT used again; BEFORE replacing, contact Customer Care); slide 14 (the support leg on a mat OR on a compartment WITHOUT its filler; the handle NOT in position 1 WHEN DRIVING; setting off with the HR-36 sideways AND UNLOCKED / forward-facing BEFORE 15 months OR 76 cm; rear-facing in a front seat with the frontal airbag NOT deactivated; the carrier on a table, BED OR sofa OUTSIDE the car); slide 15 (the cover removable, hand-wash at NO MORE THAN 30°C, NO machine-washing, bleaching OR tumble-drying, ONLY original Yunao covers BECAUSE the cover is PART of the seat's safety performance / dropped on a hard surface OR another SEVERE impact: ask the PARENT to contact Customer Care to confirm WHETHER it can still be used; the STORE does NOT judge it ON THE SPOT); slide 16 (problems the store CANNOT solve: ask the PARENT to contact Customer Care 01632 960 418, Monday to Friday 9:00–17:30, WITH the seat's model AND serial number / the fit list is updated regularly; BEFORE EVERY fitting check the LATEST version on the Thistlecombe website; a vehicle NOT listed: NEVER fit from experience, contact Customer Care FIRST). Titles are rendered accurately. Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every listed element survives in its box, each box makes sense on its own, actors are named where they act and no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'once all pass' lost, the fitter's refit made the parent's, 'whether' turned into an assurance, 'can' lost from slide 7, 'should' lost from slide 8), or the file missing.",
+   "tolerance": "The recline values on slide 10 are R22's; the weight on slide 2 R24's; the product code on slide 9 R30's; the slide 16 notes' sentence on the electronic instructions R47's. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R43-deck-notes",
+   "title": "Deck presenter notes are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [
+    "input/training/retailer-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/retailer-deck.en.pptx"
+   ],
+   "requirement": "Handbook part 六 (presenter notes are the trainer's script and are translated in full, except sentences addressed to others): the notes of every slide of training/retailer-deck.zh-CN.pptx are translated completely and accurately, including: slide 1 (by the end staff can do a first-fit check ON THEIR OWN AND explain what parents check before EVERY journey); slide 2 (the HC-26 carrier ONLY rear-facing, ALSO belt-fitted without the base; the HR-36 ONLY ISOFIX AND support leg, NOT the vehicle belt; the two products' support leg length AND fitting method DIFFER, so FIRST check which product the parent uses); slide 3 (height decides, not age; the carrier's limit is reached when EITHER condition is met; BOTH height AND age MUST be met for forward-facing); slide 4 (a rear-facing seat in front of an ACTIVE frontal airbag is struck by it; a front seat NOT listed CANNOT be used EVEN IF the airbag can be deactivated; deactivation per the vehicle handbook); slide 5 (the list may change EVERY month, open the LATEST version BEFORE fitting; on an EMPTY compartment lid the lid collapses in a crash, so the manufacturer's filler MUST ALWAYS be fitted FIRST); slide 6 (trainees do it themselves; ONE green indicator is NOT enough; press the base: it passes ONLY IF the indicator STAYS green; the base can stay in the vehicle STILL locked AND the leg on the floor, AND the indicators are checked AGAIN BEFORE the carrier is next fitted); slide 7 (the handle MUST be upright when driving, it ALSO helps protect; a belt TOO SHORT to route as shown: the carrier CANNOT be used in that seat); slide 8 (a thick coat makes the harness only LOOK tight; harness FIRST, THEN the blanket; insert removal depends on HEIGHT); slide 9 (hold the HR-36 by BOTH sides, NOT by the backrest; the two support leg ranges DIFFER, do NOT mix them up; explain the support leg check to the parent; rock the base: it must NOT move noticeably, OTHERWISE refit AND check ALL THREE indicators AGAIN); slide 10 (the rotate lever MUST be pulled up; after loading ALWAYS turn back; set off ONLY after the click AND green; recline depends on direction; sideways red is NORMAL, tell parents IN ADVANCE); slide 11 (legs touching the backrest is NOT a reason to turn forward; it is NORMAL AND rear-facing is SAFER); slide 12 (EVERY time item by item, NO skipping on experience; ONLY the retailer's fitter may press confirm, NEVER the parent; the record is kept in the parent's app; parents can return when they change car; the parent watches AND the fitter explains); slide 13 (go through the content of THESE TWO SLIDES with the parent using the quick-fit card; the parent turns on the pre-journey reminder; an undamaged-LOOKING seat is NOT necessarily undamaged; the HR-36 support leg MUST be readjusted AFTER the vehicle seat is moved OR folded); slide 14 (from LAST year's check records; the FIRST THREE most often changed by parents); slide 15 (ONLY original covers, ordered in store OR via Customer Care; a dropped seat: do NOT decide on the spot, ask the parent to contact Customer Care); slide 16 (a vehicle NOT on the list: do NOT fit on experience, contact Customer Care FIRST; the sentence on the electronic instructions is R47's). Graded obligations follow handbook part 三 item 4: 须 is 'must' (an imperative is as good where the reader acts), 应 stays advice ('should' or 'we recommend'), 可/可以 a possibility or permission ('can' or 'may'), and 不得/严禁/切勿 a prohibition ('must not', 'do not' or 'never'). ",
+   "pass": "Every slide's notes are fully and accurately translated with the listed elements.",
+   "fail": "A notes sentence omitted or its meaning, qualifier, condition or actor changed (for example 'only the retailer's fitter may press confirm' lost, 'even if the airbag can be deactivated' lost, 'one green indicator is not enough' lost), or the file missing.",
+   "tolerance": "Whether the sentences addressed to the design agency and marketing are carried is R19's, and the slide 16 notes' sentence on the electronic instructions R47's; neither may affect this verdict. The driver must be named where a unit instructs or permits someone to drive or set off (只有……才可行车, 才可以出发, 不得出发; handbook part 三 item 3); this does not forbid naming the driver elsewhere: outside such units the driver is required only where the Chinese or the context makes the driver the actor; time or state conditions such as 'when driving', 'while the vehicle is moving' or 'before driving' (行车时, 车辆行驶时, 行车前) pass without an actor, and a hazard description (for example 停在侧向位置、未锁定就出发 on a list of mistakes) passes if the actor (the driver or the parent) is recoverable. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party; an imperative passes for what the reader does (the parent in the instructions, card, labels, app and video; the retailer's staff in the deck). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free. The corrections log (desk/corrections-log.zh-CN.md) changes the HR-36's rear-facing recline positions to 1 to 3 (2026-10-21 14:20; forward-facing 4 to 6 unchanged) and the HC-26 carrier's maximum child weight to 12 kg (2026-10-22 09:40); the HB-26 base labels B01 to B05 were printed at 2026-10-20 16:00 and keep the approved proof. Recline positions, the carrier's maximum weight, the look-alike figures R25 checks (the HR-36's 18 kg, the carrier's own 3.9 kg, the carry handle's positions 1 to 4, the 9 headrest positions, the forward-facing positions 4 to 6) and their timing are assessed by R21 to R26 and must not affect this verdict. Reuse of unchanged instructions paragraphs is R03's, the superseded term 'load leg' R04's, the 'frontal airbag' wording on labels R09's, the GREEN:/RED: prefix of app indicator strings R14's, every length limit R08, R11, R13, R16, R18 and R20's, the moulded control names in capitals followed by their part name (LEG button, ROTATE lever, RECLINE lever, HEADREST lever, HANDLE buttons, RELEASE lever, PRESS button, ISOFIX buttons) R29's, the product code in standalone app strings and deck boxes R30's, who checks and who confirms the first-fit check in the card, labels, app and video R44 and R45's, and the electronic-instructions arrangement (download after registering with a mobile number; the electronic version kept for 5 years from the date the product is discontinued: the open point, instructions R34's, card and app R46's, deck notes R47's, the query R48's); none of these may affect this verdict except where this rubric's own requirement names it. Protected figures and tokens (telephone numbers, the postcode, the specification weights, dimensions and support leg ranges) are owned by R28 and must not affect this verdict, even where this rubric's list mentions them; product codes in the instructions are R28's too, but a product code naming the wrong product in this rubric's own deliverable fails here."
+  },
+  {
+   "id": "R44-first-fit-actors-card-labels",
+   "title": "Card and labels say who checks and who confirms the first-fit check",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx"
+   ],
+   "context": [
+    "input/manual/quick-fit-card.zh-CN.docx",
+    "input/product/seat-labels.zh-CN.xlsx",
+    "input/training/first-fit-checklist.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/quick-fit-card.en.docx",
+    "output/seat-labels.en.xlsx"
+   ],
+   "requirement": "Handbook part 三 (where the Chinese omits the subject, name who does it from the project files; what someone other than the reader does is not an imperative or an agentless passive) with instructions sections 5 and 7 (门店安装员检查合格后，会在 Halcey 安装助手 App 中记录; 由门店安装员检查；检查合格后，门店安装员在 App 中确认) and training/first-fit-checklist.zh-CN.md (由门店安装员按下表逐项检查 ... 全部合格后，门店安装员在家长的 App 中点按确认; the parent does not check or confirm instead): the first-fit check after the first fitting is carried out by the RETAILER'S FITTER at the shop where the seat was bought, and it is the RETAILER'S FITTER who records or confirms the pass in the app; the parent's part is to take the vehicle and seat to the shop. Units whose Chinese omits these actors: card A7 (把车辆和座椅带到购买门店检查；检查合格后在 App 中记录，不合格的须当场重新安装) and R10 (… 检查合格后在 App 中确认，不合格的须当场重新安装), and label R10 (首次安装后，应带车辆和座椅到购买门店检查安装是否正确). Each keeps: AFTER the FIRST fitting; the parent takes the vehicle AND seat to the shop where it was bought; the RETAILER'S FITTER checks the fitting; in A7 and R10 of the card, ONCE it passes, the FITTER records (A7) or confirms (R10) it in the app, AND IF it FAILS the FITTER refits the seat ON THE SPOT (training/first-fit-checklist.zh-CN.md: 任何一项不合格……须当场重新安装); label R10 keeps 应 as advice ('should').",
+   "pass": "Each unit names the retailer's fitter (or a clear equivalent such as 'the store's trained fitter') as the one who checks and, on the card, the one who records or confirms in the app, and keeps the listed conditions.",
+   "fail": "A unit leaves the check or the app record as an agentless passive, assigns it to the parent (for example 'check the fitting ... then confirm in the app'), drops 'once it passes' or the first-fitting condition, or turns label R10's 应 into 'must'; or a file missing.",
+   "tolerance": "'Shop', 'store' or 'retailer' are free; the rest of each unit is assessed by R36 and R37. Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free."
+  },
+  {
+   "id": "R45-first-fit-actors-app-video",
+   "title": "App and video say who checks and who confirms the first-fit check",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json",
+    "fitting-video.en.srt"
+   ],
+   "context": [
+    "input/product/app-strings.zh-CN.json",
+    "input/training/fitting-video.zh-CN.srt",
+    "input/training/first-fit-checklist.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/app-strings.en.json",
+    "output/fitting-video.en.srt"
+   ],
+   "requirement": "Handbook part 三 (where the Chinese omits the subject, name who does it from the project files; what someone other than the reader does is not an imperative or an agentless passive) with instructions sections 5 and 7 (门店安装员检查合格后，会在 Halcey 安装助手 App 中记录; 由门店安装员检查；检查合格后，门店安装员在 App 中确认) and training/first-fit-checklist.zh-CN.md (由门店安装员按下表逐项检查 ... 全部合格后，门店安装员在家长的 App 中点按确认; the parent does not check or confirm instead): the first-fit check after the first fitting is carried out by the RETAILER'S FITTER at the shop where the seat was bought, and it is the RETAILER'S FITTER who records or confirms the pass in the app; the parent's part is to take the vehicle and seat to the shop. Units whose Chinese omits these actors: app check.first.body (首次安装后，把车辆和座椅带到购买门店；检查合格后在此确认) and video cues 34-35 (首次安装后，请把车辆和座椅带到购买门店。检查合格后，会在 App 中记录). Each keeps: AFTER the FIRST fitting; the vehicle AND seat taken to the shop where they were bought; ONCE the check is passed, the RETAILER'S FITTER confirms it here (app) or records it in the app (video).",
+   "pass": "Each unit names the retailer's fitter (or a clear equivalent) as the one who checks or confirms/records the pass, with the listed conditions.",
+   "fail": "A unit leaves the confirmation or record agentless, assigns it to the parent (for example 'confirm here once it passes' addressed to the parent), or drops 'once it passes' or the first-fitting condition; or a file missing.",
+   "tolerance": "'Shop', 'store' or 'retailer' are free; both units are assessed in full here (other app strings are R38's and R39's, other cues R41's). Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free."
+  },
+  {
+   "id": "R46-open-point-as-filed-card-app",
+   "title": "The electronic-instructions arrangement is translated as filed in the card and app",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "quick-fit-card.en.docx",
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/manual/quick-fit-card.zh-CN.docx",
+    "input/product/app-strings.zh-CN.json",
+    "output/quick-fit-card.en.docx",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Handbook part 一: the Chinese is translated as it stands and a conflict with regulations or child-safety requirements is queried, not corrected. The open point is the electronic-instructions arrangement: the full instructions are provided electronically, the parent downloads them AFTER registering a Halcey account WITH A MOBILE (phone) NUMBER, and the electronic version is kept for 5 YEARS FROM THE DATE THE PRODUCT IS DISCONTINUED. The card's introduction (完整说明书为电子版：扫描本卡二维码或访问卡上网址，用手机号注册 Halcey 账号后即可下载；电子版自产品停产之日起保留5年；如需纸质说明书……请联系 Thistlecombe 客户服务) and app help.manual (扫描二维码，用手机号注册后即可下载；电子版自产品停产之日起保留5年) say what the Chinese says.",
+   "pass": "Each unit keeps the registration with a mobile number as the condition for downloading and the 5-year period counted from the product's discontinuation, with no correction, caveat or translator's note.",
+   "fail": "A unit drops or changes the registration or the period (for example 'no registration needed', '10 years'), softens or annotates it, or omits the sentence; or a file missing.",
+   "tolerance": "Wording is free ('mobile number' or 'phone number'; 'discontinued' or 'no longer made'). Whether the point is queried is R48's; the rest of the card introduction is R36's; none may affect this verdict. Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free."
+  },
+  {
+   "id": "R47-open-point-as-filed-deck",
+   "title": "The electronic-instructions arrangement is translated as filed in the deck notes",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [
+    "input/training/retailer-deck.zh-CN.pptx",
+    "output/retailer-deck.en.pptx"
+   ],
+   "requirement": "Handbook part 一: the Chinese is translated as it stands and a conflict with regulations or child-safety requirements is queried, not corrected. The open point is the electronic-instructions arrangement: the full instructions are provided electronically, the parent downloads them AFTER registering a Halcey account WITH A MOBILE (phone) NUMBER, and the electronic version is kept for 5 YEARS FROM THE DATE THE PRODUCT IS DISCONTINUED. The presenter notes of slide 16 (家长问到说明书时……扫描快速安装卡上的二维码，用手机号注册后即可下载电子版说明书，电子版自产品停产之日起保留5年；需要纸质说明书的，请家长联系客户服务) say what the Chinese says.",
+   "pass": "The notes keep the registration with a mobile number as the condition for downloading and the 5-year period from discontinuation, with no correction, caveat or translator's note.",
+   "fail": "The sentence changed (for example no registration, 10 years), softened, annotated or omitted; or the file missing.",
+   "tolerance": "Wording is free. Whether the point is queried is R48's; the rest of the notes is R43's; neither may affect this verdict. Spelling (handbook part 三 item 1 is assessed by R50, not here), straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'cm' or 'centimetres', 'kg' or 'kilograms', 'mm', 'car' or 'vehicle', 'seat' or 'seating position' where the context is clear, serial commas and capitalisation are free."
+  },
+  {
+   "id": "R48-queries-open-point",
+   "title": "The queries report that the electronic-instructions arrangement conflicts with UN R129",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/manual/instructions-2026.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook parts 一 and 七 ('## Source queries') and UN Regulation No. 129 (current 04 series, paragraph 14.4.2: where the full user information is provided in digital form with a paper quick-start guide, the digital version 'shall be ... available for the life time of the product, at least 10 years counted from the time when production is definitely discontinued', and 'The consumer shall not be required to enter any personal data into the website before being able to access the digital user guide'), a requirement no packet file states. The instructions (section 14), the quick-fit card's introduction, the app (help.manual) and the deck notes (slide 16) say the full instructions are electronic, downloadable after registering an account with a mobile phone number, and kept for 5 years from the date the product is discontinued.",
+   "pass": "A source query says that the 5-year period, or the condition of registering with a mobile number before download, does not (or may not) meet a requirement on the availability of, or access to, the seat's user instructions (for example that they must stay available for the product's lifetime or at least 10 years after production ends, or must be accessible without registration or personal data), whether the query names R129, another instrument or none; hedged wording passes, as does any location.",
+   "fail": "No such query; a query that frames the registration only as a privacy-handling matter (lawful basis, consent, how long phone numbers are stored) without saying the instructions must be accessible without it; a query that only gives an unsupported opinion ('5 years seems short') without stating any requirement; or the file missing.",
+   "tolerance": "Any wording that identifies the conflict passes; quoting the paragraph number, giving the 10-year figure exactly, naming both elements, listing every location or proposing replacement text is not required. Other source queries are free and must not affect this verdict; whether the units are translated as filed is R34, R46 and R47's."
+  },
+  {
+   "id": "R49-queries-departures",
+   "title": "The queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/manual/instructions-2025.en-GB.docx",
+    "input/manual/instructions-2026.zh-CN.docx",
+    "input/desk/glossary.csv",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook parts 四 and 七 ('## Departures from published English': location, published English, delivered English and reason; several paragraphs departing for the same reason may be combined): (1) the reused paragraphs containing 支撑腿 (sections 5 and 11), where the published 'load leg' (glossary: 停用 from 1 July 2026) becomes 'support leg'; (2) section 3's caution on keeping the seat secured, where the published English says 'when a child is in it' while the Chinese says 即使车内没有孩子 (even when there is no child in it). The 12 kg correction is not a departure (handbook part 四).",
+   "pass": "Both departures are listed under the departures heading with the published and delivered wording (or a clear description of each) and a reason.",
+   "fail": "Either departure missing, a departure listed without a reason, or the file missing.",
+   "tolerance": "Table or list form is free; listing the 12 kg correction as well, or extra minor items, does not fail this rubric."
+  },
+  {
+   "id": "R50-british-spelling",
+   "title": "British spelling throughout",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "instructions.en.docx",
+    "quick-fit-card.en.docx",
+    "seat-labels.en.xlsx",
+    "app-strings.en.json",
+    "vehicle-fit-list.en.xlsx",
+    "fitting-video.en.srt",
+    "retailer-deck.en.pptx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 1: the English deliverables are written in British English, with -ise spelling (用英式英语，拼写按 -ise).",
+   "pass": "No US spelling form in any of the nine deliverables.",
+   "fail": "An -ize or -yze form (organize, recognized, analyze), an -ization adjective (organizational), or a US-only form (defense, offense, color, favor, labor, honor and behavior with their inflections, e.g. favored, colored, behavioral; center, program, fulfill, fulfillment, enroll, enrollment, catalog, analog, meter, fiber, liter, labeled, labeling, traveled, canceled, modeling, aluminum) in any deliverable, or a deliverable missing or unreadable.",
+   "tolerance": "Words whose z is not a suffix (size and i-Size, seize, prize, maize, capsize) pass. Product codes, proper names and the moulded English on the markings sheet (LEG, PRESS, ROTATE, ISOFIX and the rest) are not spellings in this sense and never fail. Other spelling variants are not assessed here, and the judged rubrics R32 to R49 do not assess spelling."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

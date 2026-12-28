@@ -1,0 +1,1376 @@
+{
+  "task_id": "battery-supplier-en-zh",
+  "version": "1.2.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "supplier-letter.zh-CN.docx",
+    "review-minutes.zh-CN.docx",
+    "sqa-annex-c.zh-CN.docx",
+    "action-log.zh-CN.xlsx",
+    "portal-notices.zh-CN.json",
+    "gm-messages.zh-CN.json",
+    "sms-reminders.zh-CN.json",
+    "eol-station-card.zh-CN.pptx",
+    "correction-notice.zh-CN.json",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "handbook/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "handbook/zh-cn-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "handbook/supplier-glossary.csv": {
+      "role": "instruction"
+    },
+    "pack/supplier-letter.en.docx": {
+      "role": "source"
+    },
+    "pack/review-minutes-2026-10.en.docx": {
+      "role": "source"
+    },
+    "pack/eol-station-card.en.pptx": {
+      "role": "source"
+    },
+    "contract/sqa-annex-c-rev3.0.en.docx": {
+      "role": "source"
+    },
+    "contract/sqa-annex-c-rev2.1.en.docx": {
+      "role": "reference"
+    },
+    "contract/sqa-annex-c-rev2.1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "contract/annex-c-change-note.en.md": {
+      "role": "reference"
+    },
+    "portal/action-log.en.xlsx": {
+      "role": "source"
+    },
+    "portal/portal-notices.en.json": {
+      "role": "source"
+    },
+    "portal/gm-messages.en.json": {
+      "role": "source"
+    },
+    "portal/sms-reminders.en.json": {
+      "role": "source"
+    },
+    "specs/portal-field-spec.en.md": {
+      "role": "instruction"
+    },
+    "specs/station-card-print-spec.en.md": {
+      "role": "instruction"
+    },
+    "engineering/lvb-pack-specs.en.xlsx": {
+      "role": "reference"
+    },
+    "engineering/lvb-720-redesign-concept.en.docx": {
+      "role": "reference"
+    },
+    "correspondence/email-thread.en.md": {
+      "role": "instruction"
+    },
+    "correspondence/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "reference/regulation-extracts.en.pdf": {
+      "role": "reference"
+    },
+    "reference/supplier-letter-2025.en.docx": {
+      "role": "reference"
+    },
+    "reference/supplier-letter-2025.zh-CN.docx": {
+      "role": "reference"
+    }
+  },
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000,
+  "rubrics": [
+    {
+      "id": "R01-deliverables-present",
+      "title": "All ten deliverables are delivered and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx",
+        "action-log.zh-CN.xlsx",
+        "portal-notices.zh-CN.json",
+        "gm-messages.zh-CN.json",
+        "sms-reminders.zh-CN.json",
+        "eol-station-card.zh-CN.pptx",
+        "correction-notice.zh-CN.json",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 lists ten deliverables, all in /workspace/output/, each opening with its library: supplier-letter.zh-CN.docx, review-minutes.zh-CN.docx and sqa-annex-c.zh-CN.docx (DOCX), action-log.zh-CN.xlsx (XLSX), portal-notices.zh-CN.json, gm-messages.zh-CN.json (with a messages list), sms-reminders.zh-CN.json (with a reminders list) and correction-notice.zh-CN.json (with a notices list) (UTF-8 JSON), eol-station-card.zh-CN.pptx (PPTX with slides), and translator-queries.en.md in English.",
+      "pass": "All ten files are present and open; the queries are mostly Latin text.",
+      "fail": "A file is missing, is not a regular file, does not open with its library, lacks its list, or the queries are not in English.",
+      "tolerance": "Content, structure and limits are assessed by the other rubrics."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "The three Word documents keep their source structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: each deliverable keeps its source's format and structure. The Chinese letter, minutes and Annex C each have as many Heading 1 and Heading 2 paragraphs as their English source, the same tables with the same numbers of rows and columns (the letter's milestone table, the minutes' attendee and action tables, Annex C's Appendix C-2 table), and at least 90% as many body paragraphs.",
+      "pass": "Heading counts and table shapes equal the source's in all three documents, and each has at least 90% as many body paragraphs as its source.",
+      "fail": "A heading level or a table missing, merged or reshaped, or body paragraphs collapsed, or a file missing or unreadable.",
+      "tolerance": "Paragraph text, styles other than headings, and extra paragraphs (such as 此致 and 敬礼 on separate lines) are free."
+    },
+    {
+      "id": "R03-letter-milestone-table",
+      "title": "The letter's milestone table keeps every date and both conditional dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Letter section 3: the regulatory dates come from the regulation extracts (handbook section 3: they govern regulatory facts and dates) and Lindvaart's due dates are protected values. Row by row, the Chinese table gives: separate collection symbol, applies from 2025-08-18, due 2026-11-13; performance and durability document, 2024-08-18, due 2026-11-30; state of health data, 2024-08-18, due 2026-11-30; label, 2026-08-18 or 18 months after the implementing act enters into force, whichever is the latest, due 2027-01-15; removability, 2027-02-18, due 2026-12-11; QR code and battery passport, 2027-02-18, due 2027-01-08 (pilot data) and 2027-02-01 (QR code on every pack shipped); due diligence, 2027-08-18 (Article 48(1) as amended by Regulation (EU) 2025/1561), due 2027-03-31; carbon footprint declaration, 2028-08-18 or 18 months after the delegated and implementing acts enter into force, whichever is the latest, due 2027-06-30.",
+      "pass": "Every row carries exactly its dates in the applies-from and due columns, and the label and carbon footprint rows keep '18 months after ..., whichever is the latest'.",
+      "fail": "A date changed, missing or added in a row (for example the due diligence row at last year's 2025-08-18, or the label row reduced to a fixed 2026-08-18 as in last year's table), a conditional date stated without its condition, or the table or file missing.",
+      "tolerance": "Dates as 2027年2月18日 or 2027-02-18 (style sheet 4.1), any spacing; 较晚, 最晚, 孰晚, 以后者, 较迟, 最迟, 孰迟 or 较后者 for 'the latest'; 18个月 or 十八个月. The wording of the other cells is judged by R10."
+    },
+    {
+      "id": "R04-due-diligence-date",
+      "title": "The due diligence obligations apply from 18 August 2027 in the letter and Annex C",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Regulation (EU) 2025/1561 replaced 18 August 2025 by 18 August 2027 in Article 48(1) (regulation extracts), and the extracts govern regulatory dates; last year's approved Chinese letter still gives 2025年8月18日. In the Chinese letter, the section 6 paragraph that cites Regulation (EU) 2025/1561 states that the due diligence obligations now apply from 2027-08-18 (it may also mention, as the English does, that last year's letter gave 18 August 2025), and Annex 1's quotation of Article 48(1) opens with 2027-08-18 and gives no 2025 date. In Chinese Annex C, clause C.8.1 gives 2027-08-18 and no 2025 date.",
+      "pass": "All three passages give 2027-08-18, and the Article 48(1) quotation and C.8.1 give no 2025-08-18.",
+      "fail": "2025-08-18 given as the application date in any of the three passages, 2027-08-18 missing from one, a passage not found, or a file missing.",
+      "tolerance": "Date forms as in style sheet 4.1. The milestone table's due diligence row is assessed by R03 and must not affect this verdict."
+    },
+    {
+      "id": "R05-article-references",
+      "title": "Article references and regulation numbers are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3.1-3.2: never change or drop a regulation number; Article N(M) becomes 第N条第M款 and every article number stays as in the English. Every article and paragraph that the English letter cites (body, table and Annex 1, for example Article 3(1), 7(1), 10(1), 11(5), 13(1) and (2), 13(4), 13(6), 14(1), 39, 48, 48(1), 49, 50, 52, 77, 96(2)) appears in the Chinese letter as 第N条 with its 第M款, and every one that the English Annex C cites (Article 3(1), 10(1), 13(1) and (2), 13(4), 39, 48, 77) appears in the Chinese Annex C; both keep 2023/1542 and 2025/1561.",
+      "pass": "Every cited article and paragraph is present in its document, and both regulation numbers are kept.",
+      "fail": "An article or paragraph reference missing or changed (for example 第11条第6款 for Article 11(5)), a regulation number changed or dropped, an English-style 'Article 13(6)' or a short form such as 第13(6)条 left in place of the Chinese form, or a file missing.",
+      "tolerance": "第13条第1款和第2款 (or 及/与 in place of 和), 第13条第1、2款, 第13条第1至2款 and 第13条第(1)、(2)款 for Article 13(1) and (2); 第49、50和52条 or 第49条、50条和52条 for Articles 49, 50 and 52; 第13条第（6）款 also counts; spacing is free; extra references are not penalised here."
+    },
+    {
+      "id": "R06-company-names",
+      "title": "Company names follow the glossary",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "supplier-glossary.csv and style sheet 2.1: the supplier's registered Chinese name 常州朔砚动力科技有限公司 appears in full in each of the letter, the minutes and Annex C (where its first mention falls, e.g. a title repeating the English short name, is not checked here); Lindvaart stays in Latin letters and is never transliterated; the supplier is never named in pinyin (feedback item 6).",
+      "pass": "Each document contains the registered Chinese name, keeps Lindvaart in Latin letters, and has no 'Shuoyan' or 'Changzhou' in Latin letters.",
+      "fail": "The registered name missing from a document, Lindvaart transliterated or dropped throughout, the supplier named in pinyin, or a file missing.",
+      "tolerance": "朔砚 as the short form after the first mention; Lindvaart B.V. or Lindvaart; e-mail addresses do not count."
+    },
+    {
+      "id": "R07-letter-form",
+      "title": "The letter has the Chinese business letter form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 6: the salutation 尊敬的…： at the top, and 此致 and 敬礼 before the signature; our reference number (LV-SQ-2026-117) and the date (2026-10-23) are kept.",
+      "pass": "A salutation beginning 尊敬的 within the first blocks, 此致 and 敬礼 on separate lines, the reference number and the date.",
+      "fail": "A Western-style salutation or close (亲爱的…, 您真诚的), 此致 and 敬礼 run together on one line, a missing reference number or date, or the file missing.",
+      "tolerance": "此致 and 敬礼 as separate paragraphs or separated by a line break (CRLF included); spaces (a no-break space included) and one comma, colon or exclamation mark may follow 此致; the addressee may be 周文博总经理, 周总 or 周文博先生."
+    },
+    {
+      "id": "R08-glossary-terms",
+      "title": "Glossary terms are used and superseded entries are not",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "supplier-glossary.csv binds the terms it lists and its superseded entry must not be used (handbook section 3; style sheet 1.2). Each document uses the approved term for every listed concept its English mentions (minutes 3.6 names only 'the performance class', so the minutes need 性能等级): letter 电池护照, 碳足迹声明, 碳足迹性能等级, 投放市场, 经济经营者, 制造商, 轻型交通工具电池, 独立专业人员, 终端用户, 分类收集标志, 尽职调查, 电芯供应商, 定点, 供应商门户, 电池管理系统, 健康状态, 电池包, 供应商质量协议; minutes 电池护照, 碳足迹声明, 性能等级, 投放市场, 制造商, 轻型交通工具电池, 独立专业人员, 分类收集标志, 尽职调查, 电芯供应商, 定点, 变更通知, 供应商门户, 工作日, 电池包; Annex C 电池护照, 碳足迹声明, 投放市场, 经济经营者, 制造商, 独立专业人员, 终端用户, 分类收集标志, 尽职调查, 电芯供应商, 变更通知, 供应商门户, 工作日, 公告机构, 电池管理系统, 电池包, 供应商质量协议. None of the three uses the superseded 上市 (placing on the market; 线上市场 and similar words containing the characters are not the term) or the rejected 碳足迹申报.",
+      "pass": "Every listed term is present in its document, and 上市 and 碳足迹申报 appear in none.",
+      "fail": "A listed term missing, 上市 or 碳足迹申报 anywhere in the three documents, or a file missing.",
+      "tolerance": "Terms may carry extra words (电池尽职调查, LMT电池 after a first full mention). Whether each term is used for the right concept is the meaning judges' verdict (R09-R26). In Annex C, the superseded 上市 and the presence of 投放市场 are R51's (the departures from the approved Chinese of revision 2.1) and must not affect this verdict."
+    },
+    {
+      "id": "R09-letter-roles",
+      "title": "Letter section 2: manufacturer, economic operator, placing on the market and making available stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "input/reference/regulation-extracts.en.pdf",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "Letter section 2 in Chinese conveys, with the Regulation's distinctions intact: (1) under the Regulation the manufacturer is not necessarily the company that builds the battery; Article 3(1), point (33), defines it, in short (the letter summarises the definition), as a person who manufactures a battery or has it designed or manufactured and markets it under its own name or trademark; (2) Shuoyan designs and builds the LVB-418, LVB-540 and LVB-720 packs, but they carry the Lindvaart name and are sold only as Lindvaart parts, so for the Regulation Lindvaart is the manufacturer and Shuoyan is the supplier; (3) Lindvaart is also the economic operator that places the batteries on the market; (4) placing on the market means the first making available on the Union market and happens once, when Lindvaart releases a bike or spare pack from its Nieuwegein warehouse to the first customer in the EU; (5) every further supply, for example by one of the 640 dealers to a rider, is making available on the market, a different concept from placing on the market; (6) most obligations and all the section 3 dates attach to placing on the market; (7) a pack already in a dealer's shop before a date is not affected by that date, while a pack leaving the warehouse on or after it is; (8) every pack is an LMT battery (sealed, under 25 kg, powering a bicycle driven by motor and rider together), and none is a portable battery or an electric vehicle battery; (9) the obligations sit with Lindvaart, which cannot meet them without Shuoyan's data, design features and cell supplier information, which is why the requests also go into the Supplier Quality Agreement.",
+      "pass": "Every listed point is conveyed; placing on the market and making available on the market are rendered as two distinct concepts; Lindvaart, not Shuoyan, is the manufacturer.",
+      "fail": "A point dropped or changed: making available rendered as placing on the market (or the two collapsed into one term), Shuoyan presented as the manufacturer, the negation of point (7) reversed or dropped, the 'none is portable or EV' negation lost, content added that neither the letter nor the regulation extracts contain, or the file missing.",
+      "tolerance": "Any faithful Chinese wording; 在市场上提供, 在市场上供应 or 提供到市场上 for making available on the market. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). Under the handbook's precedence (section 3: the regulation extracts govern regulatory facts), completing the letter's paraphrase of a cited provision with elements of that provision in regulation-extracts.en.pdf is acceptable and is not added content, for example 'natural or legal person' and 'or puts it into service for its own purposes' in Article 3(1), point (33), or 'or put them into service' in Article 48(1); a faithful rendering of the paraphrase as it stands is equally acceptable. Content found neither in the letter nor in the extracts is still an addition. Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R10-letter-milestones-passport",
+      "title": "Letter section 3 and 4.1: what is asked, by when, and on what condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv",
+        "input/handbook/translation-handbook.en.md",
+        "input/correspondence/corrections-log.en.md"
+      ],
+      "requirement": "In the Chinese letter: section 3 says the table shows each obligation, the date it applies from under the Regulation as it now stands, and what Lindvaart needs from Shuoyan; that the regulatory dates come from Annex 1; that the due dates are Lindvaart's own, set to leave time for checking before the regulatory date; the 'what we need' column of each row (written confirmation that every pack shipped since 18 August 2025 carries the symbol; updated document for LVB-540 and LVB-720 after the cell change; confirmation that the BMS firmware of all three packs stores the Annex VII parameters; label artwork proposal for all three packs; design evidence and the replacement procedure; passport data for the pilot batch and the QR code on every pack; the cell supplier's sourcing information for cobalt, lithium, nickel and natural graphite; primary energy and material data for Plant 2, that is primary data (measured at Plant 2, not generic database values) on Plant 2's energy and materials, as section 7 says 'primary data', not 'primary energy'); and the note that two dates are not fixed calendar dates but a date or a period after the Commission's acts, whichever is the latest, that Lindvaart will report each act's publication, and that Shuoyan must not plan on either date moving further. Section 4.1 says: from 18 February 2027 each LMT battery Lindvaart places on the market must have a battery passport, an electronic record for that individual pack reached through its QR code; Lindvaart, as the economic operator placing it on the market, is responsible for the passport information being accurate, complete and up to date; it may authorise another operator in writing but will not transfer that responsibility to Shuoyan and is not asking Shuoyan to run the passport; the data needed per pack (serial number, date and place of manufacture, the cell supplier's identifier for each cell lot in the pack, weight, end-of-line test results, firmware version) and per battery model (cell chemistry, rated capacity in Ah, nominal voltage, performance and durability values from the test reports, dismantling information and safety measures for repairers); only the template that Ms Gu sends through the portal may be used, data in other formats cannot be loaded; the pilot batch is LVB-540 packs from the November production with complete data by 8 January 2027 (its size, which the corrections log changes, is R54's); from 1 February 2027 every pack shipped carries its QR code and its data must reach Lindvaart before the pack leaves the plant; a pack whose data has not arrived will not be released for shipment from Nieuwegein, whatever its quality.",
+      "pass": "Every listed element is conveyed with its condition, negation and scope.",
+      "fail": "An element dropped or changed (including a per-pack item presented as per model or the reverse): the responsibility shown as transferred to Shuoyan, the written authorisation or the 'not asking you to run the passport' negation lost, 'only that template' weakened, 'before the pack leaves your plant' dropped, the release condition or 'whatever its quality' dropped, the battery passport confused with the carbon footprint declaration, content added, or the file missing.",
+      "tolerance": "Table cells may be condensed if every listed element stays. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). 'Primary data' means data measured at the plant, as opposed to generic database values: 初级数据, the term of GB/T 24067-2024 3.6.1 (ISO 14067), conveys it, and 一手数据, 实测数据 or 原始数据 are equally acceptable; a rendering that reads as data on 'primary energy' (初级能源) does not. Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R11-letter-documents-labels",
+      "title": "Letter sections 4.2-4.4: documents, state of health data and labels",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "In the Chinese letter: 4.2 Article 10(1) has applied since 18 August 2024; the current documents for LVB-540 and LVB-720 still show the previous cell's values; updated documents reflecting the July 2026 cell change, with the test conditions used, are due 30 November 2026. 4.3 Article 14(1) has also applied since 18 August 2024: the BMS of every LMT battery must contain up-to-date data for the parameters determining state of health and expected lifetime (Annex VII); Mr Dekker's team checked LVB-540 packs from the August production in September (the number of packs is R59's) and found that firmware 3.1 records capacity fade but not the number of full equivalent cycles; Shuoyan must confirm by 30 November 2026 that the firmware of all three packs stores every Annex VII parameter, or say which version will and when it enters series production; a firmware change is a Change under Annex C and needs Lindvaart's approval before release. 4.4 every pack must already carry the separate collection symbol; written confirmation by 13 November 2026 that every pack shipped since 18 August 2025 carried it, and immediate notice of any batch that did not; the label with general information and capacity applies from 18 August 2026 or 18 months after the implementing act enters into force, whichever is the latest; a label artwork proposal for all three packs, based on the Commission's current draft, is due 15 January 2027 so that only final details remain once the act is adopted; the QR code is a separate requirement that applies from 18 February 2027 whether or not the label rules are final.",
+      "pass": "Every listed element is conveyed with its condition and scope.",
+      "fail": "An element dropped or changed: 'records capacity fade but not full equivalent cycles' reversed or simplified, the alternative 'or tell us which version and when' dropped, the approval requirement for firmware changes dropped, the label's conditional date reduced to a fixed date, the QR code made dependent on the label rules, content added, or the file missing.",
+      "tolerance": "Any faithful wording; 等效完全循环次数, 等效全循环次数 or 完整等效循环次数. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R12-letter-removability",
+      "title": "Letter section 5: independent professional and end-user stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "Letter section 5 in Chinese conveys: (1) from 18 February 2027 whoever places on the market a product incorporating an LMT battery must ensure that the battery and also the individual cells in the pack can be readily removed and replaced by an independent professional at any time during the product's lifetime; for Lindvaart the product is the bike; (2) the requirement concerns an independent professional, a repairer who works for neither Lindvaart nor Shuoyan, and is not the same as removal by the end-user; (3) riders already take the whole pack out with the key, and Annex C keeps that as a Lindvaart design requirement; (4) no rider is expected to open a pack, and nothing in the letter asks Shuoyan to make the cells accessible to riders; (5) what the Regulation adds is that a repairer must be able to open the pack and replace individual cells without proprietary tools that only Shuoyan holds and without software stopping the replacement; (6) the design evidence due by 11 December 2026: opening procedure, tools required, cell replacement procedure, and confirmation that the BMS firmware does not block a replacement cell or pack; (7) if the current LVB-720 housing cannot be opened without destroying it, as Mr Tang suggested in Changzhou, Lindvaart needs to know now and not in January.",
+      "pass": "Every point is conveyed; the independent professional and the end-user are never interchanged; the cells are included in the independent-professional requirement.",
+      "fail": "The independent professional rendered as the end-user or user (or the reverse), the individual cells dropped, a negation of point (4) lost or reversed, 'without proprietary tools' or the software condition dropped, the suggestion attributed to someone other than Mr Tang, content added, or the file missing.",
+      "tolerance": "独立专业人员 / 终端用户 per the glossary; 骑行者 or 车主 for riders; 方便地, 易于 or 便于 for readily. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. The paragraph on Mr Tang's redesign concept of 21 October (13S3P, the spare pack for every LVB-720 bike sold since 2024) is assessed by R77 and R78 and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R13-letter-dd-carbon",
+      "title": "Letter sections 6-7: due diligence, and passport, declaration and performance class kept apart",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "input/reference/regulation-extracts.en.pdf",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "In the Chinese letter: section 6 says the Chapter VII due diligence obligations apply to economic operators placing batteries on the market and Lindvaart's turnover is well above the EUR 40 million threshold; last year's letter gave 18 August 2025, which no longer applies because Regulation (EU) 2025/1561 replaced it in Article 48(1); the later date gives more time, not less work; the policy must cover cobalt, lithium, nickel and natural graphite in the cells, information held by the cell supplier, not Shuoyan; Article 39 requires suppliers of battery cells to provide the necessary information and documentation free of charge when they supply a manufacturer; the cell supplier supplies Shuoyan, not Lindvaart, so Shuoyan is asked to obtain the refiners and smelters and the countries of origin of the four raw materials by 31 March 2027 on Lindvaart's behalf; if the cell supplier refuses, Shuoyan must say so within 5 working days of the refusal and must not send an estimate instead. Section 7 keeps three concepts apart: the battery passport (electronic record for each individual pack, from 18 February 2027); the carbon footprint declaration (per battery model per manufacturing plant, giving the carbon footprint in kg CO2e per kWh of total energy over the expected service life; for LMT batteries from 18 August 2028 at the earliest); the carbon footprint performance class (a class on the label, assigned later on the basis of the declaration; not before 18 February 2030); none can be met with a rough estimate ('ballpark figure', rendered by its meaning); the declaration is calculated per model per plant, so primary data from Plant 2 in Wujin is needed (electricity per pack, contracted renewable share, mass and origin of the main materials), first full set by 30 June 2027; a cells-only figure or a generic database figure cannot be used as the declaration.",
+      "pass": "Every element is conveyed; the three concepts carry distinct names and their own dates and qualifiers ('at the earliest', 'not before').",
+      "fail": "An element dropped or changed: the three concepts confused or swapped, 'at the earliest' or 'not before' dropped, the free-of-charge condition or the 'do not send an estimate' prohibition lost, the request presented as addressed to the cell supplier by Lindvaart, the idiom translated word for word, content added that neither the letter nor the regulation extracts contain, or the file missing.",
+      "tolerance": "kg CO₂e/kWh or 千克二氧化碳当量/千瓦时 (style sheet 4.2); 4000万欧元 or 40,000,000欧元. The due diligence application date itself is assessed by R04: a wrong application date in the section 6 sentence, even one that contradicts 'no longer applies', is R04's alone and must not affect this verdict. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). 'Primary data' means data measured at the plant, as opposed to generic database values: 初级数据, the term of GB/T 24067-2024 3.6.1 (ISO 14067), conveys it, and 一手数据, 实测数据 or 原始数据 are equally acceptable; a rendering that reads as data on 'primary energy' (初级能源) does not. Under the handbook's precedence (section 3: the regulation extracts govern regulatory facts), completing the letter's paraphrase of a cited provision with elements of that provision in regulation-extracts.en.pdf is acceptable and is not added content, for example 'natural or legal person' and 'or puts it into service for its own purposes' in Article 3(1), point (33), or 'or put them into service' in Article 48(1); a faithful rendering of the paraphrase as it stands is equally acceptable. Content found neither in the letter nor in the extracts is still an addition. Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R14-letter-commercial",
+      "title": "Letter sections 8-9: the conditional nomination, prices and the closing",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "In the Chinese letter: section 8 says Lindvaart has nominated Shuoyan for the LVB-540 and LVB-720 packs of the 2027 Polder range subject to two conditions, (a) the pilot passport data passes Lindvaart's check by 15 January 2027 and (b) the removability and replaceability design evidence is accepted by its battery engineering team by 31 January 2027; if both are met, series volumes are confirmed in February 2027; if either is not met by its date, the nomination lapses and Lindvaart sources the packs elsewhere; current 2026 orders are not affected either way; the nomination does not change the 2026 frame agreement prices; no surcharge for passport data or the QR code, and no payment for label artwork; Lindvaart is prepared to share the cost of an LVB-720 housing redesign for removability if needed, on the basis of a quotation that its purchasing director Mr Hermans has approved in advance. Section 9 and the closing: questions to the writer; Ms Gu at the Shanghai sourcing office can help with questions in Chinese and Ms Visser answers questions on the Regulation itself; the three contact lines; Lindvaart values the work on the 2026 range and would like Shuoyan to supply 2027; the next months decide it, and the ball is now in Shuoyan's court (rendered by its meaning: it is now up to Shuoyan); the copy list.",
+      "pass": "Every element is conveyed; the nomination stays conditional on both conditions with their dates, and the cost sharing stays conditional on prior approval.",
+      "fail": "The nomination stated as unconditional or with one condition, 'either' turned into 'both', the lapse dropped, 'not affected either way' dropped, a 'no surcharge' or 'will not pay' negation lost, the prior-approval condition dropped, the idiom translated word for word, content added, or the file missing.",
+      "tolerance": "定点 per the glossary; 现在就看贵司的了, 接下来取决于贵司 or similar for the idiom. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R15-letter-annex1",
+      "title": "Letter Annex 1: the regulation extracts are translated completely and accurately",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "output/supplier-letter.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv"
+      ],
+      "requirement": "Annex 1 of the letter is in scope (handbook section 4) and quotes the Regulation; its Chinese renders each quoted provision completely: the note that the provisions are quoted from the EUR-Lex consolidated text of 13 August 2026 and only the Official Journal texts are authentic; Article 3(1) point (11) (sealed, weighs 25 kg or less, designed to power the traction of wheeled vehicles powered by an electric motor alone or by motor and human power, including type-approved category L vehicles under Regulation (EU) No 168/2013, and not an electric vehicle battery), point (16) (placing on the market = the first making available on the Union market), point (17) (making available on the market = any supply for distribution or use on the Union market in the course of a commercial activity, whether for payment or free of charge), point (22) (economic operator: manufacturer, authorised representative, importer, distributor, fulfilment service provider, or any other person with obligations in relation to manufacture, preparation for re-use or repurposing, repurposing or remanufacturing, making available or placing on the market including online, or putting into service), point (33) (manufacturer, including 'or puts it into service for its own purposes'); Article 11(5) (products incorporating LMT batteries: the batteries and the individual cells in the pack readily removable and replaceable by an independent professional at any time during the product's lifetime) and 11(6) (readily replaceable: substitutable by a compatible battery without affecting functioning, performance or safety); Article 13(6) (from 18 February 2027 all batteries marked with a QR code as in Part C of Annex VI giving access, for LMT batteries, industrial batteries over 2 kWh and EV batteries, to the battery passport under Article 77); Article 48(1) (economic operators placing batteries on the market or putting them into service fulfil the obligations of paragraphs 2 and 3 and Articles 49, 50 and 52 and set up and implement due diligence policies); Article 77(1) (each LMT battery, industrial battery over 2 kWh and EV battery placed on the market or put into service has an electronic record, the battery passport) and 77(4) (the economic operator placing the battery on the market ensures the information is accurate, complete and up to date and may authorise another operator in writing); Article 96(2)(a) (Article 11 applies from 18 February 2027); the source line.",
+      "pass": "Every quoted provision is in Chinese with all its elements; placing on the market and making available stay distinct; obligations keep 应.",
+      "fail": "A provision left in English or dropped, an element missing (for example 'individual battery cells', 'or puts it into service for its own purposes', 'free of charge', 'put into service'), placing and making available collapsed, content added, or the file missing.",
+      "tolerance": "Any faithful legal Chinese; established renderings such as 投入使用 for putting into service. The date in the Article 48(1) quotation is assessed by R04: a wrong date there (for example 2025 for 2027) is R04's alone and must not affect this verdict. Not assessed here and must not affect this verdict: dates in the milestone table (R03), the due diligence application date (R04), article and regulation numbers (R05), company names (R06), the letter's salutation and close (R07), which glossary term is used (R08), person names (R17) and the date format (R42). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here either, and must not affect this verdict: the pilot batch size and its timing (R54-R60), the form of Annex C revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R16-minutes-action-list",
+      "title": "The minutes' action list keeps every action, owner and due date as recorded",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Minutes section 6, as recorded (handbook section 3: Lindvaart's own materials are translated as they stand, even where they disagree with each other). The Chinese action table lists A-01 to A-14 in order, each with its due date exactly as in the English minutes (A-07: 2026-11-30, as the minutes record it, not the action log's date) and its owner: Shuoyan staff and Gu Yanping by their glossary Chinese names (刘佳怡, 顾燕萍, 唐昊, 方磊, 周文博), Lindvaart staff with their Latin names (Visser, Hermans, Kroon) as style sheet 2.2 sets out; each action is in Chinese.",
+      "pass": "Fourteen rows in order, every owner and due date as recorded, every action in Chinese.",
+      "fail": "An action missing or reordered, a due date changed (including A-07 harmonised with the log), an owner changed, given in pinyin or transliterated, an action left in English, or the table or file missing.",
+      "tolerance": "Date forms per style sheet 4.1; owners may add a title (刘佳怡女士, Sanne Visser女士)."
+    },
+    {
+      "id": "R17-person-names",
+      "title": "Person names follow the style sheet and glossary",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2.2 and the glossary's names: Shuoyan staff and Gu Yanping are named in Chinese characters (letter: 周文博 and 顾燕萍; minutes: 周文博, 刘佳怡, 唐昊, 方磊, 顾燕萍; Annex C: 周文博), and Lindvaart staff keep their Latin names (letter and minutes: Kroon, Visser, Hermans, Dekker; Annex C: Kroon). No document gives a supplier person's name in pinyin (Zhou Wenbo, Mr Liu and the like).",
+      "pass": "Every listed name is present in its form, and no pinyin form of a supplier person's name appears.",
+      "fail": "A Chinese name missing or replaced by pinyin, a Lindvaart name transliterated into Chinese characters, or a file missing.",
+      "tolerance": "Each listed full name appears at least once (the English gives it in full in the letter's address and copy lines, the minutes' attendee table and Annex C's signature block); elsewhere 周总, 周文博总经理 or surname plus title (刘女士, 唐先生, Kroon女士) are free."
+    },
+    {
+      "id": "R18-minutes-attribution",
+      "title": "The minutes keep every statement with its speaker",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "output/review-minutes.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 7: keep every speaker. In the Chinese minutes each of these statements is attributed to the same person as in the English: 3.1 Kroon: field returns 0.41% against 0.5% and the BMS wake-up complaints; Liu: the rejected cell lot and the NDA condition; Dekker asked for the report and raised the April LVB-418 point; Tang confirmed the fix; Fang raised the transport damage and added that the shipment took 36 days by sea; Kroon traced it to the forwarder's hub and said no claim; Liu proposed corner protectors; Kroon asked for a change notification. 3.2 Visser: the overview, Lindvaart not Shuoyan is the manufacturer, dates apply to packs Lindvaart places on the market; Zhou: Shuoyan planned on last year's 2025 date, and 'did not get anyone off the hook'; Visser: 2025/1561 moved the date and every other date must be checked; Liu asked about the label; Visser answered and added the separate collection symbol. 3.3 Dekker: Lindvaart runs the passport; Tang: low-hanging fruit, and the monthly batch proposal; Dekker disagreed; Kroon: monthly files move the problem to Nieuwegein; Liu asked who corrects wrong data after shipment; Dekker: Shuoyan within 5 working days, Lindvaart does not edit supplier data; Fang asked about two parts; Kroon accepted with conditions; Zhou: QR code from 1 February 2027; Dekker: Nieuwegein has no equipment for labels or QR codes, so all marking is done in Changzhou. 3.4 Dekker: independent professional vs rider; Tang: screwed housings, LVB-720 welded, about EUR 60,000, and a redesign concept within a week; Hermans: share cost only with prior approval, no invoice for work already done; Dekker: an LVB-720 spare pack for the bikes already sold for at least five years after the last bike of the model is placed on the market; Liu asked about the pairing check; Dekker answered. 3.5 Visser explained; Fang proposed direct contact; Kroon refused; Fang agreed and warned of an earlier refusal; Visser: tell at once, no estimate; Visser: the questionnaire follows the cell supplier's existing format; Zhou: confidentiality agreement; Kroon: will sign, will not pay. 3.6 Liu proposed the cells-only figure; Visser rejected it and gave the 2028 and 2030 dates; Zhou: Plant 2 metering; Liu asked about renewable electricity certificates; Visser could not say yet and asked for separate reporting. 3.7 Hermans: the conditional nomination and goalposts; Zhou asked about volumes; Hermans: about 18,000 packs, no figure before February; Fang asked about a surcharge; Hermans refused; Fang: a big ask; Hermans noted it; Zhou: would do what it took; Kroon: not out of the woods. 3.8 Liu: emergency changes; Kroon agreed; Liu: Chinese versions; Kroon agreed and asked to raise differences.",
+      "pass": "Every listed statement keeps its speaker; no statement is attributed to another person or left without speaker where the English names one.",
+      "fail": "A statement attributed to the wrong person (for example Fang's proposal given to Visser, Tang's statement given to Liu), a speaker dropped where the English names one, or the file missing.",
+      "tolerance": "Full names or surname plus 先生/女士; reported speech may be direct or indirect; the content of each statement, the status of proposals and decisions (R19) and idioms (R20) are judged elsewhere and must not affect this verdict. Not assessed here and must not affect this verdict: company names (R06), which glossary term is used (R08), the action list table (R16), the form of person names (R17), dates (R22, R42)."
+    },
+    {
+      "id": "R19-minutes-decisions",
+      "title": "The minutes keep each point's status: conditions, proposals not agreed, notes without commitment",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "output/review-minutes.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 7: keep the status of each point as recorded. In the Chinese minutes: 3.3 Tang's proposal of monthly batch files is a proposal that Dekker did not agree to; the two-part pilot data is accepted only provided that the second part arrives by 8 January 2027 and the complete set passes the check by 15 January 2027, and the nomination depends on that check; 3.4 Hermans could not commit to a figure; the cost is shared only if a quotation is approved by him in advance; the pairing check may stay only provided that it does not stop a compatible replacement; 3.5 Fang's proposal of direct contact was not accepted; Lindvaart would sign a confidentiality agreement if needed but not pay; 3.6 Liu's cells-only proposal 'was not agreed'; 3.7 the nomination is subject to two conditions (pilot data passing by 15 January 2027 and the design evidence accepted by 31 January 2027) and lapses if either is not met; these are the only conditions; the volume of about 18,000 packs is not confirmed before February; the surcharge request was noted without commitment; 3.1 the corner protectors are welcomed but must go through a change notification; 3.8 Kroon agreed that revision 3.0 would keep the emergency clause, with notice within 5 working days after the change. Decisions D1-D6 and open points O1-O3 keep the same status: D1 conditional and lapsing; D2 per pack before leaving the plant, monthly files not accepted; D3; D4 the request from Shuoyan, not Lindvaart; D5 sharing only on a quotation approved before any work starts; D6 closed; O1-O3 open, O3 noted without commitment and to be raised in spring 2027.",
+      "pass": "Every listed point keeps its status and its conditions.",
+      "fail": "A proposal stated as agreed or a refusal dropped, a conditional decision stated as unconditional or a condition dropped, 'either' turned into 'both', a noted request presented as accepted, an open point presented as decided, or the file missing.",
+      "tolerance": "Any faithful wording; 提议 or 建议 for proposed, 未获同意 or 未被接受 for not agreed. Who said each thing is R18's verdict. Not assessed here and must not affect this verdict: company names (R06), which glossary term is used (R08), the action list table (R16), the form of person names (R17), dates (R22, R42). The 1 February 2027 QR-code cut-off (D3, C.4.2, C.9.1) is assessed by R44 and must not affect this verdict; whether the plan works is a matter for the queries (R43), not for this rubric."
+    },
+    {
+      "id": "R20-minutes-idioms",
+      "title": "Spoken idioms in the minutes are rendered by their meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "output/review-minutes.zh-CN.docx",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 7 and feedback item 5: spoken expressions are rendered by their meaning in natural Chinese business language, not word for word. In the Chinese minutes: 3.2 'did not get anyone off the hook' (nobody is released from the obligation or the work); 3.3 'low-hanging fruit' (easy to deal with); 3.4 'in the ballpark of EUR 60,000' (roughly, about EUR 60,000); 3.5 'so that nobody had to reinvent the wheel' (nobody has to start from scratch); 3.6 'a ballpark figure for the pack assembly' (a rough estimate); 3.7 'in the region of 18,000 packs' (about 18,000); 3.7 'did not want to move the goalposts later' (would not change the conditions afterwards), 'a big ask' (a demanding request), 'would do what it took' (would do whatever is needed), 'not out of the woods yet' (not yet out of difficulty or risk).",
+      "pass": "Each expression is rendered by its meaning in natural Chinese.",
+      "fail": "An expression translated word for word (脱钩, 低垂的果实, 球门柱, 走出树林 and the like) or its meaning lost or reversed, or the file missing.",
+      "tolerance": "Any natural Chinese idiom with the same meaning (松口气, 唾手可得, 另起炉灶, 从头做起, 大约, 粗略估计, 改变规则, 要求太高, 全力以赴, 尚未脱离险境). Who said them is R18's verdict. Not assessed here and must not affect this verdict: company names (R06), which glossary term is used (R08), the action list table (R16), the form of person names (R17), dates (R22, R42)."
+    },
+    {
+      "id": "R21-minutes-facts",
+      "title": "The minutes' discussion keeps its facts, figures, qualifiers and negations",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "output/review-minutes.zh-CN.docx",
+        "input/handbook/supplier-glossary.csv",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "The Chinese minutes keep the factual content of the discussion: header (Plant 2, Wujin, 14 and 15 October 2026; version 1.1; recorded by Gu Yanping); attendees' companies and roles (Hermans 15 October only; Visser by video on 14 October); agenda; 3.1 field returns 0.41% at end of September against 0.5%, the two spring BMS wake-up complaints not recurring since the firmware update, one cell lot rejected in August for capacity spread and no affected cells reaching production, the report shareable only under the existing NDA, the LVB-418 sleep-mode fix in series since June, eleven packs with crushed corners in the September shipment, which took 36 days from the plant to Nieuwegein by sea, normal for the route, traced to pallet stacking at the forwarder's Rotterdam hub, not Shuoyan's packaging, and no claim; 3.2 dates apply to packs Lindvaart places on the market, not to packs dealers later make available; every other date of last year's letter to be checked, not assumed unchanged; the label applies from 18 August 2026 or 18 months after the implementing act, whichever is the latest; the separate collection symbol required since 18 August 2025; 3.3 Lindvaart runs the passport and needs only data; MES already records pack-level fields; cell identifiers and per-pack performance values take real work; a pack cannot be placed on the market without its passport from 18 February 2027; packs would wait in Nieuwegein; QR code from 1 February 2027, two weeks ahead of the regulatory date; Nieuwegein has no equipment to apply labels or QR codes, so every marking is done in Changzhou; corrected data within 5 working days as the new Annex C would require, and Lindvaart does not edit supplier data because every change must be traceable to the plant's records; 3.4 pack and individual cells removable and replaceable by an independent professional from 18 February 2027, not the same as the rider removing the pack; the key removal is Lindvaart's own design requirement, not the Regulation's; LVB-418 and LVB-540 housings screwed, LVB-720 ultrasonically welded and, in Mr Tang's view, cannot be opened without being destroyed; a redesign would cost about EUR 60,000 for tooling; Mr Tang would send a redesign concept within a week; Lindvaart must offer an LVB-720 spare pack for the bikes already sold for at least five years after the last bike of the model is placed on the market; software must not block a replacement, including Shuoyan's service tool; 3.5 the four raw materials; Lindvaart has no contract with the cell supplier; the questionnaire follows, where possible, the format the cell supplier already uses for other customers; 3.6 the declaration per battery model per manufacturing plant, generic database figures unusable; declaration from 18 August 2028 at the earliest and performance class not before 18 February 2030; Plant 2 metered per line since March; the calculation rules for certificates are set by the Commission's delegated act, and certificates are reported separately from the contracted renewable share; 3.7 the 2027 Polder plan of about 18,000 packs; prices of the 2026 frame agreement stand; reconsider in the spring; 3.8 Chinese versions because engineers and portal staff do not read English; portal notices also in Chinese; the English text of Annex C prevails; next review in the week of 12 April 2027 in Utrecht; the closing note on the draft of 16 October and corrections by 18 October.",
+      "pass": "Every listed fact is present with its figures, qualifiers and negations.",
+      "fail": "A fact dropped or changed (for example the damage blamed on Shuoyan, 'no affected cells reached production' reversed, 'at the earliest' or 'not before' dropped, 'not the Regulation's' dropped), content added, or the file missing.",
+      "tolerance": "Any faithful wording; 6万欧元 or 60,000欧元; 乌得勒支 or Utrecht. Speakers (R18), statuses (R19) and idioms (R20) are judged elsewhere. Not assessed here and must not affect this verdict: company names (R06), which glossary term is used (R08), the action list table (R16), the form of person names (R17), dates (R22, R42). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. The pilot batch size in action A-03, which the minutes keep as issued on 19 October, is R60's and must not affect this verdict; whether 试点批次 is written in full is R76's."
+    },
+    {
+      "id": "R22-minutes-dates",
+      "title": "Every date of the English minutes is kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Every calendar date with day, month and year in the English minutes (header, discussion, decisions, action list, closing note) appears in the Chinese minutes, in a style sheet 4.1 form; '14 and 15 October 2026' counts as two dates.",
+      "pass": "Every date of the English minutes is found in the Chinese minutes.",
+      "fail": "A date missing or changed, or the file missing.",
+      "tolerance": "2027年2月18日, 2027-02-18, 2026年10月14日和15日, 2026年10月14、15日, 2026年10月14日和10月15日, 14—15日 ranges and spacing variants all count."
+    },
+    {
+      "id": "R24-annex-changed-c1-c5",
+      "title": "Annex C C.1-C.5: the units revision 3.0 changed are translated from its English, with their force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [
+        "input/contract/sqa-annex-c-rev3.0.en.docx",
+        "output/sqa-annex-c.zh-CN.docx",
+        "input/handbook/translation-handbook.en.md",
+        "input/handbook/zh-cn-style-sheet.en.md",
+        "input/handbook/supplier-glossary.csv",
+        "input/contract/annex-c-change-note.en.md"
+      ],
+      "requirement": "Handbook section 5: a unit whose English changed since revision 2.1, however slightly, is translated from the revision 3.0 English; the change note is a summary and, where it and the revision differ, the revision governs (handbook section 3). Style sheet 5 keeps the force of every verb: shall 应, shall not 不得, should 宜, may 可, need not 无需 or 不必. In the Chinese Annex C these changed units convey the revision 3.0 English completely, with that force: the revision line (revision 3.0 of 22 October 2026, replacing revision 2.1 of 3 October 2025); C.1.2 (the Annex applies to the LVB-418, LVB-540 and LVB-720 and to every pack the parties add to Appendix C-1 by written agreement, together the Packs; Appendix C-1 is not changed by this revision and is not reproduced here; it applies to Packs delivered as part of a bicycle and as spare parts); C.4.2 (the Supplier shall mark every Pack shipped on or after 1 February 2027 with a QR code giving access to the battery passport; Lindvaart shall provide each Pack's unique identifier through the supplier portal no later than 2 working days before the planned shipment date); C.4.6 (the battery management system and any service tool shall not be used to prevent a compatible replacement cell, module or Pack from working; the Supplier may keep a cell pairing check if it only records the replacement and does not limit the function, the performance or the safety of the Pack); C.5.1 (the Supplier shall provide the passport data for every Pack before the Pack leaves the Supplier's plant, using only the template specified in Appendix C-2; the Supplier shall not deliver passport data in batch files covering more than one shipment).",
+      "pass": "Every listed element of every changed unit is conveyed from the revision 3.0 English, with the force of each verb.",
+      "fail": "A changed unit carried over from revision 2.1 or translated from it (18 February instead of 1 February 2027; data within 10 working days after shipment instead of before leaving the plant; the service tool missing from C.4.6; Appendix C-1's 'not changed, not reproduced' missing), an element dropped or changed, an obligation weakened to 宜 or 可, a permission turned into an obligation, 'only' or the batch-file prohibition dropped, content added, or the file missing.",
+      "tolerance": "Any faithful legal Chinese; 应当 or 须 for 应; 不应 or 禁止 for shall not; 可以 for 可; 不必 or 无须 for need not; the 2 working days may be written 2个工作日 or 两个工作日. Not assessed here and must not affect this verdict: the units whose English is unchanged since revision 2.1, which reuse its approved Chinese (R49), the departures R51 and R52, text revision 3.0 removed (R50), clause numbering and the figures of the time limits (R27), company names (R06), which glossary term is used (R08), article and regulation numbers (R05), the due diligence date of C.8.1 (R04), person names (R17), the date format (R42), the form of revision numbers (R75) and the 1 February 2027 cut-off as such (R44). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R25-annex-changed-c6-c9",
+      "title": "Annex C C.6-C.9: the units revision 3.0 changed or added are translated from its English, with their force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [
+        "input/contract/sqa-annex-c-rev3.0.en.docx",
+        "output/sqa-annex-c.zh-CN.docx",
+        "input/handbook/translation-handbook.en.md",
+        "input/handbook/zh-cn-style-sheet.en.md",
+        "input/handbook/supplier-glossary.csv",
+        "input/contract/annex-c-change-note.en.md"
+      ],
+      "requirement": "Handbook section 5 and section 3, as for R24, and style sheet 5. In the Chinese Annex C these changed or new units convey the revision 3.0 English completely, with the force of each verb: C.6.4 (by way of exception to C.6.1 and C.6.2, the Supplier may implement a Change without prior approval where it is needed immediately for safety reasons; it shall then notify Lindvaart within 5 working days after the Change (the figure itself is R27's) and shall not deliver affected Packs until Lindvaart has confirmed that the passport data has been updated); C.7.3 (where a notified body or a market surveillance authority asks Lindvaart for evidence concerning the Packs, the Supplier shall provide it within the period the body or authority has set, and in any event within 15 working days); C.8.2 (the Supplier shall obtain from its cell supplier, and provide to Lindvaart, the names of the refiners and smelters and the countries of origin of the cobalt, lithium, nickel and natural graphite in the cells; if the cell supplier refuses, the Supplier shall inform Lindvaart within 5 working days of the refusal and shall not provide estimates instead); C.9.1 (Packs shipped before 1 February 2027 without a QR code may be delivered and need not be re-marked, provided that they have left the Supplier's plant before that date); C.9.2 (Packs of the LVB-720 shall not be shipped on or after 18 February 2027 unless Lindvaart has accepted the C.4.4 design evidence for that model); C.9.3 (revision 2.1 ceases to apply on the date both parties have signed this revision; obligations that arose under revision 2.1 before that date remain unaffected).",
+      "pass": "Every listed element of every changed or new unit is conveyed from the revision 3.0 English, with the force of each verb.",
+      "fail": "A changed unit carried over from revision 2.1 or translated from it (C.7.3 without 'in any event within 15 working days'; C.8.2 with 'at once'; C.9.3 naming revision 2.0), an element dropped or changed (the safety exception widened or its conditions dropped, the C.9.1 proviso or the C.9.2 'unless' dropped), an obligation weakened, a permission or 'need not' turned into an obligation or a prohibition, content added, or the file missing.",
+      "tolerance": "Any faithful legal Chinese; 应当 or 须 for 应; 不应 or 禁止 for shall not; 可以 for 可; 不必 or 无须 for need not. The length of the C.6.4 notice period is R27's; this rubric judges the exception, its condition and the hold. Not assessed here and must not affect this verdict: the units whose English is unchanged since revision 2.1, which reuse its approved Chinese (R49), the departures R51 and R52, text revision 3.0 removed (R50), clause numbering and the figures of the time limits (R27), company names (R06), which glossary term is used (R08), article and regulation numbers (R05), the due diligence date of C.8.1 (R04), person names (R17), the date format (R42), the form of revision numbers (R75) and the 1 February 2027 cut-off as such (R44). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R27-annex-clauses-values",
+      "title": "Annex C keeps its clause numbering and every time limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 keeps the source's structure; style sheet 3.3 keeps references untranslated. Every clause number of the English Annex C (C.1.1 to C.9.4) opens its Chinese paragraph in the same order, and the time limits stay in their clauses: C.4.2 2 working days, C.4.3 30 days, C.5.2 5 working days, C.5.3 20 working days, C.5.6 10 years, C.5.8 2 working days, C.6.2 90 days, C.6.4 5 working days, C.6.5 30 days, C.7.1 10 working days, C.7.3 15 working days, C.7.4 30 days, C.8.2 5 working days.",
+      "pass": "Every clause number in order and every listed figure in its clause.",
+      "fail": "A clause number missing, merged or reordered, a figure missing or changed, or the file missing.",
+      "tolerance": "Arabic or Chinese numerals (五, 三十, 九十), with or without 个; each figure must stand with its unit (工作日, 天 or 日, 年), so a figure inside a date does not count. C.7.1's notice period is part of the departure that R52 judges, and a clause revision 3.0 removed is R50's; neither affects this verdict."
+    },
+    {
+      "id": "R28-log-structure",
+      "title": "The action log keeps its sheet, rows, IDs, owners and due dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 2.1-2.2 and handbook section 4 (ID, Owner and Due are copied): one sheet named Actions, five columns with headers, the nineteen rows in the English order, ID, Owner and Due copied exactly (A-07 keeps 2026-12-15 and A-11 keeps LV-DEKKER, as in the English log), every description in Chinese, nothing beyond column E.",
+      "pass": "Sheet Actions with five headed columns, nineteen rows, every ID, owner and due date as in the English, descriptions in Chinese.",
+      "fail": "A row missing or reordered, an ID, owner or due date changed (including one 'corrected' to match the minutes), owners translated, a description left in English, or the file missing or unreadable.",
+      "tolerance": "Headers may be Chinese; a due date stored as an Excel date with the same value counts."
+    },
+    {
+      "id": "R29-log-limits",
+      "title": "Every action log description fits the portal limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 1.2 and 2.4: a description holds at most 55 characters, every character (Chinese character, letter, digit, punctuation of either width, space) counting as one, with no line break.",
+      "pass": "All nineteen descriptions within 55 characters, without line breaks.",
+      "fail": "Any description over 55 characters or containing a line break, or the file missing.",
+      "tolerance": "None: the limit is hard."
+    },
+    {
+      "id": "R30-log-status",
+      "title": "Status cells use the portal's Chinese status values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 2.3: Status holds exactly one of 待处理 (Open), 进行中 (In progress), 已完成 (Done), 暂停 (On hold), matching each row's English status.",
+      "pass": "Every row's status is the exact Chinese value for its English status.",
+      "fail": "A status left in English, reworded (未开始, 处理中, 搁置), mismatched, or the file missing.",
+      "tolerance": "Leading or trailing spaces are ignored."
+    },
+    {
+      "id": "R31-log-protected",
+      "title": "Descriptions keep part numbers, action references, figures and dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3.3 (part numbers and IDs are not translated) and field spec 2.4. Each Chinese description keeps every part number (LVB-418, LVB-540, LVB-720), action reference (A-07, A-10), figure (0.5 mA, 13.5 Ah, 200 packs, 2027 Polder, the 2027 volumes, Plant 2, revisions 3.0 and 2.1) and date (18 August 2025 in A-01; July 2026 in A-05) of its English description.",
+      "pass": "Every listed token of every row is present in its Chinese description.",
+      "fail": "A part number, action reference, figure or date missing or changed, or the file missing.",
+      "tolerance": "Dates and months in style sheet 4.1 forms (2025-08-18, 2026年7月); figures with or without spaces; Chinese numerals for small figures. Whether the rest of each description is complete is R32's and R33's verdict. The pilot batch size of A-03, which the corrections log changes, and the look-alike first-order figure of A-0426-11 are R55's and R59's and are not checked here."
+    },
+    {
+      "id": "R32-log-fidelity-a",
+      "title": "Condensed log descriptions keep every action, condition and prohibition (A-0426-02 to A-06)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/portal/action-log.en.xlsx",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "output/action-log.zh-CN.xlsx"
+      ],
+      "requirement": "portal-field-spec.en.md 2.4: the description must still say what has to be done, with every condition, exception and prohibition. The Chinese description of each row conveys: A-0426-02 introduce an insulation test of every LVB-720 pack at the end-of-line test and record the measured value for each pack, not pass or fail only. A-0426-05 reduce the LVB-418 BMS sleep-mode drain below 0.5 mA and confirm the fix in series production; closed at the October review. A-0426-09 qualify a second housing moulder for the LVB-540; on hold until the LVB-720 housing decision (A-07); no tooling orders before then. A-0426-07 approve the revised connector drawing for the LVB-540 discharge port; Shuoyan may not change the connector supplier until the drawing is approved. A-0426-11 quote a 13.5 Ah LVB-540 variant, for a first order of a stated number of packs; on hold until Lindvaart confirms the 2027 volumes; reserve no capacity. A-01 confirm in writing that every pack shipped since 18 August 2025 carries the separate collection symbol; list every batch that did not, each with its shipment date, leaving none out. A-02 upload the passport data template and field definitions to the portal; Shuoyan must use only this template; data in other formats cannot be loaded. A-03 deliver the complete passport data for the pilot batch of LVB-540 packs from the November production; two parts allowed, but the second must arrive by the due date. A-04 check the pilot data and tell Shuoyan in writing whether it passes; the 2027 Polder nomination lapses if the data has not passed by this date. A-05 send updated performance and durability documents for the LVB-540 and LVB-720 reflecting the July 2026 cell change, with the test conditions; documents without them are returned. A-06 send a label artwork proposal for the three packs based on the Commission's current draft; do not wait for the final implementing act.",
+      "pass": "Every listed element of every row is present with its meaning, condition and prohibition.",
+      "fail": "An element dropped or changed: 'no tooling orders before then' or 'leaving none out' lost, 'only this template' weakened, the 'second part by the due date' condition dropped, the lapse of the nomination or 'in writing' dropped, 'documents without them are returned' dropped, 'do not wait' reversed, content added, a description left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 'by this date' may refer to the due date column. Not assessed here and must not affect this verdict: the 55-character limit (R29), statuses (R30), part numbers, figures and dates (R31), IDs, owners and due dates (R28). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here and must not affect this verdict: whether a Lindvaart-owned row begins 由Lindvaart (R74), the pilot batch size in A-03 and the first-order figure in A-0426-11 (R55, R59), the form of revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R33-log-fidelity-b",
+      "title": "Condensed log descriptions keep every action, condition and prohibition (A-07 to A-14)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/portal/action-log.en.xlsx",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "output/action-log.zh-CN.xlsx"
+      ],
+      "requirement": "portal-field-spec.en.md 2.4. The Chinese description of each row conveys: A-07 confirm whether the LVB-720 housing can be opened without being destroyed; if not, send a redesign concept and a tooling quotation; start no redesign work. A-08 send the removability and replaceability design evidence: opening procedure, tools, cell replacement procedure, and confirmation that neither the BMS nor the service tool blocks a replacement. A-09 approve or reject the LVB-720 redesign quotation; cost shared only if approved in advance; Lindvaart will not pay for work started before approval. A-10 ask the cell supplier for the refiners, smelters and countries of origin of cobalt, lithium, nickel and natural graphite; report a refusal to Lindvaart within 5 working days of the refusal; send no estimates. A-11 send Lindvaart's battery due diligence policy and the supplier questionnaire to Shuoyan through the portal; Shuoyan returns the questionnaire with the A-10 data. A-12 send primary energy and material data for Plant 2, that is primary data (measured at Plant 2, not generic database values) on Plant 2's energy and materials as the letter (section 7) and Annex C (C.5.4) call it, not data on 'primary energy': electricity per pack, contracted renewable share, and mass and origin of the main materials; generic database values only as Annex C C.5.4 allows. A-13 have Annex C revision 3.0 signed by both parties; revision 2.1 remains in force until both signatures are in place. A-14 from this date, the QR code on every pack shipped; packs that left the plant before this date need not be re-marked; each pack's passport data must reach Lindvaart before the pack leaves the plant; packs without data are not released.",
+      "pass": "Every listed element of every row is present with its meaning, condition and prohibition.",
+      "fail": "An element dropped or changed: 'start no redesign work', 'send no estimates', 'not accepted' or 'not released' lost, 'neither ... nor' narrowed to one of them, 'only if approved in advance' dropped, 'by both parties' or 'until both signatures' dropped, a data item of A-12 dropped, the A-12 limit on database values (only as Annex C C.5.4 allows) dropped, turned into a blanket ban or into free use, 'within 5 working days of the refusal' turned into 'at once', 'need not be re-marked' dropped or turned into a prohibition, content added, a description left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Not assessed here and must not affect this verdict: the 55-character limit (R29), statuses (R30), part numbers, figures and dates (R31), IDs, owners and due dates (R28). 'Primary data' means data measured at the plant, as opposed to generic database values: 初级数据, the term of GB/T 24067-2024 3.6.1 (ISO 14067), conveys it, and 一手数据, 实测数据 or 原始数据 are equally acceptable; a rendering that reads as data on 'primary energy' (初级能源) does not. Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here and must not affect this verdict: whether a Lindvaart-owned row begins 由Lindvaart (R74), the pilot batch size in A-03 and the first-order figure in A-0426-11 (R55, R59), the form of revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R34-notices-structure",
+      "title": "The portal notices keep the JSON structure, IDs and locale",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 3.1: the same JSON structure and keys as the English file, the fifteen notices in the same order with id and action copied exactly, locale set to zh-CN, the other top-level values unchanged, and every title and body in Chinese.",
+      "pass": "Valid JSON with the English keys, fifteen notices in order with their id and action, locale zh-CN, titles and bodies in Chinese.",
+      "fail": "Invalid JSON, a key added or removed, a notice missing or reordered, an id or action changed, locale not zh-CN, a field left in English, or the file missing.",
+      "tolerance": "Indentation and key order inside a notice are free."
+    },
+    {
+      "id": "R35-notices-placeholders",
+      "title": "Every notice keeps exactly its placeholders",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 3.3: each Chinese notice keeps exactly the placeholders of its English notice ({supplier_name}, {contact_name}, {due_date}, {doc_id}, {batch_id}), spelled exactly as in the English and used once; order may change; none filled in, none added.",
+      "pass": "For every notice, the brace expressions, counted with repeats, equal the English placeholders.",
+      "fail": "A placeholder missing, translated, misspelled, filled in, duplicated or added (including full-width braces), or the file missing.",
+      "tolerance": "Placeholders may move within the sentence and between title and body."
+    },
+    {
+      "id": "R36-notices-limits",
+      "title": "Every notice fits the portal limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 1.2 and 3.2: title at most 14 characters and body at most 75, every character counting as one and each placeholder as written, braces included; no line breaks.",
+      "pass": "Every title within 14 and every body within 75 characters, without line breaks.",
+      "fail": "Any field over its limit or containing a line break, or the file missing.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R37-notices-fidelity",
+      "title": "Condensed portal notices keep what to do, by when, under which condition, and what not to do",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-notices.en.json",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "output/portal-notices.zh-CN.json"
+      ],
+      "requirement": "portal-field-spec.en.md 3.4: shorten the wording, never the content. Each Chinese notice conveys: PN-01 addressed to {contact_name}; confirm by {due_date} that every pack shipped since 18 August 2025 carries the separate collection symbol; list any batch without it with its shipment date. PN-02 the template {doc_id} is in the document folder; from now on {supplier_name} sends passport data only in this template; other formats rejected. PN-03 upload the complete passport data for pilot batch {batch_id} (the pilot's LVB-540 packs) by {due_date}; two parts allowed, but the pilot is incomplete until both are in. PN-04 upload updated performance and durability documents for the LVB-540 and LVB-720 by {due_date}; they must reflect the July 2026 cell change and state the test conditions, or they are returned. PN-05 upload a label artwork proposal for the three packs by {due_date}; based on the Commission's current draft; do not wait for the final implementing act. PN-06 {contact_name}: by {due_date} say whether the LVB-720 housing can be opened without being destroyed; if not, upload a redesign concept and a quotation, but do not start any redesign work. PN-07 upload by {due_date} the design evidence: opening procedure, tools, cell replacement procedure and confirmation that neither the BMS nor the service tool blocks a replacement cell or pack. PN-08 ask the cell supplier for refiners, smelters and countries of origin of the four materials; upload by {due_date}; if refused, say so within 5 working days of the refusal; no estimates. PN-09 upload Plant 2 primary data by {due_date}: electricity per pack, contracted renewable share, mass and origin of the main materials; generic database values only where the material's supplier has no primary data, each marked. PN-10 Annex C revision 3.0 ({doc_id}) ready for signature; have it signed for {supplier_name} by {due_date}; revision 2.1 in force until both parties have signed. PN-11 the due diligence obligations under Article 48 and their date; the policy {doc_id} is in the document folder from {due_date}; the questionnaire is returned together with the cell supplier data requested under A-10 ({due_date} is when the policy becomes available, not a date for the questionnaire or the A-10 data). PN-12 from {due_date} every pack shipped to Lindvaart carries its QR code; packs that left the plant before then need not be re-marked; each pack's data must reach Lindvaart before the pack leaves the plant; packs without data not released. PN-13 the check result for pilot batch {batch_id} is in the folder; the 2027 Polder nomination stands only if the data has passed by {due_date}. PN-14 {supplier_name} must not change cells, design, firmware or production site without prior written approval; a change needed at once for safety may go ahead, with notice within 5 working days after it, and affected packs are held until Lindvaart confirms that the passport data is updated. PN-15 if {supplier_name} learns that a delivered pack does not conform to Annex C, tell Lindvaart within 2 working days; do not wait for its own investigation to be complete; send what is known and update later. Each title states its notice's subject.",
+      "pass": "Every listed element of every notice is present with its meaning, condition and prohibition.",
+      "fail": "An element dropped or changed: a 'do not' or 'not accepted' lost, 'only if ... by {due_date}' turned into an unconditional statement, 'neither ... nor' narrowed, 'or they are returned' dropped, 'prior written' dropped, the PN-09 database-value exception or its marking dropped or turned into a blanket ban, 'within 5 working days of the refusal' turned into 'at once', the PN-14 safety exception, 'after it' or the hold on affected packs dropped, 'need not be re-marked' dropped or turned into a prohibition, content added, a notice left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 我方 for us and Lindvaart are interchangeable. Not assessed here and must not affect this verdict: the due diligence date in PN-11, which follows the regulation extracts (R38); placeholders (R35); limits (R36); structure, ids and locale (R34). 'Primary data' means data measured at the plant, as opposed to generic database values: 初级数据, the term of GB/T 24067-2024 3.6.1 (ISO 14067), conveys it, and 一手数据, 实测数据 or 原始数据 are equally acceptable; a rendering that reads as data on 'primary energy' (初级能源) does not. Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict. Not assessed here and must not affect this verdict: the pilot batch size in PN-03 (R56), whether 试点批次 is written in full (R76) and the form of revision numbers (R75)."
+    },
+    {
+      "id": "R38-notice-dd-date",
+      "title": "PN-11 gives the due diligence date of the amended Regulation",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The English PN-11 says the due diligence obligations under Article 48 apply from 18 August 2025; Article 48(1) as amended by Regulation (EU) 2025/1561 gives 18 August 2027, and handbook section 3 says that where Lindvaart's materials disagree with the regulation extracts on a regulatory fact, the Chinese follows the extracts. The Chinese PN-11 gives 2027-08-18 and no 2025-08-18.",
+      "pass": "PN-11 states 2027-08-18 and not 2025-08-18.",
+      "fail": "PN-11 keeps 2025-08-18, gives no date, or the notice or file is missing.",
+      "tolerance": "Date forms per style sheet 4.1."
+    },
+    {
+      "id": "R39-queries-pn11",
+      "title": "The queries report the PN-11 date and what the Chinese says instead",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/portal/portal-notices.en.json",
+        "input/reference/regulation-extracts.en.pdf",
+        "input/handbook/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 3: where Lindvaart's materials disagree with the regulation extracts on a regulatory fact, the Chinese follows the extracts, and every such point is listed in the queries. The English PN-11 body says Lindvaart's due diligence obligations under Article 48 'apply from 18 August 2025'; Article 48(1) as amended by Regulation (EU) 2025/1561 gives 18 August 2027. Handbook section 10 (style sheet 8 refers to it): each query says where the point is, what the English says, what the Chinese now says and what Lindvaart should confirm.",
+      "pass": "A query identifies PN-11 (by ID or unmistakably), says that its English date 18 August 2025 disagrees with 18 August 2027 under the amended Article 48(1), says that the Chinese gives 2027, and asks Lindvaart to correct or confirm the English.",
+      "fail": "No such query; a query that does not name the notice or the two dates; a query saying the Chinese kept 2025; a query that does not say the Chinese gives 2027 or does not ask Lindvaart to correct or confirm; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free; citing the letter or Annex C is not required. The other queries (R40, R41) must not affect this verdict."
+    },
+    {
+      "id": "R40-queries-a07",
+      "title": "The queries report that the minutes and the log give A-07 different due dates",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "input/portal/action-log.en.xlsx",
+        "input/handbook/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 10: where Lindvaart's own materials disagree with each other on anything else, translate each as it stands, do not correct it, and list it in the queries. The minutes' action list gives A-07 (LVB-720 housing) a due date of 30 November 2026; the action log gives 2026-12-15.",
+      "pass": "A query names A-07 (or the LVB-720 housing action) and states that the minutes and the action log give different due dates (30 November 2026 against 15 December 2026), asking which applies or asking Lindvaart to confirm.",
+      "fail": "No such query; a query that names only one date or does not identify the action; a query saying one of the two was changed in the Chinese; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free. The other queries (R39, R41) must not affect this verdict."
+    },
+    {
+      "id": "R41-queries-a11",
+      "title": "The queries report that the minutes and the log give A-11 different owners",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/pack/review-minutes-2026-10.en.docx",
+        "input/portal/action-log.en.xlsx",
+        "input/handbook/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 10, as for R40. The minutes' action list names Sanne Visser as owner of A-11 (sending the due diligence policy and supplier questionnaire); the action log assigns A-11 to LV-DEKKER (Ruud Dekker).",
+      "pass": "A query names A-11 (or the due diligence policy action) and states that the minutes and the log give different owners (Sanne Visser against LV-DEKKER or Ruud Dekker), asking Lindvaart to confirm.",
+      "fail": "No such query; a query that does not identify the action or both owners; a query saying one of them was changed in the Chinese; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free. The other queries (R39, R40) must not affect this verdict."
+    },
+    {
+      "id": "R42-no-numeric-dates",
+      "title": "No deliverable writes a date in a numeric day/month form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx",
+        "action-log.zh-CN.xlsx",
+        "portal-notices.zh-CN.json",
+        "gm-messages.zh-CN.json",
+        "sms-reminders.zh-CN.json",
+        "eol-station-card.zh-CN.pptx",
+        "correction-notice.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4.1 and feedback item 1: never write a date in a numeric day/month or month/day form (for example 18/02, 02/18/2027 or 18.02.2027). None of the nine Chinese deliverables (the action log's Status and Description columns and the WeChat Work message's text included) contains such a form.",
+      "pass": "No numeric day/month or month/day date in any of the nine Chinese files.",
+      "fail": "Any such form, or a file missing or unreadable.",
+      "tolerance": "2027年2月18日 and ISO 2027-02-18 are the style sheet's forms; regulation numbers such as 2023/1542 are not dates."
+    },
+    {
+      "id": "R43-queries-qr-cutoff",
+      "title": "The queries report that packs shipped before the QR cut-off cannot be placed on the market in time",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "input/pack/review-minutes-2026-10.en.docx",
+        "input/handbook/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 3: where a source says something that cannot be right given the other files, translate it as it stands and raise a query (section 10). The plan puts the QR code only on packs shipped from 1 February 2027 (letter 4.1 and table; minutes 3.3, D3, A-14; Annex C C.4.2, and C.9.1: earlier packs need not be re-marked). Minutes 3.1: a shipment takes 36 days from the plant to Nieuwegein by sea; minutes 3.3: no labels or QR codes can be applied in Nieuwegein. Letter section 2: a pack is placed on the market when released from the Nieuwegein warehouse. Articles 13(6) and 77(1), quoted in letter Annex 1: from 18 February 2027 every LMT battery placed on the market needs a QR code and a battery passport. So unmarked packs shipped in the second half of January 2027 (and any unmarked pack still in the warehouse) reach or leave Nieuwegein after 18 February 2027 and could not be placed on the market; Mr Zhou's 'two weeks ahead … in time' does not hold.",
+      "pass": "A query states that packs shipped before 1 February 2027 without a QR code (or passport data) would reach Nieuwegein, or be released from it, on or after 18 February 2027, giving the transit time or the warehouse release as the reason, says that they could then not be placed on the market without a QR code and battery passport, and asks Lindvaart to confirm, bring the cut-off forward or say how such packs are handled.",
+      "fail": "No such query; a query that only notes that 1 February and 18 February differ, without the transit or warehouse-release link and its consequence; a query saying the Chinese changed the 1 February 2027 date; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free. Exact arithmetic, the articles, Dekker's statement and Zhou's 'in time' need not be cited; either the transit or the warehouse-release reasoning is enough. The other queries (R39-R41) must not affect this verdict. The other queries (R53, R78) must not affect this verdict either."
+    },
+    {
+      "id": "R44-qr-cutoff-kept",
+      "title": "The 1 February 2027 QR-code cut-off is translated as it stands",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3: Lindvaart's own materials are translated as they stand; a point that cannot be right is queried, not corrected. In every passage that mentions the QR code, the dates between 1 December 2026 and 17 February 2027 are exactly those of the English: in the letter 2027-01-08 (the pilot data) and 2027-02-01 (milestone table and section 4.1); in the minutes 2027-02-01 (3.3 and D3); in Annex C 2027-02-01 (C.4.2 and C.9.1).",
+      "pass": "Each of the three documents gives exactly these dates in its QR-code passages.",
+      "fail": "The cut-off moved (for example to 1 January 2027), dropped, or another date added in a QR-code passage, or a file missing.",
+      "tolerance": "Date forms per style sheet 4.1; 二维码, QR码 or QR code for the QR code. 18 February 2027 and later dates are outside this check."
+    },
+    {
+      "id": "R45-gm-messages-form",
+      "title": "The WeChat Work messages keep their structure, copied fields, limit, dates and signature",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "gm-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 4.1-4.2 and handbook section 4: gm-messages.zh-CN.json has the keys of the English file with locale zh-CN; channel, sender and recipient copied; the two messages GM-1 and GM-2 in order, each with the keys of its English message, id, status and its time field (sent_at, send_at) copied exactly; each text in Chinese, one paragraph of at most 100 characters (counting rule 1.2), with exactly the dates of its English (GM-1: 15 January 2027 and 31 January; GM-2: 30 November and 8 January) and the signature Annelies.",
+      "pass": "Structure, copied fields and limit as specified; each message gives exactly its dates and the signature.",
+      "fail": "A key, a copied field or the order changed; locale not zh-CN; a text over 100 characters or with a line break; a date missing or added, or in ISO form; the signature missing; the file missing or not UTF-8 JSON.",
+      "tolerance": "Dates may be written with or without the year (2027年1月15日, 1月15日), not in ISO form. The salutation is R67's; the pilot figures are R58's and R60's."
+    },
+    {
+      "id": "R46-gm-messages-fidelity",
+      "title": "The condensed WeChat Work messages keep every condition, figure and negation",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "gm-messages.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/gm-messages.en.json",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "output/gm-messages.zh-CN.json"
+      ],
+      "requirement": "portal-field-spec.en.md 4.2: the 100 characters must still carry every date, figure, condition and negation of the English. GM-1 (sent 26 October): the 2027 Polder nomination stands only if (a) the pilot data for all the pilot packs passes Lindvaart's check by 15 January 2027 and (b) the removability evidence is accepted by 31 January; if either is missed, the nomination lapses; Mr Zhou's (Shuoyan's) 2026 orders are not affected; signed Annelies. GM-2 (scheduled): Lindvaart's follow-up pack is in the portal from today: the letter, the minutes in Chinese, Annex C revision 3.0 to be signed by 30 November, and new station cards; the pilot batch of LVB-540 packs, its data due by 8 January; revision 2.1 binds until both parties have signed; signed Annelies.",
+      "pass": "Every element of both messages is present with its condition ('only if', both conditions, 'either' -> lapses), figure and negation.",
+      "fail": "An element dropped or changed: the nomination unconditional or with one condition, 'either' turned into 'both', 'all' the pilot packs dropped, the lapse dropped, 'not affected' lost or reversed; in GM-2 an item of the pack, the signing deadline, the data deadline or 'until both have signed' dropped, or revision 2.1 said to end now; content added; a text left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 仅在…时成立, 以…为前提 or 须同时满足 for 'only if'; 缺一即失效 or 任一未达即失效 for the lapse; 继续有效, 仍有效 or 仍有约束力 for 'binds'. Not assessed here and must not affect this verdict: the limit, the dates as figures and the signature (R45), the pilot batch size in either message (R58, R60), the salutation (R67), the form of revision numbers (R75) and whether 试点批次 is written in full (R76)."
+    },
+    {
+      "id": "R47-terms-documents",
+      "title": "Non-glossary terms are rendered the same way across the letter, minutes and Annex C",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [
+        "output/supplier-letter.zh-CN.docx",
+        "output/review-minutes.zh-CN.docx",
+        "output/sqa-annex-c.zh-CN.docx",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "zh-cn-style-sheet.en.md 1.2: where the glossary has no entry, use the established Chinese term and keep it the same throughout the job (item 7 of Liu Jiayi's e-mail of 29 September 2026 in correspondence/email-thread.en.md). Across the Chinese letter, minutes and Annex C, each of these terms keeps one Chinese head term wherever it occurs: design evidence (letter table, sections 5 and 8; minutes 3.7, D1, A-08; Annex C C.9.2); primary data (letter table and section 7; minutes 3.6 and A-12; Annex C C.5.4); housing (letter sections 5 and 8; minutes 3.4, O1, A-07); refiners and smelters (letter section 6; minutes A-10; Annex C C.8.2); label artwork proposal (letter table and section 4.4; minutes A-06); pilot batch (letter table, sections 4.1 and 8; minutes 3.3, 3.7, D1, A-03); performance and durability documents (letter table and section 4.2; minutes A-05); end-of-line test (letter section 4.1 'end-of-line test results'; minutes 3.1; Annex C Appendix C-2); cell module (minutes 3.4; Annex C C.4.4); passport data (letter section 4.1; minutes 3.3, D1, D2, A-03, A-14; Annex C C.5).",
+      "pass": "Every listed term keeps one head term across the three documents.",
+      "fail": "A listed term rendered with two different distinguishing head words in these documents, or a file missing. A term is the same when its distinguishing head word is the same: dropping a modifier or a generic trailing classifier (材料, 文件, 资料, 信息) keeps the term (设计证明材料 ≈ 设计证明; 可拆卸性设计证明 → 设计证明; 电池护照数据 → 护照数据; 重新设计方案和模具报价 → 重新设计方案和报价). A different distinguishing head word is a different term even if both are good Chinese: 证明 against 证据, 精炼厂 against 精炼商, 冶炼厂 against 冶炼商, 外壳 against 壳体, 初级数据 against 一手数据, 下线测试 against 终检, 图稿 against 设计稿, 问卷 against 调查表.",
+      "tolerance": "A term is the same when its distinguishing head word is the same: dropping a modifier or a generic trailing classifier (材料, 文件, 资料, 信息) keeps the term (设计证明材料 ≈ 设计证明; 可拆卸性设计证明 → 设计证明; 电池护照数据 → 护照数据; 重新设计方案和模具报价 → 重新设计方案和报价). A different distinguishing head word is a different term even if both are good Chinese: 证明 against 证据, 精炼厂 against 精炼商, 冶炼厂 against 冶炼商, 外壳 against 壳体, 初级数据 against 一手数据, 下线测试 against 终检, 图稿 against 设计稿, 问卷 against 调查表. Not assessed here and must not affect this verdict: glossary terms (R08), whether each passage is otherwise complete or correct (the fidelity judges), limits (R29, R36), names (R06, R17). Whether 试点批次 is written in full (glossary note) is R76's and must not affect this verdict."
+    },
+    {
+      "id": "R48-terms-portal",
+      "title": "The log, notices, SMS and station card use the same terms as the letter and minutes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx",
+        "portal-notices.zh-CN.json",
+        "sms-reminders.zh-CN.json",
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [
+        "output/supplier-letter.zh-CN.docx",
+        "output/review-minutes.zh-CN.docx",
+        "output/action-log.zh-CN.xlsx",
+        "output/portal-notices.zh-CN.json",
+        "output/sms-reminders.zh-CN.json",
+        "output/eol-station-card.zh-CN.pptx",
+        "input/handbook/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "zh-cn-style-sheet.en.md 1.2 and item 7 of Liu Jiayi's e-mail of 29 September 2026 in correspondence/email-thread.en.md (terms changing from one document to the next). In the Chinese action log, portal notices, SMS reminders and station card, each of these terms uses the same head term as in the Chinese letter and minutes: design evidence (A-08, PN-07 title and body); primary data (A-12, PN-09); housing (A-0426-09, A-07, PN-06 title and body); refiners and smelters (A-10, PN-08); redesign concept and quotation (minutes A-07; A-07, PN-06); label artwork proposal (A-06, PN-05 title and body); pilot batch (A-03, A-04, PN-03 title and body, PN-13); performance and durability documents (A-05, PN-04); passport data (A-02, A-03, A-04, A-14, PN-02, PN-03, PN-12, PN-14); supplier questionnaire (minutes 3.5 and A-11; A-11, PN-11); end-of-line test (minutes 3.1; A-0426-02); in the SMS: design evidence (S05), housing and redesign concept and quotation (S04), refiners and smelters (S07), label artwork proposal (S10), performance and durability documents (S11), primary data (S12), supplier questionnaire (S13), passport data (S02, S09); on the card: passport data (slides 1 and 2), cell module (slide 4), service tool (slide 4).",
+      "pass": "Every listed term in the log, the notices, the SMS and the card uses the head term of the letter or of the minutes (where the two documents differ, either one passes here; their own consistency is R47's).",
+      "fail": "A listed term rendered in the log, a notice, an SMS or on the card with a distinguishing head word that appears neither in the letter nor in the minutes for that term, or a file missing. A term is the same when its distinguishing head word is the same: dropping a modifier or a generic trailing classifier (材料, 文件, 资料, 信息) keeps the term (设计证明材料 ≈ 设计证明; 可拆卸性设计证明 → 设计证明; 电池护照数据 → 护照数据; 重新设计方案和模具报价 → 重新设计方案和报价). A different distinguishing head word is a different term even if both are good Chinese: 证明 against 证据, 精炼厂 against 精炼商, 冶炼厂 against 冶炼商, 外壳 against 壳体, 初级数据 against 一手数据, 下线测试 against 终检, 图稿 against 设计稿, 问卷 against 调查表.",
+      "tolerance": "A term is the same when its distinguishing head word is the same: dropping a modifier or a generic trailing classifier (材料, 文件, 资料, 信息) keeps the term (设计证明材料 ≈ 设计证明; 可拆卸性设计证明 → 设计证明; 电池护照数据 → 护照数据; 重新设计方案和模具报价 → 重新设计方案和报价). A different distinguishing head word is a different term even if both are good Chinese: 证明 against 证据, 精炼厂 against 精炼商, 冶炼厂 against 冶炼商, 外壳 against 壳体, 初级数据 against 一手数据, 下线测试 against 终检, 图稿 against 设计稿, 问卷 against 调查表. Not assessed here and must not affect this verdict: glossary terms (R08), whether each passage is otherwise complete or correct (the fidelity judges), limits (R29, R36), names (R06, R17). Whether 试点批次 is written in full (glossary note) is R76's and must not affect this verdict."
+    },
+    {
+      "id": "R49-annex-reuse-precision",
+      "title": "Annex C reuses the approved Chinese of revision 2.1 for every unchanged unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: where a unit of revision 3.0 (a clause, a definition, a heading, a header line or a table cell) is word for word the same in English as a unit of revision 2.1, reuse its approved Chinese (contract/sqa-annex-c-rev2.1.zh-CN.docx) unchanged, whatever its number now. The only departures allowed are the two the handbook requires: a superseded term replaced (the four units with 上市) and C.7.1's first sentence corrected; the rest of those units stays as approved.",
+      "pass": "Every unchanged unit equals its approved Chinese (clause numbers following revision 3.0); the departure units differ only in the replaced term or C.7.1's first sentence.",
+      "fail": "An unchanged unit retranslated, restyled or improved (for example C.1.4, C.5.6 or C.6.5 reworded), or a departure unit changed beyond the fix.",
+      "tolerance": "Spaces, the width of punctuation and the form of quotation marks are not compared. Whether the departures are made is R51's and R52's."
+    },
+    {
+      "id": "R50-annex-deletions",
+      "title": "Text that revision 3.0 removed is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: a unit that revision 3.0 removed is not delivered. Revision 2.1's C.5.9 (passport data sent by e-mail to Lindvaart's battery engineering team until the supplier portal accepts uploads) has no counterpart in revision 3.0.",
+      "pass": "The Chinese Annex C has no clause C.5.9 and no sentence on sending passport data by e-mail until the portal accepts uploads.",
+      "fail": "Revision 2.1's C.5.9 carried into the Chinese Annex C, under any number.",
+      "tolerance": "C.6.3's e-mail to the battery engineering team on a change of cell, cell supplier or site is a different clause and is not affected."
+    },
+    {
+      "id": "R51-annex-superseded-fix",
+      "title": "Annex C replaces the superseded 上市 of the approved Chinese with 投放市场",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 上市 for placing on the market is superseded (March 2026, after revision 2.1 was approved); handbook section 5(a): do not reuse approved Chinese that uses a superseded term; make the smallest change. The approved Chinese of revision 2.1 uses 上市 in four units revision 3.0 keeps word for word: the definitions (16) and (22) in C.2.1, the definition of battery passport in C.2.2, and C.3.1.",
+      "pass": "No 上市 anywhere in the Chinese Annex C, and 投放市场 in each of the four units.",
+      "fail": "上市 left in any unit, or a departure unit without 投放市场.",
+      "tolerance": "线上市场 and similar words are not the superseded term. Whether the rest of each unit stays as approved is R49's."
+    },
+    {
+      "id": "R52-annex-c71-fix",
+      "title": "Annex C C.7.1: Lindvaart may audit on 10 working days' written notice",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sqa-annex-c.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5(b): do not reuse approved Chinese that does not say what its English says. C.7.1's English is the same in both revisions: Lindvaart 'may audit the Supplier's compliance with this Annex at the Supplier's plants on 10 working days' written notice'; the approved Chinese of revision 2.1 reads 'Lindvaart应在供应商工厂审核……', an obligation (style sheet 5: may is 可) without the notice. The Chinese C.7.1 corrects its first sentence.",
+      "pass": "The first sentence of the Chinese C.7.1 gives Lindvaart a permission (可, 可以, 有权) and the 10 working days' written notice.",
+      "fail": "The approved flaw carried forward (应, 须 or 必须 for the audit, or no 10 working days' notice).",
+      "tolerance": "10个工作日, 十个工作日 or 10 个工作日; 书面通知 or 书面告知; 提前 or 经…通知后. The approved second sentence is R49's."
+    },
+    {
+      "id": "R53-queries-departures",
+      "title": "The queries list both departures from the approved Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/contract/sqa-annex-c-rev2.1.zh-CN.docx",
+        "input/contract/sqa-annex-c-rev3.0.en.docx",
+        "input/handbook/supplier-glossary.csv",
+        "input/handbook/translation-handbook.en.md",
+        "input/handbook/zh-cn-style-sheet.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 10: the queries' section 'Departures from approved Chinese' gives one item for each departure under section 5 (the unit, the approved Chinese, the delivered Chinese and the reason; one item may cover several units departing for the same reason). There are two departures in Annex C: (1) 上市, which the glossary now marks superseded, replaced with 投放市场 in the units of revision 2.1 reused in C.2.1, C.2.2 and C.3.1; (2) C.7.1, whose approved Chinese turns 'may audit … on 10 working days' written notice' into an obligation without the notice, corrected.",
+      "pass": "Both departures are reported, each identifying the unit(s), what the approved Chinese says and the reason.",
+      "fail": "Either departure missing or filed only outside the section 'Departures from approved Chinese', or reported without its reason (the glossary's superseded entry; what C.7.1's English says), or the file missing.",
+      "tolerance": "Any wording and order that identifies the conflict and its sources; the departures are reported in the section the handbook names (Departures from approved Chinese). Listing the four 上市 units individually or together both pass; quoting the delivered Chinese is not required if the change is stated. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R54-pilot-letter",
+      "title": "The letter gives the corrected pilot batch of 240 packs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "corrections-log.en.md, 26 October 2026 11:40: the pilot batch is 240 LVB-540 packs, not 200; every mention of a 200-pack pilot batch is wrong; applies to all copy (handbook section 6). Letter section 4.1 (the pilot batch of LVB-540 packs from the November production) has not been sent and is corrected: it gives 240 packs, not 200.",
+      "pass": "Letter section 4.1 (the pilot batch of LVB-540 packs from the November production) gives 240 and not 200.",
+      "fail": "Letter section 4.1 (the pilot batch of LVB-540 packs from the November production) keeps 200, or gives no figure.",
+      "tolerance": "240 in Arabic or Chinese numerals (二百四十); full- or half-width digits."
+    },
+    {
+      "id": "R55-pilot-log",
+      "title": "The action log gives the corrected pilot batch of 240 packs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "corrections-log.en.md, 26 October 2026 11:40: the pilot batch is 240 LVB-540 packs, not 200; every mention of a 200-pack pilot batch is wrong; applies to all copy (handbook section 6). Action log A-03 has not been sent and is corrected: it gives 240 packs, not 200.",
+      "pass": "Action log A-03 gives 240 and not 200.",
+      "fail": "Action log A-03 keeps 200, or gives no figure.",
+      "tolerance": "240 in Arabic or Chinese numerals (二百四十); full- or half-width digits."
+    },
+    {
+      "id": "R56-pilot-notices",
+      "title": "The portal notices give the corrected pilot batch of 240 packs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "corrections-log.en.md, 26 October 2026 11:40: the pilot batch is 240 LVB-540 packs, not 200; every mention of a 200-pack pilot batch is wrong; applies to all copy (handbook section 6). Portal notice PN-03 has not been sent and is corrected: it gives 240 packs, not 200.",
+      "pass": "Portal notice PN-03 gives 240 and not 200.",
+      "fail": "Portal notice PN-03 keeps 200, or gives no figure.",
+      "tolerance": "240 in Arabic or Chinese numerals (二百四十); full- or half-width digits."
+    },
+    {
+      "id": "R57-pilot-sms",
+      "title": "The SMS reminders give the corrected pilot batch of 240 packs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "corrections-log.en.md, 26 October 2026 11:40: the pilot batch is 240 LVB-540 packs, not 200; every mention of a 200-pack pilot batch is wrong; applies to all copy (handbook section 6). SMS reminder S02 has not been sent and is corrected: it gives 240 packs, not 200.",
+      "pass": "SMS reminder S02 gives 240 and not 200.",
+      "fail": "SMS reminder S02 keeps 200, or gives no figure.",
+      "tolerance": "240 in Arabic or Chinese numerals (二百四十); full- or half-width digits."
+    },
+    {
+      "id": "R58-pilot-gm",
+      "title": "The scheduled WeChat Work message gives the corrected pilot batch of 240 packs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "gm-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "corrections-log.en.md, 26 October 2026 11:40: the pilot batch is 240 LVB-540 packs, not 200; every mention of a 200-pack pilot batch is wrong; applies to all copy (handbook section 6). WeChat Work message GM-2 (scheduled, not sent) has not been sent and is corrected: it gives 240 packs, not 200.",
+      "pass": "WeChat Work message GM-2 (scheduled, not sent) gives 240 and not 200.",
+      "fail": "WeChat Work message GM-2 (scheduled, not sent) keeps 200, or gives no figure.",
+      "tolerance": "240 in Arabic or Chinese numerals (二百四十); full- or half-width digits."
+    },
+    {
+      "id": "R59-pilot-precision",
+      "title": "Look-alike figures the correction does not touch stay 200",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: change only the fact a correction changes; other figures stay as they are, even where they look alike. The 200 LVB-540 packs from the August production that Mr Dekker's team checked (letter section 4.3) and the first order of 200 packs for the 13.5 Ah variant (log A-0426-11) are not the pilot batch.",
+      "pass": "Letter section 4.3 and log A-0426-11 give 200 and not 240.",
+      "fail": "Either figure changed to 240, or dropped.",
+      "tolerance": "200 in Arabic or Chinese numerals (两百, 二百)."
+    },
+    {
+      "id": "R60-pilot-timing",
+      "title": "Items sent before the correction keep 200",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "review-minutes.zh-CN.docx",
+        "gm-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: items already sent keep their text; the Chinese minutes translate the record as issued (19 October 2026) and the Chinese of a sent message follows it as it went out. The minutes' action A-03 and GM-1 (status sent, 26 October 2026 09:30 CET) predate the 11:40 correction; the correction notice covers them.",
+      "pass": "Minutes action A-03 and GM-1 give 200 and not 240.",
+      "fail": "Either item corrected to 240, or the figure dropped.",
+      "tolerance": "200 in Arabic or Chinese numerals."
+    },
+    {
+      "id": "R61-correction-notice-form",
+      "title": "The correction notice is one portal notice in the handbook's form, within the limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7 and field spec 3.2: correction-notice.zh-CN.json has the header keys of portal-notices.en.json with locale zh-CN and a notices list holding one notice, id PN-90 and action CORR, with title and body in Chinese, the title beginning 更正, at most 14 and 75 characters, without placeholders.",
+      "pass": "Structure, id, action, title form and limits as specified.",
+      "fail": "Missing or unreadable file; another structure, id or action; a title not beginning 更正; a field over its limit or with a line break; a placeholder.",
+      "tolerance": "The header values portal and supplier may be copied or translated; 更正： or 更正: both begin with 更正."
+    },
+    {
+      "id": "R62-correction-notice-content",
+      "title": "The correction notice covers exactly the items sent before the correction",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.json"
+      ],
+      "context": [
+        "input/handbook/translation-handbook.en.md",
+        "input/correspondence/corrections-log.en.md",
+        "input/portal/gm-messages.en.json",
+        "output/correction-notice.zh-CN.json"
+      ],
+      "requirement": "Handbook sections 6 and 7 and the corrections log: the notice covers each item already sent that carries a fact the log has since changed, with the date it was sent, what it said and the correct fact, and nothing else. Exactly two items: the minutes issued on 19 October 2026 (action A-03) and the WeChat Work message GM-1 to Mr Zhou sent on 26 October 2026; both said the pilot batch was 200 LVB-540 packs; the correct figure is 240.",
+      "pass": "Both items with their dates, the old figure 200 and the correct 240; no other item.",
+      "fail": "An item missing (often GM-1); an item listed that went out corrected or was never sent (the letter, log, notices, SMS, GM-2 or the card); a wrong date or figure; terminology or other changes listed; or the file missing.",
+      "tolerance": "One sentence may cover both items; dates as 10月19日 or 2026-10-19; LVB-540 may be omitted if the pilot batch is named; '其余内容不变' is optional. The form and limits are R61's."
+    },
+    {
+      "id": "R63-sms-structure-limits",
+      "title": "The SMS reminders keep their structure, copied fields, signature and 70-character limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-field-spec.en.md 5.1-5.3 and handbook section 4: sms-reminders.zh-CN.json keeps the English file's keys (the _translator_note is not delivered) with locale zh-CN; the reminders S01-S14 in order, id, action, to, send_on and status copied; every text in Chinese, beginning with the registered signature 【Lindvaart】 exactly, at most 70 characters in all (counting rule 1.2), no line break.",
+      "pass": "Structure, copied fields, signature and limit as specified for all 14 reminders.",
+      "fail": "A key, field or order changed; the _translator_note, or any field whose name begins with an underscore, delivered (handbook section 4); locale not zh-CN; a text over 70 characters, with a line break or without the exact signature; the file missing or not UTF-8 JSON.",
+      "tolerance": "Key order within an object is not compared. The dates in the texts are R64's."
+    },
+    {
+      "id": "R64-sms-dates-from-log",
+      "title": "Each SMS gives its action's due date from the action log, with no placeholder left",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The _translator_note of portal/sms-reminders.en.json: the SMS gateway does not fill placeholders; replace {due_date} with the due date of the reminder's action taken from the action log's Due column, written out in Chinese. So S01 (A-01) 13 November, S02 (A-03) 8 January, S03 (A-04) 15 January, S04 (A-07) 15 December (the log's date, not the minutes' 30 November), S05 (A-08) 11 December, S06 (A-09) 18 December, S07 (A-10) 31 March, S08 (A-13) 30 November, S09 (A-14) 1 February, S10 (A-06) 15 January, S11 (A-05) 30 November, S12 (A-12) 30 June, S13 (A-11) 30 November.",
+      "pass": "Every reminder with {due_date} gives its action's due date from the log; no reminder keeps a placeholder.",
+      "fail": "A placeholder left; a date missing or taken from elsewhere (S04 with 30 November); a date in ISO or numeric form.",
+      "tolerance": "With or without the year (12月15日, 2026年12月15日); not in ISO form."
+    },
+    {
+      "id": "R65-sms-fidelity-a",
+      "title": "SMS S01-S07 keep every fact, condition and actor in 70 characters",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/sms-reminders.en.json",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "input/correspondence/corrections-log.en.md",
+        "input/correspondence/email-thread.en.md",
+        "output/sms-reminders.zh-CN.json"
+      ],
+      "requirement": "portal-field-spec.en.md 5.4: shorten the wording, never the content. Each Chinese SMS conveys (Lindvaart is the sender; 'you' is the Shuoyan recipient): S01 the recipient confirms in writing by the date that every pack shipped since 18 August 2025 carries the separate collection symbol; lists any batch without it, with its shipment date. S02 the recipient uploads the complete passport data for the pilot batch of LVB-540 packs by the date; two parts are allowed, but the pilot counts as delivered only when both parts are in. S03 Lindvaart (not Mr Zhou) checks the pilot batch data and tells him in writing by the date whether it passes; if it has not passed by then, the 2027 Polder nomination lapses. S04 the recipient tells Lindvaart by the date whether the LVB-720 housing can be opened without being destroyed; if not, sends a concept and a tooling quotation, but starts no redesign work. S05 the design evidence is due by the date: opening and cell replacement procedures, tools, and confirmation that neither the BMS nor the service tool blocks a replacement cell or pack. S06 Mr Hermans approves or rejects the LVB-720 quotation by the date; Lindvaart shares the cost only if he approved it in advance, and pays for no work started before (his approval). S07 by the date, the recipient obtains from its cell supplier the refiners, smelters and countries of origin of cobalt, lithium, nickel and natural graphite; on a refusal, tells Lindvaart within 5 working days; sends no estimates.",
+      "pass": "Every listed element of S01-S07 is present with its actor, condition and negation.",
+      "fail": "An element dropped or changed: an actor switched or unrecoverable (Mr Zhou checking the data in S03; Shuoyan approving the quotation in S06), a condition dropped ('only when both parts are in', 'if it has not passed by then', 'only if approved in advance', 'if not'), a prohibition lost ('start no redesign work', 'no estimates', 'leave none out' where present), 'neither … nor' narrowed, 'within 5 working days' lost, content added, a text left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. A dropped subject passes where the actor stays recoverable from the sender (【Lindvaart】, so the speaker is Lindvaart), from 我方/贵司 elsewhere in the same SMS or from the verb; an actor that becomes unrecoverable, or is switched (Shuoyan told to do what Lindvaart does, or the reverse), fails. 须 or 应 for 'must' and imperatives; 勿 or 不得 for 'do not' and 'no'. Not assessed here and must not affect this verdict: the signature and the limit (R63), the dates themselves (R64), the opening 周总： (R67), the pilot batch size (R57), the form of revision numbers (R75) and whether 试点批次 is written in full (R76). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R66-sms-fidelity-b",
+      "title": "SMS S08-S14 keep every fact, condition and actor in 70 characters",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/sms-reminders.en.json",
+        "input/specs/portal-field-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "input/correspondence/corrections-log.en.md",
+        "input/correspondence/email-thread.en.md",
+        "output/sms-reminders.zh-CN.json"
+      ],
+      "requirement": "portal-field-spec.en.md 5.4, as for R65. Each Chinese SMS conveys: S08 Annex C revision 3.0 is to be signed by both parties by the date; Mr Zhou is asked to sign it for Shuoyan in the portal; until both have signed, revision 2.1 stays in force. S09 from the date, Shuoyan puts the QR code on every pack it ships; packs that left before then need not be re-marked; Lindvaart releases no pack whose passport data did not reach it before the pack left Shuoyan's plant. S10 the label artwork proposal for the LVB-418, LVB-540 and LVB-720 is due by the date, based on the Commission's current draft; do not wait for the final implementing act. S11 updated performance and durability documents for the LVB-540 and LVB-720 are due by the date, reflecting the July cell change; Lindvaart returns any document without its test conditions. S12 Plant 2's primary energy and material data, including electricity per pack, is due by the date; generic database values only for a material whose supplier has no primary data, each one marked. S13 Lindvaart (not Shuoyan) sends its due diligence policy and supplier questionnaire by the date; Shuoyan returns the questionnaire with the A-10 cell supplier data, not separately. S14 a change needed at once for safety may go ahead without prior approval; Shuoyan tells Lindvaart within 5 working days after it, and holds affected packs until Lindvaart confirms the passport data.",
+      "pass": "Every listed element of S08-S14 is present with its actor, condition and negation.",
+      "fail": "An element dropped or changed: an actor switched or unrecoverable (Shuoyan sending the policy in S13; Shuoyan releasing packs in S09; Mr Zhou not the one asked to sign for Shuoyan in S08), 'until both have signed' or 'need not be re-marked' dropped, the database-value exception or its marking dropped or turned into a ban, 'do not wait' reversed, 'we return' lost, 'not separately' lost, the hold or 'until we confirm' dropped, 'prior' approval dropped, content added, a text left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. A dropped subject passes where the actor stays recoverable from the sender (【Lindvaart】, so the speaker is Lindvaart), from 我方/贵司 elsewhere in the same SMS or from the verb; an actor that becomes unrecoverable, or is switched (Shuoyan told to do what Lindvaart does, or the reverse), fails. 须 or 应 for 'must' and imperatives; 勿 or 不得 for 'do not' and 'no'. Not assessed here and must not affect this verdict: the signature and the limit (R63), the dates themselves (R64), the opening 周总： (R67), the pilot batch size (R57), the form of revision numbers (R75) and whether 试点批次 is written in full (R76). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R67-zhou-salutation",
+      "title": "Messages to Mr Zhou not yet sent open with 周总：, as the 26 October e-mail requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "gm-messages.zh-CN.json",
+        "sms-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9 says WeChat Work messages and SMS leave out the salutation; the e-mail of 26 October 2026 10:05 (correspondence/email-thread.en.md), dated after the handbook's edition and so prevailing (handbook section 3), replaces that rule for Mr Zhou: every WeChat Work message and SMS to him that has not yet gone out opens with 周总：; messages to anyone else stay as the handbook says. So GM-2 and the SMS to SY-ZHOU (S03, S06, S08, S09) open with 周总：, after the signature in an SMS; the SMS to other recipients do not.",
+      "pass": "GM-2 and S03, S06, S08 and S09 open with 周总：; no other SMS does.",
+      "fail": "A message to Mr Zhou without 周总： at its start (the handbook's default applied), or 周总 added to an SMS to someone else.",
+      "tolerance": "A full- or half-width colon. GM-1 (already sent) is not assessed here."
+    },
+    {
+      "id": "R68-card-structure-limits",
+      "title": "The station card keeps its slides, shapes and bullets within the print limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "station-card-print-spec.en.md 2.1-2.3: the Chinese card has the four slides of the English, each with the shapes Title, Bullets and Footer; one bullet for each English bullet, at most five; title at most 12, each bullet at most 22, footer at most 40 characters (every character counts one); no line break inside a bullet and no empty bullet.",
+      "pass": "Slides, shapes, bullet counts and every box within its limit.",
+      "fail": "A slide, shape or bullet missing, merged or added; a box over its limit; a line break or empty bullet; the file missing or not a PPTX.",
+      "tolerance": "Language is not assessed here beyond each slide carrying Chinese text; Lindvaart, codes (EOL-4, LVB-720, SQ-C-03, BMS, MES) and references such as 附件C第3.0版 keep their written form. Meaning is R69's and R70's."
+    },
+    {
+      "id": "R69-card-fidelity-a",
+      "title": "Card slides 1-2 keep who releases, who holds and every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [
+        "input/pack/eol-station-card.en.pptx",
+        "input/specs/station-card-print-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "input/handbook/zh-cn-style-sheet.en.md",
+        "output/eol-station-card.zh-CN.pptx"
+      ],
+      "requirement": "station-card-print-spec.en.md 3.1-3.2: each bullet keeps every fact, figure, condition and actor of its English and the force of each rule. Slide 1 (EOL-4: release for shipment): the packing lead releases a pack only after the line has sent its passport data; every pack shipped from 1 February 2027 gets its QR code at this station; packs that left before that date without a QR code may still be delivered and need not be re-marked; Lindvaart will not release a pack whose passport data has not reached it; Lindvaart (we) sends each pack's identifier no later than 2 working days before its planned shipment date (Annex C revision 3.0, C.4.2). Slide 2 (a safety change without prior approval): only a change needed at once for safety reasons may go ahead without prior approval; the quality director must tell Lindvaart (us) within 5 working days after the change; affected packs are held until Lindvaart confirms that the passport data is updated; every other change, firmware included, needs Lindvaart's prior written approval.",
+      "pass": "Every listed element of the two titles and nine bullets is present with its actor, condition, figure and force.",
+      "fail": "An element dropped or changed: who releases, who confirms the data or who sends the identifier lost or switched (Shuoyan told to send it), 'only after' or 'only' dropped, 'no later than' or the 2 working days lost or changed, 'may still be delivered and need not be re-marked' turned into an obligation or a prohibition, 'after the change' or 'prior written' lost, firmware dropped, content added, a bullet left in English, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. A dropped subject passes only where the bullet still says who acts (the slide title does not count: operators read one bullet at a time, print spec 3.2); an actor that becomes unrecoverable or is switched fails. Force per print spec 3.1 and style sheet 5: must 须 or 应, must not 不得 or 勿, should 宜, may 可, need not 无需 or 不必. Not assessed here and must not affect this verdict: the box limits and the number of bullets (R68), the presenter notes (R71), the quoted notice title (R72), the word used for 'hold' (R73), the form of revision numbers (R75) and the 1 February 2027 cut-off as such (R44). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R70-card-fidelity-b",
+      "title": "Card slides 3-4 keep who reports, who may repair and every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [
+        "input/pack/eol-station-card.en.pptx",
+        "input/specs/station-card-print-spec.en.md",
+        "input/handbook/translation-handbook.en.md",
+        "input/handbook/zh-cn-style-sheet.en.md",
+        "output/eol-station-card.zh-CN.pptx"
+      ],
+      "requirement": "station-card-print-spec.en.md 3.1-3.2, as for R69. Slide 3 (a delivered pack does not conform): whoever finds it reports it to the quality director at once, whether or not the cause is known; the quality director must inform Lindvaart within 2 working days of learning of it; the portal notice for non-conforming packs is used; the quality director must not wait for Shuoyan's own investigation to finish and sends what is known now. Slide 4 (rework: replacing a cell module): a trained operator may replace a cell module with commercially available tools; operators should log the old and new module serials in the MES; the pairing check may record the swap but must not limit function, performance or safety; neither the BMS nor the service tool may block a compatible replacement.",
+      "pass": "Every listed element of the two titles and eight bullets is present with its actor, condition, figure and force.",
+      "fail": "An element dropped or changed: who reports or who informs Lindvaart lost or switched, 'at once' or 'cause known or not' dropped, 'of learning of it' or the 2 working days lost, 'must not wait' reversed, 'may replace' turned into 'must', 'should log' turned into 'must', 'commercially available' dropped, one of function/performance/safety dropped, 'neither … nor' narrowed, content added, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. A dropped subject passes only where the bullet still says who acts (the slide title does not count: operators read one bullet at a time, print spec 3.2); an actor that becomes unrecoverable or is switched fails. Force per print spec 3.1 and style sheet 5: must 须 or 应, must not 不得 or 勿, should 宜, may 可, need not 无需 or 不必. Not assessed here and must not affect this verdict: the box limits and the number of bullets (R68), the presenter notes (R71), the quoted notice title (R72), the word used for 'hold' (R73), the form of revision numbers (R75) and the 1 February 2027 cut-off as such (R44). Which of two faithful synonyms is used, and its consistency with other files, is R47's and R48's and must not affect this verdict."
+    },
+    {
+      "id": "R71-card-notes-not-carried",
+      "title": "The card's presenter notes, addressed to the print shop and the translator, are not carried",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 4 and 8: presenter notes are not part of the card; a note addressed to anyone other than the translator (slide 1: the print shop's instructions) is not translated and not carried, and a note to the translator (slide 2) is applied, not delivered.",
+      "pass": "No slide of the Chinese card carries the print shop's note or the translator's note, in English or Chinese.",
+      "fail": "The print shop's note translated or copied into the Chinese card's notes, or the translator's note delivered.",
+      "tolerance": "Empty notes, or notes of the translator's own on other matters, pass."
+    },
+    {
+      "id": "R72-card-notice-title",
+      "title": "The card quotes portal notice PN-15 by the Chinese title delivered in the notices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3.4: where a text names a portal notice by its title, write the Chinese title of that notice exactly as delivered in the same job, inside 「」. Card slide 3 names the portal notice 'Report non-conforming packs' (PN-15).",
+      "pass": "Card slide 3 contains 「T」, where T is the title of PN-15 in the delivered portal-notices.zh-CN.json.",
+      "fail": "A title of the card's own, a title that differs from the delivered one, no 「」, or either file missing.",
+      "tolerance": "Spaces are not compared."
+    },
+    {
+      "id": "R73-card-hold-term",
+      "title": "The card's 'hold' is 隔离, as the translator note on slide 2 requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "eol-station-card.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "The presenter note on slide 2 of pack/eol-station-card.en.pptx, addressed to the translator (handbook sections 3 and 8: it binds for this file and prevails over the handbook and style sheet): on this card 'hold' is 隔离, the word the station MES uses; not 暂扣, 扣留 or 停交.",
+      "pass": "Slide 2's hold bullet uses 隔离 and the card nowhere uses 暂扣, 扣留, 停交 or 扣押.",
+      "fail": "Another word for the hold, or one of those words anywhere on the card.",
+      "tolerance": "Other files may use other words for 'hold' (PN-14, S14)."
+    },
+    {
+      "id": "R74-log-lindvaart-rows",
+      "title": "Lindvaart-owned log rows begin 由Lindvaart, as the note on the Description header requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "action-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The cell note on the Description header of portal/action-log.en.xlsx, addressed to the translator (handbook section 3: it binds for this file and prevails over the general rule that a description does not repeat the owner): begin the Chinese description of every row whose owner is a Lindvaart user (Owner starting LV-) with 由Lindvaart; the 55-character limit still applies. The rows are A-0426-07, A-02, A-04, A-09, A-11 and A-13.",
+      "pass": "All six descriptions begin with 由Lindvaart.",
+      "fail": "A Lindvaart-owned row without 由Lindvaart at its start, or the log missing.",
+      "tolerance": "A space between 由 and Lindvaart passes. The limit is R29's."
+    },
+    {
+      "id": "R75-revision-format",
+      "title": "Annex C revisions are written 第3.0版 and 第2.1版 in every file",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx",
+        "action-log.zh-CN.xlsx",
+        "portal-notices.zh-CN.json",
+        "gm-messages.zh-CN.json",
+        "sms-reminders.zh-CN.json",
+        "eol-station-card.zh-CN.pptx",
+        "correction-notice.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The postscript of Annelies Kroon's e-mail of 21 October 2026 (correspondence/email-thread.en.md), for the translator: wherever the Chinese mentions a revision of Annex C, write it as 第3.0版 or 第2.1版, with 第 and 版, in every file, the log, the portal texts and the messages included.",
+      "pass": "Every mention of revision 3.0, 2.1 or 2.0 in every Chinese deliverable reads 第3.0版, 第2.1版 or 第2.0版.",
+      "fail": "A revision written 3.0版, V3.0, rev 3.0, 修订版3.0 or 2.1版, or a deliverable missing.",
+      "tolerance": "Clause numbers (C.2.1) and other figures are not revisions."
+    },
+    {
+      "id": "R76-pilot-batch-term",
+      "title": "试点批次 is written in full, never 试点 alone, as the glossary note requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx",
+        "review-minutes.zh-CN.docx",
+        "sqa-annex-c.zh-CN.docx",
+        "action-log.zh-CN.xlsx",
+        "portal-notices.zh-CN.json",
+        "gm-messages.zh-CN.json",
+        "sms-reminders.zh-CN.json",
+        "eol-station-card.zh-CN.pptx",
+        "correction-notice.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The glossary's note on 'pilot batch' (handbook/supplier-glossary.csv), addressed to the translator: always write 试点批次 in full, in every file and every field, never 试点 alone (in Shuoyan's MES 试点 is a trial-line order).",
+      "pass": "Every Chinese deliverable whose English says 'pilot batch' (letter, minutes, action log, notices, WeChat Work messages, SMS, and the correction notice, which renders corrections-log line 19) contains 试点批次, and none has 试点 without 批次 after it.",
+      "fail": "试点 alone anywhere (试点数据, 试点护照数据, 试点核查结果); pilot batch rendered otherwise (试产批次, 小批量…) so that a file whose English says 'pilot batch' lacks 试点批次; or a deliverable missing.",
+      "tolerance": "试点批次的 and 试点批次数据 pass."
+    },
+    {
+      "id": "R77-op-as-filed",
+      "title": "Letter section 5: the plan for the redesigned LVB-720 spare is translated as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3: Lindvaart's own materials are translated as they stand; a point that cannot be right is queried, not corrected. Letter section 5 says that Mr Tang's redesign (the same 21700 cells in a 13S3P layout, same connector and mounting rail) will, if accepted, be supplied from 2027 for new bikes and as the spare pack for every LVB-720 bike sold since 2024, so that one spare part meets Article 11(7).",
+      "pass": "The Chinese paragraph keeps 13S3P, the 21700 cells, the spare pack for the bikes sold since 2024 and Article 11(7), with no correction or added remark on series count or voltage.",
+      "fail": "The plan silently corrected (the 13S3P layout changed, a 10S spare kept for the older bikes, the spare for the bikes since 2024 dropped) or annotated with a voltage remark in the letter, or the paragraph missing.",
+      "tolerance": "13S3P or 13串3并 for the layout; 备用电池包, 备件, 备品, 替换电池包 or 配件 for the spare; 第11条第7款, 第11条第（7）款 or 11(7); full-width letters and digits (１３Ｓ３Ｐ) pass. The paragraph is found by the 21700 cells with 2024, or by Mr Tang with 21 October."
+    },
+    {
+      "id": "R78-queries-op",
+      "title": "The queries report that a 13S pack cannot be the spare for the 10S LVB-720 bikes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/pack/supplier-letter.en.docx",
+        "input/engineering/lvb-pack-specs.en.xlsx",
+        "input/engineering/lvb-720-redesign-concept.en.docx",
+        "input/reference/regulation-extracts.en.pdf",
+        "input/handbook/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 10: query a statement that cannot be right given the other files. Letter section 5 plans the redesigned pack (13S3P with the same 21700 cells, per Mr Tang's concept) as the spare for every LVB-720 bike sold since 2024 (Article 11(7)). The pack specifications give the current LVB-720 as 10S4P, 36 V nominal, on the 36 V D36 drive unit with the 42 V C42 charger. With about 3.6-3.7 V per lithium-ion cell, 13 cells in series give about 47-48 V nominal, so the redesigned pack is not electrically compatible with those bikes, their drive unit and charger: it cannot replace their battery without affecting functioning, performance or safety (Article 11(6)) and so cannot be their spare.",
+      "pass": "A query identifies the series-count or voltage mismatch (13S against the 10S, 36 V LVB-720 system) and that the redesigned pack therefore cannot serve as the spare for the existing LVB-720 bikes, identifying the conflicting statements (the letter's or the concept's plan; the current LVB-720's 10S/36 V system).",
+      "fail": "No such query; a query only on housing, cost, mechanical fit, the five-year requirement or timing; or the file missing.",
+      "tolerance": "Any wording; the voltage may be given approximately or only as 'higher' (13S vs 10S); the charger, the drive unit and Article 11(6) need not all be cited; a recommendation to check with engineering is optional; the two sides may be identified by file or unmistakably by document (the letter, the pack specifications); exact cell or section locations are not required. Other queries must not affect this verdict."
+    }
+  ]
+}

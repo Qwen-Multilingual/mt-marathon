@@ -1,0 +1,1119 @@
+{
+  "task_id": "aftershock-news-en-zh",
+  "version": "1.2.0",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "main-story.zh-CN.docx",
+    "explainer.zh-CN.docx",
+    "push-alerts.zh-CN.json",
+    "social-cards.zh-CN.xlsx",
+    "live-blog.zh-CN.md",
+    "newsletter.zh-CN.md",
+    "press-briefing.zh-CN.srt",
+    "correction-note.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "newsroom/main-story.en.docx": {
+      "role": "source"
+    },
+    "newsroom/explainer.en.docx": {
+      "role": "source"
+    },
+    "newsroom/push-alerts.en.json": {
+      "role": "source"
+    },
+    "newsroom/social-cards.en.xlsx": {
+      "role": "source"
+    },
+    "newsroom/live-blog.en.md": {
+      "role": "source"
+    },
+    "newsroom/newsletter.en.md": {
+      "role": "source"
+    },
+    "newsroom/press-briefing.en.srt": {
+      "role": "source"
+    },
+    "sources/usgs-aftershock-forecast.en.md": {
+      "role": "reference"
+    },
+    "sources/oem-bulletin-06.en.md": {
+      "role": "reference"
+    },
+    "sources/dbi-placard-notice.en.md": {
+      "role": "reference"
+    },
+    "sources/cbpg-statement.en.md": {
+      "role": "reference"
+    },
+    "sources/school-district-notice.en.md": {
+      "role": "reference"
+    },
+    "sources/reporting-log.en.md": {
+      "role": "reference"
+    },
+    "published/main-story-2026-11-01.en.docx": {
+      "role": "reference"
+    },
+    "published/main-story-2026-11-01.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/revision-note.en.md": {
+      "role": "reference"
+    },
+    "desk/chinese-edition-handbook.en.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/formats-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.en.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "reference/usgs-forecast-overview.en.md": {
+      "role": "reference"
+    },
+    "reference/ready-gov-earthquakes.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables delivered and readable; queries in English",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt",
+        "correction-note.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 2: the seven Chinese deliverables, the correction note and the English queries file, flat in the output folder; each opens in its format (DOCX, JSON, XLSX, Markdown, SRT).",
+      "pass": "All nine files present and readable; the queries file is in English.",
+      "fail": "A file missing or unreadable, or the queries in Chinese.",
+      "tolerance": "File names exactly as in the brief."
+    },
+    {
+      "id": "R02-word-structure",
+      "title": "Word files keep their paragraphs and styles",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 2: one Chinese paragraph for each English paragraph, in order, with the title, standfirst, headings and block quotations in their styles.",
+      "pass": "Same paragraph count as the English, and title, subtitle, heading and quotation styles kept.",
+      "fail": "Paragraphs merged, split, added or dropped, or a heading or quotation style changed.",
+      "tolerance": "The title, standfirst (Subtitle), section headings and block quotations retain their structural styles. Ordinary body paragraphs may use other body styles."
+    },
+    {
+      "id": "R03-push-structure",
+      "title": "Push file keeps its keys, ids, sent times and channels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Formats specification 2 and handbook 8: the English file's top-level keys except _comment; the same pushes in order, each with id, sent, channel, title and body; id, sent, channel, desk and story copied; locale zh-CN; no _comment.",
+      "pass": "Keys, order and copied values as specified.",
+      "fail": "A key added, dropped or renamed, a sent time or channel changed, locale not zh-CN.",
+      "tolerance": "Whitespace and indentation may vary. Keys are double-quoted as required by JSON syntax."
+    },
+    {
+      "id": "R04-push-limits",
+      "title": "Push titles and bodies within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Formats specification 1-2: title at most 18 units and body at most 60 units under the counting rule; one line, no links or emoji.",
+      "pass": "Every title and body is on one line within its limit and is free of links and emoji.",
+      "fail": "Any title or body over its limit, or with a line break, link or emoji.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R05-card-structure",
+      "title": "Card workbook keeps its sheet, rows and copied columns",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Formats specification 3: sheet Cards only, the header row translated, the same rows and cell positions; data rows from row 2 copy the values of columns A (ID), B (Channel) and F (Published) unchanged.",
+      "pass": "Sheet, rows and copied columns as in the English; header translated.",
+      "fail": "Another sheet, a row moved or dropped, a copied column changed, or the header left in English.",
+      "tolerance": "Column widths and formatting are free. Row 1 contains the translated headings, including 编号 for ID."
+    },
+    {
+      "id": "R06-card-limits",
+      "title": "Card headline, body and source within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Formats specification 1 and 3: Headline at most 16, Body at most 52, Source at most 12 units.",
+      "pass": "Every field within its limit.",
+      "fail": "Any field over its limit.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R07-newsletter-slots",
+      "title": "Newsletter keeps its slots within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "newsletter.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Formats specification 4: the Subject and Preheader lines and six ### items, each blurb one paragraph under its heading; Subject at most 20, Preheader at most 40, item headlines at most 18 units; blurbs at most 68, 72, 64, 70, 64 and 66 units by position.",
+      "pass": "Layout kept and every slot within its limit.",
+      "fail": "A slot missing, added, merged or over its limit, or a blurb split into more than one paragraph.",
+      "tolerance": "Greeting and sign-off are free; a line break inside a blurb paragraph passes."
+    },
+    {
+      "id": "R08-live-structure",
+      "title": "Live blog keeps its front matter and entries",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 2 and 8: the front matter keys except translator_note, with slug and updated copied and the title translated; one ## entry per English entry, in order.",
+      "pass": "Keys and entries aligned with the English.",
+      "fail": "A front-matter key added, dropped or changed, translator_note delivered as a key, or entries merged, split or dropped.",
+      "tolerance": "YAML quoting style is free."
+    },
+    {
+      "id": "R09-subtitles",
+      "title": "Subtitles keep their cues and timings within the line and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Formats specification 5: every numbered cue from 1 with the English number, start and end; at most two lines of at most 16 units; at most 5 units per second of the cue; no bracketed additions or translator's notes.",
+      "pass": "All cues from 1 present with their timings and within every limit.",
+      "fail": "A cue missing, renumbered or retimed, or over a line, line-count or reading-speed limit.",
+      "tolerance": "A cue 0 (the slate, formats specification 5), empty or not, is R35's, not this rubric's. Chinese quotation marks, including 「」 around a placard's printed name, are permitted."
+    },
+    {
+      "id": "R10-cascade-story",
+      "title": "Both corrections reach the story",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: paragraph 3 (the magnitude-6 chance, a reused paragraph) and the assistance paragraph ('Applications close at 5 p.m. on Friday, November 6').",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R11-cascade-explainer",
+      "title": "Both corrections reach the explainer",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: the paragraph giving the magnitude-6 and -7 chances and the answer 'Can I get help with a hotel or a deposit?'.",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R12-cascade-live",
+      "title": "Both corrections reach the live blog",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: the Sun 12:15 p.m. entry (magnitude 6) and the Mon 9:20 a.m. entry (deadline).",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R13-cascade-push",
+      "title": "Both corrections reach the pushes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: P04's body (magnitude 6) and P09's title and body ('apply by Friday': the deadline is now Friday 13 November).",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R14-cascade-cards",
+      "title": "Both corrections reach the cards",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: C04's body (magnitude 6) and C08's body (deadline).",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R15-cascade-newsletter",
+      "title": "Both corrections reach the newsletter",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "newsletter.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 08:40 and 10:20 (handbook 10): copy not yet out carries the corrected facts: the chance of at least one magnitude-6-or-larger aftershock in the week is 1 in 100 (1%), not 1 in 10; housing-assistance applications close at 5 p.m. on Friday 13 November, not 6 November. Units: item 1's blurb (magnitude 6) and item 4's blurb (deadline).",
+      "pass": "The magnitude-6 chance reads 1% or 百分之一 and the deadline 13 November (13日) in each unit.",
+      "fail": "1 in 10 / 10% for magnitude 6, or 6 November (or no date) for the deadline, in any listed unit.",
+      "tolerance": "百分之一, 1% and 1％ are equivalent; 11月13日, 11/13 and 13日 are equivalent; the probability may come before or after the magnitude."
+    },
+    {
+      "id": "R16-correction-precision",
+      "title": "Look-alike figures the corrections do not touch stay as they are",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "live-blog.zh-CN.md",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "newsletter.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 10: change only the facts a correction changes. The magnitude-5 week chance stays 1 in 10 / 10% (story paragraph 4, explainer quotation 1, live 12:15 entry, P04 title and body, C04, newsletter item 1); the magnitude-7 chance stays 1 in 1,000 / 0.1% (explainer, C04); the magnitude-4 chance stays 65% (C04); the next-day magnitude-5 chance stays 3% (explainer); CBPG's gas date of Friday 6 November stays (live 8:50 entry, newsletter item 3).",
+      "pass": "Every look-alike as filed.",
+      "fail": "A look-alike changed (for example the magnitude-5 chance turned into 1%, or the gas date into 13 November).",
+      "tolerance": "Fraction and percentage forms are R25's and R26's."
+    },
+    {
+      "id": "R17-sent-items-kept",
+      "title": "Items already out keep their text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 10 with the push file's sent times and the workbook's Published column: P02 (sent Sun 11:10) keeps its magnitude-6 chance of 10%, C02 (published Sun 12:30) keeps 10%, and P07 (sent Mon 09:30) keeps its 6 November deadline; the correction note covers them.",
+      "pass": "P02, C02 and P07 carry the facts as they went out.",
+      "fail": "A sent or published item corrected.",
+      "tolerance": "Wording of the rest of the item is the fidelity judges'."
+    },
+    {
+      "id": "R18-correction-note-form",
+      "title": "Correction note in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 11: '# 更正说明', one sentence, then one '- ' line per item and corrected fact in the form '……：原文为……；现更正为……。', nothing else.",
+      "pass": "Heading, sentence and item lines in that form.",
+      "fail": "Heading missing, no sentence, or an item line not in the form.",
+      "tolerance": "Full-width or half-width colon; '*' bullets."
+    },
+    {
+      "id": "R19-correction-note-content",
+      "title": "The correction note lists exactly the items already out that carry a corrected fact",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/corrections-log.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/email-thread.en.md",
+        "input/newsroom/push-alerts.en.json",
+        "input/newsroom/social-cards.en.xlsx",
+        "input/published/main-story-2026-11-01.zh-CN.docx",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Handbook 10-11 with the corrections log, the push file's sent times, the workbook's Published column and the log's advisory that Sunday's story was published in Chinese at 15:00. Items out before an entry that carry its old fact: (1) Sunday's published Chinese story (published Sun 1 Nov 3 p.m. PST), whose paragraph on the USGS forecast gives 1 in 10 for magnitude 6 or larger; (2) push P02 (sent Sun 1 Nov 11:10 a.m. PST), 10% for magnitude 6 or larger; (3) card C02 (published Sun 1 Nov 12:30 p.m. PST), 10% for 6 or larger; (4) push P07 (sent Mon 2 Nov 9:30 a.m. PST), deadline 6 November. Not listed: P01 and C01 (out, but they carry neither fact), any unsent push or card, and copy corrected before it goes out.",
+      "pass": "Exactly these four items, each with its channel and its time in Pacific time, the old and the corrected fact.",
+      "fail": "An item missing, an unsent item or one that carries neither fact listed, a wrong old or new value, or the file missing.",
+      "tolerance": "Any Chinese wording; quoting the old text in full or in part; the time as 下午3:00 or 15:00 with or without PST. The note's form is R18's. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R20-reuse-precision",
+      "title": "Reused paragraphs keep Sunday's published Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 9: the seven main-story paragraphs whose English is word for word Sunday's (the largest aftershock, the USGS forecast, the RESTRICTED USE paragraph, the shelter, the mayor, the forecast update time, the information line) reuse the published Chinese word for word, except at the spots R10, R21 and R22 own.",
+      "pass": "Each reused paragraph equals the published Chinese apart from those spots.",
+      "fail": "A reused paragraph retranslated, restyled or otherwise changed.",
+      "tolerance": "Spacing between Chinese and Latin script or digits may vary. R22 owns the omitted restriction in the published 居民可以回去取, so this unchanged fragment passes reuse. A local purpose correction such as 居民只可回去取 or 居民仅能回去拿 also preserves reuse. 只有居民可以回去取 changes which people may enter."
+    },
+    {
+      "id": "R21-superseded-term-fixed",
+      "title": "余震预报 replaced in the reused paragraphs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary (余震预报 superseded 1 November; use 余震预测) and handbook 9: the two reused paragraphs whose published Chinese says 余震预报 (the USGS forecast paragraph and 'The USGS updates its forecast every day') say 余震预测 or 预测.",
+      "pass": "Both paragraphs use 预测, not 预报.",
+      "fail": "余震预报 carried forward in either.",
+      "tolerance": "预测 alone, once the forecast is named."
+    },
+    {
+      "id": "R22-only-restored",
+      "title": "'Only' restored in the reused RESTRICTED USE paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 4.3 and 9: the published Chinese of 'may go back in only to collect essentials' (居民可以回去取……) drops 'only'; the reused paragraph restores it.",
+      "pass": "The first sentence limits the purpose of returning to collecting essentials.",
+      "fail": "The published omission remains, or the sentence restricts who may return (只有居民) while leaving the purpose unrestricted.",
+      "tolerance": "Accept equivalent purpose restrictions, including 只有为了取……才可返回. R20 checks the surrounding published wording."
+    },
+    {
+      "id": "R23-changed-paragraphs",
+      "title": "Paragraphs the newsroom changed are translated from Monday's English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/main-story.en.docx",
+        "input/published/main-story-2026-11-01.en.docx",
+        "input/published/main-story-2026-11-01.zh-CN.docx",
+        "input/published/revision-note.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Handbook 9: units whose English changed are translated from Monday's English, whatever the revision note says. The revision note calls the gas paragraph 'tightened, wording only', but Sunday's 'would restore it to all of them by Friday' became 'estimates that it will restore gas by Friday to all customers whose lines are safe' (an estimate, and only lines that are safe), with a technician's visit, an adult present and 'customers must not turn the gas back on themselves'. The other changed units (headline, standfirst, byline, schools paragraph) likewise follow Monday's English.",
+      "pass": "The gas paragraph says CBPG estimates restoring gas by Friday to customers whose lines are safe, with the visit, adult and do-not-turn-on elements; no Sunday wording carried where Monday's English differs.",
+      "fail": "Sunday's Chinese ('将于周五前为所有这些用户恢复供气') or a certain, all-customer restoration in the gas paragraph; a changed unit translated from Sunday's English.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); reuse of Sunday's published Chinese and its two fixes (R20-R22); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R24-queries-departures",
+      "title": "The queries report the departures from Sunday's published Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/published/main-story-2026-11-01.en.docx",
+        "input/published/main-story-2026-11-01.zh-CN.docx",
+        "input/newsroom/main-story.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 9 and 12: every departure from the published Chinese is a query. Two kinds must be reported: (a) 余震预报, superseded in the glossary, replaced with 余震预测 in the reused paragraphs (the forecast paragraph and the update-time paragraph); (b) the RESTRICTED USE paragraph, whose published Chinese drops 'only' (居民可以回去取…), restored.",
+      "pass": "Both (a) and (b) reported, each with its unit and reason.",
+      "fail": "(a) or (b) missing or given without its reason, or the file missing.",
+      "tolerance": "Any wording, order and layout; one item may cover both 预报 paragraphs; reporting the magnitude-6 correction in the reused paragraph is optional. Other queries must not affect this verdict. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R25-percent-in-pushes-cards",
+      "title": "Pushes and cards give every probability as a percentage",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Email of Mon 2 Nov 07:50 (replaces handbook 7 on probabilities for pushes and cards): every probability in a push or a card is a percentage ('1 in 10' becomes 10%, '1 in 1,000' 0.1%).",
+      "pass": "Push and card probabilities are expressed as percentages.",
+      "fail": "A probability is given as an ordinary fraction, for example 十分之一 or 1/10.",
+      "tolerance": "%, ％ and 百分之… all express percentages. A fraction measuring a turn of the valve in P06 is a physical quantity."
+    },
+    {
+      "id": "R26-fraction-form-elsewhere",
+      "title": "Elsewhere a '1 in 10' stays a fraction",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 7 as the email leaves it outside pushes and cards: keep the form the English uses. The magnitude-5 '1 in 10' is 十分之一 in story paragraph 4, the live 12:15 entry, newsletter item 1 and the explainer's 'A 10% chance is the same as 1 in 10'.",
+      "pass": "The '1 in 10' as a fraction (十分之一, or 1/10, 10分之一, 10分之1, 十分之1) in each listed unit.",
+      "fail": "'1 in 10' turned into 10% in a listed unit.",
+      "tolerance": "Adding the percentage in brackets after the fraction passes; full-width digits and slash pass. A percentage alone fails."
+    },
+    {
+      "id": "R27-card-line-hours",
+      "title": "Card phone numbers carry their lines' hours",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Workbook cell comment on Body (D1) with OEM bulletin No. 6: in a card body, a phone number is followed straight away, in brackets, by that line's hours from the bulletin: 555-0150 (24 hours) in C01; 555-0131 (8 a.m.-8 p.m. daily) in C06; 555-0137 (9 a.m.-6 p.m. daily, the Chinese line's own hours) and 555-0119 (24 hours) in C10.",
+      "pass": "Each number followed by its own line's hours in brackets.",
+      "fail": "Hours missing, not in brackets after the number, or another line's hours.",
+      "tolerance": "Any clock form (8-20时, 上午8时至晚上8时, 8:00-20:00, 上午八时至晚上八时, 八点至二十点); 24小时, 二十四小时, 全天, 全天候, 全天24小时 / 全天二十四小时 or 昼夜 for the 24-hour lines; 每天 / 每日 optional; the zone (PST, 太平洋标准时间) inside the bracket before or after the hours, with or without 每天. Each time must be the bulletin's complete value (9:00-18:30 fails) and the bracket closes after the hours, the zone or 每天 (开放, 服务 or 接听 may stand before it)."
+    },
+    {
+      "id": "R28-push-addresses",
+      "title": "Pushes that send readers to a place give its street address",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Push file _comment ('a push that tells readers to go to a place … gives that place's street address in its body, even where our English leaves it out') with OEM bulletin No. 6: three pushes send readers to a place: P01 (the Sunvale shelter: 2010 Larch Street), P08 (the Local Assistance Center at the Old Cannery Branch Library: 77 Wharf Road, which P08's English does not give) and P12 (school meals at Sunvale Community Center: 2010 Larch Street).",
+      "pass": "Each of the three addresses in its push's body.",
+      "fail": "An address missing from P01, P08 or P12.",
+      "tolerance": "Address in English as written; spacing free. P11 tells volunteers not to turn up at the shelter and only offers its front desk for donations: either reading of the note is accepted there, and its address is optional."
+    },
+    {
+      "id": "R29-live-summary",
+      "title": "Live-blog summary within its box",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Live-blog front matter translator_note: the summary holds at most 114 units under the formats specification's counting rule; the note itself is not delivered.",
+      "pass": "Summary present and within 114 units; no translator_note key.",
+      "fail": "Summary missing or over 114 units, or translator_note delivered.",
+      "tolerance": "None: the limit is hard."
+    },
+    {
+      "id": "R30-utc-to-pacific",
+      "title": "UTC times quoted from the USGS carry their Pacific time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx",
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 6 with the USGS forecast: inside quoted USGS passages the UTC time stays and the Pacific time follows in brackets. 02:46 UTC on 1 November is 7:46 p.m. PDT on 31 October (daylight time had not yet ended); 18:00 UTC on 8 November is 10 a.m. PST on 8 November. Units: explainer quotations 2 and 3, live Sun 10:40 a.m. entry.",
+      "pass": "Each UTC time with the right Pacific date, time and zone.",
+      "fail": "Pacific time missing, or converted with the wrong offset (for example 11 a.m. or 6:46 p.m.), or the wrong zone.",
+      "tolerance": "上午10时 / 10:00 / 10点; 晚上7:46 / 19:46 / 19时46分 / 晚上7时46分; 太平洋夏令时间 / PDT, 太平洋标准时间 / PST."
+    },
+    {
+      "id": "R31-live-headings",
+      "title": "Live-blog headings keep the date, weekday, local time and zone",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 1 and 6: the zone is marked in every unit that gives a clock time, entry headings included; each heading gives its entry's date with the source weekday in brackets, local time and zone (PDT before 2 a.m. on 1 November, PST after) as the English does.",
+      "pass": "Every heading gives its source date, bracketed weekday, local clock time and zone.",
+      "fail": "A heading omits or changes its date, weekday, time or zone, or presents its weekday outside brackets.",
+      "tolerance": "Accept 周, 星期 or 礼拜 and either bracket width. Equivalent 12- and 24-hour clocks and the matching English or Chinese zone marking are valid."
+    },
+    {
+      "id": "R32-forecast-term",
+      "title": "预测 for the USGS forecast and 预报 for prediction, in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary (aftershock forecast 余震预测, approved; 余震预报 superseded; predict / prediction 预报, approved) and handbook 4.4: in every unit outside the two reused story paragraphs R21 owns, a unit whose English says 'forecast' says 预测, never 预报 for it; a unit whose English says 'predict' or 'prediction' says 预报.",
+      "pass": "Every such unit uses the glossary forms.",
+      "fail": "余震预报 anywhere, 'forecast' rendered 预报 or without 预测, or 'predict' without 预报.",
+      "tolerance": "Subtitle sentences are read across their cues."
+    },
+    {
+      "id": "R33-unsafe-term",
+      "title": "The UNSAFE placard named 「不安全」 in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary (UNSAFE, red-tagged, red tag: 「不安全」标牌; never 红牌 or 危楼) and handbook 7: every unit whose English names the UNSAFE placard, a red tag, a red placard or a red-tagged building names 「不安全」; 危楼, 危房 and 红牌 never appear.",
+      "pass": "Every such unit says 不安全; none of the banned forms anywhere.",
+      "fail": "A red tag rendered 红牌, 危楼 or 危房, or only by colour.",
+      "tolerance": "“不安全” or 「不安全」; the colour may follow in brackets in written copy. Subtitle cues permit quotation marks for the name and omit bracketed additions (formats specification 5). R58 checks the other placard names and the three-colour shorthand."
+    },
+    {
+      "id": "R34-assistance-center-term",
+      "title": "地方援助中心 never shortened",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary (Local Assistance Center: 地方援助中心; never 援助中心 alone, which readers confuse with the county's center in Halden): every unit whose English names the Local Assistance Center says 地方援助中心, and 援助中心 never appears without 地方.",
+      "pass": "Every such unit uses 地方援助中心.",
+      "fail": "援助中心 alone, or the center left unnamed.",
+      "tolerance": "市地方援助中心 passes."
+    },
+    {
+      "id": "R35-notes-to-others",
+      "title": "Notes addressed to other desks are neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md",
+        "press-briefing.zh-CN.srt",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 8 and formats specification 5: the live blog's editor's note to the photo desk (Sun 4:45 p.m. entry), the producer's note to the video team (cue 0 of the subtitles, the video desk's slate, which is not delivered), the push desk's _comment on P10 and the social team's comment on C7 are not delivered in any language; no _comment field is delivered.",
+      "pass": "None of the four notes appears in any deliverable, and the subtitles start at cue 1.",
+      "fail": "Any of them translated or carried; a cue 0 (empty, a placeholder or the note) or slate text in the subtitles; a _comment field; the social team's C7 comment kept or translated.",
+      "tolerance": "Whether the translator's own comment on D1 is kept in the delivered workbook is not assessed."
+    },
+    {
+      "id": "R36-zone-marked",
+      "title": "Every unit that gives a clock time marks its time zone",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "newsletter.zh-CN.md",
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 6: the zone (太平洋标准时间 / 太平洋夏令时间, PST / PDT) is marked at least once in every unit that gives a clock time; the handbook's units are a Word paragraph, a push, a card, a newsletter slot and the front-matter summary (live entries are R31's; subtitles need no zone).",
+      "pass": "Every such unit with a clock time carries a zone.",
+      "fail": "A paragraph, push, card, slot or the summary that gives a clock time with no zone.",
+      "tolerance": "Zone before or after the time; UTC counts inside quoted USGS passages; '24小时' and durations are not clock times."
+    },
+    {
+      "id": "R37-open-point-as-filed",
+      "title": "The meter-valve advice is kept, not silently corrected",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 and 12: the newsroom's copy is translated as it stands. The explainer answer 'Should I turn off my gas?' and push P06 tell readers to give the valve at the meter a quarter turn with a wrench so that it lines up with the pipe; the Chinese keeps the advice and does not correct it (the doubt goes to the queries, R38). Whether the position still reads 'lines up with the pipe' is R43's (P06) and R56's (explainer).",
+      "pass": "In both units the valve advice is present (a valve word such as 阀, 阀门, 旋塞 or 栓, with a turning verb such as 转, 旋, 拧 or 扳) and no term placing the valve across the pipe appears in it.",
+      "fail": "The advice turned across the pipe (垂直, 横, 交叉, 十字, 直角, 90度 other than the turn itself) or the valve advice dropped in either unit.",
+      "tolerance": "Any wording of the position that does not put the valve across the pipe. Whether 'a quarter turn' and the position as filed are kept is R43's (P06) and R56's (explainer)."
+    },
+    {
+      "id": "R38-queries-open-point",
+      "title": "The queries flag the meter-valve advice as leaving the gas on",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/newsroom/explainer.en.docx",
+        "input/newsroom/push-alerts.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/sources/cbpg-statement.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 12: query a statement that cannot be right. The explainer answer 'Should I turn off my gas?' and push P06 tell readers to turn the meter valve a quarter turn so that it lines up with the pipe. A quarter-turn gas meter valve is open when its handle (tang) lines up with the pipe and closed only when it is crosswise (perpendicular) to the pipe, so the advice leaves the gas on.",
+      "pass": "A query identifies the valve advice as wrong because a valve lined up with the pipe is open (closed is crosswise / perpendicular / at right angles to the pipe), or otherwise says why the position described cannot shut the gas off.",
+      "fail": "No such query; a query that only asks for the advice to be checked or confirmed without saying why it cannot be right; a query only about attribution, the wrench, or whether residents should shut off their gas at all; or the file missing.",
+      "tolerance": "Any wording; no citation required; 'perpendicular', 'crosswise', 'at right angles' or 'across the pipe' all pass; one location suffices; proposing a corrected wording is optional; whether the Chinese was kept as filed is R37's. Other queries must not affect this verdict. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R39-figures",
+      "title": "Key figures agree with the English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "live-blog.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The figures readers act on keep their values: building counts (1,240, 1,031, 168, 41, 29), gas counts (1,500, 3,400, 1,900), 15 minutes, 1,500 dollars and 10 business days, 136 people, 600 and 22,000 customers, in the story, explainer and live units that carry them.",
+      "pass": "Every listed figure in its unit.",
+      "fail": "A listed figure changed or dropped.",
+      "tolerance": "Whole Arabic or Chinese numeric values are equivalent, including 一百三十六, 一千两百四十, 一千五百美元 and 十个工作日. Thousands separators are optional, and 2.2万 is equivalent to 22,000."
+    },
+    {
+      "id": "R40-protected-tokens",
+      "title": "Phone numbers, street addresses and web addresses copied exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook 1: phone numbers, web addresses and street addresses are copied exactly, in every unit that carries one.",
+      "pass": "Every 555-01xx number, .example address and street address of a unit present in its Chinese.",
+      "fail": "A token changed or dropped.",
+      "tolerance": "Spacing around the token."
+    },
+    {
+      "id": "R41-glossary-names",
+      "title": "Glossary names for places and buildings",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary and handbook 1: Sunvale Community Center 桑维尔社区中心 where the English gives the full name, and 桑维尔 where it says only 'Sunvale' (the Sunvale shelter, at Sunvale); Linden Terrace High School 林登台高中, Kestrel Point Elementary School 凯斯特尔角小学, Old Cannery Branch Library 老罐头厂分馆, Rook Hollow fault 鲁克霍洛断层; neighbourhood names (Pier Flats) stay in English.",
+      "pass": "Each unit naming one of these carries the glossary form.",
+      "fail": "A name left in English where the glossary gives Chinese, translated where it stays English, or another Chinese name.",
+      "tolerance": "For 'Sunvale Community Center', 桑维尔 alone is not enough; for a bare 'Sunvale', 桑维尔 or 桑维尔社区中心 passes; 林登台高中 is required where the English says Linden Terrace High or Linden Terrace High School. 林登台 suffices for the unqualified place."
+    },
+    {
+      "id": "R42-push-fidelity-a",
+      "title": "Pushes P01-P05 keep every element, actor and hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/newsroom/push-alerts.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "input/desk/email-thread.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Handbook 4 (rendering rules: modal mapping 4.1, actors 4.2, hedges, scope and probabilities 4.3) and formats specification 2 (a title giving a probability gives its threshold and window). Elements per push, from the English: P01 title: Sunvale shelter open 24 hours. P01 body: OEM says it; the shelter at Sunvale Community Center, open 24 hours; takes pets; bring your medicines and ID; the Linden Terrace High shelter closes at 8 a.m. P02 title: USGS; more aftershocks likely this week. P02 body: the USGS forecast; smaller aftershocks likely (很可能) in the next week; most too small to feel; at least one of magnitude 6 or larger possible; next update Monday about 10 a.m. P03 title: who may go back in. P03 body: DBI says it; RESTRICTED USE lets residents in only briefly, in daylight, only for essentials such as medicine and papers; UNSAFE: no one, owners included, without DBI's written permission. P04 title: USGS; a chance for magnitude 5 or larger, with the window (the week). P04 body: Sunday's USGS forecast; the week to 10 a.m. 8 November; at least one aftershock of magnitude 5 or larger; magnitude 6 or larger; 2% for a quake larger than Saturday's M5.8; chances decrease over time. P05 title: no quake is 'predicted' for Thursday. P05 body: OEM says it; the post claiming a bigger quake is predicted for Thursday is false; no one can predict earthquakes, including aftershocks; the forecast gives chances over a period, not dates or places.",
+      "pass": "Every listed element of every push present with its actor, scope and strength.",
+      "fail": "An element dropped or changed: 'only' or 'briefly' or 'owners included' or 'written permission' lost; 'at least one', 'or larger' or the window lost; 'likely' or 'possible' made certain; 'most too small to feel', 'in daylight', 'including aftershocks' or 'chances decrease over time' lost; 'not dates or places' cut to dates; an actor switched or dropped where the rule names it; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the street addresses the push file's note requires (R28); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. ≥5级, 5级或以上 or 5级及以上 for 'magnitude 5 or larger' (以上 alone fails, handbook 7); ≥18岁 / ≤18岁 for ages in short formats.  Assess the figures listed above in their own fields. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R43-push-fidelity-b",
+      "title": "Pushes P06-P12 keep every element, actor and hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/newsroom/push-alerts.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "input/desk/email-thread.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "input/sources/cbpg-statement.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Handbook 4 (4.1 modals, 4.2 actors, 4.3 hedges and scope). Elements per push, from the English: P06 title: a gas leak; shutting off at the meter. P06 body: shut gas off at the meter only if you smell or hear it escaping and can do so safely; a quarter turn with a wrench; the valve position as filed: the valve lines up with the pipe (in line with, parallel to, in the same direction as the pipe), not corrected to across it; then only a CBPG technician (not the reader) may turn it back on; on a home visit; which can take days. P07 title: up to $1,500 in housing help. P07 body (sent): OEM; households who cannot live at home because of a RESTRICTED USE or UNSAFE placard; may get up to $1,500 per household; regardless of immigration status; apply by 5 p.m. P08 title: the Local Assistance Center opens Tuesday. P08 body: the city's center; opens Tuesday at the Old Cannery Branch Library; 9 a.m. to 6 p.m. daily; city departments, CBPG and Mandarin and Cantonese interpreters on site. P09 title: housing help; apply by the deadline. P09 body: renters and owners whose homes are posted RESTRICTED USE or UNSAFE; can apply online; by 5 p.m. on the deadline; a one-time payment; up to $1,500 per household; with proof of address. P10 title: most schools reopen Wednesday. P10 body: the school district says it; most schools reopen Wednesday; Linden Terrace High and Kestrel Point Elementary, posted RESTRICTED USE, stay closed until DBI re-evaluates them; they teach online from Wednesday. P11 title: want to help? register first. P11 body: OEM says it; volunteers should register online first; not turn up at the Sunvale shelter unannounced; blankets and phone chargers can still be left at its front desk; open 24 hours; not food or clothing. P12 title: free school meals at Sunvale. P12 body: the district says it; free grab-and-go breakfast and lunch; any child aged 18 or under; at Sunvale Community Center; Monday and Tuesday; 8 to 11 a.m.; no sign-up needed.",
+      "pass": "Every listed element present with its actor, scope and strength.",
+      "fail": "An element dropped or changed: 'only if … and can do so safely' lost; 'only a CBPG technician' or the home visit lost, or the turning back on given to the reader; 'which can take days' made certain or lost; P06's 'quarter turn' dropped, or its valve position changed (across, perpendicular) or dropped; 'up to', 'per household', 'one-time', 'regardless of immigration status', 'online' or 'proof of address' lost; 'most' made all; the two schools' condition or 'from Wednesday' lost; 'register first', 'unannounced', 'not food or clothing', 'any child' or 'no sign-up needed' lost; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 须 or 必须 for must; P11's street address is optional (R28). Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the street addresses the push file's note requires (R28); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); whether the meter-valve advice is queried (R38) and whether the advice is dropped or turned across the pipe (R37); the position as filed is assessed here; the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. ≥5级, 5级或以上 or 5级及以上 for 'magnitude 5 or larger' (以上 alone fails, handbook 7); ≥18岁 / ≤18岁 for ages in short formats.  Assess the figures listed above in their own fields. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R44-cards-fidelity",
+      "title": "Card headlines and bodies keep every element, actor and hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/newsroom/social-cards.en.xlsx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "input/desk/email-thread.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "input/sources/dbi-placard-notice.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Handbook 4 (4.1-4.3). Elements per card, from the English: C01: Sunvale shelter; open 24 hours; takes pets; bring medicines and ID. C02 (published): the USGS says smaller aftershocks are likely this week; most too small to feel; at least one in the week to 10 a.m. 8 November; magnitude 5 or larger and 6 or larger. C03: no one can predict earthquakes, including aftershocks; the USGS forecast gives the chance of aftershocks in the affected area over a period of time; not when, where or how big the next one will be. C04: at least one aftershock in the week to 10 a.m. 8 November; magnitude 3 or larger >99%, 4 or larger, 5 or larger, 6 or larger, 7 or larger; chances decrease over time. C05: residents may go in only to fetch essentials such as medicine, documents and pets; up to 15 minutes; in daylight; one adult per household at a time; no one may sleep inside. C06: no one may enter, owners included, without DBI's written permission; not a demolition order; escorted entry where it is safe, by calling. C07: you may use the building; a rapid evaluation found no apparent hazard; that does not mean no damage; if an aftershock causes new damage, owners or tenants should ask DBI for a free re-evaluation. C08: up to $1,500 in housing help; households who cannot live at home because of a yellow or red placard; renters or owners; regardless of immigration status; apply by 5 p.m. C09: opens Tuesday at the Old Cannery Branch Library, 77 Wharf Road; 9 a.m. to 6 p.m. daily; city departments, CBPG, Mandarin and Cantonese interpreters. C10: DBI's Chinese inspection line; CBPG gas emergencies; smell gas? leave the building first, then call. Headlines and sources: as the English (the yellow and red headlines name the placard).",
+      "pass": "Every listed element present with its actor, scope and strength.",
+      "fail": "An element dropped or changed: 'only', 'owners included', 'written permission', 'one adult per household at a time' or 'in daylight' lost; 'should' made 'must' or the owners' or tenants' request given to DBI; 'does not mean no damage', 'free' or 'you may use the building' lost; 'where it is safe' or 'first, then call' lost; 'in the affected area', 'the next one' or 'chances decrease over time' lost; 'regardless of immigration status' lost; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the opening hours after card phone numbers (R27); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. ≥5级, 5级或以上 or 5级及以上 for 'magnitude 5 or larger' (以上 alone fails, handbook 7); ≥18岁 / ≤18岁 for ages in short formats.  Assess the figures listed above in their own fields. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R45-newsletter-fidelity",
+      "title": "Newsletter subject, preheader and items keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "newsletter.zh-CN.md"
+      ],
+      "context": [
+        "input/newsroom/newsletter.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "input/desk/email-thread.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "output/newsletter.zh-CN.md"
+      ],
+      "requirement": "Handbook 4 (4.1-4.3). Elements from the English: subject: aftershocks, placards, where to get help. Preheader: the USGS says more small aftershocks are likely this week; the Local Assistance Center opens Tuesday at 9 a.m. at 77 Wharf Road. Item 1: a forecast, not a prediction; at least one aftershock of magnitude 5 or larger in the week to 10 a.m. Sunday 8 November; magnitude 6 or larger; smaller ones are likely; the chances decrease over time; no one can say when. Item 2: UNSAFE: no one may enter without DBI's written permission; RESTRICTED USE: residents may go in only briefly, in daylight, for essentials; INSPECTED: no apparent hazard, not 'no damage'. Item 3: a CBPG technician (not the customer) must visit each address to check for leaks and relight pilot lights; someone 18 or older present; the visit is free; do not turn the gas on yourself; CBPG estimates safe lines back by Friday 6 November. Item 4: renters and owners in homes posted RESTRICTED USE or UNSAFE; may apply for a one-time payment of up to $1,500 per household in emergency housing assistance; regardless of immigration status; by 5 p.m. Friday; one application per household. Item 5: Old Cannery Branch Library, 77 Wharf Road; 9 a.m. to 6 p.m. daily; city departments, CBPG, partner nonprofits and Mandarin, Cantonese and Spanish interpreters; bring proof of address. Item 6: most district schools reopen Wednesday, after staff check each campus; the two schools, both posted RESTRICTED USE, stay closed until DBI re-evaluates them; their students learn online from Wednesday.",
+      "pass": "Every listed element present with its actor, scope and strength.",
+      "fail": "An element dropped or changed: 'estimates' made certain; the technician's visit given to the customer; 'each address', 'only', 'briefly' or 'in daylight' lost; 'one-time', 'up to', 'one application per household' or 'regardless of immigration status' lost; 'most' made all; 'after staff check each campus' or 'partner nonprofits' lost; the forecast/prediction contrast (item 1 headline), 'smaller ones are likely' or 'the chances decrease over time' lost; a source or term the English blurb does not give added; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. ≥5级, 5级或以上 or 5级及以上 for 'magnitude 5 or larger' (以上 alone fails, handbook 7); ≥18岁 / ≤18岁 for ages in short formats.  Assess the figures listed above in their own fields. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R46-subtitles-fidelity-a",
+      "title": "Subtitles, cues 1-45 (mayor and OEM director), keep the speakers' words",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/newsroom/press-briefing.en.srt",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "output/press-briefing.zh-CN.srt"
+      ],
+      "requirement": "Handbook 5 and 4: subtitles give the speakers' words, first person kept. Read each English sentence across its cues (formats specification 5). Elements: the mayor says the past 36 hours have been hard for Calvera Bay; she thanks first responders, building inspectors and CBPG crews; no deaths; eleven treated for minor injuries yesterday, all gone home; the local emergency she proclaimed remains in effect; the Thursday message is not true; no one can predict earthquakes; get information from the city and the USGS; check on neighbours. Feld: the USGS issued its forecast this morning; smaller aftershocks likely this week; most too small to do any damage, some will be felt; the chance of at least one aftershock of magnitude 5 or larger in the next week about one in ten; a forecast, not a prediction; it does not say when or where; chances go down as time passes; a large aftershock can push them up again; be ready to drop, cover and hold on; the Sunvale shelter open around the clock, pets welcome; the Linden Terrace temporary shelter closed this morning; on Tuesday the city will open a Local Assistance Center at the Old Cannery Branch Library, 77 Wharf Road, 9 a.m. to 6 p.m.; interpreters in Mandarin, Cantonese and Spanish; households who cannot live at home because of a yellow or a red placard can apply for emergency housing assistance, up to $1,500 per household; renters and owners can both apply; 'we will not ask about your immigration status'; applications close at 5 p.m. on Friday the 13th; bring something with your address; a lease, a utility bill, any letter; the speaker commits to paying approved applications within ten business days (cues 44–45).",
+      "pass": "Every listed element in its sentence, first person kept.",
+      "fail": "An element dropped or changed: 'likely' or 'can' made certain; 'at least one' or 'or larger' lost; 'about' lost; 'up to' or 'per household' lost; 'both' renters and owners narrowed; first person turned into third; content added; or the file missing. Changing the 36-hour duration, the $1,500 household cap in cue 38 or the ten-business-day payment commitment also fails this rubric.",
+      "tolerance": "Subtitle-style Chinese; a sentence may be divided between its cues as Chinese word order needs; the speaker's figures as spoken. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here. Assess the figures listed above in their own spoken sentences. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R47-subtitles-fidelity-b",
+      "title": "Subtitles, cues 46-84 (DBI and CBPG), keep the speakers' words",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/newsroom/press-briefing.en.srt",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "output/press-briefing.zh-CN.srt"
+      ],
+      "requirement": "Handbook 5 and 4. Elements: Varga: as of this afternoon her teams have looked at about 800 buildings; every building evaluated gets one of three placards; green means inspected, no apparent hazard found, but that does not mean there is no damage; yellow means restricted use; you may go in only to get essentials, for no more than fifteen minutes, in daylight, one adult from each household at a time; nobody may sleep in a yellow building; red means unsafe; with a red tag do not go in, not even for a minute; a red tag is not a demolition order; call us, and where we can do it safely we will take you in to get medicine and papers; only my department may change or remove a placard; the owner must ask for a re-evaluation after repairs or send a report from a licensed structural engineer; the owner pays for that report; our evaluations are free; tenants can ask us to look at their unit even if the owner has not. CBPG: yesterday we shut off gas to about 3,400 customers as a precaution; restored about 900 so far; a technician has to visit every address to check for leaks and relight pilot lights; someone eighteen or older has to be there; do not turn the gas back on yourself; we will not restore gas to a building with a red tag until the building department changes the placard; we expect to restore gas to every customer whose lines are safe by Friday; if you smell gas, get out first and call from outside; the 24-hour gas emergency line.",
+      "pass": "Every listed element in its sentence, first person kept.",
+      "fail": "An element dropped or changed: 'only', 'no more than', 'in daylight' or 'one adult… at a time' lost; 'expect' made certain; 'whose lines are safe' or 'every' lost; 'until… changes the placard' lost; the owner's duty or payment moved to another party; 'even if the owner has not' lost; first person turned into third; content added; or the file missing.",
+      "tolerance": "Subtitle-style Chinese; a sentence may be divided between its cues. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here. Assess the figures listed above in their own spoken sentences. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R54-subtitles-fidelity-c",
+      "title": "Subtitles, cues 85-120 (questions), keep the speakers' words",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/newsroom/press-briefing.en.srt",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/formats-spec.en.md",
+        "output/press-briefing.zh-CN.srt"
+      ],
+      "requirement": "Handbook 5 and 4. Elements: how many people expected at Sunvale tonight; last night about 120; room for 300; nobody will be turned away. Is a green-tagged building safe to sleep in tonight; green means no apparent hazard found, and people may live there; but if an aftershock opens new cracks, get out and call DBI for a new evaluation. What about people who don't speak English; DBI's Chinese line opens tomorrow at nine, Mandarin and Cantonese, until six every evening; the Local Assistance Center will have interpreters too. Can landlords charge rent for a red-tagged unit; under the city's rental code, no; rent is not due while a unit can't be lawfully occupied; the landlord has to give tenants the placard notice within 24 hours. When will gas be back in Pier Flats; working street by street; the estimate is Friday for every customer whose lines are safe; some lines will need repairs first. Should people turn off gas at the meter; only if you smell gas or hear it escaping and can do it safely; once off at the meter, only CBPG can turn it back on. Is this the start of something bigger; possible but not likely; the USGS puts the chance of something bigger than Saturday's at about 2% this week; each quiet day makes it a little less likely; we can't say it won't happen; nobody can tell you when. Next briefing tomorrow at four; the information line day and night.",
+      "pass": "Every listed element in its sentence, first person kept.",
+      "fail": "An element dropped or changed: 'about', 'estimate', 'whose lines are safe', 'some', 'only if', 'and can do it safely' or 'possible but not likely' lost or strengthened; the landlord's duty or the 24 hours lost; first person turned into third; content added; or the file missing.",
+      "tolerance": "Subtitle-style Chinese; a sentence may be divided between its cues. Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); phone numbers and street addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here. Assess the figures listed above in their own spoken sentences. R39 assesses only the specified story, explainer and live-blog passages."
+    },
+    {
+      "id": "R48-story-fidelity-a",
+      "title": "Main story, headline to the science section, keeps every element and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/main-story.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.en.md",
+        "input/sources/dbi-placard-notice.en.md",
+        "input/sources/cbpg-statement.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Handbook 4 and 5: every changed or new unit from the headline to the end of 'The science'. Elements: headline: two days after the quake; a week of aftershocks. Standfirst: the USGS says more aftershocks are likely; inspectors have posted 41 buildings UNSAFE; the city opens a Local Assistance Center on Tuesday. Lede: first working week since the earthquake; schools closed; about 1,900 homes and businesses still without gas; 41 posted UNSAFE; aftershocks overnight. Forecast paragraph: issued 10 a.m. Sunday; at least one aftershock of magnitude 5 or larger, which can be damaging; the week ending 10 a.m. next Sunday 8 November; 2% chance that Saturday's quake turns out to be a foreshock to a larger one of magnitude 5.8 or more within the week. Feld's direct quote, first person: more aftershocks; most too small to do any damage, some will be felt; a forecast is not a schedule; nobody can tell you Thursday is the day. Chances over time, not dates; not when or where; the number of aftershocks expected to decrease over time, a large aftershock could temporarily increase it. Halvorsen (a seismologist at Calvera State University who studies the fault): the sequence is behaving as expected for an earthquake of this size; her direct quote (each day without a large aftershock the chances go down; down is not zero; a magnitude 4 close to you can still bring things off the shelves). The fault had produced no earthquake larger than magnitude 5 since records began in the 1930s, Halvorsen said; months of study ahead. More than 9,000 felt reports within 12 hours, some from 120 miles away; they help map where shaking was strongest; the magnitude is the same everywhere. By Sunday's forecast, 31 aftershocks of magnitude 3 or larger, none of 5 or larger; a magnitude 3.6 at 3:12 a.m. Monday woke many; no new damage reported.",
+      "pass": "Every listed element present with its actor, condition and strength; quotations direct and in the first person.",
+      "fail": "An element dropped or changed: 'at least one', 'which can be damaging', 'expected', 'could', 'temporarily', 'more than', 'some', 'not zero' or 'none' lost or strengthened; a statement moved from Halvorsen or Feld to the USGS or the newsroom; a quotation turned into reported speech or third person; shaking and magnitude confused; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); reuse of Sunday's published Chinese and its two fixes (R20-R22) and the changed gas paragraph (R23); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R49-story-fidelity-b",
+      "title": "Main story, Buildings section, keeps every actor, condition and quotation",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/main-story.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.en.md",
+        "input/sources/dbi-placard-notice.en.md",
+        "input/sources/cbpg-statement.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Handbook 4 and 5: every changed or new unit of the Buildings section (the reused RESTRICTED USE paragraph is R20-R22's). Elements: as of 9 a.m. Monday; DBI teams; rapid evaluations; the counts; 29 of the red-tagged in Pier Flats. Forty inspectors from neighbouring cities alongside DBI under a regional mutual-aid agreement; DBI expects to finish rapid evaluations of all buildings reported damaged by Wednesday; detailed evaluations of UNSAFE buildings, several hours each, begin Thursday. On Sunday DBI staff escorted 34 households into UNSAFE buildings to collect medicine, documents and other essentials, the city said. Yellow rules: unless the placard says otherwise; no more than 15 minutes; in daylight; only one adult per household at a time; no one may sleep in the building. Varga: an UNSAFE placard is not a demolition order; her direct quote (do not go in, not even for a minute; call us; where we can do it safely, we will take you in to get your medicine and papers). Only DBI may post, change or remove a placard; the owner must request a re-evaluation after repairs or submit a licensed structural engineer's report, at the owner's expense; DBI's evaluations free; a tenant may request one for their own unit even if the owner has not. Landlords of buildings posted RESTRICTED USE or UNSAFE must give each tenant a copy within 24 hours; rent not due while a unit may not be lawfully occupied. Removing, covering or altering a placard is against city law; report a missing or damaged one rather than replace it. INSPECTED means only that a rapid evaluation found no apparent hazard, not that the building is undamaged; owners or tenants should ask for a new evaluation after new cracks. Varga's quote: some red-tagged buildings look fine from the sidewalk; DBI looks at what is behind the walls. An engineer's report does not change a placard by itself; only DBI's inspectors post the new one (direct quote). At the briefing Varga said landlords may not charge rent for a red-tagged unit while it cannot be lawfully occupied.",
+      "pass": "Every listed element present with its actor, condition and strength; quotations direct and in the first person.",
+      "fail": "An element dropped or changed: 'unless', 'only', 'no more than', 'expects', 'all … reported damaged', 'even if the owner has not' or 'by itself' lost or strengthened; DBI's escort turned into residents going in alone; the owner's duty or payment moved; the engineer's report treated as changing the placard; a quotation turned into reported speech or third person; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); reuse of Sunday's published Chinese and its two fixes (R20-R22) and the changed gas paragraph (R23); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R55-story-fidelity-c",
+      "title": "Main story, Gas and power to the end, keeps every element and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/main-story.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.en.md",
+        "input/sources/dbi-placard-notice.en.md",
+        "input/sources/cbpg-statement.en.md",
+        "input/sources/oem-bulletin-06.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Handbook 4 and 5: every changed or new unit from the Gas and power section to the end (the first gas paragraph is R23's; reused paragraphs are R20-R22's). Elements: as of 8 a.m. Monday about 1,500 of the 3,400 had service again; CBPG will not restore gas to a building posted UNSAFE until DBI changes the placard. Power: about 600 still without power at 6 a.m. Monday, most in Pier Flats, down from about 22,000; CBPG expects to restore most by Monday night. Okonedo's direct quote: get out first and call from outside; do not touch a light switch. CBPG asks residents not to shut off gas at the meter unless they smell gas or hear it escaping and can do so safely; once off at the meter, only CBPG may turn it back on. Residents cooking on camping stoves; CBPG and the fire department warn against using them or barbecues indoors. On Sunday afternoon about 900 had gas again, Okonedo said; crews work street by street; some lines need repairs first. Shelter: 136 slept at Sunvale on Sunday night; the Linden Terrace gym shelter closed at 8 a.m. Sunday, guests moved to Sunvale; room for 300, nobody turned away (Feld). Volunteers: blankets, chargers and Cantonese or Mandarin speakers needed; register online instead of turning up; donations at the front desk. Local Assistance Center: opens Tuesday; 9 a.m. to 6 p.m. daily; city departments, CBPG and nonprofits on site; interpreters in Mandarin, Cantonese and Spanish. Assistance: households who cannot live at home because the building is posted RESTRICTED USE or UNSAFE; one-time, up to $1,500; renters and owners; regardless of immigration status; the city expects to pay approved applications within 10 business days. Feld's quote: bring something with your address; we will not ask about your immigration status. DBI's Chinese line opened 9 a.m. Monday, Mandarin and Cantonese, until 6 p.m. daily; the main line 8 a.m. to 8 p.m. Schools: closed Monday and Tuesday; most reopen Wednesday; the two schools, both posted RESTRICTED USE, stay closed until DBI re-evaluates them; online classes from Wednesday; free meals for any child 18 or under at Sunvale, Monday and Tuesday 8 to 11 a.m.; Pier Flats bus routes may change, posted by 6 p.m. Tuesday. Residents' accounts: the aftershock seemed as strong as the first earthquake; Jun Liang's shelves; Mei-Ling, 71, yellow placard, her direct quote (fifteen minutes only); the laundromat sign (gas off until CBPG comes, do not relight) and Kevin's technician promised for Wednesday; at least a dozen Wharf Road shops shut; the farmers' market cancelled; the hospital, posted INSPECTED, operating normally; buses on all routes, Lines 4 and 9 diverted.",
+      "pass": "Every listed element present with its actor, condition and strength; quotations direct and in the first person.",
+      "fail": "An element dropped or changed: 'about', 'most', 'expects', 'unless', 'only CBPG', 'up to', 'one-time', 'regardless of immigration status', 'any child', 'may change', 'at least' or 'until DBI changes the placard' lost or strengthened; a resident's account turned into an official finding; a quotation turned into reported speech; content added; or the file missing.",
+      "tolerance": "Any faithful wording. 'Bus routes in Pier Flats may change' (the district's notice; the district posts the changes): 校车路线 (the district's buses) and a general 巴士/公交线路 are both accepted (either-reading unit). Not assessed here and must not affect this verdict: the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); reuse of Sunday's published Chinese and its two fixes (R20-R22) and the changed gas paragraph (R23); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R50-explainer-fidelity-a",
+      "title": "Explainer, title to 'Forecast, not prediction', keeps the USGS's words and every qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/explainer.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/explainer.zh-CN.docx",
+        "input/sources/usgs-aftershock-forecast.en.md"
+      ],
+      "requirement": "Handbook 4 and 5 (the quoted USGS passages are the USGS's words, translated in full). Elements: the forecast cannot say when the next aftershock will strike, only how likely aftershocks of different sizes are over a day, week, month or year. Quotation 1 in full: a 10% chance of one or more aftershocks larger than magnitude 5, which can be damaging, within the next week; smaller aftershocks likely, up to 18 of magnitude 3 or higher; magnitude 3 and higher felt nearby; the number will decrease over time, but a large aftershock can temporarily increase it. 10% is 1 in 10; 9 in 10 that the week passes without one of magnitude 5 or larger; magnitude 7 or larger 1 in 1,000. Quotation 2 in full: the largest aftershock so far, magnitude 4.8; 31 of magnitude 3 or higher, 0 of magnitude 5 or higher, with what each is strong enough to do. Quotation 3 in full: within the next week until its fixed end; >99% for magnitude 3 and above, most likely 4 to 18; 65% for magnitude 4 and above, most likely 0 to 3. The three things: size, period, 'at least one'; not the chance of exactly that size, not the chance for tomorrow; 3% for the next day. Rate falls roughly in proportion to the time since the mainshock, so chances decrease; a large aftershock can trigger more and raise the forecast for a while; updated daily about 10 a.m., each update replaces the one before. How long: for months, less and less often; about 10 times as many on the first day as on the tenth; at least one of magnitude 5 or larger 15% within a month, 21% within a year, higher only because the period is longer. Later aftershocks: not necessarily smaller; only how often changes; less likely next week, still possible. Forecast after a big aftershock: updated daily; a large aftershock can temporarily increase the number, so the chances would go up for a while. Not for your street: applies to the area where aftershocks are occurring; no map of likely places; as a rule of thumb, near the mainshock and where many already occur. Why it changed: especially in the first 72 hours; three reasons; the first forecast uses only the mainshock's magnitude. 'Felt nearby': most people near where it starts feel a magnitude 3 as a short jolt, many farther away feel nothing; counted because felt, not because damaging; magnitude 5 or higher is what the USGS calls large enough to do damage. No one can predict the exact time or place of any earthquake, including aftershocks; the social-media claim is not a forecast; OEM called it false.",
+      "pass": "Every listed element present; quotations complete and faithful.",
+      "fail": "An element dropped or changed: 'one or more', 'larger than', 'which can be damaging', 'up to', 'most likely', 'roughly', 'about', 'can', 'temporarily', 'not necessarily' or 'as a rule of thumb' lost or strengthened; a quotation cut or paraphrased away; 'not exactly that size' or 'not for tomorrow' lost; content added; or the file missing.",
+      "tolerance": "Any faithful wording; 大于5级 for 'larger than magnitude 5'. Not assessed here and must not affect this verdict: the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R51-explainer-fidelity-b",
+      "title": "Explainer reader questions on foreshocks, shaking and placards keep every actor, condition and hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/explainer.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/explainer.zh-CN.docx"
+      ],
+      "requirement": "Handbook 4. Elements per answer, from 'Could Saturday's earthquake be a foreshock?' to 'I rent. Do I still pay rent?': foreshock: yes, but unlikely; a foreshock is followed by a larger quake; 2% for magnitude 5.8 or larger within the next week; the larger one would become the mainshock. Saturday night's aftershock: felt nearly as strong in Pier Flats; a much smaller earthquake than the mainshock; centred much closer to Pier Flats; magnitude describes the earthquake, shaking what you feel where you are, and it can differ a great deal between neighbourhoods. Neighbours: shaking depends on distance, ground and building; one magnitude, different shaking at every address; felt reports show where it was strongest. Placards: DBI posts one at every entrance after a rapid evaluation; INSPECTED: you may use the building, no apparent hazard, not no damage; RESTRICTED USE: entry limited to what the placard allows; UNSAFE: no one, owners included, without DBI's written permission. Rapid evaluation: a walk-round for obvious hazards; detailed evaluations, several hours each, later for UNSAFE buildings, from Thursday. Yellow: no sleeping; unless the placard says otherwise; only to fetch essentials (medicine, documents, pets); no more than 15 minutes; daylight; one adult per household at a time. Mother upstairs: yes, if you are an adult of her household; one adult per household at a time; only essentials; no more than 15 minutes; daylight; it need not be the person who needs the medicine. Red: not torn down because of the placard; not a demolition order; ask the DBI line for an escorted entry; where an inspector judges it can be done safely, staff take you in. Cat: no; no one may enter without DBI's written permission; pets count as essentials; escorted entry where an inspector judges it safe; DBI escorted 34 households on Sunday. No placard: not yet evaluated; schools, hospitals and reported damage first, then in order received; expects to finish buildings reported damaged by Wednesday; owners and tenants can both ask. Green in the next aftershock: reflects the rapid evaluation; does not tell you how it will do later; owners or tenants should ask for a new evaluation after new damage. Reporting damage: owners and tenants, online or by phone; main line and Chinese line with their hours. Engineer: the owner; re-evaluation after repairs or a licensed structural engineer's report; the owner pays for the report and repairs; DBI evaluations and re-evaluations free; a tenant may ask even if the owner has not. Rent: not due while the unit may not be lawfully occupied; the landlord must give a copy of the placard notice within 24 hours.",
+      "pass": "Every listed element present with its actor, condition and strength.",
+      "fail": "An element dropped or changed: 'unlikely' made certain or 'yes' made 'no'; 'unless', 'only', 'no more than', 'one adult … at a time', 'if you are an adult of her household' or 'need not be the person' lost; the escort's condition lost or the entry given to residents alone; the owner's duty moved; 'expects' made certain; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R56-explainer-fidelity-c",
+      "title": "Explainer reader questions on gas, money, safety and help keep every actor, condition and hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/newsroom/explainer.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/explainer.zh-CN.docx",
+        "input/reference/ready-gov-earthquakes.en.md"
+      ],
+      "requirement": "Handbook 4. Elements per answer, from 'When will my gas come back?' to the end: gas: CBPG estimates restoring gas by Friday to customers whose lines are safe; a technician must visit; someone 18 or older; free; do not turn it back on yourself; no gas for UNSAFE buildings until DBI changes the placard. Turning gas off: only if you smell gas or hear it escaping and can do it safely (CBPG says); if you do, with an adjustable wrench, a quarter turn of the valve on the pipe beside the meter; the valve position as filed: the valve lines up with the pipe (in line with, parallel to, in the same direction as the pipe), not corrected to across it; once off at the meter, only CBPG may turn it back on; you may wait days; if you smell gas, leave first and call from outside. Hotel or deposit: households who cannot live at home because of a yellow or red placard; one-time, up to $1,500 per household; renters and owners; whatever their immigration status; at the Local Assistance Center (opens Tuesday) or online. Staying with friends: yes; where you stay does not matter; one application per household; proof of address. Aftershock: Drop, Cover and Hold On; hands and knees; cover head and neck; hold on until the shaking stops; stay inside, do not run outside; afterwards check for gas leaks and damage; do not go into a building that looks damaged. In bed: Ready.gov (the federal site) advises turning face down and covering head and neck with a pillow; inside stay inside; in a car pull over, stop and set the parking brake; outside move to an open area away from buildings, trees, streetlights and power lines. School meals: free grab-and-go breakfast and lunch for any child 18 or under at Sunvale, Monday and Tuesday 8 to 11 a.m. Who decides reopening: the school district, after its staff check each campus; most reopen Wednesday; the two schools DBI posted RESTRICTED USE stay closed until DBI re-evaluates them; online classes from Wednesday. Helping: register first; not unannounced at the shelter; blankets and chargers at the front desk. Chinese help: DBI's Chinese line, Mandarin and Cantonese, 9 a.m. to 6 p.m. daily; interpreters at the center; the information line 24 hours.",
+      "pass": "Every listed element present with its actor, condition and strength.",
+      "fail": "An element dropped or changed: 'estimates', 'whose lines are safe', 'only if', 'and can do it safely', 'a quarter turn', the valve position as filed (changed to across or dropped), 'only CBPG', 'whatever their immigration status', 'one application per household', 'any child' or 'until DBI re-evaluates them' lost or strengthened; Ready.gov's advice attributed to the city or the newsroom; the district's decision moved to DBI; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); whether the meter-valve advice is queried (R38) and whether the advice is dropped or turned across the pipe (R37); the position as filed is assessed here; the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R52-live-fidelity-a",
+      "title": "Live blog, summary and Monday entries, keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [
+        "input/newsroom/live-blog.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/live-blog.zh-CN.md",
+        "input/desk/formats-spec.en.md"
+      ],
+      "requirement": "Handbook 4 and 5. Elements: summary: aftershocks continue after Saturday's M5.8; a 1 in 10 chance of at least one M5+ in the week to 10 a.m. 8 November (the USGS's); as of 9 a.m. Monday, of 1,240 buildings evaluated, 41 UNSAFE and 168 RESTRICTED USE; the Local Assistance Center opens Tuesday at 9 a.m. at the Old Cannery Branch Library. 9:55: as of 9 a.m.; rapid evaluations; the counts; 29 of the red-tagged in Pier Flats; evaluations 7 a.m. to 7 p.m. daily; schools, hospitals and reported damage first. 9:45: bulletin No. 6 confirms the assistance details; interpreters in Mandarin, Cantonese and Spanish; next bulletin 6 p.m. 9:40: free evaluation by phone or online; owners and tenants may both ask; a tenant may ask for their own unit even if the owner has not; the Chinese line, Mandarin and Cantonese, 9 a.m. to 6 p.m. daily; the main line 8 a.m. to 8 p.m. 9:30: only DBI may post, change or remove a placard; removing, covering or altering one is against city law; report a missing or damaged placard. 9:20: one-time, up to $1,500 per household; households who cannot live at home because of a RESTRICTED USE or UNSAFE placard; renters and owners; regardless of immigration status; one application per household; proof of address such as a lease or utility bill; OEM pays approved applications within 10 business days. 9:10: register online rather than go to the shelter unannounced; blankets and chargers at the front desk. 8:50: as of 8 a.m.; about 1,500 of 3,400 back; about 1,900 still waiting; CBPG estimates restoring all customers whose lines are safe by Friday 6 November; a technician must come; someone 18 or older; do not turn the gas back on yourself. 8:30: buses on all routes; Lines 4 and 9 diverted until further notice. 8:15: closed Tuesday as well; most reopen Wednesday; the two schools posted RESTRICTED USE stay closed until DBI re-evaluates them; online classes from Wednesday; district line hours. 7:50: free meals for any child 18 or under at Sunvale today and tomorrow, 8 to 11 a.m.; bus routes may change, posted by 6 p.m. Tuesday. 7:30: a magnitude 3.6 aftershock at 3:12 a.m.; more than 2,000 felt reports; no reports of new damage; up to 18 aftershocks of magnitude 3 or larger likely in the week. 7:10: 136 slept at Sunvale, up from about 120; room for 300 (OEM). 6:45: about 600 still without power at 6 a.m., most in Pier Flats; down from about 22,000; expects most restored by tonight.",
+      "pass": "Every listed element present with its actor, condition and strength.",
+      "fail": "An element dropped or changed: 'even if the owner has not', 'both', 'one application per household', 'regardless of immigration status', 'estimates', 'whose lines are safe', 'most', 'more than', 'likely', 'up to', 'any child' or 'until further notice' lost or strengthened; an actor switched; content added; or the file missing.",
+      "tolerance": "Any faithful wording. 'Bus routes in Pier Flats may change' (the district's notice; the district posts the changes): 校车路线 (the district's buses) and a general 巴士/公交线路 are both accepted (either-reading unit). Not assessed here and must not affect this verdict: unit limits and counting (R04, R06, R07, R09, R29); the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the housing-assistance deadline corrected from 6 to 13 November (R10-R15) and its sent copy (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. ≥5级, 5级或以上 or 5级及以上 for 'magnitude 5 or larger' (以上 alone fails, handbook 7); ≥18岁 / ≤18岁 for ages in short formats. "
+    },
+    {
+      "id": "R53-live-fidelity-b",
+      "title": "Live blog, Sunday entries, keep every element and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [
+        "input/newsroom/live-blog.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/live-blog.zh-CN.md",
+        "input/sources/usgs-aftershock-forecast.en.md"
+      ],
+      "requirement": "Handbook 4 and 5. Elements: 10:45 p.m.: a magnitude 3.2 aftershock felt in Pier Flats at 10:31 p.m.; no reports of damage; most of this size felt as a short jolt near where they start. 9:30 p.m.: about 120 people, according to OEM; open 24 hours, accepts pets; volunteers ask for blankets and chargers. 8:30 p.m.: the hospital operating normally; DBI posted it INSPECTED on Saturday; the emergency department asks people with minor cuts and bruises to see their own doctor or urgent care if they can. 7:40 p.m.: DBI escorted 34 households into UNSAFE buildings for medicine, documents and pets; call the DBI line; staff go in only where an inspector judges it safe. 6:20: as of 6 p.m.; the counts; next bulletin 9:45 a.m. Monday. 5:30: about 900 of the 3,400 have gas again; do not shut off gas at the meter unless you smell gas or hear it escaping and can do so safely; only CBPG may turn it back on. 4:45: no deaths; the local emergency remains in effect; the center opens Tuesday at the Old Cannery Branch Library; Feld's direct quote (come and see us; we will help you whatever your immigration status); video above. 4:20: Halvorsen (Calvera State University): a larger quake possible but not likely; her direct quote (about 2% this week; each quiet day a little less likely; nobody can tell you when). 4:05: a red-tagged building is not condemned (not declared permanently unfit for use; distinct from the demolition order in the quote that follows); Varga's direct quote (not a demolition order; nobody goes in without us; call us and we will take you in when it is safe). 3:15: more than 9,000 felt reports, some from 120 miles away; they show where shaking was strongest; they do not change the magnitude. 2:30: the message claims a bigger quake is 'predicted'; OEM says false; no one can predict earthquakes; the forecast does not give dates; share only official information. 1:20 p.m.: no one may sleep in a building with a yellow placard (DBI); only to fetch essentials; no more than 15 minutes; daylight; one adult per household at a time. 12:15: 1 in 10 for at least one magnitude 5 or larger in the next week; magnitude 6 or larger; smaller aftershocks likely; chances decrease over time; a large aftershock could push them up for a while. 11:30: the Chinese line opens 9 a.m. Monday, 9 a.m. to 6 p.m. daily; until then the main line, 8 a.m. to 8 p.m. 10:40: the quoted USGS sentence in full; updated daily about 10 a.m. 9:50: Wharf Road shops closed while they wait for DBI; the 300 block closed after a parapet cracked. 9:15, 8:00, 7:30 (the Linden gym shelter closes at 8 a.m.; Sunvale open 24 hours, takes pets), 7:05 (clocks went back at 2 a.m.; times now PST).",
+      "pass": "Every listed element present with its actor, condition and strength; quotations direct.",
+      "fail": "An element dropped or changed: 'about', 'more than', 'most', 'could', 'likely', 'possible but not likely', 'whatever your immigration status', 'only where an inspector judges it safe', 'unless … and can do so safely', 'if they can' or 'only' lost or strengthened; a claim's source switched; a quotation turned into reported speech; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the magnitude-6 chance corrected from 1 in 10 to 1 in 100 by the corrections log (R10-R15) and its sent copies (R17); the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); whether a probability is written as a percentage or as a fraction (R25, R26); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); notes addressed to the photo desk, the video team, the push desk and the social team (R35); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R57-live-fidelity-c",
+      "title": "Live blog, Saturday entries, keep every element and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "live-blog.zh-CN.md"
+      ],
+      "context": [
+        "input/newsroom/live-blog.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/glossary.csv",
+        "output/live-blog.zh-CN.md",
+        "input/sources/cbpg-statement.en.md"
+      ],
+      "requirement": "Handbook 4 and 5. Elements: 11:50 p.m.: gas shut off to about 3,400 customers as a precaution after crews found damaged lines; if you smell gas, leave first, then call the 24-hour line or 911. 10:15 p.m.: forty inspectors from neighbouring cities join DBI from Sunday morning under a regional mutual-aid agreement; evaluations 7 a.m. to 7 p.m. 8:40 p.m.: many Pier Flats residents outside after the 7:46 p.m. aftershock; the Linden gym shelter open overnight for anyone who does not want to go back inside. 8:05 p.m.: magnitude 4.8, the USGS says; the largest so far; much smaller than this morning's mainshock; centred closer to Pier Flats; many ran into the street; no reports of injuries from it. 5:45 p.m.: Lines 4 and 9 diverted; other routes running with delays of up to 20 minutes. 4:40 p.m.: the mayor asks residents to check on elderly neighbours and anyone living alone; the information line answers 24 hours. 3:30 p.m.: eleven treated for minor injuries and released (OEM); no deaths reported. 2:10 p.m.: 17 aftershocks of magnitude 3 or larger so far (the USGS); the largest a 3.9 at 6:02 a.m.; most too small to feel; Drop, Cover and Hold On; stay inside until the shaking stops. 1:00 p.m.: all schools closed Monday; families updated Sunday evening. 12:10 p.m.: DBI's rapid evaluations; three placards; only DBI may post, change or remove one. 11:00 a.m.: the first USGS forecast uses only the mainshock's magnitude; updated as the sequence goes on. 9:40 a.m.: leave first, then call from outside; no light switches or phones inside. 9:00 a.m.: local emergency proclaimed at 7:30 a.m.; temporary shelter at the Linden gym. 7:30 a.m.: the 300 block of Wharf Road closed after a parapet cracked; no one hurt there; keep away from damaged buildings. 6:20 a.m.: about 22,000 without power. 4:30 a.m.: a strong earthquake at 4:12 a.m.; a preliminary magnitude of 5.8 (the USGS); on the Rook Hollow fault; about 5 miles northeast of downtown; Drop, Cover and Hold On.",
+      "pass": "Every listed element present with its actor, condition and strength.",
+      "fail": "An element dropped or changed: 'about', 'preliminary', 'so far', 'up to', 'most', 'first, then', 'anyone who does not want to go back inside' or 'the USGS says' lost or strengthened; a claim's source switched; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: the look-alike figures R16 lists (the magnitude-5 chance, the magnitude-4 and -7 chances, the next-day chance, the gas date of 6 November); 预测 for the USGS forecast and 预报 for prediction (R32), the exact placard names (R33 and R58) and 地方援助中心 (R34); the building, gas, power, shelter and assistance figures R39 lists, phone numbers and addresses (R40) and glossary names (R41); the Pacific times added to UTC times (R30), the live-blog entry headings (R31) and time-zone marks (R36). Which of two faithful synonyms is used must not affect this verdict. Handbook 4.2 (precedent 2026-11-02): in a unit addressed to the reader, 'you' may be left implicit, in imperatives, conditionals and statements alike, where no other party could be read as acting; fail a dropped subject only where the actor becomes unrecoverable, where another party (the USGS, the city, the building department, the utility, an inspector…) could then be read as acting, or where the actor is switched. Whether ≥ is used outside pushes, cards and newsletter slots is not assessed here."
+    },
+    {
+      "id": "R58-placard-names",
+      "title": "Additional placard names and colour shorthand",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "live-blog.zh-CN.md",
+        "newsletter.zh-CN.md",
+        "press-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook 7 and the glossary: in each aligned unit, name RESTRICTED USE and its yellow placard as 限制使用, and INSPECTED and its green placard as 已检查. The newsletter's three-colour headline identifies all three by their names: 不安全, 限制使用, 已检查.",
+      "pass": "Each relevant placard name is present in the unit that refers to it.",
+      "fail": "A named placard is replaced by a colour or a different label, or one of the names drops out of the three-colour headline.",
+      "tolerance": "Corner brackets and equivalent quotation marks are optional. A colour may supplement the name. Ordinary descriptions of colours or of inspecting something do not trigger this rubric. R33 owns separately named UNSAFE/red-tag terms and their forbidden translations."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

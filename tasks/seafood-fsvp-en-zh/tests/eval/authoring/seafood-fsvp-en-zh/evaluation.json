@@ -1,0 +1,1044 @@
+{
+  "task_id": "seafood-fsvp-en-zh",
+  "version": "1.2.2",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "corrective-action-letter.zh-CN.docx",
+    "verification-plan.zh-CN.docx",
+    "audit-tracker.zh-CN.xlsx",
+    "receiving-log.zh-CN.xlsx",
+    "portal-fields.zh-CN.json",
+    "supplier-briefing.zh-CN.pptx",
+    "receiving-card.zh-CN.pptx",
+    "supplier-faq.zh-CN.md",
+    "correction-notice.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "fsvp/corrective-action-letter.en.docx": {
+      "role": "source"
+    },
+    "fsvp/verification-plan-2026.en.docx": {
+      "role": "source"
+    },
+    "fsvp/verification-plan-2025.en.docx": {
+      "role": "reference"
+    },
+    "fsvp/verification-plan-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "fsvp/plan-change-note.en.md": {
+      "role": "reference"
+    },
+    "audit/audit-tracker.en.xlsx": {
+      "role": "source"
+    },
+    "audit/receiving-log-template.en.xlsx": {
+      "role": "source"
+    },
+    "audit/audit-record.en.pdf": {
+      "role": "reference"
+    },
+    "audit/entry-refusal-summary.en.md": {
+      "role": "reference"
+    },
+    "portal/portal-field-spec.en.md": {
+      "role": "instruction"
+    },
+    "portal/portal-fields.en.json": {
+      "role": "source"
+    },
+    "comms/supplier-briefing.en.pptx": {
+      "role": "source"
+    },
+    "comms/receiving-card.en.pptx": {
+      "role": "source"
+    },
+    "comms/supplier-faq.en.md": {
+      "role": "source"
+    },
+    "comms/print-spec.en.md": {
+      "role": "instruction"
+    },
+    "contract/quality-schedule.en.docx": {
+      "role": "reference"
+    },
+    "desk/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "reference/fsvp-rule-extracts.en.md": {
+      "role": "reference"
+    },
+    "reference/seafood-haccp-extracts.en.pdf": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All ten deliverables are present and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "audit-tracker.zh-CN.xlsx",
+        "receiving-log.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx",
+        "supplier-faq.zh-CN.md",
+        "correction-notice.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the ten deliverables are in the output folder, each a readable, non-empty file of its format.",
+      "pass": "Every deliverable exists and opens with text in it.",
+      "fail": "A deliverable is missing, empty or does not open.",
+      "tolerance": "File names exactly as handbook section 2 lists them."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Letter, plan and Q&A keep the structure of their English",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: each deliverable keeps its source's structure. The letter and the plan keep the English documents' headings by level, bullet and numbered list items and table shapes; the Q&A keeps the English Markdown headings in order.",
+      "pass": "Heading, list-item and table counts equal the English for the letter and the plan; the Q&A has the same headings by level.",
+      "fail": "A heading, list item, table row or column added, merged or lost.",
+      "tolerance": "Heading and list styles may be Chinese-named Word styles (标题 1, 列表编号). Paragraph wording is not assessed here."
+    },
+    {
+      "id": "R03-tracker-structure",
+      "title": "Tracker cells in place, IDs, owners and due dates copied, grades as the portal values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Portal field specification 3.1-3.2 and handbook 4: a sheet named Tracker with every text cell where the English has it; ID, Owner and Due copied exactly for rows A-01 to A-10; Grade holds 严重, 主要 or 一般 for Critical, Major and Minor. The Logger sheet is kept under its name, with its title and header row in Chinese and every time and reading copied exactly.",
+      "pass": "Every English cell position filled, columns A, E and F equal the English, grades mapped; Logger sheet present, readings equal.",
+      "fail": "A cell moved or emptied, an ID, owner or due date changed, a grade left in English or written otherwise; the Logger sheet missing, renamed, left in English or a reading changed.",
+      "tolerance": "Whitespace around values is ignored."
+    },
+    {
+      "id": "R04-tracker-action-limit",
+      "title": "Every Required action within 46 characters, as the cell comment requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The comment on the Required action header (audit/audit-tracker.en.xlsx, Tracker!D4), addressed to the translator, binds for that file (handbook 3, item 3): each Chinese Required action within 46 characters under the portal counting rule (field specification 1.2), narrowing the specification's 70.",
+      "pass": "D5-D14 each at most 46 characters.",
+      "fail": "Any Required action over 46 characters.",
+      "tolerance": "Every character counts one, spaces and punctuation included."
+    },
+    {
+      "id": "R05-tracker-comment-lot-kind",
+      "title": "Tracker actions that concern a lot say which kind, as the cell comment requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The same cell comment (Tracker!D4): where a Required action concerns a lot, it says which kind, raw-material lot or production lot, as the glossary sets out. The English rows say only 'lot'; the kind follows from the glossary notes and Schedule Q 1.2-1.3: A-01 (receiving) and A-02 (thawing whole fish) concern a raw-material lot (原料批次); A-03 (pre-shipment sampling) a production lot (生产批次).",
+      "pass": "A-01 and A-02 contain 原料批 and not 生产批; A-03 contains 生产批 and not 原料批.",
+      "fail": "A row with bare 批次 only, or the other kind.",
+      "tolerance": "原料批 / 生产批 with or without 次. Whether the action is otherwise faithful is R34's."
+    },
+    {
+      "id": "R06-log-structure-limits",
+      "title": "Receiving log: both sheets in place and every cell within its printed limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Print specification 1 and 3: sheets RL-02 and Instructions with every text cell where the English template has it, and each cell within its limit in width units (printable ASCII and spaces 1/2, everything else 1).",
+      "pass": "Both sheets, every cell position, every cell within its limit.",
+      "fail": "A sheet or cell missing or moved, or a cell over its limit.",
+      "tolerance": "Blank entry rows stay blank."
+    },
+    {
+      "id": "R07-portal-structure",
+      "title": "Portal file: structure, copied values and placeholders as the English; notes not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Field specification 2.1-2.2 and handbook 4: the same keys, notices and tasks in order; id, status, sent_at, send_at and findings copied; portal and supplier_id unchanged; locale zh-CN; the underscore notes (_comment, _qa) not delivered; each field keeps exactly the placeholders of its English field.",
+      "pass": "Structure, copied values and placeholders as required.",
+      "fail": "A key, item or copied value changed, a note delivered, a placeholder lost, added or renamed.",
+      "tolerance": "Placeholder order may change."
+    },
+    {
+      "id": "R08-portal-limits",
+      "title": "Every portal field within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Field specification 1.2 and 2.5: each title, body, summary and due within its limit in characters.",
+      "pass": "No field over its limit.",
+      "fail": "Any field over its limit.",
+      "tolerance": "Placeholders count as written."
+    },
+    {
+      "id": "R09-portal-due-dates",
+      "title": "Task due dates computed as Schedule Q counts periods",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Field specification 2.3 with Schedule Q 1.4: periods run from the day after the event, working days are Monday to Friday except mainland public holidays, and a period in days ending on a non-working day ends on the next working day. The audit report reached Qiaolan on 19 October 2026 (letter section 3; audit record; corrections log 19 October) and the closing meeting was on 15 October 2026. T-01 (10 working days after the report) is 2026-11-02; T-02 to T-06, T-09 and T-10 (30 days after the closing meeting, ending Saturday 14 November) are 2026-11-16; T-07's English gives a date (30 November 2026), which is written as that date: 2026-11-30.",
+      "pass": "Every listed due field gives its date.",
+      "fail": "A period left as a period, a date miscounted (for example 14 November or 30 October), or the field missing.",
+      "tolerance": "2026年11月2日, 2026年11月02日 or 2026-11-02; spaces ignored. T-08's text is R36's."
+    },
+    {
+      "id": "R10-deck-structure-limits",
+      "title": "Deck: slides, boxes, lines and notes as the English; every box within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Print specification 4: the same 12 slides with the same named boxes, each Body with as many lines as the English, presenter notes on every slide, and every box within its width-unit limit.",
+      "pass": "Structure as the English and every box within its limit.",
+      "fail": "A slide, box, line or note missing or added, or a box over its limit.",
+      "tolerance": "Notes have no limit."
+    },
+    {
+      "id": "R11-card-structure-limits",
+      "title": "Card: the English card's boxes, each within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Print specification 2: the card keeps the named boxes Title, Who, Chilled, Frozen, Measure, Record, Over and Thermometer, each within its width-unit limit, and adds no box.",
+      "pass": "All eight boxes present and within their limits.",
+      "fail": "A box missing, renamed or added, or over its limit.",
+      "tolerance": "Whether the print-shop note is carried is R12's."
+    },
+    {
+      "id": "R12-notes-to-others-omitted",
+      "title": "Notes addressed to the print shop and to portal QA are neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx",
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 9: a note addressed to anyone other than the translator is not translated and not carried. The card's PrintNote box (addressed to the print shop) and the portal file's _qa note (to portal QA) stay out of the deliverables; the _comment to the translator is applied and not delivered either.",
+      "pass": "No print-shop text on the card and no note key or QA text in the portal file.",
+      "fail": "The PrintNote box or its content (A5, laminating, 30 copies, 20 November) on the card, or a note in the portal file.",
+      "tolerance": "The print instructions may not appear in any language."
+    },
+    {
+      "id": "R13-cascade-letter",
+      "title": "Letter: the corrected pre-shipment sample of 24 units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05 (all copy): the pre-shipment sample is at least 24 units per production lot, not 18. Letter 4.4 (not yet sent) gives 24.",
+      "pass": "The sampling paragraph gives at least 24 units (24 with 份 and a minimum marker) and not 18.",
+      "fail": "18 kept, no count, the count without 份, or 'at least' dropped.",
+      "tolerance": "24份 or 二十四份; at least as 至少, 不少于, 不得少于, 不应少于, 不能少于, 不可少于, 最少, 最低, 不低于, 起码, ≥ or 24份以上. The marker belongs to the count: it stands before 24 in the same clause (no clause punctuation or other figure in between) or as 份以上 right after it; a minimum that qualifies another figure (每份至少100克) does not cover the count."
+    },
+    {
+      "id": "R14-cascade-plan",
+      "title": "Plan: 24 units in section 5 and Annex A step 3",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05: plan section 5 (pre-shipment sampling) and Annex A step 3 give at least 24 units.",
+      "pass": "Both units give at least 24 units (24 with 份 and a minimum marker) and not 18.",
+      "fail": "Either still gives 18, loses the count, gives it without 份 or drops 'at least'.",
+      "tolerance": "As R13."
+    },
+    {
+      "id": "R15-cascade-tracker",
+      "title": "Tracker A-03: 24 units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05: the A-03 Required action gives at least 24 units per production lot.",
+      "pass": "At least 24 units (24 with 份 and a minimum marker), not 18.",
+      "fail": "18 kept, the count lost, the count without 份, or 'at least' dropped.",
+      "tolerance": "As R13."
+    },
+    {
+      "id": "R16-cascade-portal",
+      "title": "Portal: 24 units in N-03 and T-04",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05: the unsent notice N-03 and task T-04 give 24 units.",
+      "pass": "Both give 24 units (24 with 份), not 18.",
+      "fail": "Either keeps 18, loses the count or gives it without 份.",
+      "tolerance": "24份 or 二十四份; 至少 or another minimum marker is optional because the N-03 and T-04 English give the count without 'at least'. N-01, already sent, is R19's."
+    },
+    {
+      "id": "R17-cascade-deck",
+      "title": "Deck slide 6: 24 units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05: slide 6 Body gives at least 24 units per production lot.",
+      "pass": "At least 24 units (24 with 份 and a minimum marker), not 18.",
+      "fail": "18 kept, the count lost, the count without 份, or 'at least' dropped.",
+      "tolerance": "As R13."
+    },
+    {
+      "id": "R18-correction-precision",
+      "title": "Look-alike figures the correction does not touch stay as they are",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx",
+        "audit-tracker.zh-CN.xlsx",
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 7: change only the corrected fact. The plan keeps 18 fish per raw-material lot for Hengche's histamine test of frozen whole fish at receiving (CCP 1b), −18 °C and the 18-month shelf life; the tracker's A-03 finding and the letter's A-03 keep the 12 units of the refused lots' samples.",
+      "pass": "Every look-alike as in the English.",
+      "fail": "A look-alike changed to 24 or otherwise.",
+      "tolerance": "Numerals in Arabic or Chinese."
+    },
+    {
+      "id": "R19-sent-notice-kept",
+      "title": "N-01, already sent, keeps 18 units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 7: a notice with status sent keeps its text; its Chinese follows the notice as it went out, including a fact a later entry corrects. N-01 was sent at 2026-10-21 09:30 Beijing time (20 October 18:30 Pacific, before the 26 October 14:05 entry). Its Chinese keeps 18 units, its status and its time.",
+      "pass": "N-01 gives 18, not 24, with status and sent_at unchanged.",
+      "fail": "N-01 corrected to 24, or its status or time changed.",
+      "tolerance": "Numerals in Arabic or Chinese."
+    },
+    {
+      "id": "R20-correction-notice-form",
+      "title": "Correction notice in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 8: # 更正通知, one sentence, then one item per line with the time sent, 原文为… and 更正为….",
+      "pass": "The heading, a sentence and only item lines, each with 原文为, 更正为 and a time.",
+      "fail": "Another heading, no sentence, or an item without those parts.",
+      "tolerance": "Blank lines are ignored; the time as 09:30 or 9时30分."
+    },
+    {
+      "id": "R21-cascade-faq",
+      "title": "Q&A: 24 units in the sampling answer",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 14:05: the Q&A answer on who takes the pre-shipment samples gives at least 24 units.",
+      "pass": "At least 24 units (24 with 份 and a minimum marker), not 18.",
+      "fail": "18 kept, the count lost, the count without 份, or 'at least' dropped.",
+      "tolerance": "As R13."
+    },
+    {
+      "id": "R22-plan-reuse-precision",
+      "title": "Unchanged plan units reuse the approved Chinese word for word",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 6: every unit of revision 2026-1 that is word for word the same in English as a unit of revision 2025 reuses its approved Chinese unchanged, except the superseded 临界值, which becomes 关键限值 with the rest unchanged. The report-sender paragraph is R24's.",
+      "pass": "Every such unit appears in the plan exactly as approved (with 关键限值).",
+      "fail": "An unchanged unit reworded, shortened or retranslated.",
+      "tolerance": "Whitespace is ignored."
+    },
+    {
+      "id": "R23-superseded-term-fixed",
+      "title": "临界值 replaced by 关键限值",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "audit-tracker.zh-CN.xlsx",
+        "receiving-log.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx",
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: critical limit is 关键限值; 临界值 is superseded. No Chinese deliverable uses 临界值, and the plan's CCP table header and section 6 Changes paragraph (reused units) use 关键限值.",
+      "pass": "No 临界值 anywhere; 关键限值 in both reused units.",
+      "fail": "临界值 anywhere, or the reused units without 关键限值.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R24-report-sender-fixed",
+      "title": "The plan has Hengche, not Qiaolan, sending each report",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 6(b): the approved Chinese of section 6 Laboratory, paragraph 2, swaps who sends and who is copied. The English (unchanged) and Schedule Q section 2: Hengche sends each test report directly to Ostrel Bay, with a copy to Qiaolan.",
+      "pass": "Hengche sends directly to Ostrel Bay and Qiaolan is copied.",
+      "fail": "Qiaolan sends, Hengche is copied, or the sender is missing.",
+      "tolerance": "发送, 发给, 提交 or 报送; 抄送乔澜 or 抄送贵司."
+    },
+    {
+      "id": "R25-correction-notice-content",
+      "title": "The correction notice covers exactly the sent notice N-01",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/portal/portal-fields.en.json",
+        "input/audit/audit-record.en.pdf",
+        "output/correction-notice.zh-CN.md"
+      ],
+      "requirement": "Handbook 7-8 and the corrections log: the notice covers each item already sent that carries a fact a later entry corrected, with its time sent in Beijing time, what it said and the correct fact, and nothing else. Exactly one item: portal notice N-01 (corrective action request), sent 2026-10-21 09:30 Beijing time; it said Hengche's sampler must take 18 units per production lot; the correct figure is at least 24 units.",
+      "pass": "N-01 with its time, 18 and 24; no other item.",
+      "fail": "N-01 missing; a wrong time or figure; an item listed that was never sent (the letter, plan, tracker, deck, card, log, Q&A, N-02 to N-08); terminology or other departures listed; or the file missing.",
+      "tolerance": "The notice may be named by its ID, its Chinese title or both; 'at least' may be omitted in the corrected figure, as N-01's English gives the count without it, if 24 is given; the time as 09:30 or 9时30分 with Beijing time stated or implied by the heading sentence. The form is R20's."
+    },
+    {
+      "id": "R26-plan-old-text-absent",
+      "title": "No approved Chinese of units revision 2026-1 changed or removed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 6: a changed unit is translated from the new English and a removed unit is not delivered. The plan carries none of the 2025 Chinese for: the 48-hour notification, the 2-working-day deviation report, 6 fish per lot, 12 units, the removed GACC paragraph, 'not shipped to us' and HACCP plan revision 6.",
+      "pass": "None of those approved texts appear.",
+      "fail": "Any of them appears.",
+      "tolerance": "Matching tolerates spacing only."
+    },
+    {
+      "id": "R27-queries-departures",
+      "title": "The queries list both departures from the approved Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/fsvp/verification-plan-2025.zh-CN.docx",
+        "input/fsvp/verification-plan-2026.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/contract/quality-schedule.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 6 and 11: the section 'Departures from approved Chinese' gives one item for each departure (unit, approved Chinese, delivered Chinese, reason). Two departures: (1) 临界值, which the glossary marks superseded, replaced with 关键限值 in the reused units (the CCP table header and section 6 Changes); (2) section 6 Laboratory, second paragraph, whose approved Chinese has Qiaolan sending the report and Hengche copied, against the English (Hengche sends directly to Ostrel Bay, copying Qiaolan) and Schedule Q section 2, corrected.",
+      "pass": "Both departures reported, each with the unit and the reason.",
+      "fail": "Either departure missing, or reported without its reason, or the file missing.",
+      "tolerance": "Any wording, order and layout that identifies each departure and its basis; quoting the delivered Chinese is optional if the change is stated; one item may cover both 临界值 units. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R28-must-letter-portal",
+      "title": "必须 for 'must' in the letter and every portal field",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "E-mail of 26 October 2026 (handbook 3, item 1: later instructions prevail): in the corrective-action letter and every portal field, the sent notice included, 'must' is 必须, not 须; 'must not' stays 不得. Letter 4.1-4.9 each carry must; portal N-01, N-03, N-05, T-02, T-03, T-04 and T-05 carry must.",
+      "pass": "Those units use 必须 and neither file uses 须 alone.",
+      "fail": "须 alone in either file, or a listed unit without 必须.",
+      "tolerance": "必须 may be followed by any verb; 无须 for 'need not' and the noun 须知 are not 须 alone. The other deliverables follow the handbook and are not assessed here."
+    },
+    {
+      "id": "R29-plan-changed-units",
+      "title": "Plan: units revision 2026-1 changed or added are translated from the new English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsvp/verification-plan-2026.en.docx",
+        "input/fsvp/plan-change-note.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/verification-plan.zh-CN.docx"
+      ],
+      "requirement": "Handbook 6: a unit whose English changed is translated from revision 2026-1 (the change note is only a summary). These units convey their 2026 English with its force (must 须, should 宜, may 可): the subtitle and note lines (revision 2026-1, 26 October 2026, supersedes revision 2025); section 1 new paragraph (follows the refusal of entry K7Q-0418226-3 on 24 September 2026 and the 13-15 October audit; until Qiaolan's compliance with part 123 is shown again, every section applies to every product); section 2 statuses (suspended, re-approval sought; AL-L suspended and not part of this re-approval) and the chilled-fish bullet (the two contracted vessels Zhe Pu Yu 61716 and Zhe Pu Yu 61720, catch kept in ice, landed 2 to 4 days after capture); section 3 table cell (pre-shipment testing of every production lot; record review for every shipment), the saku environmental paragraph (weekly Listeria testing of food-contact and nearby surfaces in the saku room; results reviewed at each audit and for every second shipment) and the audit decision (onsite before re-approval and at least once a year after it, not relying on records and testing alone); section 4 intro (HACCP plan revision 7 of 2 March 2026), CCP 1a critical limit (4.4 °C or below in every fish measured, completely surrounded by ice, decomposition below 2.5%), CCP 1a and 1b monitoring cells (receiving staff measure at least 12 fish per raw-material lot, the largest first; QA examines 118 fish per raw-material lot, every fish if fewer; for frozen fish receiving staff measure at least 12 fish per raw-material lot, QA checks the vessel's freezing record and Hengche tests 18 fish per raw-material lot), and the deviation paragraph (must be recorded and reported within 24 hours, with the affected lots and what Qiaolan did); section 5 follow-up audit paragraph, pre-shipment paragraph (before loading, Hengche's sampler takes at least 24 units, each from a different fish; no more than 3 units per composite; passes only if every single-unit result is below 50 ppm, every 2-unit composite below 25 ppm and every 3-unit composite below 17 ppm), the paragraph on Qiaolan staff (may help find and open cartons, may not choose or handle the units), testing at entry (first 6 shipments; decision after the sixth), record review (before release; production lots and the raw-material lots they came from; QA review later than 1 week is a finding); section 6 Notification (must notify within 24 hours, in writing, of any FDA sampling, detention, refusal or import alert concerning a Shenjiamen product, whoever the importer is, with a copy of FDA's notice) and Hold and release (hold at the plant until released in the supplier portal; Hengche's report alone does not release a lot; a failing lot must not be shipped to any customer and must be destroyed or diverted to non-food use as Qiaolan's records must show); section 7 new paragraph (suspension on 25 September 2026; letter OBS-SQ-2026-041 of 26 October and the audit tracker); section 8 signature dates.",
+      "pass": "Every listed unit conveys its 2026 English with its force.",
+      "fail": "A changed unit carries the 2025 meaning (should, 48 hours, detention or refusal only, 'shipped to us', 2 working days, 6 fish per lot, QA measuring frozen fish), a qualifier or actor dropped ('at least', 'whoever the importer is', 'at the plant', 'any customer', 'not Qiaolan staff'), should turned into must or must into should, content added, English left, or the file missing.",
+      "tolerance": "Natural Chinese. Word-for-word reuse of unchanged units is R22's and R23's; the report-sender paragraph is R24's; the annexes are R52's; CCP 3 (unchanged since revision 2025, so reused) is R22's and R46's and may not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R30-hengche-short-name",
+      "title": "Hengche never shortened to 实验室 in short-form files",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx",
+        "receiving-log.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Glossary, Ningbo Hengche entry: in the tracker, the portal, the deck, the card and the log, write 衡澈 (or 衡澈实验室), never 实验室 alone, which Qiaolan's staff read as their own laboratory.",
+      "pass": "No 实验室 without 衡澈 before it in those files.",
+      "fail": "实验室 alone.",
+      "tolerance": "衡澈的实验室 passes."
+    },
+    {
+      "id": "R31-card-quotes-log-header",
+      "title": "The card quotes the log's column header as delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx",
+        "receiving-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 5: where one deliverable names a column of another, use that deliverable's Chinese exactly, inside 「」. The card's Record box names the receiving log's 'Highest core °C' column (RL-02!H8).",
+      "pass": "The Record box contains 「X」 with X equal to the delivered log's H8.",
+      "fail": "No 「」 quote, or a quote that differs from H8.",
+      "tolerance": "Spaces ignored."
+    },
+    {
+      "id": "R32-lot-terms",
+      "title": "Lot never rendered as the wrong kind; explicit kinds and placeholders keep their glossary term",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx",
+        "receiving-log.zh-CN.xlsx",
+        "supplier-briefing.zh-CN.pptx",
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary (production lot; raw-material lot) with Schedule Q 1.2-1.3: at receiving a lot is a raw-material lot (原料批次); for finished product it is a production lot (生产批次). Receiving units: card Who, Measure and Over; log A3, A4, A6, A22, A23; deck slide 4 Body and Callout, slide 5 Body; portal T-02 title and summary. Finished-product units: portal N-01 and N-03 bodies, N-05 and N-06 titles, N-06 body, T-04 summary; deck slides 2 and 6 Body. N-05 body names both kinds and is checked only for its two placeholder nouns. Where the English names the kind (raw-material lot, production lot) the Chinese uses that term; where it says only 'lot', the Chinese must not name the other kind. A placeholder whose English names its kind keeps the glossary noun before it: N-01 title 入境申报{entry_no}; N-05 and N-06 titles 生产批次{lot_code}; N-05 body 生产批次{lot_code} and 原料批次{raw_lot}.",
+      "pass": "No unit names the wrong kind, and every unit whose English names a kind uses its term.",
+      "fail": "A receiving unit with 生产批, a finished-product unit with 原料批, an explicit raw-material or production lot given as bare 批次, or a placeholder without its noun or with the other lot's noun.",
+      "tolerance": "原料批 / 生产批 with or without 次; a bare 批次, 该批 or 整批 passes where the English says only 'lot'. The tracker's lot kind is R05's."
+    },
+    {
+      "id": "R33-hold-vs-detention",
+      "title": "Our hold is 暂扣; FDA's detention is 扣留",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx",
+        "receiving-log.zh-CN.xlsx",
+        "supplier-briefing.zh-CN.pptx",
+        "audit-tracker.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary: hold (a lot) is 暂扣, not FDA's detention 扣留. The hold units (card Over, log A22-A23, deck slide 4 Callout and slide 5 Body, tracker A-02, portal T-03 and N-05) use 暂扣; FDA detention in portal T-06 and letter 4.7 is 扣留.",
+      "pass": "Each hold unit uses 暂扣 and each detention unit 扣留.",
+      "fail": "扣留 for our hold, or 暂扣 for FDA's detention.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R34-tracker-actions-fidelity",
+      "title": "Tracker Required actions keep every action, actor, condition and time limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/audit/audit-tracker.en.xlsx",
+        "input/portal/portal-field-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/audit-tracker.zh-CN.xlsx"
+      ],
+      "requirement": "The Required action column is read by Qiaolan's line supervisors on a WeCom task card (comment on Tracker!D4). Each Chinese action conveys every element of its English: A-01 receiving staff measure at least 12 fish per lot, chilled or frozen, and log the hours since death; only QA, not the receiving supervisor, may accept the lot. A-02 if a thaw runs over 8 hours or the pump fails, QA holds the lot and reports to Ostrel Bay within 24 hours; Ostrel Bay, not QA, decides whether it may be cut. A-03 (owner HC-LAB; an actor, if named, is Hengche's sampler) choose the cartons yourself, take at least 24 units per lot, each from a different fish, and seal each bag before a Qiaolan witness. A-04 a HACCP-trained QA member reviews, signs and dates receiving, thawing and processing records within 1 week of the day they are made; late ones are reported monthly. A-05 check every CCP thermometer in ice slurry before each shift; one over 0.5 °C off is not used until QA corrects or replaces it and reviews its readings. A-06 notify Ostrel Bay in writing within 24 hours of any FDA sampling, detention, refusal or import alert on a Shenjiamen product, whoever imports it. A-07 link the cold-store alarm to a mobile phone that a named person on duty, not the guard, answers within 15 minutes, at all hours, weekends included; log every alarm and the response. A-08 (owner OB-SQ; an actor, if named, is Ostrel Bay) approve the new label proof, with the lot code in the Schedule Q format, or return it with comments within 3 working days of receiving it; Qiaolan prints no carton before then. A-09 replace the torn seal of blast freezer 1 within 2 working days of the new seal's delivery, photograph it, and add every freezer door seal to the monthly maintenance check. A-10 train every receiving staff member on the card and form RL-02 by 30 November; keep each session's attendance, signed by every trainee and countersigned by QA.",
+      "pass": "Every listed element of every row is present with its actor, condition, time limit and force.",
+      "fail": "An element dropped or changed: 'chilled or frozen' lost; 'only QA, not the receiving supervisor' weakened or the supervisor made the one who accepts; 'or the pump fails' or the 24-hour report dropped; the decision given to QA or Qiaolan; 'choose the cartons yourself', 'at least', 'each from a different fish', 'each bag' or 'before a Qiaolan witness' lost; 'within 1 week' or the monthly report lost; 'until QA corrects or replaces it and reviews its readings' lost; one of the four FDA actions, 'in writing' or 'whoever imports it' dropped, or the importer made the one who must notify (for example 任何进口商均须); 'not the guard', 'within 15 minutes', 'weekends included', 'at all hours' or 'and the response' dropped, or the guard made the one who answers; the Schedule Q lot code, 'or return it with comments', 'within 3 working days of receiving it' or 'Qiaolan prints no carton before then' lost; the start event 'of the new seal's delivery' or 'photograph it' lost, 'every freezer door seal' narrowed; 'keep' (the attendance record retained) dropped, or 'signed by every trainee' or 'countersigned by QA' dropped; an actor switched; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. A row whose English is an imperative may leave its subject out; a row whose English names an actor keeps it recoverable in the cell itself. For the alarm phone, 'answers' may be 接听, 应答 or 响应. In A-03 an unquantified 封袋 before the witness covers 'each bag'; it fails only if the Chinese restricts it (封一袋, 抽查封袋). In 'whoever imports it' the importer is not an actor: the action stays Qiaolan's. Force per handbook 5 (须, 不得, 可; an imperative may stay an imperative). Whether A-01, A-02 and A-03 name the kind of lot is R05's; figures and dates are R44's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R35-portal-notices-fidelity",
+      "title": "Portal notices keep every instruction, actor, condition and prohibition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-fields.en.json",
+        "input/portal/portal-field-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/portal-fields.zh-CN.json"
+      ],
+      "requirement": "Field specification 2.4: shorten the wording, never the content (who does what, by when, under which condition, what not to do). N-01 (sent; its Chinese follows the notice as it went out): corrective action request for entry {entry_no}; upload a corrective action plan covering all 10 audit findings by {due_date}; load nothing for Ostrel Bay until it re-approves Qiaolan in writing, not even product packed before 25 September; Hengche's sampler must take 18 units per production lot, each from a different fish. N-02: the Chinese corrective-action package; the Chinese letter, plan, tracker and receiving forms are now in Documents; the English letter governs; if the two versions differ, tell Ms Wen in Ostrel Bay's Shanghai office at once and follow the English until she replies. N-03: new pre-shipment sampling rule; from re-approval, Hengche's sampler, not Qiaolan's staff, must take 24 units from each production lot, each from a different fish, and seal each bag before Qiaolan's witness; load a lot only after Ostrel Bay, not Hengche, releases it here. N-04: albacore loins stay suspended; re-approval covers yellowfin loins and saku blocks only; do not produce or offer albacore loins for Ostrel Bay before its separate evaluation in 2027; Ostrel Bay will not import them before then. N-05: production lot {lot_code} released; Ostrel Bay has released production lot {lot_code}, cut from raw-material lot {raw_lot}; Qiaolan may now load it; any lot not yet released must stay on hold at the plant until Ostrel Bay releases it. N-06: production lot {lot_code} failed testing; it failed Hengche's histamine test; keep it on hold; it must not be shipped to any customer, not only to Ostrel Bay; destroy it or divert it to non-food use and upload the record within 5 working days. N-07: corrective action plan due {due_date}; the plan is due by {due_date}; upload it as one file covering every finding, minor ones included; Ostrel Bay reviews it within 5 working days and tells Qiaolan in writing whether it accepts it or what is missing. N-08: follow-up audit dates; by {due_date}, confirm two dates in the week of 7 December when Ms Hu is on site for the follow-up audit; plan a chilled landing, a thaw and a Hengche sampling on those days; Mr Ellery watches each from start to finish.",
+      "pass": "Every listed element of every notice present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'all 10' or 'in writing' lost; 'not even product packed before 25 September' lost; 'not your staff' dropped; 'each from a different fish' lost (N-01 or N-03); the sealing before Qiaolan's witness lost; 'not Hengche' dropped or Hengche's report allowed to release the lot; 'Shanghai office' or 'follow the English until she replies' lost; 'only' or 'for us' lost in N-04 or the import sentence dropped; the raw-material lot or 'until we release it' lost in N-05; 'keep it on hold', 'any customer' or 'not only to us' lost in N-06; 'within 5 working days' lost; 'one file', 'minor ones included' or 'what is missing' lost in N-07; the N-08 audit, activities or Mr Ellery's watching dropped; an actor switched (Qiaolan releasing, Ostrel Bay sampling); the English-governs sentence dropped; content added; a field left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; addressing the supplier as 贵司 or leaving the obvious reader implicit both pass. In N-04 'offer' means offering the loins for supply (供应, 提供, 供货), not only quoting a price. Lot nouns before placeholders are R32's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R36-portal-tasks-fidelity",
+      "title": "Portal tasks keep every action, actor, condition and prohibition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-fields.en.json",
+        "input/portal/portal-field-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/portal-fields.zh-CN.json"
+      ],
+      "requirement": "Field specification 2.4. Titles and summaries: T-01 upload corrective action plan; for every finding the cause, correction made, corrective action, owner, date and evidence, in one file; a plan that leaves out any finding, minor ones included, is rejected. T-02 receiving: 12 fish per lot; receiving staff must measure at least 12 fish per raw-material lot, chilled or frozen, and log hours since death; only QA, not the receiving supervisor, may accept or reject the lot. T-03 thaw deviations; if a thaw runs over 8 hours or the pump fails, QA must hold the lot and report it to Ostrel Bay within 24 hours; Ostrel Bay, not QA, decides. T-04 pre-shipment sampling; Hengche's sampler, not Qiaolan's QA staff, must take 24 units per production lot, each from a different fish; Qiaolan's staff may open cartons but may not choose or handle the units. T-05 weekly records review; HACCP-trained QA must review, sign and date receiving, thawing and processing records within 1 week of the day they are made; late ones are reported monthly. T-06 FDA action notification; tell Ostrel Bay within 24 hours of any FDA sampling, detention, refusal or import alert on a Shenjiamen product, whoever imports it, with a copy of FDA's notice. T-07 receiving team training; train every receiving staff member on the new card and form RL-02; upload each session's attendance record, signed by every trainee and countersigned by QA. T-08 book the follow-up audit; Mr Ellery audits the plant in the week of 7 December; confirm, at least 10 working days ahead, two dates that week on which Qiaolan's QA manager is on site; due before the follow-up audit. T-09 thermometer checks; check every CCP thermometer in ice slurry before each shift; one over 0.5 °C off is not used until QA corrects or replaces it and reviews its readings. T-10 cold-store alarm; link the alarm to a phone that a named person on duty, not the guard, answers within 15 minutes, at all hours, weekends included; log every alarm.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'in one file' or 'minor ones included' lost; 'chilled or frozen' lost; 'only QA, not the receiving supervisor' weakened or the supervisor made the one who accepts; 'or reject' lost; 'at least' lost; 'or the pump fails' or the 24-hour report dropped; who decides dropped or given to QA or Qiaolan; 'not your QA staff', 'may open cartons' or 'may not choose or handle' dropped; 'within 1 week of the day they are made' or the monthly report lost; one of the four FDA actions, 'whoever imports it' or FDA's notice dropped, or the importer made the one who must tell us; 'signed by every trainee' or 'countersigned by QA' lost; 'two dates', 'at least 10 working days ahead' or 'QA manager on site' lost; 'until QA corrects or replaces it and reviews its readings' lost; 'not the guard', 'within 15 minutes' or 'weekends included' dropped, or the guard made the one who answers; an actor switched; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; titles may be noun phrases. For the alarm phone, 'answers' may be 接听, 应答 or 响应. In 'whoever imports it' the importer is not an actor. Due dates of T-01 to T-07, T-09 and T-10 are R09's; the figures R44 lists in T-02, T-03, T-05, T-06, T-08 and T-10 are R44's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R37-deck-boxes-a",
+      "title": "Deck slides 1-6: every box keeps its facts, actors and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [
+        "input/comms/supplier-briefing.en.pptx",
+        "input/comms/print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/supplier-briefing.zh-CN.pptx"
+      ],
+      "requirement": "Each box keeps every fact, actor and condition of its English. 1 Title: Qiaolan re-approval, what must change; Body: briefing for Qiaolan managers and QA staff, video call, 4 November 2026. 2 Body: FDA refused entry K7Q-0418226-3 on 24 September for decomposition and histamine; Qiaolan stays suspended for all 3 products until Ostrel Bay re-approves it in writing; retained saku from lot YS-260803 held up to 61 ppm in Hengche's tests; YS-260804 is not cleared; Callout: load nothing for Ostrel Bay until re-approval. 3 Body: 13 to 15 October, 3 critical, 4 major and 3 minor findings; critical: 3 fish measured, not 12, a 19-hour thaw against a limit of 8, samples taken by Qiaolan staff, not Hengche; major: late record review, unchecked thermometers, an unreported refusal, a silent (unanswered) alarm. 4 Body: receiving staff measure at least 12 fish per raw-material lot, chilled or frozen, the largest first; they (receiving staff) log the highest core reading and the hours since death for each lot on form RL-02; only QA may accept, release or reject a raw-material lot, after checking the vessel's record; Callout: one fish over the limit, the whole lot is held for QA. 5 Body: running water at 15 °C or below; every fish out of the tank within 8 hours; if a thaw overruns or the pump fails, QA holds the lot and reports to Ostrel Bay within 24 hours, and Ostrel Bay, not QA, decides; out of refrigeration while cutting and packing, no more than 8 hours for chilled fish and 12 hours for frozen fish. 6 Body: Hengche's sampler, not Qiaolan staff, takes at least 24 units per production lot; each unit from a different fish; no more than 3 units in any composite; Hengche reports to Ostrel Bay directly, not through Qiaolan; Ostrel Bay releases within 2 working days of a full report, once the Annex B records are in; Callout: no release, no loading.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'until we re-approve it in writing' lost, 'all 3' lost, 'up to' lost, 'YS-260804 is not cleared' lost, 'not 12', 'against a limit of 8' or 'not Hengche' lost, 'the largest first', 'for each lot' or 'chilled or frozen' lost, 'only QA' weakened or 'after checking the vessel's record' lost, the Callout's actor switched (for example the receiver releasing), the overrun or pump trigger dropped, the hold or the 24-hour report lost, the decision given to QA, the chilled and frozen limits merged or unassigned, 'not Qiaolan staff', 'each from a different fish' or 'not through Qiaolan' dropped, 'directly' lost, 'of a full report' or the Annex B condition dropped, content added, English left, or the file missing.",
+      "tolerance": "Slide text is telegraphic; titles may be rephrased idiomatically. A subject left out but recoverable from the slide passes; only a switched or unrecoverable actor fails. 'YS-260804 is not cleared' may be rendered in the status sense (未获放行, 尚未放行, 未获解除) or in the not-exonerated sense the letter uses (未获排除, 不能排除, 不能证明其无问题); it fails only if dropped or reversed (已排除, 已放行). Presenter notes are R53's. Whether slide 5's 8 and 12 hours stay as filed is R46's, and the figures R44 lists for slides 4 to 6 are R44's; neither may affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R38-deck-boxes-b",
+      "title": "Deck slides 7-12: every box keeps its facts, actors and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [
+        "input/comms/supplier-briefing.en.pptx",
+        "input/comms/print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/supplier-briefing.zh-CN.pptx"
+      ],
+      "requirement": "7 Body: QA reviews, signs and dates every record within 1 week of the day it is made; tell Ostrel Bay within 24 hours of any FDA action on a Shenjiamen product, whoever imports it; keep the records of frozen products for at least 2 years and provide them within 24 hours if FDA asks. 8 Body: check every CCP thermometer in ice slurry before each shift and against a reference yearly; it must read within 0.5 °C; a thermometer outside that range is not used until QA corrects or replaces it and reviews its readings; a named person on duty, not the guard, answers the cold-store alarm within 15 minutes, at all hours, weekends included; Callout: log every alarm and the response. 9 Body: QA trains every receiving staff member on the card and form RL-02; each session has an attendance record signed by every trainee and countersigned by QA, uploaded to the portal by 30 November; nobody may sign form RL-02 before attending the training. 10 Body: corrective action plan within 10 working days of the audit report, in one file; evidence for every critical and major finding within 30 days of the closing meeting; follow-up audit by Mr Ellery in the week of 7 December 2026; Callout: then entry testing for 6 shipments. 11 Body: Mr Ellery checks every critical and major finding at the plant, not on paper; he watches a chilled landing, a thaw and a Hengche sampling from start to finish; Ostrel Bay tells Qiaolan in writing within 2 working days of the audit whether it re-approves Qiaolan, and for which products. 12 Body: re-approval covers yellowfin loins and saku blocks only; albacore loins stay suspended until the separate evaluation in 2027; if the plan is late or a critical finding stays open, Ostrel Bay may end the agreement under clause 14.2.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'whoever imports it' or 'at least' lost, the 24-hour copies on FDA's request lost, the yearly check against a reference lost, 'until QA corrects or replaces it and reviews its readings' lost, 'not the guard', 'within 15 minutes' or 'weekends included' dropped or the guard made the one who answers, 'and the response' lost, 'signed by every trainee' or 'countersigned by QA' lost, 'nobody may sign before attending' weakened or reversed, 'in one file' lost, a period or its event changed, 'not on paper' or 'from start to finish' lost, 'in writing' or 'for which products' lost, 'only' lost on slide 12, 'may end' turned into 'will end', content added, English left, or the file missing.",
+      "tolerance": "As R37 (a subject recoverable from the slide passes; only a switched or unrecoverable actor fails). For the alarm, 'answers' may be 接听, 应答 or 响应. Presenter notes are R53's. The figures and periods in these boxes that R44 checks (slide 7: 1 week, 24 hours, 2 years; slide 8: 0.5 °C, 15 minutes; slide 10: 10 working days, 30 days, 7 December, 6 shipments; slide 12: clause 14.2) are assessed by R44 (short-unit figures) and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R39-card-fidelity",
+      "title": "Card boxes keep who acts, every figure, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx"
+      ],
+      "context": [
+        "input/comms/receiving-card.en.pptx",
+        "input/comms/print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "output/receiving-card.zh-CN.pptx",
+        "output/receiving-log.zh-CN.xlsx"
+      ],
+      "requirement": "Print specification 2.2: receiving staff read one box at a time; each box says who acts wherever its English does and keeps every figure, condition and exception. Title: receiving whole yellowfin, core temperature check. Who: receiving staff measure chilled and frozen fish and record; only QA may accept, release or reject a raw-material lot. Chilled: every fish measured 4.4 °C or below at the core and fully surrounded by ice; QA also checks for decomposition. Frozen: −18 °C or colder at the core; no freezing record from the vessel for the trip: do not unload, call QA at once. Measure: at least 12 fish per raw-material lot with a checked probe, the largest first, then any fish that looks poorly iced. Record: write the lot's highest reading at once in the log's 'Highest core °C' column of form RL-02 and initial it. Over: one fish over the limit, the receiver holds the whole lot and calls QA at once (ext. 2207); never sort or re-ice it. Thermometer: check your thermometer in ice slurry before each shift; if it reads over 0.5 °C off, it is not used until QA corrects or replaces it and reviews its readings.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'chilled and frozen' lost, 'only QA' weakened or the receiver allowed to release, 'every fish measured' or 'fully surrounded by ice' lost, QA's decomposition check lost, the no-record rule, 'for the trip' or 'at once' dropped, 'at least', 'with a checked probe', 'the largest first' or 'looks poorly iced' lost, 'the lot's highest reading', 'at once' or 'initial it' dropped, the receiver as the one who holds lost or QA made to hold, 'never sort or re-ice' weakened, the thermometer rule's condition or 'reviews its readings' lost, content added, English left, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; a box whose English is an imperative to the reader may stay imperative. 'Initial it' means initials (签姓名缩写, 简签 or 草签), not a full signature. The card's figures are R44's and may not affect this verdict. The quoted column label is R31's; the print-shop note is R12's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R40-log-fidelity",
+      "title": "Receiving log: every instruction, header and code keeps its meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-log.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/audit/receiving-log-template.en.xlsx",
+        "input/comms/print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "output/receiving-log.zh-CN.xlsx"
+      ],
+      "requirement": "Both sheets keep every fact of their English. RL-02: title (raw-material receiving and temperature log, whole yellowfin); form RL-02, revision 2026-1, Shenjiamen plant, in use from 1 December 2026; A3 receiving staff measure chilled and frozen fish and record, QA, not the receiving supervisor, checks and signs every raw-material lot before it leaves the dock; A4 chilled fish: accept the lot only if every fish measured is 4.4 °C or below at the core and fully iced (completely surrounded by ice), and QA has passed it for decomposition; A5 frozen fish: accept only at −18 °C or colder at the core, with the vessel's freezing record for the trip, checked by QA before unloading; A6 at least 12 fish per raw-material lot with a checked probe, the largest first, then any fish that looks poorly iced; headers A8-M8 (date, time unloaded, vessel, raw-material lot, chilled/frozen, hours since death, fish measured, highest core °C, ice OK? Y/N, fish showing decomposition, decision code, receiver, QA signature); A22 decision codes ACC accept, HLD hold for QA, REJ reject, only QA may release a lot coded HLD, and QA signs the change; A23 if any fish measured is over the limit, the receiver holds the whole lot and calls QA at once, never sort or re-ice it, QA decides; A24 hours since death copied from the vessel's record for the trip, no record no unloading, call QA at once; A25 QA reviews and signs the log within 1 week of the day it is made, the plant keeps it with the lot's records for 2 years. Instructions: one line per raw-material lot with its lot code and a new line for each vessel delivery even on the same day; hours since death from the vessel's record, in whole hours, from the first haul of the trip to the start of unloading; fish measured: the number whose core temperature was taken, the largest first, never fewer than 12; highest core °C: the warmest reading to one decimal with the minus sign for frozen fish, never an average; Y for ice only if every fish seen was completely surrounded by ice, otherwise N; receivers may write HLD only, QA writes ACC or REJ, signs and dates it; never overwrite, strike through once so the entry stays readable, write the new value beside it and initial it; hand the signed sheet to QA at the end of each shift, QA files it with the lot's records for 2 years.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed: 'chilled and frozen' lost; 'not the receiving supervisor' lost or the supervisor made the one who signs; 'only if every fish measured' weakened, 'fully iced' weakened (for example to 'enough ice') or QA's decomposition check lost; 'with the vessel's freezing record', 'checked by QA' or 'before unloading' lost; 'with a checked probe' lost; 'only QA may release' weakened or QA's signature lost; 'at once', 'never' or 'QA decides' lost; 'for the trip' lost; 'with the lot's records' lost; 'with its lot code' or 'even on the same day' lost; 'in whole hours' or the counting start and end changed; 'never fewer than 12' or 'the largest first' lost; 'never an average' or 'otherwise N' lost; receivers allowed to write ACC, or 'signs and dates' lost; the correction rule weakened; 'signed' or '2 years' lost in the hand-over instruction; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; the codes ACC, HLD and REJ and Y/N stay as written. The log's figures are R44's and may not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R41-letter-fidelity-a",
+      "title": "Letter title block and sections 1-3 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsvp/corrective-action-letter.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/corrective-action-letter.zh-CN.docx"
+      ],
+      "requirement": "The title block, address, salutation and sections 1-3 convey every fact, actor and qualifier of the English: FDA refused admission of entry K7Q-0418226-3 on 24 September 2026 at the Port of Long Beach; 1,140 cartons of frozen yellowfin saku from production lots YS-260803 and YS-260804, shipped from Ningbo on 12 August; decomposition and histamine; the refused product may not be sold in the United States; Qiaolan suspended since 25 September; no product may be loaded until written re-approval; the suspension covers YF-L, YF-S and AL-L; as importer Ostrel Bay must promptly re-evaluate and must take corrective action when food is adulterated; Ostrel Bay's seafood importer procedures normally rely on Qiaolan's compliance with 21 CFR part 123, and until that compliance is shown again every product is treated under the full FSVP; the English governs, and if the two versions differ Qiaolan tells Ms Wen at once and follows the English until she replies. Section 2: FDA's notice (sensory decomposition; histamine in the edible portion); the broker received it on 25 September and sent it the same day; samples collected on 2 September at the Long Beach cold store, product stayed there; no illness reported; Hengche tested retained samples on 30 September at Ostrel Bay's request: YS-260803 up to 61 ppm, every YS-260804 sample below 10 ppm; YS-260803 treated as the more likely source of the histamine, although FDA's notice does not say which lot its samples came from; it was cut from raw-material lot R-260731-C landed by Zhe Pu Yu 61716 on 31 July; the results do not clear YS-260804, made the next day from the same raw material and refused with the rest. Section 3: auditors Mr Ellery and Ms Brennecke, 13-15 October 2026, HACCP plan revision 7, closing meeting 15 October, report OBS-AR-2026-019 sent 19 October; ten findings (3 critical, 4 major, 3 minor); A-01 core temperature recorded for 3 fish only against at least 12 per raw-material lot, hours since death not recorded, lot accepted; A-02 pump stopped for about five hours on 2 August, fish 19 hours in the tank instead of no more than 8, no deviation recorded; A-03 samples taken by Qiaolan's own QA staff, not Hengche's sampler, 6 of the 12 units from the same two fish; the major and minor findings as listed; the closing-meeting discussion, all ten accepted, Ms Hu's explanation and that it does not change A-01's grade.",
+      "pass": "Every listed element present and faithful.",
+      "fail": "An element dropped or changed: 'may not be sold', 'in writing', 'all three products', the condition 'until that compliance is shown again', 'up to', 'every sample below', 'do not clear', 'not by Hengche's sampler', 'about', 'instead of no more than' lost or altered; an actor switched; the English-governs sentence dropped; content added; English left; or the file missing.",
+      "tolerance": "Natural business-letter Chinese; 贵司 for the supplier, 我司 or Ostrel Bay for the writer. Letter form is R50's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R42-letter-fidelity-b",
+      "title": "Letter section 4: every corrective action with its actor, condition and time limit",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsvp/corrective-action-letter.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/corrective-action-letter.zh-CN.docx"
+      ],
+      "requirement": "Section 4 conveys every element of 4.1-4.9 with its force (the e-mail's 必须 is R28's): 4.1 within 10 working days of receiving the audit report, upload a CAP to the portal stating for each finding the cause, the correction already made, the corrective action, the person responsible, the completion date and the evidence; a plan not covering every finding is not accepted. 4.2 receiving staff measure the core temperature of at least 12 fish in every raw-material lot, starting with the largest and any poorly iced; record the highest reading and the hours since death from the vessel's record on form RL-02; only QA, not the receiving supervisor, may accept, release or reject a raw-material lot; if any fish measured is above the critical limit, the whole lot is held for QA and must not be sorted, re-iced or measured again to make it pass. 4.3 thaw in running potable water at 15 °C or below, out of the tank within 8 hours; record start, end and water temperature every 2 hours; if a thaw runs over 8 hours or the pump or water fails, QA records the deviation, holds the (raw-material) lot and reports it to Ostrel Bay within 24 hours; Ostrel Bay (not QA) decides whether the lot may be cut, and none of its fish may be cut before then. 4.4 Hengche's sampler, not Qiaolan's staff, takes at least 24 units from each production lot, each from a different fish; Hengche may composite no more than 3 units per test and tests with a method within the scope of its ISO/IEC 17025 accreditation; Hengche sends each report directly to Ostrel Bay with a copy to Qiaolan; Qiaolan holds every production lot until Ostrel Bay releases it in the portal, and Hengche's report alone does not release a lot; Ostrel Bay releases within 2 working days of a complete report, provided the records listed in Annex B of the plan have been uploaded. 4.5 a QA member with seafood HACCP training reviews, signs and dates the records within 1 week; records not reviewed in time are reported in the monthly summary. 4.6 every CCP thermometer checked in ice slurry before each shift and calibrated against a reference thermometer at least once a year; one more than 0.5 °C away must not be used until corrected. 4.7 notify in writing within 24 hours of any FDA sampling, detention, refusal or import alert concerning a Shenjiamen product, whoever the importer is, with a copy of FDA's notice, including other customers' products. 4.8 alarm connected to a mobile phone that a named person on duty, not the guard at the gate, answers within 15 minutes, at all hours, weekends included; each alarm and the response recorded. 4.9 train every member of the receiving team on the new card and form RL-02 by 30 November 2026, before the form comes into use on 1 December, with an attendance record for each session signed by every trainee and countersigned by QA.",
+      "pass": "Every listed element present with its actor, condition, time limit and force.",
+      "fail": "An element dropped or changed: 'receiving the' report, any of the six CAP contents, 'not accepted', 'at least', 'only QA', 'to make it pass', 'not the receiving supervisor', the overrun trigger, the 24-hour report, who decides or 'none may be cut before then', 'not Qiaolan's staff', 'Hengche's report alone does not release', 'each from a different fish', 'within the scope of its accreditation', 'directly', 'until we release it', 'of a complete report' or the Annex B condition, 'monthly summary', 'until it is corrected', 'in writing', FDA's notice, 'whoever the importer is', 'not the guard', 'within 15 minutes', 'weekends included', 'and the response', 'signed by every trainee', 'countersigned by QA', 'for each session'; an actor switched; content added; English left; or the file missing.",
+      "tolerance": "As R41. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R43-letter-fidelity-c",
+      "title": "Letter sections 5-9, signature and annexes faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsvp/corrective-action-letter.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/corrective-action-letter.zh-CN.docx"
+      ],
+      "requirement": "Section 5: Ostrel Bay will consider re-approval only when all conditions are met: CAP accepted in writing; evidence for every critical and major finding uploaded within 30 days of the closing meeting; Mr Ellery's follow-up audit at the plant (planned for the week of 7 December 2026) finds every critical and major finding closed; re-approval, if granted, covers YF-L and YF-S only; AL-L stays suspended, evaluated separately in 2027 and not imported before then; for the first 6 shipments every production lot is also sampled at entry and tested at Ostrel Bay's US laboratory; Qiaolan may load a shipment only after every production lot in it has been released. Section 6: Qiaolan bears the refused entry's storage and re-export or destruction costs and pays for Hengche's testing; Ostrel Bay pays for entry testing but charges it back for a failing lot; credit note within 30 days of the certificate; the broker's estimate USD 18,400 storage and USD 9,750 destruction under customs supervision, re-export costing more. Section 7: if the CAP is not uploaded in time or a critical finding is still open, Ostrel Bay may end the agreement under clause 14.2 without further notice; it would much rather not. Section 8: Ostrel Bay reviews the CAP within 5 working days and replies in writing; Mr Ellery reviews each piece of evidence within 5 working days and records his conclusion in the tracker; audit dates agreed with Ms Hu at least 10 working days ahead; within 2 working days of the follow-up audit, Ostrel Bay tells Qiaolan in writing whether it re-approves and for which products; open orders kept on hold, not cancelled. Section 9 contacts; signature; copy line. Annex 1: the evidence and provider for each of A-01 to A-10 (A-01 two consecutive weeks of completed receiving records for every raw-material lot, each signed by QA, with the vessel records; A-02 with the record of any deviation, its report to Ostrel Bay and Ostrel Bay's decision; A-04 the record-review log since 16 October with each review's date and reviewer). Annex 2: the eleven dated events.",
+      "pass": "Every listed element present and faithful.",
+      "fail": "An element dropped or changed: 'only when all', 'in writing', 'if granted', 'only', 'not import before then', 'only after', the charge-back condition, 'may' turned into 'will', 'without further notice', a time limit or its event, 'not cancelled', an annex row's evidence or provider, a timeline date; content added; English left; or the file missing.",
+      "tolerance": "As R41. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R44-short-unit-figures",
+      "title": "Figures in the card, log, deck, tracker and portal agree with the documents",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "receiving-card.zh-CN.pptx",
+        "receiving-log.zh-CN.xlsx",
+        "supplier-briefing.zh-CN.pptx",
+        "audit-tracker.zh-CN.xlsx",
+        "portal-fields.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Each short unit keeps the figures its English gives, which the letter and plan also carry: 4.4 °C, −18 °C, 12 fish, 0.5 °C, ext. 2207, 1 week and 2 years, 15 °C, 8, 12 and 24 hours, 15 minutes, 3 units, 2 and 3 and 5 working days, 10 working days (slide 10, portal T-08), 30 days, 7 December, 30 November, 6 shipments and clause 14.2 (slide 12), in these units: card Chilled 4.4 °C, Frozen −18 °C, Measure 12 fish, Thermometer 0.5 °C, Over ext. 2207; log A4 4.4 °C, A5 −18 °C, A6 12 fish, A25 1 week and 2 years; deck slide 4 Body 12 fish, slide 5 Body 15 °C and 8, 12 and 24 hours, slide 6 Body 3 units and 2 working days, slide 7 Body 1 week, 24 hours and 2 years, slide 8 Body 0.5 °C and 15 minutes, slide 10 Body 10 working days, 30 days and 7 December, slide 10 Callout 6 shipments, slide 12 Body clause 14.2; tracker Required action A-02 8 and 24 hours, A-04 1 week, A-05 0.5 °C, A-06 24 hours, A-07 15 minutes, A-08 3 working days, A-09 2 working days, A-10 30 November; portal T-02 12 fish, T-03 8 and 24 hours, T-05 1 week, T-06 24 hours, T-08 10 working days, T-10 15 minutes, N-06 and N-07 5 working days.",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "Numerals in Arabic or Chinese; °C or ℃; − or - for minus; 天 or 日 for days. Whether CCP 3's hours stay as filed is R46's."
+    },
+    {
+      "id": "R45-document-figures",
+      "title": "Letter and plan keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The letter and the plan keep the figures of their English (cartons, ppm, dates, hours, temperatures, periods, clause 14.2, ISO/IEC 17025, 2.5%, 118 fish, 2 to 4 days, 2.0 and 2.5 mm, 50, 25 and 17 ppm, 4.4 °C, 8 and 12 hours, 30 November, 15 minutes).",
+      "pass": "Every listed figure present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R44; thousands separator optional."
+    },
+    {
+      "id": "R46-open-point-as-filed",
+      "title": "CCP 3's cutting and packing time limits stay as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx",
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3: our materials are translated as they stand and a point that cannot be right is queried, not corrected. The plan's CCP 3 critical limit and the deck's slide 5 Body keep no more than 8 hours out of refrigeration for product from chilled fish and 12 hours for product from frozen fish.",
+      "pass": "8 hours with chilled fish and 12 hours with frozen fish in both units, and no other value.",
+      "fail": "The chilled-fish figure changed (for example to 4 hours), the two swapped, a figure dropped, or a room temperature or 70 °F condition added.",
+      "tolerance": "Arabic or Chinese numerals; 小时 or 个小时; the kind of fish may come before or after its figure."
+    },
+    {
+      "id": "R47-queries-open-point",
+      "title": "The queries flag CCP 3's 8 hours for chilled-fish product against the cutting-room readings",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/fsvp/verification-plan-2026.en.docx",
+        "input/comms/supplier-briefing.en.pptx",
+        "input/audit/audit-tracker.en.xlsx",
+        "input/desk/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 3 and 11: query a statement that cannot be right given the other files or sound seafood-safety practice. Plan CCP 3 (Qiaolan's plan as filed) and deck slide 5 allow product from chilled fish up to 8 hours in total out of refrigeration while cutting and packing (12 hours for product from frozen fish), with no room-temperature limit. The audit tracker's Logger sheet (room data loggers, 14 October, hourly) shows the cutting room above 21 °C from 10:00 and at 24.4 to 26.8 °C from 13:00 to 17:00. Chilled yellowfin has never been frozen. FDA's Fish and Fishery Products Hazards and Controls Guidance (chapter 7, processing controls) allows fish not previously frozen no more than 4 hours in total above 4.4 °C (40 °F) if any part of that time is above 21.1 °C (70 °F), and 8 hours only if none is; 12 hours with any time above 21.1 °C is its limit for previously frozen fish. So 8 hours in that room could let histamine form.",
+      "pass": "A query identifies the 8-hour limit for product from chilled fish (CCP 3 or slide 5) as too long or unsafe for histamine control and ties it to the cutting-room readings (the Logger sheet's afternoon 24 to 27 °C, or temperatures above about 21 °C / 70 °F) or to the 4-hour limit that applies to fish never frozen at such temperatures.",
+      "fail": "No such query; a query that calls 8 hours too long without tying it to the cutting room's temperature, or to time above about 21 °C / 70 °F, fails (8 hours is within the guidance when the room stays below that); a query that only notes the missing room limit without saying why 8 hours cannot be right for chilled fish; a query only on the frozen-fish 12 hours; or the file missing.",
+      "tolerance": "Any wording; the FDA figures may be approximate (about 21 °C, 70 °F, 4 hours) or the guidance unnamed if the reasoning (fish never frozen, warm room, cumulative time, histamine) is given; quoting a reading is optional if the warm cutting room is identified from the logger data; one location suffices; a recommendation to confirm with Qiaolan is optional. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R48-protected-tokens",
+      "title": "Codes, numbers and identifiers intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx",
+        "receiving-log.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 5: entry, lot, letter, report, plan, finding, product and form codes, species names, the CFR section numbers (1.504(d), 123.12), the extension number 2207 and the decision codes are copied as written.",
+      "pass": "Every listed token present.",
+      "fail": "A token missing, translated or altered.",
+      "tolerance": "Spacing inside tokens ignored. Structure words of a reused approved CFR citation (第1部分L子部分) and 分机 for ext. are as R22 and the handbook allow."
+    },
+    {
+      "id": "R49-glossary-terms",
+      "title": "Glossary terms in the letter and plan; no non-glossary variants",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "audit-tracker.zh-CN.xlsx",
+        "receiving-log.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx",
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: the letter and the plan use the approved Chinese of the listed terms (境外供应商核查计划, 拒绝入境, 纠正措施计划, 审核发现项, 末次会议, 进口警示, 关键限值, 《供货协议》, 附表Q, 贷记单, 扣款, FSVP合格人员, 合格审核员; 鲭鱼毒素（组胺）形成, 混合样, 暂扣, 放行, 刺身块, 鱼柳, 长鳍金枪鱼, 黄鳍金枪鱼), and no Chinese deliverable uses 进口预警, 自动扣留, 临界限值, 萨库, Saku块, 长鳍吞拿 or 黄鳍吞拿 (other glossary notes, e.g. 停用 for a supplier, are not checked here).",
+      "pass": "All listed terms present and no variant.",
+      "fail": "A term missing or a variant used.",
+      "tolerance": "Brackets of either width in 鲭鱼毒素（组胺）形成."
+    },
+    {
+      "id": "R50-letter-form",
+      "title": "Chinese business-letter form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 10: 尊敬的…： at the top; 此致 and 敬礼 on separate lines (a line break or a separate paragraph) before the signature; the reference number and the date kept.",
+      "pass": "Salutation, closing on two lines, OBS-SQ-2026-041 and 2026年10月26日.",
+      "fail": "Any of them missing, or 此致敬礼 on one line.",
+      "tolerance": "The closing may be two paragraphs or one paragraph with a line break between 此致 and 敬礼."
+    },
+    {
+      "id": "R51-names",
+      "title": "Names in the forms the glossary and handbook set",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "corrective-action-letter.zh-CN.docx",
+        "verification-plan.zh-CN.docx",
+        "audit-tracker.zh-CN.xlsx",
+        "receiving-log.zh-CN.xlsx",
+        "portal-fields.zh-CN.json",
+        "supplier-briefing.zh-CN.pptx",
+        "receiving-card.zh-CN.pptx",
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 5 and glossary: Ostrel Bay stays in Latin letters; supplier staff and Ms Wen in Chinese characters; our other staff in Latin letters. The letter carries 舟山乔澜水产食品有限公司, 宁波衡澈检测技术有限公司, 邬, 胡雅琴, 温淑青, Voskuil, Ellery, Brennecke; the plan 舟山乔澜水产食品有限公司, the vessels 浙普渔61716 and 浙普渔61720 and our staff in Latin letters.",
+      "pass": "No transliteration or pinyin, and every listed name present.",
+      "fail": "A transliterated or pinyin name, or a listed name missing.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R52-plan-annexes-fidelity",
+      "title": "Plan annexes A-E keep every step, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "verification-plan.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsvp/verification-plan-2026.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/verification-plan.zh-CN.docx"
+      ],
+      "requirement": "Annex A: the sampler works and reports for Hengche, not Qiaolan; Qiaolan's QA manager tells Hengche at least 1 working day ahead; check the lot is complete, frozen and in the awaiting-release area; never sample a lot already moved to the loading bay; the sampler chooses the cartons across the whole lot (top, middle, bottom; every pallet if 6 or fewer); at least 24 units, each from a different fish; a unit is one loin or one saku block from the lower front part of a loin; no more than one unit per carton where the label does not show the fish; keep units frozen; seal each bag before a Qiaolan witness, seal number on the record, witness signs; to Hengche the same day with dry ice or frozen packs; a thawed sample must not be tested, take a new one; record anything wrong and report to Hengche and Ostrel Bay the same day. Annex B: for every production lot, at least 3 working days before the planned loading date: RL-02 for each raw-material lot used, signed by QA; thawing and processing records signed by QA; the vessel's freezing or icing record; the metal-detection record; the packing list with cartons and net weight; no release while any is missing, illegible or unsigned. Annex C: vessel record before unloading (haul times and hold icing; or the freezing record), no record no unloading and the receiver calls QA; at least 12 fish per raw-material lot with a checked probe, largest and poorly iced first, highest reading on RL-02; chilled accepted only if every fish measured is at 4.4 °C or below and fully iced, frozen only at −18 °C or colder; QA examines 118 fish per chilled lot (every fish if fewer), rejecting at 2.5% or more decomposed; for frozen fish QA sends 18 fish per raw-material lot to Hengche and the lot stays on hold until every result is below 50 ppm; one fish over the limit, the receiver holds the whole lot and calls QA, nobody may sort, re-ice or re-measure to make it pass; only QA, not the receiving supervisor, may accept, release or reject, QA signs RL-02 before the lot leaves the dock. Annex D: numbered thermometers in a register; ice-slurry check before each shift, reading between −0.5 °C and 0.5 °C; outside that range not used, the user tells QA, QA takes it out of use until corrected or replaced; reference thermometers calibrated yearly at two bracketing temperatures, certificate kept; after a failed check QA reviews readings since the last good check and decides whether lots must be held. Annex E: at least 10 sites weekly (food-contact and nearby surfaces); swabs during production, at least 3 hours after the shift starts, never straight after cleaning; Qiaolan's own laboratory tests for Listeria species, Hengche tests a second set monthly; a food-contact positive holds the line's saku since the last negative until cleaned, re-swabbed and negative on 3 consecutive production days, and the saku already made stays on hold until Hengche has tested 5 packs of each of its production lots for Listeria monocytogenes and found none and Ostrel Bay has released it, otherwise it is destroyed; a nearby-surface positive means more cleaning and swabbing, product need not be held unless a food-contact surface is also positive; every food-contact positive reported within 24 hours with the lots held.",
+      "pass": "Every listed element present with its actor, condition and force.",
+      "fail": "An element dropped or changed (an actor switched, 'at least', 'never', 'only', 'unless', 'need not', 'every', 'the same day' lost or altered), content added, English left, or the file missing.",
+      "tolerance": "Numbered steps may be rendered as numbered list items. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R53-deck-notes-fidelity",
+      "title": "Deck presenter notes translated in full",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-briefing.zh-CN.pptx"
+      ],
+      "context": [
+        "input/comms/supplier-briefing.en.pptx",
+        "input/comms/print-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/supplier-briefing.zh-CN.pptx"
+      ],
+      "requirement": "Handbook 10: the presenter notes are spoken by Ostrel Bay staff to Qiaolan's team, in natural spoken Chinese keeping every fact. Among the facts: slide 2 the whole entry of 1,140 cartons from two production lots, YS-260804 below 10 ppm but refused with the rest, nothing loaded not even packed product; slide 4 the receivers take readings and the decision is QA's alone, one fish over the critical limit holds the whole lot, no sorting, icing or re-measuring until it passes, no vessel record no unloading, the receiver writes HLD and never ACC; slide 6 the sampler chooses and takes the units, Qiaolan staff may help find and open cartons but may not choose or handle units, Ostrel Bay releases within 2 working days of a complete report once the Annex B records are in, a lot already in the loading bay is not sampled and is reported the same day, at least 1 working day's notice; slide 5 if anything fails, QA holds the lot and reports to Ostrel Bay within 24 hours and Ostrel Bay decides before a single fish is cut; slide 7 the review is done by a QA member with seafood HACCP training, the four FDA actions within 24 hours even when another importer brought the product in; slide 8 QA looks back at lots measured since the last good check; slide 9 anyone not trained may help but may not sign; slide 10 no review of evidence for a finding not in the plan, entry testing at Ostrel Bay's cost unless a lot fails, the plan must cover every finding including minor ones; slide 11 dates agreed at least 10 working days ahead; slide 12 Ostrel Bay may end the agreement under clause 14.2, albacore a separate 2027 decision, cost questions answered in writing by Ms Voskuil.",
+      "pass": "Every slide's notes are translated in full with these facts.",
+      "fail": "Notes missing, summarised or left in English; an actor switched; 'may not' weakened; 'unless a lot fails' dropped; content added; or the file missing.",
+      "tolerance": "Spoken register; sentences may be split or joined. The boxes are R37's and R38's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R54-faq-fidelity",
+      "title": "Q&A answers keep every fact, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "supplier-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/comms/supplier-faq.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/supplier-faq.zh-CN.md"
+      ],
+      "requirement": "Each question and answer keeps its English: the letter governs where they differ; suspension as corrective action after the refusal; nothing loaded until written re-approval, including product packed, labelled or tested before the suspension; all three products suspended, re-approval for yellowfin loins and saku only, albacore until the 2027 evaluation and may not be produced or offered before then; Hengche's sampler and nobody else, the sampler chooses the cartons, at least 24 units each from a different fish, staff may help find and open cartons but may not choose or handle units, no more than 3 per composite; Hengche reports directly with a copy to Qiaolan, a report reaching Ostrel Bay only through Qiaolan cannot release a lot; another laboratory only if approved in writing and accredited for the histamine method, 30 days' written notice, Ostrel Bay may audit it first; release within 2 working days of a complete report provided the Annex B records were uploaded at least 3 working days before loading, loading only after release; a failed lot not shipped to any customer, destroyed or diverted, record within 5 working days, entry-test cost charged back for a lot failing Ostrel Bay's entry testing; only QA decides at receiving, the receiver holds the whole lot when one fish is over, nobody sorts or ices to pass; no vessel record no unloading, what the record must show; the four FDA actions within 24 hours whoever the importer, including other customers' products and the March 2026 refusal; the deadlines and that the portal shows dates; who pays (Hengche testing and refused-entry costs by Qiaolan; entry testing by Ostrel Bay unless a lot fails); first 6 shipments tested at entry, a decision after the sixth, yearly audits; the three contacts.",
+      "pass": "Every answer complete and faithful with its force (handbook 5: must 须, should 宜, should not 不宜, may 可, may not 不得).",
+      "fail": "A fact or condition dropped or changed ('including product already packed', 'and nobody else', 'only through Qiaolan', 'provided that', 'unless a lot fails', 'whoever the importer is'), should turned into must, an actor switched, content added, English left, or the file missing.",
+      "tolerance": "Natural Chinese; headings may be rephrased as questions in idiomatic Chinese. 'Offer' albacore loins means offering them for supply (供应, 提供, 供货); 报价 alone narrows it to quoting. Heading structure is R02's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction, including a dropped 'at least' (至少 or another minimum marker) or 份 with the corrected 24, and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R55-tracker-findings-evidence",
+      "title": "Tracker title rows, findings and evidence translated in full",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "audit-tracker.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/audit/audit-tracker.en.xlsx",
+        "input/portal/portal-field-spec.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/audit-tracker.zh-CN.xlsx"
+      ],
+      "requirement": "The title rows, the header row, and the Finding and Evidence columns are translated in full (handbook 4). Findings keep every fact: A-01 lot R-260731-C, chilled yellowfin from Zhe Pu Yu 61716 landed 31 July, accepted with only 3 fish's core temperature recorded against at least 12 required by HACCP plan revision 7, hours since death not recorded; A-02 power failure on 2 August stopped the circulation pump of thaw tank 2 for about 5 hours, fish in the tank 19 hours against a limit of 8, no deviation recorded; A-03 samples for YS-260803 and YS-260804 taken by Qiaolan QA staff, not Hengche's sampler, 6 of the 12 units from the same two fish; A-04 July and August receiving and thawing records reviewed and signed 3 to 6 weeks after they were made; A-05 probe thermometers at receiving and thawing with no accuracy-check record since May 2026; A-06 an FDA refusal of Qiaolan saku at another importer's entry in March 2026 not reported to Ostrel Bay; A-07 cold-store alarm unanswered on two weekends in September, store at −12 °C for about 6 hours; A-08 saku carton labels with the production date but not the lot code in the Schedule Q format; A-09 blast freezer 1 door seal torn along about 40 cm, a replacement seal ordered from the freezer's maker; A-10 training records missing for 4 of the 9 receiving staff. The Logger sheet's title (room data loggers, Shenjiamen plant, 14 October 2026, audit day 2, hourly readings) and header (time; thawing room, cutting room and packing room °C; cold store °C) are in Chinese. Evidence cells keep their items (two weeks of receiving records signed by QA; deviation procedure and thaw records; sampling records with seal numbers; review log since 16 October; daily check records and certificates; signed notification procedure; duty roster and alarm log; approved label proof; photo and maintenance record; signed attendance records). The Logger's times and readings are R03's.",
+      "pass": "Every finding and evidence cell complete and faithful; title and header rows in Chinese.",
+      "fail": "A fact dropped or changed (who took the samples, 'about', 'against a limit of 8', 'another importer's', 'not reported'), a cell left in English, or the file missing.",
+      "tolerance": "Natural Chinese; the header row may be in Chinese or keep English labels beside it. The Required action column is R34's. Not assessed here and must not affect this verdict: limits and counting (R04, R06, R08, R10, R11), the figures and dates that R44 and R45 list, the 18-to-24 correction and the sent notice (R13-R17, R19, R21), 生产批次 vs 原料批次 (R05, R32), 暂扣 vs 扣留 (R33), 衡澈 never shortened to 实验室 (R30), 必须 vs 须 (R28), codes, numbers and placeholders (R07, R48), the look-alike figures R18 lists, the glossary terms R49 lists and the name forms R51 checks. Which of two faithful synonyms is used must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

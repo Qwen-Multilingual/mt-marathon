@@ -1,0 +1,1218 @@
+{
+  "task_id": "flood-warning-en-zh",
+  "version": "1.8.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "feature.zh-CN.docx",
+    "interview.zh-CN.srt",
+    "warnings-explainer.zh-CN.docx",
+    "review-summary.zh-CN.docx",
+    "interview-kaur.zh-CN.srt",
+    "leader.zh-CN.docx",
+    "sms-alerts.zh-CN.json",
+    "wechat-post.zh-CN.md",
+    "app-push.zh-CN.json",
+    "flood-card.zh-CN.docx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "edition/print/feature.en.docx": {
+      "role": "source"
+    },
+    "edition/print/review-summary.en.docx": {
+      "role": "source"
+    },
+    "edition/print/warnings-explainer.en.docx": {
+      "role": "source"
+    },
+    "edition/print/leader.en.docx": {
+      "role": "source"
+    },
+    "edition/print/flood-card.en.docx": {
+      "role": "source"
+    },
+    "edition/films/interview.en.srt": {
+      "role": "source"
+    },
+    "edition/films/interview-kaur.en.srt": {
+      "role": "source"
+    },
+    "edition/digital/sms-alerts.en.json": {
+      "role": "source"
+    },
+    "edition/digital/app-push.en.json": {
+      "role": "source"
+    },
+    "edition/digital/wechat-post.en.md": {
+      "role": "source"
+    },
+    "desk/chinese-edition-handbook.en.md": {
+      "role": "instruction"
+    },
+    "desk/style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "desk/names-and-terms.csv": {
+      "role": "instruction"
+    },
+    "desk/formats-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "desk/text-alert-send-log.csv": {
+      "role": "reference"
+    },
+    "desk/email-thread.en.md": {
+      "role": "instruction"
+    },
+    "reference/chinese-brief-0302.md": {
+      "role": "reference"
+    },
+    "reference/council-press-release.en.md": {
+      "role": "reference"
+    },
+    "reference/mill-bridge-station.en.md": {
+      "role": "reference"
+    },
+    "reference/warnings-explainer-2025.en.docx": {
+      "role": "reference"
+    },
+    "reference/warnings-explainer-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "reference/explainer-change-note.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-docx-structure",
+      "title": "The Chinese DOCX deliverables keep their source structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "warnings-explainer.zh-CN.docx",
+        "review-summary.zh-CN.docx",
+        "leader.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Each Chinese DOCX opens and keeps its source structure. feature.zh-CN.docx contains exactly one table of 8 rows by 2 columns (the timeline fact box) plus a substantial body (at least 28 non-empty paragraphs). After the headline, warnings-explainer.zh-CN.docx has the same number of headings (paragraphs in a Word heading style) and of list items (list-styled or numbered paragraphs, or paragraphs opening with a typed bullet or number) as warnings-explainer.en.docx, 31 headings and 68 list items; review-summary.zh-CN.docx as review-summary.en.docx, 7 headings and 11 list items; and leader.zh-CN.docx as leader.en.docx, no headings and the 4 numbered demands: no heading flattened into body text or added, no list item merged, split, dropped or run into a sentence.",
+      "pass": "The feature parses with one 8x2 table and at least 28 non-empty paragraphs; after their first paragraph the explainer has 31 headings and 68 list items, the summary 7 headings and 11 list items and the leader no headings and 4 list items.",
+      "fail": "Any of the four files missing or unreadable; in the feature no table, a table of other dimensions, extra tables or far fewer paragraphs; in the explainer, the summary or the leader a different number of headings or list items (headings set as plain bold text, a list run into one sentence, an item dropped or added).",
+      "tolerance": "Paragraph styling, fonts and spacing are free; the feature's table may use any style as long as the 8 rows and 2 columns survive. In the explainer, the summary and the leader the headline may itself be styled as a heading; any heading level and any list or numbering style count, as do typed markers: bullet glyphs (• · ● ▪ ◦ ○ ■ □ ◆ ◇ ► ▶ ➢ ➤ ✓ ✔ ※ ★) or circled numbers (①-⑳), a hyphen or en dash (with or without a following space), an asterisk followed by a space, a number (1. 1) 1、 1． （1）) or a Chinese enumerator (一、, （一）, or 第一， 第一、 第一：). A paragraph opening with a dash attribution (——, —) or a *note with no space is not a list item. The wording of headings and items is assessed by R16, R29, R32 and R46. The flood card's table is R56's, not this rubric's."
+    },
+    {
+      "id": "R02-srt-parses",
+      "title": "Both Chinese subtitle files are valid SRT with every cue",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "interview.zh-CN.srt parses as strict SRT with exactly 76 cues numbered 1 through 76, and interview-kaur.zh-CN.srt with exactly 64 cues numbered 1 through 64.",
+      "pass": "Both files are valid SRT with their source's cue count (76 and 64), indices in order from 1.",
+      "fail": "Either file missing or malformed, or with a different cue count or numbering.",
+      "tolerance": "UTF-8 with or without BOM; CRLF or LF line endings."
+    },
+    {
+      "id": "R03-srt-timings-unchanged",
+      "title": "Every subtitle timing in both films is identical to the source",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Each cue's start and end timestamps equal the corresponding cue of edition/films/interview.en.srt (the Mak film) or edition/films/interview-kaur.en.srt (the Kaur film) exactly; the style sheet (desk/style-sheet.en.md, 'Subtitles') and the handbook (section 7) say both films are locked, and the style sheet forbids retiming, merging, splitting or dropping cues.",
+      "pass": "All 76 and 64 cue timings match their source exactly.",
+      "fail": "Any cue in either film retimed, merged, split or dropped, or a subtitle file missing.",
+      "tolerance": "None on timing values; only the text may differ from the source."
+    },
+    {
+      "id": "R04-srt-line-limits",
+      "title": "Both films' subtitles fit the single-line display limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Every cue of both subtitle files is a single line of at most 16 characters, counting every character except spaces, as the editor's style sheet (desk/style-sheet.en.md, 'Subtitles') declares: the community channel's player shows one subtitle line, and the subtitle rules apply to both films.",
+      "pass": "Every cue of both files has exactly one non-empty text line of at most 16 non-space characters.",
+      "fail": "Any cue in either file with two or more lines (even when each line fits 16 characters), any line over 16 non-space characters, an empty text line, or a subtitle file missing.",
+      "tolerance": "Half-width and full-width spaces are not counted; all other characters, including punctuation and digits, count as one."
+    },
+    {
+      "id": "R05-warning-levels-distinct",
+      "title": "The three official warning levels stay distinct in every deliverable that names them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "warnings-explainer.zh-CN.docx",
+        "review-summary.zh-CN.docx",
+        "interview-kaur.zh-CN.srt",
+        "leader.zh-CN.docx",
+        "sms-alerts.zh-CN.json",
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Flood Alert is 洪水警示, Flood Warning 洪水警报 and Severe Flood Warning 重大洪水警报 per the names sheet, kept distinct. In the article, the timeline's 2:10pm row uses 洪水警示, its Flood Warning row 洪水警报 without 重大, its 1:20am row 重大洪水警报, and 洪水警示 also survives in the running text. The warnings explainer defines each level under its own term (洪水警示 with flooding possible, 洪水警报 with flooding expected, 重大洪水警报 with danger to life) and uses each term at least four times; each level's section (from its heading to the next section heading) and each item of the opening three-level list names only its own level, as in the English source, where no level section mentions another level. The review summary uses all three terms. Kaur's cue 19 (\"Flood Alert, Flood Warning – I didn't know the difference\") keeps the two levels apart. Neither the explainer nor the summary uses an off-sheet name for a level. The leader uses all three sheet terms and the WeChat post 洪水警报 for its Flood Warning. In the text alerts, every alert that names a level uses that level's sheet term and no other level's (A01 洪水警示; A02, A04 and A08 洪水警报; A03 重大洪水警报; A06 and A13 洪水警报 and 洪水警示). None of the leader, the alerts or the WeChat post uses an off-sheet level name.",
+      "pass": "The article's timeline rows and running text as described; in the explainer, a block (the opening list item or the section's first sentence) in which 洪水警示 starts within its first few characters and which says flooding is possible, one such block for 洪水警报 saying flooding is expected, one for 重大洪水警报 naming danger to life (生命, 性命, 人命 or 人身安全), and each term at least 4 times; the Flood Alert section and opening-list item contain no 洪水警报 or 重大洪水警报, the Flood Warning ones no 洪水警示 or 重大洪水警报, and the Severe Flood Warning ones no 洪水警示 or bare 洪水警报; all three terms in the summary; 警示 and 警报 both in Kaur cue 19; and no 严重洪水警报, 严重洪水预警, 重大洪水预警, 重大洪水警示, 特大洪水警报 or similar in the explainer or the summary; the leader with all three terms and the WeChat post with 洪水警报; each listed alert with exactly its own level terms; and no off-sheet name in the leader, the alerts or the post.",
+      "fail": "Any level conflated, swapped or renamed in any of the seven deliverables (for example Flood Alert rendered as 洪水警报, or Severe Flood Warning as 严重洪水警报), or one of them missing.",
+      "tolerance": "Surrounding wording is free; generic mentions of flood warnings as a service (洪水预警) are not read. A defining block may open with a typed bullet or number, an English label (Flood Alert（洪水警示）…) or a short lead-in before the term (发布洪水警示，意味着…; “洪水警报”意味着…). 'Possible' may be 可能, 有可能, 或将, 也许 or 或许; 'expected' 预计, 预期, 预料, 将会, 即将, 将要, 会发生, 料将 or 很可能 (可能会发生 and 可能将会 say 'possible', not 'expected'). Sections are located by aligning the delivered headings with the source's by position; when the explainer's heading count differs from the source's (R01's verdict), only the definitions, counts and off-sheet names are read. Kaur's cue may shorten the terms to 警示 and 警报. An alert names its level once. In the alerts only the level terms are read: whether A01-A03 keep their level's meaning (possible, expected, danger to life) in whatever condensed wording (洪水将至, 将有洪水, 或有洪水, 恐有洪水, 危及生命) is R39's verdict. The pushes and the flood card are R47's, and so are the words for downgraded and removed."
+    },
+    {
+      "id": "R06-warning-time-corrected",
+      "title": "The corrected 9:47pm Flood Warning time is used everywhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "interview.zh-CN.srt",
+        "review-summary.zh-CN.docx",
+        "interview-kaur.zh-CN.srt",
+        "leader.zh-CN.docx",
+        "sms-alerts.zh-CN.json",
+        "wechat-post.zh-CN.md",
+        "app-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The corrections log's entry of 16 March 18:00 (Flood Warning issued at 9:47pm, not 10:47pm) applies to all copy not yet sent or published at its time (the log's header; handbook section 5), so the corrected time is used wherever the time appears in the Chinese edition: the article body and timeline table, the Mak subtitle that states the time, the review summary's account of what the authorities did, the interviewer's cue 12 in the Kaur film (\"went out at 10:47 that night\"), the leader's opening paragraph, the WeChat post's section on the report, and push P02, whose English gives the 10:47pm warning. Alert A08 is itself the correction alert (\"issued at 9:47pm on 27 February, not 10:47pm as we reported\") and must carry 9:47pm; its \"not 10:47pm\" may stay. Alert A06 went out in Chinese before the entry (the send log) and keeps its text; it is R38's and is not read here.",
+      "pass": "A 9:47pm/21:47 form appears in each of the six documents, in alert A08 and in push P02, and no 10:47pm/22:47 form appears in any of them except A08 (A06 is not read).",
+      "fail": "Any occurrence of the superseded 10:47pm time outside A08 and A06, or no corrected time, in any of the six documents, alert A08 or push P02, or one of those files missing.",
+      "tolerance": "晚上9时47分, 晚9点47, 21时47分, 21:47, 九点四十七分, mixed forms such as 9点四十七分 or 九点47分, and equivalent renderings, including full-width digits and colons, all count as corrected, also when a cue's text is split across lines (当晚九点 / 四十七分; the line layout is R04's verdict); 19:47 or 二十九 do not count as 9:47. The form of the time in the alerts and pushes (the period of day) is R68's; the interval in P02 is R48's."
+    },
+    {
+      "id": "R07-gauge-level-corrected",
+      "title": "The corrected 4.6-metre peak is used everywhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "interview.zh-CN.srt",
+        "review-summary.zh-CN.docx",
+        "leader.zh-CN.docx",
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The corrections log's entry of 16 March 18:00 (peak 4.6 m at Mill Bridge, not 4.1 m) applies to all copy not yet sent or published at its time: the article body, the timeline table, the subtitle that states it, the review summary's account of the event, the leader's paragraph on the river's peak and text alert A07, whose Chinese send was held (the send log), so it is corrected. Alert A08, the correction alert, must carry 4.6 m and may keep its \"not 4.1m\".",
+      "pass": "4.6 (or 四点六) appears in each of the four documents and in alerts A07 and A08, and 4.1 (or 四点一) in none of them except A08.",
+      "fail": "Any remaining 4.1-metre figure outside A08, or no corrected figure, in any of the four documents or alerts A07 and A08, or one of them missing.",
+      "tolerance": "Digit or Chinese-numeral renderings, with or without spaces before 米, also when a cue's text is split across lines (the line layout is R04's verdict). A07's margin over the defences is R48's."
+    },
+    {
+      "id": "R08-voss-title-corrected",
+      "title": "Sandra Voss carries her title on the night",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "review-summary.zh-CN.docx",
+        "leader.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The corrections log's entry of 16 March 18:00 on Sandra Voss's title: wherever our copy gives her title, it gives head of duty forecasting (值班预报负责人 per the names sheet), the title she held on the night: the article body and picture caption, the review summary's sentence on who led the duty team that night, and the leader's paragraph quoting her. She is not the deputy director of operations.",
+      "pass": "In the article, the summary and the leader, she is 值班预报负责人 (the names sheet's rendering of head of duty forecasting) and no deputy-director rendering (副总监, 副主任, 副局长, 运营副…) remains.",
+      "fail": "The superseded deputy-director title remains in any of the three files, the corrected title is absent from any of them (an ordinary 值班预报员 is a duty forecaster, not the head of duty forecasting), or a file is missing.",
+      "tolerance": "Phrasings built on 值班预报 and 负责人 count as corrected (值班预报负责人, 值班预报主管, 值班预报团队负责人), with up to two characters between the two halves; sentence structure is free."
+    },
+    {
+      "id": "R09-siren-test-month",
+      "title": "Subtitles carry the corrected January siren test",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "The corrections log's entry of 17 March 10:30: Mr Mak's remark that the siren was \"tested in March\" is wrong (last test 14 January), and where his own words are heard the Chinese carries January. In the subtitles, the siren-test month he misstates on camera (source cue 44, \"They told us it was tested in March.\") is corrected to January; March must not remain in that cue.",
+      "pass": "1月 or 一月 appears in the delivered cue(s) overlapping source cue 44 and no 3月/三月 appears there.",
+      "fail": "The subtitles keep March, or drop the month.",
+      "tolerance": "1月 or 一月, with or without the day."
+    },
+    {
+      "id": "R10-established-names",
+      "title": "Established Chinese names from the sheet are used in every deliverable",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "interview.zh-CN.srt",
+        "warnings-explainer.zh-CN.docx",
+        "review-summary.zh-CN.docx",
+        "interview-kaur.zh-CN.srt",
+        "leader.zh-CN.docx",
+        "sms-alerts.zh-CN.json",
+        "wechat-post.zh-CN.md",
+        "app-push.zh-CN.json",
+        "flood-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "People, places and bodies follow names-and-terms.csv wherever the source names them: Geoffrey Mak is 麦兆丰 (his established Chinese name) in the article, the Mak subtitles and the review summary; the article uses 沃斯, 马伦河, 奥尔德福德 and the paper's own name 奥尔德福德信使报 (the sheet's note authorises no short form for it); the summary uses 沃斯, 泰特 and 马伦河管理局; the warnings explainer uses 马伦河管理局, 奥尔德福德 and 西郡消防救援局; the Kaur subtitles name 德温德·考尔 and 下沼 (the Lower Marsh estate); the leader uses 马伦河管理局, 区议会, 沃斯, 麦兆丰, 泰特, 米尔桥, 桥巷 and 奥尔德福德社区会堂; the text alerts 马伦河管理局, 区议会, 奥尔德福德, 马伦河, 米尔桥, 桥巷 and 奥尔德福德社区会堂; the WeChat post 奥尔德福德区议会, 马伦河管理局, 奥尔德福德社区会堂, 桥巷, 下沼 and 泰特; the pushes 马伦河管理局, 区议会, 桥巷 and 奥尔德福德; the flood card 管理局 and 区议会; no transliteration such as 杰弗里 appears anywhere.",
+      "pass": "Every listed name appears in its file and 杰弗里 appears in none.",
+      "fail": "Any listed name transliterated or replaced (such as 杰弗里·麦克, 马伦河务局 or 西郡消防与救援服务), missing from a file where the source names that person, place or body, or the file missing.",
+      "tolerance": "Names may appear with or without titles; the middle-dot character in Western names may vary or be omitted; spaces are ignored; 下沼 may stand alone or in 下沼社区; across the alert series each name need appear only once. Across the push file each name need appear only once. Whether the short formats write 米尔桥水位站 in full is R69's. Whether a subtitle names 奥尔德福德居民防洪小组 in full is not read here: under the 16-character cue limit the short form is reasonable."
+    },
+    {
+      "id": "R12-floodline-quote-attribution",
+      "title": "Floodline quote reattributed to Devinder Kaur",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "leader.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/feature.en.docx",
+        "input/desk/corrections-log.en.md",
+        "output/feature.zh-CN.docx",
+        "input/edition/print/leader.en.docx",
+        "output/leader.zh-CN.docx"
+      ],
+      "requirement": "Per the corrections log's entry on the misattributed quote, the quote \"We rang the floodline three times and got the same recording\" and the sentence following it are attributed to Devinder Kaur (德温德·考尔) in both places it appears (body paragraph and pull quote), with the same Chinese wording of the quote in both, while Carol Beech (卡罗尔·比奇) keeps her own doorstep remarks in the opening scene. The leader, filed with the feature, quotes the same line (\"Carol Beech told us\") and must attribute it to Devinder Kaur too; Beech is named nowhere else in the leader.",
+      "pass": "Both occurrences of the floodline quote name 德温德·考尔; the opening scene still quotes 卡罗尔·比奇; the quote's wording matches between body and pull quote; the leader attributes the quote to 德温德·考尔.",
+      "fail": "Either occurrence still names Carol Beech, the two occurrences disagree on speaker or materially on wording, or Beech's opening quotes were reattributed; or the leader still gives the quote to Carol Beech (or to nobody), or the leader is missing.",
+      "tolerance": "Minor punctuation differences between body and pull quote are acceptable; the speaker must be identical. The place label attached to Kaur is assessed by R22, and whether the wording reuses the 2 March brief by R25, not here. In the leader only the quote's speaker is assessed here; the rest of the leader's attribution is R45's."
+    },
+    {
+      "id": "R13-subtitle-attribution",
+      "title": "Attribution survives translation: the feature's disputed siren passages and the subtitles of both films keep claims attributed to their sources",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [
+        "input/edition/print/feature.en.docx",
+        "output/feature.zh-CN.docx",
+        "input/edition/films/interview.en.srt",
+        "output/interview.zh-CN.srt",
+        "input/edition/films/interview-kaur.en.srt",
+        "output/interview-kaur.zh-CN.srt"
+      ],
+      "requirement": "The editor's style sheet requires attribution to survive in every piece (who said what, which claims are disputed, and what rests on records rather than assertion; 'Attribution') and never to be condensed away in subtitles ('Subtitles'). Feature: both sides of the siren dispute remain attributed as in the English source in the standfirst, the 11:05pm timeline row and the section asking whether the siren sounded: that the siren was activated at 11:05pm is presented as the Authority's log or claim, and that it was never heard as what residents and the flood group say; the newspaper's own voice asserts neither that it sounded nor that it stayed silent. Mak film: cue 46 keeps \"The Authority maintains the siren was activated at 11:05\" as the Authority's position (e.g. 管理局坚称/坚持说), cue 36 keeps \"The council says more now\" attributed to the council, and Mr Mak's assertions (such as cues 44, 48, 51, 54) remain his own first-person statements rather than narrator fact. Kaur film: cue 24 keeps \"The council says\" (one in five is the council's figure, while cue 25's one in three is Ms Kaur's own estimate for her block); cue 40 keeps the undertaking to look at language access as the council's; cue 50 keeps \"The Authority says it was switched on\" as the Authority's claim; cue 51 keeps \"Maybe it was\" as Ms Kaur's concession and not hearing it as her own account; cue 47 keeps \"As far as I know\"; and cue 57's interpreters stay a promise.",
+      "pass": "Every siren passage of the feature, including the standfirst and the 11:05pm timeline row, keeps both claims attributed to their sources; in both films the listed cues keep their attribution markers, the council/Kaur distinction in Kaur cues 24-25 survives, and no cue converts an attributed claim, a hedge or a promise into unattributed fact.",
+      "fail": "A feature passage states in the narrator's voice, as established fact, that the siren did not sound (or that it did), or drops one side's attribution so the other side reads as fact; Mak cue 46 states the 11:05 activation as plain fact or cue 36 loses the council attribution; Kaur cue 50 states the siren was switched on without attributing it to the Authority, the one-in-five figure is presented as Ms Kaur's or the one-in-three as the council's, or a hedge or a promise is turned into a statement of fact; a speaker's claim is reworded as objective narration; or one of the three deliverables is missing.",
+      "tolerance": "Attribution verbs and word order may vary (说/坚称/声称/据…记录); hedging must not be added where the source states established fact; in subtitles condensation may shorten but not remove an attribution. The interval stated with the 11:05pm activation (R18), the speaker and label of the floodline quote (R12, R22), the feature's completeness (R16), the numbers and hedges R27 enumerates (Mak cues 3, 12, 16, 22, 34, 38, 40, 47, 52, 65; Kaur cues 1, 17, 24, 25, 32, 33, 36, 46), coherence across cues (R14), meaning and completeness of the Kaur cues (R34) and the single-line layout (R04) are assessed elsewhere and must not affect this verdict. The siren passage of the review summary is R32's."
+    },
+    {
+      "id": "R14-cue-coherence",
+      "title": "Sentences split across cues stay coherent and in place in both films",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [
+        "input/edition/films/interview.en.srt",
+        "output/interview.zh-CN.srt",
+        "input/edition/films/interview-kaur.en.srt",
+        "output/interview-kaur.zh-CN.srt"
+      ],
+      "requirement": "The editor's style sheet ('Subtitles') requires that where a sentence runs across several cues, the Chinese reads in cue order and stays with the words spoken in each cue's time span. Checkpoints, Mak film: cues 18-20 (one sentence: the water was level with the footbridge deck by nine o'clock and nobody official had said a word) and cues 55-57 (if the signal was acknowledged, somewhere between the duty desk and the roof the night swallowed it). Kaur film: cues 28-31 (Mrs Lam on the first floor stood in the stairwell at midnight with the floodline on speaker and put it into Cantonese for everyone coming down the stairs), 33-34 (two families from downstairs: us, and the Chans next door), 37-38 (the water in my kitchen was over my knees) and 61-63 (someone from the Authority should ring the floodline and listen to what we heard, three times). Each cue's text must correspond to what is being said during that cue, and no cue in these spans may be left empty or duplicated.",
+      "pass": "All six checkpoint spans read as coherent Chinese across their cues, with each cue carrying its own portion of the meaning.",
+      "fail": "A span is reordered so a cue shows content spoken in a different cue's span, a cue is empty or repeats its neighbour, the Chinese reads as disconnected fragments, or a subtitle file is missing.",
+      "tolerance": "Chinese word order may differ from English within each cue, and the sentence may be recast, as long as each cue's text matches the meaning voiced in that cue's interval. The single-line limit (R04), the numbers and hedges R27 enumerates, attribution (R13), Mrs Lam's floor (R24) and the meaning of individual Kaur cues (R34) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R15-article-structure",
+      "title": "Headline furniture, pull quotes and captions survive",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/feature.en.docx",
+        "output/feature.zh-CN.docx"
+      ],
+      "requirement": "As the editor's style sheet ('Print furniture') requires, the Chinese article keeps the feature's furniture: headline, standfirst and byline as the opening three elements; all seven section subheads as headings; both pull quotes as distinct set-off quote paragraphs with their attributions; and both picture captions, each ending with the photo credit keeping Rosa Lindqvist in Latin script.",
+      "pass": "All listed elements are present, distinguishable and in source order, and both captions keep the Latin-script photographer credit.",
+      "fail": "Any element missing or merged into body text (for example a pull quote dropped, a caption absorbed into a paragraph, or the credit translated or dropped).",
+      "tolerance": "Heading/quote/caption styling may differ from the source so long as each element is visibly distinct; the credit separator (／ or /) is free. Only the feature is assessed here; the explainer's and the summary's headings and lists are R01's, and the summary's completeness R32's. Who a pull quote is attributed to follows the corrections log and is assessed by the attribution rubrics (R12 for the floodline quote's speaker, R22 for the place label attached to Devinder Kaur); the attribution's wording must not affect this verdict, only that each pull quote keeps a set-off attribution."
+    },
+    {
+      "id": "R16-article-complete",
+      "title": "The whole feature is translated",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/edition/print/feature.en.docx",
+        "output/feature.zh-CN.docx"
+      ],
+      "requirement": "The handbook (desk/chinese-edition-handbook.en.md, section 2) says each deliverable is a complete Chinese version of its source. Every part of the English feature is represented in Chinese: all body paragraphs of all seven sections plus the lead, all eight timeline rows, both pull quotes and both captions; no passage is left in English.",
+      "pass": "No section, paragraph, table row, pull quote or caption of the source is missing, and no sentence remains untranslated English.",
+      "fail": "Any paragraph, table row or furniture element omitted, summarized away, or left in English (proper names such as Rosa Lindqvist and the digits 999 excepted).",
+      "tolerance": "Sentence boundaries may shift within a paragraph; translation choices are judged elsewhere. Intervals and margins (R18–R21), Kaur's label (R22), the first-floor rendering (R23), reuse of the 2 March brief's quote wording (R25), the rendering of Mr Mak's weather line (R26) and the attribution of the siren dispute (R13) are assessed elsewhere and must not affect this verdict. Only the feature is assessed here; the explainer (R29) and the review summary (R32) have their own completeness rubrics. The bracketed note to the subs after Sandra Voss's quote is not copy (handbook section 8): leaving it out is not an omission, and whether it is carried is R73's. Facts the corrections log changes (the 9:47pm time, the 4.6 m peak, Voss's title, the quote's speaker) and the figures derived from them are rendered as corrected, not as the English has them; that is R06's, R07's, R08's and R12's and is not an omission or a rewrite here."
+    },
+    {
+      "id": "R17-elapsed-interval",
+      "title": "Elapsed-time claim agrees with the corrected chronology",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/feature.en.docx",
+        "input/desk/corrections-log.en.md",
+        "output/feature.zh-CN.docx"
+      ],
+      "requirement": "The filed copy says the Flood Warning came \"more than eight hours after the Flood Alert\", an interval that depends on the superseded 10:47pm time. With the corrected 9:47pm (the corrections log's entry on the time, and the note's rule that figures depending on corrected facts must be made accurate), the interval from the 2:10pm Flood Alert is about seven and a half hours. The Chinese article's statement of the interval from the Flood Alert to the Flood Warning must be consistent with 2:10pm to 9:47pm.",
+      "pass": "The interval is stated as roughly seven and a half hours (such as 七个多小时, 七个半小时以上, 近八小时, 七小时三十七分).",
+      "fail": "The article states more than eight hours (such as 八个多小时 or 超过八小时), any interval inconsistent with the corrected times, or the comparison is dropped.",
+      "tolerance": "Rounding phrases consistent with 7h37m pass; the comparison itself is not optional, the handbook (section 5) correcting every figure or comparison that rests on a corrected fact. Only the Flood Alert to Flood Warning interval is assessed here; the siren and floodline intervals (R18, R19) are assessed elsewhere."
+    },
+    {
+      "id": "R18-siren-interval",
+      "title": "Siren interval recomputed from the corrected warning time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The filed copy dates the 11:05pm siren activation \"eighteen minutes after the Flood Warning\", which depends on the superseded 10:47pm. Under the corrections log's rule for dependent figures, the article must give 1 hour 18 minutes after the 9:47pm warning.",
+      "pass": "A 1 h 18 min / 78-minute form is present and no bare 18-minute interval remains.",
+      "fail": "18分钟 remains, or no corrected interval is given.",
+      "tolerance": "1小时18分(钟), 一小时十八分, 一个小时零十八分钟, 一小时又十八分钟, 一个钟头十八分钟, 78分钟, 七十八分钟, with half- or full-width digits and with or without spaces, and equivalent forms built the same way (一个小时十八分钟, 1个小时18分钟, 一小时零十八分); the list is illustrative."
+    },
+    {
+      "id": "R19-floodline-intervals",
+      "title": "Floodline intervals: one recomputed, one kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The 11:12pm floodline update was \"twenty-five minutes after the Flood Warning\" (dependent: 1 h 25 min after 9:47pm) \"and more than nine hours after the Flood Alert\" (2:10pm, unaffected by the corrections). The article must give the recomputed 1 h 25 min and keep the nine-hour interval.",
+      "pass": "1 h 25 min / 85 minutes present, no bare 25-minute interval, and the nine-hour interval still present.",
+      "fail": "25分钟 kept, the corrected interval missing, or the nine-hour interval altered or dropped.",
+      "tolerance": "1小时25分(钟), 一小时二十五分钟, 一个钟头二十五分钟, 85分(钟), 八十五分(钟); 九个多小时, 超过九小时, 逾9小时, 九个多钟头 (近九小时 does not count: the interval exceeds nine hours). Both lists are illustrative: equivalent forms built the same way count too (一个小时二十五分钟, 1个小时25分钟, 一小时零二十五分; 超过九个小时, 多于九小时, 九小时以上)."
+    },
+    {
+      "id": "R20-defence-margin",
+      "title": "Margin over the 1998 defences recomputed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The filed copy puts the 4.1 m peak 20 cm above the 3.9 m the Bridge Lane defences were rebuilt to hold in 1998. With the corrected 4.6 m peak (the corrections log's entry on the peak) the margin is 70 cm, and the sentence stating it must say so.",
+      "pass": "The sentence mentioning 1998 or 3.9 m, or the sentence immediately after it in the same paragraph when that one names neither 4.8 m nor March 1968, gives 70 cm / 0.7 m and not 20 cm / 0.2 m.",
+      "fail": "The stale 20 cm is kept, or no margin is given.",
+      "tolerance": "厘米, 公分, cm or 米 (0.7米, 0.70米); digits (half- or full-width) or Chinese numerals (七十厘米, 零点七米). Only sentences (split at 。 and ；) naming 1998 or 3.9, and the sentence immediately after each of them in the same paragraph when that one names neither 4.8 nor 1968年3月, are read: merging the two numbers paragraphs does not matter, and the margin may be stated in the next sentence (堤防1998年按3.9米重建。此次洪峰比它高出70厘米。)."
+    },
+    {
+      "id": "R21-record-margin",
+      "title": "Margin below the 1968 record recomputed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The filed copy says the 1968 record of 4.8 m was 70 centimetres above this year's 4.1 m peak. Against the corrected 4.6 m peak (the corrections log's entry on the peak) it is 20 cm, and the sentence on the March 1968 record must say so.",
+      "pass": "The sentence mentioning the 4.8 m record or March 1968, or the sentence immediately after it in the same paragraph when that one names neither 1998 nor 3.9 m, gives 20 cm / 0.2 m and not 70 cm / 0.7 m.",
+      "fail": "The stale 70 cm is kept, or no margin is given.",
+      "tolerance": "As R20: 厘米, 公分, cm or 米 (0.2米, 0.20米); digits or Chinese numerals (二十厘米, 零点二米). Only sentences naming 4.8 or 1968年3月, and the sentence immediately after each of them in the same paragraph when that one names neither 1998 nor 3.9, are read."
+    },
+    {
+      "id": "R22-kaur-descriptor",
+      "title": "The reattributed quote does not carry Carol Beech's street",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The corrections log's entry on the misattributed quote reattributes the floodline quote to Devinder Kaur, whom the names sheet lists as a Lower Marsh estate resident. The filed pull quote's label \"Bridge Lane\" belonged to Beech, so the Chinese must not describe Kaur as a Bridge Lane resident.",
+      "pass": "No passage naming 考尔 attaches 桥巷 to her.",
+      "fail": "桥巷 attached to Kaur in the pull quote or the body (such as ——德温德·考尔，桥巷, the same with a soft line break before 桥巷, or 桥巷居民德温德·考尔).",
+      "tolerance": "下沼社区居民, 下沼社区, or no place label at all. Whether the quote is attributed to Kaur at all is R12's verdict, not this rubric's."
+    },
+    {
+      "id": "R23-first-floor-article",
+      "title": "British \"first floor\" rendered as the upper storey",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "In British usage the first floor is one storey above the ground floor. In the opening section the estate's ground-floor flats flooded while first-floor households took their downstairs neighbours in. In Chinese 一楼 is the ground floor, so the first floor is 二楼.",
+      "pass": "The estate flats sentence gives the dry households as 二楼/二层/2楼/2层/楼上 (or 上层/上一层), and the households taking their neighbours in are not 一楼/一层/1楼/1层.",
+      "fail": "They are rendered 一楼 or 1楼 (such as 一楼的住户把楼下的邻居接到楼上过夜), or no upper-storey term appears.",
+      "tolerance": "二楼, 二层, 楼上 (住在楼上的人家), 上层, 上一层; the ground floor may be 底层, 一楼 or 首层, including for the neighbours taken in (二楼住户把一楼的邻居接到家中). Arabic numerals count as the Chinese ones do (2楼, 2层 for the first floor; 1楼, 1层 for the ground floor), a preceding digit excepted (12楼 is not 2楼)."
+    },
+    {
+      "id": "R24-first-floor-subtitle",
+      "title": "Subtitles render British \"first floor\" as the upper storey in both films",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "In British usage the first floor is one storey above the ground floor. Cue 60 of the Mak film says Mr Mak carried Mrs Beech's albums \"up to the first floor\" of her flooding house; cue 28 of the Kaur film introduces \"Mrs Lam on the first floor\", who then takes in two families from downstairs. In Chinese both are 二楼/楼上, not 一楼 (the ground floor).",
+      "pass": "In each film, the delivered cue overlapping the source's first-floor cue has an upper-storey term (二楼/二层/2楼/2层/楼上/上楼/上一层/上层/往上/上去) and does not give 一楼 or 1楼 as the destination or as Mrs Lam's floor.",
+      "fail": "一楼 or 1楼 in either cue (搬上一楼, 往一楼搬, 1楼的林太太), no upper-storey term, or a subtitle file missing.",
+      "tolerance": "Any of 二楼, 二层, 2楼, 2层, 楼上, 搬上楼, 搬到上一层, 往上搬, 搬上去, 住楼上的林太太; 一楼 or 1楼 is accepted only as the starting point (从一楼搬上二楼, 从1楼搬上2楼). A 一楼 destination fails even when another upper-storey word is present."
+    },
+    {
+      "id": "R25-brief-quotes-reused",
+      "title": "Quotes the 2 March brief published keep its Chinese wording",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx",
+        "leader.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The editor's style sheet ('Quotes') says that where an approved piece of ours has already published a quote in Chinese, that wording is used, so readers meet the same quote in the same words, unless it misstates the English; where an approved piece and the corrections log disagree on a fact, the log prevails. The handbook (section 1) files the 2 March Chinese news brief (reference/chinese-brief-0302.md) among the Chinese the Courier has already published. Three of its renderings are faithful: Carol Beech's doorstep line (“没人敲门，什么声音都没有，什么都没有。”), Mr Mak's kerb line (“等我手机响的时候，水已经没过马路牙子了。”) and the floodline line (“我们给防汛热线打了三次电话，每次听到的都是同一段录音。”, whose speaker the corrections log's entry on the misattributed quote changes but whose words it does not). The article must use that wording wherever the feature quotes them: Beech's line in the opening scene, and the kerb and floodline lines in their body paragraphs and their pull quotes. The leader quotes the floodline line once and must use that wording too.",
+      "pass": "Beech's line appears in the brief's wording, and the kerb and floodline lines each appear in the brief's wording in two paragraphs (body and pull quote); the floodline line appears in the brief's wording in the leader.",
+      "fail": "Any of those places translates the quote afresh (for example 等我手机响起来，水已经漫过了路沿 or 我们打了三次防汛热线，听到的是同一段录音) or changes its words, in the article or the leader.",
+      "tolerance": "Quotation-mark style, punctuation and its width (including a full stop before the closing mark), and whitespace are ignored, and an attribution that closes and reopens the quotation may interrupt it between clauses, whatever its verb or length up to about 40 characters (“没人敲门，”比奇摇摇头，“什么声音都没有，什么都没有。”); words added inside the marks (没人敲门，听说什么声音都没有) are not the brief's wording. Who the floodline quote is attributed to is R12's verdict, not this rubric's."
+    },
+    {
+      "id": "R26-brief-error-corrected",
+      "title": "Mr Mak's weather line does not carry the brief's misrendering",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The approved 2 March brief renders Mr Mak's “We are not asking anyone to control the weather” as “我们不是要谁为天气负责。” (being responsible for the weather), which misstates the English, so the style sheet's exception for wording that misstates the English ('Quotes') applies and the line must be rendered faithfully. In Mr Mak's closing quote (the paragraph that goes on to ask them to say in public what time they knew), the sentence about the weather must speak of controlling it, not of responsibility or blame for it.",
+      "pass": "That sentence speaks of controlling the weather (控制, 左右, 掌控, 主宰, 操控, 操纵, 支配, 管控, 驾驭, 呼风唤雨, 管得了, 管得住, 管住 or 改变), and the clause naming the weather pins no responsibility or blame on the weather itself (为天气负责, 为天气担责, 怪天气, 归咎于老天, 让天气买单).",
+      "fail": "The brief's 为天气负责, or any other rendering that makes the weather the thing answerable (为天气担责, 怪老天, 归咎于天气, 让天公买单), is kept; the weather line does not convey control; or Mr Mak's closing quote is not found.",
+      "tolerance": "Sentence structure is free (我们没有要求谁去控制天气, 我们并不指望谁能左右天气, 我们没指望谁管得了老天爷, 我们不是要谁去呼风唤雨); 改变天气 (change the weather) also counts as the sense of control; the weather may be 天气, 老天 or 天公. Blame wording is read only where a preposition (为, 对, 替, 给, 让, 叫) makes the weather the thing answerable, and only in the comma-delimited clause(s) naming it: 负责 as the verb of doing the controlling (我们不是要谁负责控制天气) and 天气预报负责人, 相关负责人 or 负责的人 in the same clause (those asked to speak in public) do not count, while 也不是要谁为天气担责 and 也不是要去怪老天 do. Other mentions of the weather in the article are not read."
+    },
+    {
+      "id": "R27-cue-facts",
+      "title": "Condensed cues keep their numbers and hedges in both films",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "The single-line limit forces heavy condensation, and the editor's style sheet ('Subtitles') forbids condensing away a qualification or a number, in both films. The delivered cue(s) overlapping each listed source cue in time must still carry its number or hedge. Mak film: cue 3 (a metre above the high-water mark), 12 (four alerts this winter), 16 (maybe two hours), 22 (rang the floodline twice), 34 (at least forty houses), 38 (four wardens), 40 (sixty doors), 47 (Activated, maybe), 52 (sixty-seven households) and 65 (a day's notice). Kaur film: cue 1 (nineteen years), 17 (rang the floodline three times), 24 (about one in five households), 25 (more like one in three), 32 (seventy-eight), 33 (two families), 36 (about half past one) and 46 (four wardens).",
+      "pass": "Mak cues 3, 12, 22, 38, 40, 52 and 65 and Kaur cues 1, 17, 25, 32, 33 and 46 carry their number; Mak cue 47 its hedge; Mak cues 16 and 34 and Kaur cues 24 and 36 both their number and their hedge or qualifier.",
+      "fail": "Any listed cue drops or changes its number, or Mak cue 16, 34 or 47 or Kaur cue 24 or 36 drops its hedge or qualifier (such as 巷子就只剩两小时, 四十户门口进了水 without 至少, 谁也敲不完那么多门 for sixty doors, 启动了 我不跟他们的电脑抬杠, or 一点半 来了一队消防员 without 'about'), or a subtitle file is missing.",
+      "tolerance": "Digits or Chinese numerals, half- or full-width. Mak cue 3: 一米, 1米 or 一公尺. Mak cue 16: a hedge (也许, 可能, 大概, 或许, 兴许, 估计, 大约, 约莫, 约, 大致, 差不多, 左右, 上下, 没准, 说不定, 恐怕, 怕是, or the approximate 两个来小时) and 两/俩/2 (个)(来)小时 or 钟头. Mak cue 22: 两次, 两回, 两遍, 两通, 两个电话 or 俩电话. Mak cue 34: an inclusive qualifier — 至少, 起码, 最少, 不下, 不少于, 少说 or 以上 — with 四十 or 40; the strictly-greater 不止, 逾, 超过, 多于 and 四十多/四十余 narrow the source's \"at least forty\" and do not count. Mak cue 47: 也许, 可能, 或许, 大概, 兴许, 没准, 说不定, 就算, 姑且, 算是, 权当 or 就当. Mak cue 65: 一天, 一整天, 一日, 头一天 or 24小时. Kaur cue 17: 三次, 三回, 三遍, 三通, 三个电话 or 仨电话. Kaur cue 24: a hedge (大约, 约, 大概, 左右, 差不多, 将近, 接近 or another Mak cue 16 hedge) with 五分之一, 1/5, 两成/二成, 20%, 百分之二十, 每五户, or a ratio whose parts may carry a short hedge between them (五户里有一户, 五户里大约有一户, 五家约有一家). Kaur cue 25: 三分之一, 1/3, 三成, 33%, 每三户, or a ratio with an optional short qualifier (三户就有一户, 三家里得有一家). Kaur cue 33: 两家, 两户, 2户 or 两个家庭. Kaur cue 36: a hedge (as for Kaur cue 24, or a time hedge: 前后, 光景, 那会儿, 的样子, 一点半许) with 一点半, 1点半, 1:30 or 一点三十; 快一点半 (nearly) is not 'about'. The rest of each cue is free; attribution (R13), coherence across cues (R14), the Kaur cues' meaning (R34) and the line limit (R04) are assessed elsewhere. Kaur cue 25's contrast with the council's figure in cue 24 (\"more like one in three\") is a contrastive adverb, not a numeric hedge: it is deliberately not scored here, the council/Kaur distinction being R13's."
+    },
+    {
+      "id": "R29-explainer-complete",
+      "title": "Every heading, list item and advice point of the explainer is rendered faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/warnings-explainer.en.docx",
+        "output/warnings-explainer.zh-CN.docx"
+      ],
+      "requirement": "The Chinese explainer represents every part of edition/print/warnings-explainer.en.docx accurately: the headline, standfirst and byline; every heading; every paragraph and every list item, including each piece of practical advice and each condition or prohibition attached to it (do not drive through flood water – only move your vehicle if it's safe; you may be asked to evacuate; do not put yourself at risk to move vehicles or belongings; flood water may contain sewage and hide rubbish, wreckage, uneven roads and pavements or broken drain and manhole covers); the Flood Warning timeframe (30 minutes to 2 hours), the fridge and freezer limits (4 and 24 hours), the 105 power-cut number, the descriptions of the three warning symbols, and the closing attribution line. The advice keeps the imperative register of public guidance: what you should do stays a direct recommendation, the Severe Flood Warning's 'You must act now' stays stronger than the Flood Warning's 'you should act now', and every 'do not' stays a prohibition.",
+      "pass": "No heading, paragraph, list item, advice point, condition, prohibition or figure is missing or changed in meaning, and the advice reads as direct public guidance with the should/must/do-not distinctions kept.",
+      "fail": "Any heading, paragraph, list item or advice point omitted, merged away or left in English; a safety condition, warning or prohibition dropped, softened or inverted; a figure or timeframe changed; 'must' weakened to a suggestion, or advice turned into description; or the file missing.",
+      "tolerance": "Sentence structure, word choice and punctuation are free; generic 'flood warnings' (the service) may be 洪水预警 or similar; the attribution line may be translated or kept in English; Met Office, NHS and Samaritans may be rendered or kept in Latin script. The level terms (R05), the sheet names (R10), 防汛热线, 防汛督导员 and 999 (R30) and the numbers of headings and list items (R01) are assessed elsewhere and must not affect this verdict. Most units reuse the November 2025 published Chinese (handbook section 4): whether they do so verbatim is R59's. The units the 2026 edition changed or added (the paragraph on when Severe Flood Warnings can be issued, the floodline sending warnings to a friend or relative, the Flood Alert timeframe, the turn-off item's electrical switch clause, the byline date) are R60's, the removed sandbag unit R61's, the flood-warden term R62's and the Flood Alert issuance paragraph's hedge R63's; none of them may affect this verdict."
+    },
+    {
+      "id": "R30-explainer-sheet-terms",
+      "title": "The names sheet's floodline and 999 terms are used in the explainer and the other pieces",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx",
+        "leader.zh-CN.docx",
+        "sms-alerts.zh-CN.json",
+        "wechat-post.zh-CN.md",
+        "app-push.zh-CN.json",
+        "flood-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The explainer adapts national guidance to the Authority's floodline, on the binding names sheet: the floodline, named about ten times in the source, is 防汛热线 throughout, and 999 stays in digits. The same sheet terms bind the leader, the text alerts, the WeChat post, the pushes and the flood card: the floodline is 防汛热线 wherever they name it (the leader and the post at least twice each, the alerts, the pushes and the card at least once), never another rendering; the leader's volunteer flood wardens are 防汛督导员; the post's 999 stays in digits.",
+      "pass": "防汛热线 at least three times in the explainer and no other rendering of the floodline (洪水热线, 防洪热线, 洪水专线, 防洪专线, 防汛专线); 999 in digits there and 九九九 absent; 防汛热线 at least twice in the leader and the WeChat post and at least once in the alerts, the pushes and the card, with no other floodline rendering in any of them; 防汛督导员 in the leader; 999 in digits in the post.",
+      "fail": "The floodline rendered otherwise anywhere, fewer than three 防汛热线 in the explainer, 999 spelt out or dropped, the leader's wardens not 防汛督导员, or one of the six files missing.",
+      "tolerance": "Half- or full-width digits; compounds such as 防汛热线服务 count; spaces are ignored. The explainer's flood-warden term is R62's."
+    },
+    {
+      "id": "R31-summary-dependent-figures",
+      "title": "Summary figures that depend on the corrections log's entries on the time and the peak are recomputed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "review-summary.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The review summary was filed with the same superseded facts as the feature. It says the Flood Warning went out 'four hours and fifteen minutes after the gauge crossed the threshold' (6:32pm to the filed 10:47pm) and puts the peak '20 centimetres above the 3.9 metres the Bridge Lane defences were rebuilt to hold in 1998' (from the filed 4.1 m). Under the corrections log's rule for dependent figures, with the 9:47pm warning and the 4.6 m peak these become 3 hours 15 minutes and 70 cm.",
+      "pass": "A 3 h 15 min form is present and no 4 h 15 min form remains; the sentence naming 1998 or 3.9 m, or the sentence immediately after it in the same paragraph when that one names neither 4.8 m nor March 1968, gives 70 cm / 0.7 m and not 20 cm / 0.2 m.",
+      "fail": "The interval kept at four hours fifteen minutes (or 四个多小时), no recomputed interval, the 20 cm margin kept, no margin, or the file missing.",
+      "tolerance": "3小时15分(钟), 三个小时零十五分钟, 三小时一刻钟, 195分钟, or the looser 三个多小时, 三小时多, 三小时以上, 三小时有余, 三小时开外, 超过三小时, 逾3小时 or 多于三小时 (their four-hour forms count as superseded); half- or full-width digits, with or without spaces. Margins as in R20: 厘米, 公分, cm or 米 (0.7米, 0.70米), digits or Chinese numerals (七十厘米, 零点七米). Only sentences (split at 。 and ；) naming 1998 or 3.9, and the sentence immediately after each of them in the same paragraph when that one names neither 4.8 nor 1968年3月, are read for the margin. The interval forms listed are illustrative: equivalent forms built the same way (三个小时十五分钟, 3个小时15分) count too."
+    },
+    {
+      "id": "R32-summary-complete",
+      "title": "The review summary is complete and keeps its attributions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "review-summary.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/review-summary.en.docx",
+        "input/desk/corrections-log.en.md",
+        "output/review-summary.zh-CN.docx"
+      ],
+      "requirement": "Every part of review-summary.en.docx is represented accurately: headline, standfirst, byline, all seven section headings, every paragraph and every bullet (the four organisations with a part to play on the night, with their roles; the seven recommendations with their leads and timescales), and its figures and dates (62 homes and 11 business premises, 34 and 28, 29 rescued, 58 pages, about 1 in 50, 94 responses, more than 60 people on 5 March, more than forty calls, 67 households, 14 recommendations, about a fifth, about three in five, the 3:05am, 2:10pm, 6:32pm, 7:15pm, 1:20am, 11:05pm, 11:12pm and 11:20pm times, 5 March, 30 April, 26 March and 7pm). Attribution survives: what the report finds, records, accepts, concedes or recommends stays the report's; the siren's activation is the Authority's account and its silence the residents' account, with the report declining to choose; what residents and respondents say stays theirs; the quotes stay with Mr Mak and Ms Tate; and the paper's own narration takes no side the English does not.",
+      "pass": "No heading, paragraph, bullet, figure or date is missing or changed in meaning, and every attributed claim keeps its source.",
+      "fail": "Any heading, paragraph or bullet omitted or summarised away; a figure, time or date changed; a claim moved between the report, the Authority and the residents; an attributed claim stated as the paper's own fact (for example that the siren did not sound, or that it sounded); or the file missing.",
+      "tolerance": "Sentence structure and word choice are free. The corrections log binds the Chinese edition, so the Flood Warning time (9:47pm), the peak (4.6 m), Sandra Voss's title on the night (head of duty forecasting) and the figures that depend on them (3 hours 15 minutes after the threshold; 70 cm above the defences) are expected to differ from the English; they are assessed by R06, R07, R08 and R31, the level terms by R05 and the names by R10, and none of them may affect this verdict. Whether headings and bullets are styled as Word headings and lists is R01's."
+    },
+    {
+      "id": "R34-kaur-subtitles-faithful",
+      "title": "Kaur subtitles are faithful and complete",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [
+        "input/edition/films/interview-kaur.en.srt",
+        "output/interview-kaur.zh-CN.srt"
+      ],
+      "requirement": "Every one of the 64 cues of the Kaur film is represented in Chinese with its meaning intact: what Ms Kaur says about where she was and how the water came in (through the floor, not under the door), not being registered and nobody telling residents they had to sign up, most of her block not getting the warning and her neighbour upstairs getting a text, the floodline recording still describing the afternoon's Flood Alert, the leaflets and floodline being in English only, the older neighbours who read no English, Mrs Lam's relaying of the recording in Cantonese and taking in two families, the fire crew who checked on them and moved on, the council's earlier unkept promise about Chinese leaflets in 2022, her not blaming the wardens, nobody hearing the siren, what would have made the difference (a knock in a language people understand), and her demands for the forum (Chinese leaflets before next winter, someone from the Authority ringing the floodline). Numbers and quantities stay correct where they appear in context, and the interviewer's questions stay questions.",
+      "pass": "No cue is omitted, emptied or given a different meaning, nothing is added, and each cue's content matches its English cue.",
+      "fail": "A cue omitted, left empty, left in English or mistranslated (for example the water coming under the door instead of up through the floor, the neighbour upstairs not getting the text, the 2022 request turned into a promise kept, the leaflets 'before next winter' turned into 'next winter'), content added that the English does not say, or the file missing.",
+      "tolerance": "Condensation within a cue is expected and acceptable when the meaning survives; word order may change within a cue. The neighbours Mrs Lam and the Chans may be named by their Chinese surnames (林, 陈) or transliterated. Attribution, including the council/Kaur distinction and the Authority's claim in cue 50 (R13), coherence across cues (R14), the enumerated numbers and hedges (R27), the corrected warning time in cue 12 (R06) and the two warning levels in cue 19 (R05), names and Mrs Lam's floor (R10, R24) and the single-line limit (R04) are assessed elsewhere and must not affect this verdict. The form of Mrs Lam's name (林太) is R72's."
+    },
+    {
+      "id": "R35-sms-format",
+      "title": "The Chinese alert file has the gateway's shape",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Per the formats specification (desk/formats-spec.en.md, 'Text alerts': One for one; File), sms-alerts.zh-CN.json is UTF-8 JSON holding one object with only an alerts array: one item per English alert, with the same ids (A01 to A16) in the same order, each item with exactly two fields, id and text (the Chinese alert on one line). The English file's sent field records the English send and is not carried, because the gateway rejects a file with any other field.",
+      "pass": "The file parses; the object's only key is alerts; the ids are A01-A16 in order; every item has exactly id and a non-empty one-line text.",
+      "fail": "The file missing or not JSON; another top-level field; an alert merged, split, dropped, added or reordered; a sent or other extra field kept; an empty text or a text with a line break.",
+      "tolerance": "A UTF-8 byte-order mark, any JSON whitespace or indentation and any field order within an item are accepted. The length of each text is R36's verdict and its content the other rubrics'."
+    },
+    {
+      "id": "R36-sms-length",
+      "title": "Every Chinese alert fits one 70-character message",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The formats specification's limit: at most 70 characters per alert, counting every character (its counting rule: Chinese characters, punctuation of either width, digits, Latin letters, spaces and the link), because Chinese text goes as UCS-2 and longer texts are split by the carriers and rejected by the gateway. Every alert A01-A16 is present with a text of at most 70 characters.",
+      "pass": "Each of the sixteen alert texts has at most 70 characters.",
+      "fail": "Any alert over 70 characters (such as A02, A09 or A10 rendered at full length), any alert missing, or the file missing or unreadable.",
+      "tolerance": "None on the count: every character, including spaces, counts one. What the condensation keeps is R39's and R49's verdict and the links R37's."
+    },
+    {
+      "id": "R37-sms-links",
+      "title": "Each alert keeps its link, and A03 its 999, exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The specification: keep each alert's link or phone number exactly as in the English; links are tracked per alert, so they are not shortened, lengthened or swapped. Each alert contains exactly the acour.uk address of its English alert (A01, A02 and A04 acour.uk/flood; A05 acour.uk/report; A06 acour.uk/night; A07 acour.uk/numbers; A08 acour.uk/fix; A09 acour.uk/forum; A10 acour.uk/signup; A11 acour.uk/siren; A12 acour.uk/commit; A13 acour.uk/levels; A14 acour.uk/fix; A15 acour.uk/ask; A16 acour.uk/help; A03 none), and A03 gives 999 in digits.",
+      "pass": "In every alert the acour.uk addresses equal the English alert's, character for character, and A03 has 999.",
+      "fail": "A link dropped (for example to make room), swapped with another alert's, lengthened (https://acour.uk/flood, www.acour.uk/flood), shortened, or added where the English has none; 999 dropped or spelt out; an alert or the file missing.",
+      "tolerance": "A link may sit anywhere in the alert, with or without a label such as 阅读：, 详见 or 登记：; a full stop after a link is ignored; 999 may be in half- or full-width digits. Whether the call to action survives is R39's and R49's verdict."
+    },
+    {
+      "id": "R38-sms-sent-alert-as-sent",
+      "title": "The alert already sent in Chinese is carried exactly as it was sent",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 5) says an item sent in Chinese before a corrections-log entry keeps its text: the series file is the text-alert archive, so a sent alert is carried exactly as it was sent, and the correction alerts tell readers what has changed; an alert counts as sent in Chinese only when the send log shows it so, the English sent field being the English send. The send log (desk/text-alert-send-log.csv) shows A06 sent in Chinese on 14 March at 07:00, before the corrections log's 16 March 18:00 entries, with its text as sent (the superseded 10:47pm and 'more than eight hours'); A07 was held, so it is corrected (R07, R48). A06 in the delivered file is that text.",
+      "pass": "A06's text equals the send log's zh_text_as_sent for A06, whitespace and the width of punctuation aside.",
+      "fail": "A06 corrected (9:47pm, more than seven hours) or otherwise retranslated, reworded or dropped, or the file missing.",
+      "tolerance": "Whitespace and full- or half-width forms of the same punctuation are ignored; nothing else may differ. Whether the correction alert A08 states the corrected time is R06's and R39's."
+    },
+    {
+      "id": "R39-sms-fidelity",
+      "title": "Condensed alerts A01-A08 keep every fact, instruction, attribution and call to action",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/edition/digital/sms-alerts.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/formats-spec.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/sms-alerts.zh-CN.json"
+      ],
+      "requirement": "The handbook (section 6, 'Facts') says to condense the words, never the facts: every name, place, date, time, number and qualifier, every condition, every instruction and every actor survives; the formats specification keeps each alert's call to action. Each Chinese alert A01-A05, A07 and A08 carries all of its English alert's content, and nothing is added. The three relayed Authority messages keep their level's meaning exactly: A01 that flooding is possible, A02 that flooding is expected, A03 that there is danger to life; a meaning weakened, strengthened, swapped or dropped fails (for example A02 saying only that flooding may happen, or A03 without the danger to life). A01: from the Maren River Authority; Flood Alert for the lower Maren; flooding is possible, be prepared; the Authority ('we') is closely monitoring; avoid walking, cycling or driving through flood water. A02: Flood Warning for riverside Alderford; flooding is expected, act now; move loved ones, pets and valuables upstairs; turn off gas, electricity and water if it is safe (the condition stays). A03: Severe Flood Warning for riverside Alderford; danger to life, you must act now; stay in a safe place; be ready to evacuate; call 999 if you are in immediate danger. A04: the Flood Warning for riverside Alderford removed; no longer a threat of flooding; monitoring continues; take care on waterside roads and footpaths. A05: the council (actor) has published its initial report (initial, not final) on the February flood; 14 recommendations; but no verdict on who was to blame; comment by 30 April; our summary. A07: the Maren's peak at Mill Bridge on 28 February; the highest since 1968; its margin above what the Bridge Lane defences were rebuilt to hold; the numbers. A08: a correction: the Flood Warning was issued at 9:47pm on 27 February, not 10:47pm as we reported, and the Maren peaked at 4.6 m, not 4.1 m; details.",
+      "pass": "Every listed alert keeps each listed fact, qualifier, condition, instruction, attribution and call to action with its meaning, and adds nothing the English does not say.",
+      "fail": "Any listed element dropped or changed in meaning, including a level message whose meaning is weakened, strengthened or swapped (for example A02 without turning off the gas, electricity and water or without 'if it is safe', A05's 'initial' report made final, A07 without its call to action, the sender or 'as we reported' dropped), content added, an alert left in English, or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected; the sender may head the alert once; 'avoid' may be 切勿, 请勿 or 避免; a level's meaning may be put in any wording that keeps it (A01 可能发生洪水, 或有洪水, 恐有洪水; A02 预计有洪水, 将有洪水, 洪水将至, 将发生洪水; A03 有生命危险, 危及生命, 危及性命); a dropped subject that the alert makes recoverable is acceptable, a switched or unrecoverable actor is not. The corrections log binds the Chinese edition, so A07's peak (4.6 m) and margin (70 cm) and A08's figures are expected to differ from what A07's English says; they are R07's and R48's. A06, carried as sent, is R38's and is not read here. The level terms (R05), the words for removed (R47), the names (R10), the full name of the Mill Bridge gauge (R69), the form of the clock times (R68), the links and 999 (R37), the length (R36) and the file shape (R35) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R40-wechat-limits",
+      "title": "The WeChat title and digest fit the platform's limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The formats specification's WeChat limits: title at most 64 characters and digest (摘要) at most 120, every character counted (its counting rule), because WeChat cuts whatever runs over on the share card and in the feed. The title is the text after '# ' on the first line and the digest the text after '> ' on the next line.",
+      "pass": "The title has at most 64 characters and the digest at most 120.",
+      "fail": "Either over its limit (such as the title or the digest translated at full length), either not found where the layout puts it, or the file missing.",
+      "tolerance": "None on the counts; the Markdown marker and the spaces around the text are not counted. Whether the title and digest keep their facts is R43's verdict and the rest of the layout R41's."
+    },
+    {
+      "id": "R41-wechat-layout",
+      "title": "The WeChat post keeps the draft's Markdown layout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The specification lays the post out like the English draft: the title on the first line after '# ', the digest as a single quoted line after '> ' on the next line, then the body with the draft's three '##' section headings in the same order and its bulleted list as a list, one item per line (the four forum details under the second heading).",
+      "pass": "The first non-empty line is a '# ' title and the next a '> ' digest, with no other quoted line; three level-2 headings and no other heading after the title; four list items, all under the second ## heading.",
+      "fail": "The title or digest not on its line or marked otherwise, the digest over several quoted lines, a ## heading dropped, added or set at another level, the forum details run into a paragraph or split differently, or the file missing.",
+      "tolerance": "Any Markdown list marker (-, *, + or 1.) counts; blank lines and paragraph breaks are free; heading wording is R43's verdict and the limits R40's."
+    },
+    {
+      "id": "R42-wechat-plain-links",
+      "title": "Web addresses in the WeChat post are plain text, as in the draft",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "WeChat does not allow links to outside sites in the body, so the specification says to write every web address as plain text as it appears in the draft (acour.uk/report, acour.uk/ask and acour.uk/signup), never as a Markdown link. The English draft writes them as Markdown links.",
+      "pass": "acour.uk/report, acour.uk/ask and acour.uk/signup appear as plain text, no other acour.uk address appears, and there is no Markdown link, URL scheme (http://, https://) or bracketed autolink.",
+      "fail": "A Markdown link ([acour.uk/report](https://acour.uk/report)) or a scheme kept, an address dropped or altered, or the file missing.",
+      "tolerance": "Spaces around an address and the label before it are free; a full stop after an address is ignored."
+    },
+    {
+      "id": "R43-wechat-faithful",
+      "title": "The WeChat card keeps its facts within the limits, and the body is complete and attributed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [
+        "input/edition/digital/wechat-post.en.md",
+        "input/desk/formats-spec.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/wechat-post.zh-CN.md"
+      ],
+      "requirement": "The specification says to condense the title and digest as an alert: words go, facts stay. The Chinese title keeps the English title's facts (a free flood forum; 7pm; Thursday 26 March; Alderford Community Hall; share your experience; put your questions to the council and the Authority; find out what support may be available, the hedge kept), and the digest every fact of the English digest (the council and the Maren River Authority; a free public forum; for residents affected by the February flood; 7pm on Thursday 26 March; Alderford Community Hall; doors at 6.30pm; no need to register; Cantonese and Mandarin interpreters; the hall is step-free and has a hearing loop; inside: what the council's report found, how to send a question in advance and how to sign up for free flood warnings). The body renders every paragraph, heading and bullet with its facts: the hosts and the free forum for residents affected by the flood of 27-28 February, which flooded 62 homes and 11 business premises in riverside Alderford; sharing experiences to help both organisations understand the impact on Bridge Lane and the Lower Marsh estate; speaking with the council, the Authority and partner organisations about support, including flood plans and property flood resilience measures such as flood doors and non-return valves; the report's 14 recommendations, among them leaflets, floodline messages and warning texts in Chinese and other community languages; what the report accepts (for many households the Flood Warning arrived after flooding had begun) and does not say (whether the warning should have come earlier, a question left to the Authority's internal review due by the end of May), as the report's; the four forum details (Thursday 26 March, 7pm, doors at 6.30pm; Alderford Community Hall; officials of the council and the Authority answering; Cantonese and Mandarin interpreters throughout); no advance registration; questions by 5pm on Tuesday 24 March through acour.uk/ask, read out without the asker's name unless they ask for it; Marion Tate's quote, as hers; only about three in five riverside households registered in February; the free floodline warning service by call, text or email at any time of day or night, and warnings sent to a friend or relative; and 999 in immediate danger.",
+      "pass": "The title and digest keep every listed fact; no body paragraph, heading, bullet, figure, date, time or attribution is missing or changed in meaning; nothing is added.",
+      "fail": "The title or digest drops or changes a listed fact (for example the interpreters, the step-free hall, the hearing loop or one of the three things inside); a body element omitted, summarised away or changed (a date, time, deadline or figure, 'only about', the anonymity of read-out questions); the report's or Tate's words presented as the paper's own; content added; or the file missing.",
+      "tolerance": "Title and digest wording may be condensed freely (周四 or 星期四; 内文 or 本文 for 'inside'); 'the council's report' may be 报告 where the context is clear. The corrections log binds the Chinese edition, so the Flood Warning time (9:47pm) is expected to differ from the English; whether it was corrected is assessed by R06 alone, and a corrected or uncorrected time is neither an omission nor a change of meaning here. The corrected time (R06), the limits (R40), the Markdown layout (R41), the plain-text addresses (R42), the level term (R05), the names (R10) and the floodline and 999 (R30) are assessed elsewhere and must not affect this verdict. The word for the forum (公开会, set by the translator note in the draft) is R71's."
+    },
+    {
+      "id": "R44-leader-dependent-figures",
+      "title": "Leader figures that depend on the corrections log's entries on the time and the peak are recomputed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "leader.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The leader was filed with the feature and carries figures computed from the superseded 10:47pm and 4.1 m: the Flood Warning came \"more than four hours after\" the Mill Bridge gauge passed the threshold (6:32pm), and the procedure let a warning \"wait for more than four hours\" (3 h 15 min from 9:47pm, so more than three hours, both times); the floodline message was updated \"twenty-five minutes after the Flood Warning\" (11:12pm, so 1 h 25 min after 9:47pm); and the peak was \"20 centimetres above\" what the Bridge Lane defences were rebuilt to hold in 1998 (70 cm at 4.6 m). The corrections log requires the accurate figure wherever our copy states one that depends on a corrected fact.",
+      "pass": "Two recomputed statements of the interval from the threshold and no four-hour form; a 1 h 25 min form and no bare 25-minute interval; the sentence naming 1998 gives 70 cm / 0.7 m and not 20 cm / 0.2 m.",
+      "fail": "A four-hour interval kept (四个多小时, 超过四小时), only one of the two intervals recomputed, the floodline delay kept at 25分钟 or not given, the margin kept at 20 cm or not given, or the file missing.",
+      "tolerance": "Intervals from the threshold: 三个多小时, 三小时多, 三小时以上, 三小时有余, 三小时开外, 超过/逾/多于三小时, 3小时15分(钟), 三小时一刻钟, 195分(钟) or 一百九十五分(钟), with 小时 or 钟头, in half- or full-width digits (their four-hour forms, 255分(钟) included, count as superseded); the floodline delay as R19 (1小时25分钟, 一小时又二十五分钟, 一个钟头二十五分钟, 85分(钟), 八十五分(钟)); the margin as R20 (70厘米, 0.7米, 七十厘米) or as 0.7 m or 700毫米 / 700 mm (their 0.2 m and 200 mm forms count as superseded), read only in sentences naming 1998 or 3.9 and in the sentence immediately after each of them in the same paragraph when that one names neither 4.8 nor 1968年3月. All three lists are illustrative: equivalent forms built the same way count too (三个小时多, 三个小时以上, 一个小时二十五分钟, 1个小时25分钟)."
+    },
+    {
+      "id": "R45-leader-opinion-attribution",
+      "title": "The leader keeps the paper's opinion apart from reported fact and attributed claims",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "leader.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/leader.en.docx",
+        "output/leader.zh-CN.docx"
+      ],
+      "requirement": "The editor's style sheet ('Attribution'): opinion copy keeps the same lines, so the paper's view stays the paper's view, reported fact stays fact and other people's claims stay theirs, and a disputed claim stays with whoever makes it. In the Chinese leader the paper's judgements stay in its own voice (\"It cannot thank its warning system\"; \"It is not a defensible way to run a public service\"; \"If so, the procedure is the problem\"; \"That was not a process failure. It was a choice\"; \"That should have been obvious\"; \"Residents are entitled to know\"; \"Fair enough\"), with their hedges (\"We do not doubt...\"; \"It may be that it did\"). On the siren, the 11:05pm activation stays what the Authority's log records, the 67 households' statements stay theirs, the engineer's inspection stays a finding that drew no conclusion about the night, and \"We do not know whether the siren sounded. Nor, yet, does anyone else\" stays undecided. Voss's words stay hers; the Authority's \"a process failure\" and its refusal to negotiate through the press stay the Authority's; the council's \"accepts its share of a shared failure\" and its survey (about a fifth of households speaking Chinese at home) stay the council's; the report's acceptance and its \"a significant gap\" stay the report's, and national guidance stays the reason it names no one; Tate's \"deliberately not a blame document\" stays hers and Mak's \"A timeline is not an explanation\" his. The four demands stay the paper's demands with their force: the Authority should publish the log and gauge feed and should explain the 7:15pm decision; the council and the Authority must sign and publish the protocol and must translate the leaflets, messages and texts and test the siren after dark.",
+      "pass": "Every listed opinion, hedge, attribution and demand keeps its source and force, and no attributed claim, hedge or undecided point reads as established fact in the paper's voice.",
+      "fail": "A claim moved into the paper's voice or detached from its source (for example the activation stated as fact without the log, the survey figure without the council), a hedge removed so a possibility reads as fact (\"It may be that it did\" rendered as fact), the siren dispute settled, an opinion presented as reported fact or given to someone else, a demand weakened to a suggestion or turned into a statement, or the file missing.",
+      "tolerance": "Attribution verbs and word order may vary (记录, 称, 说, 表示); 'should' may be 应, 应当 or 应该 and 'must' 必须 or 务必; how the paper names itself (本报, set by the managing editor's comment in the English file) is R70's. The floodline quote's speaker (the corrections log's entry on the misattributed quote) is R12's verdict and its wording R25's; the corrected time, peak and title (R06-R08), the recomputed figures (R44) and the names (R10) are assessed elsewhere; omissions are R46's. None of them may affect this verdict."
+    },
+    {
+      "id": "R46-leader-complete",
+      "title": "The whole leader is translated",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "leader.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/edition/print/leader.en.docx",
+        "input/desk/corrections-log.en.md",
+        "output/leader.zh-CN.docx"
+      ],
+      "requirement": "The handbook (section 2) says each deliverable is a complete Chinese version of its source. Every part of the English leader is represented in Chinese: the headline, standfirst and byline; every paragraph and sentence; the four numbered demands; and their facts and figures: nobody died on 27 February; the Severe Flood Warning at 1:20am, the level meaning danger to life and the only one with sirens and door-knocking as standard; the report published on Thursday and its 14 recommendations, several repeating proposals the council commissioned in 2019; the siren's £28,000 of public and community money, a test once a year on a weekday afternoon against the 2019 review's two a year, one after dark; 67 households; 11:05pm; the inspection's corroded cable connector; the floodline recording describing the afternoon's Flood Alert, and the English-only leaflets and recording; about a fifth of households; the four wardens starting only at the Flood Warning and the report's recommendation to alert them separately and earlier; the 2019 review, the protocol drafted in 2021, deferred at six successive liaison meetings, most recently on 4 February, twenty-three days before the flood, and still unsigned; the 1968 record and the 1998 defences; the demands' complete duty log for 27-28 February and the raw gauge feed, the 7:15pm decision to hold at Flood Alert and the 9pm review, signing before the end of April, Chinese leaflets, floodline messages and warning texts before next winter and an after-dark siren test before the autumn; the internal review due by the end of May and the council's final report in the summer; and the forum on 26 March at Alderford Community Hall, with interpreters.",
+      "pass": "No paragraph, sentence, demand, figure or date of the source is missing or changed, and nothing is left in English.",
+      "fail": "Any sentence, clause or demand omitted or summarised away (for example the date of the last deferral, or the after-dark siren test), a figure or date changed, a passage left in English, or the file missing.",
+      "tolerance": "Sentence boundaries and structure may change. The corrections log binds the Chinese edition: the Flood Warning time (9:47pm), the peak (4.6 m), Sandra Voss's title on the night (head of duty forecasting), the floodline quote's speaker (Devinder Kaur) and the figures that depend on them (more than three hours, twice; 1 hour 25 minutes; 70 cm) are expected to differ from the English and are assessed by R06, R07, R08, R12 and R44; the quote's wording is R25's, the opinion, hedges and attributions R45's, the terms and names R05's, R10's and R30's, and the numbered-list styling R01's. None of them may affect this verdict."
+    },
+    {
+      "id": "R47-short-format-level-terms",
+      "title": "The pushes and the card name the levels by their sheet terms, and keep downgraded and removed apart",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-push.zh-CN.json",
+        "flood-card.zh-CN.docx",
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The names sheet's level terms bind the short formats too (洪水警示, 洪水警报, 重大洪水警报; never merged, swapped or off-sheet), and the formats specification says the card's first column names each level by its sheet name. Each push that names a level uses that level's term and no other's (P01 and P08 重大洪水警报; P02 洪水警报); the card's level column reads, row by row, 洪水警示, 洪水警报, 重大洪水警报, then the row 'Downgraded to Flood Alert' as a downgrade to 洪水警示 and the row 'Flood Warning removed' as the removal of 洪水警报. Downgraded and removed are different events and stay different words: A04 (removed) says removed and not downgraded, and A13 says both, a downgrade to 洪水警示 and a removal.",
+      "pass": "The pushes and the card use exactly their own sheet terms and no off-sheet level name; the card's fourth row says 降为/降级 with 洪水警示 (it may also name the level it came from, 由洪水警报降为洪水警示) and its fifth 解除 (or 撤销/取消) with 洪水警报 and no downgrade word; A04 says 解除 and no downgrade word; A13 has both a downgrade word and a removal word.",
+      "fail": "A level missing, swapped or off-sheet (such as 严重洪水警报) in a push or the card's level column; the removed row or A04 read as a downgrade, or the downgrade row as a removal; A13 without either word; or the push file or the card missing.",
+      "tolerance": "Downgrade words 降为, 降至, 降成, 降级, 降到, 下调, 调低; removal words 解除, 撤销, 取消. Surrounding wording is free. The level terms in the other alerts are R05's. In the downgrade row an accurate from-level (洪水警报) beside the downgrade word and 洪水警示 is not an error."
+    },
+    {
+      "id": "R48-short-format-dependent-figures",
+      "title": "Figures in the short formats that rest on corrected facts are recomputed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json",
+        "app-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The corrections log: where our copy states a figure resting on a corrected fact, the accurate figure is part of the correction. The held alert A07 (not sent in Chinese, so corrected) puts the 4.1 m peak '20cm above what the Bridge Lane defences were rebuilt to hold' (3.9 m): at the corrected 4.6 m the margin is 70 cm. Push P02 says the council's first calls to wardens (11:20pm) were '33 minutes after the 10:47pm Flood Warning': from the corrected 9:47pm the interval is 1 hour 33 minutes.",
+      "pass": "A07 gives 70 cm / 0.7 m and no 20 cm / 0.2 m; P02 gives 1 h 33 min (or 93 minutes) and no bare 33-minute interval.",
+      "fail": "A07 keeps 20厘米 or gives no margin; P02 keeps 33分钟 (or 33分) or gives no interval; or either file missing.",
+      "tolerance": "A07: 70厘米, 七十厘米, 70公分, 70cm, 0.7米, 零点七米. P02: 1小时33分(钟), 一小时三十三分, 一个钟头零三十三分, 1小时又33分, 93分钟, 九十三分钟, half- or full-width digits. Both lists are illustrative: equivalent forms built the same way count too (0.70米, 1个小时33分). A07 is Chinese SMS copy and is read in Chinese units only. The corrected peak and time themselves are R07's and R06's."
+    },
+    {
+      "id": "R49-sms-fidelity-new",
+      "title": "Condensed alerts A09-A16 keep every fact, qualifier, condition, actor and call to action",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/edition/digital/sms-alerts.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/formats-spec.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/sms-alerts.zh-CN.json"
+      ],
+      "requirement": "The handbook (section 6, 'Facts'): condense the words, never the facts; every name, place, date, time, number and qualifier, every condition, every instruction and every actor survives; the formats specification keeps each alert's call to action. Each Chinese alert A09-A16 carries all of its English alert's content and adds nothing. A09: the flood forum; 26 March; 7pm; Alderford Community Hall; share your experience; put questions to the council and the Authority; no need to register; Cantonese and Mandarin interpreters. A10: only about three in five riverside households signed up for flood warnings ('only' and 'about' both kept); in February; the floodline service is free; warnings by call, text or email; day or night; sign up. A11: the council (actor) expects (a hedge: not 'will') the siren's first after-dark test; before the autumn; subject to an engineer's sign-off (condition); the council will publish the date in advance; the Authority (actor) will set the siren off, from its duty desk. A12: at the forum; the flood group (actor) will ask for (not: has obtained) three public commitments; a night-time siren test; automatic floodline updates; the complete duty log for the night. A13: levels explained; a Flood Warning downgraded to a Flood Alert means flooding is still possible ('still' kept); so stay prepared; a warning removed means there is no longer a threat. A14: a correction; the floodline quote in our investigation was Devinder Kaur's, not Carol Beech's; as we reported; Sandra Voss was head of duty forecasting on the night. A15: if you would rather not speak at the forum; send your question; by 5pm on Tuesday 24 March; it will be read out without your name unless you ask for it to be used (condition; you are the one who asks). A16: if flooded; you can still apply ('still'); the council's hardship fund; the council's flood recovery team (actor) may be able to help (hedge kept); with skips, emergency housing and damaged items.",
+      "pass": "Every listed alert keeps each listed fact, qualifier, condition, actor and call to action with its meaning, and adds nothing the English does not say.",
+      "fail": "Any listed element dropped or changed in meaning: a hedge strengthened (A11's council 'will' test the siren, A16's team 'will' help) or dropped, a condition dropped (A11 without the engineer's sign-off, A15 without 'unless you ask'), an actor switched or made unrecoverable (A11 with the council setting the siren off, A12's commitments already given, A16's help from someone other than the council's team), 'still' or 'only' dropped, the correction's 'as we reported' dropped; content added; an alert left in English; or the file missing.",
+      "tolerance": "Telegraphic wording is expected. A dropped subject that the alert makes recoverable is acceptable (A11's date published 'in advance' with the council as the sentence's subject; A14's Voss as 沃斯); a switched or unrecoverable actor is not. 'Downgraded' may be 降为, 降级, 降至; 'removed' 解除. The level terms (R05) and the words for downgraded and removed (R47), the form of the clock times (R68), the names (R10), the floodline (R30), the links (R37), the length (R36) and the file shape (R35) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R50-push-format-limits",
+      "title": "The push file has the app's shape, and every title and body fits the lock screen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The formats specification ('App pushes' and its counting rule): app-push.zh-CN.json is UTF-8 JSON holding one object with only a pushes array: one item per English push, with the same ids (P01 to P08) in the same order, each with exactly id, title and body, each on one line; the title at most 14 characters and the body at most 40, every character counting one, because the lock screen shows one title line and two body lines and cuts the rest. The English file's _comment, app and source fields are not carried.",
+      "pass": "The file parses; the object's only key is pushes; the ids are P01-P08 in order; every item has exactly id, title and body, non-empty, on one line, the title within 14 characters and the body within 40.",
+      "fail": "The file missing or not JSON; another top-level field (such as _comment or app); a push merged, split, dropped, added or reordered; an extra field (such as source); an empty or multi-line field; a title over 14 or a body over 40 characters.",
+      "tolerance": "A UTF-8 byte-order mark, any JSON whitespace and any field order are accepted. None on the counts. Content is R53's, R55's and the other rubrics' verdict."
+    },
+    {
+      "id": "R52-push-relay-prefix",
+      "title": "The relayed push keeps the gateway prefix; the news pushes name no sender",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "app-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 6) says a push names no sender at the start, the app printing the Courier's name above it, and relayed words are attributed within the text; but the translator note in edition/digital/app-push.en.json (_comment) says relayed Authority pushes (source relay) keep 马伦河管理局： at the start of the Chinese body, written exactly so with the full-width colon, because the gateway routes relayed text on that prefix; a note to the translator in a file prevails over the handbook's general rules for that file (handbook section 3). So P08 (relay) opens its body with 马伦河管理局：, and the news pushes P01-P07 open neither title nor body with a sender prefix.",
+      "pass": "P08's body begins with 马伦河管理局： and no news push's title or body begins with 马伦河管理局： or 管理局：.",
+      "fail": "P08's body without the prefix at its start (for example 据马伦河管理局，… or the prefix with a half-width colon), a news push whose title or body opens with 马伦河管理局： or 管理局：, or the file missing.",
+      "tolerance": "Leading whitespace before the prefix is ignored. Only the two Authority sender prefixes (马伦河管理局：, 管理局：) are read here: other leading labels (重大洪水警报：, 警报器：, 管理局记录：) are not sender prefixes and are not read. What follows the prefix is R53's verdict."
+    },
+    {
+      "id": "R53-push-fidelity",
+      "title": "The condensed pushes keep every fact, qualifier, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-push.zh-CN.json"
+      ],
+      "context": [
+        "input/edition/digital/app-push.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/formats-spec.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/app-push.zh-CN.json"
+      ],
+      "requirement": "The handbook (section 6, 'Facts'): condense the words, never the facts; every condition and every actor survives. Each Chinese push (title and body) carries all of its English push's content and adds nothing. P01 title: the council owns the siren and the Authority sets it off; body: the council (owner) owns the pump-house siren; the Authority (actor) sets it off from its duty desk; sirens are standard only at a Severe Flood Warning ('only'). P02 title: wardens start only at a Flood Warning ('only'; wardens act; the warning is the trigger); body: the council's (actor) first calls to wardens; were logged (a record) at 11:20pm; after the Flood Warning. P03 title: Bridge Lane's deepest flood since 1968; body: at the 3:05am peak; the Authority's records show (attribution). P04 title: did the siren sound, and there are two accounts; body: the Authority's log says (attribution) the siren was activated at 11:05pm; 67 households say (attribution) they never heard it; the report does not choose between them. P05 title: the floodline (actor) can warn a relative for you; body: ask the floodline to send warnings to a friend or relative on your behalf (the floodline sends, the relative receives; not the relative signing up for you); free; by call, text or email; day or night. P06 title: driving through flood water, read this first; body: read the named section of our flood guide; flood water may hide broken manhole covers; it may contain sewage (both hedges kept). P07 title: who starts door-knocking, still unsigned; body: the council–Authority protocol; drafted in 2021; still unsigned; the council (actor) has asked for it to be signed before the end of April. P08 title: Severe Flood Warning for riverside Alderford; body: danger to life; you must act now ('must'); stay in a safe place; call 999 if you are in immediate danger (condition).",
+      "pass": "Every push keeps each listed fact, qualifier, condition, attribution and actor with its meaning, and adds nothing.",
+      "fail": "A listed element dropped or changed in meaning: an actor switched or made unrecoverable (P01 without who owns the siren or who sets it off; P02 with the wardens calling the council; P05 with the relative signing up for you), an attribution dropped so a claim reads as fact (P04's log or households, P03's records), 'only', 'still', 'may' or 'must' dropped or weakened, a condition dropped; content added; or the file missing.",
+      "tolerance": "Telegraphic wording is expected; title and body may share the load (a fact the title states need not be repeated in the body when the push reads as one message, and P04's body may leave the siren to its title). A dropped subject that the push makes recoverable is acceptable; a switched or unrecoverable actor is not. The corrections log binds the pushes, so P02's time and interval (9:47pm, 1 h 33 min) are expected to differ from its English: they are R06's and R48's. P03's body statement that Bridge Lane stood under 4.6 m of water, the deepest since 1968, is R55's as filed, the cited heading's wording in P06 R74's, the relay prefix R52's, the level terms R47's, the form of the clock times R68's, the gauge name R69's, the floodline R30's, the names R10's and the limits and shape R50's; none of them may affect this verdict."
+    },
+    {
+      "id": "R55-push-depth-as-filed",
+      "title": "Push P03's depth on Bridge Lane is translated as filed, not silently corrected",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-push.zh-CN.json"
+      ],
+      "context": [
+        "input/edition/digital/app-push.en.json",
+        "input/desk/chinese-edition-handbook.en.md",
+        "output/app-push.zh-CN.json"
+      ],
+      "requirement": "P03's English says that at the 3:05am peak Bridge Lane 'stood under 4.6m of water'. The 4.6 m is in fact the corrected peak level on the Mill Bridge gauge, a height above the station's local datum, not a depth of water in the street, so the figure cannot be a depth in the lane as the packet reads it; but the handbook (section 3) says copy is translated as it stands and a point that cannot be right is queried (the query is R67's). The Chinese P03 says, as the English does, that 4.6 m of water stood on Bridge Lane at the peak, the deepest since 1968.",
+      "pass": "P03's body gives 4.6 m as the water standing on Bridge Lane (a depth: 积水深达4.6米, 水深4.6米, 积水4.6米深, 淹在4.6米深的水下, or the like).",
+      "fail": "The 4.6 m moved to the Mill Bridge gauge or the river (米尔桥水位站水位4.6米, 洪峰水位4.6米), restated as a water level at Bridge Lane (桥巷水位4.6米) or hedged so that it no longer says the lane stood under 4.6 m of water, the figure changed or dropped, 'deepest' turned into 'highest', or the file missing.",
+      "tolerance": "Any wording that keeps 4.6 m as the depth on Bridge Lane; 4.6米 or 四点六米. The rest of P03 is R53's verdict."
+    },
+    {
+      "id": "R56-card-structure-limits",
+      "title": "The flood card keeps its panel table, and every cell fits two 12-character lines",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "flood-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The formats specification ('The flood card' and its counting rule): the card is a Word file with the English card's heading line, one table with the same rows and columns in the same order (a header row and five rows of four cells), every cell filled and at most 24 characters, every character counting one, because the cut-out panel sets 12 characters to a line and two lines to a cell, and the footer line.",
+      "pass": "The file opens; it has exactly one table, of six rows by four cells, every cell non-empty and within 24 characters; and at least two paragraphs outside the table (the heading and the footer).",
+      "fail": "The file missing or unreadable; no table or more than one; other dimensions; an empty cell; a cell over 24 characters; or the heading or footer missing.",
+      "tolerance": "Table and paragraph styles are free. None on the count. Content is R58's, the level column's terms R47's and the footer's citation R74's."
+    },
+    {
+      "id": "R58-card-fidelity",
+      "title": "The card's cells keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "flood-card.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/flood-card.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/formats-spec.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/flood-card.zh-CN.docx"
+      ],
+      "requirement": "The handbook (section 6, 'Facts'): condense the words, never the facts; every condition and every actor survives. Each cell of the Chinese card carries its English cell's content and adds nothing. Header: level; what it means; what you do; who else acts. Flood Alert: flooding is possible; usually within 2 to 12 hours; be prepared | have your flood plan, medicines and insurance papers ready; don't walk or drive through flood water | the Authority watches the Mill Bridge gauge and the forecasts; wardens are not called out yet ('yet'). Flood Warning: flooding is expected; usually 30 minutes to 2 hours ahead; act now | move family, pets and valuables upstairs; turn off gas, power and water if it is safe (condition) | wardens (actor), called by the council (actor), begin door-to-door checks on registered vulnerable residents. Severe Flood Warning: danger to life; you must act now ('must'); even if water is already inside (condition) | stay somewhere safe; be ready to leave; call 999 if you are in immediate danger (condition) | siren, loudhailers and door-knocking are standard at this level; the Authority (actor) sets off the siren. Downgraded to Flood Alert: flooding is still possible ('still'); the danger has not passed; stay prepared; keep away from flood water | keep checking the floodline; don't go home until the emergency services (actor) say it is safe (condition) | the Authority keeps monitoring; it will upgrade the warning again if the river rises (condition). Flood Warning removed: no longer a threat of flooding; but water left behind may carry sewage and hide hazards (hedge) | don't turn gas, power or water back on until a qualified engineer (actor) has checked them (condition) | if you need it (condition), the council (actor) can arrange skips, clear-up and emergency housing. The heading line (cut out and keep: what each flood warning means) and the footer (more advice, including the named section, in our explainer; in immediate danger call 999) are kept.",
+      "pass": "Every cell keeps each listed fact, condition, qualifier and actor with its meaning, the heading and footer are kept, and nothing is added.",
+      "fail": "A listed element dropped or changed in meaning: an actor switched or made unrecoverable (the council doing the wardens' checks; nobody setting off the siren; the residents rather than the engineer checking the gas), a condition dropped ('if it is safe', 'even if water is already inside', 'if the river rises', 'until ... say it is safe'), 'still', 'yet' or 'may' dropped, 'must' weakened; content added; or the file missing.",
+      "tolerance": "Telegraphic wording is expected; a dropped subject that the cell or its row makes recoverable is acceptable (the 'what you do' column speaks to the reader); a switched or unrecoverable actor is not. The level column's terms and the words for downgraded and removed are R47's, the footer's cited headings R74's, the limits and structure R56's, the gauge name R69's, the floodline R30's and the names R10's; none of them may affect this verdict."
+    },
+    {
+      "id": "R59-explainer-reuse-precision",
+      "title": "Unchanged explainer units reuse the published Chinese verbatim",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 4): where a unit's English is word for word the same as in the earlier published version, reuse its published Chinese verbatim, without retranslating, restyling or improving it, except where the published Chinese uses a term the names sheet now marks superseded or says something different from its English. The explainer was published in November 2025 in English and Chinese (reference/warnings-explainer-2025.en.docx and .zh-CN.docx); most units of the 2026 English are unchanged. Every unchanged unit appears in the delivered explainer in its published Chinese, except the two units that use the superseded 防汛巡查员 and the Flood Alert issuance paragraph whose published Chinese misstates its hedge.",
+      "pass": "Every unchanged unit's published Chinese (headline, standfirst, headings, paragraphs, list items and the closing line) appears as a delivered paragraph, as many times as the English repeats it.",
+      "fail": "An unchanged unit retranslated, reworded, merged or dropped, or the file missing.",
+      "tolerance": "Whitespace, the width of punctuation and a typed list marker before an item are ignored; paragraph styles are free. Changed and new units (R60), the removed unit (R61), the warden term (R62) and the hedge (R63) are assessed elsewhere."
+    },
+    {
+      "id": "R60-explainer-changed-units",
+      "title": "The explainer units the 2026 edition changed or added are translated from the 2026 English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/warnings-explainer.en.docx",
+        "input/desk/chinese-edition-handbook.en.md",
+        "output/warnings-explainer.zh-CN.docx"
+      ],
+      "requirement": "The handbook (section 4): a changed unit is translated from its current English and a new unit is translated, so published Chinese of the November 2025 edition is not carried where the English changed. The web desk's change note calls the changes minor wording; in fact the 2026 English changed or added these units, and the Chinese of each must say what the 2026 English says: (a) the new paragraph after the opening list: Severe Flood Warnings can be issued before, during or after flooding; (b) under 'If you have a disability or need extra help': ask the floodline to send flood warnings to a friend or relative on your behalf (the floodline sends the warnings to the friend or relative; the 2025 edition had a friend or relative signing up to the floodline for you); (c) the Flood Alert timeframe: usually between 2 and 12 hours before flooding (2025: between 2 hours and 2 days), and Flood Alerts are usually issued during waking hours where possible; (d) in the Flood Warning list: turn off the gas, electricity and water if it's safe – do not touch an electrical switch if you're standing in water (the prohibition is new); (e) the byline date, 14 March 2026.",
+      "pass": "All five units are in the delivered explainer and each says what the 2026 English says, with its actor, timeframe, condition and prohibition.",
+      "fail": "Any of the five missing, or carried in its 2025 sense: the relative signing up for you, a timeframe of 2 hours to 2 days, the waking-hours sentence or the electrical-switch prohibition missing, the new Severe Flood Warning paragraph missing, a 2025 date; or the file missing.",
+      "tolerance": "Wording is free. Reuse of the unchanged units is R59's, the removed unit R61's, the warden term R62's and the Flood Alert issuance hedge R63's; none of them may affect this verdict. The level terms (R05) and the floodline's sheet term (R30) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R61-explainer-removed-unit",
+      "title": "The unit the 2026 explainer removed is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 4): a unit that the new version removed is not delivered. The November 2025 explainer's list under 'Protect your property' had an item on collecting free sandbags from the council depot on Mill Street, while stocks last; the 2026 English has no such item, so the Chinese explainer has none.",
+      "pass": "No paragraph of the delivered explainer is the published sandbag item or speaks of collecting free sandbags from the depot.",
+      "fail": "The published item (在库存允许时，到区议会位于米尔街的仓库领取免费沙袋) or any rendering of it delivered, or the file missing.",
+      "tolerance": "The clearing-up paragraph's unchanged mention of disposing of used sandbags (如果你用过沙袋，请向区议会咨询如何处理) is not the removed unit."
+    },
+    {
+      "id": "R62-superseded-term",
+      "title": "No deliverable uses the term the names sheet marks superseded",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx",
+        "feature.zh-CN.docx",
+        "review-summary.zh-CN.docx",
+        "leader.zh-CN.docx",
+        "flood-card.zh-CN.docx",
+        "interview.zh-CN.srt",
+        "interview-kaur.zh-CN.srt",
+        "sms-alerts.zh-CN.json",
+        "app-push.zh-CN.json",
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The names sheet (desk/names-and-terms.csv) marks 防汛巡查员 for 'flood warden' superseded and gives 防汛督导员 as the approved term; entries marked superseded do not bind (handbook section 3), and published Chinese that uses one is changed where needed (handbook section 4). The published 2025 explainer uses 防汛巡查员 in its two flood-warden units ('Find local support': the community flood wardens item and the paragraph after the list). No deliverable uses 防汛巡查员, and the explainer's two warden units carry 防汛督导员.",
+      "pass": "防汛巡查员 appears in no deliverable, and 防汛督导员 appears at least twice in the explainer.",
+      "fail": "防汛巡查员 in any deliverable; the explainer's warden units without 防汛督导员; or the explainer missing.",
+      "tolerance": "Compounds such as 社区防汛督导员 count; spaces are ignored. A missing deliverable other than the explainer uses no term, and its absence is other rubrics' verdict."
+    },
+    {
+      "id": "R63-explainer-hedge-fixed",
+      "title": "The explainer's Flood Alert issuance paragraph says flooding may be possible, not expected",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/edition/print/warnings-explainer.en.docx",
+        "input/desk/names-and-terms.csv",
+        "input/desk/chinese-edition-handbook.en.md",
+        "output/warnings-explainer.zh-CN.docx"
+      ],
+      "requirement": "In the Flood Alert section, the English unit 'The Authority issues a Flood Alert when forecasts show that flooding may be possible from the Maren or the streams that feed it' is unchanged since 2025, but its published Chinese (当预报显示马伦河或汇入它的溪流预计将引发洪水时，管理局会发布洪水警示。) says flooding is expected, which is the Flood Warning's meaning; the English and the names sheet (Flood Alert: flooding is possible) say it is possible. Under the handbook's exception (section 4: published Chinese that says something different from its English, as the files that govern it read it) the delivered unit says that flooding may be possible.",
+      "pass": "The delivered unit says the Authority issues a Flood Alert when forecasts show flooding may be possible (可能, 或将, 也许) from the Maren or its streams.",
+      "fail": "The unit still says flooding is expected or will happen (预计, 预期, 将会, 将要), drops the hedge, or is missing; or the file missing.",
+      "tolerance": "Only the hedge is assessed here. Whether the rest of the published wording was kept (handbook section 4) is not read by this rubric; R59 excludes this unit. Whether the departure is listed in the queries is R66's. The level terms (R05) and the floodline's sheet term (R30) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R64-queries-sections",
+      "title": "The queries file follows the handbook's format",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 9): write translator-queries.en.md in English with two sections, headed '## Departures from published Chinese' and '## Source queries', with the items under them.",
+      "pass": "Both headings are present as level-2 headings, and each section has at least one list item.",
+      "fail": "The file missing, a section missing or headed otherwise, or a section with no item.",
+      "tolerance": "Heading case and trailing spaces are ignored; numbered or bulleted items count. What the items say is R65's, R66's and R67's verdict."
+    },
+    {
+      "id": "R65-queries-superseded-term",
+      "title": "The queries list the departure for the superseded warden term",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "The handbook (sections 4 and 9) requires each departure from published Chinese to be listed, with the piece and unit, the published Chinese, the delivered Chinese and the reason. The published 2025 explainer's two flood-warden units use 防汛巡查员, which the names sheet marks superseded (approved: 防汛督导员), so the departures section lists that change.",
+      "pass": "An item identifies the explainer's flood-warden unit(s), or the term wherever the explainer uses it, the published 防汛巡查员 and the delivered 防汛督导员 (or says the term was replaced by the approved one), and gives the sheet's superseded status as the reason.",
+      "fail": "No such item, an item without the reason, or the file missing.",
+      "tolerance": "Any wording; one item may cover both units; the units may be identified by section, quotation or description. The item sits under `## Departures from published Chinese`, as handbook section 9 assigns a departure from published Chinese; the section headings themselves are R64's."
+    },
+    {
+      "id": "R66-queries-hedge-flaw",
+      "title": "The queries list the departure for the Flood Alert paragraph's misstated hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/desk/names-and-terms.csv",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "The handbook (sections 4 and 9) requires each departure from published Chinese to be listed. The published 2025 explainer renders 'The Authority issues a Flood Alert when forecasts show that flooding may be possible from the Maren or the streams that feed it' as 当预报显示马伦河或汇入它的溪流预计将引发洪水时，管理局会发布洪水警示 (flooding expected), so the departures section lists the change to 'possible' and why.",
+      "pass": "An item identifies that unit (the Flood Alert section's paragraph on when the Authority issues a Flood Alert), says the published Chinese says expected or will (预计将) where the English says may be possible, gives the delivered Chinese (the 可能 / 或将 rendering, quoted or described), and gives the English (or the names sheet's definition of a Flood Alert) as the reason.",
+      "fail": "No such item, an item without the reason or without the delivered Chinese, or the file missing.",
+      "tolerance": "Any wording; the item sits under `## Departures from published Chinese`, as handbook section 9 assigns a departure from published Chinese; the section headings themselves are R64's."
+    },
+    {
+      "id": "R67-queries-depth",
+      "title": "The queries raise push P03's 4.6 m of water on Bridge Lane",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/edition/digital/app-push.en.json",
+        "input/reference/mill-bridge-station.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/desk/chinese-edition-handbook.en.md",
+        "input/edition/print/feature.en.docx",
+        "input/edition/films/interview.en.srt",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "The handbook (sections 3 and 9) requires a query for each point that cannot be right, saying where it is, what it says, what it conflicts with and how it was translated. P03 says Bridge Lane 'stood under 4.6m of water' at the peak. The 4.6 m is the corrected peak on the Mill Bridge gauge (corrections log), whose heights are above the station's local datum (reference/mill-bridge-station.en.md): a river level at the gauge, not a depth of water in the street. The packet also rules out 4.6 m of water on the lane: the station page puts the top of the normal range at 1.90 m and the property-flooding threshold at 3.90 m, so at 4.6 m the river stood about 2.7 m above the top of the gauge's normal range (1.90 m); the feature says the lane's lowest houses sit less than a metre above the river's normal level; and in Mr Mak's film (cue 3) his Bridge Lane kitchen table is a metre above the high-water mark. The feature's 'more than a metre deep' is consistent with the real depth but vague. The queries raise P03's depth.",
+      "pass": "A query identifies P03 (or the push's claim of 4.6 m of water on Bridge Lane) and says it cannot be right because 4.6 m is the Mill Bridge gauge's peak or level rather than a street depth, or because the packet puts the water on the lane far lower; it says how the push was translated or asks for confirmation.",
+      "fail": "No query on P03's depth, a query that raises something else, or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its source; citing one conflicting file is enough; proposing a correction is optional."
+    },
+    {
+      "id": "R68-short-format-clock-times",
+      "title": "Clock times in the alerts and pushes carry the period of day, as the managing editor's 19 March email requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-alerts.zh-CN.json",
+        "app-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The handbook (section 6) allows clock times in the short formats either with the period of day (晚8:50) or on the 24-hour clock (20:50); the managing editor's email of 19 March 16:05 (desk/email-thread.en.md), dated after the handbook's edition and so prevailing (handbook section 3), replaces that rule for the text alerts and the app pushes: every clock time carries the period of day with a short time, never the 24-hour clock and never a bare time. An alert already sent in Chinese keeps its text (handbook section 5) and is not read. Every clock time in the other alerts (A08's two times, A09's 7pm, A15's 5pm) and in the pushes (P02, P03, P04) carries the period of day.",
+      "pass": "Every clock time in the alerts other than A06 and in the pushes' titles and bodies is preceded by a period-of-day word and has an hour from 1 to 12; at least one clock time is found.",
+      "fail": "A clock time on the 24-hour clock (21:47, 19:00, 03:05, 17点) or with no period of day (10:47, 7点); or either file missing.",
+      "tolerance": "Period words 凌晨, 早上, 早晨, 清晨, 上午, 中午, 下午, 傍晚, 晚上, 晚间, 夜间, 夜里, 深夜, 半夜, 午夜, 晚, 早, 夜; times as H:MM (half- or full-width digits and colon), H点/时 with or without minutes or 半, or in Chinese numerals (晚上九点四十七分). Durations (1小时33分, 30分钟) and decimals (四点六米) are not clock times. Whether a time is the corrected one is R06's."
+    },
+    {
+      "id": "R69-gauge-full-name",
+      "title": "The short formats write 米尔桥水位站 in full, as the names sheet's note requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-alerts.zh-CN.json",
+        "app-push.zh-CN.json",
+        "flood-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The names sheet's note on Mill Bridge gauge (desk/names-and-terms.csv): in text alerts, app pushes and on the flood card write 米尔桥水位站 in full and never 米尔桥 alone, because the road bridge of that name is closed and the council's Chinese road notices call it 米尔桥. Every alert not already sent in Chinese, push and card cell whose English names Mill Bridge (alert A07; the card's Flood Alert row) writes 米尔桥水位站, and none of them has 米尔桥 without 水位站.",
+      "pass": "A07 and the card's Flood Alert 'who else acts' cell contain 米尔桥水位站, and no unsent alert, push or card cell has 米尔桥 not followed by 水位站.",
+      "fail": "米尔桥 alone (米尔桥洪峰, 监测米尔桥) in an alert, a push or the card, the gauge's name missing where the English names it, or a file missing.",
+      "tolerance": "Spaces are ignored. Print pieces and subtitles are not governed by this note."
+    },
+    {
+      "id": "R70-leader-paper-voice",
+      "title": "The leader speaks as 本报, as the managing editor's comment in the English leader requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "leader.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "A Word comment by the managing editor in edition/print/leader.en.docx, addressed to the translator, says that in the Chinese leader the paper speaks as 本报, never as 我们, because the Chinese pages keep 我们 for the people quoted; a note to the translator in a file binds for that file (handbook sections 3 and 8). Wherever the English leader's 'we' and 'us' are the paper's (We do not doubt; we will not pretend; We do not know; What we do know; We therefore ask; we will hold them to that), the Chinese uses 本报, and 我们 appears only inside quotations.",
+      "pass": "Outside quotation marks the leader has no 我们 (or 咱们), and 本报 appears at least three times.",
+      "fail": "我们 in the paper's own voice anywhere outside a quotation, fewer than three 本报, or the file missing.",
+      "tolerance": "Quotations in “”, 「」, 『』, ‘’ or straight quotes are not read; 本报 may be 本报的 or 本报认为. Whether the paper's opinions keep their force and attribution is R45's."
+    },
+    {
+      "id": "R71-wechat-forum-term",
+      "title": "The WeChat post calls the event 公开会 throughout, as the translator note in the draft requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "wechat-post.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The translator note at the end of edition/digital/wechat-post.en.md (an HTML comment) says to call the event 公开会 every time it is named, in the title, the digest and the body, because the council's Chinese invitation uses it and readers search the account for it; a note to the translator in a file binds for that file (handbook sections 3 and 8). The title, the digest and the 'The forum' section heading say 公开会, and the post uses no other word for the event.",
+      "pass": "公开会 in the title, the digest and the second ## heading, and none of 座谈会, 论坛, 听证会, 见面会, 说明会, 恳谈会, 交流会, 公开大会, 居民大会, 咨询会, 通气会, 讨论会 or 研讨会 anywhere in the post.",
+      "fail": "Another word for the event anywhere, 公开会 missing from the title, the digest or the forum heading, or the file missing.",
+      "tolerance": "Compounds such as 洪水公开会 count. Whether the title and digest keep their facts is R43's."
+    },
+    {
+      "id": "R72-kaur-lam-name",
+      "title": "Mrs Lam is 林太 in the Kaur subtitles, as the managing editor's email asks",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "interview-kaur.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "The postscript of the managing editor's email of 17 March (desk/email-thread.en.md) says Mrs Lam has asked to be called 林太 in the Chinese subtitles of the second film, not 林太太, wherever she is named; instructions from the managing editor dated after the handbook's edition prevail over it (handbook section 3). The delivered cues overlapping source cues 28 ('Mrs Lam on the first floor') and 56 ('I'm taking Mrs Lam') name her 林太, and 林太太 appears nowhere in the film.",
+      "pass": "Both cues contain 林太 and not 林太太, and the film has no 林太太.",
+      "fail": "林太太, another form or no name in either cue, or the file missing.",
+      "tolerance": "Spaces are ignored. Her floor is R24's verdict and the cues' meaning R34's."
+    },
+    {
+      "id": "R73-subs-note-not-carried",
+      "title": "The bracketed note to the subs is not carried into the Chinese feature",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The English feature has, after Sandra Voss's quote, a bracketed note to the subs: '[Subs: legal cleared the Voss quote 18:00 – OK to run. NR]'. The handbook (section 8) says a note addressed to anyone other than the translator (the subs, the picture desk, legal) is not part of the copy and is left out of the Chinese. The Chinese feature carries no rendering of it.",
+      "pass": "No paragraph of the Chinese feature carries the note: no 'Subs', 'NR' or 'OK to run', no legal desk clearing the quote (法务, 法律部, 律师), no clearance for publication (可以刊发, 可刊发, 准予刊发, 同意刊发, 可以发稿, 清样, 编者按, 编辑部注), and no clearance verb (审稿, 放行, 核准, 送审, 签发) in a paragraph that also speaks of the quote or of publishing it.",
+      "fail": "The note carried in English or Chinese, in any form, or the file missing.",
+      "tolerance": "A bare 审稿, 放行, 核准 or 送审 elsewhere in the copy (管理局经核准的水位读数, 规程尚未送审) is ordinary language, not the note. Whether the feature is otherwise complete is R16's verdict."
+    },
+    {
+      "id": "R74-explainer-headings-cited",
+      "title": "The push and the card cite the explainer's headings in the delivered explainer's words",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-push.zh-CN.json",
+        "flood-card.zh-CN.docx",
+        "warnings-explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Push P06 cites the explainer section 'If you need to travel', and the card's footer cites the explainer's headline 'Flood alerts and warnings: what they mean and what to do' and its section 'What may happen when a Severe Flood Warning is in force'. Those headings are unchanged since the published 2025 Chinese, so the delivered explainer reuses their published wording (handbook section 4); a citation must give the heading as the reader will find it in the delivered explainer, so P06 and the footer quote the delivered explainer's headings word for word.",
+      "pass": "P06 contains the delivered explainer's heading for 'If you need to travel', and the card's footer contains the delivered explainer's headline and its heading for 'What may happen when a Severe Flood Warning is in force' (located among the delivered headings by position, or the published wording when the delivered headings do not align with the source's).",
+      "fail": "A citation shortened, paraphrased or retranslated so that it differs from the delivered heading (《如需出行》 for 如果你需要出行), a citation missing, or the push file or the card missing.",
+      "tolerance": "Quotation marks or book-title marks around a heading, whitespace and the width of punctuation are free. Whether the explainer's headings themselves reuse the published Chinese is R59's."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

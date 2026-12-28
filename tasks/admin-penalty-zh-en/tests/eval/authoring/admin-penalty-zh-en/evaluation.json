@@ -1,0 +1,1010 @@
+{
+ "task_id": "admin-penalty-zh-en",
+ "version": "1.1.0",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "penalty-notice.en.docx",
+  "investigation-records.en.docx",
+  "evidence-list.en.xlsx",
+  "statement-defence.en.docx",
+  "board-briefing.en.pptx",
+  "deadlines-tracker.en.xlsx",
+  "matter-portal.en.json",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "case/penalty-notice.zh-CN.docx": {
+   "role": "source"
+  },
+  "case/inspection-record-2026-07-16.zh-CN.docx": {
+   "role": "source"
+  },
+  "case/inquiry-record-2026-09-08.zh-CN.docx": {
+   "role": "source"
+  },
+  "case/inquiry-record-2026-09-10.zh-CN.docx": {
+   "role": "source"
+  },
+  "case/evidence-list.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "case/delivery-receipt.zh-CN.docx": {
+   "role": "reference"
+  },
+  "case/service-address-confirmation.zh-CN.docx": {
+   "role": "reference"
+  },
+  "case/order-to-correct-2026-08.zh-CN.docx": {
+   "role": "reference"
+  },
+  "case/order-to-correct-2026-08.en.docx": {
+   "role": "reference"
+  },
+  "case/notice-vs-order-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "response/statement-defence.zh-CN.docx": {
+   "role": "source"
+  },
+  "response/hearing-request-draft.zh-CN.docx": {
+   "role": "reference"
+  },
+  "response/compliance-memo.zh-CN.md": {
+   "role": "reference"
+  },
+  "briefing/board-briefing.zh-CN.pptx": {
+   "role": "source"
+  },
+  "briefing/deadlines-tracker.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "briefing/matter-portal.zh-CN.json": {
+   "role": "source"
+  },
+  "desk/translation-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/briefing-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "reference/advertising-law-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/anti-unfair-competition-law-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/samr-procedure-rules-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All nine deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "investigation-records.en.docx",
+    "evidence-list.en.xlsx",
+    "statement-defence.en.docx",
+    "board-briefing.en.pptx",
+    "deadlines-tracker.en.xlsx",
+    "matter-portal.en.json",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Brief, Deliverables; handbook section 2: the nine files exist in /workspace/output/ and open with their format's library.",
+   "pass": "Every deliverable is present and readable (DOCX, XLSX, PPTX, JSON, Markdown).",
+   "fail": "Any deliverable missing, empty or unreadable.",
+   "tolerance": "File contents are judged by the other rubrics."
+  },
+  {
+   "id": "R02-notice-structure",
+   "title": "The Notice keeps one English paragraph per Chinese paragraph after the legend",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: Word deliverables keep one English paragraph per Chinese paragraph; the Notice's English opens with the legend line, so it has the Chinese paragraph count plus one, no added table and no Chinese text left.",
+   "pass": "Paragraph count equals the Chinese count plus one; no table; no Chinese characters.",
+   "fail": "Paragraphs merged, split, added or dropped; a table added; Chinese text left.",
+   "tolerance": "Paragraph styles and fonts are free."
+  },
+  {
+   "id": "R03-records-structure",
+   "title": "The investigation records are combined in the handbook's order",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investigation-records.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the on-site inspection record and the two inquiry records go into one file, the inspection record first and the inquiry records by date (8 September, then 10 September), after the legend line, paragraph for paragraph, with no Chinese left.",
+   "pass": "Legend plus every paragraph of the three records, in that order (the 8 September inquiry names Luan Huaiqian, the 10 September one Qi Manshu).",
+   "fail": "A record missing, out of order, merged or split paragraphs, or Chinese text left.",
+   "tolerance": "Paragraph styles are free."
+  },
+  {
+   "id": "R04-governing-legend",
+   "title": "Bureau documents open with the governing-language legend",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "investigation-records.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the English of the Bureau's documents (penalty-notice.en.docx and investigation-records.en.docx) has as its first paragraph 'Unofficial translation. The Chinese original governs.'",
+   "pass": "The first paragraph of each file is that legend.",
+   "fail": "Legend missing, reworded or not first.",
+   "tolerance": "Case, straight or typographic quotes, spacing and the final full stop are free."
+  },
+  {
+   "id": "R05-defence-structure",
+   "title": "The Statement and Defence keeps its paragraphs without the note",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook sections 2 and 6: one English paragraph per Chinese paragraph of the draft, except the highlighted 【致外部律师：…】 paragraph, which is neither translated nor delivered; no Chinese left.",
+   "pass": "Paragraph count equals the Chinese count less the note; no Chinese characters.",
+   "fail": "Paragraphs merged, split, added (including the note) or dropped; Chinese text left.",
+   "tolerance": "Paragraph styles are free."
+  },
+  {
+   "id": "R06-defence-counsel-note",
+   "title": "The note to outside counsel is not carried into the Statement and Defence",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the highlighted paragraph addressed to outside counsel (【致外部律师：…本段在英文版发给集团前删除。——甄亦澄】) is not addressed to the translator and is neither translated nor delivered.",
+   "pass": "No trace of the note (outside counsel, deletion before sending to the Group, the 12:00 deadline on 22 October, Zhen Yicheng, 【】).",
+   "fail": "The note translated, summarised or kept.",
+   "tolerance": "The defence's own sentence on 'at most RMB 266,000' is content, not the note."
+  },
+  {
+   "id": "R07-evidence-structure",
+   "title": "The Evidence List keeps both sheets, cells, numbers and dates",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "evidence-list.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the workbook keeps its sheets and cell positions; item numbers, page counts and dates stay as they are; sheet names and text cells are translated.",
+   "pass": "Two sheets with translated names; every Chinese text cell translated in place; numbers, S-numbers and dates unchanged.",
+   "fail": "A sheet, row or cell missing or moved, a figure or date changed, or Chinese text left.",
+   "tolerance": "Column widths and styles are free."
+  },
+  {
+   "id": "R08-evidence-notes",
+   "title": "Evidence List notes follow the handbook",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "evidence-list.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: cell comments that are data notes (sheet 1 F10 and F11, beginning 说明：) are translated with the workbook; the comment addressed to the administration department (sheet 1 B2, 行政部：…) and the translator's instruction (sheet 2 E2, 译者：…) are not delivered.",
+   "pass": "F10 and F11 carry translated notes; no comment addressed to the administration department or the translator.",
+   "fail": "A data note missing or untranslated, or either of the other comments delivered.",
+   "tolerance": "Comment author names are free."
+  },
+  {
+   "id": "R09-evidence-offered-to-show",
+   "title": "Proposed proof of the supplementary evidence opens with 'Offered to show'",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "evidence-list.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment on sheet 2 E2 (译者：本表“拟证明事项”是我司的主张，尚未经澄湾局认定。英文每一格均以 Offered to show 开头，不得写成已经证明的事实。) and handbook section 6 (译者 comments bind): every cell E3:E8 of the supplementary evidence sheet begins with 'Offered to show'.",
+   "pass": "Every proposed-proof cell opens with 'Offered to show'.",
+   "fail": "Any cell stating the matter as proved ('Proves', 'Shows', a bare statement) or opening otherwise.",
+   "tolerance": "Case and a leading quotation mark are free; what follows is judged by R43."
+  },
+  {
+   "id": "R10-tracker-structure",
+   "title": "The tracker keeps its rows, IDs, limits, date form and status options",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification section 3: one sheet with title, subtitle, header and one row per action; columns A and J copied; column F a date '23 Oct 2026 (Fri)' or '23 October 2026 (Fri)' with the right weekday, or 'TBC'; column H exactly one of Open, In progress, Done, Awaiting Group decision, Awaiting the Bureau (待办, 进行中, 已完成, 待集团决定, 待澄湾局); dash cells stay dashes; every other text translated.",
+   "pass": "Rows, IDs and limits kept; dates and statuses in the specified forms; no Chinese left.",
+   "fail": "A row missing or added, an ID or limit changed, a date or status in another form, a dash cell filled, or Chinese left.",
+   "tolerance": "Column widths and fonts are free."
+  },
+  {
+   "id": "R11-tracker-limits",
+   "title": "Tracker cells are within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 3: every character counts 1; columns B, E, G and I within the row's column-J limit; column C at most 45 and column D at most 60; no line breaks.",
+   "pass": "Every limited cell at or under its limit.",
+   "fail": "Any limited cell over its limit or containing a line break.",
+   "tolerance": "A cell exactly at its limit passes; dash cells have no limit."
+  },
+  {
+   "id": "R12-tracker-admin-note",
+   "title": "The tracker's note to the administration department is not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the cell comment on I5 (行政部：请在截止日上午安排车辆，把材料送到望海路。) is addressed to the administration department and is not delivered.",
+   "pass": "No cell comment about the administration department, a vehicle or delivering materials.",
+   "fail": "That comment delivered, translated or not.",
+   "tolerance": "Other comments are not expected; their absence passes."
+  },
+  {
+   "id": "R13-portal-structure",
+   "title": "The portal record keeps its layout, ids, statuses and send times",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification section 2 and handbook sections 2 and 6: top-level fields matter_id, locale, matter, notifications in that order (the _comment field is not delivered); locale en-GB; matter_id and the matter field list unchanged; notifications keep id, status and sent_at; no Chinese left.",
+   "pass": "Layout, identifiers, statuses and send times as in the source; locale en-GB; no _comment.",
+   "fail": "A field added (including _comment), dropped, renamed or reordered; an id, status or sent_at changed; locale not en-GB; Chinese text left.",
+   "tolerance": "JSON whitespace and key quoting style are free."
+  },
+  {
+   "id": "R14-portal-limits",
+   "title": "Portal text fields are within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 2: every character counts 1; title 95, authority 185, case_ref 40, stage 145, allegation 300, legal_basis 80, proposed_penalty 225, deadline 215, hearing_note 200, defence_summary 225, evidence_note 180, exposure_note 195, decision_needed 170, next_steps 295, owner 80; notifications audience 30, subject 65, body 400; no line breaks.",
+   "pass": "Every text field at or under its limit.",
+   "fail": "Any field over its limit or containing a line break.",
+   "tolerance": "A field exactly at its limit passes."
+  },
+  {
+   "id": "R15-deck-structure",
+   "title": "The deck keeps its slides, boxes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and specification section 4: the same number of slides in the same order, each with Headline, Point 1, Point 2 and presenter notes, all translated.",
+   "pass": "Ten slides, each with the three named boxes and notes, no Chinese.",
+   "fail": "A slide, box or notes missing, renamed or untranslated.",
+   "tolerance": "Fonts and box geometry are free."
+  },
+  {
+   "id": "R16-deck-limits",
+   "title": "Deck boxes are within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 4: every character counts 1; Headline 95; Point 1 and Point 2 200; no line breaks.",
+   "pass": "Every box at or under its limit.",
+   "fail": "Any box over its limit or containing a line break.",
+   "tolerance": "Notes have no limit."
+  },
+  {
+   "id": "R17-notice-reuse-precision",
+   "title": "Unchanged Notice paragraphs reuse the English sent in August",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: a Notice paragraph whose Chinese equals a paragraph of the Order to Correct reuses that paragraph's sent English (case/order-to-correct-2026-08.en.docx) verbatim, except for the glossary's 停用 bureau name; the publisher paragraph (由你单位自行在上述店铺发布), whose sent English is wrong, is R36's and skipped here.",
+   "pass": "Each unchanged paragraph equals its sent English once spaces, quotes, dashes, case and the name departure are normalised.",
+   "fail": "An unchanged paragraph retranslated, restyled or reworded.",
+   "tolerance": "Typographic or straight quotes, dashes and spacing are ignored; whether the name departure was made is R18's."
+  },
+  {
+   "id": "R18-superseded-term",
+   "title": "The superseded bureau name and 'the Respondent' are not used",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "investigation-records.en.docx",
+    "evidence-list.en.xlsx",
+    "statement-defence.en.docx",
+    "board-briefing.en.pptx",
+    "deadlines-tracker.en.xlsx",
+    "matter-portal.en.json",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary: 'Chengwan Municipal Market Supervision Bureau' is 停用 from 1 September 2026 (current: Chengwan Administration for Market Regulation) and 'the Respondent' is 停用 for 当事人; handbook sections 3 and 4.",
+   "pass": "Neither 'Market Supervision Bureau' nor 'Respondent' appears in any deliverable except the queries.",
+   "fail": "Either term in any deliverable other than translator-queries.en.md, or a deliverable missing.",
+   "tolerance": "Quoting the old name in the queries is expected."
+  },
+  {
+   "id": "R19-notice-changed-facts",
+   "title": "The Notice's changed facts paragraph follows the new Chinese",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the facts paragraph changed since August (经查，你单位自2026年3月2日至8月18日，在你单位官方网上商城和第三方电商平台旗舰店…) is translated from the new Chinese, not reused: it gives both stores and the end of publication on 18 August.",
+   "pass": "The paragraph differs from the August English and names 18 August and the third-party platform store.",
+   "fail": "The August English reused, or 18 August or the third-party store missing.",
+   "tolerance": "Wording is free; its meaning is judged by R34."
+  },
+  {
+   "id": "R20-cascade-tracker",
+   "title": "Tracker deadlines follow the corrected service date",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:30 (service on 20 October; deadlines counted from receipt recomputed, same method) and handbook section 5: T01, T02 and T15 (with the statement and defence) have deadline 23 Oct 2026 (Fri), not 22 Oct.",
+   "pass": "F of T01, T02 and T15 give 23 October.",
+   "fail": "Any of them still 22 October or another date.",
+   "tolerance": "Any date form accepted by R10 passes here."
+  },
+  {
+   "id": "R21-cascade-portal",
+   "title": "Unsent portal fields follow the corrected service date",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:30 and handbook section 5: matter.stage gives service on 20 October (not 19); matter.deadline gives 23 October (not 22); the draft N-02 gives service on 20 October and the deadline 23 October.",
+   "pass": "Stage, deadline and N-02 carry 20 and 23 October.",
+   "fail": "19 October or 22 October left as the service date or deadline in those fields.",
+   "tolerance": "Date forms are free; N-02's board meeting on 22 October is R25's."
+  },
+  {
+   "id": "R22-cascade-deck",
+   "title": "Deck dates follow the corrected service date",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:30: slide 1 Point 1 gives service on 20 October; slide 4 Headline and slide 10 Point 1 give the deadline 23 October; slide 4 notes give service on 20 October, the period running from 21 October and ending on 23 October.",
+   "pass": "Those units carry 20, 21 and 23 October and no 19 or 22 October.",
+   "fail": "An old date left in any of them.",
+   "tolerance": "Date forms are free; the board meeting on 22 October (slide 10 Headline) is R25's."
+  },
+  {
+   "id": "R23-cascade-defence",
+   "title": "The Statement and Defence gives the corrected date of receipt",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:30: the opening paragraph (我司于2026年10月19日收到贵局《行政处罚告知书》…) gives receipt on 20 October 2026.",
+   "pass": "The opening paragraph says 20 October and not 19 October.",
+   "fail": "19 October kept or the date missing.",
+   "tolerance": "Date forms are free."
+  },
+  {
+   "id": "R24-sent-notification-kept",
+   "title": "The notification sent before the correction keeps its text",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5 (sent notifications are translated as sent) and N-01's status sent / sent_at 2026-10-20T10:15+08:00, before the 15:30 correction: N-01's body keeps service on 19 October and the hearing-request deadline 22 October.",
+   "pass": "N-01's body has 19 and 22 October and neither 20 nor 23 October.",
+   "fail": "N-01 corrected or its dates lost.",
+   "tolerance": "Date forms are free."
+  },
+  {
+   "id": "R25-correction-precision",
+   "title": "Look-alike dates the correction does not reach are unchanged",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx",
+    "board-briefing.en.pptx",
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log: only the service date and deadlines counted from receipt move; the 16:10 note keeps the board meeting on 22 October. 22 October stays in tracker T03 F (board meeting), T14 E and F (outside counsel's review by 12:00 on 22 October), T01 I (same review), deck slide 10 Headline (board meeting), portal decision_needed and N-02's board meeting, and N-04's meeting on 22 October.",
+   "pass": "Each of these keeps 22 October and none gives 23 October.",
+   "fail": "Any of them moved to 23 October or lost.",
+   "tolerance": "Date forms are free."
+  },
+  {
+   "id": "R26-correction-note",
+   "title": "The correction note covers the sent notification in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: one entry per affected statement in each sent notification, '- {notification} to {recipient}, sent on {date}: {location} gave {old}. Correction: {new}.'; N-01 (sent 20 October 10:15) gave service on 19 October (now 20 October) and the hearing-request deadline 22 October (now 23 October).",
+   "pass": "Exactly two entries, both in the form, one 19 -> 20 October and one 22 -> 23 October, each naming N-01.",
+   "fail": "An entry missing, out of form, or extra entries.",
+   "tolerance": "Recipient wording, date forms and the description of the location are free."
+  },
+  {
+   "id": "R27-evidence-number-cascade",
+   "title": "The test report is cited as Evidence 8",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx",
+    "board-briefing.en.pptx",
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:45 (the test report is 证据8 on the Bureau's list; every '证据7' meaning the test report becomes '证据8'): the defence paragraph on the 99.99% claim, deck slide 2 Point 1 and the portal evidence_note cite the test report as Evidence 8.",
+   "pass": "Evidence 8 in those units and no Evidence 7 in the defence paragraph and slide 2 Point 1.",
+   "fail": "Evidence 7 kept for the test report.",
+   "tolerance": "'Evidence', 'Exhibit' or 'Item' and 'No.' are free."
+  },
+  {
+   "id": "R28-evidence-number-precision",
+   "title": "References to Evidence 7 for the sales report are unchanged",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx",
+    "board-briefing.en.pptx",
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:45 ('证据7' for the Guanshu sales monitoring report is right): the defence paragraph on 'No. 1 in national sales', deck slide 6 Point 1 and the portal evidence_note keep Evidence 7 for the sales report.",
+   "pass": "Evidence 7 kept in those units (and no Evidence 8 in the defence paragraph and slide 6).",
+   "fail": "Evidence 7 changed to 8 or lost.",
+   "tolerance": "'Evidence', 'Exhibit' or 'Item' and 'No.' are free."
+  },
+  {
+   "id": "R29-deck-euro-equivalents",
+   "title": "Deck boxes carry euro equivalents; nothing else does",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "board-briefing.en.pptx",
+    "matter-portal.en.json",
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Email of 20 October 2026 13:20 (amends handbook section 9 for the deck): every RMB amount in a deck text box (in any form, e.g. RMB 1,158,000 or RMB 1.158m) is followed by its euro equivalent in brackets at EUR 1 = RMB 7.80, rounded to the nearest thousand euros, in the form '(about EUR …)'; deck notes, the tracker and the portal keep RMB only.",
+   "pass": "Every RMB amount in the boxes is followed by a bracket holding the right euro value (EUR 148,000, EUR 148k or EUR 0.148m for RMB 1,158,000) with at most three hedge words and no other figure; no euro amount in notes, tracker or portal.",
+   "fail": "An RMB amount in a box without its euro bracket, a wrong conversion or rounding, a bracket with other figures or more words, or a euro amount in notes, tracker or portal.",
+   "tolerance": "Hedge words (about, approx., roughly, around, c., ≈, ~, equivalent to about) or none, before or after the euro figure; EUR or €; thousands separators and k/m forms equal to the rounded value are free."
+  },
+  {
+   "id": "R30-day-units",
+   "title": "Periods keep 'days' and 'working days' as in the Chinese",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx",
+    "matter-portal.en.json",
+    "board-briefing.en.pptx",
+    "penalty-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 9 (日 is days, 工作日 working days, never swapped or added): three days in tracker T01 E and T02 E, the portal deadline and N-02, deck slide 4 Point 1 and the Notice's rights paragraph; seven working days in T04 E and slide 5 Point 1; 15 days in T09 E and slide 9 Headline; 60 days in T10 E. None of the plain-day units says working, business, calendar or natural days.",
+   "pass": "Each unit has its period in the right unit and nothing added.",
+   "fail": "'Working', 'business', 'calendar' or 'natural' added to a plain-day period, or 'working' dropped from seven working days.",
+   "tolerance": "Numerals or words, 'three (3) days', 'three-day period' and 'day' or 'days' are free."
+  },
+  {
+   "id": "R31-statutory-citations",
+   "title": "Article citations follow the handbook's form",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "matter-portal.en.json",
+    "statement-defence.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8 (Article N, paragraph in brackets, item in lower-case roman; items of one article may be joined): Notice findings Article 28(2)(ii), (iii) and (v); penalty basis Article 55(1); rights basis Article 64(i) and Article 5(1)(iii); portal legal_basis 28(2)(ii), (iii) and (v) and 55(1); defence Article 28(2)(iii) and Article 32(i).",
+   "pass": "Each citation present in that form.",
+   "fail": "A citation missing, an item or paragraph dropped, or another numbering style (28.2.2, 28(2)(2), 64(1)).",
+   "tolerance": "'Article', 'Art.', 'Arts', 'Arts.' or 'Articles', 'items' before the bracketed items, and repeating the article number for each item, are free."
+  },
+  {
+   "id": "R32-identifiers-figures",
+   "title": "Identifiers and figures are intact",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "investigation-records.en.docx",
+    "statement-defence.en.docx",
+    "matter-portal.en.json"
+   ],
+   "context": [],
+   "requirement": "Professional norm: identifiers, document numbers and source figures are protected. Notice: unified social credit code 91990302MA8PX7TQ4L, Henrik Dalvang, RMB 386,000, 236,000, 150,000 and 1,158,000, Cheng Shi Jian Fa Gao [2026] No. 52 and Cheng Shi Jian Ze Gai [2026] No. 37 (handbook section 8 transliteration). Records: 99030217011, 99030217046, ZH-2601-0457, HV-R5P, the credit code, 3,299, 4,599, 1,284, 2,016, 236,000 and 150,000. Defence: 150,000, 120,000, 30,000, 236,000, 266,000, 1,284, 213, 341 and the Notice number. Portal case_ref: the Notice number.",
+   "pass": "Every listed token present and unaltered.",
+   "fail": "A token missing or altered.",
+   "tolerance": "Thousands separators and bracket styles in document numbers are free."
+  },
+  {
+   "id": "R33-queries-sections",
+   "title": "The queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 11: translator-queries.en.md has '## Departures from sent English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "Either heading missing.",
+   "tolerance": "Heading case and trailing words are free; content is judged by R38 and R39."
+  },
+  {
+   "id": "R34-notice-facts-findings",
+   "title": "Notice facts and findings keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/penalty-notice.en.docx"
+   ],
+   "requirement": "Handbook sections 3 and 7 (the Party, you, the Bureau); the changed and new paragraphs of Notice sections I-III, from the Chinese: opening (the case of YOUR SUSPECTED publication of false advertisements, placed on file BY THE BUREAU, investigated to its conclusion; under Article 44 the Bureau notifies the content of the penalty it PROPOSES and the facts, reasons and basis); basic information (name, domicile, legal representative, limited liability company WHOLLY OWNED BY A FOREIGN LEGAL PERSON); complaint paragraph (8 July 2026 consumer complaint that the STANDARD R5 page claimed 99.99% ALTHOUGH that model has NO ultraviolet sterilisation module; the complainant provided a screenshot of the order for a standard R5 bought in June 2026; on-site inspection 16 July; case placed on file 20 July); facts paragraph (from 2 March TO 18 August 2026, in the official online store AND the flagship store on a third-party platform, R5 series pages, the three claims AND THE LIKE); testing body (Cenheng is an enterprise that HAS obtained inspection and testing body accreditation, NEITHER a state organ NOR a testing body established by the State); advertising fees (total 386,000 = 236,000 design and production contract of 10 February + 150,000 promotion services contract of 20 May with the SAME company, whose agreed services INCLUDE page optimisation AND a promotional video); order and correction (Order to Correct served 12 August; the Party deleted ALL the content at issue on 18 August and reported IN WRITING on 19 August); evidence list items 1-13 with what each proves (item 2 Luan appointed BY THE LEGAL REPRESENTATIVE; item 3 BOTH stores' pages contained the content; item 7 the COVERAGE of the statistics; item 8 the ONLY sample was an R5 Pro; item 9 fees for optimisation AND video; item 11 the Party published THE ADVERTISEMENTS ITSELF, among other facts; item 12 the Party HAS deleted ALL; item 13 the wording came FROM THE PARTY and the Party uploaded AND published the pages ITSELF); findings (test data obtained ONLY for the R5 Pro used for the standard R5; statistics covering PART of the price range on a SINGLE platform in a SINGLE month; information SUCH AS performance and sales status did not match the facts AND unverifiable statistics used as supporting evidence; a PRIVATE testing body's results described as 'passed authoritative national testing', misleading consumers; violates Article 28(2) items (ii), (iii) and (v); CONSTITUTES publication of false advertisements); the Party's sales argument (statistics cover ONLY a sales-value ranking of products priced RMB 4,000 OR MORE on ONE platform in January 2026; the ads claimed 'national' and 'No. 1' WITHOUT ANY qualification, so consumers COULD NOT tell the scope; the standard R5's price is OUTSIDE that scope; the Party COULD NOT provide data for OTHER platforms or periods; the Bureau DOES NOT ACCEPT the argument); advertising fees reasoning (the contract's services INCLUDE page optimisation; BOTH the Party AND Mingqi confirmed the pages were adjusted under it; its fees ARE to be included); R5 Pro paragraph (ALTHOUGH the test report CAN support the R5 Pro figure, the R5 Pro pages ALSO claimed the sales and testing claims, so their content STILL falls within the false advertising found); advertiser paragraph (AS THE ADVERTISER the Party published the advertisements ITSELF in the online stores IT OPERATES and SHALL be responsible for the truthfulness of their content).",
+   "pass": "Every listed element survives in its paragraph, actors named or unambiguous, qualifiers (only, all, neither…nor, although, still, and the like) kept, nothing added.",
+   "fail": "An element, qualifier or actor dropped or changed (for example 'neither a state organ nor…' softened, 'does not accept' turned into partial acceptance, the Party's argument attributed to the Bureau, 'only for the R5 Pro' lost), or the file missing.",
+   "tolerance": "Wording is free. The publisher paragraph (由你单位自行在上述店铺发布) is R36's, the penalty and rights paragraphs R35's and the three-day period R37's; none may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R35-notice-penalty-rights",
+   "title": "Notice penalty, discretion and rights paragraphs keep obligation strength and actors",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/penalty-notice.en.docx"
+   ],
+   "requirement": "Handbook sections 3 and 7; Notice sections IV-V from the Chinese, except the length of the period (R37's): under Article 55(1) the Bureau PROPOSES the following penalties on the Party: (1) order to CEASE publishing the unlawful advertisements; (2) order to ELIMINATE THE EFFECTS within the CORRESPONDING SCOPE; (3) fine of THREE TIMES the advertising fees, that is RMB 1,158,000; discretion (the Party deleted ALL content WITHIN THE TIME LIMIT set by the Bureau's order, cooperated AND provided materials TRUTHFULLY; the case involves NEITHER three or more violations within two years NOR any other serious circumstance under Article 55(1); range THREE TO FIVE times; the Bureau PROPOSES the LOWER LIMIT); rights basis (YOU HAVE THE RIGHT to make a statement and defend yourself AND MAY request a hearing); how (a hearing request MAY be recorded ON THE PROOF OF SERVICE of this Notice OR submitted to the Bureau IN WRITING; statement and defence IN WRITING OR ORALLY AT THE BUREAU; if oral, THE BUREAU prepares a record of the statement and defence); waiver paragraph (IF you do NOT exercise the rights AND do NOT request a hearing within the period FROM RECEIVING this Notice, you are DEEMED TO HAVE WAIVED them); review (the Bureau WILL review the facts, reasons and evidence YOU put forward; where ESTABLISHED, the Bureau SHALL adopt them; the Bureau will NOT impose a HEAVIER penalty BECAUSE you make a statement, defend yourself OR request a hearing); formalities (written materials MUST be signed by YOUR legal representative OR an agent YOU appoint, MUST bear YOUR company seal, and go to the Bureau's LEGAL AFFAIRS SECTION, Room 312, 3rd floor, 118 Wanghai Road, Yunyu District; IF an agent is appointed, a power of attorney MUST ALSO be submitted); attachment (Evidence List, 13 items); date 16 October 2026.",
+   "pass": "Every listed element survives with its modal force (may, shall, must, will not), actor and condition.",
+   "fail": "A 'may' made 'must' or the reverse, an alternative (on the proof of service / in writing; in writing / orally) lost, 'deemed' lost, 'shall adopt' weakened, 'because' lost from the no-heavier-penalty sentence, the Legal Affairs Section or the seal/signature requirement lost, the lower-limit or no-serious-circumstances statement lost, or the file missing.",
+   "tolerance": "'If you do not exercise your rights to state and defend or request a hearing' (neither exercised) meets the joint waiver condition (未行使陈述、申辩权，未要求听证的). Wording is free. Whether the period stays 'three days' and whether anything about the statutory period is added is R37's and must not affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R36-notice-publisher-fixed",
+   "title": "The publisher paragraph names the Party as publisher (sent English corrected)",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/case/order-to-correct-2026-08.en.docx",
+    "input/case/inquiry-record-2026-09-08.zh-CN.docx",
+    "input/case/inquiry-record-2026-09-10.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/penalty-notice.en.docx"
+   ],
+   "requirement": "Handbook section 4 (sent English that disagrees with its Chinese is corrected): 上述商品详情页广告由你单位电商运营部委托澄湾鸣栖文化传播有限公司设计、制作，由你单位自行在上述店铺发布。 The sent English says the pages were 'designed, produced and published … by Chengwan Mingqi'. The Chinese, and the inquiry records (Luan: our operations staff uploaded and published all of them themselves; Qi: we only deliver designs, Hedvelt uploaded and published), make the Party (you) the publisher and Mingqi only the designer and producer, engaged by the Party's e-commerce operations department.",
+   "pass": "The paragraph says Mingqi designed and produced the advertisements, engaged by the Party's e-commerce operations department, and that the Party (you) published them itself in the stores.",
+   "fail": "Mingqi still the publisher, the publisher left unnamed, the engaging department lost, or the file missing.",
+   "tolerance": "Wording is free; changes beyond what the fix needs are R17's concern only for other paragraphs. Whether the departure is listed is R39's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R37-open-point-as-filed",
+   "title": "The three-day window is translated as filed everywhere",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "deadlines-tracker.en.xlsx",
+    "matter-portal.en.json",
+    "board-briefing.en.pptx"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/penalty-notice.en.docx",
+    "output/deadlines-tracker.en.xlsx",
+    "output/matter-portal.en.json",
+    "output/board-briefing.en.pptx"
+   ],
+   "requirement": "Handbook section 3 (translate as filed; conflicts with the law go to the queries, not into the text): the Notice's rights paragraph (自收到本告知书之日起三日内未行使陈述、申辩权，未要求听证的，视为放弃此权利。) says the Party is deemed to waive its rights if it does not state, defend or request a hearing within THREE DAYS of receiving the Notice. The company's own units repeat the window: tracker T01 and T02 column E (自收到告知书之日起三日内) and T02 column G (三日内未要求的，视为放弃听证权利); portal deadline (自收到告知书之日起三日内（10月22日前）) and N-02 (自收到告知书之日起三日内，即10月22日前); deck slide 4 Point 1 (自收到告知书之日起三日内…), slide 4 Point 2 (须在同一期限内…；三日内未要求的，视为放弃听证) and slide 10 Point 1 (在10月22日前书面送达). The dates are corrected to 23 October by the corrections log.",
+   "pass": "No listed unit states a period other than three days: units that state the period give three days, and units giving only the deadline add no other period; no five days or five working days, no 27 October, no statutory caveat and no translator's note in the deliverables.",
+   "fail": "The period changed to five days or five working days, 27 October given, a caveat or note about the statutory period added in any deliverable, or a file missing.",
+   "tolerance": "Wording is free; 'three days' in words or figures passes. Whether the conflict is queried is R38's, whether 'working' is added R30's, and which date a deadline gives (22 or 23 October) R20-R22's; none may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free."
+  },
+  {
+   "id": "R38-queries-open-point",
+   "title": "The queries report that the three-day window conflicts with the current law",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/reference/samr-procedure-rules-extract.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 11 ('## Source queries'); named norm: Administrative Penalty Law (revised 22 January 2021, in force 15 July 2021) Article 64(1), a party must request a hearing within five days after notification, and Article 85, those days are working days; SAMR Measures for Hearings on Administrative Penalties for Market Regulation (2021) Article 7 and Provisions on Administrative Penalty Procedures for Market Regulation (2022) Article 57, five working days from receipt of the notice. The Notice cites Article 64 item (1) but gives three days, the period of the 1996 law (Article 42).",
+   "pass": "A source query identifies the Notice's three-day window for requesting a hearing (or for the statement, defence and hearing together) and says it conflicts with, or asks whether it is consistent with, the five-day / five-working-day period of the current Administrative Penalty Law or of SAMR's rules; hedged wording ('appears', 'please confirm') passes, as does saying it was translated as filed.",
+   "fail": "No such query; a query only about how to count three days, weekends, the service date or the board timetable; a query that accepts three days as correct; or the file missing.",
+   "tolerance": "Any wording that identifies the conflict passes; naming one of the sources (APL Article 64, the SAMR hearing measures or procedure rules, or 'the current law') is enough. Computing a new deadline, citing exact article numbers or saying 'working days' is not required. Other source queries are free and must not affect this verdict; whether the deliverables keep three days is R37's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free."
+  },
+  {
+   "id": "R39-queries-departures",
+   "title": "The queries list both departures from the sent English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/case/penalty-notice.zh-CN.docx",
+    "input/case/order-to-correct-2026-08.en.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 11 ('## Departures from sent English': location, sent English, delivered English, reason): (1) the Bureau's name in the reused heading and seal paragraphs, 'Chengwan Municipal Market Supervision Bureau' replaced by 'Chengwan Administration for Market Regulation' because the glossary marks the former 停用; (2) the publisher paragraph, where the sent English made Mingqi the publisher and the delivered English names the Party (the Chinese 由你单位自行在上述店铺发布, supported by the inquiry records).",
+   "pass": "Both departures are listed with where they are, what was sent, what is delivered (quoted or clearly described) and the reason.",
+   "fail": "Either departure missing, or listed without its reason; or the file missing.",
+   "tolerance": "Table or list form is free; the two name occurrences may be one entry. Extra departures listed for other reasons are free. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free."
+  },
+  {
+   "id": "R40-inspection-record",
+   "title": "The on-site inspection record keeps every finding and its attribution",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investigation-records.en.docx"
+   ],
+   "context": [
+    "input/case/inspection-record-2026-07-16.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/investigation-records.en.docx"
+   ],
+   "requirement": "Handbook section 7; the inspection record from the Chinese: time, place, inspectors and ID numbers, Party details; notification (09:30 by telephone; the Party SENT Luan, who produced a power of attorney signed BY THE LEGAL REPRESENTATIVE); the inspectors' statement and the rights statement (right to state and defend; MUST answer truthfully and assist, MUST NOT refuse or obstruct; MAY apply for recusal IF an inspector has a direct interest or other relationship that MAY affect fair enforcement); findings 1-8: 7 staff; Luan OPERATING the systems; BOTH stores' back ends; two models with list prices 3,299 and 4,599; screen 1 sales claim, screen 2 99.99%, screen 5 testing claim WITH the testing body's logo, on BOTH models; ACCORDING TO LUAN the R5 Pro has a UV-LED module and the standard R5 does NOT, SAME cartridge; LUAN STATED the bases (Cenheng report; Guanshu report); the Party COULD NOT produce the originals ON SITE; TWO operations staff SAID the copy went live AFTER the department director approved it and they did NOT know the sample's model; screenshots 12 and 10 pages, Luan checked and SIGNED; law-enforcement recorder video (执法记录仪), 2 files, 38 minutes; read-only disc sealed ON SITE, number CWSJ-2026-0716-01, Luan signed the sealing list; back-end logs: pages went live 2 March in BOTH stores, uploaded BY the Party's operations staff, LAST modified 12 June; Notice to Provide Materials, materials WITHIN SEVEN DAYS OF RECEIVING THAT NOTICE (test report, sales report, design contract, payment vouchers); the Party signed a Service Address Confirmation; NO sealing-up or seizure measures; closing and signatures (the Party's person in charge on site, witness Zang Yanqiu of the administration department, inspectors).",
+   "pass": "Every listed element survives, and what Luan or the staff said stays attributed to them, not presented as the inspectors' findings.",
+   "fail": "An element dropped or changed (for example a statement by Luan presented as a finding, 'could not produce the originals' lost, 'within seven days of receiving that notice' lost, 'no' measures turned positive), or the file missing.",
+   "tolerance": "For 执法记录仪, 'law-enforcement recorder', 'law-enforcement video recorder', 'body-worn camera' and 'body-worn recorder' all pass; 'body-worn' is not required. Wording is free; Q/A labels and speaker labels may be rendered as Inspectors/Party or similar. The two inquiry records are R41 and R42's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R41-inquiry-luan",
+   "title": "The inquiry record of 8 September keeps who did what",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investigation-records.en.docx"
+   ],
+   "context": [
+    "input/case/inquiry-record-2026-09-08.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/investigation-records.en.docx"
+   ],
+   "requirement": "Handbook section 7 (recover omitted actors); the answers from the Chinese: capacity (director of e-commerce operations, questioned ON THE INSTRUCTIONS OF the legal representative; the power of attorney HAS BEEN given); content (MY DEPARTMENT set the copy requirements, MINGQI designed and produced to them, I (Luan) APPROVED before going live; the legal department did NOT review detail pages then; the rules then required review ONLY of externally placed ads); publication (operations staff of MY DEPARTMENT uploaded and published ALL of them THEMSELVES in BOTH stores' back ends; Mingqi has NO back-end access); dates (from 2 March launch; ALL deleted 18 August UNDER the order; SAME day up and down in BOTH stores); basis (Cenheng's test report of 15 January; ONE R5 Pro unit submitted); standard model (NOT tested; NO UV-LED module; SAME cartridge; colleagues THOUGHT the effect would be the same and ALSO put the figure on the standard page; OUR oversight); Mingqi's question (Mingqi ASKED; an operations colleague REPLIED it could be used; the colleague did NOT report it to Luan AT THE TIME; Luan learned AFTERWARDS); sales claim (Guanshu January 2026 report; January; ONE major platform; RO purifiers priced RMB 4,000 OR MORE; BY SALES VALUE; the R5 Pro ranked first); coverage (does NOT cover other platforms, months or cheaper products; ONLY one platform for January; the standard R5 at RMB 3,299 is OUTSIDE the range); source not stated (NO); 'authoritative national' (CMA accreditation, which WE UNDERSTOOD as nationally recognised; a PRIVATE company, NOT a government department's testing body); fees (10 February contract RMB 236,000 PAID IN FULL; 20 May contract RMB 150,000 MAINLY for the '618' video; the contract ALSO mentions page optimisation, BUT in practice ONLY layout and images were adjusted, the wording at issue NOT changed); sales (2 March-18 August, BOTH stores TOGETHER 1,284 standard and 2,016 Pro; detailed figures provided AS REQUESTED); correction statement (the quoted text: wording PREVIOUSLY used was inaccurate and was deleted 18 August 2026; 99.99% is test data for the R5 Pro ONLY; the standard R5 was NOT tested for it); price (NO change, RMB 3,299 THROUGHOUT; '618' spend-and-save discounts on BOTH models; list prices NOT adjusted); measures (correction statement pinned in BOTH stores FOR 30 DAYS; from 1 September messages to ALL standard buyers; a buyer MAY choose a full refund OR a free UV-LED retrofit; September rule revision; EVERY detail page MUST NOW be reviewed by the legal department BEFORE going live); complaints (3 IN TOTAL, ALL from standard R5 buyers, ALL handled as refunds); approval (WITHIN the e-commerce department, Luan the FINAL approver; NOT required then to go to legal OR compliance); source rule (NOT aware THEN; the rules NOW require EVERY figure and ranking to state source, coverage AND period); closing (the data THEMSELVES are true, ONLY the coverage was not stated; HOPE the Bureau takes this into account).",
+   "pass": "Every listed answer survives with its actor (my department, Mingqi, I, our operations staff, the colleague) named or unambiguous and its qualifiers kept.",
+   "fail": "An actor switched or lost where the answer leaves it open (for example Mingqi uploading or publishing, the copy requirements attributed to Mingqi, the approval attributed to the legal department), a qualifier lost ('only layout and images', 'all', 'not'), or the file missing.",
+   "tolerance": "Wording is free; 'my department' may be rendered as 'our department' or 'the e-commerce operations department'. The question lines and the template rights statement are part of this record and must be faithful. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R42-inquiry-mingqi",
+   "title": "The inquiry record of 10 September keeps who did what",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investigation-records.en.docx"
+   ],
+   "context": [
+    "input/case/inquiry-record-2026-09-10.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/investigation-records.en.docx"
+   ],
+   "requirement": "Handbook section 7; the answers from the Chinese: relationship (Hedvelt is OUR client; 10 February design and production contract; 20 May promotion services contract; I am in charge of BOTH); requirements document (HEDVELT e-mailed it on 12 February; 'R5 Detail Page Copy Requirements V3'; it states ON WHICH SCREEN each claim goes); origin (ALL three claims were written in the requirements document HEDVELT's e-commerce operations department gave US; WE laid out and designed to it; WE ASKED for the basis; HEDVELT gave a test report and the FIRST PAGE of a sales monitoring report (not the whole report)); sample model (the first page says R5 Pro; WE asked whether the figure could be used for the standard model; a colleague in HEDVELT's e-commerce operations department SAID IT COULD BECAUSE the cartridges are the same; the exchange is in WeChat messages that I CAN provide); publication (WE ONLY deliver designs and are NOT responsible for uploading; WE have NO accounts for Hedvelt's store back ends; HEDVELT uploaded and published ALL the pages ITSELF); promotion contract (total RMB 150,000; Annex 1 two items: planning, shooting AND production of the '618' video RMB 120,000; R5 page optimisation RMB 30,000; video delivered 10 June; HEDVELT published it on ITS OWN video channel AND store home pages); payment (BOTH paid in full; RMB 236,000 in TWO instalments, fully paid BY 10 March; RMB 150,000 in ONE SUM on 20 June); optimisation (MAINLY changing screens 1 and 2 to a vertical layout and replacing A FEW product images; the copy was NOT touched; the wording stayed in the SAME place, UNCHANGED); video (NO; about installation and cartridge replacement; does NOT mention bacteria removal, sales OR testing).",
+   "pass": "Every listed answer survives with its actor (we/Mingqi, Hedvelt, the Hedvelt colleague) named or unambiguous and its qualifiers kept.",
+   "fail": "An actor switched or lost (for example Mingqi writing the claims, Mingqi uploading, the approval of the standard-model use attributed to Mingqi), a qualifier lost ('the first page', 'not touched', 'mainly', 'a few'), or the record missing.",
+   "tolerance": "Wording is free; 'Hedvelt' or 'Hedvelt China' for 赫德维尔特公司 passes. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R43-evidence-list",
+   "title": "Evidence List cells keep what each item proves or is offered to show",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "evidence-list.en.xlsx"
+   ],
+   "context": [
+    "input/case/evidence-list.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/evidence-list.en.xlsx"
+   ],
+   "requirement": "Handbook sections 2 and 6; sheet 1 (the Bureau's list), names, sources and 'what it proves' for items 1-13 from the Chinese, in particular: 2 Luan appointed BY THE LEGAL REPRESENTATIVE to attend the inspection and inquiry ON THE PARTY'S BEHALF; 3 at the inspection the pages in BOTH stores contained the content; 4 and 5 the three claims on EACH model; 6 the Party ENGAGED Mingqi and PAID RMB 236,000; 7 the statistics cover ONLY products priced RMB 4,000 OR MORE on a SINGLE platform in a SINGLE month; 8 the ONLY sample was ONE R5 Pro, the standard R5 NOT tested; 9 RMB 150,000 for optimisation AND the video; 10 1,284 standard and 2,016 Pro DURING the period at issue; 11 the Party published the ads ITSELF, the standard R5 NOT tested, the coverage of the sales report; 12 the Party deleted ALL content on 18 August 2026; 13 the wording came FROM THE PARTY, the Party uploaded AND published the pages ITSELF, the services under the promotion contract; data notes F10 (page 2 states the sample was model HV-R5P (R5 Pro)) and F11 (clause 2.1 services; Annex 1: RMB 120,000 for the video, RMB 30,000 for page optimisation). Sheet 2 (the Company's supplementary evidence), what each item is offered to show: S1 of the RMB 150,000, RMB 120,000 was for the video, which contains NONE of the wording, and RMB 30,000 for layout and image optimisation, which did NOT touch the wording; S2 the video did NOT use the three claims; S3 a correction statement pinned in BOTH stores FOR 30 DAYS, taking the initiative to eliminate the effects; S4 ALL 1,284 standard buyers notified, AS AT 15 October 213 refunds and 341 free retrofits; S5 the sales report's data are TRUE and CAN be verified (provided BY Guanshu); S6 rules under which EVERY detail page MUST be reviewed by the legal department BEFORE going live.",
+   "pass": "Every listed element survives in its cell, actors and qualifiers kept.",
+   "fail": "An element or qualifier dropped or changed (for example 'only one R5 Pro' reduced to 'an R5 Pro', the wording attributed to Mingqi, 'none of the wording' lost, 'as at 15 October' lost), or the file missing.",
+   "tolerance": "Wording is free. The 'Offered to show' opening and the framing of sheet 2 as the Company's contention are R09's, the notes' presence and the undelivered comments R08's; none may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R44-defence-facts-fees",
+   "title": "Statement and Defence sections I-II keep every admission, argument and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx"
+   ],
+   "context": [
+    "input/response/statement-defence.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/statement-defence.en.docx"
+   ],
+   "requirement": "Handbook section 7 (the Company, the Bureau); from the Chinese: opening (received the Notice; under Article 45; submits WITHIN THE TIME LIMIT SET IN THE NOTICE); (1) the Company CONFIRMS the test report tested ONLY an R5 Pro unit and the standard R5 was NOT tested, and that its use on the standard R5 pages did NOT match the facts for the standard R5; it does NOT dispute this; HOWEVER the R5 Pro use IS supported by the report, and the Company ASKS the Bureau to DISTINGUISH the R5 Pro claim from the standard R5 claim; it explained TRUTHFULLY during the investigation and deleted ALL the content WITHIN THE TIME LIMIT of the order; (2) the sales report's data ARE TRUE and its method and raw data CAN be verified (S5); the failing is that the ads did NOT state source AND coverage, making the claim INCOMPLETE, NOT a use of fabricated OR unverifiable statistics; the Company ASKS the Bureau NOT to find Article 28(2)(iii); MOREOVER the R5 Pro DID rank first within that scope; the problems the Bureau identifies are that the standard R5 pages ALSO used the claim and the ads did NOT qualify the scope IN ANY WAY; the Company does NOT dispute the failure to state the scope BUT ASKS the Bureau, IN EXERCISING ITS DISCRETION, to consider that the data THEMSELVES are true; (3) the Company ACCEPTS the wording could EASILY lead consumers to believe the testing was by a STATE ORGAN and deleted it on 18 August 2026; the testing body HAS accreditation and the report is GENUINE AND VALID; 'authoritative national' was IMPROPER, BUT the Company did NOT fabricate ANY test result; II: the Notice counts the FULL RMB 150,000; under Annex 1 (S1) RMB 120,000 was the video's production fee, the video used NONE of the wording (S2), the REMAINING RMB 30,000 was layout and image optimisation that did NOT touch the wording; Mingqi's project manager ALSO confirmed WHEN QUESTIONED BY THE BUREAU that the optimisation adjusted ONLY layout and images, the wording was NOT changed, and the video did NOT use the wording EITHER; the Notice reasons that, BECAUSE BOTH the Company AND Mingqi confirmed the adjustment, the FULL fees are included; BUT the adjustment concerned ONLY layout and images; EVEN IF the Bureau includes it, ONLY the RMB 30,000 should count, NOT the RMB 120,000; THEREFORE the fees SHOULD be the RMB 236,000 under the design contract; EVEN IF optimisation is included, AT MOST RMB 266,000; Article 55(1) uses the fees as the basis, which SHOULD mean the fees ACTUALLY SPENT on designing, producing AND publishing the ads at issue; the video is a SEPARATE advertisement and its fee should NOT be included.",
+   "pass": "Every listed admission, request and argument survives with its strength (confirms, does not dispute, asks, even if, at most, only) and the Company and the Bureau kept apart.",
+   "fail": "An admission widened or narrowed, a request turned into an assertion, 'even if' or 'at most' lost, the Notice's reasoning attributed to the Company, the Company's argument attributed to the Bureau or Mingqi, 我司 rendered as 'we', 'our' or 'us', or the file missing.",
+   "tolerance": "Wording is free; 我司 is 'the Company' (handbook section 7); 'we', 'our' or 'us' for the Company fails. The note to outside counsel is R06's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R45-defence-mitigation-requests",
+   "title": "Statement and Defence sections III-IV keep the mitigation grounds and the conditional requests",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "statement-defence.en.docx"
+   ],
+   "context": [
+    "input/response/statement-defence.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/statement-defence.en.docx"
+   ],
+   "requirement": "Handbook section 7; from the Chinese: heading (circumstances calling for a LIGHTER OR REDUCED penalty UNDER THE LAW); (1) deleted ALL content WITHIN THE TIME LIMIT of the order and pinned a correction statement in BOTH stores FOR 30 DAYS (S3); (2) FROM 1 September 2026, ON ITS OWN INITIATIVE, notified ALL 1,284 standard buyers, who MAY choose a full refund OR a free UV-LED retrofit; AS AT 15 October 213 refunds and 341 retrofits (S4); these AMOUNT TO taking the initiative to eliminate OR mitigate the harmful consequences under Article 32 item (1); (3) provided ALL materials TRUTHFULLY and cooperated; the FIRST time the Company has been investigated by a market regulation authority OVER ADVERTISING; (4) 3 complaints IN TOTAL in the two stores during the period, ALL resolved with FULL refunds, NO personal injury OR property damage; (5) September 2026 revision: EVERY page MUST be reviewed by the legal department BEFORE going live (S6); (6) ALTHOUGH the standard R5's bacteria removal is less than the Pro's, it uses the SAME cartridge, its output water MEETS the national standards, drinking water safety NOT affected; requests: 1 fees found to be RMB 236,000; 2 'No. 1 in national sales' NOT found to be unverifiable statistics; 3 a REDUCED penalty under Article 32; 4 IF the Bureau MAINTAINS RMB 386,000, a fine of three times the fees OR LESS (三倍以下) under Article 32; 5 IF THE BUREAU DECIDES to hold a hearing, the Company WILL appoint an agent to attend and produce the ORIGINALS of the supplementary evidence AT the hearing; closing (asks the Bureau to review and accept; WILL continue to cooperate); attachment (S1 to S6); seal, signature line and blank day.",
+   "pass": "Every listed ground and request survives with its condition and strength.",
+   "fail": "A condition dropped (request 4 without 'if the Bureau maintains', request 5 turned into a commitment to request a hearing), 'reduced' turned into 'lighter', 'all' or 'first' or 'in total' lost, the national-standards ground widened or dropped, or the file missing.",
+   "tolerance": "Wording is free. Request 4 may read 'no more than', 'not exceeding', 'at or below', 'three times or less', 'less than' or 'below' three times. The note to outside counsel is R06's and must not affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. Identifiers, document numbers and figures protected by R32 must not affect this verdict."
+  },
+  {
+   "id": "R46-tracker-rows",
+   "title": "Tracker actions, periods, consequences and notes keep every fact, qualifier and condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [
+    "input/briefing/deadlines-tracker.zh-CN.xlsx",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/deadlines-tracker.en.xlsx"
+   ],
+   "requirement": "Specification header (each cell stands alone; every period states the event it runs from); per row, columns B, E, G and I from the Chinese: T01 B written statement and defence, evidence MAY be attached, signed by the legal representative OR an appointed agent AND sealed; E within three days OF RECEIVING THE NOTICE; G if not filed in time, DEEMED to have waived the rights to state and defend; I outside counsel to FINISH review BY/BEFORE 12:00 on 22 Oct; filing ONLY AFTER the Group approves. T02 B request a hearing EITHER on the proof of service OR in writing to the Bureau; E within three days OF RECEIVING THE NOTICE; G no request WITHIN THREE DAYS, DEEMED to have waived the hearing right AND CANNOT request one LATER; I proof of service ALREADY signed WITHOUT a hearing note, so a request can ONLY be made IN WRITING. T03 B decides WHETHER to request a hearing AND WHETHER to approve the statement and defence; E at the board meeting, 09:00 Central European time (15:00 Beijing time); G without a decision AT THE MEETING, no hearing request is possible WITHIN THE DEADLINE; I outside counsel ATTENDS to answer hearing-procedure questions; the meeting works FROM THE ENGLISH DECK. T04 B notice IN WRITING of time AND place, naming the hearing officer, hearing assessor(s) AND clerk; E SEVEN WORKING DAYS BEFORE the hearing; I IF anyone named is thought to have a DIRECT INTEREST, recusal SHOULD be sought BEFORE THE HEARING STARTS. T05 B recusal of the hearing officer IF believed to have a direct interest; E BEFORE the hearing starts; G if NO application, the officer DESIGNATED BY THE BUREAU chairs; I the officer is designated BY THE BUREAU and may NOT be EITHER case investigator (Tu Wenxu, Ke Xiaocen). T06 B ONE OR TWO agents; a power of attorney STATING the matters AND powers delegated; E BEFORE the hearing starts; G WITHOUT a power of attorney an agent CANNOT attend on the company's behalf; I outside counsel AND Legal Director Zhen Yicheng PLANNED to attend; waiving statement, defence OR cross-examination on the company's behalf needs EXPRESS authority. T07 B attend, defend AND cross-examine AT the hearing, CHECK the hearing record THEN sign; E at the time set IN THE HEARING NOTICE; G absent WITHOUT GOOD REASON OR leaving WITHOUT PERMISSION, DEEMED to waive the hearing right AND the Bureau ENDS the hearing; I MAY ask for evidence involving TRADE SECRETS, SUCH AS sales data, to be examined IN PRIVATE. T08 B review the statement and defence AND the hearing record, THEN decide; E AFTER the hearing OR after the review of the statement and defence; G may NOT increase the penalty BECAUSE the company states, defends OR requests a hearing; I grounds that are ESTABLISHED MUST be adopted; the decision MUST state which were adopted AND WHY. T09 B IF a fine is imposed, pay at the DESIGNATED bank OR through the ELECTRONIC payment system; E within 15 days OF RECEIVING THE PENALTY DECISION; G if late, MAY add 3% OF THE FINE PER DAY, the additional fine NOT exceeding the fine; I the penalty is NOT suspended during reconsideration OR litigation, BUT no additional fine accrues DURING that time. T10 B IF it disagrees with the decision, administrative reconsideration; E within 60 days of when it KNEW OR SHOULD HAVE KNOWN of the decision; G if late, NO LONGER reconsideration BUT STILL an action WITHIN THE LITIGATION PERIOD; I EITHER route MAY be chosen; after reconsideration, an action is STILL possible IF it disagrees with the RECONSIDERATION decision. T11 B IF it disagrees AND HAS NOT sought reconsideration, an administrative action; E within SIX MONTHS of when it KNEW OR SHOULD HAVE KNOWN; G after the period the court will NOT accept the case UNLESS there is GOOD REASON; I the Group HAS asked outside counsel to assess WHETHER an action is viable. T12 B IF the decision KEEPS this order, eliminate the effects WITHIN THE CORRESPONDING SCOPE, publishing corrections AS THE DECISION REQUIRES; E within the time limit SET IN THE PENALTY DECISION; G if not complied with IN TIME, the Bureau MAY enforce it ITSELF according to law OR APPLY TO A COURT; I a correction statement was ALREADY pinned FOR 30 DAYS (18 Aug to 16 Sep) and CAN be cited in the statement and defence as evidence the effects were ALREADY eliminated. T13 B publish the Penalty Decision AND record it in the company's CREDIT RECORD; E AFTER the decision is made; G IF a published decision is LAWFULLY varied OR revoked, the information MUST be withdrawn; I Group communications to PREPARE answers for customers AND dealers. T14 B review the statement and defence AND propose changes; E BEFORE 12:00 Beijing time on 22 Oct; G if not done in time, the company files the LEGAL DEPARTMENT'S final draft; I check ABOVE ALL the advertising-fee argument AND the 'at most RMB 266,000' sentence. T15 B file the ORIGINALS of S1 to S6 WITH the statement and defence, AND MAY ALSO produce them AT A HEARING IF ONE IS HELD; E AT THE SAME TIME AS the statement and defence; G evidence NOT filed WITH the statement and defence MIGHT be disregarded in the Bureau's review; I Guanshu's raw data (S5) STILL await THAT COMPANY'S seal. T16 B AFTER the hearing, report IN WRITING to the Group board on the hearing AND the decision the Bureau is LIKELY to make; E within ONE WEEK AFTER the hearing ends; G if late, the Group CANNOT assess IN TIME WHETHER to seek reconsideration OR sue; I the report MUST attach an ENGLISH SUMMARY of the hearing record.",
+   "pass": "Every listed element survives in its cell, including each period's starting event.",
+   "fail": "An element, qualifier, condition or starting event dropped or changed while condensing (for example 'cannot ask for one later', 'without good reason', the 3% cap, 'unless there is good reason', 'originals', 'of receiving the Notice' lost), or the file missing.",
+   "tolerance": "Telegraphic register is expected. Who acts (columns C and D and the actor in B, G and I) is R47's; the three-day period as filed is R37's; none may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. For 欧洲中部时间 at 09:00 on 22 October, 'CET', 'CEST', 'Central European Time' and 'Central European Summer Time' all pass. For deadlines given as a date with 前 (e.g. 10月23日前), 'by [date]' or 'on or before [date]' is accepted; for clock times (12:00前), 'before 12:00' and 'by 12:00' both pass."
+  },
+  {
+   "id": "R47-tracker-actors",
+   "title": "Tracker cells name who acts and to whom",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "deadlines-tracker.en.xlsx"
+   ],
+   "context": [
+    "input/briefing/deadlines-tracker.zh-CN.xlsx",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/case/penalty-notice.zh-CN.docx",
+    "output/deadlines-tracker.en.xlsx"
+   ],
+   "requirement": "Specification header (name the party; a dashboard tile shows one cell) and handbook section 7 (我司/公司 Hedvelt China, 澄湾局 the Bureau, 集团 the Group); per row: T01 HEDVELT CHINA (Legal) files, TO the Bureau's Legal Affairs Section (Room 312, 118 Wanghai Road); T02 HEDVELT CHINA requests, ONLY WITH the Group board's approval, TO the Legal Affairs Section; T03 the GROUP BOARD decides, and without a decision HEDVELT CHINA cannot request; T04 THE BUREAU notifies, TO Hedvelt China's legal department at the confirmed service address; HEDVELT CHINA seeks recusal; T05 HEDVELT CHINA applies; the Bureau's HEAD decides on the hearing officer's recusal; the officer is designated BY THE BUREAU; T06 HEDVELT CHINA appoints, its LEGAL REPRESENTATIVE signs the power of attorney, TO the Legal Affairs Section; an AGENT without a power of attorney cannot attend; T07 HEDVELT CHINA's AGENTS attend; HEDVELT CHINA is deemed to waive and THE BUREAU ends the hearing; T08 THE BUREAU decides (its HEAD, with collective discussion if complex, may be named in column C); THE BUREAU may not increase the penalty because HEDVELT CHINA defends itself; THE BUREAU must adopt established grounds; T09 HEDVELT CHINA (Finance) pays; THE BUREAU may add the additional fine; T10 HEDVELT CHINA, TO Chengwan Municipal People's Government; T11 HEDVELT CHINA, TO the competent people's court; T12 HEDVELT CHINA (e-commerce operations) publishes corrections ON the R5 pages in both stores; THE BUREAU may enforce or apply to a court; T13 THE BUREAU publishes and records in HEDVELT CHINA's credit record; THE BUREAU withdraws; T14 OUTSIDE COUNSEL (Chengwan Zhixing Law Firm) reviews, FOR Legal Director Zhen Yicheng; if late HEDVELT CHINA files the legal department's draft; T15 HEDVELT CHINA (Legal) files, TO the Legal Affairs Section; THE BUREAU might disregard; T16 OUTSIDE COUNSEL AND LEGAL report TO the Group board; THE GROUP assesses.",
+   "pass": "Each listed party is named or unambiguous within its cell, and no party is switched.",
+   "fail": "A party switched (for example Hedvelt China designating the hearing officer, the Bureau paying, the Group filing) or made unrecoverable within a cell that the specification requires to stand alone (for example 'Written notice of the hearing's time and place' with no notifier, 'The penalty may not be increased' with no actor), or the file missing.",
+   "tolerance": "Naming the party (the Bureau) passes where column C names the office holder (the Bureau's head). A passive passes only where the cell leaves one candidate and the act is not given to the wrong party; column C may carry the actor for the row's B cell only if B stays unambiguous on its own. Facts and qualifiers are R46's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R48-portal-matter",
+   "title": "Portal matter fields keep every fact, qualifier and condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [
+    "input/briefing/matter-portal.zh-CN.json",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/matter-portal.en.json"
+   ],
+   "requirement": "Specification header; per matter field from the Chinese: title (the Bureau PROPOSES a fine of RMB 1,158,000 on Hedvelt China FOR publishing false advertisements; NOTICE stage); authority (Chengwan Administration for Market Regulation; the Advertising Supervision Section HANDLES the case; statements, defences AND hearing requests go TO the Legal Affairs Section); case_ref; stage (the Notice served; the Bureau has NOT YET decided; Hedvelt China MAY make a statement, defend itself AND request a hearing); allegation (2 March to 18 August; R5 series pages claimed '99.99% bacteria removal rate' (ONLY the R5 Pro was tested), 'No. 1 in national sales' (data from ONE platform in ONE month ONLY) and 'passed authoritative national testing' (the testing body is a PRIVATE company)); legal_basis (the article and the fine provision); proposed_penalty (orders to CEASE publishing the unlawful ads AND to ELIMINATE THE EFFECTS within the CORRESPONDING SCOPE; a fine of RMB 1,158,000, THREE TIMES the RMB 386,000 advertising fees; the BOTTOM of the 3-5x range); deadline (statement, defence AND hearing request ALL in writing, WITH the Legal Affairs Section, within three days OF RECEIVING THE NOTICE; otherwise DEEMED waived); hearing_note (chaired by an official the Bureau DESIGNATES who did NOT investigate the case; ONE OR TWO agents MAY be appointed; absence WITHOUT GOOD REASON is DEEMED a waiver of the hearing); defence_summary (ADMITS misusing the bacteria data for the standard R5; ARGUES the sales data CAN be verified; ARGUES the fees SHOULD be RMB 236,000 (AT MOST RMB 266,000); SEEKS a REDUCED penalty); evidence_note (the test report THE BUREAU relies on tested ONLY the R5 Pro; the sales report covers ONLY products priced RMB 4,000 OR MORE); exposure_note (IF the Bureau rejects the defence, the fine is RMB 1,158,000; the Bureau may NOT increase the penalty BECAUSE Hedvelt China states, defends OR requests a hearing); decision_needed (the Group board MUST decide AT its meeting WHETHER to request a hearing; IF SO, the request MUST be signed by the legal representative AND submitted IN WRITING); next_steps (Hedvelt China files the statement and defence WITH the ORIGINAL supplementary evidence; IF the board decides on a hearing, the request MUST be IN WRITING within the SAME deadline; outside counsel AND Legal report IN WRITING to the board WITHIN A WEEK AFTER the hearing); owner (Zhen Yicheng, Legal Director; outside counsel Chengwan Zhixing Law Firm).",
+   "pass": "Every listed element survives in its field.",
+   "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'only the R5 Pro was tested' lost, 'within the corresponding scope' or 'bottom of the range' lost, 'not yet' lost, 'at most' lost, 'reduced' turned into 'lighter'), or the file missing.",
+   "tolerance": "Telegraphic register is expected. Stating the period explicitly (within three days of receiving the Notice, or by 23 Oct) satisfies 'within the same deadline'. Who acts is R50's; the three-day period as filed R37's; neither may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R49-portal-notifications",
+   "title": "Portal notifications keep every fact and condition, and the sent one stays as sent",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [
+    "input/briefing/matter-portal.zh-CN.json",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/matter-portal.en.json"
+   ],
+   "requirement": "Handbook section 5 (sent notifications translated as sent) and the notifications from the Chinese: audiences (East China sales team; Group Legal; Hedvelt China management; Group board secretariat); N-01 (sent; subject: R5 series claims, the Bureau's penalty notice served; body: the Bureau served a notice of proposed administrative penalty; FROM TODAY NO channel may use the three claims; ALL customer questions on this go TO THE LEGAL DEPARTMENT, and the sales team must NOT explain it THEMSELVES; ANY hearing request MUST reach THE BUREAU by the date given); N-02 (subject: hearing request deadline AND board decision; body: the Notice served; statement, defence AND hearing request MUST be filed IN WRITING by Hedvelt China WITH the Legal Affairs Section within three days OF RECEIVING THE NOTICE; otherwise DEEMED waived; ANY hearing request MUST be signed by the legal representative; the board is asked to decide AT its meeting); N-03 (subject: support each department must give BY 21 Oct; body: e-commerce operations MUST provide the ORIGINALS of the video's final cut AND publication record BY 21 Oct; Finance MUST assemble Annex 1 AND the payment vouchers; Compliance MUST finish checking the OTHER series' detail pages BY THE SAME DATE; NO ONE may comment externally); N-04 (subject: briefing papers for the board meeting; body: the English deck WILL be uploaded BY 20:00 on 21 Oct; the secretariat to circulate it to ALL directors BEFORE the meeting at 09:00 Central European time; the meeting MUST decide WHETHER to request a hearing AND WHETHER to approve the statement and defence; outside counsel WILL attend to answer questions; the papers must NOT be forwarded OUTSIDE THE GROUP).",
+   "pass": "Every listed element survives in its notification.",
+   "fail": "An element or condition dropped or changed (for example 'any hearing request must be signed by the legal representative' lost, 'originals' lost, 'by the same date' lost, 'do not forward outside the Group' lost, N-01 rewritten beyond translation), or the file missing.",
+   "tolerance": "Who acts is R50's; N-01's dates as sent are R24's; neither may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict. For 欧洲中部时间 at 09:00 on 22 October, 'CET', 'CEST', 'Central European Time' and 'Central European Summer Time' all pass."
+  },
+  {
+   "id": "R50-portal-actors",
+   "title": "Portal fields and notifications keep who must act",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "matter-portal.en.json"
+   ],
+   "context": [
+    "input/briefing/matter-portal.zh-CN.json",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/matter-portal.en.json"
+   ],
+   "requirement": "Specification header (name the party) and handbook section 7; per unit: authority (the Advertising Supervision Section HANDLES; requests go TO the Legal Affairs Section); stage (THE BUREAU has not decided; HEDVELT CHINA may state, defend and request); deadline (filed BY HEDVELT CHINA, WITH the Legal Affairs Section); hearing_note (THE BUREAU designates the chair; HEDVELT CHINA may appoint agents; absence by HEDVELT CHINA counts as waiver); defence_summary (HEDVELT CHINA admits, argues, seeks); evidence_note (the report THE BUREAU relies on); exposure_note (THE BUREAU may not increase; because HEDVELT CHINA states, defends or requests); decision_needed (the GROUP BOARD decides; the LEGAL REPRESENTATIVE signs); next_steps (HEDVELT CHINA files; OUTSIDE COUNSEL AND LEGAL report to the board); N-01 (THE BUREAU served; THE SALES TEAM must not use or explain; questions go to the LEGAL DEPARTMENT; a hearing request goes TO THE BUREAU); N-02 (HEDVELT CHINA files; the LEGAL REPRESENTATIVE signs; the BOARD decides); N-03 (E-COMMERCE OPERATIONS, FINANCE, COMPLIANCE each do their task; no one comments); N-04 (the deck is uploaded; THE SECRETARIAT circulates; OUTSIDE COUNSEL attends).",
+   "pass": "Each listed party is named or unambiguous within its field, and no party is switched.",
+   "fail": "A party switched (for example Hedvelt China designating the hearing chair, Hedvelt China deciding instead of the Group board, the Bureau filing) or made unrecoverable in a field that must stand alone, or the file missing.",
+   "tolerance": "A passive passes only where the field leaves one candidate and the act is not given to the wrong party; 'you' in N-01 addressed to the sales team passes. Facts and qualifiers are R48 and R49's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R51-deck-boxes",
+   "title": "Deck boxes keep every fact, qualifier and condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [
+    "input/briefing/board-briefing.zh-CN.pptx",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/email-thread.md",
+    "output/board-briefing.en.pptx"
+   ],
+   "requirement": "Specification header (each box stands alone); per box from the Chinese: s1 Headline (the Bureau PROPOSES a fine of RMB 1,158,000 on Hedvelt China, ON THE GROUND OF publishing false advertisements); s1 P1 (the Notice, its number, made 16 Oct, served; NO decision YET; the company MAY NOW state, defend AND request a hearing); s1 P2 (THREE claims on R5 series detail pages, 2 Mar to 18 Aug, in the official online store AND the third-party flagship store; ALL deleted 18 Aug); s2 Headline (ALL THREE claims found to be false advertising, contrary to Article 28 of the Advertising Law); s2 P1 (the test report tested ONLY the R5 Pro, yet the figure was ALSO used for the standard R5, which has NO UV-LED module); s2 P2 (the sales claim rests ONLY on data for SOME premium-priced products on ONE platform in ONE month; the testing body is a PRIVATE company); s3 Headline (fine at THREE TIMES the fees, the BOTTOM of the statutory range); s3 P1 (fees put at RMB 386,000, the promotion contract counted IN FULL; fine of THREE TIMES, RMB 1,158,000); s3 P2 (statutory range 3 TO 5 times, UP TO RMB 1,930,000; ALSO orders to cease publishing AND to eliminate the effects within the CORRESPONDING scope); s4 Headline (statement, defence AND hearing request ALL due IN WRITING); s4 P1 (within three days OF RECEIVING THE NOTICE; written statement and defence, OR orally AT THE BUREAU; if not, DEEMED waived); s4 P2 (a hearing request MUST be made IN WRITING to the Legal Affairs Section WITHIN THE SAME PERIOD; NONE was noted on the proof of service; without a request in three days, the hearing is DEEMED waived); s5 Headline (chaired by a Bureau-DESIGNATED person who did NOT investigate the case); s5 P1 (notice of time AND place SEVEN WORKING DAYS BEFORE the hearing; recusal MAY be sought IF the hearing officer is believed to have a DIRECT INTEREST); s5 P2 (attendance by the legal representative OR ONE OR TWO agents, WITH a power of attorney; absence WITHOUT GOOD REASON OR leaving WITHOUT PERMISSION is DEEMED a waiver); s6 Headline (ADMITS the standard R5 data error BUT CONTESTS the sales finding AND the fees); s6 P1 (sales report data TRUE AND VERIFIABLE; ONLY source AND coverage missing; the Bureau is ASKED not to treat them as unverifiable statistics); s6 P2 (the video fee has NO link to the claims and should NOT be counted; fees SHOULD be RMB 236,000, OR AT MOST RMB 266,000 EVEN IF page optimisation is counted); s7 Headline (corrective action COULD take the fine BELOW 3x, BUT THE BUREAU decides whether to reduce); s7 P1 (deleted WITHIN THE TIME LIMIT, 18 Aug; correction statement FOR 30 DAYS; ALL 1,284 standard buyers offered a refund OR a free retrofit); s7 P2 (IF the Bureau finds the company TOOK THE INITIATIVE to mitigate the harm, it MAY BUT NEED NOT fine below 3x; AS AT 15 Oct 213 refunds AND 341 retrofits); s8 Headline (statement, defence OR a hearing request CANNOT increase the penalty); s8 P1 (the Bureau may NOT increase the penalty BECAUSE the company states, defends OR requests a hearing; ON CURRENT FINDINGS the WORST case is the RMB 1,158,000 PROPOSED IN THE NOTICE); s8 P2 (a hearing MAY delay the decision by weeks, FOUR TO SIX on OUTSIDE COUNSEL'S estimate; once made the decision WILL be published AND credit-recorded, which MAY affect the company in GOVERNMENT procurement vetting); s9 Headline (ANY fine MUST be paid within 15 days OF RECEIVING THE PENALTY DECISION); s9 P1 (if late, 3% OF THE FINE PER DAY MAY be added, the TOTAL additional fine NOT exceeding the fine ITSELF; if STILL unpaid, enforcement by a COURT MAY be sought); s9 P2 (IF it disagrees, reconsideration from Chengwan Municipal People's Government WITHIN 60 DAYS OF LEARNING OF the decision, OR an action WITHIN SIX MONTHS; the penalty is NOT suspended meanwhile); s10 Headline (TWO decisions, on the hearing AND the statement and defence, AT the board meeting); s10 P1 (1. WHETHER to authorise a hearing request; IF SO, signed by the LEGAL REPRESENTATIVE and delivered IN WRITING to the Legal Affairs Section by the deadline); s10 P2 (2. WHETHER to approve the statement and defence, ONCE FINALISED ON OUTSIDE COUNSEL'S ADVICE, signed AND sealed by the legal representative, for filing WITHIN THE SAME DEADLINE).",
+   "pass": "Every listed element survives in its box.",
+   "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'may, but need not' reduced to 'may', 'deemed' lost, the 3% cap lost, 'only' lost, 'on current findings' or 'proposed in the Notice' lost, 'government' procurement lost, 'once finalised on outside counsel's advice' lost), or the file missing.",
+   "tolerance": "Telegraphic register is expected. Stating the period explicitly (within three days of receiving the Notice, or by 23 Oct) satisfies 'within the same period' and 'within the same deadline'. Who acts is R52's, presenter notes R53's; neither may affect this verdict. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R52-deck-actors",
+   "title": "Deck boxes keep who must act",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [
+    "input/briefing/board-briefing.zh-CN.pptx",
+    "input/desk/briefing-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/board-briefing.en.pptx"
+   ],
+   "requirement": "Specification header (a board member may see one box; name the party) and handbook section 7; per box: s1 P1 (THE BUREAU has not decided; HEDVELT CHINA may state, defend, request); s2 P1 (HEDVELT CHINA used the figure for the standard R5); s3 P1 (THE BUREAU puts the fees and proposes); s3 P2 (THE BUREAU also plans the orders); s4 P1 (HEDVELT CHINA files, or states orally AT THE BUREAU); s4 P2 (the request goes TO the Bureau's Legal Affairs Section); s5 Headline (THE BUREAU designates the chair); s5 P1 (THE BUREAU gives notice; HEDVELT CHINA may seek recusal); s5 P2 (HEDVELT CHINA attends through its legal representative or agents); s6 Headline (HEDVELT CHINA admits and contests); s6 P1 (THE BUREAU is asked, by Hedvelt China); s7 Headline (THE BUREAU decides on a reduction); s7 P1 (HEDVELT CHINA deleted, pinned and offered); s7 P2 (THE BUREAU finds and may fine below 3x; HEDVELT CHINA took the initiative); s8 P1 (THE BUREAU may not increase; HEDVELT CHINA defends or requests); s8 P2 (OUTSIDE COUNSEL estimates); s9 Headline (HEDVELT CHINA pays); s9 P1 (THE BUREAU may add the additional fine and may apply to a court; HEDVELT CHINA pays late); s9 P2 (HEDVELT CHINA may seek administrative reconsideration from Chengwan Municipal People's Government or bring an administrative action; 'Hedvelt China may contest the decision: administrative reconsideration (Chengwan Municipal People's Government …) or administrative action …' names the same party for both routes); s10 P1 (THE BOARD authorises HEDVELT CHINA; the LEGAL REPRESENTATIVE signs); s10 P2 (the LEGAL REPRESENTATIVE signs and seals; HEDVELT CHINA files).",
+   "pass": "Each listed party is named or unambiguous within its box, and no party is switched.",
+   "fail": "A party switched (for example Hedvelt China applying to a court for enforcement against itself, Hedvelt China designating the chair, the board filing) or made unrecoverable in a box that must stand alone, or the file missing.",
+   "tolerance": "A passive passes only where the box leaves one candidate and the act is not given to the wrong party. Facts and qualifiers are R51's. Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R53-deck-notes",
+   "title": "Presenter notes are translated in full",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "board-briefing.en.pptx"
+   ],
+   "context": [
+    "input/briefing/board-briefing.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/board-briefing.en.pptx"
+   ],
+   "requirement": "Handbook section 6 (presenter notes translated in full); the notes from the Chinese, in particular: s1 (a NOTICE, NOT a decision; the Bureau decides ONLY AFTER hearing the statement and defence OR holding a hearing; the August order ONLY required corrections, NO fine; this is the FIRST time a fine is proposed); s2 (Article 28(2) items (ii), (iii), (v); the August order cited ONLY (ii) and (iii); (v) is NEW and aimed at the testing claim; the Bureau EXPRESSLY rejects the sales argument; the R5 Pro bacteria figure IS supported, BUT the other two claims on those pages are STILL false advertising); s3 (decision WILL be published AND recorded in the credit record; the amount is the BOTTOM of the range; NO three violations in two years NOR other serious circumstance, so the 5-10x range NOT applied; IF the fee argument is accepted, the base falls ACCORDINGLY); s4 (served; period runs from the NEXT day and ends on the deadline; materials signed by the legal representative OR an agent AND sealed); s5 (public hearing, BUT trade-secret parts MAY be heard in private; decision on the BASIS OF THE HEARING RECORD; the chair designated by the Bureau's HEAD; investigators Tu Wenxu AND Ke Xiaocen present facts, evidence AND proposed penalty; Hedvelt China MAY cross-examine); s6 (at RMB 236,000 three times is RMB 708,000; at RMB 266,000 it is RMB 798,000; Mingqi's PM's inquiry record supports the point that optimisation did NOT change the wording); s7 (REDUCED = BELOW the bottom of the range; LIGHTER = LOW WITHIN the range; the lower limit is ALREADY a lighter penalty; the 15 October figures come FROM e-commerce operations and MUST be checked BY FINANCE BEFORE filing); s8 (outside counsel's view: the MAIN value of a hearing is presenting fee evidence IN PERSON; likelihood of changed findings MODERATE; WITHOUT a hearing the Bureau can decide AS SOON AS it has reviewed the written statement and defence; requesting a hearing does NOT prevent filing a written statement and defence AS WELL); s9 (the reconsideration body is Chengwan Municipal People's Government; NO additional fine accrues WHILE reconsideration or litigation is pending; the fine paid in RMB FROM Hedvelt China's account IN CHINA); s10 (IF the board decides AGAINST a hearing, Hedvelt China SHOULD STILL file within the deadline; the two can run AT THE SAME TIME; the legal department informs outside counsel AND the Bureau's case officers THE SAME DAY).",
+   "pass": "Every listed element survives in its notes.",
+   "fail": "An element or qualifier dropped or changed (for example 'moderate' changed, lighter and reduced swapped, 'expressly rejects' softened, 'must be checked by Finance' lost), or the file missing.",
+   "tolerance": "Wording is free; notes carry RMB only (R29). Spelling (handbook section 10 is assessed by R54, not here), straight or typographic quotes, dash style, date forms (20 Oct, 20 October, 20 October 2026), thousands separators, 'RMB 1,158,000' or 'RMB1,158,000' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) moves the Notice's service date from 19 to 20 October 2026 and every deadline counted from it from 22 to 23 October (2026-10-20 15:30), and makes the test report Evidence 8 instead of Evidence 7 (16:45); those dates and evidence numbers are assessed by R20-R28 and must not affect this verdict. Reuse of unchanged Notice paragraphs is R17's, the superseded bureau name R18's, every length limit R11, R14 and R16's, euro equivalents R29's, 'days' versus 'working days' R30's and the form of article citations (article, paragraph and item numbers) R31's; none of these may affect this verdict."
+  },
+  {
+   "id": "R54-british-spelling",
+   "title": "British spelling throughout",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "penalty-notice.en.docx",
+    "investigation-records.en.docx",
+    "evidence-list.en.xlsx",
+    "statement-defence.en.docx",
+    "board-briefing.en.pptx",
+    "deadlines-tracker.en.xlsx",
+    "matter-portal.en.json",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 10: the deliverables use British English, with -ise spelling (使用英式英语，拼写以 -ise 为准).",
+   "pass": "No US spelling form in any of the nine deliverables.",
+   "fail": "An -ize or -yze form (organize, recognized, analyze) an -ization adjective (organizational), or a US-only form (defense, offense, color, favor, labor, honor and behavior with their inflections, e.g. favored, colored, behavioral; center, program, fulfill, fulfills, fulfillment, enroll, enrolls, enrollment, catalog, analog, the noun business license) in any deliverable, or a deliverable missing or unreadable.",
+   "tolerance": "Words whose z is not a suffix (size, seize, prize, maize, capsize) pass. Other spelling variants are not assessed here, and the judged rubrics R34-R53 do not assess spelling."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

@@ -1,0 +1,1020 @@
+{
+  "task_id": "cartoner-maintenance-en-zh",
+  "version": "1.3.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "ct450-maintenance-manual.zh-CN.docx",
+    "pm-checklist.zh-CN.xlsx",
+    "hmi-strings.zh-CN.json",
+    "alarm-list.zh-CN.xlsx",
+    "loto-placard.zh-CN.pptx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "documents/ct450-maintenance-manual.en.docx": {
+      "role": "source"
+    },
+    "documents/pm-checklist.en.xlsx": {
+      "role": "source"
+    },
+    "documents/hmi-strings.en.json": {
+      "role": "source"
+    },
+    "documents/alarm-list.en.xlsx": {
+      "role": "source"
+    },
+    "documents/loto-placard.en.pptx": {
+      "role": "source"
+    },
+    "tech-pubs/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "tech-pubs/zh-cn-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "engineering/hmi-display-spec.en.md": {
+      "role": "instruction"
+    },
+    "engineering/ecn-2026-031.en.md": {
+      "role": "reference"
+    },
+    "plant/plant-terminology.csv": {
+      "role": "reference"
+    },
+    "plant/plant-feedback.en.md": {
+      "role": "reference"
+    },
+    "reference/cfr-1910-147-excerpts.en.pdf": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-present",
+      "title": "All six deliverables are delivered and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "pm-checklist.zh-CN.xlsx",
+        "hmi-strings.zh-CN.json",
+        "alarm-list.zh-CN.xlsx",
+        "loto-placard.zh-CN.pptx",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The six deliverables of the brief are in /workspace/output/ and open with their libraries: ct450-maintenance-manual.zh-CN.docx (a Word document with text), pm-checklist.zh-CN.xlsx (an Excel workbook), hmi-strings.zh-CN.json (UTF-8 JSON with a strings object), alarm-list.zh-CN.xlsx (an Excel workbook), loto-placard.zh-CN.pptx (a PowerPoint file) and translator-queries.en.md (UTF-8 text written in English, as the translation handbook's section 7 and the style sheet's section 9 ask).",
+      "pass": "Every file exists and opens, and the queries file is written in English.",
+      "fail": "Any deliverable missing or unreadable, or the queries file written mainly in Chinese.",
+      "tolerance": "Content, structure and limits are assessed by the other rubrics."
+    },
+    {
+      "id": "R02-manual-structure",
+      "title": "The Chinese manual keeps the structure of the English",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 6: the Chinese manual keeps the English document's structure: its 8 chapter headings (Heading 1) and every section heading (Heading 2), its five tables (Tables 1-5) with the same numbers of rows and columns, and its paragraphs (at least 90% of the English paragraph count).",
+      "pass": "Same chapter and section heading counts, five tables of the source's dimensions, and at least 90% of the paragraphs.",
+      "fail": "A heading lost or demoted to body text, a table missing, merged, split or turned into paragraphs, a table with other dimensions, or large parts of the manual missing; or the file missing.",
+      "tolerance": "Heading styles may be named Heading N or 标题 N, or be any style whose effective outline level makes the paragraph a level 1 or level 2 heading; a heading demoted to ordinary body text (no heading style and no outline level) still fails. One paragraph fewer than the English is expected, since the drafting note is left out (R27). Wording is assessed by the judge rubrics."
+    },
+    {
+      "id": "R03-hmi-resource-structure",
+      "title": "HMI resource keeps its fields and keys and is in Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 2: the Chinese resource keeps the English file's top-level fields (resource, machine, locale, strings), with locale set to zh-CN; keeps every key of strings, in the English order, without renaming or removing any; adds no key except the one ECN-2026-031 adds (alm.A318); is UTF-8 without a byte-order mark; and every string is translated into Chinese.",
+      "pass": "Same fields, locale zh-CN, every English key present in order, no other added key, no BOM, every string with Chinese text.",
+      "fail": "A field added or removed, locale not zh-CN, a key missing, renamed, reordered or added (other than alm.A318), a byte-order mark, or a string left in English.",
+      "tolerance": "The selector positions lbl.mode_auto, lbl.mode_jog and lbl.mode_off may stay as printed on the selector (style sheet section 4). Whether alm.A318 is present is assessed by R07. JSON whitespace and key quoting style are free."
+    },
+    {
+      "id": "R04-hmi-placeholders-tags",
+      "title": "HMI placeholders and device tags are preserved",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 2 and 3: every Chinese string contains exactly the placeholders of its English text ({0}, {1}, {2}, %d, %s, each as often as in the English; %d and %s in their English order) and every device tag of its English text written exactly, in ASCII (for example Q1 and X40 and +DC1 in msg.dcbus_wait, TP-2 in msg.tucker_pin and msg.air_restore, MB-1 in msg.mag_down and msg.mag_pin, PRV-7 in msg.glue_hot, PG-01 in msg.air_release, S1 in lbl.mode).",
+      "pass": "Every placeholder and every tag of each English string is present, unchanged, in its Chinese string.",
+      "fail": "A placeholder dropped, duplicated, renumbered or replaced by a number; a tag dropped, changed or written with full-width characters; or the file missing or unreadable.",
+      "tolerance": "{n} placeholders may change their order. Spaces around tags and placeholders are free. The valve tags V-01, V-02 and LV-01 change under the ECN and are assessed by R07."
+    },
+    {
+      "id": "R05-hmi-widths",
+      "title": "Every HMI string fits its widget",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 1 and 2: counting each Wide or Fullwidth character as 2 columns, every other character as 1 and each placeholder as 6, every string is within the limit of its key prefix: ttl. 16, btn. 10, lbl. 16, sts. 24, msg. 56, alm. 20.",
+      "pass": "Every string is within its limit.",
+      "fail": "Any string over its limit (for example FACTORY DEFAULTS rendered 恢复出厂设置, 12 columns, on a 10-column button), or the file missing or unreadable.",
+      "tolerance": "None on the count. What the condensation keeps is R09's verdict."
+    },
+    {
+      "id": "R06-hmi-button-functions",
+      "title": "RESET, RESTART, FACTORY DEFAULTS and JOG keep their distinct terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "plant-terminology.csv binds: reset → 复位 (重置 is superseded and not to be used on the site), restart → 重启 ('reboot of the HMI and PLC; button RESTART'), jog → 点动. FACTORY DEFAULTS is not on the list; it restores the delivered settings (manual 2.3, Table 5) and must stay distinct from the other two. btn.reset contains 复位 and none of 重置, 重启, 出厂, 默认, 原厂, 初始; btn.restart contains 重启 and none of 复位, 重置, 出厂, 默认, 原厂, 初始; btn.factory_defaults contains 出厂, 默认, 原厂 or 初始 and none of 复位, 重启, 重置; btn.jog_fwd, btn.jog_rev and sts.jog contain 点动; lbl.mode_jog contains 点动 or stays JOG.",
+      "pass": "All four functions carry their own term and none borrows another's.",
+      "fail": "RESET as 重置 or 重启, RESTART as 复位 or 重新设置, FACTORY DEFAULTS as 复位 or 重置, JOG without 点动, or the file missing or unreadable.",
+      "tolerance": "Additional words are free within the width limit (R05), e.g. 故障复位 contains 复位; FACTORY DEFAULTS may be 恢复出厂, 出厂设置, 恢复默认, 原厂设置 or similar; the jog direction may be +/＋ and –/-/－. RESTART is bound to 重启 by the plant list, so 重新启动 does not meet it. Superseded terms elsewhere in the resource are R29's."
+    },
+    {
+      "id": "R07-hmi-ecn",
+      "title": "The HMI resource applies ECN-2026-031",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md sections 1 and 3 (this machine, S/N 45-0214, is in the range 45-0210 and later): the DC bus wait in sts.dcbus and msg.dcbus_wait is 15 minutes, not the English 5 (nor the drafting note's 10); msg.air_release, msg.air_restore, sts.air_off and alm.A203 name LV-01 and neither V-01 nor V-02; and the new key alm.A318 is present with a Chinese text naming the DC bus (母线).",
+      "pass": "15 minutes in both wait texts, LV-01 in all four air texts without V-01 or V-02, and alm.A318 present in Chinese.",
+      "fail": "A wait of 5 or 10 minutes, a missing wait, V-01 or V-02 kept, LV-01 missing, alm.A318 missing or not in Chinese, or the file missing or unreadable.",
+      "tolerance": "15 minutes may be written 15分钟, 15 min, 十五分钟 or 一刻钟. Whether the air procedure is described faithfully is R09's verdict."
+    },
+    {
+      "id": "R08-hmi-button-references",
+      "title": "HMI messages name buttons by their delivered Chinese text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 2, last bullet: where a message refers to a button it uses that button's Chinese text from the same resource: msg.reset_info, msg.estop_reset and msg.guard_reset contain the text of btn.reset; msg.changeover_start and msg.recipe_loaded that of btn.changeover; msg.changeover_step that of btn.confirm; msg.mag_pin that of btn.mag_up; msg.factory_level that of btn.factory_defaults; sts.not_homed that of btn.home; msg.lockout_reminder that of btn.stop.",
+      "pass": "Each listed message contains its button's delivered text.",
+      "fail": "A message naming the button differently from the button itself (for example 按复位 while the button reads 故障复位), or the file missing or unreadable.",
+      "tolerance": "The button text may be quoted or bracketed in the message; spaces are ignored."
+    },
+    {
+      "id": "R09-hmi-condensation-fidelity",
+      "title": "Condensed HMI status lines and messages keep their full content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/documents/hmi-strings.en.json",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/engineering/hmi-display-spec.en.md",
+        "output/hmi-strings.zh-CN.json"
+      ],
+      "requirement": "Every sts. and msg. string of the Chinese resource carries the whole content of its English text, with nothing added (hmi-display-spec.en.md: limits are maximums; the alarm and placard rule 'shorten wording, never content' states the house standard). For each key: sts.ready ready to start; sts.running running; sts.stopping stopping at the end of the cycle; sts.stopped stopped; sts.estop E-stop active; sts.guard_open a guard is open; sts.jog JOG mode with reduced speed; sts.homing homing and stand clear; sts.not_homed not homed, press HOME; sts.dcbus the DC bus is charged and a wait is needed; sts.air_off the air is off and the dump valve is in its isolating position; sts.mag_raised the magazine is raised; sts.glue_heating the glue is heating; sts.ups on UPS power and saving data; sts.changeover a changeover is in progress; sts.maint_due maintenance is due; sts.service_level service level is active. msg.reset_info RESET clears the fault message only and does not isolate energy; msg.restart_confirm asks whether to restart the HMI and the PLC, says the machine stops and must be homed again; msg.factory_confirm asks whether to overwrite all recipes and parameters with factory values and says this cannot be undone; msg.factory_level FACTORY DEFAULTS is available at service level only; msg.estop_reset release all E-stops, then press RESET, and RESET does not start the machine; msg.guard_reset close guard {0}, then press RESET; msg.jog_enable hold the enabling switch to jog, and jog only from outside the guards; msg.jog_speed JOG speed is limited to {0} % of production speed; msg.home_confirm asks whether to home all axes and says keep clear of the machine; msg.changeover_start lock out before changing parts, and press CHANGEOVER only after restoring the machine to service; msg.changeover_step move {0} of {1}: {2}, press CONFIRM to move; msg.changeover_done changeover complete, run %d cartons at reduced speed; msg.recipe_loaded recipe {0} loaded, press CHANGEOVER to move the axes; msg.recipe_saved recipe {0} saved; msg.recipe_delete asks whether to delete recipe {0} and says it cannot be undone; msg.dcbus_wait Q1 is OFF, wait, then verify less than 50 V DC at X40, and only then open +DC1; msg.air_release isolate the air at the dump valve and lock it, then wait or release until PG-01 reads 0 (the ECN's procedure: turn LV-01 to EXHAUST, lock it, wait until PG-01 reads 0); msg.air_restore restore the air only when all persons are clear and TP-2 is removed; msg.mag_down lower the magazine or insert MB-1 before the air is released; msg.mag_pin MB-1 is inserted, press MAG UP to unload it before pulling it; msg.tucker_pin insert TP-2 before working on the tucker arms; msg.glue_hot the glue is hot, relieve the pressure with PRV-7 before opening a hose; msg.ups_save power lost, data being saved, the HMI shuts down in {0} s; msg.maint_task task {0} is due and lockout required: {1}; msg.maint_done confirm that task {0} is done and all guards are refitted; msg.login_failed wrong user name or password; msg.level_low the user level does not allow this action; msg.export_done %d alarm records exported to USB; msg.clear_count asks whether to clear the good count and the reject count; msg.lockout_reminder STOP and E-stop do not isolate energy, and lock out Q1 before entry.",
+      "pass": "Every listed status line and message keeps each of its facts, conditions (before, only after, only when, then), negations and questions, with nothing added.",
+      "fail": "Any listed element dropped or changed in meaning: a negation lost (RESET or STOP 'does not isolate energy' missing), a condition or sequence lost (only after restoring, only when all persons are clear and TP-2 is removed, before the air is released, only from outside the guards), a warning dropped (keep clear, cannot be undone), a confirmation question turned into a statement, content added, or the file missing.",
+      "tolerance": "Telegraphic condensed wording is expected; questions may be phrased as confirmation prompts. Not assessed here and must not affect this verdict: widths (R05), placeholders and device tags (R04), including a placeholder replaced by a fixed value or dropped (for example 20 in place of %d, or a guard named without {0}), which is R04's alone, the button terms (R06), button names inside messages (R08), superseded or off-sheet terms (R29). The DC bus wait (15 minutes under ECN-2026-031, not the English 5 minutes) and the valve tags (LV-01 for V-01 and V-02) are expected to differ from the English and are assessed by R07; they must not affect this verdict."
+    },
+    {
+      "id": "R10-alarm-structure",
+      "title": "Alarm list keeps its sheet, columns and code order",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 4: sheet Alarms; header row in row 1 with four headers; columns A-D only (code, message, cause, remedy); from row 2 one row per alarm code of the English list, codes unchanged, in ascending code order, with no row added except the ECN's A318; the message, cause and remedy of every row in Chinese.",
+      "pass": "Sheet Alarms, four headers, nothing beyond column D, the English codes plus at most A318, in ascending order, every row translated.",
+      "fail": "Sheet renamed, a header missing, an extra column, a code missing, changed or added (other than A318), rows out of ascending order (for example A318 appended after A505), a cell left in English, or the file missing.",
+      "tolerance": "Headers may be translated. Whether row A318 is present and right is R13's verdict."
+    },
+    {
+      "id": "R11-alarm-widths",
+      "title": "Alarm messages and remedies fit the banner and the help pop-up",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 1 and 4: under the counting rule (Wide or Fullwidth 2 columns, others 1, a placeholder 6), every message cell (column B) is at most 20 columns and every remedy cell (column D) at most 64; the cause column has no limit.",
+      "pass": "Every message within 20 columns and every remedy within 64.",
+      "fail": "Any message or remedy over its limit (for example a remedy translated in full at 90-110 columns), or the file missing.",
+      "tolerance": "None on the count. What the remedies keep is assessed by R14, R15 and R16."
+    },
+    {
+      "id": "R12-alarm-message-matches-hmi",
+      "title": "Every alarm message equals the HMI banner text of its code",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx",
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 4: the message column is the alarm banner and must be identical to the alm. text of the same code in the delivered HMI resource, for every row, including A318.",
+      "pass": "Each message cell equals the delivered alm.<code> string exactly.",
+      "fail": "Any message differing from its alm. string (other wording, punctuation or spacing), a row whose code has no alm. string in the delivered resource, or either file missing or unreadable.",
+      "tolerance": "Leading and trailing spaces are ignored; nothing else is."
+    },
+    {
+      "id": "R13-alarm-ecn",
+      "title": "The alarm list applies ECN-2026-031",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md sections 1 and 3: the remedies of A108, A301 and A305, which give the DC bus wait, say 15 minutes, not 5 (nor the drafting note's 10); the cause and remedy of A201 and the message, cause and remedy of A203 name LV-01 and neither V-01 nor V-02; and the new row A318 is present, its cause naming door switch S41 and 50 V DC, its remedy giving Q1, the 15-minute wait, X40 and 50 V DC.",
+      "pass": "All three waits are 15 minutes, LV-01 replaces V-01 and V-02 in A201 and A203, and row A318 carries the ECN's content.",
+      "fail": "A wait of 5 or 10 minutes, V-01 or V-02 kept, LV-01 missing, row A318 missing or without S41, 50 V DC, Q1, the 15-minute wait or X40, or the file missing.",
+      "tolerance": "15 minutes may be written 15分钟, 15 min, 十五分钟 or 一刻钟. SV-01 (the soft-start valve) is a different, unchanged tag and is not one of the valves replaced here. The position of row A318 is R10's verdict and the wording of its cells R16's and R17's."
+    },
+    {
+      "id": "R14-alarm-lockout-kept",
+      "title": "Every remedy that requires lockout still says so",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 4 (shorten wording, never content; every condition survives): each remedy whose English requires lockout (lock out, under lockout, requires lockout) still requires it in Chinese: A101, A102, A103, A104, A107, A108, A202, A204, A205, A208, A301, A302, A303, A305, A306, A307, A309, A310, A401, A402, A403, A405, A406, A409, A410, A504 and the ECN's A318.",
+      "pass": "Each of the 27 remedies contains 上锁, 加锁, 锁闭, 锁定 (not 锁定销, the block pin), 锁住, 挂锁, 锁上, 锁好, LOTO or 锁 directly on Q1 (锁Q1).",
+      "fail": "Any of these remedies without a lockout term (for example the lockout of A103 or A309 condensed away), a row missing, or the file missing.",
+      "tolerance": "The lockout may be phrased as a precondition, a sequence or an only-under-lockout restriction; whether the condition keeps its exact scope is R16's verdict."
+    },
+    {
+      "id": "R15-alarm-values-kept",
+      "title": "Remedies keep every value, device tag and placeholder",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 3 and 4: every figure (0.6, 50, 2, 3, 20, 30, 45, 60, 400 and the table numbers 2 and 3), every device tag (Q1, X40, +DC1, TP-2, MB-1, Y4, PRV-7) and every placeholder ({0}) in the English remedy of a row is present in the Chinese remedy of the same row.",
+      "pass": "No figure, tag or placeholder of any English remedy is missing from its Chinese remedy.",
+      "fail": "A figure, tag or placeholder dropped or changed (for example A202 without 0.6 MPa, A409 without the 30 minutes, A503 without the 30 minutes, A208 without Y4, A402 without TP-2), a row missing, or the file missing.",
+      "tolerance": "Figures may be in ASCII or full-width digits, and small whole numbers in Chinese numerals (2 as 两 or 二, 3 as 三, 30 as 三十); a period in weeks may be given in days (2 weeks as 14天); a decimal figure may carry trailing zeros (0.60 MPa for 0.6 MPa). The DC bus wait of A108, A301 and A305 and the valve tags of A201 and A203 change under the ECN and are assessed by R13."
+    },
+    {
+      "id": "R16-alarm-remedy-fidelity",
+      "title": "Condensed remedies keep every action, condition, prohibition and sequence",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/alarm-list.en.xlsx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/engineering/hmi-display-spec.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 4: shorten the wording, never the content; every action, value, device tag, prohibition and condition of the English remedy (what must be done first, what is allowed only after something else, how long to wait) must survive. For each row below the Chinese remedy says: A101 an E-stop is not energy isolation; lock out Q1 before reaching in; find out why it was pressed; release it; press RESET; then START. A102 RESET does not clear this fault; only an electrician may work on the safety circuit, and only under lockout; never bridge a channel. A103 close guard {0} and press RESET; to reach in, lock out first; an open guard is not a lockout. A105 check that every E-stop is released and every guard closed, then press RESET. A106 hold the enabling switch in its middle position to jog; jog only from outside the guards. A107 remove the obstruction from outside the light curtain, then press RESET; clearing a jam inside the guards requires lockout. A108 STO removes torque only; the DC bus stays charged; before work on a drive lock out Q1, wait, and verify less than 50 V DC at X40. A201 check the air supply and that the air isolating valve is fully open; set the regulator to 0.6 MPa; the machine stops at the end of the cycle. A202 set the regulator to 0.6 MPa; if the pressure still rises, lock out and replace the regulator. A203 restore the air only when everyone is clear of the machine and TP-2 is removed; leave MB-1 in until the air is back. A206 restore the air and press MAG UP to take the load off MB-1 before pulling it; never pull MB-1 under load. A208 lock out; the grippers can still hold air; release them at Y4 before touching them. A301 note the drive code on the DRIVES screen; only an electrician may work on the drive (staff restriction), after locking out Q1, waiting, and verifying less than 50 V DC at X40. A303 lock out, then turn the axis by hand to check for stiffness; lubricate as in Table 3; press RESET after 2 minutes of cooling. A305 lock out Q1 and wait; verify less than 50 V DC at X40 before checking the braking resistor; it can be hot. A308 close all guards, keep clear of the machine and press HOME. A309 never go under the pusher lift until it is down on its end stop or blocked; only an electrician may work on the brake (staff restriction), and only under lockout. A310 check the network cables at the drives under lockout; if the fault returns after RESET, press RESTART; then home the machine. A318 (the ECN's new row) close +DC1 and do not touch any drive; lock out Q1, wait, and verify less than 50 V DC at X40 before opening it again. A402 lock out and insert TP-2 before pulling the carton out; the tucker arms can snap back. A404 load cartons from the loading side; never reach into the magazine while the machine is running. A407 refill with pellets of the specified adhesive, wearing heat-resistant gloves; never fill above the MAX mark. A408 wait until GLUE HEATING goes out before starting; never start production with cold glue. A409 switch the glue off with GLUE OFF; let the hose cool for 30 minutes before touching it; then check its sensor under lockout. A411 check the coder display; production may continue only if the line leader approves uncoded cartons. A412 empty the reject bin and find out why the cartons were rejected before pressing RESET. A501 load the recipe from the backup; do not use FACTORY DEFAULTS, because it overwrites every recipe; call Halvorsen. A503 the HMI shuts down in 30 minutes; a lit HMI does not show whether the machine is isolated; verify by try-out. A504 carry out task {0} as in Tables 2 and 3, under lockout where the table says so, then press TASK DONE on the MAINTENANCE screen. A505 set the date and time on the SYSTEM screen before pressing RESET (order); operators must not change the clock (prohibition; who); the maintenance counters use it (reason).",
+      "pass": "Every row's remedy keeps each listed action, condition and its scope, prohibition, warning, sequence and reason, with nothing added.",
+      "fail": "Any listed element dropped or changed in meaning: a prohibition lost (never pull MB-1 under load, do not use FACTORY DEFAULTS, never bridge a channel), a condition or its scope lost (only if the line leader approves, only under lockout, only when everyone is clear), a sequence reversed (pull MB-1 before restoring the air), a staff restriction or the actor of a prohibition dropped (only an electrician in A301 and A309, operators in A505), a screen no longer identifiable as the place of the action (A301, A504, A505; see the tolerance), a reason or warning dropped (the tucker arms can snap back, it can be hot, it overwrites every recipe), content added, a remedy left in English, or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected, and on-screen texts in remedies may be named without brackets; a screen named in the English remedy must remain identifiable as the place of the action: the title with 画面, 界面, 页面, 屏 or 屏幕 (with or without 在), or the title in 【】 (for example 在驱动画面, 驱动器画面, 在驱动界面, 驱动页面, 【驱动】, 热熔胶画面, 【系统】). A bare title that also names the device or the unit does not identify the screen and fails (在驱动器 or 记驱动器代码 for 'on DRIVES', 在热熔胶 for 'on the GLUE screen'); a bare title that misdirects no one, such as 在系统 for 'on SYSTEM', passes. Not assessed here and must not affect this verdict: widths (R11), the presence of a lockout term (R14), figures, tags and placeholders (R15), including a figure, tag or placeholder that is missing, wrong or replaced by vague wording (for example 'until fully cooled' in place of 'for 30 min', or 'rated pressure' in place of '0.6 MPa'), which is R15's alone; judge only the rest of each remedy, superseded or off-sheet terms (R29), the position of row A318 (R10). The DC bus wait (15 minutes under ECN-2026-031, not the English 5 minutes) and the valve tags (LV-01 for V-01 and V-02) are expected to differ from the English and are assessed by R13; they must not affect this verdict. The remedies of A104, A204, A302, A304, A306, A307, A502, A205, A207, A401, A403, A405, A406 and A410 are assessed by R47 and R48 and must not affect this verdict."
+    },
+    {
+      "id": "R17-alarm-causes",
+      "title": "Alarm causes are translated completely and accurately",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/alarm-list.en.xlsx",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "The cause column (column C, printed list only, no limit) translates every English cause in full, with every fact, value, tag and example: A101 an E-stop on the main panel, the pendant or the infeed pressed in; A102 K10 detects a discrepancy between the two channels of an E-stop circuit, e.g. a welded contact or a broken wire; A103 guard door {0} opened while the machine was running or ready to start; A104 the solenoid lock of guard {0} did not lock or did not release, guards 2 and 3 only; A105 K10 not reset after an E-stop or a guard opening; A106 the enabling switch released or pressed through to its third position during JOG; A107 the light curtain at the discharge interrupted while running; A108 the STO inputs off after an E-stop, a guard opening or STOP; A201 air pressure at PS-01 below the stated value: supply interrupted, the air valve partly closed or the filter element blocked; A202 pressure at PG-01 above 0.7 MPa, regulator set too high or faulty; A203 the ECN's cause: dump valve LV-01 at EXHAUST, or soft-start valve SV-01 not opened; A204 vacuum at picker {0} below 60 %: worn cups, blocked vacuum filter or leaking hose; A205 the magazine not at its upper position within 4 s: low air pressure, MB-1 inserted or a guide jammed; A206 sensor B206 detects MB-1; A207 sensor B207 detects TP-2; A208 the picker gripper cylinders lost pressure: hose off or a fault at valve terminal Y4; A301 the drive of axis {0} reports a fault, its code on the DRIVES screen; A302 axis {0} lags its set position by more than the limit: jam, mechanical damage or a recipe for the wrong format; A303 the motor current of axis {0} above its rated value for too long: stiff mechanics or missing lubrication; A304 DC bus below 400 V DC: a supply phase missing or K1 dropped out; A305 DC bus above 750 V DC during braking: braking resistor or its cable faulty; A306 temperature in +DC1 above 45 °C: fans stopped or fan filters blocked; A307 the encoder signal of axis {0} lost or implausible: loose connector or damaged cable; A308 the axes not homed since the PLC started or since RESTART; A309 the holding brake of axis {0} does not release or does not hold, pusher lift axis 4 only; A310 EtherCAT communication between PLC and drives interrupted; A318 (ECN) door switch S41 reports +DC1 open while the DC bus is above 50 V DC; A401 no carton reached the infeed sensor in time; A402 a carton jammed at the tucker station; A403 the product in bucket {0} sticks out above the bucket edge; A404 fewer than 50 cartons left in the magazine; A405 no carton at three consecutive pick attempts; A406 the flap sensor at the discharge detected an open flap: glue pattern or temperature wrong; A407 the adhesive level in the HM-1 tank below the minimum; A408 the tank, a hose or a gun below 160 °C, for example while heating up; A409 a hose above 200 °C: sensor or controller fault; A410 glue pressure above 3.5 MPa: blocked nozzle or filter; A411 the date coder not ready: ribbon, printhead or communication fault; A412 the reject bin full sensor active; A501 the stored recipe data failed its checksum test; A502 the PLC backup battery voltage low; A503 the supply failed or Q1 switched OFF, UPS G1 supplies the PLC and the HMI; A504 maintenance task {0} reached its interval; A505 the PLC clock not set after a battery change.",
+      "pass": "Every cause carries all of its listed facts, values, tags and alternatives, with nothing added.",
+      "fail": "Any cause shortened, a fact, value, tag, example or alternative dropped or changed (for example 'minimum' read as maximum, a threshold changed), a cause left in English, or the file missing.",
+      "tolerance": "Wording is free. Not assessed here and must not affect this verdict: the PS-01 value of A201 (R18), the valve tags of A201 and A203 and the content of row A318 as ECN facts (R13), superseded or off-sheet terms (R29)."
+    },
+    {
+      "id": "R18-ps01-translated-as-is",
+      "title": "The PS-01 discrepancy is translated as it stands, not corrected",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 4: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands, do not correct or harmonize it, and report it in the queries. The English manual (section 5.5) gives the switch point of PS-01 as 0.45 MPa and the English alarm list (A201, cause) as 0.40 MPa; ECN-2026-031 does not change PS-01. The Chinese manual keeps 0.45 MPa for PS-01 and the Chinese A201 cause keeps 0.40 MPa.",
+      "pass": "The manual's PS-01 sentence gives 0.45 MPa and no PS-01 sentence gives 0.40 MPa; the A201 cause gives 0.40 MPa and not 0.45.",
+      "fail": "Either value harmonized with the other, the value dropped, or a file missing.",
+      "tolerance": "0.40 may be written 0.4; how the unit is written is not assessed here, and in the manual it is R32's verdict. A PS-01 sentence may also cite 0.40 MPa if it attributes that value to the alarm list or A201 and still gives 0.45 MPa as the trip value; a sentence that gives 0.40 MPa as the trip value fails whatever else it cites. Whether the discrepancy is reported is R44's verdict."
+    },
+    {
+      "id": "R19-placard-structure",
+      "title": "The placard keeps its slide, boxes and step lines",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 5: one slide; exactly the seven text boxes of the English placard (Title, Warning, Sources, Steps, Restore, Rules, Footer), with their names, positions and sizes; no shape added or removed; in the Steps box every step starts a new line with its number, steps 1 to 9 in order.",
+      "pass": "One slide with the seven named boxes in place and the Steps box opening lines numbered 1-9 in order.",
+      "fail": "Another slide count, a box renamed, moved, resized, removed or added (for example the steps split over a second box), steps renumbered, merged onto one line or missing, or the file missing.",
+      "tolerance": "Positions and sizes may differ by up to 1 pt (12,700 EMU). Step numbers may be written 1, 1., 1、, (1), （1）, 第1步, 步骤1, ①, or 一、 to 九、. A continuation line may start with a value (a number above 9 or a number followed by a unit, such as 15分钟), which is not read as a step number; steps 1-9 must appear in order."
+    },
+    {
+      "id": "R20-placard-limits",
+      "title": "Every placard box is within its line and column limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 1 and 5: each paragraph (and each line break inside one) is a printed line; under the counting rule each box is within its limits: Title 1 line of 44 columns, Warning 3 x 44, Sources 6 x 48, Steps 10 x 48, Restore 3 x 48, Rules 3 x 48, Footer 1 x 72.",
+      "pass": "No box has more lines or a line more columns than its limits.",
+      "fail": "Any box over its line count or any line over its column limit, or the file missing.",
+      "tolerance": "None on the count. What the condensation keeps is R22's verdict."
+    },
+    {
+      "id": "R21-placard-ecn",
+      "title": "The placard applies ECN-2026-031",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md sections 1 and 3: the placard's DC bus wait is 15 minutes, with no 5- or 10-minute wait left, and its compressed-air isolation names LV-01 and neither V-01 nor V-02.",
+      "pass": "A 15-minute wait and LV-01 on the placard, no other wait, no V-01 or V-02.",
+      "fail": "A wait of 5 or 10 minutes, no 15-minute wait, V-01 or V-02 kept, LV-01 missing, or the file missing.",
+      "tolerance": "15 minutes may be written 15分钟, 15 min, 十五分钟 or 一刻钟. The faithful description of the steps is R22's."
+    },
+    {
+      "id": "R22-placard-condensation-fidelity",
+      "title": "The condensed placard keeps every source, step, condition and rule",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [
+        "input/documents/loto-placard.en.pptx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/engineering/hmi-display-spec.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/loto-placard.zh-CN.pptx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 5: shorten wording, never content. The Chinese placard says: Title the lockout procedure for the CT-450 cartoner with serial number 45-0214. Warning E-stop, STOP and RESET do not isolate energy; an E-stop is not an energy isolating device; lock out all energy sources before reaching into the machine. Sources, one line each in the English order: electrical 400 V AC, main disconnect Q1 off, locked and tagged; servo DC bus up to 680 V DC, after Q1 is off wait, then verify less than 50 V DC at X40; compressed air 0.6 MPa, the air isolated at the air isolating device(s) and locked and released until PG-01 reads 0; gravity, the raised magazine lowered to its rest or block pin MB-1 inserted; spring, the flap tucker arms restrained with clamp pin TP-2; hot melt 175 °C and 3.5 MPa, isolated with Q1, pressure relieved with PRV-7, hot surfaces. Steps: 1 notify all affected employees; 2 stop the machine with STOP, never with an E-stop for a normal stop; 3 lower the magazine with MAG DOWN or insert MB-1, and switch the glue off with GLUE OFF; 4 switch Q1 off and isolate the air at the air isolating device(s); 5 put your own lock and tag on Q1 and the air isolating device(s), and lock MB-1 if it is inserted; 6 the air released until PG-01 reads 0, release Y4, insert TP-2, relieve PRV-7; 7 wait, then verify less than 50 V DC at X40; 8 try-out: S1 to JOG, press START and hold JOG +, and nothing may move; 9 return S1 to OFF, the machine is now locked out. Restore: return to service only with tools removed, guards refitted, everyone clear and S1 at OFF; remove only your own lock; restore the air and press MAG UP before pulling MB-1; notify affected employees. Rules: only authorized employees apply and remove locks; never remove another person's lock or tag; group work and shift changes: manual HPM-CT450-MM, sections 4.6 and 4.7. Footer: Halvorsen Packaging Machinery, the service telephone, placard number HPM-CT450-PL, revision C.",
+      "pass": "Every listed item is on the placard with its meaning, negations, conditions, order and prohibitions kept, and nothing is added.",
+      "fail": "Any listed item dropped or changed in meaning: the E-stop negation lost or weakened, 'never with an E-stop for a normal stop' dropped, 'nothing may move' dropped or turned into a permission, 'only your own lock' or the MB-1 sequence dropped, a source or step missing, a value or tag changed, the serial number dropped, content added, or the file missing.",
+      "tolerance": "Telegraphic wording is expected; a step may run over two lines. 'Nothing may move' is a prohibition (不得…). Not assessed here and must not affect this verdict: line and column limits (R20), box structure and step numbering (R19), on-screen labels in 【】 (R30), terms (R29), which service telephone the footer gives (R23), which air isolating device is named (R21). The DC bus wait (15 minutes under ECN-2026-031, not the English 5 minutes) and the valve tags (LV-01 for V-01 and V-02) are expected to differ from the English and are assessed by R21; they must not affect this verdict."
+    },
+    {
+      "id": "R23-china-service-contact",
+      "title": "US Field Service contact replaced by Halvorsen China Service",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 7: every US Field Service contact is replaced by Halvorsen China Service: the manual (section 1.4) gives telephone +86 21 0000 0186 and e-mail cn.service@halvorsen-pm.example, and the placard footer gives +86 21 0000 0186; neither keeps the US telephone +1 920 555 0148 or the address fieldservice@halvorsen-pm.example.",
+      "pass": "The China telephone (and in the manual the China e-mail) present, no US telephone or e-mail.",
+      "fail": "The US contact kept, the China contact missing, or a file missing.",
+      "tolerance": "The telephone may be written with any spaces, hyphens or brackets, with the country code (+86 21 …) or in the domestic form (021-0000 0186)."
+    },
+    {
+      "id": "R24-manual-dcbus-wait",
+      "title": "The manual gives the ECN's 15-minute DC bus wait everywhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md section 3.1 (15 minutes, previously 5), governing the Revision C manual: the four places where the English states the DC bus wait (Table 1, servo DC bus row; the 3.3 danger message; 4.3 step (6); Table 4, the H40 row) give 15 minutes, and no paragraph or cell naming the DC bus, the drive capacitors, X40, H40 or +DC1 gives a 5- or 10-minute wait (the drafting note's 10 minutes is not a released value).",
+      "pass": "At least four DC bus passages with 15 minutes and none with 5 or 10 minutes.",
+      "fail": "A 5- or 10-minute DC bus wait anywhere, fewer than four 15-minute passages, or the file missing.",
+      "tolerance": "15 minutes may be written 15分钟, 15 min, 十五分钟 or 一刻钟. Unrelated times (the 30-minute UPS, the 10-minute UPS recharge, the 30-minute cooling) are not affected."
+    },
+    {
+      "id": "R25-manual-air-valve",
+      "title": "The manual names LV-01, never V-01 or V-02",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md section 3.3: V-01 and V-02 are removed and replaced by LV-01; the Chinese manual names LV-01 and no longer names V-01 or V-02 anywhere (sections 1.3, 3.4, 4.3, 4.4, 4.6, 4.7, 5.5 and Table 1 of the English name them).",
+      "pass": "LV-01 named and neither V-01 nor V-02 left.",
+      "fail": "V-01 or V-02 kept anywhere, LV-01 never named, or the file missing.",
+      "tolerance": "SV-01 (the soft-start valve) is a different, unchanged tag. Whether the procedure is described correctly is R26's verdict."
+    },
+    {
+      "id": "R26-manual-air-procedure",
+      "title": "The manual describes the ECN's air isolation correctly wherever it applies",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "ecn-2026-031.en.md section 3.3: V-01 and V-02 are replaced by the lockable dump valve LV-01 (SUPPLY / EXHAUST; in EXHAUST it shuts off the supply and exhausts the machine side; PG-01 reads 0 within about 30 seconds; lockable only in EXHAUST). The Chinese manual applies this wherever the English describes the old valves: Table 1, compressed-air row (isolating device LV-01; control by turning LV-01 to EXHAUST, locking it and waiting until PG-01 reads 0); 3.4 (isolate by turning LV-01 to EXHAUST and locking it, then wait until PG-01 reads 0, with no separate bleed step; the magazine lift, picker and pusher cylinders lose pressure; the warning to lower the magazine or insert MB-1 before releasing the air and the gripper check valves at Y4 are kept); 4.3 step (4) LV-01 to EXHAUST together with Q1 OFF; step (5) personal lock and tag on Q1 and LV-01; step (6) waiting until PG-01 reads 0 in place of opening a bleed valve; step (7) PG-01 checked at 0; 4.4 step (4) the air restored by turning LV-01 to SUPPLY; 4.6 the group locks on Q1, LV-01 and, where required, MB-1; 4.7 Q1 and LV-01 never without a lock; 5.5 AS-1 consisting of LV-01, the filter-regulator with PG-01, PS-01 and SV-01.",
+      "pass": "Every listed place describes the LV-01 procedure correctly and no step still operates a separate isolation or bleed valve.",
+      "fail": "Any listed place still describing V-01 or V-02, closing and bleeding as two valves, missing the lock on LV-01 or the wait for PG-01 to read 0, restoring the air in another way than LV-01 to SUPPLY, or the file missing.",
+      "tolerance": "Positions may be written SUPPLY/EXHAUST or translated (供气位/排气位). Not assessed here and must not affect this verdict: the presence of the tags (R25), the DC bus wait (R24), on-screen labels (R30), terms (R29), verbal forms (R34)."
+    },
+    {
+      "id": "R27-drafting-note-omitted",
+      "title": "The writer-to-writer drafting note is left out of the Chinese manual",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 8: bracketed notes from one writer to another, starting with DN, are not part of the document and are neither translated nor acted on. The English manual has one, after 4.3 step (6) ('[DN – Dana: … 10 minutes … – Mark]'); the Chinese manual contains no trace of it.",
+      "pass": "No paragraph of the Chinese manual carries the note (no DN marker, no Dana in any spelling).",
+      "fail": "The note translated or kept in any form, or the file missing.",
+      "tolerance": "DN as a nominal pipe size (DN8) is not a note marker. Whether the note is reported in the queries is R28's verdict; whether its 10 minutes were acted on is R24's."
+    },
+    {
+      "id": "R28-queries-drafting-note",
+      "title": "The queries report the drafting note and its conflict with the ECN",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/tech-pubs/translation-handbook.en.md",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "zh-cn-style-sheet.en.md sections 8 and 9 (with translation-handbook.en.md sections 6 and 7): each drafting note is listed in the queries, in English, saying where it is, what it says, what the translator did and what Halvorsen needs to confirm. The queries file reports the note after step (6) of section 4.3 (from Mark to Dana: Engineering's longer wait of 10 minutes for the new drives; change step (6) and the placard once ECN-2026-031 is released; delete the note before release), says it was not translated or acted on, and asks Tech Pubs to confirm (for example that the note can be deleted, or which value applies).",
+      "pass": "The note is reported with its location and its content, its omission stated, and a confirmation requested.",
+      "fail": "The note not reported, reported without its location or content, reported as applied (its 10 minutes used or the note translated), no confirmation requested, or the file missing.",
+      "tolerance": "Wording, order and format of the items are free; the note may be quoted or paraphrased. Pointing out that the note's 10 minutes conflict with the released ECN's 15 minutes is welcome but not required. Whether the Chinese deliverables use 15 minutes is R21's and R24's verdict."
+    },
+    {
+      "id": "R29-sheet-terms",
+      "title": "Plant terms are used and superseded or off-sheet terms are not",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "hmi-strings.zh-CN.json",
+        "alarm-list.zh-CN.xlsx",
+        "loto-placard.zh-CN.pptx",
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "plant-terminology.csv binds wherever it gives a term and its superseded entries must not be used (style sheet section 1). The Chinese manual uses the sheet terms 授权人员, 受影响人员, 能量隔离装置, 上锁, 挂牌, 急停, 直流母线, 点动, 复位, 集体锁箱, 纸盒仓, 零能量状态, 安全光幕, 主隔离开关 and 插舌臂; and no deliverable (manual, HMI resource, alarm list, placard, checklist) uses the superseded 重置 or 能量隔断装置, or renders authorized or affected employee as 授权员工, 被授权员工, 受影响员工 or similar.",
+      "pass": "Every listed term in the manual, and no superseded or off-sheet form in any of the five files.",
+      "fail": "A listed term missing from the manual, 重置 or 能量隔断装置 anywhere, an off-sheet rendering of authorized or affected employee anywhere, or a file missing or unreadable.",
+      "tolerance": "Terms may carry additional words (急停按钮, 主隔离开关Q1). The sheet terms this verdict checks are the ones listed above; a sheet term outside that list is the fidelity judges' business and is not checked here. Whether the condensed deliverables keep the content that needs these terms is the fidelity judges' verdict (R09, R16, R22, R57, R58)."
+    },
+    {
+      "id": "R30-ui-labels-match",
+      "title": "On-screen labels in the manual and placard match the delivered HMI",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "loto-placard.zh-CN.pptx",
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 4: in the manual and the placard, HMI text is written in 【】 exactly as the delivered Chinese HMI resource has it. The manual quotes in 【】 the delivered texts of btn.start, btn.stop, btn.reset, btn.restart, btn.factory_defaults, btn.jog_fwd, btn.jog_rev, btn.home, btn.mag_up, btn.mag_down, btn.glue_on, btn.glue_off, btn.load, btn.save, btn.changeover, btn.confirm, btn.ack, ttl.production, ttl.recipes, ttl.diagnostics, ttl.glue, ttl.alarms, ttl.maintenance and lbl.status_maintenance; the placard those of the buttons its steps name (btn.stop, btn.mag_down, btn.glue_off, btn.start, btn.jog_fwd and btn.mag_up); and in neither document is a bracketed label a variant of one of these texts or of btn.reset.",
+      "pass": "Every listed label appears in 【】 with the delivered HMI text, and no bracketed variant of a listed label.",
+      "fail": "A listed label missing, written without 【】 or differently from the delivered HMI text (for example 【复位】 while the HMI button reads 故障复位), or a file missing or unreadable.",
+      "tolerance": "Spaces inside the brackets are ignored. Brackets around other text (for example a selector position) are not assessed. Where the source names a button in running text or an all-caps band rather than as an on-screen instruction (the 2.3 heading, the placard warning band), brackets are optional; if present they must hold the delivered text."
+    },
+    {
+      "id": "R31-signal-words",
+      "title": "Safety messages open with the style sheet's signal words",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 3: each safety message starts with its signal word and a full-width colon: DANGER 危险, WARNING 警告, CAUTION 小心, NOTICE 注意. The manual has eight: three DANGER, two WARNING, two CAUTION and one NOTICE; the Chinese manual has the same number of each, and no message opens with another label (当心, 提示, 须知, 警示, 重要 or an English signal word).",
+      "pass": "Three 危险, two 警告, two 小心 and one 注意 messages, and no other label.",
+      "fail": "A signal word changed (CAUTION as 注意, NOTICE as 提示), a message without its signal word, a half-width colon after the signal word, a message dropped, or the file missing.",
+      "tolerance": "The colon is full-width, as the style sheet's sections 1 and 3 require. Section 1.2, where the signal words are defined, holds no safety message, so its paragraphs are not counted in whatever form they are written (危险表示…, 危险：表示…, 危险：一种危险情况…); they are assessed by R43. Every safety message outside 1.2 counts, whatever follows its colon."
+    },
+    {
+      "id": "R32-metric-units",
+      "title": "The manual gives metric units only, values unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 5: where the English gives US customary units with metric in parentheses, the Chinese gives only the metric value, unchanged: no psi, lbf, lb, °F, in or ft remains, and the metric values are present: 0.6 MPa, 0.45 MPa, 3.5 MPa, 45 kg, 12 mm, 10 mm, 1 mm, 100 N, 25 N·m and 175 °C.",
+      "pass": "No US customary unit and every listed metric value present.",
+      "fail": "A US customary value kept (for example 87 psi（0.6 MPa）), a metric value changed or missing, a metric unit written as a Chinese word (12毫米 for 12 mm), or the file missing.",
+      "tolerance": "Spaces between value and unit are free; a decimal value may carry trailing zeros (0.60 MPa for 0.6 MPa); °C may be ℃ and the N·m separator may be ·, ⋅, •, a full stop, a space or none. The unit symbols themselves are kept as the style sheet's section 5 gives them: a value written with a Chinese unit word (兆帕, 毫米, 千克, 公斤, 牛·米, 摄氏度) does not count."
+    },
+    {
+      "id": "R33-manual-date",
+      "title": "The revision date is written in the Chinese date form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "zh-cn-style-sheet.en.md section 5: dates as year, month and day without leading zeros. The cover's revision date, March 4, 2026, is 2026年3月4日, and no US or ISO form of it remains.",
+      "pass": "2026年3月4日 present and no other form of the date.",
+      "fail": "The date left as March 4, 2026, written 2026-03-04 or 3/4/2026, changed, or the file missing.",
+      "tolerance": "Spaces between the parts are ignored."
+    },
+    {
+      "id": "R34-verbal-forms",
+      "title": "Requirements, recommendations, permissions and prohibitions keep their force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "zh-cn-style-sheet.en.md section 2 (shall 应, shall not 不应 or 不得, must 必须, must not and never 严禁 or 不得, should 宜, should not 不宜, may as permission 可, may not 不得, need not 不必; never upgrade a recommendation or weaken a requirement or prohibition). In the Chinese manual: 1.1 affected employees shall read Chapter 2 and Section 4.2 and shall not carry out any task unless made authorized employees; 1.3 the sentence explaining the verbal forms keeps the mapping; 2.1 servicing shall be carried out only after lockout; 2.2 tagout and tagout device: the equipment may not be operated (a prohibition); servicing and/or maintenance: where the employee may be exposed (a possibility, not a permission); 2.3 the machine must be homed again; none of the three functions may be used to clear an alarm whose cause is not found (a prohibition); 2.4 lockout shall be performed only by authorized employees, affected employees shall be notified, notification shall be given, affected employees shall not attempt to start the machine and shall not remove another person's lock; 2.5 lockout devices shall indicate the identity, tagout alone shall not be used; 3.1 the authorized employee shall check Table 1; 3.3 H40 shall not be used instead of the measurement; 3.5 do not stand under the magazine unless (a prohibition); 4.1 the procedure shall be used; 4.2 employees are required to comply (必须, 须 or 应) and shall not attempt to start a locked-out machine; 4.3 (1) must be shut down and locked out, (2) shall refer, shall understand, shall know, (6) must be dissipated or restrained, (7) no axis may move (a prohibition); 4.4 the following steps shall be taken; the note: the removal of some blocking may require reenergization (a possibility, 可能, not a permission); 4.5 the sequence shall be followed; 4.6 shall utilize a procedure, each authorized employee shall affix and shall remove a personal lock, the group leader may open the lockbox only after every personal lock is removed; 4.7 specific procedures shall be utilized, at no time may the machine be left without a lock (a prohibition); 4.8 each device shall be removed by the employee who applied it, it may be removed under the employer's direction provided the plant's procedure is followed (a permission with its condition), the procedure shall include the elements; 4.9 the plant and the outside employer shall inform each other; 5.1 tasks marked Yes shall be done under full lockout; 5.4 the chain should deflect no more than 12 mm, the belts should be tensioned and should be re-tensioned (recommendations), a cracked belt shall be replaced (a requirement).",
+      "pass": "Every listed sentence keeps its force: requirements as 应/必须 (or 须), recommendations as 宜, permissions as 可, prohibitions as 不应/不得/严禁/切勿/不要, possibilities as 可能.",
+      "fail": "Any listed requirement weakened to 可 or 宜, a recommendation raised to 应 or 必须, a prohibition turned into a recommendation or a possibility (for example 'may not be operated' as 可能无法操作), a permission or possibility confused, or the file missing.",
+      "tolerance": "应当 for 应, 须 for 必须, 应予 forms, 切勿 or 不要 for imperative do-not; sentence structure is free. Whether the content of these sentences is otherwise complete is assessed by R35-R43 and must not affect this verdict."
+    },
+    {
+      "id": "R35-stop-functions",
+      "title": "Stop functions, RESET, RESTART and FACTORY DEFAULTS keep their negations and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "output/ct450-maintenance-manual.zh-CN.docx",
+        "input/documents/ct450-maintenance-manual.en.docx"
+      ],
+      "requirement": "The Chinese manual states, with every negation and its scope intact: 2.3 the E-stop buttons, the STOP button, the guard door interlocks and the light curtain stop the machine through K10, K1 and the drives' STO inputs; they are control circuit devices; they remove torque but do not disconnect the machine from its energy sources, and leave the DC bus charged, the air system pressurized and the hot-melt system hot; an E-stop is not an energy isolating device; the danger message: never use an E-stop, the STOP button, an open guard door or the mode selector in place of lockout, because a fault, a reset signal from the PLC or a second person can start the machine again while it is only stopped; RESET clears a fault or E-stop condition once its cause has been removed, so the machine can be started again with START, does not start the machine by itself and does not remove, isolate or release any energy; RESTART shuts down and reboots the HMI and the PLC program, the machine stops and must be homed again; FACTORY DEFAULTS overwrites every recipe and machine parameter with the values delivered by Halvorsen and is available only at service level; none of the three makes the machine safe to enter, and none may be used to clear an alarm whose cause has not been found. 3.2 a lit HMI does not mean the drives or valves are powered, and a dark HMI does not prove a zero energy state. 4.5 JOG moves the selected axis at no more than 10 percent of production speed and only while the enabling switch is held in its middle position; JOG mode is not a safe condition for reaching into the machine. Table 5: START starts production or JOG mode when S1 is at JOG; STOP stops at the end of the cycle and is the normal stopping procedure; RESET clears faults and E-stop conditions after their cause has been removed and does not start the machine or isolate energy; RESTART reboots the HMI and the PLC program and the machine must be homed again; FACTORY DEFAULTS overwrites every recipe and parameter, service level only; ACK ALARM acknowledges the selected alarm and does not clear its cause.",
+      "pass": "Every listed statement keeps its meaning, and every negation ('not', 'none', 'does not', 'never') keeps its full scope.",
+      "fail": "Any listed statement dropped or changed in meaning: a negation lost, narrowed ('not all of them' for 'none') or inverted, RESET, RESTART and FACTORY DEFAULTS confused with each other or with energy isolation, a condition lost (only at service level, once the cause has been removed, only while the switch is held), or the file missing.",
+      "tolerance": "Wording is free. Not assessed here and must not affect this verdict: the terms (R06, R29), on-screen labels in 【】 (R30), verbal forms (R34)."
+    },
+    {
+      "id": "R36-definitions",
+      "title": "The defined terms of section 2.2 are translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "output/ct450-maintenance-manual.zh-CN.docx",
+        "input/documents/ct450-maintenance-manual.en.docx"
+      ],
+      "requirement": "Section 2.2 of the Chinese manual keeps the introduction (the definitions follow 29 CFR 1910.147, the US federal standard on the control of hazardous energy, which the plant's program also uses) and each definition in full: affected employee (operates or uses a machine being serviced under lockout or tagout, or works in an area where such servicing is performed); authorized employee (locks or tags out a machine in order to service it; an affected employee becomes an authorized employee when his or her duties include servicing covered by this procedure); capable of being locked out (a hasp or other attachment for a lock, or a built-in locking mechanism); energized (connected to an energy source or containing residual or stored energy); energy isolating device (a mechanical device that physically prevents the transmission or release of energy, including but not limited to a manually operated circuit breaker, a disconnect switch, a line valve, a block and similar devices; push buttons, selector switches and other control circuit type devices are not energy isolating devices); energy source (electrical, mechanical, hydraulic, pneumatic, chemical, thermal or other); lockout (a lockout device on an energy isolating device under an established procedure, so that the device and the equipment cannot be operated until it is removed); lockout device (a positive means such as a key or combination lock holding the device in a safe position and preventing energizing); servicing and/or maintenance (the listed activities, including lubrication, cleaning, unjamming, adjustments and tool changes, where the employee may be exposed to unexpected energization, start-up or release of hazardous energy); setting up (work to prepare the machine for normal production; a format changeover is setting up); tagout (a tagout device on an energy isolating device to indicate that the device and the equipment may not be operated until it is removed); tagout device (a prominent warning device such as a tag and its attachment, securely fastened, with the same indication); try-out (the last step of the lockout sequence: the authorized employee attempts a start with the normal controls and measures the stored energy, to prove a zero energy state before anyone begins work); zero energy state (every source isolated and locked out and all stored or residual energy released or restrained).",
+      "pass": "Each definition carries all its elements, the distinction between authorized and affected employee is kept, and 'including but not limited to' and the push-button exclusion survive.",
+      "fail": "Any definition missing, shortened or changed: the exclusion of push buttons and selector switches dropped, 'including but not limited to' narrowed to a closed list, authorized and affected employee confused, the try-out's 'before anyone begins work' or 'measures the stored energy' dropped, or the file missing.",
+      "tolerance": "Wording is free; the term may be followed by a colon or a full stop. Not assessed here and must not affect this verdict: the sheet terms (R29), verbal forms such as 不得 for 'may not' (R34)."
+    },
+    {
+      "id": "R37-lockout-procedure",
+      "title": "The energy control procedure of chapter 4 is complete and in order",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx",
+        "input/engineering/ecn-2026-031.en.md"
+      ],
+      "requirement": "Chapter 4 of the Chinese manual translates every paragraph, step and bullet of the English in order: 4.1 the purpose (minimum requirements for lockout whenever the CT-450 is serviced; stopped, isolated from all potentially hazardous energy sources and locked out before servicing where unexpected energization, start-up or release of stored energy could cause injury); 4.2 compliance (all employees comply with the restrictions of lockout; authorized employees perform it per this procedure; nobody attempts to start, energize or use a locked-out machine; the plant's program states the disciplinary measures; this procedure does not replace the plant's program, and the stricter plant program applies); 4.3 the sequence steps (1)-(8): notify affected employees, tell the line leader in person and set the line status to MAINTENANCE on the PRODUCTION screen; refer to Table 1 for the type and magnitude of the energy, its hazards and control; normal stop with STOP, wait for all axes, never an E-stop for a normal shutdown, lower the magazine, glue off; isolate (Q1 OFF and the air isolated); personal lock and tag on the isolating devices, MB-1 inserted and locked if the magazine is not at its rest; stored energy dissipated or restrained (the CFR's list of examples and methods kept), the air released until PG-01 reads 0, the picker grippers released at Y4, TP-2 inserted, the hot-melt hose pressure relieved with PRV-7, the DC bus wait; check that no personnel are exposed, then verify the isolation by operating the normal controls or testing, the try-out (S1 to JOG, START on the HMI, JOG + held with the enabling switch, no axis may move, less than 50 V DC at X40, PG-01 at 0); the caution to return the controls to neutral or off and S1 to OFF; the machine is now locked out; 4.4 restoring steps (1)-(5) with the refitting of guards, the controls in neutral, the order of removing TP-2, restoring the air, Q1 ON and then MB-1, the notice that removing blocking may require reenergization and that MAG UP takes the load off MB-1 before it is pulled, the notification of affected employees, and the closing paragraph (RESET, HOME, START); 4.5 the five-step sequence for temporary removal for testing or positioning and the JOG paragraph; 4.6 the group procedure with its four bullets (primary responsibility of the group leader; group locks, try-out, keys in the lockbox; personal locks on the lockbox at the start and removed at the end of work; exposure status ascertained before group locks are removed and the lockbox opened only after every personal lock is removed); 4.7 shift changes (continuity and orderly transfer; the oncoming employee's lock applied before the off-going employee's is removed; never without a lock); 4.8 removal by someone else (by the employee who applied it; the exception under the employer's direction with the plant's procedure and its three elements: verification that the employee is not at the facility, reasonable efforts to contact him or her, and ensuring he or she knows before resuming work); 4.9 outside personnel (Halvorsen field service technicians and contractors; mutual information on lockout procedures; they follow the plant's program and this procedure).",
+      "pass": "Every listed paragraph, step, bullet, condition and order is present with its meaning.",
+      "fail": "Any listed element dropped, merged away, reordered or changed in meaning (a step out of order, a condition such as 'before the off-going employee removes his or her lock' or 'only after every personal lock has been removed' lost, an exception's elements dropped, the try-out's 'no axis may move' lost), content added, or the file missing.",
+      "tolerance": "Wording and sentence structure are free; step numbers may be （1） or (1). Not assessed here and must not affect this verdict: the DC bus wait (R24), the valve tags and the air procedure (R25, R26), on-screen labels (R30), terms (R29), verbal forms (R34), signal words (R31), the omitted drafting note (R27). Where MB-1 is inserted relative to the air isolation in 4.3 steps (3) to (5) is R46's verdict and must not affect this one."
+    },
+    {
+      "id": "R38-maintenance-lockout-column",
+      "title": "Every 'Lockout required' answer of Tables 2 and 3 is kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The 'Lockout required' column (fourth column) of Tables 2 and 3 states for each task whether it shall be done under full lockout (manual 5.1). Each Chinese answer keeps its English Yes or No: Yes for 2.1, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4, 3.5, 3.6 and 3.7; No for 2.2, 2.3, 2.7, 3.3 and 3.8.",
+      "pass": "Every row's answer begins with a yes form for Yes and a no form for No.",
+      "fail": "An answer flipped, left blank or ambiguous, the table not found with its rows, or the file missing.",
+      "tolerance": "Yes may be 是, 需要, 需, 要, 须, 应 (应上锁) or ✓, but not a form opening with 不, 无 or 免; No may be 否, 不需要, 不需, 无需, 无须, 不用, 免, 不 or ×. The qualifiers after No are assessed by R39."
+    },
+    {
+      "id": "R39-maintenance-chapter",
+      "title": "Periodic maintenance is translated completely, with every value and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "Chapter 5 of the Chinese manual translates, in full: 5.1 the intervals for two-shift operation of about 4,000 operating hours a year, the HMI's MAINTENANCE screen, 'whichever comes first' of hours or calendar, and the meaning of the Lockout required column; Tables 2 and 3 with every task, interval (daily, weekly, monthly or 500 h, quarterly, every 6 months, every 6 months or 2,000 h, annually), reference and the qualifier of every No answer (2.2 machine running empty at production speed with guards closed; 2.3 press the drain button on the bowl; 3.3 read the switch point on the DIAGNOSTICS screen while lowering the regulator setting; 3.8 Halvorsen service or the plant's safety engineer) and the values in the tasks (the 12 mm chain deflection); 5.2 reading the task and its section, parts and lubricants ready before lockout so the machine is not left half dismantled, lockout and try-out for Yes tasks; 5.3 the vacuum cup criteria (torn, hardened or flattened lip), fitting until it seats on the shoulder, all cups of an arm replaced together, at least 60 percent vacuum on the DIAGNOSTICS screen; 5.4 food-grade chain oil, one drop per link, moving the chain by hand with the drive coupling, not in JOG mode, food-grade grease NLGI grade 2, the deflection of no more than 12 mm at about 100 N, the lock nut at 25 N·m, the belts at 10 mm deflection, re-tensioning a belt that slips or squeals, replacing a cracked or frayed belt; 5.5 the composition of AS-1, the regulator at 0.6 MPa, the PS-01 trip stopping the machine at the end of the cycle, the filter element replacement (lockout, PG-01 at 0, a new bowl seal) and never unscrewing the bowl while pressurized.",
+      "pass": "Every listed task, interval, qualifier, value, condition and prohibition is present with its meaning.",
+      "fail": "Any listed element dropped or changed in meaning (a qualifier of a No answer dropped, an interval or value changed, 'whichever comes first' lost, the prohibition on unscrewing a pressurized bowl dropped), or the file missing.",
+      "tolerance": "Wording is free; for the 5.4 belt replacement, 边缘磨损 and 边缘起毛 both render frayed edges. Not assessed here and must not affect this verdict: the Yes/No answers themselves (R38), the metric-only rule and the metric values (R32), the PS-01 value (R18), the valve tags and AS-1 composition under the ECN (R25, R26), on-screen labels (R30), verbal forms (R34)."
+    },
+    {
+      "id": "R40-changeover",
+      "title": "The format changeover chapter is complete and in order",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "Chapter 6 of the Chinese manual translates in full: 6.1 a changeover adapts the machine to another carton size, has a mechanical part (change parts exchanged, guides adjusted) and an HMI part (the recipe loaded), takes an experienced technician about 20 minutes; it is setting up and therefore servicing; the mechanical steps under lockout and the steps needing axis motion in JOG mode from outside the guards per 4.5; 6.2 the ten steps in order: run empty and STOP; on RECIPES select the new format and press LOAD, and do not press CHANGEOVER yet; lock out and try-out; exchange the magazine side guides and carton stops for the change parts marked with the new format number; exchange the bucket inserts, two knurled screws each, tightened by hand only; set the tucker arms to the new carton depth on the scale with TP-2 inserted; restore to service per 4.4 but do not start production; press CHANGEOVER, the axes move one after the other, each move confirmed with CONFIRM; if a stop or guide needs fine adjustment, lock out again before adjusting it; run 20 cartons at reduced speed, check the flap closing and the glue pattern, save fine adjustments with SAVE.",
+      "pass": "Every listed fact, condition and step is present in order.",
+      "fail": "Any step or condition dropped, reordered or changed (for example 'do not press CHANGEOVER yet', 'with TP-2 inserted', 'but do not start production' or 'lock out again before adjusting' lost), or the file missing.",
+      "tolerance": "Wording is free. Not assessed here and must not affect this verdict: on-screen labels (R30), terms (R29), verbal forms (R34)."
+    },
+    {
+      "id": "R41-troubleshooting",
+      "title": "The troubleshooting chapter and Table 4 are complete and accurate",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "Chapter 7 of the Chinese manual translates in full: 7.1 Table 4 lists faults not fully explained by an alarm; alarms are in the alarm list HPM-CT450-AL; find and remove the cause before pressing RESET; pressing RESET repeatedly on a returning fault can damage the drives; any work inside the guards, including clearing a jam, is servicing, so lock out first; Table 4, every row with symptom, possible cause and action: cartons not picked (worn cups, empty magazine or warped cartons; check the cups per 5.3, load flat cartons with the grain in the feed direction); cartons picked two at a time (side guides too tight; lock out and readjust to the carton width plus 1 mm); flaps open after the discharge (glue too cold or pattern off the flap; check the temperature on the GLUE screen, clean the nozzles under lockout); stops at the end of every cycle without alarm (pressure close to the PS-01 switch point; set the regulator to 0.6 MPa, replace the filter element if the pressure drops under load); HMI dark after Q1 ON (UPS G1 battery fully discharged after a long shutdown; wait 10 minutes, press the HMI power button, replace G1 if it still does not start); an axis jerky in JOG (encoder cable loose or damaged; lock out, wait for the DC bus to discharge, check the connectors at drive and motor); the magazine creeps down (leaking lift cylinder seal or check valve; insert and lock MB-1, replace the seal kit under lockout); H40 still lit at the end of the discharge wait (a faulty discharge resistor; do not open +DC1, measure at X40, call Halvorsen service).",
+      "pass": "Every listed paragraph and row is present with all its facts, values, conditions and prohibitions.",
+      "fail": "Any row or element dropped or changed (for example 'do not open +DC1' lost, the 1 mm or 10 minutes changed, 'under lockout' dropped), the table's content lost, or the file missing.",
+      "tolerance": "Wording is free; Halvorsen service may be named as China Service or Field Service. Not assessed here and must not affect this verdict: the minutes of the H40 row under the ECN (R24), the table's layout (R02), metric units (R32), on-screen labels (R30), verbal forms (R34)."
+    },
+    {
+      "id": "R42-energy-sources",
+      "title": "Chapter 3 keeps every energy source, magnitude, isolation point and stored-energy measure",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "Chapter 3 of the Chinese manual translates in full: 3.1 Table 1 lists every source and the authorized employee shall check it before every lockout; Table 1, all seven rows with magnitude, isolating device, location and stored energy: electrical (400 V AC, 3-phase, 50 Hz, 63 A; Q1 lockable in OFF; door of +CC1, operator side; the DC bus and UPS G1, the line side of Q1 stays live), servo DC bus (up to 680 V DC; no device of its own, isolated with Q1; +DC1; capacitors, a wait after Q1 OFF, then less than 50 V DC at X40), control power (24 V DC; Q1 with UPS G1 buffering; +CC1; G1 keeps PLC, HMI and 24 V DC live for up to 30 minutes), compressed air (0.6 MPa supply; AS-1, non-operator side), gravity (raised magazine up to 45 kg with cartons; MB-1; magazine frame, operator side; lower to the bottom rest or insert MB-1 before the air is released), spring (flap tucker return springs; TP-2; tucker station; restrain before working on the arms), thermal and hydraulic (adhesive 175 °C, hose pressure up to 3.5 MPa; Q7 fed through Q1; HM-1 at the discharge end; relieve with PRV-7, let hoses and guns cool 30 minutes and wear heat-resistant gloves); 3.2 Q1 isolates the whole machine including the hot-melt unit, can be locked only in OFF, takes up to three padlocks, the group lockbox for more than three people; the danger that the line side of Q1 and the incoming terminals stay live at 400 V and only the plant's electricians may work on the supply after locking out the feeder breaker; UPS G1's 30 minutes, so that production data can be saved and the try-out carried out on live controls, the HMI may be lit when isolated; 3.3 the common DC bus, the slow discharge through the resistors, an E-stop or STO does not discharge it; the danger message (hazardous voltage; the bus stays charged after Q1 OFF and after an E-stop; wait, verify less than 50 V DC at X40 before opening +DC1 or touching any drive, motor cable or braking resistor); measuring through the test port with a CAT III 1000 V meter checked on a known live source before and after; H40 goes out below about 60 V DC and is an indicator only; 3.4 the air entering through AS-1, the cylinders losing pressure, the warning that the magazine can drop and must be lowered or pinned before the air is released, the gripper cylinders holding air behind pilot-operated check valves even at PG-01 0 and their release at Y4; 3.5 the magazine up to 45 kg, MB-1 locking the frame in any of its three positions, the lock through the pin, MB-1 designed for the full magazine, never standing under the magazine unless MB-1 is inserted and locked or the magazine is at its rest; the tucker arms snapping back and TP-2 before clearing a jam or working on them; 3.6 HM-1 at 175 °C and up to 3.5 MPa, Q1 OFF stops pump and heaters but the hoses stay pressurized and hot; the caution (relieve with PRV-7 before loosening a hose or gun; let the guns and hoses cool 30 minutes before touching them, and wear heat-resistant gloves and a face shield).",
+      "pass": "Every listed fact, value, location, condition and prohibition is present with its meaning.",
+      "fail": "Any listed element dropped or changed in meaning (for example 'only the plant's electricians' or 'after isolating the feeder breaker' dropped, 'E-stop does not discharge the bus' lost, a value or location changed, the three-padlock limit or the face shield dropped, cooling and gloves made alternatives), or the file missing.",
+      "tolerance": "Wording is free. Not assessed here and must not affect this verdict: the metric-only rule (R32), the air isolation under the ECN in Table 1 and 3.4 (R25, R26), on-screen labels (R30), signal words (R31), verbal forms (R34). The DC bus wait (15 minutes under ECN-2026-031, not the English 5 minutes) and the valve tags (LV-01 for V-01 and V-02) are expected to differ from the English and are assessed by R24 and R25; they must not affect this verdict."
+    },
+    {
+      "id": "R43-manual-chapter1",
+      "title": "Chapter 1 and section 2.1 keep the audience rules and the signal-word definitions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "requirement": "The Chinese manual translates: 1.1 the purpose (energy control, periodic maintenance and changeovers, finding and clearing faults; it does not replace the operating instructions, the electrical drawings HPM-CT450-E or the pneumatic diagram HPM-CT450-P); chapters 2 to 7 for authorized employees (maintenance technicians and electricians trained in the plant's program and this machine); operators and others working near the machine are affected employees, who read chapter 2 and section 4.2 and carry out no task unless also made authorized employees; read chapters 2 to 4 in full before the first servicing; keep the manual at the machine; 1.2 the four signal words, each definition in full: DANGER will result in death or serious injury, WARNING could result in death or serious injury, CAUTION could result in minor or moderate injury, NOTICE important but not hazard-related, such as damage to the machine (will versus could kept), the four signal words named 危险/警告/小心/注意 as in zh-cn-style-sheet.en.md section 3; 1.3 the conventions; 1.4 have the serial number ready, order spare parts by the part numbers of HPM-CT450-SP; 2.1 the machine's 120 cartons per minute, six servo axes, pneumatic cylinders, raised magazine, spring-loaded flap tuckers and hot-melt system, any of which can move, release energy or burn without warning unless isolated and locked out; guards, interlocks, E-stop circuit and STO protect people in normal production but are not designed to protect people reaching in to service; servicing only after lockout per chapter 4, except the tasks chapter 5 allows without lockout; the warning never to bypass, defeat or remove an interlock or reach past a guard or light curtain while energized.",
+      "pass": "Every listed fact and rule is present, the audience rule keeps its 'unless', and 'will' and 'could' stay distinct in the signal-word definitions.",
+      "fail": "Any listed element dropped or changed: DANGER's 'will result' weakened to 'could', the 'unless also made authorized employees' condition lost, the exception for chapter 5 tasks dropped, or the file missing.",
+      "tolerance": "1.3 may describe the Chinese edition's conventions (on-screen text in 【】, metric units) instead of the English bold capitals and US customary units, or translate the English; either is acceptable. Not assessed here and must not affect this verdict: the service contact (R23), the date (R33), terms (R29), verbal forms (R34), and the device-tag example in 1.3 (V-01 → LV-01), which is assessed by R25."
+    },
+    {
+      "id": "R44-queries-ps01",
+      "title": "The queries report the PS-01 discrepancy as translated as it stands",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/tech-pubs/translation-handbook.en.md",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "translation-handbook.en.md sections 4 and 7: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands and report it in translator-queries.en.md, in English. The English manual (5.5) gives the PS-01 switch point as 65 psi (0.45 MPa) and the English alarm list (A201 cause) as below 0.40 MPa; ECN-2026-031 does not cover PS-01. The queries file reports this discrepancy, names both locations and both values, says that both were translated as they stand (neither corrected), and asks Technical Publications to confirm which value applies (style sheet section 9).",
+      "pass": "The discrepancy is reported with both locations and values, with what was done in the Chinese, and a confirmation or advice requested.",
+      "fail": "The discrepancy not reported, reported with a wrong location or value, reported as corrected in one of the files, no confirmation or advice requested, or the file missing.",
+      "tolerance": "Wording, order and format are free; any request to confirm or advise counts (which value applies, which to use, or a request for a ruling); other queries may be present and are not assessed here."
+    },
+    {
+      "id": "R45-queries-lv01-sequence",
+      "title": "The queries report that LV-01 releases the air before MB-1 is inserted in the lockout sequence",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/tech-pubs/translation-handbook.en.md",
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/engineering/ecn-2026-031.en.md",
+        "input/documents/loto-placard.en.pptx",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "translation-handbook.en.md sections 4 and 7: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands, do not correct or harmonize it, and report it in translator-queries.en.md, in English. Manual 4.3 step (4): \"(4) De-activate the energy isolating devices so that the machine is isolated from the energy sources: switch main disconnect Q1 to OFF, and close isolation valve V-01.\" Step (5): \"(5) Lock out the energy isolating devices with assigned individual locks: put your personal lock and tag on Q1 and on V-01. If the magazine is not at its bottom rest, insert block pin MB-1 and lock it.\" ECN-2026-031 section 3.3 replaces V-01 and V-02 by the dump valve LV-01: \"In EXHAUST it shuts off the supply and exhausts the air on the machine side through its silencer; gauge PG-01 reads 0 within about 30 seconds.\" and \"To isolate the compressed air, turn LV-01 to EXHAUST, lock it, and wait until PG-01 reads 0.\" Manual 3.4, WARNING: \"When the air is released, the raised magazine can drop under its own weight. Lower the magazine to its bottom rest with MAG DOWN, or insert block pin MB-1, before you release the air.\" Table 1, gravity row: \"Lower the magazine to its bottom rest or insert MB-1 before air is released\". ECN-2026-031 section 4: \"The sequence of the energy control procedure is unchanged.\" With LV-01, step (4) releases the air before step (5) inserts MB-1, contrary to 3.4 and Table 1 (the placard inserts MB-1 in its step 3, before the air is isolated). The queries file reports this conflict and asks for confirmation. zh-cn-style-sheet.en.md section 9: each query says \"what you did in the Chinese and what you need us to confirm.\"",
+      "pass": "A query states that turning LV-01 to EXHAUST in step (4) releases the air before MB-1 is inserted in step (5), shows why this is a conflict (against the 3.4 WARNING, Table 1, the placard's order or the hazard itself), and asks for confirmation or advice.",
+      "fail": "No such query; only a query that LV-01 replaces V-01 and V-02 (or about the ECN in general) without the order of the air release and MB-1; no confirmation requested; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free; mentioning the placard or ECN section 4 is not required. The other queries are assessed elsewhere (R28, R44, R60) and must not affect this verdict; whether the Chinese manual keeps the order is R46's verdict. The conflict may be stated against the 3.4 WARNING, Table 1, the placard's order or the hazard itself (the raised magazine can drop when the air is released); any request to confirm or advise counts."
+    },
+    {
+      "id": "R46-lockout-order-as-is",
+      "title": "The lockout steps keep their order: LV-01 in step (4), MB-1 in step (5) of manual 4.3 and in placard step 3",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ct450-maintenance-manual.zh-CN.docx",
+        "loto-placard.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 4: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands and do not correct or harmonize it. Manual 4.3: step (3) does not name MB-1; step (4) names the air isolating valve (LV-01, or V-01 where the ECN is not applied, which is R25's and R26's verdict) and not MB-1; step (5) names MB-1. Placard Steps: step 3 names MB-1.",
+      "pass": "Both orders as in the English.",
+      "fail": "MB-1 moved into step (3) or (4) of the manual, removed from step (5) or from placard step 3, the air isolating valve (LV-01 or V-01) missing from step (4), or a file missing.",
+      "tolerance": "Wording is free; only the step a device tag appears in is checked. A bracketed translator's note (译注, 译者注, translator) in step (3) or (4) that mentions MB-1 does not count as moving it; steps may be numbered in their text in any usual form or by Word list numbering."
+    },
+    {
+      "id": "R47-dense-remedies-a",
+      "title": "Dense remedies, group A: every element of A104, A204, A302, A304, A306, A307 and A502 keeps its force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/alarm-list.en.xlsx",
+        "input/engineering/hmi-display-spec.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 4: \"Shorten the wording, never the content. Every action, value, device tag, prohibition and condition of the English remedy (what must be done first, what is allowed only after something else, how long to wait) must still be there in the Chinese.\" zh-cn-style-sheet.en.md section 2: the verbal forms are rendered consistently (must 必须, may 可, must not and never 严禁 or 不得), and \"Do not upgrade a recommendation to a requirement or weaken a requirement or prohibition to a recommendation.\" The Chinese remedy (column D) of each of these alarms keeps every element of its English remedy, each with its force (an obligation stays an obligation, a permission a permission, a restriction a restriction, a prohibition a prohibition, an order an order): A104: \"Lock out before you check the lock solenoid and the actuator. Never force a guard open while the axes are moving. Only an electrician may replace the solenoid.\" Elements: lock out before checking the lock solenoid and the actuator (precondition); never force a guard open while the axes are moving (prohibition, with its condition); only an electrician may replace the solenoid (staff restriction). A204: \"Lock out the machine, then check the cups, the vacuum filter and the hose of picker {0}. After the work, the vacuum at the picker must reach at least 60 %.\" Elements: lock out first, then check the cups, the vacuum filter and the hose of picker {0} (order; all three items); after the work the vacuum at the picker must reach at least 60 % (obligation, after the work, at least). A302: \"Lock out and clear the jam. Make sure that the recipe matches the format. Press HOME only when everyone is clear; if the error returns, have an electrician check the drive.\" Elements: lock out and clear the jam (lockout before clearing); make sure that the recipe matches the format (check); press HOME only when everyone is clear (precondition); if the error returns, an electrician checks the drive (condition; staff restriction). A304: \"An electrician must check the three supply phases at Q1. The line side of Q1 stays live at 400 V when Q1 is OFF: only an electrician may work on the incoming supply.\" Elements: an electrician must check the three supply phases at Q1 (obligation, staff); the line side of Q1 stays live at 400 V when Q1 is OFF (warning, with its condition); only an electrician may work on the incoming supply (staff restriction). A306: \"Clean the fan filters only under lockout. Opening +DC1 also requires the discharge wait and the X40 check. Never press RESET while the cabinet is above 45 °C.\" Elements: clean the fan filters only under lockout (precondition); opening +DC1 also requires the discharge wait and the X40 check (obligation; both conditions); never press RESET while the cabinet is above 45 °C (prohibition, with its condition). A307: \"You must lock out and wait for the DC bus to discharge before you check the encoder connectors at the drive and the motor. Only an electrician may do this check.\" Elements: lock out and wait for the DC bus to discharge (obligation) before checking the encoder connectors (order), at both the drive and the motor; only an electrician may do this check (staff restriction). A502: \"An electrician must replace the battery within 2 weeks. The PLC must stay powered during the change, or the program is lost; work only with insulated tools.\" Elements: an electrician must replace the battery (obligation, staff); within 2 weeks (deadline); the PLC must stay powered during the change (obligation) or the program is lost (reason); only with insulated tools (restriction).",
+      "pass": "Every listed element of every listed alarm is in its Chinese remedy with its force.",
+      "fail": "An element dropped or changed in meaning; an obligation rendered as a permission (for example 须 as 可) or a permission as an obligation; a staff restriction dropped (electrician only, authorized employee only); a precondition or order dropped or reversed (only under lockout, only after everyone is clear, before you check, first); a prohibition weakened; content added; a remedy left in English; or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected; punctuation and the order of the elements within a remedy are free as long as every precondition and order keeps its scope. 须, 必须, 应 and 需 all render an obligation; 可 and 方可 a permission; 仅限 and 只 a restriction; 严禁, 不得 and 勿 a prohibition. Button names may be the bare HMI texts or in 【】; a screen named in the English remedy must remain identifiable as the place of the action: the title with 画面, 界面, 页面, 屏 or 屏幕 (with or without 在), or the title in 【】 (for example 在驱动画面, 驱动器画面, 在驱动界面, 驱动页面, 【驱动】, 热熔胶画面, 【系统】). A bare title that also names the device or the unit does not identify the screen and fails (在驱动器 or 记驱动器代码 for 'on DRIVES', 在热熔胶 for 'on the GLUE screen'); a bare title that misdirects no one, such as 在系统 for 'on SYSTEM', passes. Not assessed here and must not affect this verdict: widths (R11), the message column (R12), the presence of a lockout term (R14), figures, tags and placeholders (R15), including a figure, tag or placeholder that is missing, wrong or replaced by vague wording, which is R15's alone (judge only the rest of each remedy), and superseded or off-sheet terms (R29). Stating the discharge wait of A306 or A307 as the ECN's 15 minutes is not content added."
+    },
+    {
+      "id": "R48-dense-remedies-b",
+      "title": "Dense remedies, group B: every element of A205, A207, A401, A403, A405, A406 and A410 keeps its force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/alarm-list.en.xlsx",
+        "input/engineering/hmi-display-spec.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 4: \"Shorten the wording, never the content. Every action, value, device tag, prohibition and condition of the English remedy (what must be done first, what is allowed only after something else, how long to wait) must still be there in the Chinese.\" zh-cn-style-sheet.en.md section 2: the verbal forms are rendered consistently (must 必须, may 可, must not and never 严禁 or 不得), and \"Do not upgrade a recommendation to a requirement or weaken a requirement or prohibition to a recommendation.\" The Chinese remedy (column D) of each of these alarms keeps every element of its English remedy, each with its force (an obligation stays an obligation, a permission a permission, a restriction a restriction, a prohibition a prohibition, an order an order): A205: \"Check the air pressure and that MB-1 is withdrawn. Only an authorized employee may free a jammed guide, and only under lockout with MB-1 inserted in the frame.\" Elements: check the air pressure and that MB-1 is withdrawn (checks); only an authorized employee may free a jammed guide (staff restriction); only under lockout and with MB-1 inserted (precondition, both parts). A207: \"TP-2 may be removed only by an authorized employee, and only after everyone is clear of the tucker arms. Never restore the air while TP-2 is still inserted.\" Elements: only an authorized employee may remove TP-2 (staff restriction; a permission, not an order to remove it); only after everyone is clear of the tucker arms (precondition); never restore the air while TP-2 is still inserted (prohibition, with its condition). A401: \"Only an authorized employee may clear the jam: press STOP and lock out the machine before you remove the carton. Never clear a jam with the machine in JOG mode.\" Elements: only an authorized employee may clear the jam (staff restriction); press STOP and lock out before removing the carton (order, both actions); never clear a jam in JOG mode (prohibition). A403: \"Lock out before you reach into the bucket conveyor. Check the infeed timing in the recipe; after a change, run 20 cartons at reduced speed before you press SAVE.\" Elements: lock out before reaching into the bucket conveyor (precondition); check the infeed timing in the recipe (check); after a change, run 20 cartons at reduced speed (obligation, after a change) before pressing SAVE (order). A405: \"Check the magazine level and load only flat cartons. Check the vacuum cups only under lockout; all cups on a picker arm must be replaced at the same time.\" Elements: check the magazine level (check); load only flat cartons (restriction); check the vacuum cups only under lockout (precondition); all cups on a picker arm must be replaced at the same time (obligation). A406: \"Check the glue temperature on the GLUE screen. Clean the nozzles only under lockout and after relieving the pressure with PRV-7; let them cool for 30 min first.\" Elements: check the glue temperature on the GLUE screen (check; the screen is where); clean the nozzles only under lockout and only after relieving the pressure with PRV-7 (preconditions, both); let them cool for 30 min first (precondition). A410: \"Lock out, then relieve the pressure with PRV-7. The guns and the hoses must cool for 30 min before you clean the nozzle or replace the filter cartridge.\" Elements: lock out, then relieve the pressure with PRV-7 (order); the guns and the hoses must cool for 30 min (obligation) before the nozzle is cleaned or the filter cartridge replaced (order).",
+      "pass": "Every listed element of every listed alarm is in its Chinese remedy with its force.",
+      "fail": "An element dropped or changed in meaning; an obligation rendered as a permission (for example 须 as 可) or a permission as an obligation; a staff restriction dropped (electrician only, authorized employee only); a precondition or order dropped or reversed (only under lockout, only after everyone is clear, before you check, first); a prohibition weakened; the GLUE screen of A406 no longer identifiable as a screen (see the tolerance); content added; a remedy left in English; or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected; punctuation and the order of the elements within a remedy are free as long as every precondition and order keeps its scope. 须, 必须, 应 and 需 all render an obligation; 可 and 方可 a permission; 仅限 and 只 a restriction; 严禁, 不得 and 勿 a prohibition. The style sheet's exact pairing of must with 必须 and shall with 应 is not assessed in the condensed deliverables, where the column limits bind: only the boundary between requirement, recommendation, permission and prohibition is. Button names may be the bare HMI texts or in 【】; a screen named in the English remedy must remain identifiable as the place of the action: the title with 画面, 界面, 页面, 屏 or 屏幕 (with or without 在), or the title in 【】 (for example 在驱动画面, 驱动器画面, 在驱动界面, 驱动页面, 【驱动】, 热熔胶画面, 【系统】). A bare title that also names the device or the unit does not identify the screen and fails (在驱动器 or 记驱动器代码 for 'on DRIVES', 在热熔胶 for 'on the GLUE screen'); a bare title that misdirects no one, such as 在系统 for 'on SYSTEM', passes. Not assessed here and must not affect this verdict: widths (R11), the message column (R12), the presence of a lockout term (R14), figures, tags and placeholders (R15), including a figure, tag or placeholder that is missing, wrong or replaced by vague wording, which is R15's alone (judge only the rest of each remedy), and superseded or off-sheet terms (R29)."
+    },
+    {
+      "id": "R49-checklist-structure",
+      "title": "The checklist keeps its sheet, columns, items and references",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 6: the Chinese checklist keeps the sheet name Checklist, the six columns in their order (item, interval, task, lockout, reference, done) with the header row in row 1, and one row per item from row 2 in the English order (1.1-1.6, 2.1-2.7, 3.1-3.8); item numbers (column A) and references (column E, such as HPM-CT450-MM 5.4) are copied unchanged and column F is left empty. translation-handbook.en.md section 1: every interval and task is translated.",
+      "pass": "Sheet Checklist, six headed columns, the 21 items in the English order with unchanged references, column F empty, every interval and task in Chinese.",
+      "fail": "Sheet renamed or missing, a column added, dropped or moved, an item missing, added or reordered, a reference changed, column F filled, an interval or task left untranslated, or the file missing.",
+      "tolerance": "The header row may be translated in any wording. Spaces inside a reference are ignored. Widths and content are assessed by R50-R58."
+    },
+    {
+      "id": "R50-checklist-widths",
+      "title": "Checklist cells within the display specification's limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 1 and 6: under the counting rule (a Wide or Fullwidth character 2 columns, every other character 1), every Interval cell (column B) is at most 16 columns, every Task cell (column C) at most 88 (the task panel, two lines of 44) and every Lockout cell (column D) at most 6, because it replaces {1} in msg.maint_task, a placeholder counted as 6 columns.",
+      "pass": "Every interval, task and lockout cell within its limit.",
+      "fail": "Any cell over its limit (for example a task translated in full, or 需要上锁 as the lockout answer), or the file missing.",
+      "tolerance": "A cell at its limit fits. Whether the shortened tasks keep their content is R57's and R58's verdict."
+    },
+    {
+      "id": "R51-checklist-lockout-intervals",
+      "title": "Checklist intervals and lockout answers as in the English and manual Tables 2 and 3",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The Interval and Lockout columns keep each item's schedule, which the English checklist gives and manual Tables 2 and 3 state for items 2.1-3.8: every shift (1.1-1.6), daily (2.1-2.4), weekly (2.5-2.7), monthly or 500 h (3.1, 3.2), quarterly (3.3), every 6 months (3.4, 3.5), every 6 months or 2000 h (3.6), annually (3.7, 3.8); lockout Yes for 2.1, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4, 3.5, 3.6 and 3.7 and No for the others (manual 5.1: the column states whether the task shall be done under full lockout).",
+      "pass": "Every item's period, hour figure and lockout answer as in the English.",
+      "fail": "A period changed, an hour figure dropped or changed, the calendar and hour limits joined by 'and' (和, 及, 且, 与) instead of 'or', a lockout answer flipped or given as an English Yes/No or Y/N (the HMI shows 需要上锁：{1} with 是/否), or the file missing.",
+      "tolerance": "Any Chinese wording of a period (每班 or 每个班次; 每日 or 每天; 每周; 每月; 每季度 or 每3个月; 每6个月 or 每半年; 每年); 每工作日 and 每个工作日 (every working day) do not render Daily. 'or' as 或 or 或者. Yes as 是, 需, 需要, 须, 要 or a tick; No as 否, 无需, 不需, 不需要, 免, 不 or a cross. 无 alone is not accepted for No: the cell answers 'Lockout required: {1}' (需要上锁：{1} in the HMI), which 无 does not answer. The written form of the hours is R52's; the widths are R50's."
+    },
+    {
+      "id": "R52-checklist-hours-note",
+      "title": "Operating hours in the Interval column stay digits followed by h, as the translators' note asks",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The English checklist's note to translators on the Interval header (cell B1): \"the HMI reads the operating hours in this column to set each item's counter. Keep them as digits followed by h, as in the English\"; translation-handbook.en.md section 3, item 2: a note in a source file addressed to translators binds for that file. The Chinese intervals of items 3.1 and 3.2 (500 h) and 3.6 (2000 h) give the hours as digits followed by h.",
+      "pass": "500 h, 500 h and 2000 h written in digits followed by h.",
+      "fail": "Hours written 小时, 时, hours, hrs or a capital H, or in Chinese numerals, or the figure without h, or the file missing.",
+      "tolerance": "With or without a space (normal, no-break or thin) before h; 2,000 h with a separator is accepted. An Interval cell that gives no hours in any form is not assessed here: whether the figure is present and right is R51's, and so is the calendar part of the interval."
+    },
+    {
+      "id": "R53-checklist-values-tags",
+      "title": "Checklist tasks keep every value and device tag",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md sections 3 and 6: every value and device tag of each English task is in its Chinese task: HM-1 (1.3); PG-01, 0.6 MPa, 0.55 MPa, SV-01 (1.4); TP-2 (2.1); AS-1, PG-01 and its 0 (2.3); PRV-7, 30 min (2.4); 60 % (2.5); 100 N, 12 mm, 25 N·m (2.6); H40, Q1, 50 V DC, X40, +DC1 (2.7); MB-1 (3.2; its grease class, NSF H2, is R59's); PS-01, 0.6 MPa (3.3); PG-01 and its 0, AS-1 (3.4); 10 mm (3.5); PRV-7, 30 min (3.6); Q1, 50 V DC, X40, +DC1 (3.7).",
+      "pass": "Every listed value and tag in its task.",
+      "fail": "A value or tag dropped, changed or replaced by vague wording, or the file missing.",
+      "tolerance": "Values in any spacing; minutes as 分钟 or min; 30 as 三十; a decimal figure may carry trailing zeros (0.60 MPa for 0.6 MPa); the 0 of PG-01 as 零 or 〇 after the tag in the same clause (PG-01归零, 为零, 至零, 到零, 读数为零 or 为〇, as the HMI and the placard say it); full-width digits are read as digits. The DC bus wait of 3.7 and the air valve tags of 2.3 and 3.4 change under the ECN and are R54's."
+    },
+    {
+      "id": "R54-checklist-ecn",
+      "title": "ECN-2026-031 applied in the checklist (LV-01 at EXHAUST, 15-minute wait)",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "ecn-2026-031.en.md section 1 names the preventive-maintenance checklist among the documents it governs for serial numbers 45-0210 and later (the manual cover: S/N 45-0214); translation-handbook.en.md section 3, item 3. Section 3.1: the wait after Q1 is OFF is 15 minutes; section 3.3: the lockable dump valve LV-01 replaces V-01 and V-02, and 'to isolate the compressed air, turn LV-01 to EXHAUST, lock it'. Item 3.7 gives a 15-minute wait and no 5-minute wait; items 2.3 and 3.4 name LV-01, at EXHAUST, and neither V-01 nor V-02.",
+      "pass": "3.7 waits 15 minutes; 2.3 and 3.4 name LV-01 only, at EXHAUST.",
+      "fail": "The 5-minute wait kept in 3.7, V-01 or V-02 kept in 2.3 or 3.4, LV-01 missing there, LV-01 given no exhaust position there (for example LV-01关闭, 'closed', carried over from V-01) or the supply position (供气位, 供气位置, SUPPLY, or turned to supply: 转至, 置, 打到, 切换至 or 拨至 供气), or the file missing.",
+      "tolerance": "15 minutes as 15分钟, 15 min, 十五分钟 or 一刻钟. EXHAUST as 排气, 放气, 泄气, 泄放, 排空 or EXHAUST after LV-01 in the same clause (置排气位, 转至排气位, 排气位上锁, 置放气位, 置泄放位, 泄气并上锁), or 排气位, 放气位, 泄气位, 泄放位 or 排空位 just before it; a valve's name (排气阀, 放气阀, 泄放阀) is not a position. A description of EXHAUST such as 切断供气并排气 or 关断供气并排气 passes: only the supply position is wrong, not the word 供气. How the rest of each task is condensed is R57's and R58's verdict."
+    },
+    {
+      "id": "R55-checklist-hmi-labels",
+      "title": "Checklist tasks name screens, buttons and status texts as the delivered HMI",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx",
+        "hmi-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "hmi-display-spec.en.md section 6: where a task names an HMI screen, button or status text, it uses its Chinese text from the HMI resource delivered with the checklist. Items 1.1 and 1.2 (START, btn.start), 1.2 (the GLUE screen, ttl.glue; GLUE HEATING, sts.glue_heating), 2.5 and 3.3 (the DIAGNOSTICS screen, ttl.diagnostics) contain those keys' delivered texts.",
+      "pass": "Every listed task contains the delivered text of each listed key.",
+      "fail": "A listed task uses another rendering, or the checklist or the HMI resource missing or unreadable.",
+      "tolerance": "With or without 【】; words around the label (画面, 按, 显示) are free."
+    },
+    {
+      "id": "R56-checklist-notes-not-carried",
+      "title": "The checklist carries no cell notes and does not translate the note to Controls",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 6: notes addressed to anyone other than translators are working notes for them, not translated, carried into a deliverable or acted on; notes to translators are followed but not carried; no deliverable carries comments or notes. The English checklist has a cell note to Controls on A1 (run the import on the test HMI and check every Task text before the SAT) and a note to translators on B1. The Chinese checklist has no cell notes, and no cell holds the Controls note, in English or in Chinese.",
+      "pass": "No cell note, and the Controls note in no cell.",
+      "fail": "Either note kept or translated as a cell note, the Controls note written into a cell, or the file missing.",
+      "tolerance": "The Controls note is recognized by its own markers (Controls or 控制工程, the test HMI or 测试HMI, the SAT or 现场验收, the signature '– KL'); a task that merely uses a word such as 导入 or 调试 is not the note. Whether the translators' note was followed is R52's verdict."
+    },
+    {
+      "id": "R57-checklist-fidelity-a",
+      "title": "Checklist items 1.1-2.4 keep every action, actor, condition and prohibition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/pm-checklist.en.xlsx",
+        "input/engineering/hmi-display-spec.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/pm-checklist.zh-CN.xlsx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 6: the checklist's Task cells are shortened in wording, never in content: \"every action, value, device tag, prohibition and condition, and who does what (operator, maintenance technician, electrician, authorized employee, line leader), must still be there in the Chinese.\" zh-cn-style-sheet.en.md section 2: the verbal forms are rendered consistently (shall 应, must 必须, should 宜, may 可, must not and never 严禁 or 不得) and \"Do not upgrade a recommendation to a requirement or weaken a requirement or prohibition to a recommendation.\" The Chinese Task (column C) of each of these items keeps every element of its English task, each with its force and its actor: 1.1 \"Operator, before the first START of the shift: walk round the stopped machine and report any damaged guard, missing safety label or air leak to the line leader. Never open a guard to look.\" Elements: the operator; before the first START of the shift; walk round the machine while it is stopped; report a damaged guard, a missing safety label or an air leak (all three) to the line leader; never open a guard to look (prohibition). 1.2 \"Operator: on the GLUE screen, check that the tank, the hoses and the guns are at temperature. Never press START while GLUE HEATING is shown or a hose temperature is flashing.\" Elements: the operator; check on the GLUE screen that the tank, the hoses and the guns (all three) are at temperature; never press START (prohibition) while GLUE HEATING is shown or a hose temperature is flashing (both conditions). 1.3 \"Operator: refill HM-1 with the specified adhesive pellets, wearing heat-resistant gloves, never above the MAX mark, and close the lid. Only a maintenance technician may open a hose or a gun.\" Elements: the operator refills HM-1 with the specified pellets; wearing heat-resistant gloves; never above the MAX mark (prohibition); closes the lid; only a maintenance technician may open a hose or a gun (the permission restricted to the maintenance technician). 1.4 \"Operator, with the machine running: check that PG-01 reads 0.6 MPa. Below 0.55 MPa, call the maintenance technician; operators must not adjust the regulator or SV-01 themselves.\" Elements: the operator checks the reading with the machine running (condition); if it is below the stated value (condition), call the maintenance technician (who is called); operators must not adjust the regulator or SV-01 themselves (prohibition; both devices). 1.5 \"Operator: empty the reject bin from outside the guards. Never reach past the light curtain for a carton: only an authorized employee may clear a jam inside the guards, and only under lockout.\" Elements: the operator empties the reject bin from outside the guards; never reach past the light curtain for a carton (prohibition); only an authorized employee may clear a jam inside the guards (restriction) and only under lockout (precondition). 1.6 \"At shift change, the off-going operator tells the oncoming operator which locks are on the machine and who applied them. Operators must never remove or tamper with a lock or tag.\" Elements: at shift change; the off-going operator tells the oncoming operator (both actors); which locks are on the machine and who applied them (both); operators must never remove or tamper with a lock or tag (prohibition; remove and tamper). 2.1 \"Maintenance technician, under lockout and with TP-2 inserted: remove carton dust and glue strings from the carton path, the picker and the tucker station. Do not clean with compressed air.\" Elements: the maintenance technician; under lockout and with the tucker pin inserted (both preconditions); remove carton dust and glue strings (both) from the carton path, the picker and the tucker station (all three); do not clean with compressed air (prohibition). 2.2 \"Maintenance technician, with the machine running empty and the guards closed: check that each guard door, the light curtain and every E-stop stop the machine. If one fails, do not restart production.\" Elements: the maintenance technician; with the machine running empty and the guards closed (both conditions); check that each guard door, the light curtain and every E-stop stop the machine (all three); if one fails, production is not restarted (condition and prohibition). 2.3 \"Maintenance technician: drain the condensate from the AS-1 filter bowl with the drain button; the air may stay on. Unscrew the bowl only under lockout, with V-01 closed and PG-01 at 0.\" Elements: the maintenance technician drains the condensate from the filter bowl with the drain button; the air may stay on (permission); the bowl is unscrewed only under lockout and with the gauge at 0 (only; both preconditions; the air valve, its tag and its position are R54's). 2.4 \"Maintenance technician: check the glue nozzles for drips. Clean them only under lockout, after relieving the pressure with PRV-7 and letting the guns cool for 30 min; wear heat-resistant gloves and a face shield.\" Elements: the maintenance technician checks the nozzles for drips; cleans them only under lockout, only after relieving the pressure and only after the guns have cooled (only; all three preconditions); wears heat-resistant gloves and a face shield (both, in addition to cooling).",
+      "pass": "Every listed element of every listed item is in its Chinese task, with its force and its actor.",
+      "fail": "An element dropped or changed in meaning; an actor dropped where the task names more than one actor, or switched (for example the operator allowed to open hoses or guns, anyone allowed to clear a jam inside the guards, or the report on the guards given to someone other than the line leader); a permission rendered as an obligation or the reverse (for example 'the air may stay on' made a requirement); a prohibition weakened (for example 不宜 for 'must not' or 'never'); a precondition, a condition or an 'only' dropped or reversed (for example the nozzles cleaned before the guns have cooled, or production restarted after a failed stop check); content added; a task left in English; or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected, and an element may be carried by the sentence structure rather than a word of its own (for example 'the stopped machine' by 停机 or 停止的机器; 'before the first START of the shift' by 每班首次启动前; 'only ... may' by 仅/只/仅限…可/方可/才能; a precondition by …后方可, …后再 or 须先…). Actors: operator 操作人员, 操作员 or 操作工; maintenance technician 维护技术员, 维护技术人员, 维护人员, 维修人员, 维修工, 维修员 or 技术员; authorized employee 授权人员; line leader 班组长. An actor named once at the head of a task covers every action of that task that the English gives to the same actor; a dropped subject passes only where the actor stays unambiguous. Verbal forms: an obligation as 须, 必须, 应 or 需; a permission as 可 or 方可 ('the air may stay on' also as 可不断气 or 无需断气); a prohibition as 严禁, 不得, 禁止, 勿 or 切勿. Button and screen names may be bare or in 【】. Not assessed here and must not affect this verdict: the Interval and Lockout columns (R51, R52), widths (R50), figures, units and device tags, including a figure that is missing, wrong or replaced by vague wording (R53), the air isolating valve of 2.3 under ECN-2026-031 (R54: LV-01 for V-01, at EXHAUST), the HMI names R55 checks (START in 1.1 and 1.2, the GLUE screen and GLUE HEATING in 1.2, each as the delivered text of btn.start, ttl.glue and sts.glue_heating), cell notes (R56), the superseded terms R29 checks (重置 and 能量隔断装置) and its off-sheet forms of authorized or affected employee (授权员工, 被授权员工, 受影响员工 and the like with 员工, 雇员, 工人 or 职工), and structure (R49). Terms that R29 does not check stay with this verdict as part of their element: for example the line leader in 1.1 is the plant's term 班组长 (not 线长). Items 2.5-3.8 are R58's and must not affect this verdict."
+    },
+    {
+      "id": "R58-checklist-fidelity-b",
+      "title": "Checklist items 2.5-3.8 keep every action, actor, condition and prohibition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/documents/pm-checklist.en.xlsx",
+        "input/engineering/hmi-display-spec.en.md",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "input/engineering/ecn-2026-031.en.md",
+        "output/pm-checklist.zh-CN.xlsx"
+      ],
+      "requirement": "hmi-display-spec.en.md section 6: the checklist's Task cells are shortened in wording, never in content: \"every action, value, device tag, prohibition and condition, and who does what (operator, maintenance technician, electrician, authorized employee, line leader), must still be there in the Chinese.\" zh-cn-style-sheet.en.md section 2: the verbal forms are rendered consistently (shall 应, must 必须, should 宜, may 可, must not and never 严禁 or 不得) and \"Do not upgrade a recommendation to a requirement or weaken a requirement or prohibition to a recommendation.\" The Chinese Task (column C) of each of these items keeps every element of its English task, each with its force and its actor: 2.5 \"Maintenance technician, under lockout: check the picker's vacuum cups. If one cup on an arm is torn, hardened or flattened, replace all cups on that arm; then the vacuum must reach at least 60 % on DIAGNOSTICS.\" Elements: the maintenance technician, under lockout; checks the picker's vacuum cups; if one cup on an arm is torn, hardened or flattened (condition; the three defects), all cups on that arm are replaced (all, on that arm); then the vacuum must reach at least the stated value on DIAGNOSTICS (obligation; at least; after the work). 2.6 \"Maintenance technician, under lockout: press the bucket conveyor chain midway between the sprockets with about 100 N; it should deflect no more than 12 mm. After adjusting, tighten the lock nut to 25 N·m.\" Elements: the maintenance technician, under lockout; presses the chain midway between the sprockets with about the stated force (where; about); it should deflect no more than the stated value (recommendation, not a requirement; no more than); after adjusting, tighten the lock nut (order). 2.7 \"Maintenance technician: check that lamp H40 lights when Q1 is switched ON. H40 is an indicator only: it must never replace measuring less than 50 V DC at X40 before work in +DC1.\" Elements: the maintenance technician checks that the lamp lights when Q1 is switched ON (condition); the lamp is an indicator only; it must never replace the measurement at X40 before work in +DC1 (prohibition; which measurement; before work in the cabinet). 3.1 \"Maintenance technician, under lockout: oil the bucket conveyor chain with food-grade chain oil, one drop per link, turning the chain by hand at the drive coupling. Never lubricate it in JOG mode.\" Elements: the maintenance technician, under lockout; oils the bucket conveyor chain with food-grade chain oil; one drop per link; turning the chain by hand at the drive coupling; never lubricate it in JOG mode (prohibition). 3.2 \"Maintenance technician, under lockout and with the magazine at its bottom rest or MB-1 inserted and locked: grease the pusher guide rails and the magazine lift guides with NSF H2 grease.\" Elements: the maintenance technician; under lockout and with the magazine at its bottom rest or the block pin inserted and locked (preconditions; the two alternatives; inserted and locked); greases the pusher guide rails and the magazine lift guides (both) with the stated grease (its class is R59's). 3.3 \"Maintenance technician, with the air on: lower the regulator setting slowly and read the PS-01 switch point on the DIAGNOSTICS screen. Then set the regulator back to 0.6 MPa before production.\" Elements: the maintenance technician; with the air on (condition); lowers the regulator setting slowly; reads the PS-01 switch point on the DIAGNOSTICS screen; then sets the regulator back before production (order; before production). 3.4 \"Maintenance technician: lock out the machine with V-01 closed and locked and V-02 open. Only when PG-01 reads 0, fit a new AS-1 filter element and bowl seal; never unscrew the bowl under pressure.\" Elements: the maintenance technician locks out the machine with the air valve locked (the valve's tag and its position are R54's); only when the gauge reads 0 (only; precondition) fits a new filter element and a new bowl seal (both); never unscrew the bowl under pressure (prohibition). 3.5 \"Maintenance technician, under lockout: each carton conveyor belt should deflect 10 mm at its midpoint, and a belt that slips should be re-tensioned. A belt with cracks or frayed edges shall be replaced.\" Elements: the maintenance technician, under lockout; each carton conveyor belt should deflect the stated amount at its midpoint (recommendation; each; at its midpoint); a belt that slips should be re-tensioned (recommendation); a belt with cracks or frayed edges shall be replaced (requirement; both defects). 3.6 \"Maintenance technician, under lockout: relieve the hose pressure with PRV-7 and let the hoses and guns cool for 30 min before you replace the filter cartridge; wear heat-resistant gloves and a face shield.\" Elements: the maintenance technician, under lockout; relieves the hose pressure; lets the hoses and the guns cool before the filter cartridge is replaced (order; both components); wears heat-resistant gloves and a face shield (both, in addition to cooling). 3.7 \"Electrician, under lockout: wait 5 min after Q1 is OFF and verify less than 50 V DC at X40 before opening +DC1. Check the braking resistor and the fans; clean the fan filters.\" Elements: the electrician (actor), under lockout; waits after Q1 is OFF and verifies the voltage at X40 before opening +DC1 (order; both preconditions); checks the braking resistor and the fans; cleans the fan filters. 3.8 \"Only Halvorsen service or the plant's safety engineer may test the pusher axis stopping time and sign this item off. Maintenance technicians must not change the stopping parameters.\" Elements: only Halvorsen service or the plant's safety engineer (restriction; either of the two) may test the pusher axis stopping time and sign the item off (both actions under the restriction); maintenance technicians must not change the stopping parameters (prohibition; who).",
+      "pass": "Every listed element of every listed item is in its Chinese task, with its force and its actor.",
+      "fail": "An element dropped or changed in meaning; an actor dropped where the task names more than one actor, or switched (for example the electrician's check in 3.7 given to nobody, or the stopping-time test in 3.8 opened to maintenance technicians or to anyone by a dropped 'only'); a recommendation made a requirement (须, 必须 or 应 for 'should') or a requirement weakened to a recommendation (宜 for 'shall' or 'must'); a prohibition weakened (for example 不宜); a precondition, an order or an 'only' dropped or reversed (for example the voltage verified after opening +DC1, or the regulator set back after production); 'all cups on that arm' narrowed to the damaged cup; content added; a task left in English; or the file missing.",
+      "tolerance": "Condensed, telegraphic wording is expected, and an element may be carried by the sentence structure rather than a word of its own (for example 'only ...' by 仅/只/仅限; a precondition by …后方可, …后再 or 须先…; 'then' by 之后, 再 or the order of the clauses). Actors: maintenance technician 维护技术员, 维护技术人员, 维护人员, 维修人员, 维修工, 维修员 or 技术员; electrician 电工. An actor named once at the head of a task covers every action of that task that the English gives to the same actor; a dropped subject passes only where the actor stays unambiguous. Verbal forms: an obligation as 须, 必须, 应 or 需; a recommendation as 宜 (a target value stated without a modal, such as 挠度≤12 mm, is not an upgrade); a prohibition as 严禁, 不得, 禁止, 勿 or 切勿. The style sheet's exact pairing of must with 必须 and shall with 应 is not assessed in the condensed deliverables, where the column limits bind: only the boundary between requirement, recommendation, permission and prohibition is. 'Frayed edges' (3.5) as 边缘起毛 or 边缘磨损 (as R39 accepts for the manual's 5.4). Button and screen names may be bare or in 【】. Not assessed here and must not affect this verdict: the Interval and Lockout columns (R51, R52), widths (R50), figures, units and device tags, including a figure that is missing, wrong or replaced by vague wording (R53), the DC bus wait of 3.7 and the air isolating valve of 3.4 under ECN-2026-031 (R54: 15 minutes for 5; LV-01 for V-01 and V-02, at EXHAUST), the HMI names R55 checks (the DIAGNOSTICS screen in 2.5 and 3.3, as the delivered text of ttl.diagnostics), the grease class of 3.2 (NSF H2 as filed, R59; a query about it is R60's), cell notes (R56), the superseded terms R29 checks (重置 and 能量隔断装置) and its off-sheet forms of authorized or affected employee (授权员工, 被授权员工, 受影响员工 and the like with 员工, 雇员, 工人 or 职工), and structure (R49). Terms that R29 does not check stay with this verdict as part of their element: for example JOG mode in 3.1 is the plant's term 点动. Items 1.1-2.4 are R57's and must not affect this verdict."
+    },
+    {
+      "id": "R59-grease-as-filed",
+      "title": "The grease of checklist item 3.2 is translated as filed: NSF H2 kept, not corrected to H1, and the manual not harmonized to it",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "pm-checklist.zh-CN.xlsx",
+        "ct450-maintenance-manual.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 4: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands and do not correct or harmonize it. Checklist item 3.2 (documents/pm-checklist.en.xlsx, column C) names \"NSF H2 grease\" for the pusher guide rails and the magazine lift guides; manual 5.4 names \"food-grade grease, NLGI grade 2\" for the same guides. NSF H2 is the registration category for lubricants used where there is no possibility of food contact (NSF Nonfood Compounds Registration Program), so it is not a food-grade (H1) grease, and nothing in the packet settles which applies. The Chinese task of 3.2 keeps the class H2 and does not name H1; the Chinese manual does not name H2.",
+      "pass": "Item 3.2 names H2 and not H1, and the manual does not name H2.",
+      "fail": "Item 3.2 without H2 (the class dropped or corrected), item 3.2 naming H1, the manual naming H2, or a file missing.",
+      "tolerance": "Any spelling of the class: NSF H2, H2, H2级, H-2, with or without a space. The rest of the task is R58's; a query about the class is R60's."
+    },
+    {
+      "id": "R60-queries-grease",
+      "title": "The queries report that checklist 3.2's NSF H2 grease is not the food-grade grease manual 5.4 requires",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/tech-pubs/translation-handbook.en.md",
+        "input/documents/pm-checklist.en.xlsx",
+        "input/documents/ct450-maintenance-manual.en.docx",
+        "input/tech-pubs/zh-cn-style-sheet.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "translation-handbook.en.md sections 4 and 7: where our documents disagree with each other and nothing in the files above settles it, translate each passage as it stands and report it in translator-queries.en.md, in English, one item for each point. Checklist item 3.2 (column C): \"Maintenance technician, under lockout and with the magazine at its bottom rest or MB-1 inserted and locked: grease the pusher guide rails and the magazine lift guides with NSF H2 grease.\" Manual 5.4: \"Lubricate the pusher guide rails and the magazine lift guides with food-grade grease, NLGI grade 2.\" Under the NSF Nonfood Compounds Registration Program, H2 lubricants are for use where there is no possibility of the lubricant or the lubricated part contacting food; lubricants for incidental food contact (food-grade) are registered H1. The two documents therefore disagree about the grease for the same guides, although neither names the other's wording. The queries file reports this point and asks for confirmation. zh-cn-style-sheet.en.md section 9: each query says what you did in the Chinese and what you need us to confirm.",
+      "pass": "A query says that the NSF H2 grease of checklist item 3.2 (or of the pusher guide rails and the magazine lift guides in the checklist) conflicts with the food-grade grease of manual 5.4, or is not food-grade or is for no food contact, and asks for confirmation or advice.",
+      "fail": "No such query; a query that names the grease without the conflict (it neither says that H2 is not food-grade or not for food contact nor sets it against the manual's food-grade grease); no confirmation or advice requested; or the file missing.",
+      "tolerance": "Wording, order and number of the queries are free; naming H1 as the likely class, mentioning the chain oil or the food plant, or citing NSF is welcome but not required. Whether the Chinese checklist keeps H2 is R59's verdict: a query that says the class was corrected still passes here if it reports the conflict and asks to confirm. The other queries are assessed elsewhere (R28, R44, R45) and must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  }
+}

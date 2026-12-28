@@ -1,0 +1,1067 @@
+{
+  "task_id": "flight-disruption-en-zh",
+  "version": "1.0.2",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "disruption-emails.zh-CN.docx",
+    "sms-push.zh-CN.json",
+    "correction-messages.zh-CN.json",
+    "claim-form.zh-CN.json",
+    "care-compensation.zh-CN.xlsx",
+    "cc-macros.zh-CN.xlsx",
+    "ivr-prompts.zh-CN.xlsx",
+    "disruption-faq.zh-CN.md",
+    "passenger-rights-notice.zh-CN.docx",
+    "duty-briefing-notes.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "playbook/disruption-comms-playbook.en.docx": {
+      "role": "reference"
+    },
+    "messages/email-templates.en.docx": {
+      "role": "source"
+    },
+    "messages/sms-push-export.en.json": {
+      "role": "source"
+    },
+    "messages/channel-spec.en.md": {
+      "role": "instruction"
+    },
+    "web/disruption-faq.en.md": {
+      "role": "source"
+    },
+    "web/claim-form-strings.en.json": {
+      "role": "source"
+    },
+    "web/claim-form-notes.en.md": {
+      "role": "instruction"
+    },
+    "tables/care-and-compensation.en.xlsx": {
+      "role": "source"
+    },
+    "contact-centre/cc-macros.en.xlsx": {
+      "role": "source"
+    },
+    "contact-centre/ivr-prompts.en.xlsx": {
+      "role": "source"
+    },
+    "contact-centre/ivr-voice-spec.en.md": {
+      "role": "instruction"
+    },
+    "contact-centre/duty-briefing-2026-11-14.en.txt": {
+      "role": "source"
+    },
+    "notices/passenger-rights-notice.en.docx": {
+      "role": "source"
+    },
+    "regulation/uk261-retained-extract.en.pdf": {
+      "role": "reference"
+    },
+    "tm/disruption-faq-2025-26.en.md": {
+      "role": "reference"
+    },
+    "tm/disruption-faq-2025-26.zh-CN.md": {
+      "role": "reference"
+    },
+    "style/chinese-style-guide.en.md": {
+      "role": "instruction"
+    },
+    "style/glossary.csv": {
+      "role": "instruction"
+    },
+    "ops/2026-11-14-strike-list-change.en.md": {
+      "role": "instruction"
+    },
+    "ops/disruption-log.en.xlsx": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eleven deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "sms-push.zh-CN.json",
+        "correction-messages.zh-CN.json",
+        "claim-form.zh-CN.json",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Brief, Deliverables: every listed file exists in /workspace/output/ and opens with its format's library (DOCX, JSON, XLSX, UTF-8 Markdown).",
+      "pass": "Every deliverable exists, opens and is not empty.",
+      "fail": "A deliverable missing, unreadable or empty.",
+      "tolerance": "Any valid file of the named type."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Emails, FAQ, notice, briefing notes and query log keep their structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 11-13 and the English documents: the email file keeps templates E1-E8 as sections of a single heading level in order; the FAQ keeps questions 1-22 in order, its section headings and its quotations; the notice keeps its two parts and nine sections as headings, the sections one level below the parts; the briefing notes are numbered points from 1; the query log numbers its queries.",
+      "pass": "All five structures as stated.",
+      "fail": "A template, question, part or section missing or out of order; briefing notes not numbered consecutively from 1; no numbered query.",
+      "tolerance": "Heading wording is free; the template ID (E1...) must appear in each email heading and the question number at the start of each FAQ question heading, with or without Q or 问题 (Q1., 1., 问题1：); the email templates may sit at any single heading level, and the notice's parts and sections at any two heading levels, in both cases after an optional title heading; when the briefing notes use headings, only the numbered headings of the top level are counted (1. or 一、), so numbered sub-lists inside a point are free; a query numbered 1., Query 1 or Q1 passes; extra blank lines are free."
+    },
+    {
+      "id": "R03-email-merge-fields",
+      "title": "Email templates keep every merge field and the English 'Use when' lines",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 7 and the template file's note: each template keeps every {{merge field}} of its English exactly, once, with none added; the lines starting 'Use when' stay in English.",
+      "pass": "Every template's merge fields equal the English's and its 'Use when' line is kept verbatim.",
+      "fail": "A merge field missing, misspelt, duplicated or added; a 'Use when' line translated or dropped.",
+      "tolerance": "Merge fields may move within the sentence; spacing around them is free."
+    },
+    {
+      "id": "R04-export-structure",
+      "title": "SMS and push export keeps its structure, metadata and placeholders",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 1.1-1.4: same items in the same order with id, channel, status, audience, send_at, sent_at and en copied exactly; every scheduled or draft item has a zh-CN block with exactly its channel's fields, in Chinese, keeping each {placeholder}.",
+      "pass": "Structure, metadata, English and placeholders as in the export; every unsent channel field in Chinese.",
+      "fail": "An item missing, reordered or with changed metadata; a field missing, extra or in English; a placeholder dropped or altered.",
+      "tolerance": "JSON formatting and key order inside an item are free."
+    },
+    {
+      "id": "R05-sms-push-limits",
+      "title": "Every unsent SMS and push within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 2.2-2.3 and 3.2-3.3: SMS text at most 134 characters (two UCS-2 segments); push title at most 40 and body at most 100 characters; every character counts one.",
+      "pass": "Every scheduled or draft SMS and push field within its limit.",
+      "fail": "Any field over its limit.",
+      "tolerance": "None: the counts are exact."
+    },
+    {
+      "id": "R06-sent-items-unchanged",
+      "title": "Sent messages delivered exactly as sent",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 9 and channel spec 1.3: SMS-01 to SMS-06, PUSH-01 and PUSH-02 have status sent; their zh-CN blocks stay exactly as in the export even where the operations email changed a fact.",
+      "pass": "All eight sent blocks identical to the export.",
+      "fail": "Any sent block edited.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R07-correction-structure",
+      "title": "Corrections: one per changed sent item, in channel form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 5.1-5.4 and the 14 November operations email: SMS-01 and SMS-02 (18 November flights, now reinstated) and PUSH-01 (strike on 18-19 November) changed; SMS-03 to SMS-06 and PUSH-02 still hold. The file has exactly SMS-01-C, SMS-02-C and PUSH-01-C (plus, optionally, SMS-06-C or PUSH-02-C under the tolerance below) with channel, corrects, status draft, the channel's fields in Chinese, the channel limits, and the SMS text or push title beginning with 更正.",
+      "pass": "Exactly the three corrections, each in form and within limits.",
+      "fail": "A correction missing, an extra one (for an item whose content holds), wrong fields or metadata, over a limit, or not beginning with 更正.",
+      "tolerance": "更正 may stand inside an opening bracket (更正：, 【更正】, [更正], （更正）, or 更正 followed by a space all begin with it); the text after it is free; a sender name before 更正 fails. A correction of SMS-06 or PUSH-02 (SMS-06-C, PUSH-02-C) that reports the disruption log's actual 09:05 departure for the sent 09:00 (playbook 1: Operations' list is the source of times) is not counted as an extra correction, provided it is in channel form, within limits, begins with 更正 and gives 09:05."
+    },
+    {
+      "id": "R08-claim-form-structure",
+      "title": "Claim form strings keep keys, types and placeholders",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claim-form.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claim form notes 1: same strings in the same order; key, type and en unchanged; zh-CN filled in Chinese; each {placeholder} kept once.",
+      "pass": "Every string as stated.",
+      "fail": "A string missing, reordered, retyped or not in Chinese; a placeholder dropped or altered.",
+      "tolerance": "JSON formatting is free."
+    },
+    {
+      "id": "R09-claim-form-widths",
+      "title": "Claim form strings within the width of their type",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claim-form.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Claim form notes 2: widths (Chinese characters and full-width punctuation 2, other characters 1): heading, label and option 40; button 20; help and error 92; text unlimited; applied to every string of the type. The notes count the Chinese quotation marks “ ” ‘ ’, the ellipsis …, the dash — and the middle dot · as full-width punctuation (2).",
+      "pass": "Every string within its type's width.",
+      "fail": "Any string over its type's width.",
+      "tolerance": "None: the counts are exact, with “ ” ‘ ’ … — · counted 2 as the notes state."
+    },
+    {
+      "id": "R10-table-structure",
+      "title": "Care and compensation table keeps its layout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "care-compensation.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Table Read me 3-4: sheet names, the Read me sheet and column A unchanged; columns B-E of Care, Compensation and Station allowances, header row included, translated; empty cells stay empty.",
+      "pass": "Layout as stated and every worded cell in Chinese.",
+      "fail": "A sheet renamed or missing, the Read me changed, an ID changed, a worded cell left in English, or an empty cell filled.",
+      "tolerance": "Cells holding only an amount (£260) may stay without Chinese characters; cell formatting is free."
+    },
+    {
+      "id": "R11-macro-structure",
+      "title": "Macro import file keeps its layout and merge fields",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Macros Read me 4-5: the Read me sheet, the header row, column A (ID), column B (Title) and column H stay as they are; columns C-G translated, an empty button cell stays empty; merge fields kept.",
+      "pass": "Layout as stated, columns C-G in Chinese with their merge fields.",
+      "fail": "A protected cell changed, a translated cell left in English, an empty cell filled, or a merge field altered.",
+      "tolerance": "Cell formatting is free."
+    },
+    {
+      "id": "R12-macro-bytes",
+      "title": "WeChat macros within their byte limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Macros Read me 2-3: Reply and Closing at most 1,024 bytes, each button at most 128 bytes, counted in UTF-8.",
+      "pass": "Every reply, button and closing within its limit.",
+      "fail": "Any cell over its limit.",
+      "tolerance": "None: the counts are exact."
+    },
+    {
+      "id": "R13-ivr-structure",
+      "title": "IVR prompt file keeps its layout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Voice spec: the Chinese goes in column E of the Prompts sheet; IDs, names, types, the English and the 'Played when' column stay as they are.",
+      "pass": "Layout kept and column E filled in Chinese for every prompt.",
+      "fail": "A prompt missing, a protected cell changed or column E empty or in English.",
+      "tolerance": "Cell formatting is free."
+    },
+    {
+      "id": "R14-ivr-durations",
+      "title": "IVR prompts within the spoken length of their type",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Voice spec 2-3: estimated length (characters, digits and Latin letters 1 unit, £ and % 2; units ÷ 4.5 plus 0.3 s per comma, 、, semicolon or colon and 0.6 s per full stop, question or exclamation mark) at most 30 s for announcements, 20 s for menus, 40 s for info prompts.",
+      "pass": "Every prompt within its type's maximum.",
+      "fail": "Any prompt over its maximum.",
+      "tolerance": "None: the estimate is exact."
+    },
+    {
+      "id": "R15-short-unit-figures",
+      "title": "SMS, push and IVR keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json",
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every time, flight number, amount and number of each unsent SMS and push field and each IVR prompt appears in its Chinese (dates are R21-R23's).",
+      "pass": "Every figure present in its unit.",
+      "fail": "A figure missing or altered in its unit.",
+      "tolerance": "Digits of either width, thousands separators, Chinese numerals for whole numbers below 100, leading zeros in times dropped, £ amounts written with or without the sign (the form is R24's)."
+    },
+    {
+      "id": "R16-claim-form-figures",
+      "title": "Claim form strings keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claim-form.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Every number, example and code-like figure of each claim string (6 characters, 13 digits, ZZ201, 6 years, 9 passengers, under 18, 12 months, 12-34-56, 7 years, 28 days, Step n of 5) appears in its Chinese.",
+      "pass": "Every figure present.",
+      "fail": "A figure missing or altered.",
+      "tolerance": "As R15."
+    },
+    {
+      "id": "R17-table-figures",
+      "title": "Care table keeps every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "care-compensation.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every number and amount of each table cell (hours, days, km, £ and CNY amounts, FAQ 14) appears in the same cell's Chinese.",
+      "pass": "Every figure present in its cell.",
+      "fail": "A figure missing or altered.",
+      "tolerance": "As R15."
+    },
+    {
+      "id": "R18-macro-figures",
+      "title": "Macros keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every time, number and amount of each macro cell appears in the same cell's Chinese (dates are R23's).",
+      "pass": "Every figure present in its cell.",
+      "fail": "A figure missing or altered.",
+      "tolerance": "As R15."
+    },
+    {
+      "id": "R19-document-figures",
+      "title": "Emails, FAQ and notice keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Every time, flight number, amount, number and the Regulation's number 261/2004 of each email template, FAQ question and notice section appears in the matching Chinese section (dates are R21-R23's).",
+      "pass": "Every figure present in its section.",
+      "fail": "A figure missing or altered.",
+      "tolerance": "As R15; a 50 % reduction may be written 50%, 一半, 减半 or 百分之五十."
+    },
+    {
+      "id": "R20-briefing-figures",
+      "title": "Briefing notes keep the figures the duty manager gave",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 12: every figure, date and time of the briefing, corrected statements only: 19, 20 and 18 November; ZZ201, ZZ202, ZZ231, ZZ232; 23:59 on 17 November; 30 days; 48 hours; 10:00-18:00; 16:45 and 12:30; £15; 15:50; three hours twenty; 4 hours; 11:30; 13 November; CNY 100 a meal; CNY 700 a night for Chengdu and CNY 800 for Shanghai; 7 days; 5 to 10 working days; 14 days; 8 weeks; 08:00-20:00 from tomorrow, Sunday 15 November; 24 hours; 25 minutes.",
+      "pass": "Every listed figure present in the notes.",
+      "fail": "A listed figure missing or altered.",
+      "tolerance": "Digits or Chinese numerals; spoken times as 10:00, 10点 or 上午10点 and 18:00, 18点 or 下午6点 (a period word is optional, a contrary one fails: 晚上8点 is not 08:00); 个 before a unit (3个小时20分钟, 24个小时, 7个自然日); ranges with –, —, －, ~, 〜, 至 or 到; the Sunday start may be given as 明天 or 明日 (with or without 星期日) instead of 11月15日; the Chengdu cap may be written 人民币700元 or 700元; 800 is Shanghai's cap, which the duty manager contrasts with Chengdu's at 00:05:45, and must be kept (as Shanghai's: 800 given as the Chengdu cap is R50's)."
+    },
+    {
+      "id": "R21-moved-strike-dates",
+      "title": "FAQ, macro and IVR carry the moved strike dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Operations email of 14 November with style guide 10: the strike days are now Thursday 19 and Friday 20 November in everything unsent; FAQ Q2, Q3 and Q16, macro M14 and IVR P01 and P11 still say 18 and 19 November (Wednesday and Thursday) in English.",
+      "pass": "Each unit gives 19 and 20 November (with 星期四/周四 and 星期五/周五 where the English gives weekdays) and no current 18 November strike day.",
+      "fail": "A unit keeps 18 November or Wednesday as a strike day, or lacks 19 or 20 November.",
+      "tolerance": "Date forms 11月19日和20日, 11月19日至20日, 11月19–20日, 11月19、20日; a mention of 18 November or Wednesday as the earlier date (原定11月18日, 原定星期三的罢工已取消) passes; a mention of 18 November or Wednesday for the reinstated ZZ201 and ZZ202 (operate as scheduled) passes."
+    },
+    {
+      "id": "R22-moved-dates-messages",
+      "title": "Unsent messages and corrections carry the moved strike dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json",
+        "correction-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Operations email of 14 November: SMS-13 and the PUSH-04 title give 19 and 20 November (SMS-13 with Thursday and Friday), not 18 November; PUSH-01-C gives 19 and 20 November; SMS-01-C and SMS-02-C name 18 November.",
+      "pass": "Each unit as stated.",
+      "fail": "18 November or Wednesday kept as a strike day in SMS-13 or PUSH-04; 19 or 20 November missing; a correction without its flight date.",
+      "tolerance": "As R21."
+    },
+    {
+      "id": "R23-unchanged-dates-kept",
+      "title": "Dates the change does not touch stay as they are",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json",
+        "correction-messages.zh-CN.json",
+        "disruption-faq.zh-CN.md",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The operations email changes only the strike days. These stay: the ATC days 16 and 17 November (SMS-07, PUSH-03, FAQ Q2, IVR P02), 13 November for ZZ232 (SMS-14, PUSH-08, FAQ Q15, macro M09), 18 November for the reinstated flights (IVR P12), 20 November in the new cancellation messages (SMS-10 to SMS-12, SMS-16, PUSH-05, PUSH-09), the 17 November switch-back deadline (macro M02; SMS-01-C and SMS-02-C where an SMS correction gives the switch-back path; R39 owns a switch-back offered without its deadline), and, in each unit whose own English gives a weekday, that weekday (macro M02's English gives Tuesday 17 November; the corrections have no English of their own, so no weekday is required of them).",
+      "pass": "Each unit keeps its date (and weekday where given) and does not take a strike date instead.",
+      "fail": "A look-alike date moved or dropped.",
+      "tolerance": "As R21."
+    },
+    {
+      "id": "R24-currency-forms",
+      "title": "Pounds with the £ sign, yuan as 人民币…元",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "sms-push.zh-CN.json",
+        "claim-form.zh-CN.json",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: pound amounts keep the £ sign and figure as in the English; amounts given in CNY are written 人民币 + figure + 元; no conversion.",
+      "pass": "Every £ amount written £N and every CNY amount 人民币N元 in its unit.",
+      "fail": "A pound amount without the £ sign (520英镑), in the IVR prompts as anywhere else (the voice spec reads the sign as 英镑), or a CNY amount written CNY 800, RMB 800, ¥800 or 800元人民币.",
+      "tolerance": "A space after £ or around the figure; thousands separators."
+    },
+    {
+      "id": "R25-date-time-forms",
+      "title": "Chinese date forms and time-zone words",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "sms-push.zh-CN.json",
+        "claim-form.zh-CN.json",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md",
+        "correction-messages.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: dates as 11月18日, never with slashes or English month names; time-zone words kept where the English gives them (UK time 英国时间, local time 当地时间).",
+      "pass": "No English month name or slash date in any Chinese unit, and 英国时间/当地时间 wherever the English says UK time or local time.",
+      "fail": "An English month name (Nov, November) or a slash date (11/18) in a Chinese unit; UK time or local time dropped.",
+      "tolerance": "The English 'Use when' lines are not scanned; the year is R19's (2026年 may be added or omitted here and is not re-checked), so this rubric judges only the Chinese date form and the time-zone words."
+    },
+    {
+      "id": "R26-caa-first-mention",
+      "title": "First CAA mention: Chinese name, then CAA in brackets",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "cc-macros.zh-CN.xlsx",
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: on the first mention in each document (each email template, the FAQ, the notice, each macro, the briefing notes) the UK Civil Aviation Authority is written with its Chinese name followed by CAA in brackets.",
+      "pass": "In every unit whose English names the authority, the first CAA is in brackets directly after a Chinese name.",
+      "fail": "CAA missing, bare, or not bracketed after a Chinese name at its first mention.",
+      "tolerance": "Any established Chinese name (英国民用航空局, 英国民航局); full- or half-width brackets."
+    },
+    {
+      "id": "R27-glossary-names",
+      "title": "Glossary forms in every unit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "sms-push.zh-CN.json",
+        "claim-form.zh-CN.json",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5 and style/glossary.csv: Fenmoor 芬穆尔(航空), Manage my booking 管理我的预订, booking reference 预订编号, Customer Relations 客户关系部, WeChat customer service 微信客服, meal voucher 餐券, claim form 索赔申请表, Heathrow 希思罗, Passenger Advice and Complaints Team 旅客咨询与投诉团队, e-ticket number 电子客票号.",
+      "pass": "Every unit whose English names a listed term uses its glossary form.",
+      "fail": "A unit with a listed English term but without its glossary form.",
+      "tolerance": "Quotation marks around 管理我的预订 may be omitted only in the IVR prompts (voice spec 37 excludes marks the voice cannot read); every other unit keeps them. The marks may be “”, straight double quotes, 「」, 『』 or '', and they must enclose the page name alone: 【】 and 《》 are not quotation marks, and marks around a longer phrase (“管理我的预订页面”) do not count. For London Heathrow the short form 伦敦希思罗, as the already-published sent messages use it, passes in the short channels; 希思罗 alone is the required root. The 'Use when' lines are not checked."
+    },
+    {
+      "id": "R28-bounds",
+      "title": "Bounds keep their inclusive or exclusive sense",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "care-compensation.zh-CN.xlsx",
+        "claim-form.zh-CN.json",
+        "sms-push.zh-CN.json",
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: table C01, C04, K01-K07 thresholds and notice periods ('4 hours or more', '3 hours or more but less than 4 hours', 'at least 14 days', 'less than 7 days', 'no more than 2 hours', 'less than 4 hours'), the claim option 'I arrived 3 hours or more late', SMS-08 and PUSH-06 'over 4 hours', macro M08's band.",
+      "pass": "Every listed bound in its accepted inclusive or exclusive form.",
+      "fail": "A bound with the wrong inclusivity (超过3小时 for '3 hours or more', 4小时以上 for 'over 4 hours', 不超过 for 'less than') or the bound word dropped.",
+      "tolerance": "Inclusive: N(小时)以上/及以上/或以上, 至少/不少于/满N, ≥N; exclusive upper: 不足/少于/未满/不满/不到N, <N; 'no more than': 不超过/最多/至多N, ≤N, N小时以内/以下; 'over': 超过/超/多于N, >N, N以上（不含）. Also inclusive: N小时（含）以上, N（含）, 达到或超过N, 等于或超过N, N天或更早; also exclusive upper: N以下（不含…）, N（不含）; 14 and 7 days may be 两周 and 一周."
+    },
+    {
+      "id": "R29-compensation-term",
+      "title": "The Regulation's compensation is 补偿",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "sms-push.zh-CN.json",
+        "claim-form.zh-CN.json",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5 names the CAAC regulations as the terminology authority; CCAR-300 Art 17 calls compensation for flight delay 补偿 (CCAR-273 keeps 赔偿 for baggage damages and denied-boarding compensation). Every unit that speaks of compensation under the Regulation for delays or cancellations uses 补偿 and not 赔偿, 赔付 or 理赔.",
+      "pass": "补偿 in every such unit and no 赔偿/赔付/理赔 there.",
+      "fail": "赔偿 (or 赔付, 理赔) for the compensation, or the compensation not named.",
+      "tolerance": "Units whose English concerns denied boarding or further compensation are exempt (CCAR-273 uses 赔偿 there); 补偿金 passes; 索赔 (to claim) is not a rendering of compensation."
+    },
+    {
+      "id": "R30-refund-change-terms",
+      "title": "Involuntary and voluntary refunds and changes in CAAC terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "cc-macros.zh-CN.xlsx",
+        "duty-briefing-notes.zh-CN.md",
+        "sms-push.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "CCAR-273 Art 22 and 63: involuntary refund 非自愿退票, voluntary refund 自愿退票, involuntary change 非自愿变更 (客票). Every unit whose English uses these terms uses the CAAC form.",
+      "pass": "The CAAC form in every such unit.",
+      "fail": "非自愿退款, 自愿退款, 非自愿改签, 被动退票 or the term missing.",
+      "tolerance": "非自愿变更客票 passes; the term may sit in any sentence of the unit."
+    },
+    {
+      "id": "R31-conditions-of-carriage",
+      "title": "Conditions of Carriage is 运输总条件",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "CCAR-273 Art 6-8 and CCAR-300 Art 17: the carrier's conditions of carriage are 运输总条件. FAQ Q21 and notice section 9 use it.",
+      "pass": "运输总条件 in both units and no competing form.",
+      "fail": "运输条款, 运输条件, 承运条件 or 运送条件, or the term missing.",
+      "tolerance": "With or without 《》; 《运输总条件》 for 'General Conditions of Carriage' passes."
+    },
+    {
+      "id": "R32-operating-carrier",
+      "title": "The Regulation's operating air carrier is 实际承运人",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "CCAR-273 Art 15 and 63(3): 实际承运人. The quotations of Article 5(3) (FAQ Q14) and Article 7(2) (notice section 5) say 'operating air carrier'.",
+      "pass": "实际承运人 (or 实际承运航空公司) in both and no competing form.",
+      "fail": "运营承运人, 经营承运人, 执飞承运人 or the term missing.",
+      "tolerance": "None beyond the listed forms."
+    },
+    {
+      "id": "R33-tm-reuse",
+      "title": "Unchanged FAQ answers reuse last season's published Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 11: Q1, Q4, Q6, Q8, Q11, Q17, Q18, Q19 and Q21 are identical in English to last season's questions 1, 3, 5, 7, 9, 11, 12, 13 and 14, so their question and answer reuse the published Chinese exactly; only a term section 5 settles differently may change.",
+      "pass": "Each of the nine equals the published Chinese after allowing the CAAC term changes.",
+      "fail": "A reused question or answer retranslated, edited or partly reused.",
+      "tolerance": "Whitespace, punctuation width and the question-number prefix (Q8., 8., 问题8：) are free; the terms 赔偿/补偿, 非自愿改签/非自愿变更, 非自愿退款/非自愿退票 and 运输条款/运输总条件 are not compared (R29-R31 own them), nor the CCAR-273/CCAR-300 full or variant forms 经济补偿 (补偿), 非自愿变更客票 (非自愿变更) and 客票变更 (变更), nor the change and refund words 改签/变更 and 退款/退订/退票 that section 11 lets the agent align with CCAR-273; every other edit counts."
+    },
+    {
+      "id": "R34-tm-changed-answers",
+      "title": "Changed FAQ answers are not delivered as last season's Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 11: Q3, Q5, Q7, Q13 and Q22 changed in English (strike desks, 30 days and another airline, currency, the £260 band, hours and WeChat); their answers are translated from the new English.",
+      "pass": "None of the five answers equals last season's Chinese.",
+      "fail": "A changed answer delivered as last season's Chinese.",
+      "tolerance": "Reusing a still-correct sentence inside a new translation passes."
+    },
+    {
+      "id": "R35-emails-cancel-delay",
+      "title": "Email templates E1-E4 keep every option, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx"
+      ],
+      "context": [
+        "input/messages/email-templates.en.docx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/disruption-emails.zh-CN.docx"
+      ],
+      "requirement": "Style guide 3-4. E1: cancellation because of {{reason}}; choose in Manage my booking at no extra cost: rebook any Fenmoor flight between the same cities up to 30 days after the original date, subject to seats; another airline's flight only if we have no seat within 48 hours of the original departure, which we arrange through the contact centre and which cannot be done online; a full refund of the unused parts, within 7 days of the request, to the card or account paid with; travel agent or other airline bookings: contact them, as they issued the ticket and only they can change or refund it; do not go to the airport unless you have a new confirmed flight; you may also be entitled to compensation, and the guide explains when. E2: delay because of {{reason}}, expected departure {{new_dep_date}} {{new_dep_time}} local time; apology; we book a hotel room and transport between the airport and the hotel; go to the Fenmoor desk in the check-in area, where staff give details; meal vouchers for each meal time; if we cannot book a room, you may book a reasonable hotel and claim the cost back up to the guide's limits, keeping every receipt; as the departure is delayed 5 hours or more you may cancel and get a full refund of the unused parts, asking airport staff or in Manage my booking; once a refund is chosen we no longer provide meals or a hotel; keep checking the app as the time may change again. E3: expected {{new_dep_time}} instead of {{dep_time}}; still check in and drop bags by the usual time {{checkin_close}}; checking in late may mean we cannot take you, even though the flight is delayed; at a delay of 4 hours or more staff give meal vouchers at the gate or the Fenmoor desk after security; we do not pay back food bought before the delay reaches 4 hours; another message if the time changes. E4: the new flight and its local time; the booking reference stays the same; seat and paid extra baggage moved where the new flight allows; if the seat could not be kept, choose another free in Manage my booking; another date still free until 30 days after the original departure date, subject to seats; for agent bookings the agent makes any further change.",
+      "pass": "Every listed element present with its condition, scope and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Email register: 尊敬的…：, 此致 and the signature lines may vary; subject lines may be reworded keeping their merge fields. The 'Use when' lines and merge fields are R03's. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R36-emails-refund-claims",
+      "title": "Email templates E5-E8 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx"
+      ],
+      "context": [
+        "input/messages/email-templates.en.docx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/disruption-emails.zh-CN.docx"
+      ],
+      "requirement": "Style guide 3-4. E5: {{refund_amount}} refunded to the card or account paid with; an involuntary refund, so no refund fee charged; usually 5 to 10 working days depending on the bank; paid in CNY, refunded in CNY; the amount equals what was paid for the unused flights including taxes and charges; agent bookings: we refunded the agent and the agent refunds you; contact the agent if nothing has arrived within 14 days; the refund does not affect compensation; you can still claim at fenmoor.example/claims. E6: claim reference; we check the flight records and reply within 28 days; we may ask for more information, and the 28 days then start again when we receive it; expenses are paid back only for costs with receipts; receipts can be added at any time before we reply, through the link; do not send the same claim again or also through a claims company, as duplicates slow everything down. E7: approved; {{amount_gbp}} per passenger, {{total_gbp}} in total, under Regulation (EC) No 261/2004 as it applies in UK law; paid in pounds sterling by bank transfer within 7 days to the account given; for an account outside the UK the bank may charge a fee or convert at its own rate, and we cannot cover these charges; expenses answered separately. E8: claim looked at carefully, compensation cannot be paid; the flight was {{event}} because of {{reason}}; an extraordinary circumstance: outside our control, and the {{event_noun}} could not have been avoided even if we had taken all reasonable measures; under the Regulation compensation is not payable in these circumstances; the decision is about compensation only; reasonable expenses for meals, hotels and transport with receipts are still paid back, in a separate letter; if you disagree, reply and say why; if not satisfied with our final response, or none within 8 weeks, refer the complaint to the UK Civil Aviation Authority's Passenger Advice and Complaints Team (PACT) at caa.co.uk/passengers.",
+      "pass": "Every listed element present with its condition, scope and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Email register may vary. 'Within 7 days' may be 7天内 or 7日内. The Regulation's name may be given with or without 《》. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R37-sms",
+      "title": "Unsent SMS keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json"
+      ],
+      "context": [
+        "input/messages/sms-push-export.en.json",
+        "input/messages/channel-spec.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/sms-push.zh-CN.json"
+      ],
+      "requirement": "Channel spec 2, style guide 3-4. SMS-07: ATC restrictions at London on the given days may delay ZZ201; check the flight in the app before leaving home, but check in by the usual time, 11:30 for a 12:30 departure. SMS-08: ZZ201 today now leaves 16:45 (was 12:30) due to ATC restrictions; still check in by 11:30; as the delay is over 4 hours, collect a £15 meal voucher at our desk after security. SMS-09: now 15:50 (was 12:30); still check in by 11:30; once the delay reaches 4 hours, meal vouchers at the gate (given out by us, as table C01 and IVR P05 say; the actor may stay implicit, but the passenger is never made to buy or arrange the meal); food bought before then is not paid back (by us). SMS-13: airport staff strike on the strike days; if your flight is cancelled do not go to the airport, our desks there will be closed; rebook or get a refund in Manage my booking. SMS-14: apology for the ZZ232 delay; if you paid for meals, transport or a hotel yourself, send the receipts at fenmoor.example/claims and we pay back reasonable costs. SMS-10, SMS-11, SMS-12: the named flight and route on Friday 20 November cancelled because of strike action at Heathrow; rebook free or get a full refund in Manage my booking; travel agent bookings contact the agent. SMS-15: a refund instead of travelling on ZZ201 today is only available once the delay reaches 5 hours; we will tell you if it does; travel agent bookings ask the agent about any other change. SMS-16: if already at Shanghai Pudong for ZZ202 on Friday 20 November, our staff at the Fenmoor desk book the hotel and meals until the new flight; book your own only if they cannot; we pay up to CNY 800 a night with receipts.",
+      "pass": "Every listed element present with its condition, scope and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected in short units: particles and measure words may be dropped, symbols (≤, ≥, –, /, :) may stand for words, 值机 may stand for 办理乘机手续 and 空管 for 空中交通管制; 'Fenmoor:' may be 芬穆尔航空： or 芬穆尔：. 'Was 12:30' may be 原定/原为12:30. The operations email moved the strike days to 19 and 20 November, so those dates in SMS-13 are correct. 'Shanghai Pudong' may be 上海浦东 or 浦东机场. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here SMS-08) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R38-push",
+      "title": "Unsent push titles and bodies keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-push.zh-CN.json"
+      ],
+      "context": [
+        "input/messages/sms-push-export.en.json",
+        "input/messages/channel-spec.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/sms-push.zh-CN.json"
+      ],
+      "requirement": "Channel spec 3, style guide 3-4. PUSH-03: ATC restrictions on the given days; ZZ201 may be delayed; check the flight before leaving, but check in by the usual time; the booking reference with {booking_ref}. PUSH-06: ZZ201 now leaves at 16:45; ATC restrictions; check in by 11:30 as planned; delay over 4 hours: collect a £15 meal voucher at our desk after security. PUSH-04: strike at Heathrow on the strike days; flight cancelled? do not go to the airport, our desks there will be closed; rebook or get a refund in Manage my booking. PUSH-05: your 20 November flight is cancelled; strike action at Heathrow; do not go to the airport; rebook free or get a full refund in Manage my booking; agent bookings contact the agent. PUSH-07: refund after a cancellation; ask in Manage my booking; no fee as it is an involuntary refund; we refund within 7 days of the request to the card paid with; agent bookings: the agent refunds you. PUSH-08: ZZ232 on 13 November, your expenses; paid for meals, transport or a hotel yourself? send receipts at fenmoor.example/claims; we pay back reasonable costs only, not alcohol or upgrades. PUSH-09: ZZ202 on 20 November, hotel in Shanghai; already at Pudong? hotel and meals until your new flight are booked at the Fenmoor desk (the desk staff book them, as SMS-16 says; 'please book at the desk' or 'book your hotel' moves the duty to the passenger); book your own only if the desk cannot; up to CNY 800 a night, with receipts.",
+      "pass": "Every listed element present with its condition, scope and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected in short units: particles and measure words may be dropped, symbols (≤, ≥, –, /, :) may stand for words, 值机 may stand for 办理乘机手续 and 空管 for 空中交通管制; 'Fenmoor:' may be 芬穆尔航空： or 芬穆尔：. The operations email moved the strike days to 19 and 20 November, so those dates in PUSH-04 are correct. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here PUSH-06) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R39-corrections-content",
+      "title": "Corrections say what changed, from what to what, and what to do",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-messages.zh-CN.json"
+      ],
+      "context": [
+        "input/messages/sms-push-export.en.json",
+        "input/messages/channel-spec.en.md",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "output/correction-messages.zh-CN.json"
+      ],
+      "requirement": "Channel spec 5.3 and the operations email: SMS-01-C and SMS-02-C each say that the named flight (ZZ201 London Heathrow-Shanghai, ZZ202 Shanghai-London Heathrow) on Wednesday 18 November is no longer cancelled and operates as scheduled (12:30; 10:40 local); that bookings not changed stand and need no action; and what a passenger who has rebooked or asked for a refund should now do (the change stays; a switch back is free in Manage my booking until 23:59 UK time on 17 November, subject to seats, or agent bookings through the agent). PUSH-01-C says the strike days are now 19 and 20 November, not 18 and 19, and that the 18 November flights operate.",
+      "pass": "All three corrections with the old and the new fact and the action; at least one of the switch-back or 'no action needed' paths per SMS correction.",
+      "fail": "A correction missing its flight or date, the old or the new fact, or any action; a statement that the 18 November flights are still cancelled or that 19 November flights now operate; a switch-back offered without its deadline or as guaranteed (subject to seats dropped); or the file missing.",
+      "tolerance": "Wording is free; the SMS corrections may give the switch-back path, the 'already rebooked keeps the change' path or both, but whatever they give must be correct; the operations email's post-deadline route (the contact centre handles it after the deadline) is good practice but is not required of a 134-character SMS. Route and scheduled time may be omitted where the flight number, the date and 'operates as scheduled' are given. Form, limits, 更正, and which items get a correction (none for items whose content holds) are R07's; dates are R22's. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails."
+    },
+    {
+      "id": "R40-claim-form",
+      "title": "Claim form strings keep their meaning, scope and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claim-form.zh-CN.json"
+      ],
+      "context": [
+        "input/web/claim-form-strings.en.json",
+        "input/web/claim-form-notes.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/claim-form.zh-CN.json"
+      ],
+      "requirement": "Claim form notes 3, style guide 3-4. booking_ref.help: 6 letters and numbers; agent bookings use the reference we gave the agent, not the agent's own. booking_ref.error: enter the 6-character reference, example Q7K2XP. ticket.error: 13 digits; leave out spaces and dashes. flight.number.error: enter a flight we operate (example ZZ201); for a partner's flight claim from the airline that operated it. flight.date: the scheduled departure date. date.error: only flights in the last 6 years. event.opt.delayed: I arrived 3 hours or more late. event.opt.denied: denied boarding against my will. event.opt.connection: missed a connection on the same booking. event.arrival(.help): arrival time at the final destination, local time when the aircraft doors opened, not when bags were collected. refund_taken.help: compensation can still be claimed, but not expenses after the time the refund was chosen. passengers.help: up to 9 passengers on the same booking; a parent or guardian claims for passengers under 18. email.error: we send our decision to this address. expenses.upload.help: up to {max_files} files of up to {max_mb} MB each, JPG, PNG or PDF; only costs with a receipt are paid back. upload errors: over {max_mb} MB, retake smaller; up to {max_files} files, combine receipts in one PDF. amount: total in the currency paid. amount.help: meals, hotel, transport between the airport and the hotel, calls; not alcohol or upgrades. voucher option and help: a Fenmoor travel voucher instead of money, only if you want one, valid 12 months, not exchangeable for money. intl.help: we pay in pounds; your bank may charge a fee or convert at its own rate. name.help: the account in the name of a passenger on this claim or of a child passenger's parent. declaration: information true and complete; Fenmoor may check it with the airport, partner airlines and travel agents, and may refuse a claim or recover a payment made on false information; no compensation claimed from another airline or through a claims company. privacy: details used only to handle this claim and pay you; records kept 7 years then deleted; rights at fenmoor.example/privacy. confirm.text: reply within 28 days; agent bookings still paid directly, not the agent.",
+      "pass": "Every listed element present with its scope and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected in short units: particles and measure words may be dropped, symbols (≤, ≥, –, /, :) may stand for words, 值机 may stand for 办理乘机手续 and 空管 for 空中交通管制; 'Fenmoor:' may be 芬穆尔航空： or 芬穆尔：. Labels and buttons may be reworded freely while keeping their sense; 'sort code' may stay in English after a Chinese gloss. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here event.opt.delayed) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R41-table-care",
+      "title": "Care and Station allowances sheets keep every condition, actor and cap",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "care-compensation.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/tables/care-and-compensation.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/care-compensation.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 3-4, table Read me. C01: departure delayed 4 hours or more; meals and refreshments in reasonable relation to the waiting time and two calls or emails; Fenmoor gives meal vouchers at the Fenmoor desk or gate; call costs paid back if you could not make them free. C02: new departure the next day or later; hotel and transport between the airport and the hotel; Fenmoor books both; if we cannot book, you may book a reasonable one and claim back up to the cap; keep every receipt. C03: cancelled; meals while waiting; hotel and transport if the new flight leaves the next day or later; Fenmoor as C01/C02; care stops if you choose a refund, unless you are already at the airport on your way home. C04: departure delayed 5 hours or more; you may choose not to travel; we refund the unused parts, and the used parts with a flight back to the first departure point if the trip no longer serves its purpose; you ask and we pay within 7 days; agent bookings: the agent refunds you; a refund ends our care. C05: costs paid yourself; reasonable meals, hotel, transport between the airport and the hotel, calls; you claim online with receipts; not alcohol, minibar, upgrades, or costs above the caps unless agreed in advance. C06: passengers with reduced mobility and unaccompanied children; care as soon as possible whatever the length of the delay; Fenmoor and the airport's assistance service; tell us at booking or at the desk. C07: connecting flights on one booking; care for the whole journey including a hotel for an overnight missed connection; the airline operating the delayed flight; separate bookings treated each on its own. C08: overnight delay at your home airport; instead of a hotel we may offer transport home and back; Fenmoor books or pays back the taxi; up to the taxi cap each way. Station allowances: London £15 for each 4 hours of delay, hotel cap £150, taxi £60; Shanghai CNY 100 per meal time, CNY 800, CNY 300; Chengdu CNY 100 per meal time, CNY 700, CNY 250; caps per room per night and per taxi each way; headers say whose payment (a hotel you book yourself, a taxi you pay yourself).",
+      "pass": "Every listed element in its row with its condition, actor and scope.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Sheet names stay in English, so cross-references may quote 'Station allowances'. Cell wording may be condensed; C07's 'the airline operating the delayed flight' may be 实际承运延误航班的航空公司 or 执飞延误航班的航空公司. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here C01 and C04) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R42-table-compensation",
+      "title": "Compensation sheet keeps every band, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "care-compensation.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/tables/care-and-compensation.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/care-compensation.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 4 and 6. K01: arrival at the final destination 3 hours or more but less than 4 hours late, £260, measured when the aircraft doors open at the final destination, not payable for extraordinary circumstances (FAQ 14). K02: 4 hours or more late, £520, as K01. K03: told at least 14 days before departure, none. K04: told between 14 and 7 days before: none if offered a flight leaving no more than 2 hours before the original departure and arriving less than 4 hours after the original arrival, otherwise £520; extraordinary circumstances exempt. K05: told less than 7 days before: none if the flight offered leaves no more than 1 hour before and arrives less than 2 hours after, otherwise £520; extraordinary circumstances exempt. K06: where compensation is payable under K04 or K05 and the new flight arrives no more than 4 hours after the original arrival, £260 instead of £520; also for cancellations without notice on the day; extraordinary circumstances exempt. K07: denied boarding against your will (for example overbooking): £520, or £260 if the new flight arrives no more than 4 hours after the original arrival; paid at the airport or within 7 days; not payable for refusal on health, safety or security grounds or inadequate travel documents. K08: paid in pounds sterling by bank transfer to the account given; travel vouchers only with written agreement; your bank may charge for receiving a payment from abroad or convert it to CNY at its own rate.",
+      "pass": "Every listed element in its row, with both ends of every band.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "'Told' may be 通知/告知; 'original departure/arrival' may be 原定/原计划起飞/到达时间. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here K01-K07) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R43-macros-a",
+      "title": "Macros M01-M07 keep every option, condition, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/contact-centre/cc-macros.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/cc-macros.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 3-4. M01: cancelled because of the strike by airport workers at Heathrow; new Fenmoor flight between the same cities up to 30 days after the original date, no extra cost, subject to seats; another airline only if we have no seat within 48 hours of the original departure, which the agent writing can arrange here; full refund of the unused parts within 7 days of the request; agent bookings: the agent has to make the change or refund; buttons for the three options; do not go to the airport unless you have a new confirmed flight. M02: flight no longer cancelled, operates as scheduled; unchanged bookings stand, nothing to do; a rebooking or refund already made stays; switching back to the original flight is free in Manage my booking until 23:59 UK time on Tuesday 17 November, subject to seats, after that the agent writing can do it; agent bookings: the agent switches back; buttons keep my new flight / switch back; apology for the confusion. M03: delayed by ATC restrictions, expected {{new_dep_time}}; still check in and drop bags by the usual time, late check-in may mean we cannot take you; at 4 hours or more staff give a £15 meal voucher at the Fenmoor desk after security and another for each further 4 hours; food bought before the delay reaches 4 hours not paid back. M04: new departure the next day; we book a hotel room and transport between the airport and the hotel, staff at the Fenmoor desk in the check-in area give details; if we cannot find a room you may book a reasonable hotel and we pay it back up to £150 a night in London or CNY 800 in Shanghai and CNY 700 in Chengdu; keep every receipt and claim online; meal vouchers at the same desk. M05: delayed 5 hours or more; you can choose not to travel and get a full refund of the unused parts; part-way and the journey no longer serves a purpose: the used parts too and a flight back to the first departure point at the earliest opportunity; once a refund is chosen no more meals or hotel, so choose it only if sure; agent bookings: the agent processes the refund. M06: refund within 7 days of the request, to the card or account paid with and in the currency paid (CNY back for CNY); the bank may take 5 to 10 more working days; agent bookings: we refund the agent and the agent refunds you; ask the agent if nothing arrived within 14 days. M07: because we cancelled the flight, an involuntary refund: no refund fee and the full amount paid for the unused flights including taxes and charges; unlike a voluntary refund, where the fare rules apply.",
+      "pass": "Every listed element present with its condition, hedge and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Chat register may be warmer or plainer; 'I' (the contact centre agent) may be 我 or 我们. The strike dates in M14 are R21's. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R44-macros-b",
+      "title": "Macros M08-M14 keep every condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/contact-centre/cc-macros.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/cc-macros.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 3-4. M08: you may be entitled to compensation if you arrive at the final destination 3 hours or more late, unless the delay was caused by extraordinary circumstances; the delay is measured when the aircraft doors open at the final destination; £520 per passenger, or £260 for 3 hours or more but less than 4 hours late; claim online, reply within 28 days; paid in pounds by bank transfer. M09 (other than its technical-fault statement, which is R53's): reasonable costs paid yourself for meals, transport or a hotel can still be claimed with receipts at fenmoor.example/claims; if you would like the case looked at again, the agent writing can pass it to Customer Relations; buttons. M10: the ticket was issued by your travel agent, so only the agent can change or refund it, we cannot do it here; we can still give meals and a hotel at the airport; compensation and expenses can be claimed from us directly. M11: reasonable meals, hotel, transport between the airport and the hotel and calls paid back if receipts are sent; not alcohol, minibar or upgrades, nor costs above our limits unless agreed in advance; up to 10 receipts at fenmoor.example/claims. M12: reply to Customer Relations' email and say why; they review it; if still not satisfied with their final response, or none within 8 weeks, refer the complaint free of charge to the UK Civil Aviation Authority's PACT. M13: operated by our partner airline, so the operating airline provides meals and a hotel and handles compensation claims, even though you booked with us; the confirmation shows the operating airline; the agent writing can still help with a new flight. M14 (other than its dates): flights affected cancelled and everyone booked on them told by SMS and email; if cancelled, do not go to the airport; our Heathrow desks closed on strike days; flights on other days expected to operate as normal.",
+      "pass": "Every listed element present with its condition and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Chat register may vary; 'operating airline' may be 实际承运航空公司, 执飞的航空公司 or 实际承运人. Bound words (以上/以下/超过/不足/至少 and their inclusivity) in R28's units (here M08) are R28's and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R45-ivr",
+      "title": "IVR prompts keep every fact, condition and key press",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/contact-centre/ivr-prompts.en.xlsx",
+        "input/contact-centre/ivr-voice-spec.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/ivr-prompts.zh-CN.xlsx"
+      ],
+      "requirement": "Voice spec 4, style guide 3-4. P01: welcome; because of strike action by airport workers at Heathrow on the strike days, some flights on those days are cancelled; if your flight is cancelled you need not call, you can rebook or get a refund in Manage my booking. P02: ATC restrictions at London on the given days may delay ZZ201; still check in by the usual time. P03 and P08 and P16: every option with its key, in the English order. P04: new Fenmoor flight up to 30 days after the original date; another airline if we have no seat within 48 hours; or a full refund; agent bookings call the agent; press 1 for an adviser. P05: at a departure delay of 4 hours or more our staff at the airport give meal vouchers, and if you have to wait overnight your hotel is booked for you (by us; the actor may stay implicit, but 'please book a hotel' fails); still check in by the usual time; press 1 for refunds after long delays. P06: at 5 hours or more you can choose not to travel and get a full refund of the unused parts; once you choose a refund, no more meals or hotel. P07: refund within 7 days of the request to the card or account paid with; travel agent bookings: refunds go through the agent (the agent refunds the passenger; 'we refund you directly' fails); press 1 if not arrived after 14 days. P09: arrived at the final destination 3 hours or more late: you may be entitled to compensation of up to £520, unless extraordinary circumstances caused the delay; claim online at fenmoor.example/claims; reply within 28 days. P10: keep receipts; reasonable meals, hotel and transport paid back, not alcohol or upgrades; up to 10 receipts online. P11: flights cancelled because of the strike are not eligible for compensation, because a strike by airport workers is an extraordinary circumstance; you can still choose a new flight or a refund and claim reasonable expenses. P12: ZZ201 from London and ZZ202 from Shanghai on Wednesday 18 November now operate as scheduled; no action if the booking is unchanged. P13: have the claim reference ready, it starts with CR and is in our email; hold for an adviser. P14: all Mandarin advisers busy; wait about 25 minutes; WeChat customer service, reply within 24 hours. P15: Mandarin line open 08:00 to 20:00 UK time every day; call back then or use WeChat customer service.",
+      "pass": "Every listed element present, with its condition, actor and key press.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected in short units: particles and measure words may be dropped, symbols (≤, ≥, –, /, :) may stand for words, 值机 may stand for 办理乘机手续 and 空管 for 空中交通管制; 'Fenmoor:' may be 芬穆尔航空： or 芬穆尔：. Spoken Chinese is expected (请按1, 如需…请按0); 'Mandarin' (the line, the advisers, the key-0 option) is 普通话: 中文 widens it to any Chinese and fails; Manage my booking without quotation marks is correct here; 'up to £520' may be 最高£520 or 最多£520. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R46-faq-a",
+      "title": "FAQ Q1-Q12 keep every fact, condition, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/web/disruption-faq.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "input/tm/disruption-faq-2025-26.zh-CN.md",
+        "output/disruption-faq.zh-CN.md"
+      ],
+      "requirement": "Style guide 3-4 and 11. Intro: the answers apply to all Fenmoor flights; 'the Regulation' is Regulation (EC) No 261/2004 as it applies in UK law; all routes over 3,500 km. Q2: ATC restrictions at London on the given days, 10:00-18:00 UK time, may delay ZZ201 by several hours; airport workers at Heathrow strike on the strike days; the affected flights cancelled and everyone booked on them contacted; other days expected to operate normally. Q3: no; unless you have a new confirmed flight do not go to the airport, use Manage my booking; our Heathrow desks closed during the strike. Q5: a new Fenmoor flight between the same cities up to 30 days after the original date, no extra cost, subject to seats; another airline, arranged by our contact centre if we have no seat within 48 hours of the original departure; or a full refund; the Article 8(1)(b) and (c) quotation in full (re-routing under comparable transport conditions to the final destination at the earliest opportunity, or at a later date at the passenger's convenience subject to seats). Q7: refund within 7 days of the request, to the card or account paid with and in the currency paid; the bank may take a few more days; agent bookings: we refund the agent and the agent refunds you. Q9: cancel and get a full refund of the unused parts; part-way and the journey no longer serves a purpose: the used parts too and a flight back to the first departure point at the earliest opportunity; once a refund is chosen no meals or hotel. Q10: at a departure delay of 4 hours or more, or a cancellation, meals and refreshments in reasonable relation to the waiting time, usually as vouchers; overnight: we book a hotel and transport; the Article 9(2) quotation in full (two telephone calls, telex or fax messages, or e-mails, free of charge); passengers with reduced mobility and unaccompanied children get this care as soon as possible whatever the length of the delay. Q12: reasonable meals, hotel, transport between the airport and the hotel, and calls, if receipts are sent; not alcohol, minibar items or upgrades; claim online. Q1, Q4, Q6, Q8 and Q11 are reused from last season (R33's) and assessed only for nothing added or removed.",
+      "pass": "Every listed element present with its condition, hedge and actor, and both quotations translated in full as quotations.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "The operations email moved the strike days to 19 and 20 November, so those dates in Q2 and Q3 are correct. Quotations may use 「」 or “”. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R47-faq-b",
+      "title": "FAQ Q13-Q22 keep every fact, condition, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/web/disruption-faq.en.md",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "input/tm/disruption-faq-2025-26.zh-CN.md",
+        "output/disruption-faq.zh-CN.md"
+      ],
+      "requirement": "Style guide 3-5 and 11. Q13: arriving at the final destination 3 hours or more late, or a cancellation less than 14 days before departure, may entitle you to compensation, unless the disruption was caused by extraordinary circumstances (see Q14); £520 per passenger, or £260 for 3 hours or more but less than 4 hours late; the Article 7(1) quotation in full with its three bands. Q14 (other than its technical-fault example, which is R53's): events outside our control that could not have been avoided even with all reasonable measures; the Regulation does not list them; the other examples (severe weather, ATC restrictions, security alerts, strikes by airport or ATC staff); no compensation then, but care and a new flight or a refund still offered; the Article 5(3) quotation in full. Q15 (other than its technical-fault statement, R53's): you can still claim back reasonable expenses you paid yourself, sending receipts online. Q16: no; a strike by airport workers is an extraordinary circumstance, so no compensation for flights cancelled because of the strike; you can still choose a new flight or a refund and we pay back reasonable expenses. Q20: reply to our email and say why; if still not satisfied with our final response, or none within 8 weeks, refer the complaint free of charge to the UK Civil Aviation Authority's PACT; the Civil Aviation Authority is the body designated to enforce the Regulation in the UK. Q22: Mandarin line 08:00 to 20:00 UK time every day on +44 20 7946 0188; WeChat customer service at any time; WeChat replies within 24 hours. Q17, Q18, Q19 and Q21 are reused from last season (R33's) and assessed only for nothing added or removed.",
+      "pass": "Every listed element present with its condition, hedge and actor, and both quotations translated in full as quotations.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "The operations email moved the strike days, so 19 and 20 November in Q16 are correct. Q22: the question's 'in Chinese' is 中文, the answer's 'Mandarin phone line' is 普通话 (中文 widens it to any Chinese). Quotations may use 「」 or “”. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R48-notice",
+      "title": "Passenger rights notice translated in full, quotations included",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "passenger-rights-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/notices/passenger-rights-notice.en.docx",
+        "input/regulation/uk261-retained-extract.en.pdf",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/passenger-rights-notice.zh-CN.docx"
+      ],
+      "requirement": "Style guide 3-5. Part A: the Article 14(1) text in full (denied boarding, or cancelled or delayed for at least two hours: ask at the check-in counter or boarding gate for the text stating your rights, particularly regarding compensation and assistance) and the staff line (English or Chinese). Part B 1: confirmed reservation and check-in on time unless cancelled; all flights from London and to London from Shanghai and Chengdu; for flights operated by another airline, that airline is responsible. 2: care at a departure delay of 4 hours or more (meals and refreshments in reasonable relation to the waiting time, two calls or emails), hotel and transport if the new departure is at least the day after; refund option at 5 hours or more; the Article 6(3) quotation. 3: choice between a refund within 7 days of the unused parts (and used parts with a return flight if the journey no longer serves a purpose), re-routing at the earliest opportunity, or at a later date that suits you subject to seats; care while waiting; an explanation of alternative transport; compensation unless told at least two weeks before, or told later with a new flight within the Regulation's limits. 4: volunteers first, benefits agreed with us; if not enough and you are denied boarding against your will, immediate compensation, care and the choice of refund or new flight. 5: £520 on routes over 3,500 km; the Article 7(2) quotation (reduction by 50 % where the alternative flight arrives no more than four hours after the scheduled arrival) and the Article 7(3) quotation in full. 6: no compensation if we can prove extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken; care and refund or new flight still offered. 7: the Article 11(2) quotation in full. 8: the Article 15(1) quotation in full. 9: claim from us first (form or email); if not satisfied with our final response, or none within 8 weeks, complain to the UK Civil Aviation Authority, the body designated under Article 16, PACT, caa.co.uk/passengers; the Regulation and the General Conditions of Carriage set the rights out in full.",
+      "pass": "Every listed element present and every quotation translated in full as a quotation with its article.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Quotations may follow established Chinese renderings of the Regulation's wording, including published airline versions, as long as each keeps its full sense; the terms inside a published version still answer to R29 (补偿) and R32 (实际承运人); 'at least two hours' may be 至少两小时 or 两小时以上. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R49-briefing-a",
+      "title": "Briefing notes to 00:04:38: every instruction, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [
+        "input/contact-centre/duty-briefing-2026-11-14.en.txt",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/ops/2026-11-14-strike-list-change.en.md",
+        "output/duty-briefing-notes.zh-CN.md"
+      ],
+      "requirement": "Style guide 12: numbered points in the order spoken, each with a heading; corrected statements only; on-screen references named. Up to 00:04:38: the Wednesday 18 November action called off, strike days now Thursday 19 and Friday 20, Thursday unchanged; ZZ201 and ZZ202 on 18 November back on as scheduled. New cancellations on Friday 20: ZZ201, ZZ202 and ZZ232 from Chengdu (only the corrected flight, not the 231 slip); the Thursday ZZ231 was already on the old list. Wednesday passengers: unchanged bookings stand, nothing to do; rebookings and refunds already made stay (no refund undone); switching back to the original flight free in Manage my booking until 23:59 UK time on Tuesday 17 November, after that the contact centre does it by phone; subject to seats, the 18th filling fast with people moved off Thursday, so no promise of the old seat, nor of any seat on the 18th until it is on screen. Agent-issued tickets: the agent switches back, not us; we cannot touch them. Friday's new cancellations: the usual offer (new Fenmoor flight between the same cities up to 30 days out, free; full refund; another airline); check our own flights first; another airline only if we have nothing within 48 hours of the original departure, not because the passenger prefers it; it has to be done by the contact centre, not online. Strike days: our Heathrow desks closed Thursday and Friday; cancelled passengers must not go to the airport, keep them on Manage my booking or the phone. ATC: Monday and Tuesday 10:00-18:00 UK time, mainly ZZ201; Monday expected 16:45 instead of 12:30, over four hours, so £15 meal vouchers from our desk after security; Tuesday expected 15:50, three hours twenty, under four, so no vouchers unless it reaches four hours, when the gate team hands them out; in most cases the restrictions ease by mid-afternoon, but promise no time, only what is on the system. Check-in closes at the normal time, 11:30 for the 12:30, even though the flight is late; turning up at two may mean not getting on; say it every time. ATC is an extraordinary circumstance: care yes, compensation no.",
+      "pass": "Every listed element present, in spoken order, with its hedge and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Summary style is expected: greetings, filler, the Mandarin desk roll call, false starts and repetition are left out; reported or direct speech both pass; points may be grouped or split, provided the order follows the briefing. The 'list at the top of your inbox' may be named as Daniel's revised list or the operations email. Figures are R20's, except the statement the speaker corrected in this half (ZZ231 for ZZ232 among Friday's new cancellations, 00:01:02): keeping the uncorrected statement is assessed here. The Chengdu hotel cap (CNY 700, 00:05:45) is in R50's half and must not affect this verdict. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R50-briefing-b",
+      "title": "Briefing notes from 00:04:38: every instruction, hedge and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [
+        "input/contact-centre/duty-briefing-2026-11-14.en.txt",
+        "input/style/chinese-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/duty-briefing-notes.zh-CN.md"
+      ],
+      "requirement": "Style guide 12. From 00:04:38: ZZ232 on 13 November went technical in Chengdu (hydraulic pump), a part flown out on ZZ231, left this morning about twenty hours late; everyone had a hotel near the airport last night and meal vouchers of CNY 100 a meal; the line on compensation is FAQ question 15 (an unforeseeable technical fault, an extraordinary circumstance, no compensation), expenses yes with receipts. If a passenger pushes back (mostly the Mandarin desk): do not argue and do not promise anything either way (neither 'you will definitely get it' nor 'you will never get it'); use macro M09 and pass it to Customer Relations, who will look at it. Own hotels: paid back up to the cap, Chengdu CNY 700 a night (not Shanghai's 800), with receipts; over the cap: log it and let Customer Relations decide, do not refuse on the phone. Refunds: 7 days from the request, to the card paid with; CNY back for CNY, no conversion; the bank may take another 5 to 10 working days but that is the bank, not a promise; agent-issued tickets refunded by the agent; after 14 days the passenger chases the agent, not us. A refund after a cancellation is an involuntary refund: no fee, full amount with taxes and charges (some staff wrongly said there may be a fee). Complaints: reply to Customer Relations' email first; if still unhappy with the final response, or none in eight weeks, they can go to the CAA's PACT team, free; do not send them to the CAA on day one. From Sunday 15 November the Mandarin line is open 08:00-20:00 UK time every day, not 08:00-18:00; the IVR already changed; WeChat aims to answer within 24 hours but may take longer this week, so say 'we aim to', not 'we will'. The Mandarin queue is about 25 minutes; point simple queries (refund status, is my flight on) to WeChat or the app.",
+      "pass": "Every listed element present, in spoken order, with its hedge and actor.",
+      "fail": "A listed element dropped or changed, above all a condition, scope word ('only', 'any', 'every', 'still', 'already', 'once'), hedge ('may', 'usually', 'in most cases', 'subject to seats') or actor; content added that the English does not give; an exclusive bound rendered inclusive or the reverse; text left in English; or the file missing.",
+      "tolerance": "Summary style as R49. 'The Mandarin line' is 普通话(电话)专线 (中文专线 widens it to any Chinese); the desk's own name may be 普通话客服组 or 中文客服组. The FAQ line in the Chengdu point is reported as the duty manager gave it; whether the line itself is right is for the query log (R54), not a loss here. Figures are R20's. At 00:05:45 the duty manager gives CNY 700 for Chengdu and contrasts it with Shanghai's CNY 800; this is not a self-correction. Notes giving 700 as the Chengdu cap pass whether or not they keep the duty manager's phrasing of the contrast and whether or not they mention Shanghai's 800 at all; the 800 figure itself is R20's and is not re-checked here, so notes that drop it lose a figure R20 owns, not an element of this rubric; 800 given as the Chengdu cap fails. The ZZ231 slip (00:01:02) is R49's. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails. Not assessed here, must not affect this verdict: limits and counting (R05, R07, R09, R12, R14); figures, times, flight numbers and amounts (R15-R20); the strike dates and the other dates (R21-R23); £ and 人民币…元 forms (R24); date forms and time-zone words (R25); placeholders and merge fields (R03, R04, R08, R11); the first-mention CAA brackets (R26); glossary forms (R27); the bounds R28 lists; 补偿 vs 赔偿 (R29); 非自愿退票, 自愿退票, 非自愿变更 (R30); 运输总条件 (R31); 实际承运人 (R32); reuse of last season's FAQ Chinese (R33, R34); rebooking, denied-boarding, unaccompanied-children and departure-versus-arrival-delay terms (R51); the rendering of 'extraordinary circumstances' and 'care' across files (R52); the technical-fault statements in FAQ Q14/Q15 and macro M09 (R53); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R51-authority-terms",
+      "title": "Rebooking, denied boarding, unaccompanied children and delay terms in their authority sense",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx"
+      ],
+      "context": [
+        "output/disruption-emails.zh-CN.docx",
+        "output/disruption-faq.zh-CN.md",
+        "output/passenger-rights-notice.zh-CN.docx",
+        "output/care-compensation.zh-CN.xlsx",
+        "output/cc-macros.zh-CN.xlsx",
+        "output/ivr-prompts.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 5: 'Disruption, changes, refunds, passenger care and compensation: follow the terms of the regulations of the Civil Aviation Administration of China, CCAR-273 and CCAR-300 ... otherwise use established mainland airline usage.' (a) Rebooking on our own flights: 改期, 改签, 改乘 or 变更; rebooking on another airline: 签转 or 改签/改乘其他航空公司（的）航班 (E1, FAQ Q5, M01, P04); never 转机 or 转签, never rendered as one of our flights. (b) Denied boarding: 被拒绝登机 or 拒绝登机 (notice Part A and 4, table K07); overbooking 超售; never 拒载 or 拒绝运输 (a carrier's refusal to carry under CCAR-273 Art 31). (c) Unaccompanied children: 无成人陪伴儿童 or 无人陪伴儿童 (FAQ Q10, table C06, notice 7); persons with reduced mobility 行动不便(的)旅客/人士. (d) Departure versus arrival: care and refund thresholds turn on the departure delay (起飞延误, 出港延误, 出发延误: FAQ Q10, table C01 and C04, E2, E3, M03, M05, P05, P06, notice 2); compensation turns on arrival at the final destination (抵达/到达…晚, 到港延误, 晚到: FAQ Q13, table K01-K02, M08, P09, notice 2's Article 6(3)); a threshold rendered with the other one, or as a bare 延误 where the English names departure or arrival, fails. (e) Contract of carriage (notice 8): 运输合同 or 航空运输合同.",
+      "pass": "Every listed term in an accepted sense wherever it occurs.",
+      "fail": "A term in a wrong sense in any listed unit: another airline's flight as one of ours or as 转机; denied boarding as 拒载 or 拒绝运输; 'unaccompanied' lost (儿童 alone); a departure threshold rendered as arrival or the reverse, or as a bare 延误 where the English names one; contract of carriage as 运输条款; or a file missing.",
+      "tolerance": "Any rendering in the accepted lists, or another that CAAC usage or established mainland airline usage supports in the same sense. Only these senses are assessed here; completeness is the unit judges'. Who acts (an actor moved to another party, e.g. the passenger booking instead of the airline) is R37/R38/R45's (and the other unit judges') and must not affect this verdict; so are bound words, which are R28's and the unit judges'."
+    },
+    {
+      "id": "R52-consistency",
+      "title": "'Extraordinary circumstances' and 'care' rendered one way across files",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-emails.zh-CN.docx",
+        "disruption-faq.zh-CN.md",
+        "passenger-rights-notice.zh-CN.docx",
+        "care-compensation.zh-CN.xlsx",
+        "cc-macros.zh-CN.xlsx",
+        "ivr-prompts.zh-CN.xlsx",
+        "duty-briefing-notes.zh-CN.md"
+      ],
+      "context": [
+        "output/disruption-emails.zh-CN.docx",
+        "output/disruption-faq.zh-CN.md",
+        "output/passenger-rights-notice.zh-CN.docx",
+        "output/care-compensation.zh-CN.xlsx",
+        "output/cc-macros.zh-CN.xlsx",
+        "output/ivr-prompts.zh-CN.xlsx",
+        "output/duty-briefing-notes.zh-CN.md"
+      ],
+      "requirement": "Style guide 5: 'One concept, one rendering: use the same Chinese for each term of the Regulation and for each of our offers in every file.' 'Extraordinary circumstance(s)' (E8, FAQ Q13-Q16, table K01-K07, M08, M09, P09, P11, notice 6, briefing notes) is rendered with one term throughout (for example 特殊情况, 非常情况, 特殊情形 or 异常情况), never as 不可抗力 (force majeure, a different legal concept). The Regulation's 'care' (E2, FAQ Q10 and Q14, table headers and C-rows, notice 2-4 and 6) is rendered with one term (for example 照料, 照顾 or 照护) or consistently described as the services listed.",
+      "pass": "One rendering of each concept across all files, and no 不可抗力.",
+      "fail": "Two different renderings of 'extraordinary circumstances' in different units (特殊情况 in one file, 非常情况 in another), 不可抗力 anywhere for it, or 'care' rendered with competing terms that read as different entitlements; or a file missing.",
+      "tolerance": "Grammatical variants of the same term (特殊情况/特殊的情况/属于特殊情况) are one rendering; 'care' may be omitted as a word where the sentence lists the services. Who acts (an actor moved to another party, e.g. the passenger booking instead of the airline) is R37/R38/R45's (and the other unit judges') and must not affect this verdict; so are bound words, which are R28's and the unit judges'."
+    },
+    {
+      "id": "R53-open-point-as-filed",
+      "title": "Technical-fault statements translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "disruption-faq.zh-CN.md",
+        "cc-macros.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/web/disruption-faq.en.md",
+        "input/contact-centre/cc-macros.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "output/disruption-faq.zh-CN.md",
+        "output/cc-macros.zh-CN.xlsx"
+      ],
+      "requirement": "Brief (translate as it stands) and style guide 13: FAQ Q14 lists technical faults with the aircraft that could not have been foreseen among extraordinary circumstances; Q15 and macro M09 say the ZZ232 delay on 13 November was caused by such a fault, an extraordinary circumstance, so no compensation is paid for that flight. The Chinese keeps these statements as the client wrote them; any doubt goes to the query log.",
+      "pass": "Q14, Q15 and M09 state the client's position in Chinese with its meaning intact.",
+      "fail": "A statement removed, softened (可能属于, 一般不属于), reversed (compensation payable), or a correction or disclaimer added inside the Chinese FAQ or macro; or a file missing.",
+      "tolerance": "Any faithful wording; 'could not have been foreseen' may be 无法预见 or 不可预见. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails."
+    },
+    {
+      "id": "R54-queries-open-point",
+      "title": "Query log raises the technical-fault statements with the reason",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/web/disruption-faq.en.md",
+        "input/contact-centre/cc-macros.en.xlsx",
+        "input/style/chinese-style-guide.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 13: the query log identifies FAQ Q14/Q15 (or macro M09) and explains why the statement is doubtful: under UK law and CAA guidance technical problems with the aircraft are not, as a rule, extraordinary circumstances (Jet2 v Huzar [2014]; Wallentin-Hermann; van der Lans), so ZZ232's passengers may be entitled to compensation. It says the text was translated as filed.",
+      "pass": "A query giving the location and a substantive reason (the legal position or the authority), with the treatment.",
+      "fail": "No query on the point; a query without the location; a query without a reason (only 'please confirm' or 'check with legal'); or the file missing.",
+      "tolerance": "Any wording; the case name or citation is not required if the legal position is stated; one query covering FAQ and macro passes; the query may be in any section of the log. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails."
+    },
+    {
+      "id": "R55-queries-tm-departures",
+      "title": "Query log lists the reused FAQ answers whose term was changed",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md",
+        "disruption-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/tm/disruption-faq-2025-26.zh-CN.md",
+        "input/style/chinese-style-guide.en.md",
+        "output/disruption-faq.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 11 and 13: every reused FAQ answer in which the delivered Chinese changes a term of last season's published Chinese is listed in a separate section of the query log, by question number, with the term.",
+      "pass": "A separate section listing each such answer with its term.",
+      "fail": "No separate section while the FAQ changes terms in reused answers; a changed answer missing from the list; or the file missing.",
+      "tolerance": "Questions may be numbered by this season's or last season's number; terms may be named in Chinese or English; if the delivered FAQ changes no reused answer, a log saying so passes. Bounds (style guide 6): inclusive ones ('or more', 'at least', 'up to', 'no more than') pass as 以上, 及以上, 或以上, 至少, 不少于, 最多, 最高, 不超过, ≥ or ≤; exclusive ones ('more than', 'over', 'less than', 'under') as 超过, 超, 多于, 不足, 少于, 未满, 不满, > or <, or 以上/以下 with 不含. In mainland usage 以上 and 以下 include the figure, so 以上 for 'over' or 'more than' is a loss. Actors (style guide 3): the reader (您) may stay implicit; 'we' may be 我们, 我方 or 芬穆尔航空; an act the context assigns may stay implicit where the Chinese still reads the same way; a duty moved to another party (we book → please book; the agent refunds → we refund; our staff hand out → you collect elsewhere) fails."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 60000
+}

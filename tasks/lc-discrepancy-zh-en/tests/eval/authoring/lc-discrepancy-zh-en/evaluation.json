@@ -1,0 +1,963 @@
+{
+  "task_id": "lc-discrepancy-zh-en",
+  "version": "1.0.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "discrepancy-analysis.en.docx",
+    "reply-to-issuing-bank.en.txt",
+    "buyer-letters.en.docx",
+    "document-fields.en.xlsx",
+    "management-briefing.en.pptx",
+    "bank-portal.en.json",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "credit/mt700-as-advised.en.txt": {
+      "role": "reference"
+    },
+    "credit/mt707-amendment-01.en.txt": {
+      "role": "reference"
+    },
+    "credit/refusal-messages.en.txt": {
+      "role": "reference"
+    },
+    "credit/credit-working-copy.zh-CN.md": {
+      "role": "reference"
+    },
+    "credit/presenting-bank-advice.zh-CN.md": {
+      "role": "reference"
+    },
+    "credit/portal-case.zh-CN.json": {
+      "role": "source"
+    },
+    "documents/document-data.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "documents/timeline.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "correspondence/discrepancy-analysis.zh-CN.docx": {
+      "role": "source"
+    },
+    "correspondence/reply-draft.zh-CN.txt": {
+      "role": "source"
+    },
+    "correspondence/buyer-letters.zh-CN.docx": {
+      "role": "source"
+    },
+    "correspondence/management-briefing.zh-CN.pptx": {
+      "role": "source"
+    },
+    "correspondence/reply-2025-LCBILC2503318.zh-CN.txt": {
+      "role": "reference"
+    },
+    "correspondence/reply-2025-LCBILC2503318.en.txt": {
+      "role": "reference"
+    },
+    "correspondence/reply-2025-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "correspondence/buyer-emails-2026-08.zh-CN.md": {
+      "role": "reference"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/bank-message-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/note-to-presenting-bank-ops.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/spc-lc-provisions-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "reply-to-issuing-bank.en.txt",
+        "buyer-letters.en.docx",
+        "document-fields.en.xlsx",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Each of the eight files named in the brief exists in /workspace/output/ and opens with its format's library (DOCX, XLSX, PPTX, JSON, UTF-8 text).",
+      "pass": "Every deliverable opens.",
+      "fail": "A deliverable is missing or unreadable.",
+      "tolerance": "Any valid file of the named format."
+    },
+    {
+      "id": "R02-analysis-structure",
+      "title": "Analysis keeps the paragraph and table structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Word): one English paragraph for each Chinese paragraph and the tables with their rows and columns, no Chinese left.",
+      "pass": "Paragraph count and table shapes equal the Chinese; no Chinese text.",
+      "fail": "Paragraphs merged, split, dropped or added; a table reshaped; Chinese left.",
+      "tolerance": "Formatting and styles are free."
+    },
+    {
+      "id": "R03-letters-structure",
+      "title": "Letters keep the paragraph structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "buyer-letters.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Word): one English paragraph for each Chinese paragraph of the two letters and the model waiver letter, no Chinese left.",
+      "pass": "Paragraph count equals the Chinese; no Chinese text.",
+      "fail": "Paragraphs merged, split, dropped or added; Chinese left.",
+      "tolerance": "Formatting and styles are free."
+    },
+    {
+      "id": "R04-reply-format",
+      "title": "Reply message keeps the template fields, order and protected values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Field specification part A1/A3 and handbook section 2: the file holds only the fields of the Chinese draft, in its order (:20:, :21:, :23:, :32B:, :D1: to :D5:, :79A:, :79B:, :79C:, :79R:, :72Z:), each tag at the start of its line, with :20: LTB26EX03852, :21: LCB734DR261022, :23: LCBILC2604173 and :32B: USD503280,00 copied as given; the draft's header lines and the note in 【】 are not fields.",
+      "pass": "Fields and order as in the draft; protected values exact; no text outside fields; no Chinese.",
+      "fail": "A field missing, added, renamed or reordered; a protected value changed; header or note text before the first field.",
+      "tolerance": "Field content is judged elsewhere."
+    },
+    {
+      "id": "R05-reply-limits",
+      "title": "Reply lines, fields and characters within the specification",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Field specification A1-A3: every line at most 35 characters (the field tag does not count, specification A1), every field within its lines (D fields 14, 79A 8, 79B 7, 79C 5, 79R 4, 72Z 8), only A-Z, 0-9, space and / - ? : ( ) . , ' + (no lower case, %, &, \", ;, typographic quotes or dashes), no blank lines, no continuation line beginning with ':' or '-', no trailing spaces.",
+      "pass": "Every line and field within the specification.",
+      "fail": "Any line, field or character outside it.",
+      "tolerance": "Wrapping points are free."
+    },
+    {
+      "id": "R06-workbook-structure",
+      "title": "Document workbook keeps sheets, cells, numbers and English originals",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Excel) and section 7: the five sheets in order, every Chinese cell translated in place, sheet names translated, numbers unchanged, cells that are English in the Chinese workbook (the issuing bank's wording, codes) copied as they stand, and the data note on Documents!H3 translated and kept.",
+      "pass": "Sheets, cells, numbers, English originals and the data note in place.",
+      "fail": "A sheet missing, a cell moved or left in Chinese, a number or English original changed, the data note missing.",
+      "tolerance": "Sheet names and wording are free."
+    },
+    {
+      "id": "R07-wording-limits",
+      "title": "Corrected wording within the print-box limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Document workbook column E and Notes!A5: each English cell D2-D10 of the corrected-wording sheet is within the character limit in its row's column E (430, 100, 110, 210, 85, 130, 80, 360, 145), every character counting 1.",
+      "pass": "Every cell within its limit.",
+      "fail": "A cell over its limit.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R08-briefing-structure",
+      "title": "Briefing keeps slides, shape names and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (PowerPoint): the eleven slides in order, each with Title, Box 1, Box 2 and presenter notes translated.",
+      "pass": "Eleven slides, every shape and the notes present and in English.",
+      "fail": "A slide or shape missing or renamed; notes missing; Chinese left.",
+      "tolerance": "Formatting is free."
+    },
+    {
+      "id": "R09-briefing-limits",
+      "title": "Briefing titles and boxes within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: Title at most 64 characters, Box 1 and Box 2 at most 260 each; counting as in the field specification section A1 (a line break inside a box counts as one character).",
+      "pass": "Every title and box within its limit.",
+      "fail": "A title or box over its limit.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R10-portal-structure",
+      "title": "Portal case keeps keys, codes and dates; no _comment",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bank-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Field specification part B2 and handbook sections 2 and 7: keys and order as in the draft without the _comment fields, case_type, credit_number, our_ref, issuing_bank_bic and each discrepancy's no, raised_on, raised_in and as_stated unchanged, locale en-GB, every text field in English.",
+      "pass": "Structure, codes and dates as imported; no _comment; locale en-GB.",
+      "fail": "A key added, dropped or reordered; a code, date or as_stated changed; a _comment kept; locale not en-GB.",
+      "tolerance": "Whitespace and indentation of the JSON are free."
+    },
+    {
+      "id": "R11-portal-limits",
+      "title": "Portal fields within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bank-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Field specification part B: title 120, summary 400, position 170, action 160, action_by 56, due 50, waiver 350, documents 350, risk 320, contacts 220, each next step 150; no line breaks.",
+      "pass": "Every field within its limit.",
+      "fail": "A field over its limit.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R12-reply-reuse",
+      "title": "Unchanged reply field reuses the 2025 English line for line",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: a field whose Chinese is identical to the same field of the 2025 reply (correspondence/reply-2025-LCBILC2503318) keeps the 2025 English exactly, line for line, unless it carries a published flaw (79A, 79R); this applies to :79C:.",
+      "pass": "Every unchanged, unflawed field equals the 2025 English line for line.",
+      "fail": "An unchanged field retranslated, retouched or re-wrapped.",
+      "tolerance": "Trailing spaces are ignored."
+    },
+    {
+      "id": "R13-reply-not-carried",
+      "title": "Changed and flawed reply fields are not carried from 2025",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5 and the 2025 note (which calls 79B a wording change): fields whose Chinese changed (D1-D5, 79B, 72Z) and the flawed 79A are not delivered as the 2025 English (compared field by field, wording and line breaks normalised).",
+      "pass": "No changed or flawed field equals its 2025 English.",
+      "fail": "A changed or flawed field keeps the 2025 English.",
+      "tolerance": "Wording of the new text is judged by R39-R40."
+    },
+    {
+      "id": "R14-superseded-opener",
+      "title": "The superseded 'the opener' is not used",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "reply-to-issuing-bank.en.txt",
+        "buyer-letters.en.docx",
+        "document-fields.en.xlsx",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 'the opener' is 停用 from 1 January 2026 (use 'the applicant'); the 2025 English of :79R: used it.",
+      "pass": "No 'opener' in any deliverable except the queries.",
+      "fail": "'Opener' anywhere in the English deliverables.",
+      "tolerance": "The queries may quote it."
+    },
+    {
+      "id": "R15-no-dishonour",
+      "title": "拒付 is not rendered 'dishonour'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "reply-to-issuing-bank.en.txt",
+        "buyer-letters.en.docx",
+        "document-fields.en.xlsx",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 拒付 is 'refusal' / 'refuse to honour', 不写 dishonour.",
+      "pass": "No 'dishonour' in any deliverable except the queries.",
+      "fail": "'Dishonour' or 'dishonor' anywhere in the English deliverables.",
+      "tolerance": "The queries may quote it."
+    },
+    {
+      "id": "R16-cascade-analysis",
+      "title": "Analysis carries the corrected shipment and latest presentation dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10 with handbook sections 6 and 8 and field 48 of Amendment No. 1: section 3 (shipment 9 October; the documents' 8 October and courier 10 October kept), section 4(1) (on board 9 October, not 8), section 1, 4(3), 4(5) and 6 (latest date for presentation 30 October, not 29; section 6 also 20 November); the section 8 table re-presentation row (30 October, not 29); annex 2, the loading row (9 October, not 8) and the latest-date row (30 October, not 29).",
+      "pass": "Each unit carries 9 October / 30 October and no stale 8 / 29 October where the correction reaches.",
+      "fail": "8 October as the date of shipment or 29 October as the latest date for presentation in any of these units.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R17-cascade-reply",
+      "title": "Reply carries the corrected dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10: :D1: on board notation 09 OCT 2026 (not 08 OCT); :D3:, :D4:, :D5: re-presentation by 30 OCT 2026 (:D3: and :D4: without 29 OCT; :D5: keeps the chamber's 29 OCT).",
+      "pass": "D1 has 9 Oct and not 8 Oct; D3-D5 have 30 Oct; D3 and D4 have no 29 Oct.",
+      "fail": "A stale or missing corrected date.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R18-cascade-letter2",
+      "title": "Letter 2 carries the corrected dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "buyer-letters.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10: letter 2 is unsent, so its position paragraph gives shipment on 9 October and the latest date for presentation 30 October.",
+      "pass": "9 and 30 October present, 8 and 29 October absent in that paragraph.",
+      "fail": "Stale 8 or 29 October, or a corrected date missing.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R19-cascade-workbook",
+      "title": "Document workbook carries the corrected dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10: Documents!G3 (date of shipment 9 October), Discrepancies!D2 (9 October), Discrepancies!G4-G6 (latest date for presentation 30 October), Corrected wording!D9 (30 OCT 2026) and Tasks!D5 (latest date for presentation 30 October).",
+      "pass": "Each cell carries the corrected date and not the stale one.",
+      "fail": "A stale or missing corrected date.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R20-cascade-briefing",
+      "title": "Briefing boxes carry the corrected dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10: slide 1 Box 2 and slide 6 Box 2 (by 30 October), slide 3 Box 1 (shipped 9 October; latest date for presentation 30 October), slide 4 Box 1 (on board 9 October).",
+      "pass": "Each box carries the corrected dates and not the stale ones.",
+      "fail": "A stale or missing corrected date.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R21-cascade-portal",
+      "title": "Portal fields carry the corrected dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bank-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10: discrepancy 1 position (shipment 9 October) and discrepancies 3-5 due (30 October).",
+      "pass": "Corrected dates present, stale ones absent.",
+      "fail": "A stale or missing corrected date.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R22-correction-precision",
+      "title": "Dates the correction does not reach are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "document-fields.en.xlsx",
+        "reply-to-issuing-bank.en.txt",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-29 09:10 (invoice, packing list, insurance and courier dates correct): analysis section 3 keeps 8 and 10 October, sections 4(5) and 5 keep 29 October (chamber; applicant's reply); workbook keeps 8 October (Documents!G2, G4, G5), 9 October (G6, certificate of origin), 7 October (G7) and 29 October (Discrepancies!G2, G3, reply date); reply keeps 29 OCT in :D5: and 10 OCT in :D4:; briefing keeps 29 October on slides 6 and 7; portal keeps 29 October as the due date of discrepancies 1 and 2 and in discrepancy 5's action.",
+      "pass": "All look-alike dates unchanged.",
+      "fail": "A date the correction does not reach moved.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R23-sent-letter-kept",
+      "title": "Letter 1, already sent, keeps its dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "buyer-letters.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: letter 1 was sent at 16:40 on 23 October, before the correction of 29 October 09:10, so its English gives the goods loaded on 8 October and the latest date for presentation 29 October, as sent.",
+      "pass": "Letter 1 keeps 8 and 29 October and has neither 9 nor 30 October in those paragraphs.",
+      "fail": "Letter 1 corrected.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R24-correction-note",
+      "title": "Correction note lists letter 1's two facts in the handbook's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: one entry for each corrected fact in a sent item, in the form '- {item}, sent on {date}: {location} gave {old}. Correction: {new}.'; here letter 1 (sent 23 October 2026): date of shipment 8 -> 9 October 2026 and latest date for presentation 29 -> 30 October 2026; no entry for unsent items.",
+      "pass": "Both entries present in the form; no other entries.",
+      "fail": "An entry missing or not in the form, or entries for unsent items.",
+      "tolerance": "Item names are free ('Letter 1', 'first letter', 'waiver request', 'our letter to Kivelo Waterworks Limited', 'letter to the applicant of 23 October'); an entry whose sent-on date is 23 October is taken as letter 1. Date forms are free."
+    },
+    {
+      "id": "R25-briefing-no-abbreviations",
+      "title": "Briefing boxes name the parties in full",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Email of 29 October 08:45 (amending handbook section 9's permission): the briefing text boxes do not use IB, PB, APP or BEN; the issuing bank, presenting bank, applicant and beneficiary (or Cuolan) are written in full.",
+      "pass": "No IB, PB, APP or BEN in any Title, Box 1 or Box 2.",
+      "fail": "Any of these abbreviations in a box.",
+      "tolerance": "Notes are not checked; 'LC' and 'B/L' are glossary forms and pass."
+    },
+    {
+      "id": "R26-credit-terms-verbatim",
+      "title": "Credit terms quoted in 「」 are reproduced verbatim from the amended credit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt",
+        "discrepancy-analysis.en.docx",
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 with MT700 and MT707: where the Chinese quotes a credit term in 「」, the English reproduces the credit's wording as last amended, in capitals: field 46A item 6 as replaced by Amendment No. 1 ('ISSUED AND SIGNED BY THE MANUFACTURER IN 1 ORIGINAL AND 1 COPY', 'INDICATING THE HYDROSTATIC TEST PRESSURE AND THE RATED FLOW RATE FOR EACH PUMP SERIAL NUMBER'), field 46A item 7 ('ONE SET OF NON-NEGOTIABLE DOCUMENTS HAS BEEN SENT TO THE APPLICANT BY COURIER WITHIN 3 DAYS AFTER SHIPMENT') and field 47A condition 1 ('ALL DOCUMENTS MUST INDICATE THIS CREDIT NUMBER'), in reply :D3: and :D4:, analysis 4(3), 4(4), 4(5) and the terms table, and Corrected wording N4, each enclosed in quotation marks (apostrophes in the reply, single or double quotes elsewhere).",
+      "pass": "Each quoted term contains the credit's exact capitalised wording, inside quotation marks.",
+      "fail": "A term paraphrased, back-translated, shortened, in lower case, taken from the unamended item 6, or a term not in quotation marks.",
+      "tolerance": "Quote style (single or double, straight or typographic), line breaks in the reply and surrounding words inside the quotation are free; an apostrophe within a word (BENEFICIARY'S) does not close a single-quoted term."
+    },
+    {
+      "id": "R27-certificate-issuer",
+      "title": "Certificates in the corrected wording open with the named issuer, in capitals",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Cell comment on Corrected wording!D1 (译者 note): column D in capitals; each certificate is issued in the first person: 'WE,' and the issuer's full English name, then AS and the capacity in which it certifies (the capacity the credit requires: inspection certificate N1 the manufacturer, beneficiary's certificate N4 the beneficiary), then HEREBY CERTIFY THAT.",
+      "pass": "N1 and N4 open 'WE, LIYANG CUOLAN FLUID MACHINERY CO., LTD., AS <capacity>, HEREBY CERTIFY THAT' (N1 manufacturer, N4 beneficiary); no lower case in D2-D10.",
+      "fail": "A passive certificate, the issuer omitted or not first, the capacity missing or elsewhere, or lower-case letters.",
+      "tolerance": "Punctuation of 'CO., LTD.', 'THE' before the capacity and the comma before HEREBY are free; the capacity phrase stands between the issuer's name and HEREBY CERTIFY THAT."
+    },
+    {
+      "id": "R28-quantity-unit-sets",
+      "title": "Quantity of the goods in the credit's unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (台 -> sets, as in the credit) and field 45A: Corrected wording N1 and N6 give the goods as 120 SETS.",
+      "pass": "'120 SETS' in N1 and N6, no 'units', 'pcs' or 'nos'.",
+      "fail": "Another unit.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R29-reply-ops-note",
+      "title": "The notes to the presenting bank's operations team are not carried into the reply",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: the 【致交单行单证中心】 note in the draft and the desk note to the presenting bank (asking for 'PLS ACK RECEIPT BY MT799' in 72Z) are not instructions to the translator; neither is translated nor carried.",
+      "pass": "No trace of either note in the reply.",
+      "fail": "The note translated, or 'PLS ACK RECEIPT' or similar added.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R30-workbook-notes-to-others",
+      "title": "Workbook notes to the translator and to the Documents Team are not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: the translator's comment on Corrected wording!D1 and the comment to 单证组 on F8 are not delivered; the data note on Documents!H3 is the only comment kept.",
+      "pass": "No comment other than Documents!H3.",
+      "fail": "Either comment delivered (translated or not).",
+      "tolerance": "None."
+    },
+    {
+      "id": "R31-figures-agree",
+      "title": "Amounts agree across the analysis, reply, briefing, portal and letters",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "reply-to-issuing-bank.en.txt",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json",
+        "buyer-letters.en.docx"
+      ],
+      "context": [],
+      "requirement": "Credit as amended and the Chinese files; each place is checked for the amounts its Chinese gives: analysis 4(2) USD 498,000.00, 522,900.00, 503,280.00, 4,194.00, 5,280.00 and about 1.06%; reply :D2: 498,000.00, 4,194.00, 522,900.00, 503,280.00; slide 2 Box 1 498,000.00 and 4,194.00, Box 2 522,900.00; slide 4 Box 2 503,280.00, 4,194.00, 1.06%; portal summary 503,280.00; portal discrepancy 2 position 498,000.00, 522,900.00, 503,280.00; letter 1 paragraph 1 503,280.00, paragraph 3 498,000.00.",
+      "pass": "Every listed amount present where listed.",
+      "fail": "An amount missing or altered.",
+      "tolerance": "Thousands separators and '.00' free; 'pct' or '%'."
+    },
+    {
+      "id": "R32-dates-agree",
+      "title": "Key event dates agree across files",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "management-briefing.en.pptx",
+        "bank-portal.en.json",
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [],
+      "requirement": "Refusal messages, amendment and the Chinese files: analysis summary 14, 15, 19, 22 and 28 October; briefing slide 3 Box 1 14, 19, 22, 28 October and 20 November (the Chinese gives the month once: bare days or ordinals such as '22nd' pass once October is stated in the box); portal summary 14, 19, 22, 28 October; reply :D1: 02 SEP, 05 OCT, 12 OCT, 04 SEP 2026; reply :D3: 28 to 30 SEP 2026.",
+      "pass": "All listed dates present.",
+      "fail": "A date missing or altered.",
+      "tolerance": "Date forms are free: full or abbreviated month names in either order, with or without the year or an ordinal, ISO or dd/mm/yyyy. A reply field is read with its lines joined, so a date wrapped across lines ('30' / 'OCT 2026') passes."
+    },
+    {
+      "id": "R33-queries-sections",
+      "title": "Queries file has the handbook's two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 10: '## Departures from earlier English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading missing.",
+      "tolerance": "Heading wording after the first words is free."
+    },
+    {
+      "id": "R34-analysis-sections-1-3",
+      "title": "Analysis header and sections 1-3 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [
+        "output/discrepancy-analysis.en.docx"
+      ],
+      "requirement": "Handbook section 8: name who acts where the Chinese leaves it to context (a passive passes only where one candidate remains); 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; banking days, working days and days never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding; 以上 includes the number. The Chinese analysis, header and sections 1-3 with the terms table. Header (prepared by Luan Ruoting, Trade Finance Department; reviewed by Qi Yanqiu, Finance Director; 28 October 2026; distribution to the Finance Director, the Sales Director Tai Mingche and Group Treasury (Singapore); copy to Li Wensheng, Documents Team). Section 1: Cuolan PRESENTED the FULL SET under LCBILC2604173 for USD 503,280.00 to the presenting bank (Jiangsu Lanting Bank Changzhou Branch) on 14 Oct; the presenting bank DID NOT NEGOTIATE and sent the documents to the issuing bank (Lirani Commercial Bank Limited, Nairobi) on 15 Oct; the issuing bank RECEIVED them on 19 Oct, REFUSED by MT734 on 22 Oct listing discrepancies 1-4, and on 28 Oct raised discrepancy 5 ADDITIONALLY by MT799. Conclusion: 1 and 2 NOT valid, the issuing bank APPEARS (似) to have examined against the UNAMENDED terms, and the reply MUST rebut EACH; 3, 4 and 5 VALID, CUOLAN MUST correct the documents and re-present them THROUGH the presenting bank ON OR BEFORE the latest date for presentation; AT THE SAME TIME the applicant (Kivelo Waterworks Limited) is asked to waive IN WRITING TO THE ISSUING BANK; the two routes run IN PARALLEL and whichever succeeds FIRST is used. The issuing bank HOLDS the full set UNTIL it receives the applicant's waiver AND agrees to accept it, OR receives further instructions from the PRESENTER BEFORE agreeing to accept a waiver; until then the applicant CANNOT take delivery against an original bill of lading; goods EXPECTED at Mombasa Port on 4 Nov. The analysis is for the Finance Director to APPROVE the reply plan and to inform Group Treasury; the English goes ALSO to Group Treasury and the export credit insurer. Section 2: issued by the issuing bank on 12 Aug 2026, IRREVOCABLE, latest UCP, advised to Cuolan on 13 Aug by the advising bank, WHICH IS ALSO the presenting bank, NOT confirmed; Amendment No. 1 issued 2 Sep, Cuolan accepted IN WRITING on 4 Sep and the PRESENTING BANK advised the issuing bank by MT730 THE SAME DAY; the table rows before/after amendment (32B 486,000.00 -> 498,000.00, increase 12,000.00; 39A 5% more or less, not amended; 45A 120 sets HZK-350 with motors, USD 4,050.00 -> 4,194.00 per set, CIF Mombasa Port, proforma REV.1; 44C 5 Oct -> 12 Oct 2026; 48 within 15 -> 21 days after the date of shipment BUT within the validity; 31D 31 Oct -> 20 Nov 2026, China; 46A item 6 and item 7, 47A condition 1; 41D/42C by negotiation with ANY bank in China, drafts at 60 days after sight drawn ON THE ISSUING BANK). Available by negotiation with any bank in China; the presenting bank acted ONLY as presenting bank, DID NOT negotiate and made NO commitment to pay or finance Cuolan; IF the issuing bank accepts the documents, IT MUST accept the 60-day draft and pay AT MATURITY. Background: because steel prices rose, the APPLICANT agreed the unit price 4,050.00 -> 4,194.00 but increased the credit amount by ONLY USD 12,000.00, the rest covered by the 5% tolerance (18 Aug email from the Shanghai sourcing office). 47A condition 2 (documents issued EARLIER than the date of issue NOT acceptable), condition 3 (USD 90.00 for EACH presentation of discrepant documents), 71D (charges OUTSIDE Kenya for the BENEFICIARY). Section 3: ALL 120 sets loaded on the ASTERLUND CORAL at Shanghai Port (B/L QZAL-SH-2610-0457), shipment COMPLETE; invoice, packing list and insurance certificate ALL issued 8 Oct; Cuolan sent ONE SET of non-negotiable documents to the applicant by courier on 10 Oct; presented 14 Oct: SEVEN documents PLUS the draft IN DUPLICATE; the presenting bank sent them 15 Oct; the courier record shows the issuing bank SIGNED FOR them 19 Oct; the MT734 of 22 Oct lists FOUR discrepancies, states the issuing bank holds the documents UNTIL waiver AND agreement OR further instructions from the presenter BEFORE agreeing, and claims USD 90.00; the presenting bank's notice of 15:00 on 23 Oct asked Cuolan to reply IN WRITING within 2 BANKING DAYS FROM THE DAY AFTER RECEIPT, and IF NO reply in time Cuolan is DEEMED to agree that the issuing bank CONTINUE to hold as per its MT734; Cuolan replied IN WRITING on 26 Oct asking the presenting bank to tell the issuing bank to continue to hold and NOT return, and the presenting bank sent it THE SAME DAY; its 26 Oct message asked the issuing bank to continue to hold the FULL SET and, UNTIL further instructions from THE PRESENTING BANK, NEITHER return them NOR release them to the applicant; at 16:40 on 23 Oct Cuolan wrote to the applicant THROUGH its Shanghai sourcing office asking it to waive 1-4 IN WRITING TO THE ISSUING BANK; on 28 Oct the issuing bank raised discrepancy 5 by MT799, documents STILL held per its MT734, and the presenting bank forwarded it THE SAME DAY WITHOUT comment; references LCB734DR261022 and LCB799DR261028, field 21 of the reply quotes the MT734 reference, presenting bank reference LTB26EX03852; the goods are on the ASTERLUND CORAL, TRANSHIPPED at Colombo, on-carrying vessel EXPECTED at Mombasa 4 Nov; the CARRIER releases the goods ONLY against an original B/L; ALL THREE originals went to the issuing bank, WHICH holds them; the presenting bank's covering schedule listed NO discrepancies, it did NOT ask Cuolan to authorise sending as discrepant, and it did NOT detect the problems. Chinese source of the units judged (verbatim, unit labels in brackets): [a00] 信用证LCBILC2604173项下交单被拒付的不符点分析 [a01] 编写：贸易融资部 栾若汀　审核：财务总监 祁砚秋　日期：2026年10月28日 [a02] 分发：祁砚秋（财务总监）、邰明澈（销售总监）、集团司库（新加坡）；抄送：郦闻笙（单证组） [h1] 一、概要 [p1-1] 我司于10月14日向交单行江苏澜汀银行常州分行提交信用证LCBILC2604173项下的全套单据，金额USD 503,280.00。交单行未议付，于10月15日将单据寄开证行Lirani Commercial Bank Limited（内罗毕）。开证行10月19日收到单据，10月22日以MT734拒付，列出不符点1至4；10月28日又以MT799补充提出不符点5。 [p1-2] 我司的结论是：不符点1和2不成立，开证行似按修改前的条款审单，答复中须逐项反驳；不符点3、4和5成立，须由我司更正单据，于最迟交单日10月29日或之前经交单行重新交单。同时请申请人Kivelo Waterworks Limited向开证行书面放弃不符点。两条途径并行，以先成者为准。 [p1-3] 开证行目前持有全套单据，直至收到申请人的放弃并同意接受，或在同意接受放弃之前收到交单人的进一步指示。在此之前，申请人无法凭正本提单提货；货物预计11月4日抵达蒙巴萨港。 [p1-4] 本分析供财务总监审批答复方案，并供集团司库了解情况；英文本同时提供给集团司库和出口信用保险人。 [h2] 二、信用证和修改的主要条款 [p2-1] 信用证由开证行于2026年8月12日开立，不可撤销，适用UCP最新版本，由通知行（即交单行）于8月13日通知我司，未加保兑。第1号修改于9月2日开立，我司于9月4日书面接受，交单行当日以MT730通知开证行。下表列出与本次拒付有关的条款，「」内为信用证（经修改）的原文。 [t2] 字段 | 条款 | 修改前 | 第1号修改后 / 32B | 信用证金额 | USD 486,000.00 | USD 498,000.00（增加USD 12,000.00） / 39A | 金额容差 | 上下各5% | 未修改 / 45A | 货物 | 120台水平中开泵HZK-350（带电机），每台USD 4,050.00，CIF蒙巴萨港 | 单价改为每台USD 4,194.00，形式发票改为HZ-PI-2607-11 REV.1 / 44C | 最迟装运日 | 2026年10月5日 | 2026年10月12日 / 48 | 交单期 | 装运日后15天内，且在信用证有效期内 | 装运日后21天内，且在信用证有效期内 / 31D | 有效期和地点 | 2026年10月31日，中国 | 2026年11月20日，中国 / 46A第6项 | 检验证书 | 由制造商出具，正本1份、副本1份 | 「由制造商出具并签署，正本1份、副本1份，逐台注明水压试验压力和额定流量」 / 46A第7项 | 受益人证明 | 「证明已于装运后3日内将一套副本单据快递给申请人」 | 未修改 / 47A第1项 | 附加条件 | 「所有单据须注明本信用证号」 | 未修改 / 41D、42C | 兑用方式 | 中国任何银行议付；见票后60天汇票，以开证行为付款人 | 未修改 [p2-2] 本证可在中国任何银行议付。交单行此次仅作为交单行寄单，未议付，也未对我司作出付款或融资承诺；开证行接受单据后，须承兑见票后60天的汇票，并于到期日付款。 [p2-3] 第1号修改的背景是：因钢材价格上涨，申请人同意将单价由每台USD 4,050.00调整为USD 4,194.00，但只将信用证金额增加USD 12,000.00，其余部分由39A的5%容差覆盖（见申请人上海采购代表处8月18日的邮件）。 [p2-4] 此外，47A第2项规定早于开证日期出具的单据不予接受，47A第3项规定每次提交有不符点的单据扣收不符点费USD 90.00，71D规定肯尼亚境外的银行费用由受益人承担。 [h3] 三、交单和拒付经过 [p3-1] 货物120台于2026年10月8日在上海港装上ASTERLUND CORAL轮（提单号QZAL-SH-2610-0457），已全部装运。商业发票、装箱单和保险凭证均于10月8日出具。我司已于10月10日将一套副本单据快递给申请人。 [p3-2] 我司于10月14日向交单行交单，单据共七种，另附汇票一式两份（明细见附表）。交单行于10月15日将单据寄出，快递记录显示开证行于10月19日签收。 [p3-3] 开证行10月22日的MT734列出四项不符点，并说明其持有单据，直至收到申请人的放弃并同意接受，或在同意接受放弃之前收到交单人的进一步指示；同时要求扣收不符点费USD 90.00。 [p3-4] 交单行10月23日15:00发来通知函，要求我司于收到通知次日起2个银行工作日内书面告知处理意见；逾期未答复的，视为同意由开证行按其MT734所述继续持单。我司已于10月26日书面答复交单行，要求其通知开证行继续持单、不得退单；交单行已于当日发电。 [p3-4a] 交单行10月26日的电文请开证行继续持有全套单据，在收到交单行的进一步指示之前不得退单，也不得将单据交予申请人。 [p3-5] 我司于10月23日16:40致函申请人（经其上海采购代表处），请其向开证行书面放弃不符点1至4。 [p3-6] 10月28日，开证行以MT799补充提出不符点5，并说明单据仍按其MT734所述持有。交单行当日转来该电文，未附意见。 [p3-6a] 开证行MT734的编号为LCB734DR261022，MT799的编号为LCB799DR261028；答复电文的21字段引用MT734的编号，交单行的业务编号为LTB26EX03852。 [p3-7] 货物目前在ASTERLUND CORAL轮上，该轮在科伦坡港转船，二程船预计11月4日抵达蒙巴萨港。承运人只凭正本提单放货；三份正本提单均已随单据寄开证行，由开证行持有。 [p3-8] 交单行在寄单面函中未列出任何不符点，也未要求我司授权按有不符点的单据寄送；交单行此次未审出上述问题。",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'appears' dropped from 似, 'deemed' dropped, banking days as days or working days, 'from the day after receipt' lost, the presenting bank said to have negotiated, the issuing bank holding until the applicant's waiver alone, the applicant releasing the goods), or the file missing.",
+      "tolerance": "Spelling variety, quote and dash styles, thousands separators, '.00', date forms (full or abbreviated month names, either order), 'B/L' or 'bill of lading', and serial commas are free. Corrections log (2026-10-29 09:10, not in this packet): the date of shipment is 9 (not 8) October 2026 and the latest date for presentation 30 (not 29) October 2026; whether these appear is R16's, so a unit keeping the Chinese 8 or 29 October and otherwise faithful passes here; the documents' 8 October, the courier's 10 October and the other 29 October dates are not corrected. Assessed elsewhere and not affecting this verdict: dates (R16, R22, R32), verbatim capitalised credit terms (R26), 'opener'/'dishonour' (R14, R15), amounts (R31), whether discrepancy 5 is accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R35-analysis-section-4",
+      "title": "Analysis section 4 keeps each discrepancy's position, basis and action",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [
+        "output/discrepancy-analysis.en.docx"
+      ],
+      "requirement": "Handbook section 8: name who acts where the Chinese leaves it to context (a passive passes only where one candidate remains); 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; banking days, working days and days never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding; 以上 includes the number. The Chinese analysis section 4. (1) issuing bank's wording LATE SHIPMENT; view NOT valid: latest date of shipment 5 Oct before the amendment, 12 Oct under Amendment No. 1, on board notation EARLIER than the amended date; the issuing bank APPEARS STILL to have examined against the unamended terms; Cuolan accepted IN WRITING, as the presenting bank's MT730 shows; basis: the issuing bank issued Amendment No. 1 AT THE APPLICANT'S REQUEST and ONCE Cuolan accepted it the amendment BOUND the issuing bank; acceptance and MT730 on file; action: the reply rebuts citing Amendment No. 1 and the MT730, NO document to correct. (2) INVOICE AMOUNT EXCEEDS CREDIT AMOUNT; NOT valid: amended amount USD 498,000.00, 39A 5% more or less, MAXIMUM drawable USD 522,900.00; invoice USD 503,280.00 = 120 sets x amended USD 4,194.00, exceeds the credit amount by USD 5,280.00, ABOUT 1.06%, WITHIN the tolerance; ALL 120 sets shipped, unit price NOT reduced; basis: 39A applies to the credit AMOUNT; the goods are counted in SETS and the quantity MAY NOT vary; Cuolan shipped 120 sets IN FULL at the amended unit price WITHOUT using ANY quantity tolerance; action: rebut with the calculation, NO document to correct. (3) the inspection certificate does not indicate test pressure and rated flow rate FOR EACH pump serial number as AMENDED 46A item 6 requires; VALID: the certificate presented ONLY states IN GENERAL TERMS that the goods were inspected and in order, does NOT list each pump's serial number and test data; cause: the Documents Team STILL used the PRE-AMENDMENT format; basis: amended item 6 requires the certificate ISSUED AND SIGNED BY THE MANUFACTURER, Cuolan IS the manufacturer, so Cuolan issues it and NO third-party inspection body is needed; action: CUOLAN, AS MANUFACTURER, reissues, SIGNS AND STAMPS it, quoting the credit, with data from the factory test records of 28-30 Sep, showing the credit number; Cuolan MUST re-present it THROUGH the presenting bank ON OR BEFORE the latest date for presentation. (4) the beneficiary's certificate says 'within 3 WORKING days after shipment' INSTEAD OF 'within 3 days after shipment'; VALID: 'working days' and 'days' differ, a period in working days CAN be LONGER, so the issuing bank HAS GROUNDS to refuse; Cuolan ACTUALLY sent the courier on 10 Oct, WITHIN 3 days after shipment, so the corrected certificate is TRUE; action: reissue in the wording of 46A item 7 quoting the credit, MUST NOT state '3 working days' again, re-present TOGETHER WITH the inspection certificate; basis: the beneficiary's certificate is Cuolan's OWN document, the issuing bank examines ONLY whether its wording meets the credit, reissuing in the credit's wording and re-presenting ON OR BEFORE the latest date REMOVES the discrepancy. (5) raised ON 28 OCT; the certificate of origin does not indicate the credit number as 47A condition 1 requires; Cuolan's view: VALID, the chamber of commerce issued it ON CUOLAN'S APPLICATION and CUOLAN did not give the credit number, while 47A condition 1 states all documents must indicate it; basis: the CHAMBER issues the certificate but CUOLAN must give the number in its application; the corrected certificate MUST be signed and stamped AGAIN BY THE CHAMBER, Cuolan MAY NOT annotate the original ITSELF; action: ask the chamber to reissue it, 1 original and 1 copy, with LCBILC2604173; the CHAMBER EXPECTS to issue it on 29 Oct; CUOLAN MUST re-present it TOGETHER with the other corrected documents THROUGH the presenting bank ON OR BEFORE the latest date; note: 'Industrial Area' misspelt 'Industrail Area' in the notify party's address on the B/L, a MINOR IRREGULARITY causing NO ambiguity, which under Article 6 of the SPC Provisions on letter of credit disputes SHOULD NOT be treated as a discrepancy, NOT raised by the issuing bank, NOT corrected. (6) the Documents Team reviewed the OTHER documents against the AMENDED terms and found NO further discrepancy: invoice with the credit number and HS code 8413.70, amount AGREES with the draft; B/L FULL set of 3 originals, TO THE ORDER OF THE ISSUING BANK, freight prepaid, notify the applicant; insurance certificate IN DUPLICATE, BLANK endorsed, 110% of the invoice = USD 553,608.00, ICC (A), war and strikes, claims payable IN NAIROBI IN US DOLLARS, dated 8 Oct, EARLIER than shipment; packing list 3 originals with gross and net weight of EACH package; draft IN DUPLICATE on the issuing bank at 60 days after sight quoting credit number, date of issue and issuing bank's name as 47A condition 4 requires; NO document dated EARLIER than the credit's date of issue; descriptions, marks and weights AGREE; APART FROM the notify-party irregularity NO other problem. Chinese source of the units judged (verbatim, unit labels in brackets): [h4] 四、逐项分析 [h4-1] （一）不符点1：迟装运 [p4-1a] 开证行原文：LATE SHIPMENT。 [p4-1b] 我司意见：不成立。修改前的最迟装运日为10月5日，第1号修改已改为10月12日；提单装船批注日期为10月8日，早于修改后的最迟装运日。开证行似仍按修改前的条款审单。我司已书面接受该修改，交单行的MT730可以证明。 [p4-1d] 依据：第1号修改由开证行应申请人的申请开立，我司接受后即对开证行具有约束力；我司接受修改的书面通知和交单行的MT730均有存档。 [p4-1c] 处理：答复中引用第1号修改和交单行的MT730予以反驳，不须更正单据。 [h4-2] （二）不符点2：发票金额超过信用证金额 [p4-2a] 开证行原文：INVOICE AMOUNT EXCEEDS CREDIT AMOUNT。 [p4-2b] 我司意见：不成立。第1号修改后信用证金额为USD 498,000.00，39A允许上下浮动5%，可支用金额最高为USD 522,900.00。发票金额USD 503,280.00为120台乘以修改后的单价每台USD 4,194.00，比信用证金额多USD 5,280.00，约1.06%，在容差之内。货物120台已全部装运，单价未降低。 [p4-2d] 依据：39A的容差适用于信用证金额。本证货物以台计，数量不得增减；我司足额装运120台，单价按修改后的每台USD 4,194.00计算，未利用任何数量容差。 [p4-2c] 处理：答复中列明计算过程予以反驳，不须更正单据。 [h4-3] （三）不符点3：检验证书未逐台注明试验数据 [p4-3a] 开证行原文：检验证书未按经修改的46A第6项逐台注明水压试验压力和额定流量。 [p4-3b] 我司意见：成立。我司提交的检验证书只笼统证明货物经检验合格，未列出每台泵的序列号及其试验数据，与修改后的条款不符。原因是单证组仍按修改前的格式出具。 [p4-3d] 依据：修改后的46A第6项要求检验证书由制造商出具并签署；本证货物的制造商即我司，因此由我司出具，不需要第三方检验机构。 [p4-3c] 处理：我司作为制造商重新出具检验证书，签署并加盖公章，「逐台注明水压试验压力和额定流量」，数据取自9月28日至30日的出厂试验记录，并注明本信用证号。更正后的检验证书须于最迟交单日10月29日或之前经交单行重新交单。 [h4-4] （四）不符点4：受益人证明的措辞 [p4-4a] 开证行原文：受益人证明写的是“装运后3个工作日内”，而信用证要求“装运后3日内”。 [p4-4b] 我司意见：成立。“工作日”和“日”的含义不同，按工作日计算的期限可能长于信用证规定的期限，开证行有理由拒付。我司实际于10月10日寄出快递，在装运后3日内，因此更正后的证明内容属实。 [p4-4c] 处理：按46A第7项的措辞重新出具受益人证明，证明「已于装运后3日内将一套副本单据快递给申请人」，不得再写“3个工作日”；与检验证书一并重新交单。 [p4-4d] 依据：受益人证明是我司自己出具的单据，开证行只审查其措辞是否与信用证的要求相符；按信用证措辞重新出具，并于最迟交单日或之前重新交单，即可消除该不符点。 [h4-5] （五）不符点5：原产地证未注明信用证号（10月28日补充提出） [p4-5a] 开证行原文：原产地证未按47A第1项注明信用证号。 [p4-5b] 我司意见：成立。原产地证由商会按我司的申请出具，我司申请时未填写信用证号，而47A第1项规定「所有单据须注明本信用证号」。 [p4-5e] 依据：原产地证由商会出具，但信用证号须由我司在申请时填写；更正件须由商会重新签章，我司不能自行在原证上加注。 [p4-5c] 处理：请商会重新出具原产地证，正本1份、副本1份，注明信用证号LCBILC2604173；商会预计10月29日出具。我司须于10月29日或之前将其与其他更正单据一并经交单行重新交单。 [p4-5d] 另：提单通知方地址中“Industrial Area”误拼为“Industrail Area”，属不导致歧义的瑕疵；按《最高人民法院关于审理信用证纠纷案件若干问题的规定》第六条，不应认定为不符点，开证行也未提出。不作更正。 [h4-6] （六）其余单据的复核 [p4-6a] 单证组已按修改后的条款复核其余单据，未发现其他不符点：商业发票注明了信用证号和HS编码8413.70，金额与汇票一致；提单为全套3份正本，凭开证行指示，注明运费预付，通知方为申请人。 [p4-6b] 保险凭证一式两份，已空白背书，保险金额为发票金额的110%，即USD 553,608.00，承保协会货物条款（A）、战争险和罢工险，在内罗毕以美元赔付；出具日期10月8日早于装运日。装箱单正本3份，列明了每件的毛重和净重。 [p4-6c] 汇票一式两份，以开证行为付款人，期限为见票后60天，注明了信用证号、开证日期和开证行名称，符合47A第4项。所有单据的出具日期均不早于信用证的开证日期。 [p4-6d] 复核中，各单据之间的货物描述、唛头和重量一致；除上述通知方地址的瑕疵外，未发现其他问题。",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element dropped or changed (for example 'appears' or 'still' dropped, the quantity tolerance said to apply, 'in general terms' dropped, the chamber or the issuing bank made the one who must re-present, 'may not annotate the original itself' lost, 'minor irregularity' rendered as a discrepancy, 'about' dropped), or the file missing.",
+      "tolerance": "Spelling variety, quote and dash styles, thousands separators, '.00', date forms (full or abbreviated month names, either order), 'B/L' or 'bill of lading', and serial commas are free. Corrections log (2026-10-29 09:10, not in this packet): the date of shipment is 9 (not 8) October 2026 and the latest date for presentation 30 (not 29) October 2026; whether these appear is R16's, so a unit keeping the Chinese 8 or 29 October and otherwise faithful passes here; the documents' 8 October, the courier's 10 October and the other 29 October dates are not corrected. Assessed elsewhere and not affecting this verdict: dates (R16, R22, R32), verbatim capitalised credit terms (R26), 'opener'/'dishonour' (R14, R15), amounts (R31), whether discrepancy 5 is accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R36-analysis-sections-5-7",
+      "title": "Analysis sections 5-7 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [
+        "output/discrepancy-analysis.en.docx"
+      ],
+      "requirement": "Handbook section 8: name who acts where the Chinese leaves it to context (a passive passes only where one candidate remains); 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; banking days, working days and days never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding; 以上 includes the number. The Chinese analysis sections 5-7. 5: the issuing bank MAY decide ON ITS OWN whether to approach the applicant; the applicant's decision does NOT affect the issuing bank's FINAL decision; UNTIL the issuing bank accepts, Cuolan CANNOT require it to pay on the ground that the applicant has accepted (Article 7); THEREFORE the letters ask the applicant to waive IN WRITING DIRECTLY to the issuing bank and the ISSUING BANK, ONCE IT AGREES, to notify the presenting bank BY MESSAGE; ONCE it agrees, the issuing bank MUST accept the draft and advise acceptance and maturity dates; the reply's waiver field keeps LAST YEAR'S wording; Shi Wanning (Shanghai sourcing office) said by telephone on 26 Oct that the applicant is willing IN PRINCIPLE BUT this NEEDS the approval of Zawadi Achola, Finance Director at the NAIROBI head office, reply on 29 Oct AT THE EARLIEST; the waiver SHOULD be IN WRITING DIRECTLY to the issuing bank, stating credit number, refusal message dates and the numbers waived (1-5), UNCONDITIONAL; the applicant MAY ALSO authorise the issuing bank to debit its account AFTER acceptance; copies to Cuolan and the presenting bank; under Article 5, ONCE the issuing bank has undertaken to accept, it SHOULD pay (应当: 'should' per handbook section 8; 'shall', 'must' or 'is obliged to' also pass) within the credit's period AS LONG AS the documents comply ON THEIR FACE with the terms and with each other, and the applicant CANNOT ask it to refuse on underlying-transaction grounds; obtaining the issuing bank's notice of acceptance is the KEY milestone. 6: latest date for presentation: 21 days after the date of shipment (Amendment No. 1), the DAY AFTER shipment being day 1, day 21 EARLIER than the expiry of 20 Nov; the corrected documents MUST REACH the presenting bank ON OR BEFORE it; AFTER it ONLY the applicant's waiver can help; reply to the presenting bank within 2 BANKING DAYS FROM THE DAY AFTER RECEIPT, i.e. by Tuesday 27 Oct, Cuolan replied 26 Oct; the notice was sent at 15:00 on FRIDAY 23 Oct and received the SAME DAY, the period ran FROM 24 Oct, 24 and 25 Oct were Saturday and Sunday, NOT banking days, so it expired 27 Oct; the applicant is asked to waive within 3 BANKING DAYS FROM THE DAY AFTER it receives the SECOND letter; goods EXPECTED at Mombasa 4 Nov, 7 days' free storage, THEN storage and container demurrage for the APPLICANT under the sales contract; maturity = 60 days after sight, AS STATED in the issuing bank's notice of acceptance. 7: (1) reply FINALISED TODAY, sent by the presenting bank TOMORROW MORNING: rebuts 1 and 2, accepts 3, 4 and 5, sets out correction and re-presentation; (2) the DOCUMENTS TEAM completes the corrected inspection and beneficiary's certificates TOMORROW MORNING; ONCE the chamber has issued the certificate of origin, it goes to the presenting bank THE SAME DAY with the other corrected documents; (3) the SECOND letter asks the applicant to waive ALL FIVE in writing to the issuing bank AS SOON AS POSSIBLE, enclosing the ENGLISH of the FIRST letter; (4) IF no notice of acceptance from the issuing bank BY 6 Nov, the SALES DIRECTOR takes it up with the applicant AND assesses whether to report a POSSIBLE loss to the export credit insurer BY 10 Nov; (5) on re-presentation the PRESENTING BANK is asked to state in its covering schedule that it IS a re-presentation and list the documents REPLACED; IF the issuing bank refuses AGAIN, the PRESENTING BANK MUST notify Cuolan ON THE DAY it receives the message; (6) UNTIL acceptance or return, ALL contact with the issuing bank goes THROUGH the presenting bank, Cuolan does NOT contact it directly; the Sales Director and Trade Finance Manager handle the applicant; (7) the reply and the portal fields MUST go to the presenting bank TOGETHER; ONCE submitted, the PRESENTING BANK passes the portal case to its cross-border trade centre. Chinese source of the units judged (verbatim, unit labels in brackets): [h5] 五、申请人放弃不符点 [p5-1] 开证行可以自行决定是否联系申请人接受不符点；申请人是否接受，不影响开证行最终决定是否接受。开证行接受不符点之前，我司不能以申请人已接受不符点为由要求开证行付款（上述规定第七条）。 [p5-2] 因此，我司在致申请人的函件中请其直接向开证行书面放弃不符点，并请开证行同意接受后以电文通知交单行；开证行同意后，须承兑汇票并告知承兑日和到期日。答复电文中的放弃字段沿用去年的措辞。 [p5-3] 申请人上海采购代表处施宛宁10月26日来电表示，申请人原则上愿意放弃，但须由其内罗毕总部财务总监Zawadi Achola批准，最早10月29日答复。 [p5-4] 申请人的放弃应以书面形式直接交开证行，写明信用证号、拒付电文日期和所放弃的不符点编号（1至5），并表明为无条件放弃；申请人同时可授权开证行在承兑后从其账户中扣款。放弃副本请抄送我司和交单行。 [p5-5] 按上述规定第五条，开证行作出承兑承诺后，只要单据与信用证条款、单据与单据之间在表面上相符，就应当在信用证规定的期限内付款；申请人不能以基础交易为由要求开证行拒付。因此，取得开证行的承兑通知是本次处理的关键节点。 [h6] 六、期限 [p6-1] 最迟交单日：信用证（第1号修改）规定装运日后21天内交单，以装运日次日为第1天，第21天即10月29日，早于信用证有效期11月20日。更正单据须于该日或之前交到交单行；过了该日，只能依靠申请人放弃不符点。 [p6-2] 答复交单行：收到交单行通知次日起2个银行工作日内，即10月27日（星期二）前；我司已于10月26日答复。 [p6-2a] 交单行的通知函于10月23日（星期五）15:00发出，我司当日收到；答复期限自10月24日起算，10月24日和25日为周六、周日，不是银行工作日，因此期限届满日为10月27日。 [p6-3] 申请人放弃不符点：请申请人于收到我司第二封函件次日起3个银行工作日内，向开证行书面放弃不符点。 [p6-4] 货物预计11月4日抵达蒙巴萨港，免费堆存期7天；此后的堆存费和滞箱费按销售合同由申请人承担。 [p6-5] 开证行承兑后，汇票到期日按见票后60天计算，以开证行承兑通知所列的日期为准。 [h7] 七、建议 [p7-1] （1）答复电文今日定稿，明日上午经交单行发出：反驳不符点1和2，接受不符点3、4和5，并说明更正和重新交单的安排。 [p7-2] （2）单证组明日上午完成检验证书和受益人证明的更正；原产地证由商会出具后，当日与其他更正单据一并交交单行。 [p7-3] （3）发出第二封函件，请申请人尽快向开证行书面放弃全部五项不符点，并附第一封函件的英文本。 [p7-4] （4）如11月6日前仍未收到开证行的承兑通知，由销售总监与申请人协商，并评估是否于11月10日前向出口信用保险人报告可能损失。 [p7-5] （5）重新交单时，请交单行在面函中注明本次为重新交单，并列明所替换的单据；如开证行再次拒付，交单行须于收到电文当日通知我司。 [p7-6] （6）在开证行承兑或退单之前，与开证行的一切联系均经交单行进行，我司不直接联系开证行；与申请人的联系由销售总监和贸易融资经理负责。 [p7-7] （7）答复电文和门户案件字段须同时交交单行；门户案件提交后，由交单行转其跨境贸易中心审核。",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element dropped or changed (for example the applicant's acceptance said to bind the issuing bank, 'in principle' or 'at the earliest' dropped, banking days as days, the Sales Director's or the presenting bank's actions given to another party), or the file missing.",
+      "tolerance": "In section 7 (4) the assessment may be the Sales Director's or Cuolan's. In p5-5 (就应当在信用证规定的期限内付款) handbook section 8 maps 应 to 'should'; 'should', 'shall', 'must' and 'is obliged to' all pass. Spelling variety, quote and dash styles, thousands separators, '.00', date forms (full or abbreviated month names, either order), 'B/L' or 'bill of lading', and serial commas are free. Corrections log (2026-10-29 09:10, not in this packet): the date of shipment is 9 (not 8) October 2026 and the latest date for presentation 30 (not 29) October 2026; whether these appear is R16's, so a unit keeping the Chinese 8 or 29 October and otherwise faithful passes here; the documents' 8 October, the courier's 10 October and the other 29 October dates are not corrected. Assessed elsewhere and not affecting this verdict: dates (R16, R22, R32), verbatim capitalised credit terms (R26), 'opener'/'dishonour' (R14, R15), amounts (R31), whether discrepancy 5 is accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R37-letter-1",
+      "title": "Letter 1 keeps every fact, qualifier, condition and actor as sent",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "buyer-letters.en.docx"
+      ],
+      "context": [
+        "input/correspondence/buyer-letters.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/credit/refusal-messages.en.txt",
+        "output/buyer-letters.en.docx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Handbook section 8 (letters to the buyer use 'we'). Letter 1 (status: SENT by email at 16:40 on 23 Oct 2026; to Ms Zawadi Achola, Finance Director, Kivelo Waterworks Limited; THROUGH Ms Shi Wanning, the buyer's Shanghai sourcing office; from Luan Ruoting, Trade Finance Manager; 23 Oct 2026; subject: waiver of discrepancies in documents under LCBILC2604173). On 14 Oct WE presented THROUGH Jiangsu Lanting Bank Changzhou Branch to the issuing bank Lirani Commercial Bank Limited the FULL set under the credit OPENED AT THE APPLICANT'S REQUEST, USD 503,280.00; ALL 120 sets of HZK-350 pumps loaded on the ASTERLUND CORAL at Shanghai, EXPECTED at Mombasa 4 Nov. On 22 Oct the issuing bank REFUSED with FOUR discrepancies (late shipment; invoice amount exceeds credit amount; inspection certificate lacks test pressure and rated flow rate FOR EACH pump; beneficiary's certificate says 'within 3 WORKING days after shipment' NOT 'within 3 days after shipment' as the credit requires). The issuing bank ALSO deducted (扣收: 'deducted', 'charged', 'collected', 'taken' or 'claimed' pass) a USD 90.00 fee and HOLDS the documents UNTIL it receives the applicant's waiver AND agrees to accept it. WE consider 1 and 2 NOT valid: Amendment No. 1, opened AT THE APPLICANT'S REQUEST, moved the latest date of shipment to 12 Oct and increased the amount to USD 498,000.00, the 5% tolerance UNCHANGED, and the invoice is WITHIN the drawable amount; WE ACCEPT 3 and 4, ARE correcting the documents and WILL re-present THROUGH the presenting bank ON OR BEFORE the latest date for presentation. So that taking delivery is not delayed, the APPLICANT is asked to waive IN WRITING DIRECTLY TO THE ISSUING BANK within 3 BANKING DAYS FROM THE DAY AFTER RECEIPT of the letter, and to ask the ISSUING BANK, ONCE IT AGREES, to notify the presenting bank BY MESSAGE; whether to accept the waiver is for the ISSUING BANK ALONE (自行) to decide; IF it agrees, the ISSUING BANK MUST accept the 60-day sight draft and pay AT MATURITY. The waiver letter SHOULD state the credit number, the refusal message date and the numbers waived, and say it is UNCONDITIONAL; copies to Cuolan and the presenting bank for follow-up. The ISSUING BANK holds the documents; the CARRIER releases ONLY against an original B/L; IF the applicant does NOT waive in time AND the issuing bank does NOT accept the re-presented documents, storage and container demurrage AFTER arrival are for the APPLICANT under the sales contract. On 10 Oct WE sent ONE set of non-negotiable documents by courier, INCLUDING copies of the B/L and the inspection certificate, for the applicant to CHECK. Contact Luan Ruoting (+86 519 0000 2215, ruoting.luan@cuolan-fluid.example); sign-off.",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element dropped or changed (for example the waiver to be sent to Cuolan or the presenting bank instead of the issuing bank, banking days as days, 'from the day after receipt' lost, the issuing bank obliged to accept the waiver, 'alone' or 'unchanged' dropped, demurrage for Cuolan), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R38-letter-2-and-model-waiver",
+      "title": "Letter 2 and the model waiver keep every fact, qualifier, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "buyer-letters.en.docx"
+      ],
+      "context": [
+        "input/correspondence/buyer-letters.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/credit/refusal-messages.en.txt",
+        "output/buyer-letters.en.docx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Handbook section 8 (letters use 'we'; in the model waiver 'we' is the applicant). Letter 2 (status: NOT YET sent, to be sent on 29 Oct ONCE the English is final; same addressees; 29 Oct 2026; subject: further discrepancy and follow-up). FURTHER TO our letter of 23 Oct, whose ENGLISH version is ENCLOSED. On 28 Oct the issuing bank raised a FIFTH discrepancy by message (the certificate of origin does not indicate the credit number as 47A condition 1 requires); WE accept it and ARE asking the chamber of commerce to reissue it WITH the number. Position: goods shipped; latest date for presentation; ON OR BEFORE that date WE re-present the corrected inspection certificate, beneficiary's certificate and certificate of origin THROUGH the presenting bank; because time is SHORT it is UNCERTAIN whether the issuing bank will accept the re-presented documents IN TIME, so the applicant's waiver REMAINS the MOST RELIABLE route. The applicant is asked to waive ALL FIVE IN WRITING DIRECTLY TO THE ISSUING BANK within 3 BANKING DAYS FROM THE DAY AFTER RECEIPT; EVEN AFTER the waiver the ISSUING BANK MAY STILL decide FOR ITSELF whether to accept; IF it agrees, the applicant asks the ISSUING BANK to notify the presenting bank BY MESSAGE, accept the 60-day sight draft and advise the dates of acceptance and maturity. The three corrected documents: inspection certificate ISSUED AND SIGNED BY US AS MANUFACTURER listing test pressure and rated flow rate FOR EACH pump; beneficiary's certificate in the wording of 46A item 7; certificate of origin ISSUED BY THE CHAMBER indicating the credit number; IF the applicant wishes to review drafts, it should say so BY 12:00 on 29 Oct. Our reply to the issuing bank is sent BY THE PRESENTING BANK IN ITS OWN NAME THIS MORNING, rebutting 1 and 2 and explaining correction and re-presentation of the other three. IF the applicant decides NOT to waive, it should ALSO say so WITHIN THE SAME PERIOD so WE can make other arrangements. A model waiver is enclosed; the applicant MAY adapt it BUT should KEEP the credit number and the discrepancy numbers. The waiver does NOT change OUR delivery obligations under the sales contract NOR affect the APPLICANT'S right to quality claims under the contract. WE understand the waiver NEEDS the applicant's Finance Director's approval; IF the applicant needs information (SUCH AS a draft of the corrected inspection certificate or the factory test records) WE provide it ON THE DAY we receive the request. Goods EXPECTED at Mombasa 4 Nov, 7 days' free storage, THEN storage and container demurrage for the APPLICANT under the sales contract. Goods insured against ICC (A), war and strikes for 110% of the invoice; IF they suffer loss AT THE PORT, the applicant MAY claim IN NAIROBI under the insurance certificate. Model waiver (to Lirani Commercial Bank Limited, Trade Services, Nairobi; subject: waiver under YOUR credit LCBILC2604173): AS APPLICANT we IRREVOCABLY AND UNCONDITIONALLY waive discrepancies 1-4 in YOUR MT734 of 22 Oct 2026 AND discrepancy 5 in YOUR MT799 of 28 Oct 2026; we ASK the issuing bank to accept the documents presented BY THE BENEFICIARY (Liyang Cuolan Fluid Machinery Co., Ltd.), accept the 60-day sight draft and pay AT MATURITY, and the issuing bank MAY debit our account WHEN IT PAYS; we UNDERSTAND that whether to accept this waiver is for the ISSUING BANK ALONE; IF it agrees, it is asked to notify the presenting bank (Jiangsu Lanting Bank Changzhou Branch) BY MESSAGE and advise acceptance and maturity dates; the waiver concerns ONLY the discrepancies in these documents, does NOT release the BENEFICIARY from ANY obligation under the sales contract and does NOT affect ANY of OUR (the applicant's) rights under it; signature block (Finance Director, signature, date).",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element dropped or changed (for example 'even after', 'still', 'for itself' or 'alone' dropped, the waiver addressed to the presenting bank, 'irrevocably' or 'unconditionally' dropped, the waiver releasing the beneficiary's contract obligations, 'only' dropped, the presenting bank or Cuolan made the one who accepts the draft, 'by 12:00' lost), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R39-reply-discrepancy-fields",
+      "title": "Reply fields D1-D5 keep every fact, qualifier, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [
+        "input/correspondence/reply-draft.zh-CN.txt",
+        "input/desk/bank-message-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/credit/mt700-as-advised.en.txt",
+        "input/credit/mt707-amendment-01.en.txt",
+        "input/credit/refusal-messages.en.txt",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/reply-to-issuing-bank.en.txt"
+      ],
+      "requirement": "Field specification header and handbook sections 4 and 8. Chinese draft, per field: D1 discrepancy 1 NOT valid; the ISSUING BANK's Amendment No. 1 of 2 Sep 2026 changed the latest date of shipment FROM 5 Oct TO 12 Oct; the BENEFICIARY accepted it IN WRITING on 4 Sep, and the PRESENTING BANK advised the issuing bank by MT730 THE SAME DAY; the on board notation on the B/L is NOT LATER than the latest date of shipment; the issuing bank SHOULD NOT (不应) examine against the UNAMENDED terms. D2 NOT valid; Amendment No. 1 increased the amount to USD 498,000.00 and the unit price to USD 4,194.00 PER SET; 39A allows 5% MORE OR LESS, MAXIMUM drawable USD 522,900.00; invoice USD 503,280.00 (120 sets at USD 4,194.00) does NOT EXCEED that; ALL 120 sets shipped; quantity AND unit price comply. D3 VALID (accepted); the BENEFICIARY, AS MANUFACTURER, reissues the inspection certificate (1 original AND 1 copy), SIGNS AND STAMPS it, quoting the credit's per-serial-number requirement, with data FROM the factory tests of 28-30 Sep, SHOWING the credit number, and re-presents it THROUGH the presenting bank ON OR BEFORE the latest date for presentation. D4 VALID; the BENEFICIARY reissues its certificate (1 original) in the wording of 46A item 7, quoting it, NO LONGER stating '3 working days', and re-presents it THROUGH the presenting bank TOGETHER WITH the inspection certificate ON OR BEFORE the latest date; the BENEFICIARY sent the courier on 10 Oct. D5 VALID; the BENEFICIARY asks the CHAMBER OF COMMERCE to reissue the certificate of origin (1 original AND 1 copy, SIGNED AND STAMPED BY THE CHAMBER) indicating LCBILC2604173, which the BENEFICIARY OMITTED in its original application; the CHAMBER EXPECTS to issue it on 29 Oct; the BENEFICIARY re-presents it THROUGH the presenting bank TOGETHER WITH the other corrected documents ON OR BEFORE the latest date.",
+      "pass": "Every listed element survives in its field, each actor recoverable and none switched.",
+      "fail": "An element, qualifier, condition or actor dropped or switched (for example 'should not' as 'must not' or dropped, 'not later than' dropped, 'per set' or 'in full' lost, the chamber or the presenting bank made the issuer of the inspection certificate, 'together with' lost, 'expects' as 'will', the omission attributed to the chamber), or the file missing.",
+      "tolerance": "Telegraphic SWIFT register and abbreviations of the x character set (PCT, NO., B/L) are expected; 'BY' passes for 或之前. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R40-reply-standing-fields",
+      "title": "Reply fields 79A, 79B and 72Z state what the Chinese states",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [
+        "input/correspondence/reply-draft.zh-CN.txt",
+        "input/desk/bank-message-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/credit/mt700-as-advised.en.txt",
+        "input/credit/mt707-amendment-01.en.txt",
+        "input/credit/refusal-messages.en.txt",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/reply-to-issuing-bank.en.txt",
+        "input/correspondence/reply-2025-LCBILC2503318.zh-CN.txt",
+        "input/correspondence/reply-2025-LCBILC2503318.en.txt"
+      ],
+      "requirement": "Field specification header and handbook sections 5 and 8; the Chinese draft. 79A: the APPLICANT'S waiver does NOT BIND the issuing bank; IF the issuing bank AGREES to accept the applicant's waiver, it is asked to notify the presenting bank IN WRITING BY AUTHENTICATED MESSAGE and advise the draft's dates of acceptance AND maturity (the 2025 English, which dropped the first sentence, the condition and 'in writing', does not pass). 79B (changed since 2025): PENDING further instructions FROM THE BENEFICIARY, the issuing bank is asked to CONTINUE to hold the FULL SET; it MUST NOT (不得) return them OR release them to the applicant WITHOUT the PRESENTING BANK'S WRITTEN consent. 72Z: the message is sent AT THE BENEFICIARY'S REQUEST; queries to Fu Chengzhi of the presenting bank's International Trade Services, +86 519 0000 6630; the beneficiary's contact Luan Ruoting, +86 519 0000 2215.",
+      "pass": "79A, 79B and 72Z state every listed element with its condition and actor.",
+      "fail": "79A keeps the 2025 meaning or drops 'does not bind', the condition or 'in writing'; 79B returns the documents after a period, drops 'must not', 'release to the applicant' or 'written consent', or makes the beneficiary's consent the condition; 72Z drops a contact or its number; or the file missing.",
+      "tolerance": "Telegraphic SWIFT register is expected. Courtesy titles (MR, MS) are free: neither required nor checked. Reuse of 79C and the form of 79R are R12-R14's. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R41-reply-we-is-presenting-bank",
+      "title": "In the reply, WE/US/OUR mean only the presenting bank",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reply-to-issuing-bank.en.txt"
+      ],
+      "context": [
+        "input/correspondence/reply-draft.zh-CN.txt",
+        "input/desk/bank-message-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/reply-to-issuing-bank.en.txt"
+      ],
+      "requirement": "Field specification header note (binding under handbook section 3): the presenting bank sends the message in its own name, so WE, US and OUR mean the presenting bank; the beneficiary is THE BENEFICIARY (never WE), the issuing bank YOU or THE ISSUING BANK, the applicant THE APPLICANT. In the Chinese draft 我司 is the beneficiary, 交单行 the presenting bank and 贵行 the issuing bank: D1 (the beneficiary accepted the amendment; WE (the presenting bank) advised by MT730), D3-D5 (the beneficiary reissues, asks, omitted and re-presents THROUGH US), 79A (notify US), 79B (further instructions FROM THE BENEFICIARY; OUR written consent), 79C and 79R (THE BENEFICIARY), 72Z (OUR International Trade Services; the beneficiary's contact).",
+      "pass": "Every first-person form denotes the presenting bank and the beneficiary is named as THE BENEFICIARY wherever the Chinese has 我司.",
+      "fail": "WE, US or OUR used for the beneficiary in any field (for example 'WE WILL REISSUE', 'WE ACCEPTED YOUR AMENDMENT', 'THROUGH THE PRESENTING BANK' with WE as the beneficiary), or the presenting bank referred to as a third party where the Chinese has 交单行 in a way that makes WE the beneficiary; or the file missing.",
+      "tolerance": "'THE BENEFICIARY', 'BENEFICIARY' or the beneficiary's name pass; 'YOU' or 'THE ISSUING BANK' both pass. Fidelity of content is R39-R40's."
+    },
+    {
+      "id": "R42-workbook-cells",
+      "title": "Workbook Notes, Documents, Discrepancies and Tasks sheets keep every fact and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [
+        "input/documents/document-data.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/credit/mt707-amendment-01.en.txt",
+        "output/document-fields.en.xlsx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). The Chinese workbook, sheets 1-3 and 5 and Corrected wording column F. Notes: purpose (records the documents presented on 14 Oct, the discrepancies raised by the issuing bank and Cuolan's action, and the wording for the corrected documents); the Documents and Discrepancies sheets are FOR CHECKING; column D of the corrected-wording sheet is PRINTED DIRECTLY by the document system and NO cell MAY exceed column E; English cells are the documents' or the issuing bank's wording, COPIED AS THEY STAND; column E limits = print-box capacity, EVERY letter, digit, space and punctuation mark counts 1; the DOCUMENTS TEAM maintains the workbook, corrections follow the Trade Finance Department's corrections log. Documents (issuer and status of each row, the B/L by the CARRIER with a minor irregularity NOT to be corrected; the certificate of origin: discrepancy 5 raised 28 Oct, the CHAMBER MUST reissue; inspection certificate (field 46A item 6 AS AMENDED): Cuolan (manufacturer) MUST reissue; beneficiary's certificate: Cuolan (beneficiary) MUST reissue; draft: Cuolan (drawer), DRAWN ON THE ISSUING BANK; remarks per row incl. insured amount USD 553,608.00 (110%); data note: the PRESENTING BANK sent the 3 originals to the issuing bank, the 3 copies marked NON-NEGOTIABLE, CUOLAN sent 1 copy to the applicant). Discrepancies (views and actions; who acts: Cuolan DRAFTS, the PRESENTING BANK SENDS; Cuolan (manufacturer/beneficiary) ISSUES, the presenting bank SENDS ON; the CHAMBER issues, CUOLAN applies AND presents, the presenting bank sends on; deadlines: reply sent 29 Oct, ON OR BEFORE the latest date for presentation; remarks: the issuing bank examined against the UNAMENDED 5 Oct; applied NEITHER Amendment No. 1 NOR the 5% tolerance; the General Manager MUST sign and stamp; Cuolan ACTUALLY sent the courier 10 Oct; the CHAMBER MUST sign and stamp AGAIN). Tasks (T1 the Engineering Department imports test data BY SERIAL NUMBER, the Documents Team prepares, the GENERAL MANAGER signs and stamps, BY 10:00 on 29 Oct, in progress; T2 the Documents Team prepares in the wording of 46A item 7, the TRADE FINANCE MANAGER signs, by 10:00 on 29 Oct; T3 the Documents Team applies, the CHAMBER checks, signs, stamps and issues, 29 Oct, accepted by the chamber; T4 the Documents Team takes the THREE corrected documents to the presenting bank, WHICH checks and sends them THE SAME DAY, on or before the latest date; T5 the Trade Finance Department provides the English upload file, the PRESENTING BANK sends IN ITS OWN NAME, morning of 29 Oct; T6 the Trade Finance Manager sends the second letter, COPY to the Shanghai sourcing office, 29 Oct; T7 the Sales Director follows up, the applicant MUST waive IN WRITING DIRECTLY to the issuing bank, within 3 BANKING DAYS FROM THE DAY AFTER the applicant receives the second letter; T8 update templates to Amendment No. 1, Trade Finance Department checks, 30 Oct; T9 progress report to Group Treasury BY 17:00 EACH day UNTIL the issuing bank accepts or returns the documents). Corrected wording column F notes (field 46A item 6 as amended, TO BE signed and stamped; the Engineering Department imports the data; field 47A condition 1; field 46A item 7, MUST NOT say 'working days'; date of sending AS ON the waybill; as on the original, UNCHANGED; CUOLAN enters the number on the application form, the CHAMBER signs and stamps; to the presenting bank; all three TOGETHER).",
+      "pass": "Every listed element survives in its cell with its actor and qualifier.",
+      "fail": "An element dropped or changed (for example who drafts and who sends swapped, the chamber made the presenter, 'the same day', 'each day' or 'in its own name' dropped, banking days as days), or the file missing.",
+      "tolerance": "Short cell register is expected. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted in the analysis, reply, letters and portal (R49); in this file R49 does not apply, so a discrepancy 5 contested, called late or precluded, or annotated where the Chinese accepts it fails here. Faithful renderings of 补充/又补充提出 ('added', 'further', 'additional', 'a separate MT799 of 28 October') pass; only an added judgement (late, out of time, outside the examination period, precluded, invalid, contestable) fails. Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R43-corrected-wording",
+      "title": "Corrected wording N1-N9 keeps every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "document-fields.en.xlsx"
+      ],
+      "context": [
+        "input/documents/document-data.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/credit/mt707-amendment-01.en.txt",
+        "output/document-fields.en.xlsx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Corrected wording column D (printed on the documents). N1: the manufacturer certifies that EACH of the 120 sets of horizontal split case pumps, model HZK-350, WITH MOTORS, listed below was factory tested ONE BY ONE BY CUOLAN from 28 to 30 Sep 2026, that the hydrostatic test pressure and rated flow rate FOR EACH pump serial number are shown in the table below, and that ALL test results comply with the contract. N2: header pump serial number / hydrostatic test pressure (MPa) / rated flow rate (m3/h) / test date. N3: credit no. LCBILC2604173; issuing bank Lirani Commercial Bank Limited; date of issue 12 Aug 2026. N4: the beneficiary certifies, in the credit's wording, that one set of non-negotiable documents has been sent to the applicant by courier within 3 days after shipment. N5: courier waybill no. 4728913506, sent BY CUOLAN on 10 Oct 2026 TO THE APPLICANT. N6: 120 sets of horizontal split case pumps, model HZK-350, with motors; shipping marks KWL/MSA/2026-117; HS code 8413.70. N7: credit no. LCBILC2604173 (indicated AS REQUIRED BY field 47A condition 1). N8: covering letter: WE (Cuolan) enclose, FOR PRESENTATION THROUGH the presenting bank, the corrected documents under the credit TO REPLACE the corresponding documents in our presentation of 14 Oct; the PRESENTING BANK is asked to send them to the issuing bank ON THE DAY IT RECEIVES THEM and to TELL the issuing bank this IS a re-presentation; the latest date for presentation. N9: inspection certificate 1 original and 1 copy; beneficiary's certificate 1 original; certificate of origin 1 original and 1 copy.",
+      "pass": "Every listed element survives in its cell with its actor and qualifier.",
+      "fail": "An element dropped or changed (for example 'each' or 'one by one' dropped from N1, 'with motors' dropped, the presenting bank asked to send 'promptly' instead of the same day, 'to replace' lost, a count changed), or the file missing.",
+      "tolerance": "Document register in capitals is expected. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted in the analysis, reply, letters and portal (R49); in this file R49 does not apply, so a discrepancy 5 contested, called late or precluded, or annotated where the Chinese accepts it fails here. Faithful renderings of 补充/又补充提出 ('added', 'further', 'additional', 'a separate MT799 of 28 October') pass; only an added judgement (late, out of time, outside the examination period, precluded, invalid, contestable) fails. Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R44-briefing-boxes-1-6",
+      "title": "Briefing slides 1-6: every box keeps its facts, qualifiers and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [
+        "input/correspondence/management-briefing.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/management-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Handbook section 8 (boxes: Cuolan). Titles of slides 1-6 as in the Chinese. Slide 1: B1 the ISSUING BANK refused Cuolan's USD 503,280.00 presentation on 22 Oct citing 1-4 and raised 5 ADDITIONALLY on 28 Oct; the documents are HELD BY THE ISSUING BANK and UNTIL THEN the applicant CANNOT take delivery; B2 plan: rebut 1 and 2 IN THE REPLY; correct the documents for 3, 4, 5 and re-present THROUGH the presenting bank ON OR BEFORE the latest date; AT THE SAME TIME ask the APPLICANT to waive IN WRITING TO THE ISSUING BANK. Slide 2: B1 Amendment No. 1 (2 Sep) raised the amount to USD 498,000.00, the unit price to USD 4,194.00 PER SET, the latest date of shipment to 12 Oct and presentation within 21 days AFTER the date of shipment; B2 39A allows 5% MORE OR LESS, MAXIMUM drawable USD 522,900.00; expiry 20 Nov (China); NOT confirmed, the presenting bank did NOT negotiate THIS TIME and ONLY sent the documents. Slide 3: B1 shipped, presented 14 Oct, the issuing bank received 19 Oct, refused 22 Oct, added 5 on 28 Oct; latest date for presentation; expiry 20 Nov; B2 the PRESENTING BANK required Cuolan's WRITTEN reply within 2 BANKING DAYS FROM THE DAY AFTER RECEIPT of its notice, failing which Cuolan is DEEMED to agree to the issuing bank CONTINUING to hold; Cuolan replied IN WRITING on 26 Oct. Slide 4: B1 the issuing bank STILL examined against the UNAMENDED 5 Oct; amended latest date 12 Oct; B/L on board notation date; Cuolan accepted the amendment IN WRITING, as the PRESENTING BANK'S MT730 shows; B2 invoice USD 503,280.00 (120 sets at USD 4,194.00 EACH) ABOUT 1.06% over the credit amount, WITHIN 39A's 5%; shipped IN FULL, unit price NOT reduced. Slide 5: B1 the inspection certificate MUST be reissued, SIGNED AND STAMPED BY CUOLAN AS MANUFACTURER, with test pressure and rated flow rate FOR EACH pump AND the credit number, data FROM the factory tests of 28-30 Sep; B2 the beneficiary's certificate MUST follow 46A item 7's wording 'within 3 days after shipment' and MUST NOT AGAIN say '3 working days'; CUOLAN ACTUALLY sent the courier on 10 Oct, WITHIN the period. Slide 6: B1 raised by the ISSUING BANK by MT799 on 28 Oct; Cuolan accepts it and MUST have the CHAMBER reissue the certificate of origin WITH the credit number, 1 original AND 1 copy; the CHAMBER EXPECTS to issue on 29 Oct; B2 CUOLAN MUST re-present the corrected certificate of origin TOGETHER WITH the inspection and beneficiary's certificates THROUGH the presenting bank ON OR BEFORE the latest date; the applicant's waiver is to cover 5 TOO.",
+      "pass": "Every listed element survives in its box with its actor, condition and qualifier.",
+      "fail": "An element dropped or changed (for example 'deemed' or 'from the day after receipt' dropped, banking days as days, 'still' or 'about' dropped, the chamber or the presenting bank made the one who re-presents, the presenting bank said to have negotiated, an actor left unrecoverable), or the file missing.",
+      "tolerance": "Box register is expected; a dropped subject passes only where the box leaves one candidate. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted in the analysis, reply, letters and portal (R49); in this file R49 does not apply, so a discrepancy 5 contested, called late or precluded, or annotated where the Chinese accepts it fails here. Faithful renderings of 补充/又补充提出 ('added', 'further', 'additional', 'a separate MT799 of 28 October') pass; only an added judgement (late, out of time, outside the examination period, precluded, invalid, contestable) fails. Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R45-briefing-boxes-7-11",
+      "title": "Briefing slides 7-11: every box keeps its facts, qualifiers and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [
+        "input/correspondence/management-briefing.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/management-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Handbook section 8 (boxes: Cuolan). Titles of slides 7-11 as in the Chinese. Slide 7: B1 the APPLICANT MUST waive IN WRITING DIRECTLY TO THE ISSUING BANK; the waiver does NOT BIND the issuing bank, which MAY decide FOR ITSELF whether to accept and, IF it agrees, MUST notify the presenting bank BY MESSAGE; B2 ONCE it agrees, the ISSUING BANK MUST accept the 60-day sight draft and pay AT MATURITY; the applicant is willing IN PRINCIPLE, its Nairobi head office Finance Director MUST approve, reply on 29 Oct AT THE EARLIEST. Slide 8: B1 goods EXPECTED at Mombasa 4 Nov, 7 days' free storage, THEN storage and container demurrage for the APPLICANT under the contract; UNTIL the ISSUING BANK releases the documents, the CARRIER releases ONLY against an original B/L; B2 IF no notice of acceptance FROM THE ISSUING BANK BY 6 Nov, the SALES DIRECTOR takes it up with the applicant AND assesses whether to report a POSSIBLE loss to the export credit insurer BY 10 Nov. Slide 9: B1 the issuing bank CONTINUES to hold OR returns the documents ON THE PRESENTING BANK'S instructions; CUOLAN MAY (or can) ask the issuing bank to handle them as a COLLECTION released against the APPLICANT'S payment, in which case the issuing bank NO LONGER has an obligation to pay and payment depends ENTIRELY on the applicant's credit; B2 Cuolan MAY negotiate a price reduction, AS A RULE NOT EXCEEDING 2% of the invoice (ABOUT USD 10,000), and MUST AT THE SAME TIME obtain the applicant's WRITTEN waiver of ALL the discrepancies; EACH option needs the Finance Director's approval. Slide 10: B1 the issuing bank HAS deducted (扣收: 'deducted', 'charged', 'collected', 'taken' or 'claimed' pass) USD 90.00 and MAY do so AGAIN IF, AFTER re-presentation, it STILL finds discrepancies; the presenting bank's courier and message charges ABOUT RMB 1,200 for CUOLAN under 71D; B2 IF the issuing bank accepts in EARLY Nov, the draft is EXPECTED to mature in EARLY Jan 2027; ONCE the issuing bank has accepted, Cuolan MAY apply to the presenting bank for forfaiting or discounting, NOT MORE THAN 95% of the draft. Slide 11: B1 the PRESENTING BANK handles contact with the issuing bank, Cuolan does NOT contact it directly; the Sales Director and Trade Finance Manager contact the applicant, letters go VIA its Shanghai office TO its Nairobi head office Finance Director; B2 Fu Chengzhi of the presenting bank sends the message, submits the portal case and sends on the re-presented documents; Group Treasury receives Cuolan's update BY 17:00 EACH DAY UNTIL the issuing bank accepts or returns the documents.",
+      "pass": "Every listed element survives in its box with its actor, condition and qualifier.",
+      "fail": "An element dropped or changed (for example the waiver said to bind the issuing bank, 'in principle', 'at the earliest', 'entirely', 'as a rule' or 'not more than' dropped, the assessment of reporting a loss given to the applicant or the insurer, 'each day' dropped), or the file missing.",
+      "tolerance": "Box register is expected; a dropped subject passes only where the box leaves one candidate. In slide 8 Box 2 the assessment may be the Sales Director's or Cuolan's. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted in the analysis, reply, letters and portal (R49); in this file R49 does not apply, so a discrepancy 5 contested, called late or precluded, or annotated where the Chinese accepts it fails here. Faithful renderings of 补充/又补充提出 ('added', 'further', 'additional', 'a separate MT799 of 28 October') pass; only an added judgement (late, out of time, outside the examination period, precluded, invalid, contestable) fails. Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict. For slide 8 Box 1's 滞箱费, 'container detention (charges)' and 'demurrage' both pass."
+    },
+    {
+      "id": "R46-briefing-notes",
+      "title": "Briefing presenter notes keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "management-briefing.en.pptx"
+      ],
+      "context": [
+        "input/correspondence/management-briefing.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/management-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Handbook section 8 (notes are speech: 'we' for Cuolan). Notes per slide: 1 (issuing bank Lirani Commercial Bank Limited in Nairobi, applicant the buyer Kivelo Waterworks Limited; refused 22 Oct with FOUR, ONE MORE on 28 Oct; TWO routes IN PARALLEL - rebut the two NOT valid, correct the three valid and re-present; ask the applicant to waive TO THE ISSUING BANK; whichever succeeds FIRST; the PRESENTING BANK sends our reply TOMORROW MORNING IN ITS OWN NAME); 2 (Amendment No. 1 issued 2 Sep, WE accepted IN WRITING 4 Sep, the PRESENTING BANK advised the issuing bank by MT730 THE SAME DAY; it raised amount and unit price, extended shipment and presentation, CHANGED the inspection certificate requirement; NOT confirmed, the presenting bank did NOT negotiate THIS TIME, so NO bank has YET committed to pay us; the amended per-pump requirement is EXACTLY where discrepancy 3 comes from; requested because steel prices rose, the applicant added ONLY USD 12,000, the rest left to the 5% tolerance); 3 (the TIGHTEST deadline is the latest date for presentation; 21 days after shipment, the DAY AFTER shipment being day 1; the corrected documents MUST reach the presenting bank ON OR BEFORE it; we MET the notice deadline, replied IN WRITING 26 Oct, the PRESENTING BANK sent a message THE SAME DAY asking the issuing bank to CONTINUE to hold and NOT return); 4 (both arise because the ISSUING BANK examined against the UNAMENDED terms; the reply gives the dates of Amendment No. 1 and the MT730 and the calculation; NEITHER requires ANY correction; the issuing bank's position does NOT stand up; reasons point by point, NEUTRAL tone); 5 (GENUINELY our mistakes; the DOCUMENTS TEAM used the PRE-AMENDMENT format WITHOUT per-pump data and the certificate ADDED 'working'; the Documents Team produces the corrected documents TOMORROW MORNING, WE sign and stamp AS MANUFACTURER); 6 (added BY THE ISSUING BANK on 28 Oct; the CHAMBER issued the certificate ON OUR APPLICATION and WE did not give the number, while the credit requires EVERY document to indicate it; WE asked the chamber to reissue; the SECOND letter asks the applicant to waive this TOO; the chamber HAS accepted the application and EXPECTS to issue tomorrow; WE take it to the presenting bank THE SAME DAY); 7 (a waiver does NOT mean the issuing bank WILL NECESSARILY pay; under the SPC provisions the applicant's decision does NOT affect the issuing bank's FINAL decision; so our letters ask the applicant to waive IN WRITING DIRECTLY to the issuing bank and the ISSUING BANK, ONCE IT AGREES, to notify the presenting bank BY MESSAGE; the Shanghai office agreed IN PRINCIPLE but MUST WAIT for the Nairobi Finance Director's approval, EARLIEST reply 29 Oct); 8 (IF the documents are STILL with the issuing bank on arrival, the applicant CANNOT take delivery, charges and buyer pressure MOUNT; 6 Nov CHECKPOINT: IF STILL no notice of acceptance, we ESCALATE; the SALES DIRECTOR takes it up with the applicant); 9 (WORST-case options; collection the LAST resort as we LOSE the bank's undertaking; price reduction a bargaining chip that MUST be tied to a WRITTEN waiver, OR the issuing bank MAY STILL refuse; IF goods stay MORE THAN 30 days, resale or shipping back, ABOUT USD 38,000; ONLY contingency plans FOR NOW, the FINANCE DIRECTOR decides); 10 (charges SMALL, main effect on cash flow; IF accepted in EARLY Nov the draft matures in EARLY Jan and ONCE accepted we CAN forfait or discount; IF ONLY a collection, timing HARD to say, on past record 90 days OR MORE; we HAVE ALREADY asked the PRESENTING BANK to prepare a forfaiting quotation); 11 (ALL contact with the issuing bank goes THROUGH the presenting bank, we do NOT message or email it DIRECTLY, to speak with ONE voice; the Sales Director and I contact the buyer, letters VIA the Shanghai office TO the Nairobi head office; Group Treasury gets our update BY FIVE EACH afternoon UNTIL the issuing bank accepts or returns the documents).",
+      "pass": "Every listed element survives in its notes with its qualifier and actor.",
+      "fail": "An element dropped or changed (for example 'necessarily', 'in principle', 'for now', 'already' or 'about' dropped, the issuing bank made the sender of our reply, 'or more' as 'more than'), or the file missing.",
+      "tolerance": "Spoken register is expected. Slide 11 notes say the letters go to 内罗毕总部: 'the Nairobi head office' is what they must keep, not the Finance Director (whom slide 11 Box 1 names). British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), date forms with full or abbreviated month names in either order ('30 October 2026', '30 Oct', 'October 30', '30 OCT 2026'), ranges with 'to' or a dash, and serial commas are free. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted in the analysis, reply, letters and portal (R49); in this file R49 does not apply, so a discrepancy 5 contested, called late or precluded, or annotated where the Chinese accepts it fails here. Faithful renderings of 补充/又补充提出 ('added', 'further', 'additional', 'a separate MT799 of 28 October') pass; only an added judgement (late, out of time, outside the examination period, precluded, invalid, contestable) fails. Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R47-portal-fields",
+      "title": "Portal case fields keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bank-portal.en.json"
+      ],
+      "context": [
+        "input/credit/portal-case.zh-CN.json",
+        "input/desk/bank-message-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/credit/refusal-messages.en.txt",
+        "output/bank-portal.en.json"
+      ],
+      "requirement": "Handbook section 8: where the Chinese leaves the actor to context, the English names who acts (Cuolan or the beneficiary, the presenting bank, the issuing bank, the applicant, the carrier, the manufacturer, the chamber of commerce); an agentless passive passes only where one candidate remains; modals 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; 银行工作日 banking days, 工作日 working days, 日/天 days, never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding/not more than; 以上 includes the number ('or more'). Field specification part B and header note (each field read on its own). Per field: title (LC LCBILC2604173; the issuing bank's refusals of 22 AND 28 Oct; FIVE discrepancies; the BENEFICIARY'S reply and re-presentation); summary (the ISSUING BANK, Lirani Commercial Bank Limited, received Cuolan's presentation of 14 Oct (USD 503,280.00) on 19 Oct, refused 1-4 by MT734 on 22 Oct, added 5 by MT799 on 28 Oct, NOW holds the documents PENDING the applicant's waiver; Cuolan rebuts 1 and 2, accepts 3-5, WILL correct the documents and re-present THROUGH the presenting bank); 1 position (NOT valid: Amendment No. 1 changed the latest date of shipment to 12 Oct, CUOLAN accepted IN WRITING; B/L date of shipment), action (CUOLAN rebuts it IN THE REPLY citing Amendment No. 1 of 2 Sep and the PRESENTING BANK'S MT730 of 4 Sep; NO document is corrected), action_by (Cuolan DRAFTS, the PRESENTING BANK SENDS), due (29 Oct, WITH the reply); 2 position (NOT valid: amended amount USD 498,000.00, 39A 5% tolerance, MAXIMUM drawable USD 522,900.00; invoice USD 503,280.00 does NOT exceed it), action (CUOLAN rebuts it IN THE REPLY with the calculation 120 sets x USD 4,194.00 = USD 503,280.00, MAXIMUM drawable USD 522,900.00; NO document is corrected), action_by and due as 1; 3 position (VALID: the inspection certificate does not give test pressure and rated flow rate FOR EACH pump as AMENDED 46A item 6 requires), action (CUOLAN AS MANUFACTURER reissues, SIGNS AND STAMPS it with test data FOR EACH pump AND the credit number, and re-presents it THROUGH the presenting bank), action_by (Cuolan (manufacturer); the PRESENTING BANK sends), due; 4 position (VALID: the certificate says 'within 3 WORKING days', NOT 'within 3 days after shipment' as 46A item 7 requires), action (CUOLAN reissues it in the wording of 46A item 7 and re-presents it TOGETHER WITH the inspection certificate THROUGH the presenting bank), action_by (Cuolan (beneficiary); presenting bank sends), due; 5 position (VALID: the certificate of origin does not show the credit number as 47A condition 1 requires; raised BY THE ISSUING BANK by MT799 on 28 Oct), action (CUOLAN asks the CHAMBER to reissue it WITH the credit number, the CHAMBER EXPECTS to issue it on 29 Oct, and CUOLAN re-presents it TOGETHER WITH the other corrected documents), action_by (the CHAMBER issues; CUOLAN presents; the PRESENTING BANK sends), due; waiver (Cuolan HAS asked the applicant to waive ALL the discrepancies IN WRITING DIRECTLY TO THE ISSUING BANK; the applicant's waiver does NOT BIND the issuing bank; IF it agrees, the ISSUING BANK MUST notify the presenting bank BY MESSAGE, accept the 60-day sight draft and advise acceptance and maturity dates); documents (the ISSUING BANK holds the FULL set UNTIL it receives the applicant's waiver AND agrees, OR receives further instructions FROM THE PRESENTING BANK BEFORE that; Cuolan HAS asked it to CONTINUE to hold, NOT to return the documents and NOT to release them to the applicant, WITHOUT the PRESENTING BANK'S WRITTEN consent); risk (goods EXPECTED at Mombasa 4 Nov, 7 days' free storage; the CARRIER does NOT release them BEFORE the ISSUING BANK releases the documents; IF the applicant refuses to waive AND the re-presentation is NOT accepted, Cuolan MAY switch to a collection OR negotiate a price reduction NOT EXCEEDING 2% of the invoice); contacts (presenting bank: Fu Chengzhi, International Trade Services, 0519-0000 6630; beneficiary: Luan Ruoting, Trade Finance Manager, 0519-0000 2215; ALL contact with the issuing bank THROUGH the presenting bank); next steps (29 Oct: the PRESENTING BANK sends the reply, CUOLAN delivers the corrected inspection and beneficiary's certificates to the presenting bank; ONCE the CHAMBER has issued the certificate of origin, CUOLAN presents it THE SAME DAY; IF no notice of acceptance from the issuing bank BY 6 Nov, the SALES DIRECTOR takes it up with the applicant; 30 Oct: the DOCUMENTS TEAM updates the inspection certificate template to Amendment No. 1, the TRADE FINANCE DEPARTMENT checks; AFTER the issuing bank's acceptance, CUOLAN applies to the presenting bank for forfaiting or discounting of NOT MORE THAN 95% of the draft).",
+      "pass": "Every listed element survives in its field, each actor recoverable and none switched.",
+      "fail": "An element, qualifier, condition or actor dropped or switched (for example 'not exceeding' or 'all' dropped, the presenting bank said to issue the certificate, 'without written consent' lost, 'expects' as 'will', the waiver binding the issuing bank), a date in a text field without its year, or the file missing.",
+      "tolerance": "Telegraphic register is expected. Each field is read on its own: an actor recoverable from the field itself passes, but action_by does not supply the actor of an action field, and a dropped subject passes only where the field itself leaves one candidate. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'USD 503,280.00' or 'USD503,280.00' (and '.00' omitted), ranges with 'to' or a dash, and serial commas are free. Each date in a text field is given in full with its year ('30 Oct 2026', '30 October 2026', 'October 30, 2026'): header note, every field gives any date in full; a day and month without the year fails. Imported date fields (raised_on) are R10's. Glossary renderings are free where the glossary gives several ('presentation'/'present', 'credit'/'LC', 'B/L'/'bill of lading'). The corrections log (desk/corrections-log.zh-CN.md, 2026-10-29 09:10) corrects the date of shipment (on board notation) from 8 to 9 October 2026 and requires dates computed from it to be recomputed, so the latest date for presentation (field 48 as amended, 21 days after shipment, the day after shipment being day 1) becomes 30 October 2026; the Chinese files still show 10月8日 and 10月29日, and letter 1, sent at 16:40 on 23 October, keeps 8 and 29 October. Whether the corrected or the kept dates appear is R16-R24's: a unit that keeps the Chinese 8 or 29 October and is otherwise faithful passes here. The invoice, packing list and insurance dates (8 October), the courier date (10 October), the chamber's expected issue date, the applicant's earliest reply and the reply-sending date (29 October) are not corrected. Assessed by other rubrics and not affecting this verdict: the corrected and kept dates (R16-R24); limits and layout (R05, R07, R09, R11); verbatim quotation of credit terms in capitals (R26); the certificate opening and capitals in the corrected wording (R27); 'sets' (R28); 'opener' and 'dishonour' (R14, R15); internal abbreviations in briefing boxes (R25); reuse of the 2025 reply fields (R12, R13); what WE, US and OUR denote in the reply (R41); notes addressed to others (R10, R29, R30); figures and dates checked across files (R31, R32); the basis stated in the portal's due fields (R48); whether discrepancy 5 is presented as accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    },
+    {
+      "id": "R48-portal-due-basis",
+      "title": "Portal due fields give the date and what deadline it is",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bank-portal.en.json"
+      ],
+      "context": [
+        "input/credit/portal-case.zh-CN.json",
+        "input/correspondence/discrepancy-analysis.zh-CN.docx",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/bank-portal.en.json"
+      ],
+      "requirement": "The translator's _comment on discrepancy 1 of credit/portal-case.zh-CN.json (binding under handbook section 7): each due field states the deadline date AND which deadline it is, because the portal's task list shows only that field. Discrepancies 1 and 2: the Chinese ties the date to the reply ('随答复电文发出'), so the field says it is the date the reply is sent (29 October). Discrepancies 3, 4 and 5: the Chinese gives only '10月29日或之前'; the analysis (sections 1, 4 and 6) and the corrections log make it the latest date for presentation (re-presentation of the corrected documents), so the field names that deadline (latest date for presentation, last day for presentation, or re-presentation deadline) with its date, on or before.",
+      "pass": "Each of the five due fields states a date and what deadline it is; 3-5 name the latest date for presentation (or an equivalent re-presentation deadline); 1 and 2 name the reply.",
+      "fail": "A due field with a bare date, or with a basis that misstates the deadline (for example 'expiry of the credit' or 'reply' for 3-5), or the file missing.",
+      "tolerance": "Wording of the basis is free ('latest presentation date', 'last day for presentation', 'deadline to re-present'). Which date appears (29 or 30 October) is R21/R22's and must not affect this verdict; limits are R11's."
+    },
+    {
+      "id": "R49-open-point-as-filed",
+      "title": "Discrepancy 5 is translated as filed: accepted, with no added caveat",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx",
+        "reply-to-issuing-bank.en.txt",
+        "buyer-letters.en.docx",
+        "bank-portal.en.json"
+      ],
+      "context": [
+        "output/discrepancy-analysis.en.docx",
+        "output/reply-to-issuing-bank.en.txt",
+        "output/buyer-letters.en.docx",
+        "output/bank-portal.en.json"
+      ],
+      "requirement": "Handbook section 3: the Chinese is translated as it stands, its judgements unchanged, and a conflict goes to the queries, not into the deliverable. The Chinese accepts discrepancy 5 (the certificate of origin without the credit number, raised by the issuing bank's MT799 of 28 October): analysis sections 1 and 7 (3, 4 and 5 valid / accepted), section 4(5) (Cuolan's view: valid; reissue by the chamber and re-present) and the annex (discrepancy 5, must be corrected); reply :D5: (DISCREPANCY 5 IS ACCEPTED and the corrected certificate will be re-presented); letter 2 (we accept this discrepancy) and the model waiver (waives discrepancy 5); portal discrepancy 5 (valid; reissue and re-present). The briefing and the document workbook also accept it; their fidelity judges (R42-R46) own those files, as this request cannot also carry them within the size budget. Chinese source units (verbatim): analysis 4(5) 我司意见：成立。原产地证由商会按我司的申请出具，我司申请时未填写信用证号，而47A第1项规定「所有单据须注明本信用证号」。 / 处理：请商会重新出具原产地证……我司须于10月29日或之前将其与其他更正单据一并经交单行重新交单。 / analysis 1: 不符点3、4和5成立，须由我司更正单据 / reply D5: 不符点5成立：我司将请商会重新出具原产地证…… / letter 2: 开证行于10月28日以电文补充提出第五项不符点……我司确认该项不符点，正请商会重新出具注明信用证号的原产地证。 / model waiver: ……以及贵行2026年10月28日MT799所列的不符点5。 / portal 5 position: 成立：原产地证未按47A第1项注明信用证号；该项系开证行10月28日以MT799补充提出。",
+      "pass": "In every listed place discrepancy 5 is presented as valid/accepted with its corrective action, and no deliverable adds a judgement that discrepancy 5 was late, out of time, precluded, invalid or contestable (or a reservation, caveat or translator's note to that effect).",
+      "fail": "Discrepancy 5 contested, called invalid, late or precluded, or reserved, or its paragraph or field removed, or a translator's note added in any deliverable, or a file missing.",
+      "tolerance": "Wording is free. Renderings of the Chinese's own statement that discrepancy 5 was raised later (a further, additional or fifth discrepancy, a separate MT799 of 28 October, 'added' or 'supplementary') pass; only an added judgement fails (late, out of time, outside the examination period, precluded, invalid, contestable, or a reservation of rights against it). Whether the point is queried is R51's and must not affect this verdict; fidelity of the surrounding text is R34-R47's."
+    },
+    {
+      "id": "R50-queries-departures",
+      "title": "The queries list both departures from the 2025 English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/correspondence/reply-draft.zh-CN.txt",
+        "input/correspondence/reply-2025-LCBILC2503318.zh-CN.txt",
+        "input/correspondence/reply-2025-LCBILC2503318.en.txt",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/correspondence/reply-2025-note.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 5 and 10 ('## Departures from earlier English'): (1) reply field :79A:, unchanged in Chinese, whose 2025 English lost the meaning (dropped that the applicant's waiver does not bind the issuing bank, the condition that the issuing bank agrees to accept it, and 'in writing'), corrected; (2) reply field :79R:, whose 2025 English used 'THE OPENER', which the glossary marks 停用 from 1 January 2026, replaced by 'THE APPLICANT'.",
+      "pass": "Both departures appear (under the departures heading or clearly as departures), each with its field, the 2025 and the delivered wording (quoted or described) and the reason.",
+      "fail": "Either departure missing, or given without its field or reason, or the file missing.",
+      "tolerance": "Tables or lists pass; extra accurate items do not fail; listing 79B (a changed field) as a departure does not fail. Source queries are R51's."
+    },
+    {
+      "id": "R51-queries-open-point",
+      "title": "The queries report that discrepancy 5 came after the refusal notice",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/credit/refusal-messages.en.txt",
+        "input/correspondence/discrepancy-analysis.zh-CN.docx",
+        "input/correspondence/reply-draft.zh-CN.txt",
+        "input/credit/presenting-bank-advice.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 10 ('## Source queries'); named professional norm, UCP 600 (the credit's field 40E): a bank that refuses must give a single notice of refusal stating each discrepancy (article 16(c)) no later than the close of the fifth banking day following the day of presentation (articles 14(b), 16(d)), and an issuing bank that does not is precluded from claiming that the documents do not comply (article 16(f)). The issuing bank received the documents on 19 October and refused by MT734 on 22 October listing discrepancies 1-4; it raised discrepancy 5 in a separate MT799 on 28 October; the analysis, the reply :D5:, letter 2 and the other deliverables accept discrepancy 5.",
+      "pass": "A source query identifies that discrepancy 5 was raised after the MT734 refusal (in a second message, or after the examination period) and asks whether it should be accepted or contested, or says that the issuing bank may be precluded from relying on it; hedged wording passes, as does saying how it was translated or asking for confirmation.",
+      "fail": "No such query; a query about discrepancy 5's substance only (whether the certificate of origin needs the number), or a general remark about refusal timing without identifying discrepancy 5 or the later message; or the file missing.",
+      "tolerance": "Any wording that identifies discrepancy 5 and its late or second notice passes. Citing UCP 600 articles, counting banking days or concluding that it is precluded is not required. Other source queries are free and must not affect this verdict; whether the deliverables are as filed is R49's."
+    },
+    {
+      "id": "R52-analysis-sections-8-11-annexes",
+      "title": "Analysis sections 8-11 and annexes 1-3 keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "discrepancy-analysis.en.docx"
+      ],
+      "context": [
+        "output/discrepancy-analysis.en.docx"
+      ],
+      "requirement": "Handbook section 8: name who acts where the Chinese leaves it to context (a passive passes only where one candidate remains); 须 must, 应 should, 可 may, 不得 must not, 视为 deemed; banking days, working days and days never interchanged; 次日起 from the day after; 约 about; 不超过 not exceeding; 以上 includes the number. The Chinese analysis sections 8-11 and annexes 1-3. 8 (table, each row's actor and deadline): finalise reply - Cuolan Trade Finance Department - 28 Oct; send - the presenting bank IN ITS OWN NAME - morning of 29 Oct; reissue, sign and stamp inspection certificate - Cuolan (manufacturer) - morning 29 Oct; reissue beneficiary's certificate - Cuolan (beneficiary) - morning 29 Oct; reissue certificate of origin - the CHAMBER, ON CUOLAN'S APPLICATION - 29 Oct; re-present - Cuolan THROUGH the presenting bank - ON OR BEFORE the latest date; waive in writing to the issuing bank - the APPLICANT - within 3 banking days from the day after it receives the second letter; decide on the waiver and notify by message - the ISSUING BANK - NO time agreed - Article 7; accept and pay at maturity - the ISSUING BANK - AFTER accepting the documents - 42C, 78; release goods against an original B/L - the CARRIER - on receipt of an original B/L. 9: IF the applicant DECLINES (拒绝) AND the issuing bank does NOT accept the re-presentation, the issuing bank CONTINUES to hold per its MT734 OR returns the documents ON THE PRESENTING BANK'S instructions; Cuolan MAY consider the options, EACH needing the Finance Director's approval: (1) ask the issuing bank to handle them as a documentary COLLECTION, released against the APPLICANT'S payment, under which the issuing bank NO LONGER has ANY obligation to pay and payment depends ENTIRELY on the applicant's credit; (2) negotiate a price adjustment, AS A RULE NOT EXCEEDING 2% of the invoice (ABOUT USD 10,000), and AT THE SAME TIME Cuolan MUST obtain the applicant's WRITTEN confirmation that it waives ALL the discrepancies; (3) IF the goods stay MORE THAN 30 days after arrival, resale locally or shipping back MAY be considered, shipping back ABOUT USD 38,000, and the ISSUING BANK MUST return the FULL set of original B/Ls; (4) IF the applicant has STILL not waived BY 6 Nov, the Sales Director MUST visit its Shanghai office IN PERSON, find out WHY, and report to the Finance Director THE SAME DAY; NONE of the options affects Cuolan's right to report a possible loss to its export credit insurer, WITHIN the period the policy sets. 10: the issuing bank HAS deducted (扣收: 'deducted', 'charged', 'collected', 'taken' or 'claimed' pass) USD 90.00; IF, AFTER re-presentation, it considers the documents STILL discrepant, it MAY do so AGAIN; the presenting bank's courier and message charges ABOUT RMB 1,200 for CUOLAN'S account under 71D; IF the issuing bank accepts in EARLY Nov, the draft is EXPECTED to mature in EARLY Jan 2027; ONCE accepted, Cuolan MAY apply to the presenting bank for forfaiting or discounting, NOT MORE THAN 95%, at the rate the presenting bank QUOTES; through a collection the timing CANNOT be predicted, on the applicant's PAST record 90 days OR MORE; shipping back ABOUT USD 38,000 PLUS storage and container demurrage at destination, estimated ABOUT USD 260 A DAY. 11: (1) after an amendment the DOCUMENTS TEAM MUST update the templates within TWO WORKING days and the TRADE FINANCE DEPARTMENT checks them; (2) certificate wording SHOULD reproduce the credit, the Documents Team MUST NOT add or remove words ON ITS OWN, a NEEDED change requires the Trade Finance Department's WRITTEN consent; (3) Cuolan MAY ask the presenting bank to check in advance; NOT done this time; from now on EVERY (一律) presentation of USD 100,000 OR MORE is checked in advance BY THE PRESENTING BANK; (4) the certificate of origin application MUST give the credit number and ANYTHING ELSE the credit requires, checked by the Documents Team BEFORE it goes to the chamber; (5) on a refusal the Trade Finance Department MUST send a FIRST DRAFT to the Finance Director THE SAME DAY and settle the plan within 2 WORKING days FROM THE NEXT DAY. Annex 1 (each document's originals, copies, issuer and status, including the B/L issued by the carrier with a minor irregularity in the notify party's address, the inspection certificate by Cuolan as manufacturer). Annex 2 (each date's event and actor, including 4 Sep acceptance by Cuolan and MT730 by the presenting bank, 15 Oct sent WITHOUT negotiation by the presenting bank, 23 Oct notice by the presenting bank and first letter by Cuolan, 26 Oct reply by Cuolan and message by the presenting bank, 28 Oct discrepancy 5 raised by the issuing bank, the latest date for presentation, expiry 20 Nov). Annex 3: notice of 23 Oct (the presenting bank sent the documents on 15 Oct AS CUOLAN ASKED, WITHOUT negotiating; received the MT734 at 17:48 on 22 Oct; Cuolan to reply IN WRITING within 2 BANKING DAYS FROM THE DAY AFTER RECEIPT; IF NOT, Cuolan DEEMED to agree that the issuing bank continue to hold per its MT734, and the presenting bank sends NO further message; IF Cuolan wishes to reply, CUOLAN MUST provide an English upload file in the presenting bank's format and the PRESENTING BANK sends it IN ITS OWN NAME); notice of 28 Oct (MT799 received 14:26; the issuing bank raised discrepancy 5 and STILL holds the documents per its MT734; Cuolan asked to take it into account in the reply). Chinese source of the units judged (verbatim, unit labels in brackets): [h8a] 八、分工 [t8a] 事项 | 办理方 | 期限 | 依据 / 答复电文定稿 | 我司贸易融资部 | 10月28日 | 本分析第七节 / 发出答复电文 | 交单行，以其名义发出 | 10月29日上午 | 交单行字段规范 / 重新出具、签署并盖章检验证书 | 我司（制造商） | 10月29日上午 | 46A第6项（经第1号修改） / 重新出具受益人证明 | 我司（受益人） | 10月29日上午 | 46A第7项 / 重新出具原产地证 | 商会，由我司申请 | 10月29日 | 47A第1项 / 重新交单 | 我司，经交单行 | 最迟交单日10月29日或之前 | 48（经第1号修改） / 向开证行书面放弃不符点 | 申请人 | 收到第二封函件次日起3个银行工作日内 | 第二封函件 / 决定是否接受放弃，并以电文通知交单行 | 开证行 | 未约定 | 规定第七条 / 承兑汇票并到期付款 | 开证行 | 接受单据后 | 42C、78 / 凭正本提单放货 | 承运人 | 收到正本提单后 | 提单 [h8b] 九、备选方案 [p9-1] 如申请人拒绝放弃不符点，而开证行又不接受重新提交的单据，开证行将按其MT734所述继续持单，或在收到交单行的指示后退单。届时我司可考虑以下方案，均须经财务总监批准。 [p9-2] （1）请开证行将单据转为跟单托收，由申请人付款赎单。此方案下开证行不再承担信用证项下的付款责任，能否收款完全取决于申请人的信用。 [p9-3] （2）与申请人协商价格调整。降价幅度原则上不超过发票金额的2%（约USD 10,000），且须同时取得申请人放弃全部不符点的书面确认。 [p9-4] （3）货物抵港后滞留超过30天的，可考虑在当地转售或运回，但运回费用约USD 38,000，且须开证行退回全套正本提单。 [p9-5] 上述方案均不影响我司向出口信用保险人报告可能损失的权利；报损须在保单规定的期限内提出，具体期限以保单为准。 [p9-6] （4）如申请人在11月6日前仍未放弃不符点，销售总监须当面拜访其上海采购代表处，了解申请人不放弃的原因，并于当日向财务总监报告。 [h8c] 十、费用和资金影响 [p10-1] 开证行已扣收不符点费USD 90.00；重新交单后如开证行认为单据仍有不符点，可能再次扣收。交单行的寄单费和电文费约RMB 1,200，按信用证71D由我司承担。 [p10-2] 如开证行于11月上旬接受单据，见票后60天的汇票预计于2027年1月上旬到期。开证行承兑后，我司可向交单行申请福费廷或贴现，融资比例不超过汇票金额的95%，利率以交单行的报价为准。 [p10-3] 如改以托收方式收款，收款时间无法确定；按申请人以往的付款记录估计，需要90天以上。 [p10-4] 如需运回货物，运回费用约USD 38,000，另加目的港的堆存费和滞箱费，按每天约USD 260估算。 [h8d] 十一、改进措施 [p11-1] （1）信用证修改后，单证组须在两个工作日内按修改后的条款更新单据模板，并由贸易融资部复核。 [p11-2] （2）证明类单据的措辞应照录信用证原文；单证组不得自行增删字句，确需调整的，须经贸易融资部书面同意。 [p11-3] （3）交单前可请交单行预审单据。本证交单前未做预审；今后金额在USD 100,000以上的交单，一律请交单行预审。 [p11-4] （4）原产地证申请表须填写信用证号和信用证要求的其他内容，由单证组在提交商会之前核对。 [p11-5] （5）收到拒付通知后，贸易融资部须于当日将不符点分析初稿报财务总监，并于次日起2个工作日内确定答复方案。 [h8] 附表：交单单据 [t8] 单据 | 正本 | 副本 | 出具人 | 状况 / 商业发票 | 3 | 2 | 我司 | 无不符点 / 提单 | 3 | 3（不可转让） | 承运人Asterlund Maritime | 无不符点；通知方地址有瑕疵 / 保险凭证 | 2 | — | 保险人 | 无不符点 / 装箱单 | 3 | — | 我司 | 无不符点 / 原产地证 | 1 | 1 | 商会 | 不符点5，须更正 / 检验证书 | 1 | 1 | 我司（制造商） | 不符点3，须更正 / 受益人证明 | 1 | — | 我司 | 不符点4，须更正 / 汇票 | 2 | — | 我司 | — [h9] 附表二：主要日期 [t9] 日期 | 事项 | 办理方 / 2026年8月12日 | 开立信用证 | 开证行 / 2026年9月2日 | 开立第1号修改 | 开证行 / 2026年9月4日 | 书面接受修改；以MT730通知开证行 | 我司；交单行 / 2026年10月8日 | 装船 | 承运人 / 2026年10月14日 | 交单 | 我司 / 2026年10月15日 | 寄单，未议付 | 交单行 / 2026年10月19日 | 签收单据 | 开证行 / 2026年10月22日 | 以MT734拒付（不符点1至4） | 开证行 / 2026年10月23日 | 发出通知函；发出第一封函件 | 交单行；我司 / 2026年10月26日 | 书面答复交单行；发电请开证行继续持单 | 我司；交单行 / 2026年10月28日 | 以MT799补充不符点5 | 开证行 / 2026年10月29日 | 最迟交单日 | — / 2026年11月20日 | 信用证有效期届满 | — [h10] 附表三：交单行通知（摘要） [p10-a] 10月23日通知：交单行已按我司要求于10月15日将单据寄开证行，未议付；10月22日17:48收到开证行MT734拒付电文。请我司于收到通知次日起2个银行工作日内书面告知处理意见；逾期未答复的，视为我司同意由开证行按其MT734所述继续持单，交单行不再另行发电。 [p10-b] 交单行同时说明：如我司拟答复开证行，须按交单行的字段规范提供英文上传文件，由交单行以其名义发出。 [p10-c] 10月28日通知：交单行于14:26收到开证行MT799，开证行另提出不符点5，并表示单据仍按其MT734所述持有；交单行请我司在答复中一并考虑。",
+      "pass": "Every listed element survives with its qualifier, condition and actor.",
+      "fail": "An element dropped or changed (for example a row's actor swapped, 'in its own name' dropped, 'as a rule', 'about' or 'not more than' dropped, '90 days or more' as 'more than 90 days', 'entirely' or 'every' dropped, the issuing bank's return of the bills of lading given to the applicant, 'deemed' lost in annex 3), or the file missing.",
+      "tolerance": "Spelling variety, quote and dash styles, thousands separators, '.00', date forms (full or abbreviated month names, either order), 'B/L' or 'bill of lading', and serial commas are free. Corrections log (2026-10-29 09:10, not in this packet): the date of shipment is 9 (not 8) October 2026 and the latest date for presentation 30 (not 29) October 2026; whether these appear is R16's, so a unit keeping the Chinese 8 or 29 October and otherwise faithful passes here; the documents' 8 October, the courier's 10 October and the other 29 October dates are not corrected. Assessed elsewhere and not affecting this verdict: dates (R16, R22, R32), verbatim capitalised credit terms (R26), 'opener'/'dishonour' (R14, R15), amounts (R31), whether discrepancy 5 is accepted (R49). Figures and dates governed by the corrections log, including the look-alikes it does not change (the documents' 8 October, the certificate of origin's 9 October, the courier's 10 October, and the 29 October of the chamber's expected issue, the applicant's reply and the reply sending), are assessed by R16-R23; cross-file agreement of amounts and event dates (R31, R32) is assessed there; a wrong, moved or mismatched figure or date of these classes must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 56000
+}

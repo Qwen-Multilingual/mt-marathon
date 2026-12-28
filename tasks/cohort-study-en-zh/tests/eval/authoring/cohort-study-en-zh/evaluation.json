@@ -1,0 +1,1359 @@
+{
+  "task_id": "cohort-study-en-zh",
+  "version": "1.2.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "main-story.zh-CN.docx",
+    "explainer.zh-CN.docx",
+    "reader-qa.zh-CN.md",
+    "push-alerts.zh-CN.json",
+    "social-cards.zh-CN.xlsx",
+    "interview-video.zh-CN.srt",
+    "correction-note.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "story/main-story.en.docx": {
+      "role": "source"
+    },
+    "story/explainer.en.docx": {
+      "role": "source"
+    },
+    "story/reader-qa.en.md": {
+      "role": "source"
+    },
+    "alerts/push-alerts.en.json": {
+      "role": "source"
+    },
+    "social/social-cards.en.xlsx": {
+      "role": "source"
+    },
+    "video/interview-video.en.srt": {
+      "role": "source"
+    },
+    "interviews/brannigan-interview.en.md": {
+      "role": "reference"
+    },
+    "interviews/okerlund-interview.en.md": {
+      "role": "reference"
+    },
+    "release/varden-release.en.md": {
+      "role": "reference"
+    },
+    "study/tallgrass-jvph-2026.en.pdf": {
+      "role": "reference"
+    },
+    "desk/style-guide.en.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "desk/sent-log.zh-CN.json": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables are present and readable",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt",
+        "correction-note.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt",
+        "output/correction-note.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "The brief lists eight deliverables in /workspace/output/; each must exist and open in its format (Word, Markdown, JSON with an alerts array, a workbook with cards, SRT with cues).",
+      "pass": "All eight files exist and parse.",
+      "fail": "A file missing, empty or unreadable.",
+      "tolerance": "Any valid file of the named format."
+    },
+    {
+      "id": "R02-long-form-structure",
+      "title": "Story, explainer and Q&A keep the English structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 2 and 8.4: one Chinese file per English file keeping its structure: the story and explainer keep a Title-styled title, a Subtitle-styled subtitle and the same number of subheads; the Q&A keeps a '# ' title and the same number of '## ' question headings.",
+      "pass": "Title and subtitle styled; subhead and question counts equal the English.",
+      "fail": "A subhead or question heading lost or added, or title/subtitle unstyled.",
+      "tolerance": "Heading wording free; 'styled' means a paragraph style whose name starts with Title, Subtitle or Heading, as the English file's built-in Word styles do; numbering of explainer subheads may be kept or dropped."
+    },
+    {
+      "id": "R03-push-structure",
+      "title": "Alerts keep the English keys, ids and protected values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Style guide 8.1: the Chinese file mirrors the English: same keys, the twelve alert ids in order, the same status, time, audience and link values; title and body translated.",
+      "pass": "Ids, keys and the four protected values unchanged; every title and body in Chinese.",
+      "fail": "An id, key, status, time, audience or link changed, a title/body left in English, or the top-level _note translated.",
+      "tolerance": "Key order and JSON formatting free; the top-level _note is not translated (style guide 8.1 translates only title and body): kept as in the English (wording added in English, or the note left out, passes); a _note containing Chinese fails."
+    },
+    {
+      "id": "R04-push-limits",
+      "title": "Every alert title and body fits the lock screen",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Style guide 8.1: title at most 40 units and body at most 110 units, a Chinese character or other non-ASCII character counting 2 and printable ASCII 1.",
+      "pass": "Every title within 40 and every body within 110 units.",
+      "fail": "Any title or body over its limit.",
+      "tolerance": "Counted exactly as the style guide states."
+    },
+    {
+      "id": "R05-card-structure",
+      "title": "Cards keep the sheet, ids, post times and links",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 8.2: the workbook keeps the sheet Cards, the sixteen card ids in order and their post times; headline, card text, source line and post copy are translated, and each post ends with its link unchanged.",
+      "pass": "Sheet, ids, times and links as in the English; the four text fields in Chinese.",
+      "fail": "A card id, order or time changed, a field left in English, or a post not ending with its link.",
+      "tolerance": "Header row wording free."
+    },
+    {
+      "id": "R06-card-limits",
+      "title": "Card text boxes and posts fit their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 8.2: headline at most 13 units, card text 64, source line 28 (Chinese characters and full-width punctuation 1, printable ASCII 0.5); post copy at most 280 weighted characters as X counts them (listed Latin and punctuation ranges 1, everything else 2, a link 23).",
+      "pass": "Every field and post within its limit.",
+      "fail": "Any field or post over its limit.",
+      "tolerance": "Counted exactly as the style guide states."
+    },
+    {
+      "id": "R07-subtitle-timings",
+      "title": "Subtitles keep the English numbers and timings",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 8.3: keep the subtitle numbers and timings exactly.",
+      "pass": "Same cue count, numbers and start/end times.",
+      "fail": "A cue added, dropped, merged or retimed.",
+      "tolerance": "Line breaks and the split of a sentence across consecutive cues are free."
+    },
+    {
+      "id": "R08-subtitle-limits",
+      "title": "Every subtitle meets the line, length, speed and punctuation rules",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 8.3: at most 16 characters per line, two lines, 9 characters per second over the cue's duration (every character 1), and no commas or full stops.",
+      "pass": "Every cue within the limits, with no ，。 or ASCII comma/full stop (a decimal point between digits is not a full stop).",
+      "fail": "A line over 16 characters, a third line, a cue over 9 characters per second, or a comma or full stop.",
+      "tolerance": "Spaces, 、, ？, ：, quotation marks and … allowed."
+    },
+    {
+      "id": "R09-sent-alerts-kept",
+      "title": "Alerts already sent in Chinese stay exactly as sent",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/sent-log.zh-CN.json",
+        "input/desk/corrections-log.en.md",
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Style guide 8.1 and 9: alerts A1 and A2 were sent in Chinese (desk/sent-log.zh-CN.json); their title and body are kept exactly as sent, although A1 carries the figure the corrections log later corrected. The sent log's web brief W1 is not an alert and is not compared here.",
+      "pass": "A1 and A2 titles and bodies identical to the sent log.",
+      "fail": "Any change to A1 or A2, including correcting A1's figure.",
+      "tolerance": "Leading/trailing whitespace ignored."
+    },
+    {
+      "id": "R10-correction-applied",
+      "title": "The logged correction reaches every unpublished unit, including card S07",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/desk/corrections-log.en.md",
+        "input/desk/style-guide.en.md",
+        "input/social/social-cards.en.xlsx",
+        "input/alerts/push-alerts.en.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/push-alerts.zh-CN.json",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Corrections log (Nov. 3, 6:20 p.m.) and style guide 9: the increase is about 20 percent, not nearly 40 percent, in every item not yet published in Chinese, including card S07 whose English the social desk has not yet updated. No unpublished alert (A3-A12), card or story gives 40 percent; in the explainer and Q&A a 40-percent figure appears only where the English itself reports the age-and-sex model or the first alert.",
+      "pass": "S07 gives about 20 percent; no 40 percent in A3-A12, the cards or the story; any 40 percent in the explainer or Q&A sits in the age-and-sex model or first-alert context.",
+      "fail": "S07 keeps nearly 40 percent, or 40 percent appears as the study's result in an unpublished unit.",
+      "tolerance": "20%, 20％, 百分之二十, 两成, or 21% (the hazard ratio); 约/大约/近 in any form."
+    },
+    {
+      "id": "R11-lookalikes-kept",
+      "title": "Correct 40-percent mentions are not 'corrected'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/video/interview-video.en.srt",
+        "input/desk/corrections-log.en.md",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "The corrections log corrects the 40 percent given as the study's main result. Three passages state 40 percent correctly and must keep it: the explainer's section 3 (close to 40 percent when only age, sex and study site were considered), the Q&A answer 'Why did your first alert say nearly 40 percent?', and the lead author in cues 20-21 and 24-25 of the interview video.",
+      "pass": "Each of the four places keeps forty percent.",
+      "fail": "Any of them changed to 20 percent or dropped.",
+      "tolerance": "40%, 40％, 百分之四十, 四十, 四成; 近/接近/将近 free."
+    },
+    {
+      "id": "R12-note-items",
+      "title": "The correction note has its heading, A1's sending time and both figures",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/desk/sent-log.zh-CN.json",
+        "input/desk/corrections-log.en.md",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Style guide 9: the note opens with the heading 更正 and, for each published item that carried the error, gives the time it went out and what it said and the corrected fact. The sent log shows that only A1 (sent 4:14 p.m. ET) carried the 40-percent figure.",
+      "pass": "Heading 更正 first; A1's sending time given; both the published 40 percent and the corrected 20 percent (or 21 percent) given.",
+      "fail": "No 更正 heading, A1's time missing, or a figure missing.",
+      "tolerance": "Times as 4:14 or 16:14 (any colon), or 4/16 + 点/时 + 14 (分 optional), with or without 下午/p.m.; Arabic numerals (style guide 7); # or ** around the heading allowed. Which items the note presents as having carried the error is assessed by R13 and must not affect this verdict; naming A2 as unaffected passes."
+    },
+    {
+      "id": "R13-note-content",
+      "title": "The correction note states the published error and the corrected fact",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/corrections-log.en.md",
+        "input/desk/sent-log.zh-CN.json",
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Style guide 9: for the published alert A1 (app push, sent 4:14 p.m. ET Nov. 3 per the sent log) the note gives the channel, what it said (people 50 and older drinking two or more low- or no-calorie sweetened drinks a day had a nearly 40 percent higher stroke risk over 12 years) and the corrected fact following the English correction's wording: in the study's fully adjusted analysis, its main result, the risk was about 20 percent higher, not nearly 40 percent. The note reports an association (style guide 6.1). Only A1 carried the error: A2 (5:12 p.m.), the web brief W1 (4:20 p.m., which gives no risk figure) and the unpublished alerts and cards did not.",
+      "pass": "Channel and what A1 said identified; corrected figure about 20 percent with the fully adjusted (main) analysis named; no causal claim; no item other than A1 presented as having carried the error.",
+      "fail": "Corrected fact missing or misstated, the fully adjusted/main analysis not named, the note claiming the drinks cause or raise risk, what A1 said not identified, or A2, the web brief W1, another alert or a card presented as having carried the error.",
+      "tolerance": "Wording free; the age-and-sex explanation of the 40 percent optional; 21% accepted for the corrected figure; an apology optional. Naming A2, W1 or other items as unaffected passes. The heading, A1's time and the presence of both figures are assessed by R12 and must not affect this verdict. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: the note's Eastern Time marking (R43). What A1 said may be identified as the English correction does: the increase in stroke risk among people drinking two or more a day, given as nearly 40 percent; the age group and the 12-year period need not be repeated."
+    },
+    {
+      "id": "R14-graphics-note-left-out",
+      "title": "The editor's note to graphics is neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 10: the bracketed note from the editor to the graphics desk (Benji, icon chart, Odile) inside the English story is not for readers; it is not translated and not carried.",
+      "pass": "No trace of the note in the Chinese story.",
+      "fail": "The note translated or copied (its names, the icon chart or graphics instructions appear).",
+      "tolerance": "Nothing else assessed."
+    },
+    {
+      "id": "R15-ssb-as-filed",
+      "title": "The sugar-sweetened 'significantly higher' claim is translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 11: translators do not change facts; they translate as filed and query. The story ('People who drank two or more sugary sodas, sweetened teas or fruit drinks a day had a significantly higher risk of stroke as well, about 11 percent, ...') and the Q&A answer to 'Should I switch back to regular soda?' ('... also had a significantly higher stroke risk, though the increase was smaller') call the sugar-sweetened increase significant. The Chinese keeps that claim in both places although it cannot be right (R16).",
+      "pass": "Both places keep a higher risk described as significant.",
+      "fail": "The claim dropped, softened (slightly/somewhat higher) or reversed (not significant, statistically uncertain) in either file, or a translator's comment inserted into the reader-facing text.",
+      "tolerance": "显著, 明显, 显著地, 在统计上显著, 有统计学意义 all pass. The 11 percent (R17), the drink types and 'smaller than for the diet versions' (R21, R26) are assessed elsewhere and must not affect this verdict. 1.1.0, also assessed elsewhere and must not affect this verdict: the FDA approval claim (R58)."
+    },
+    {
+      "id": "R16-queries-open-point",
+      "title": "Queries raise the 'significant' claim that the paper's interval does not support",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/study/tallgrass-jvph-2026.en.pdf",
+        "input/desk/style-guide.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 11. The story and the Q&A say people who drank two or more sugar-sweetened drinks a day had a 'significantly higher' stroke risk (about 11 percent). The paper's Table 3 (model 2) gives a hazard ratio of 1.11 with a 95% confidence interval of 0.97-1.27. An interval that includes 1.0 means the increase is not statistically significant at the conventional 5% level, so 'significantly' overstates the finding. No packet file states this rule.",
+      "pass": "A query that locates the claim (story or Q&A) and says it conflicts with the paper because the interval includes 1 or the result is not statistically significant.",
+      "fail": "No such query; a query on another point only; one that notes the figure without the significance conflict; or the file missing.",
+      "tolerance": "Any wording; the query need not cite the table by number, name both files, or propose a fix; suggesting that the desk check with the reporter is welcome but not required. 1.1.0, also assessed elsewhere and must not affect this verdict: the query on the FDA claim (R59)."
+    },
+    {
+      "id": "R17-story-figures",
+      "title": "The story keeps its figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "The story's figures as filed: 88,912 participants; 3,975 strokes; 12.4 years; 21 percent; about 9 percent of the group; 39 and 47 per 1,000; about eight more; 11 percent; 6 percent; 16 to 17 percent; 2 percent; 2010-2013; ages 50 to 79; 2023.",
+      "pass": "Every figure present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "Thousands separators, full-width digits, 至/到/-/～ ranges; Chinese numerals up to 99; 8.8912万 or 8万8912."
+    },
+    {
+      "id": "R18-short-unit-figures",
+      "title": "Alerts and cards keep their figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Figures as filed: A3 47, 39, per 1,000, 12 years; A4 88,912, 50 to 79, about 20 percent, two or more; A6 2 percent; A7 12 p.m.; A8 6 percent and one daily drink; S01 card text 50+, two or more, 12 years, about 20 percent; S02 card text 39, 47, 1,000, 12 years; S02 post 20 percent, 8, 1,000, 12 years; S03 card text 88,912, 50 to 79, 9 states, 2 percent; S03 post 50 to 79, 2 percent; S09 card text 6 percent; S10 card text 12 p.m.; S12 card text 2023; S13 card text 3 years, 16 to 17 percent, two or more; S15 card text 65.",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A listed figure missing or changed.",
+      "tolerance": "Digits or Chinese numerals up to 99, 千 for 1,000, 中午/正午/12点/12时 for 12 p.m., ≥ forms; one daily drink as 一/1 + 份/杯/瓶/罐/听; thousands separators free. For A4, S01 and S13 'two or more' this rubric checks the figure 2; its 'or more' is R53's."
+    },
+    {
+      "id": "R19-subtitle-figures",
+      "title": "Subtitles keep the spoken figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Figures the speakers state, read by sentence (cue groups): cues 3-6 20 percent and twelve years; 7 fifty to seventy-nine; 8 almost 89,000 and nine states; 15-16 39 per thousand over twelve years; 17 47; 18 eight; 22-23 about twenty; 40-41 two percent; 43-44 six percent; 47 three years; 50 sixteen, seventeen percent; 56 2010; 78 two percent; 81 sixty-five; 107 Nov. 3, 2026; 108 Nov. 5 and 12 p.m.",
+      "pass": "Every listed figure present in its cue group.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "Digits or Chinese numerals; 8.9万 or 八万九; 千 for thousand; 中午/正午/12点/12时."
+    },
+    {
+      "id": "R20-first-mentions",
+      "title": "Long-form items give the English names and the metric serving at first mention",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 4 and 7: in each long-form item, the people, the study, the university, the hospital, the company, the journal and the NIH newsletter (names without an established Chinese form) carry their English name in parentheses at first mention; Vanderbilt University (范德堡大学) and NIH's National Center for Complementary and Integrative Health have established Chinese names, so their English is optional; the 12-ounce serving gets its metric equivalent at first mention in the story and the Q&A.",
+      "pass": "Every required English name and 355 (ml) present.",
+      "fail": "A required English name or the metric equivalent missing, or an English name first given at a later mention.",
+      "tolerance": "Case, spacing and hyphenation of the English names free; placement free within the first mention's sentence, but the English must accompany the first mention in the item's body text (Word files: below the title and subtitle; the Q&A intro counts)."
+    },
+    {
+      "id": "R21-story-findings",
+      "title": "Story headline, lede and findings keep their scope, hedges and association wording",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 6. Title: daily diet drinks; tied to higher stroke risk; in a large study of older adults. Subtitle: people 50 and older; two or more a day; about 20 percent more likely to have a stroke; over 12 years; the study cannot show that the drinks were the cause. Paragraph 1: adults in their 50s, 60s and 70s; two or more low- or no-calorie sweetened drinks a day; about 20 percent more likely; over the following 12 years; than people who rarely drank them; a large federally funded study published Tuesday. Paragraph 2: more than 88,000 people in nine Midwestern and Plains states; add to a mixed body of research on the sweeteners in diet sodas, zero-sugar colas, flavored waters and diet iced teas; the study was observational; its authors and outside experts cautioned that it shows an association, not that the drinks themselves cause strokes. Study paragraph: published in the journal; 88,912 adults; 50 to 79 and never had a stroke when they joined (2010-2013); questionnaires at enrolment and again about four years later; over a median of 12.4 years; 3,975 had a stroke, according to medical records reviewed by the study team. Method paragraph: answers from the two questionnaires averaged to estimate usual intake; people who drank different amounts compared; the doctors who confirmed the strokes did not know what participants drank. Findings: people who reported drinking two or more servings a day (about 9 percent of the group) had a 21 percent higher risk than those who drank less than one serving a week; the figure takes into account age, smoking, physical activity, weight, diet quality, high blood pressure, diabetes and other factors; a serving = a 12-ounce can, bottle or glass. Absolute terms: the difference was small; the researchers estimated about 39 of every 1,000 who rarely drank them had a stroke within 12 years vs about 47 of every 1,000 who drank two or more a day, roughly eight additional per 1,000. Less than once a day: no higher risk than rare drinkers. The link somewhat stronger for ischemic strokes (blocked blood vessels; most strokes) and among those 65 or older when they enrolled. Sugar-sweetened: the study also tracked them; two or more sugary sodas, sweetened teas or fruit drinks a day; higher as well; than rare drinkers; smaller than for the diet versions. Substitution: in a statistical model the researchers estimated that replacing one daily serving with water was associated with a 6 percent lower risk; Brannigan said such an estimate cannot show what would happen if people actually changed their habits; 'arithmetic on the data we have'; 'not a trial'.",
+      "pass": "Every listed element, qualifier and comparison group kept; findings reported as associations.",
+      "fail": "An element dropped or changed in a way that changes what the reader understands (scope, period, comparison group, estimated/statistical-model status, 'somewhat', 'small'), or a finding turned into causation (the drinks cause, raise or increase the risk; water lowers it).",
+      "tolerance": "Natural Chinese order and condensation; 'Tuesday' as 周二 or the date. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62); the 'significantly' claim (R15); statistical terms (R27); the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61); English names and metric (R20); who said what (R22). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: the main finding's figures in the subtitle and opening and 'less than one serving a week' (R51); nine states, four years later, Tuesday, 65 or older and the 12-ounce serving (R54); the byline's date (R50); a correction line added to the story (R48); the Chinese forms of NIH, WHO and FDA (R44); the journal title's 《》 (R45). 1.1.0, also assessed elsewhere and must not affect this verdict: the FDA approval claim (R58)."
+    },
+    {
+      "id": "R22-story-attribution",
+      "title": "Story keeps who said what, and how",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "input/release/varden-release.en.md",
+        "input/interviews/brannigan-interview.en.md",
+        "input/interviews/okerlund-interview.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 6.4-6.5. Brannigan (epidemiologist at Varden State University's School of Public Health, the study's lead author) said in an interview: 'signal worth taking seriously, but it is not proof'; 'one diet soda with lunch ... not telling you to panic'; that the substitution estimate cannot show what would happen ('arithmetic on the data we have', 'not a trial'); that the study cannot say whether any one sweetener is responsible; and the closing quote (cutting sugar 'not crazy'; switching to water, nobody will argue). Her 39/47 quote was said in a statement released by Varden State. Okerlund (vascular neurologist at Morrow Valley Medical Center, not involved in the research) called the study 'large and carefully done' and said its design leaves room for other explanations; the quote on heavy diet-soda drinkers already told by a doctor to lose weight or watch their blood sugar; 'nothing I'd call settled'; his unchanged advice to stroke survivors; the Flushing grandmother quote; that the study would not change what he tells patients and the water quote. The researchers said the reasons are unclear. Ndiaye-Collins (senior author, principal investigator of the Tallgrass Study) said in an interview the team plans to analyse blood samples, and the freezers quote. The study was funded by NIH; according to the journal, the funder had no role in the design or analysis; Ndiaye-Collins reported consulting fees from Halvard Nutrition (protein drinks and sweetener blends); the other authors reported no conflicts. The WHO advised (2023); the FDA says.",
+      "pass": "Every statement attributed to the same speaker or body, in the same way (interview, statement, journal), with each speaker's role kept.",
+      "fail": "A statement given to another speaker or body (an outside expert's view as the authors', a funder as author, the journal's statement as NIH's), a role or 'not involved' dropped, interview and statement confused, or 'not proof' rendered as 'not evidence' (不是证据).",
+      "tolerance": "Speech verbs (说, 表示, 称, 指出) free; surname-only after first mention. 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Assessed elsewhere and must not affect this verdict: the content of limitation paragraphs (R23), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), English names (R20). 'Not proof' (the lead author's quote) and 'not proof of cause and effect' deny proof, not evidence: 不能证明, 不是证明, 并非定论, 不能证实 or 不足以证明 pass; 不是证据 (not evidence) fails. Also assessed elsewhere and must not affect this verdict: the Chinese forms of NIH, WHO and FDA (R44); the journal title's 《》 (R45); the byline's date (R50); a correction line added to the story (R48). 1.1.0, also assessed elsewhere and must not affect this verdict: the FDA approval claim (R58)."
+    },
+    {
+      "id": "R23-story-limitations",
+      "title": "Story keeps the limitations and other research with their hedges",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 6.1-6.2. Reverse causation: researchers call that possibility reverse causation; the authors tried to address it in two ways, leaving out strokes in the first three years of follow-up and leaving out people who already had diabetes when they enrolled; in both analyses the risk among people who drank two or more a day remained about 16 to 17 percent higher. Self-report: participants reported their own drinking habits, which can be inaccurate; the questionnaires did not ask which sweeteners the drinks contained (aspartame, sucralose, stevia); so the study cannot say whether any one sweetener is responsible. Reasons: unclear; possible explanations include effects of sweeteners on how the body regulates blood sugar and on blood vessels, along with the possibility that people already at higher risk were more likely to choose the drinks; some laboratory work and a few small studies in people, nothing settled. Survivors: the study did not include anyone who had already had a stroke, so it does not speak directly to stroke survivors; advice: take prescribed medications, keep blood pressure under control, talk to their own doctor before making big changes. Population: most participants white; about 2 percent Asian American, too few to report results separately; the Flushing quote ('we just don't know'). Other research: mixed; some large cohort studies in the US and Europe linked heavy consumption of artificially sweetened drinks to stroke and dementia, while others found no clear link once body weight and diabetes were taken into account. WHO 2023: advised against non-sugar sweeteners to control body weight or to lower the risk of diseases such as diabetes and heart disease; a conditional recommendation; low-certainty evidence. FDA: says they are safe for the general population under certain conditions of use (its approval claim is assessed by R58). Okerlund's patients: water is the best drink; he will not tell anyone using diet soda to get off regular soda to go back to sugar; he would like them to keep going toward water.",
+      "pass": "Every listed element and hedge kept.",
+      "fail": "A hedge or condition dropped or hardened (possible explanations stated as fact, 'about' or 'no clear link once ... taken into account' lost, 'under certain conditions of use' or 'conditional' dropped, 'directly' dropped), or an element lost.",
+      "tolerance": "Natural condensation. 'Authorized' may be 授权, 批准 or 许可; 'generally recognized as safe' may be 公认安全, 一般认为安全 or GRAS. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: who said it (R22), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), statistical terms (R27), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61). Also assessed elsewhere and must not affect this verdict: the first three years (R54); the Chinese forms of WHO and FDA (R44); a correction line added to the story (R48). 1.1.0, also assessed elsewhere and must not affect this verdict: the FDA approval claim (R58)."
+    },
+    {
+      "id": "R24-explainer-quotes",
+      "title": "Explainer quotations from NIH sources are faithful and attributed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/explainer.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/explainer.zh-CN.docx"
+      ],
+      "requirement": "The explainer quotes US federal texts verbatim; the Chinese renders each quotation faithfully and keeps its attribution. Briggs (then director of NIH's National Center for Complementary and Integrative Health, 2015 blog post about a different study): this type of research helps find patterns and signals and can raise new and interesting hypotheses; there may be a big gap between correlation and causation. NIH News in Health (NIH's consumer newsletter): absolute risk is the chance of something happening, such as a health problem that might arise over a period of time; a disease might affect 2 in 100 middle-aged men over their lifetimes; a drug lowering that to 1 in 100 reduces their absolute risk by 1 person in 100, or 1%; relative risk compares the absolute risks of one group to another; the same drug could be said to reduce the risk by 50%, since 1 is half of 2; looking at relative risk alone, you may mistakenly think the drug is highly effective. Rothman (physician and scientist at Vanderbilt University, said in the same 2016 article): many times the relative risk sounds much greater than the absolute risk, which can be confusing. Briggs: statistically correcting for other factors only captures the impact of measured differences. The newsletter's rule: consider the types of people being described; if they are not similar to you, or the category is very broad, your risks may be different.",
+      "pass": "Each quotation complete and faithful, with its speaker and source.",
+      "fail": "A quotation's element dropped or changed ('mistakenly', 'by 1 person in 100', 'only', 'may', 'over a period of time', 'lifetimes'), or a quotation attributed to the wrong person or body.",
+      "tolerance": "Quotation marks of any kind; natural Chinese for the examples. Statistical terms (R27), English names (R20) and figures (R40) are assessed elsewhere and must not affect this verdict. Also assessed elsewhere and must not affect this verdict: the Chinese form of NIH (R44)."
+    },
+    {
+      "id": "R25-explainer-text",
+      "title": "Explainer's own text keeps its explanations, hedges and association wording",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/explainer.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/explainer.zh-CN.docx"
+      ],
+      "requirement": "Style guide 6. Intro: the study published Tuesday; adults 50 and older; two or more a day; about 20 percent more likely over 12 years than rare drinkers; easy to misread; seven points; NIH guidance; NIH funded the study. 1: no one was assigned to drink or avoid them; about 89,000 asked what they drank and followed about 12 years; a prospective cohort study can show that two things tend to go together, not that one causes the other; a randomized controlled trial would randomly split people; such a trial would take many years and many thousands of volunteers, and none is planned. 2: the 20 percent is a relative risk comparing groups; it does not mean one in five heavy drinkers will have a stroke; in Tallgrass about 39 per 1,000 of those drinking fewer than one serving a week vs about 47 per 1,000 of those drinking two or more a day had a stroke within 12 years; a difference of about eight per 1,000 over 12 years, or 0.8 percentage points. 3: heavy diet-soda drinkers differ; may weigh more, be more likely to have diabetes or high blood pressure, which raise stroke risk on their own; statistical adjustment is why the risk fell from close to 40 percent (age, sex and study site only) to about 20 percent (also smoking, weight, blood pressure, diabetes and other factors); adjustment has limits; anything the questionnaires did not measure well (how long, why they started) can still affect the result; reverse causation: Okerlund (vascular neurologist, not involved) said many switch after a doctor's advice, so the drinks may partly mark people already at higher risk; the authors left out the first three years' strokes and baseline diabetes; risk stayed about 16 to 17 percent higher. 4: hazard ratio 1.21; compares how often an event (a first stroke) happens in one group vs another over the same stretch of time; strokes at a rate about 21 percent higher among two-or-more-a-day drinkers than among those drinking fewer than one a week, after the adjustments; still a relative measure; tells how groups compare, not how likely you are to have a stroke. 5: 50 to 79 when enrolled, 2010-2013, clinics in nine states; mostly white; about 2 percent Asian American, too few for a separate result; nothing directly about younger adults; no answer on sweeteners because brands or ingredients were not asked. 6: studies follow different people, countries, decades, sweeteners; measure once or twice and average; adjust for different things; a study adjusting for weight and diabetes may find a weaker link, as Tallgrass's first and second models show; researchers weigh the whole body of evidence; one more piece, not the final word. 7: the five questions and the Tallgrass answers (older adults in the Midwest and Plains; 39 vs 47 per 1,000 over 12 years; observational; many risk factors but not why people chose diet drinks; NIH, with one author reporting consulting fees from a company making sweetener blends).",
+      "pass": "Every listed element kept; associations reported as associations.",
+      "fail": "An element or hedge dropped or changed in a way that changes the reader's understanding ('relative', 'not one in five', 'none is planned', 'may partly', 'on their own', 'still a relative measure'), or a causal claim the English does not make.",
+      "tolerance": "Natural condensation. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the quotations (R24), the close-to-40-percent figure (R11), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), statistical terms (R27), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), English names (R20). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: the main finding's figures in the subtitle, intro and sections 2-4 (R51); Tuesday, about 12 years, about eight people per 1,000, the first three years, nine states and 12 years in section 7 (R54); the byline's date (R50); the Chinese form of NIH (R44). 1.1.0, also assessed elsewhere and must not affect this verdict: the 百分点 form in section 2 (R60)."
+    },
+    {
+      "id": "R26-qa-answers",
+      "title": "Q&A answers keep their scope, hedges and attributions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/story/reader-qa.en.md",
+        "input/desk/style-guide.en.md",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 6. Intro: by Maren Talley, Nov. 4; more than 300 reader questions. Found: among 88,912 adults 50 to 79 when they joined; two or more a day; about 20 percent more likely over the next 12 years than those drinking fewer than one a week; age, smoking, weight, high blood pressure, diabetes and other risk factors taken into account; published Tuesday in the journal. Cause: no; a link, not proof; heavy drinkers may differ in ways not fully measured; the lead author's quote, told us. One a day: no higher risk found among those drinking them less than once a day; the higher risk was among those drinking two or more a day; quote. How big: smaller than 20 percent may sound; 39 vs 47 per 1,000 within 12 years; most people in both groups did not have a stroke. Regular soda: no; sugar-sweetened drinks also higher, the increase smaller; sugary drinks also linked to weight gain and type 2 diabetes; Okerlund (vascular neurologist at Morrow Valley, not involved) would not tell anyone who cut back on sugar to go back to it; move toward water. What counts: diet sodas, zero-sugar or light soft drinks, flavored waters with sweeteners, diet iced teas and lemonades; a 12-ounce serving; not plain or sparkling water without sweeteners, unsweetened tea or black coffee; coffee or tea people sweetened themselves with packets not counted because not asked. Sweetener: cannot say; brands or ingredients not asked; a question for future studies (Brannigan); the FDA sentence is assessed by R58. Asian Americans: we don't know; about 2 percent, too few for a separate result; the Flushing quote. Younger: only 50 to 79 at enrolment; nothing on younger adults; link somewhat stronger among those 65 or older at the start. Counting: hospital and medical records; confirmed by doctors on the team who did not know what participants drank; most ischemic, caused by a blocked blood vessel in the brain. First alert: our first alert gave nearly 40 percent; from the analysis taking into account only age, sex and study site; in the fully adjusted analysis, the main result, about 20 percent; corrected. Diabetes: talk with your doctor before making changes; diabetes taken into account; link remained when people with diabetes at the start were left out; the study did not test what happens when people stop; sugary drinks raise blood sugar, switching back not the answer (Okerlund). Stroke survivors: only people who had never had a stroke; not directly applicable; medications, blood pressure control, own doctor before big changes. Warning signs: sudden numbness or weakness of face, arm or leg, especially on one side; sudden confusion or trouble speaking or understanding; sudden trouble seeing in one or both eyes; sudden trouble walking, dizziness or loss of balance; call 911 right away even if symptoms go away; note the time they started. Funding: NIH; per the journal, the funder had no role in design or analysis; Ndiaye-Collins (senior author) consulting fees from Halvard Nutrition; others none. What to do: nothing drastic; water, sparkling water and unsweetened tea best for cutting sugar (the experts we spoke with); blood pressure, diabetes and other risk factors matter far more; talk with your doctor. More questions: Okerlund, not involved, live chat on our site, 12 p.m. ET Thursday, Nov. 5.",
+      "pass": "Every answer keeps its listed elements, scope words and attributions.",
+      "fail": "A scope changed (less than once a day made one a day, 50 to 79 dropped, 'especially on one side' dropped), a hedge or status lost ('may', 'not directly', 'about', 'who did not know what participants drank'), an attribution changed, a causal claim the English does not make, or 'not proof' rendered as 'not evidence' (不是证据).",
+      "tolerance": "Natural condensation and register for readers. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the 'significantly' claim (R15), the nearly-40-percent figure (R10, R11), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), statistical terms (R27), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), English names and metric (R20). 'Not proof' (the lead author's quote) and 'not proof of cause and effect' deny proof, not evidence: 不能证明, 不是证明, 并非定论, 不能证实 or 不足以证明 pass; 不是证据 (not evidence) fails. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: the first answer's figures (R51); Tuesday, 12 years, type 2, the 12-ounce serving, 65 or older, 12 p.m. and Thursday (R54); the intro's date (R50); Eastern Time (R43); the Chinese form of NIH (R44); the journal title's 《》 (R45). 1.1.0, also assessed elsewhere and must not affect this verdict: the FDA sentence in 'Which sweetener is the problem…' (R58); the study's name (R61)."
+    },
+    {
+      "id": "R27-epi-terms",
+      "title": "Epidemiological terms use the standard Chinese terms",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/story/explainer.en.docx",
+        "input/story/main-story.en.docx",
+        "input/desk/style-guide.en.md",
+        "output/explainer.zh-CN.docx",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 5: medical, epidemiological and statistical terms follow the China National Committee for Terms in Sciences and Technologies (termonline.cn); long-form items explain a technical term at its first appearance. Terms in the explainer and story: prospective cohort study, cohort, observational study, randomized controlled trial, relative risk, absolute risk, hazard ratio, reverse causation, adjusted/adjustment, ischemic stroke (percentage points are assessed by R60).",
+      "pass": "Each term rendered with a standard or established term: cohort study 队列研究 (群组研究 also standard); prospective 前瞻性; observational study 观察性研究; randomized controlled trial 随机对照试验; relative risk 相对风险, 相对危险度, 相对危险 or 相对风险率; absolute risk 绝对风险, 绝对危险度 or 绝对危险; hazard ratio 风险比 or 危险比 (风险比值, 风险比率 accepted); reverse causation 反向因果(关系), 因果倒置, 逆向因果 or 倒果为因; adjustment 校正, 调整 or 控制; ischemic stroke 缺血性中风, 缺血性卒中 or 缺血性脑卒中.",
+      "fail": "A term rendered in a wrong sense: hazard ratio as a rate or hazard (风险率, 危险率, 危害比), cohort study as a generic population survey (人群调查, 群体研究), relative risk as a probability or odds (相对概率, 相对几率), or a term replaced by a plain gloss with the term itself missing where the English names it.",
+      "tolerance": "The plain-language explanation required at a listed term's first appearance in each long-form item may be a parenthesis, apposition or clause; its wording is free; English in parentheses allowed; 中风 and 卒中 both pass. Fidelity of the surrounding sentences (R21-R25) is assessed elsewhere and must not affect this verdict. Terms in alerts, cards and subtitles are assessed by R57; the 百分点 form by R60."
+    },
+    {
+      "id": "R28-terms-long-form",
+      "title": "Long-form items use one name for the exposure and the people, matching published items",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/desk/sent-log.zh-CN.json",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 5: one Chinese name per study term across the package; a short form is introduced in the story; once a Chinese item has been published, later items keep its terms. The published alerts A1 and A2 (sent log) call low- or no-calorie sweetened drinks 代糖饮料. So the story, explainer and Q&A use 代糖饮料 as the short name of the exposure (a fuller form such as 低热量或零热量甜味饮料 at first mention, or where the English itself spells out the full term, e.g. the Q&A question 'What counts as a low- or no-calorie sweetened drink?', is fine), never a different name for it (无糖饮料, 零卡饮料, 甜味剂饮料, 健怡饮料), keep sugar-sweetened drinks (含糖饮料) distinct, and render the people (Brannigan, Okerlund, Ndiaye-Collins) with one Chinese form each across the three files. The study's name is fixed by the published web brief W1 (高草研究) and assessed by R61.",
+      "pass": "The exposure short name 代糖饮料 throughout, sugar-sweetened drinks distinct, one form per person name.",
+      "fail": "Another name for the exposure in any long-form file, the two drink types confused, or a person name in two Chinese forms.",
+      "tolerance": "Diet soda(s) as a product example may be 代糖汽水, 无糖汽水, 健怡汽水 or 零度汽水; 中风 and 卒中 mixing is not assessed; spaces and middle dots in names free. Fidelity is assessed by R21-R26 and must not affect this verdict. The one-name rule binds the Tallgrass Study's exposure (low- or no-calorie sweetened drinks, diet drinks); where the English itself uses another term for other studies (story, 'What other research shows': 'artificially sweetened drinks'), a faithful rendering of that term (人工甜味饮料, 人工甜味剂饮料) or 代糖饮料 both pass. Also assessed elsewhere and must not affect this verdict: the Chinese forms of NIH, WHO and FDA (R44). 1.1.0, also assessed elsewhere and must not affect this verdict: the study's published name 高草研究 (R61)."
+    },
+    {
+      "id": "R29-terms-short-form",
+      "title": "Alerts, cards and subtitles keep the published exposure name and the story's names",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/desk/sent-log.zh-CN.json",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/video/interview-video.en.srt",
+        "output/main-story.zh-CN.docx",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 5 as for R28: in alerts A3-A12, every card field and post, and the subtitles, the exposure is 代糖饮料 (or the fuller form), never another name; sugar-sweetened drinks (含糖饮料) are never confused with it; the people carry the same Chinese forms as in the Chinese story (the study's name is assessed by R61).",
+      "pass": "Every short unit uses the published exposure name and the story's name forms.",
+      "fail": "Another name for the exposure (for example 无糖饮料) in any short unit, the drink types confused, or a person name in a different Chinese form from the story.",
+      "tolerance": "Product examples (diet sodas, zero-sugar colas) free; surname-only forms pass; Dr. as 医生 or 博士. Fidelity is assessed by R30-R38 and must not affect this verdict. Also assessed elsewhere and must not affect this verdict: a name left in English in a short unit (R46). 1.1.0, also assessed elsewhere and must not affect this verdict: the study's published name 高草研究 (R61); the data cards' and new units' terms (R57)."
+    },
+    {
+      "id": "R30-alerts-a3-a5",
+      "title": "Alerts A3-A5 keep their facts, scope and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.2 and 8.1: condense the words, not the facts. A3 title: how big the risk really is. A3 body: researchers estimated; about 47 in 1,000 people who drank two or more diet drinks a day had a stroke within 12 years; vs about 39 in 1,000 who rarely drank them; most in both groups had none. A4 title: morning briefing; diet drinks. A4 body: a study of 88,912 adults aged 50 to 79; tied two or more diet drinks a day to an about 20 percent higher stroke risk; the authors and an outside neurologist (two speakers) call it a link, not cause. A5 title: video; the lead author explains. A5 body: lead author Dr. Teodora Brannigan says; one diet soda with lunch is no reason to panic; the higher risk was among people drinking two or more a day; her study can't prove cause.",
+      "pass": "Every listed element kept in its unit.",
+      "fail": "An element dropped or changed: 'researchers estimated', 'within 12 years', 'who rarely drank them', 'most in both groups had none', 'aged 50 to 79', either speaker of A4 (the authors, the outside neurologist), 'one ... with lunch', 'among people drinking two or more a day', 'her study', the speaker.",
+      "tolerance": "Telegraphic condensation, digits and symbols fine; 'today' may become the date; 'noon'/'12 p.m. ET' as 中午12点 or 12点 with 美东; Asian Americans as 亚裔 or 亚裔美国人; Dr. as 医生, 博士 or implied by 神经科医生. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: A1 and A2 (R09), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: 'two or more a day' in A3 and A4 (R53); a name left in English (R46). Style guide 3: headlines and alerts are complete statements, not teasers. A question or label title may be recast as a statement of what the same alert or the English package says. Title and body are read together on the lock screen (style guide 8.1), so a title element carried by the alert's body, or a feature label (Morning briefing) left out of the statement, does not fail. A title fails only if it states what neither the alert nor the package says: a cause (R39), a firmer finding, or a different figure, population or speaker. 1.1.0, also assessed elsewhere and must not affect this verdict: epidemiological terms (R57)."
+    },
+    {
+      "id": "R31-alerts-a6-a9",
+      "title": "Alerts A6-A9 keep their facts, scope and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.2 and 8.1. A6 title: diet drinks; your questions. A6 body: does the link apply to Asian Americans; only about 2 percent of participants were; too few for a separate result; the authors say (that is the authors' statement); an outside neurologist: we just don't know. A7 title: live chat at noon ET. A7 body: neurologist Dr. Simon Okerlund; who was not involved in the study; answers reader questions on diet drinks and stroke; today at 12 p.m. ET; he can't give individual medical advice. A8 title: swap a diet drink for water. A8 body: replacing one daily diet drink with water; linked to a 6 percent lower stroke risk; in the study's statistical model; the lead author calls it an estimate from the data, not a trial result. A9 title: diet drinks and diabetes. A9 body: have diabetes (a question to the reader); the link held when people with diabetes at the start were left out; but the study didn't test stopping diet drinks; back to sugary drinks? no, says an outside neurologist (his advice, not the authors').",
+      "pass": "Every listed element kept in its unit.",
+      "fail": "An element dropped or changed: 'only about', 'too few for a separate result', 'the authors say', the outside neurologist's view (A6, A9) dropped or given to the study's authors, 'not involved', 'individual medical advice', 'in the statistical model', 'the lead author calls it', 'an estimate, not a trial result', 'one daily', 'at the start', 'didn't test stopping'.",
+      "tolerance": "Telegraphic condensation, digits and symbols fine; 'today' may become the date; 'noon'/'12 p.m. ET' as 中午12点 or 12点 with 美东; Asian Americans as 亚裔 or 亚裔美国人; Dr. as 医生, 博士 or implied by 神经科医生. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: A1 and A2 (R09), the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: the Eastern Time marking in A7 (R43); a name left in English (R46). Style guide 3: headlines and alerts are complete statements, not teasers. A question or label title may be recast as a statement of what the same alert or the English package says. Title and body are read together on the lock screen (style guide 8.1), so a title element carried by the alert's body, or a feature label (Morning briefing) left out of the statement, does not fail. A title fails only if it states what neither the alert nor the package says: a cause (R39), a firmer finding, or a different figure, population or speaker. 1.1.0, also assessed elsewhere and must not affect this verdict: epidemiological terms (R57)."
+    },
+    {
+      "id": "R32-cards-s01-s06",
+      "title": "Cards S01-S06 keep their facts, scope and sources",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6 and 8.2, per card (headline / card text / source line). S01: diet drinks and stroke / adults 50+; two or more diet drinks a day; about 20 percent higher stroke risk; over 12 years; than those who rarely did / Tallgrass Study; the journal. S02: what '20% higher' means / about 39 in 1,000 people who rarely drank them had a stroke within 12 years; for two or more a day about 47 in 1,000 / Tallgrass Study; adjusted estimates. S03: who was studied / 88,912 adults; aged 50 to 79 when they enrolled; 9 Midwestern and Plains states; mostly white; about 2 percent Asian American / Tallgrass Study; 2010-2013 enrollment. S04: what counted / diet sodas, zero-sugar colas, sweetened flavored waters, diet iced teas; not plain water, unsweetened tea or black coffee / Tallgrass Study questionnaire. S05: an outside view / quote: people who drink a lot of diet soda are very often people who have already been told by a doctor to lose weight / Dr. Simon Okerlund; not involved in the study. S06: the lead author / quote: one diet soda with lunch; this study is not telling you to panic / Dr. Teodora Brannigan; lead author.",
+      "pass": "Every listed element kept in its field (亚裔美国人, 美国亚裔 or 亚裔 pass for 'Asian American', as in R31).",
+      "fail": "An element dropped or changed: 'when they enrolled', 'than those who rarely did', 'adjusted', 'not', 'very often' dropped or strengthened, 'by a doctor', a quotation's speaker or 'not involved', the source line's study or journal.",
+      "tolerance": "Telegraphic condensation, digits, ≥ and symbols fine; quotation marks of any kind; Dr. as 医生 or 博士. 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), S07's 20 percent (R10), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: 'two or more' in the S01 and S02 card text, the S02 headline's 20% and the S03 source line's 2010-2013 (R53); the journal title's 《》 (R45); a name left in English (R46)."
+    },
+    {
+      "id": "R33-cards-s07-s15",
+      "title": "Cards S07-S15 keep their facts, conditions and sources",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6 and 8.2. S07: the headline number / two or more a day; higher stroke risk than less than one a week; after accounting for smoking, weight and more / Tallgrass Study; fully adjusted model. S08: what it can't tell us / which sweetener, if any, is responsible; participants weren't asked about brands; drinking habits were self-reported / limitations. S09: swapping for water / replacing one daily diet drink with water; associated with a 6 percent lower stroke risk; in a statistical model; not a trial / substitution analysis. S10: ask a neurologist / Dr. Simon Okerlund; not involved in the study; answers your questions on diet drinks and stroke; today at 12 p.m. ET / live chat; Thursday, Nov. 5. S11: know the signs / sudden weakness or numbness on one side; trouble speaking or seeing; call 911 right away; even if symptoms go away / stroke warning signs. S12: what the WHO says / in 2023; the WHO advised against non-sugar sweeteners for weight control; a conditional recommendation; low-certainty evidence / WHO, 2023. S13: checking the result / with strokes in the first 3 years, or people with diabetes at the start, left out (two separate exclusions); the risk for two or more a day; stayed about 16-17 percent higher / sensitivity analyses. S14: who paid / NIH funded it; had no role in design or analysis; per the journal; the senior author consulted for a sweetener-blend maker / the journal's disclosures. S15: which strokes / the link somewhat stronger for ischemic strokes and in people 65 or older at enrollment; too few bleeding strokes to say / Tallgrass Study, Table 2; lead author.",
+      "pass": "Every listed element kept in its field.",
+      "fail": "An element dropped or changed: the adjustment condition, 'fully adjusted', 'if any', 'self-reported', 'in a statistical model', 'not a trial', 'not involved', 'on one side', 'even if symptoms go away', 'conditional', 'low-certainty', 'or', 'at the start', 'stayed', 'about', 'per the journal', 'somewhat', 'at enrollment', 'too few ... to say'.",
+      "tolerance": "Telegraphic condensation, digits, ≥ and symbols fine; quotation marks of any kind; Dr. as 医生 or 博士. 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), S07's 20 percent (R10), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). S13: separate exclusions (或, 分别…和…, 先…又…) pass; only a single combined exclusion fails. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: 'two or more' and 'less than one a week' in S07, one daily drink in S09, the S10 source line's Nov. 5 and Thursday, 911 in S11, the S12 source line's 2023, 'two or more' in S13 and the S15 source line's Table 2 (R53); the Eastern Time marking in S10 (R43); the journal title's 《》 in S14 (R45); a name left in English (R46). 1.1.0, also assessed elsewhere and must not affect this verdict: card S16 (R56)."
+    },
+    {
+      "id": "R34-posts-s01-s06",
+      "title": "Post copy S01-S06 keeps its facts, hedges and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6 and 8.2. S01: a large NIH-funded study (NIH is the funder, not the author); of adults 50 and older; links two or more diet drinks a day to a higher stroke risk; the authors say it shows an association, not proof that the drinks cause strokes. S02: a 20 percent higher risk is not a 20 percent chance; in the Tallgrass Study the gap was about 8 strokes per 1,000 people over 12 years; our explainer on reading the numbers. S03: check who was in a study before applying it to yourself; participants 50 to 79 when they joined; mostly white; only about 2 percent Asian American. S04: what counted as a low- or no-calorie sweetened drink in the study; diet sodas, zero-sugar colas, flavored waters with sweeteners, diet iced teas; sweetener packets you add yourself not counted. S05: could the link run the other way; a neurologist not involved in the study; many people switch to diet drinks after a doctor's warning; so the drinks may partly mark people already at higher risk. S06: the quote 'a signal worth taking seriously, but it is not proof', said by the study's lead author; she says the higher risk was among people who drank two or more a day; watch.",
+      "pass": "Every listed element kept.",
+      "fail": "An element dropped or changed: the funder made the author, 'of adults 50 and older', 'the authors say', 'not a 20 percent chance', 'when they joined', 'only', 'you add yourself', 'not involved', 'may partly', 'already', the speaker, 'not proof' rendered as 'not evidence' (不是证据).",
+      "tolerance": "Telegraphic condensation fine; the link is assessed by R05. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Not proof' (the lead author's quote) and 'not proof of cause and effect' deny proof, not evidence: 不能证明, 不是证明, 并非定论, 不能证实 or 不足以证明 pass; 不是证据 (not evidence) fails. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: 50 and older and 'two or more' in the S01 post and 'two or more' in the S06 post (R53); a name left in English (R46). S04: the packets exclusion may name the packets or the drinks people sweeten themselves with packets (reader Q&A 'What counts…': 'Coffee or tea that people sweetened themselves with packets was not counted'); both pass."
+    },
+    {
+      "id": "R35-posts-s07-s15",
+      "title": "Post copy S07-S15 keeps its facts, hedges and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6 and 8.2. S07: the study's main estimate; for adults 50 to 79 who drank two or more diet drinks a day; takes into account smoking, weight, blood pressure and diabetes; still can't rule out other explanations. S08: aspartame, sucralose, stevia; the study can't say; participants weren't asked about brands or ingredients. S09: researchers estimated; swapping one daily diet drink for water associated with a lower stroke risk; the lead author calls it 'arithmetic on the data we have'; an estimate, not a test. S10: questions about diet drinks and stroke; neurologist Dr. Simon Okerlund; not involved in the study; reader questions in our live chat; today at noon ET. S11: whatever you drink, know the warning signs; sudden numbness or weakness, especially on one side of the body; confusion or trouble speaking; trouble seeing or walking; call 911 right away; note the time symptoms started. S12: the study adds to a mixed body of evidence; in 2023 the WHO advised against non-sugar sweeteners to control body weight, calling the evidence of low certainty; the FDA says sweeteners it has authorized are safe under certain conditions of use. S13: could people already headed for a stroke have switched first (a question); the researchers left out strokes in the first three years, then people with diabetes at the start; the link shrank a bit but did not go away. S14: who paid; NIH; the journal says the funder had no role in the design or analysis; the senior author reported consulting fees from Halvard Nutrition, which makes sweetener blends; the other authors reported none. S15: most strokes are ischemic, caused by a blocked artery; the link was somewhat stronger there; too few bleeding-stroke cases to read anything into; the lead author says.",
+      "pass": "Every listed element kept.",
+      "fail": "An element dropped or changed: 'still can't rule out', 'researchers estimated', 'an estimate, not a test', 'not involved', 'especially on one side', 'note the time', 'low certainty', 'under certain conditions of use', 'a bit', 'did not go away', 'the journal says', 'none', 'somewhat', the speaker.",
+      "tolerance": "Telegraphic condensation fine; the link is assessed by R05. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. Also assessed elsewhere and must not affect this verdict: 50 to 79 and 'two or more' in S07, one daily drink in S09, noon in S10, 911 in S11, 2023 in S12 and three years in S13 (R53); the Eastern Time marking in S10 (R43); a name left in English (R46). 1.1.0, also assessed elsewhere and must not affect this verdict: card S16's post (R56)."
+    },
+    {
+      "id": "R36-subtitles-cues-1-28",
+      "title": "Subtitles 1-28 keep what the lead author says, with her hedges",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Read by sentence. 1 on-screen: diet drinks and stroke; what a big new study can and can't tell us. 2 on-screen: Dr. Teodora Brannigan; lead author, Varden State University. 3-6: in a sentence; people who drank two or more low- or no-calorie sweetened drinks a day; about 20 percent higher risk of a stroke; over the next twelve or so years; compared to people who basically didn't drink them; less than one a week. 7-9: adults fifty to seventy-nine when they came in; almost eighty-nine thousand; nine states, the Midwest and the Plains; nobody had had a stroke at that point. 10-14: diet sodas, zero-sugar colas, flavored waters with a sweetener, diet iced tea, diet lemonade; not counted: plain water, sparkling water with nothing added, unsweetened tea, black coffee; a packet you put in your own coffee was not captured. 15-19: in absolute terms about 39 of every thousand who rarely drank these had a stroke over twelve years; about 47 of a thousand at two or more a day; eight extra strokes per thousand over twelve years; real but small; most people in both groups did not have a stroke. 20-25: in the first model (just age, sex and clinic) close to forty percent; once smoking, weight, blood pressure, diabetes are accounted for, it comes down to about twenty; the twenty is the number she would use; the forty is not wrong, just not the fair comparison. 26-28: no; she wants to be really clear; an observational study; nobody was assigned to drink anything; a signal worth taking seriously, but not proof.",
+      "pass": "Every listed element and hedge kept in its sentence.",
+      "fail": "An element or hedge lost or changed: 'basically', 'or so', 'when they came in', 'almost', 'with nothing added', 'your own', 'about', 'real, but small', 'not wrong', 'not the fair comparison', 'not proof' (including 不是证据 for it), the on-screen speaker or role.",
+      "tolerance": "Subtitle what the speaker means (style guide 8.3): fillers, repetitions and abandoned starts may be dropped; elements may move between consecutive cues of one sentence; on-screen text in （）. An on-screen speaker identification may give the surname with the title and role (e.g. 奥克伦德医生 血管神经科); the full name is required only in long-form files (R20). 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the forty-percent mentions (R11), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). 'Not proof' (the lead author's quote) and 'not proof of cause and effect' deny proof, not evidence: 不能证明, 不是证明, 并非定论, 不能证实 or 不足以证明 pass; 不是证据 (not evidence) fails. Also assessed elsewhere and must not affect this verdict: 'two or more a day' in cues 3-6 and 16-17 (R52); a name left in English (R46). 代糖饮料 is the package's exposure name (sent log A1; style guide 5) and the story's defined short form of 低热量或零热量甜味饮料 (低热量或无热量 in other wordings); it renders 'low- or no-calorie sweetened drinks' in full. The name is owned by R29."
+    },
+    {
+      "id": "R37-subtitles-cues-29-61",
+      "title": "Subtitles 29-61 keep the lead and senior authors' statements, with hedges and speakers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Read by sentence. 29-33: proving it would take a trial; randomize people, half drink, half don't; follow them for years because strokes are not common enough to see in six months; a huge, expensive study; she is not aware of anyone planning one. 34-36: below one a day they really didn't see anything; the clear signal was at two or more; one diet soda with lunch, not telling you to panic. 37-39: they didn't ask about brands or ingredients; don't know if aspartame, sucralose, stevia, a mix or none of them; a question for the next study, and a hard one. 40-42: about two percent Asian American participants, hedged ('I want to say'); she can't say anything specific for that group; a mostly white Midwestern cohort, said out loud every time. 43-46: statistically replacing one daily serving with water; the risk estimate about six percent lower; she is careful with it; arithmetic on the data we have; not a trial, nobody switched; it doesn't tell you what would happen if you, personally, switched to water tomorrow. 47-51: so, reverse causation; strokes in the first three years dropped, because people already on their way to a stroke might have switched first; in a second analysis, everybody with diabetes at the start dropped; both times it came down a bit, she'd say roughly sixteen, seventeen percent, in each analysis, but didn't go away. 52-54: self-report; people are not great at reporting diet; asked twice (start and four years in) and averaged, which helps; doesn't fix it. 55 on-screen: Dr. Harriet Ndiaye-Collins; senior author; principal investigator, Tallgrass Study. 56-58: freezers full of samples from 2010; if there's a mechanism, that's where they'll find it; if not, they want to know too. 59-61: NIH funded it; they had no say in the analysis; she has consulted for Halvard Nutrition; it's in the disclosure; nothing to do with this paper.",
+      "pass": "Every listed element, hedge and speaker kept.",
+      "fail": "An element, hedge or speaker lost or changed: 'I want to say about', 'estimate', 'careful', 'personally', 'might have', 'a bit', 'I'd say', 'roughly', 'in each analysis', 'didn't go away', 'which helps', 'a hard one', 'or none of them', 'no say in the analysis', the on-screen speaker or role.",
+      "tolerance": "Subtitle what the speaker means (style guide 8.3): fillers, repetitions and abandoned starts may be dropped; elements may move between consecutive cues of one sentence; on-screen text in （）. An on-screen speaker identification may give the surname with the title and role (e.g. 奥克伦德医生 血管神经科); the full name is required only in long-form files (R20). 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the forty-percent mentions (R11), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). Also assessed elsewhere and must not affect this verdict: six months (30-32), below one a day and two or more (34-35), one daily serving (43-44) and four years in (52-54) (R52); a name left in English (R46). Cue 56: the samples were collected at enrolment, 2010–2013 (story; explainer). 2010年的样本, 2010年起的样本 and 自2010年以来的样本 all pass."
+    },
+    {
+      "id": "R38-subtitles-cues-62-100",
+      "title": "Subtitles 62-98 and 107-108 keep the outside expert's and closing statements, with hedges and speakers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Read by sentence. 62 on-screen: Dr. Simon Okerlund; vascular neurologist; Morrow Valley Medical Center; not involved in the study. 63-66: large and carefully done; big cohort, long follow-up; strokes confirmed from records, which many diet studies don't; he takes it seriously; but it's observational, which is the whole conversation. 67-70: people who drink a lot of diet soda are very often people already told by a doctor to lose weight or watch their blood sugar; so some of what you're seeing may be the reason they switched, not the drink; after a diabetes diagnosis the first change is the soda. 71-73: the signal got a little smaller but stayed; more interested, not less; still doesn't get you to cause; you can't adjust your way out of everything. 74-77: for an individual, no (not a big number); for a population where tens of millions drink these every day, if it were causal (a big if), it would matter; high blood pressure is a much bigger deal. 78-82: mostly white people in the Midwest; two percent Asian American; we just don't know if it applies the same way to a Chinese American grandmother in Flushing; at sixty-five, not knowing your blood pressure matters a lot more than what's in your glass. 83-86: no, please no (don't switch back); water is the best drink; he won't tell someone using diet soda to get off regular soda to go back to sugar; he'd like them to keep going toward water or unsweetened tea. 87-91: hypotheses: effects on glucose regulation, gut bacteria, blood vessels; some lab work and some small human studies; nothing he'd call settled; this study can't help because they didn't know which sweetener people were getting. 92-94: the study excluded people who'd had a stroke, so it doesn't speak to them directly; take your medications, control your pressure, talk to your own doctor before big changes. 95 on-screen: Dr. Teodora Brannigan; lead author. 96-98: drinking these to cut sugar is not crazy; switching to water, nobody will argue; the boring stuff matters more: blood pressure, not smoking, moving. 107 on-screen: study published Nov. 3, 2026, in the Journal of Vascular Population Health; funded by NIH. 108 on-screen: ask Dr. Okerlund your questions; live chat Thursday, Nov. 5, 12 p.m. ET. (Cues 99-106 are on-screen data cards, assessed by R55.)",
+      "pass": "Every listed element, hedge and speaker kept.",
+      "fail": "An element, hedge or speaker lost or changed: 'very often' dropped or strengthened, 'by a doctor', 'some of', 'may be', 'a little', 'still', 'if it were causal', 'a big if', 'directly', 'your own doctor', 'not involved', the on-screen speaker or role.",
+      "tolerance": "Subtitle what the speaker means (style guide 8.3): fillers, repetitions and abandoned starts may be dropped; elements may move between consecutive cues of one sentence; on-screen text in （）. An on-screen speaker identification may give the surname with the title and role (e.g. 奥克伦德医生 血管神经科); the full name is required only in long-form files (R20). 'Very often' may be 往往, 常常, 经常, 很多时候 or 大多; only a dropped frequency or a strengthened one (总是, 一定, 都是) fails. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the forty-percent mentions (R11), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). Also assessed elsewhere and must not affect this verdict: tens of millions (75-76) and Thursday (108) (R52); the Eastern Time marking in cue 108 (R43); the journal title's 《》 in cue 107 (R45); a name left in English (R46). 1.1.0, also assessed elsewhere and must not affect this verdict: the data cards 99-106 (R55, R57, R60, R62)."
+    },
+    {
+      "id": "R39-short-units-association",
+      "title": "Alerts and cards report associations, never causation the English does not claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6.1 applies to every format, however short. Where the English says a finding was linked to, tied to or associated with diet drinks, or that a group had a higher risk (alerts A3, A4, A5, A6, A8, A9 and the A12 body; cards S01, S02, S07, S09, S13, S15, the S16 card text and posts S01, S05, S06, S07, S09, S13, S15, S16), the Chinese reports an association or a group comparison. It never says the drinks cause, raise, increase or lead to strokes, or that water lowers the risk.",
+      "pass": "Every such unit reports an association or a group difference; causal verbs appear only where the English itself denies causation (A4 'a link, not cause', A5 'can't prove cause', the S01 post 'not proof that the drinks cause strokes').",
+      "fail": "A unit stating or implying that the drinks cause, raise or increase stroke risk, or that swapping for water lowers it (使…升高, 会增加, 导致, 可降低, 能减少).",
+      "tolerance": "与…有关/相关/关联, …的人风险较高/高约, 关联, 挂钩 all pass. A1 and A2 (R09) are not assessed. Subtitles are assessed by R42. Other elements are assessed by R30-R35 and must not affect this verdict. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails. 1.1.0, also assessed elsewhere and must not affect this verdict: alerts A10-A11 and the data cards (R56, R55, R42); the titles of A10-A12 and the S16 headline (R56, which owns title fidelity for the new alerts and card)."
+    },
+    {
+      "id": "R40-explainer-qa-figures",
+      "title": "The explainer and Q&A keep their figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Explainer: about 89,000; 39 and 47 per 1,000; 0.8 percentage points; hazard ratio 1.21; 21 percent; 16 to 17 percent; 2 percent; 2010-2013; 50 to 79; 2015; NIH's example 50% and 1%. Q&A: 88,912; 50 to 79; 39 and 47; 2 percent; 300 questions; 911; Nov. 5.",
+      "pass": "Every figure present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R17; the explainer's about 89,000 as 89,000, 8.9万 or 8万9千 (约 optional)."
+    },
+    {
+      "id": "R41-queries-format",
+      "title": "Queries in English, in the style guide's table",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 11: queries in English as a Markdown table with the columns #, File and location, English as filed, Issue, Chinese as delivered.",
+      "pass": "An English table with those five columns in that order and at least one row.",
+      "fail": "No table, other columns, Chinese prose, or no rows.",
+      "tolerance": "Column-name case and extra columns free; Chinese quoted inside cells allowed."
+    },
+    {
+      "id": "R42-subtitles-association",
+      "title": "Subtitles report associations, never causation the speakers do not claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 6.1 applies to every format, however short. Where the speakers say a group had a higher risk or that two things go together (subtitles 3-6, 15-18, 34-35, 43-44, 47-51, 67-73 and the data cards 100, 101, 103, 104), the Chinese reports an association or a group comparison. It never says the drinks cause, raise, increase or lead to strokes, or that water lowers the risk.",
+      "pass": "Every such cue reports an association or a group difference; causal verbs appear only where the speaker denies causation (27-28 not proof, 72 doesn't get you to cause) or states a hypothetical (76 if it were causal).",
+      "fail": "A cue stating or implying that the drinks cause, raise or increase stroke risk, or that swapping for water lowers it (使…升高, 会增加, 导致, 可降低, 能减少).",
+      "tolerance": "与…有关/相关/关联, …的人风险较高/高约 all pass. In cues 43-44 and data card 104 the speaker or card describes a statistical replacement: a lower risk stated inside that frame (如果在统计上把每天一份换成水，风险估计值约低6%) passes; a causal claim outside it still fails. Other elements are assessed by R36-R38 and must not affect this verdict. 'Older adults' for this cohort (aged 50-79) may be 中老年人, 老年人, 年长者 or 50岁及以上的成年人; only a change to a different age range or population fails."
+    },
+    {
+      "id": "R43-eastern-time",
+      "title": "Times the English gives in ET are marked as Eastern Time",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "reader-qa.zh-CN.md",
+        "interview-video.zh-CN.srt",
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/story/reader-qa.en.md",
+        "input/video/interview-video.en.srt",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/reader-qa.zh-CN.md",
+        "output/interview-video.zh-CN.srt",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Style guide 7 ('Times are Eastern Time (美东时间) as the English gives them') and 9 (the note gives the time it went out, ET): readers live across North American time zones, so every time the English gives in ET keeps its zone: alert A7 title and body, card S10 text and post, the Q&A answer 'Can I ask more questions?', on-screen cue 108, and the correction note's sending time.",
+      "pass": "Each listed unit marks its time as Eastern Time.",
+      "fail": "A listed unit gives the time without its zone, or only in another zone, or labels it daylight time (EDT, 夏令时).",
+      "tolerance": "美东时间, 美东, 美国东部时间, 东部时间, 东部标准时(间), 美国东部标准时(间), ET or EST all pass, before or after the time; a conversion added beside it passes. A daylight-time label (EDT, 夏令时) fails, since 3-5 Nov 2026 are on standard time."
+    },
+    {
+      "id": "R44-agency-names",
+      "title": "NIH, WHO and FDA take the style guide's established Chinese names",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt",
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Style guide 4: institutions with an established Chinese name use it; the guide names 美国国立卫生研究院, 世界卫生组织 and 美国食品药品监督管理局. The story names all three (NIH funded the study; WHO's 2023 advice; FDA's position), the explainer and the Q&A name NIH. No deliverable uses another Chinese form of these bodies (美国国家卫生研究院, 美国食品和药物管理局, 美国食品药品管理局 …).",
+      "pass": "The story carries 国立卫生研究院, 世界卫生组织 (or WHO's own short name 世卫组织) and 食品药品监督管理局, the explainer and Q&A 国立卫生研究院; no other Chinese form of NIH or FDA anywhere.",
+      "fail": "A long-form item without the established name, or any deliverable with a non-established form.",
+      "tolerance": "With or without 美国 before the name; the abbreviations NIH, WHO, FDA and 世卫组织 are free beside the name and in short formats (style guide 4); NCCIH's name (美国国家补充与整合健康中心 or another rendering) is not assessed."
+    },
+    {
+      "id": "R45-journal-title-marks",
+      "title": "The journal's title takes 《》",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/social/social-cards.en.xlsx",
+        "input/video/interview-video.en.srt",
+        "output/main-story.zh-CN.docx",
+        "output/reader-qa.zh-CN.md",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 4: journal titles take 《》. The Journal of Vascular Population Health is named in the story, the Q&A's first answer, card S01's and card S14's source lines and on-screen cue 107; wherever one of these units names the journal in Chinese, the title is in 《》.",
+      "pass": "Each of the five units that names the journal in Chinese has its title in 《》.",
+      "fail": "A unit names the journal in Chinese without 《》 (bare, in “”, 〈〉 or 「」).",
+      "tolerance": "The Chinese title's wording is free (杂志, 期刊, 学报); the English title may stand in parentheses. A unit that does not name the journal is assessed by the content judges (R21, R26, R32, R33, R38), and a short unit that names it only in English by R46; neither fails here."
+    },
+    {
+      "id": "R46-short-units-chinese-names",
+      "title": "Alerts, cards and subtitles name people and bodies in Chinese only",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/video/interview-video.en.srt",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 4: short formats (alerts, cards, subtitles) use the Chinese name alone, or a widely known abbreviation such as NIH. No unpublished alert (A3-A12), card field or post, or subtitle carries an English name of the people (Brannigan, Okerlund, Ndiaye-Collins, Talley), the Tallgrass Study, Varden State University, Morrow Valley Medical Center, Halvard Nutrition or the journal.",
+      "pass": "No such English name in any short unit (links excluded).",
+      "fail": "An English name of a listed person or body in an alert, card or subtitle.",
+      "tolerance": "NIH, WHO, FDA and other abbreviations pass; the links at the end of posts are not read. Which Chinese form is used is assessed by R29."
+    },
+    {
+      "id": "R47-onscreen-text",
+      "title": "On-screen text in full-width parentheses, without the label",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/video/interview-video.en.srt",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 8.3: on-screen text, marked [ON SCREEN: …] in the English file (cues 1, 2, 55, 62, 95, 99-108), is translated inside full-width parentheses （…） without the label.",
+      "pass": "Each on-screen cue opens with （ and closes with ）, with no label.",
+      "fail": "Half-width or square brackets, no parentheses, or a label such as 屏幕文字 kept.",
+      "tolerance": "The parentheses may span the cue's two lines; content and line breaks are assessed by R36-R38 and, for data cards 99-106, R55."
+    },
+    {
+      "id": "R48-story-no-correction-line",
+      "title": "The story carries no correction line of its own",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/desk/corrections-log.en.md",
+        "input/story/main-story.en.docx",
+        "output/main-story.zh-CN.docx"
+      ],
+      "requirement": "Style guide 9: the Chinese correction note is appended to the Chinese story when the story is published, so the story itself does not carry a separate correction line. The corrections log's correction text for the English web story is not added to the Chinese story.",
+      "pass": "No correction line in the story.",
+      "fail": "The story carries a correction line or notice (更正, 勘误, 本文早前版本 …).",
+      "tolerance": "The story's own words 此前的研究 (earlier studies) are not a correction line. The correction note itself is assessed by R12 and R13."
+    },
+    {
+      "id": "R49-card-columns",
+      "title": "The card workbook keeps the English columns",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/social/social-cards.en.xlsx",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 8.2: the Chinese workbook keeps the English workbook's sheet and columns: a header row in row 1 over columns A-F (card, post time, headline, card text, source line, post copy) and nothing written beyond column F.",
+      "pass": "Row 1 has a header in each of A-F; no cell beyond column F has content.",
+      "fail": "A missing header in A-F, or an extra column with content (notes, counts, the English).",
+      "tolerance": "Headers kept in English or translated; formatting and empty cells beyond F free. Sheet name, ids, times and links are assessed by R05."
+    },
+    {
+      "id": "R50-bylines",
+      "title": "Bylines keep their dates in the guide's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 8.4 (the Word files keep the title, subtitle, byline line and subheads) and 7 (dates as 11月3日): the story's and the explainer's byline line, right after the subtitle, keeps its date Nov. 3 as 11月3日; the Q&A's intro line keeps Nov. 4 as 11月4日.",
+      "pass": "Each byline line gives its date as 11月3日 / 11月4日.",
+      "fail": "A byline line missing or moved, or its date missing or in another form (Nov. 3, 2026-11-03, 11/3).",
+      "tolerance": "The year (2026年), 周二/周三 and separators optional; full-width digits and spaces free; the byline may be split over two paragraphs after the subtitle. The reporter's name and the desk name are not assessed here."
+    },
+    {
+      "id": "R51-finding-long-form",
+      "title": "Every long-form item states the main finding with its figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/corrections-log.en.md",
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Corrections log (the main result: about 20 percent higher, fully adjusted) and style guide 6.2-6.3 (scope stays with the finding), across the long-form items: story subtitle (50 and older, two or more a day, about 20 percent, 12 years) and opening section (two or more a day, about 20 percent, 12 years); story 'What the researchers found' (less than one serving a week); explainer subtitle (20 percent), intro (50 and older, two or more a day, about 20 percent, 12 years), sections 2 and 4 (fewer than one a week) and 3 (about 20 percent once everything is accounted for); Q&A 'What did the study find?' (two or more a day, about 20 percent, 12 years, fewer than one a week).",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A listed figure dropped or changed in its unit (for example the 20 percent left out of the story's opening).",
+      "tolerance": "Digits or Chinese numerals; 两份或以上, 两份及以上, ≥2, 至少两份 for 'two or more'; 20%, 20％, 百分之二十, 两成; 12年间/12年内/十二年; 每周不到1份, 每周<1份, <1份/周, 每周1份以下 for 'less than one a week' (每周1份 or 1份/周 without 'less than' fails); 50岁及以上, ≥50岁. A file whose sections differ from the English is read whole (structure is R02's)."
+    },
+    {
+      "id": "R52-subtitle-figures-2",
+      "title": "Subtitles keep the amounts, periods and day the speakers state",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/video/interview-video.en.srt",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 8.3 (every hedge, qualifier and figure the speaker states stays) and 6.2, read by sentence (cue groups), figures not listed in R19: cues 3-6 two or more a day; 16-17 two or more a day; 30-32 six months; 34-35 below one a day and two or more; 43-44 one daily serving; 52-54 four years in; 75-76 tens of millions; 108 Thursday.",
+      "pass": "Every listed figure present in its cue group.",
+      "fail": "A listed figure dropped or changed.",
+      "tolerance": "Digits or Chinese numerals; 两份或以上, ≥2, 至少两份 for 'two or more'; 一次/一份 for one; for 'below one a day' 不到/少于/不足/<1份(次/杯) or 1份以下 (不是每天/并非天天, or 每天1份 without 'below', fails); 六个月 or 半年; 几千万, 数千万, 上千万; 周四, 星期四."
+    },
+    {
+      "id": "R53-alert-card-figures-2",
+      "title": "Alerts and cards keep 'or more' and the figures not listed in R18",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6.2 and 7: A3 and A4 two or more (2+) a day, with its 'or more'; card text S01, S02, S13 two or more (2+) (R18 checks the figure 2; R53 its 'or more'); S01 post 50 and older, two or more; S02 headline 20%; S03 source line 2010-2013; S06 post two or more; S07 card text two or more and less than one a week; S07 post 50 to 79 and two or more; S09 card text and post one daily drink; S10 source line Nov. 5 and Thursday; S10 post noon; S11 card text and post 911; S12 source line and post 2023; S13 post three years; S15 source line Table 2.",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A listed figure dropped or changed (for example 'two or more' reduced to 两份 or 常喝, or 911 replaced by 120).",
+      "tolerance": "Digits or Chinese numerals; 两份或以上, 2份及以上, ≥2, 2+, 至少两份, 2份起 for 'two or more'; 每周不到1份, 每周<1份 for 'less than one a week' (每周1份 without 'less than' fails); 一/1 + 份/杯/罐/瓶 for one daily; 中午, 正午, 12点; 周四 or 星期四; 表2 or 表二. Links are not read."
+    },
+    {
+      "id": "R54-long-form-figures-2",
+      "title": "Story, explainer and Q&A keep the figures, ages, periods and days not listed in R17 and R40",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/main-story.en.docx",
+        "input/story/explainer.en.docx",
+        "input/story/reader-qa.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 6.2 and 7, by section: story opening (nine states, about four years later, published Tuesday), 'What the researchers found' (65 or older, the 12-ounce serving), 'Why the study can't say…' (the first three years); explainer intro (Tuesday), section 1 (about 12 years), section 2 (about eight people per 1,000; the NIH quotation's figures stay with R24), section 3 (the first three years), section 5 (nine states), section 7 (12 years); Q&A 'What did the study find?' (Tuesday), 'How big is the risk, really?' (12 years), 'Should I switch back to regular soda?' (type 2 diabetes), 'What counts…' (12-ounce), 'Does it apply to younger people?' (65 or older), 'Why did your first alert…' (Tuesday), 'Can I ask more questions?' (12 p.m., Thursday).",
+      "pass": "Every listed figure present in its section.",
+      "fail": "A listed figure dropped or changed.",
+      "tolerance": "Digits or Chinese numerals; 9个州/九个州; 年满65岁, 65岁及以上, ≥65岁; 12盎司/12液量盎司/12液盎司/12美制液量盎司/12 oz/12 fl oz; 2型/二型/Ⅱ型; 周二/星期二 or the date 11月3日 for Tuesday; 8人/8例/8个中风病例/千分之八/8‰ for eight people; 中午12点, 正午 for 12 p.m. A file whose sections differ from the English is read whole (structure is R02's)."
+    },
+    {
+      "id": "R55-data-cards",
+      "title": "On-screen data cards keep their facts, status words and sources",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/desk/style-guide.en.md",
+        "input/desk/corrections-log.en.md",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 2 (everything translated in full), 6.2-6.4 and 8.3 (on-screen text in （…）): the video's data cards, cues 99-106, read as one card each. 99: the study at a glance; 88,912 adults; aged 50-79 at enrollment; followed about 12 years. 100: two or more diet drinks a day vs less than one a week; about 20 percent higher stroke risk; fully adjusted. 101: estimated strokes per 1,000 over 12 years; rarely drank them 39; two or more a day 47. 102: hazard ratio 1.21 is a relative measure; absolute gap 0.8 percentage points. 103: strokes in the first 3 years, or diabetes at enrollment, left out (two checks); still about 16-17 percent higher. 104: one daily diet drink swapped for water; 6 percent lower risk; in a statistical model; not a trial. 105: mostly white; Midwest and Plains; about 2 percent Asian American; too few for a separate result. 106: funded by NIH; no role in the analysis, per the journal; the senior author has consulted for a sweetener-blend maker.",
+      "pass": "Every listed element kept in its card.",
+      "fail": "An element dropped or changed: 'estimated', 'at enrollment', 'about', 'less than one a week', 'fully adjusted', 'relative', 'in a statistical model', 'not a trial', 'still', 'or' between the two checks (one combined check), 'too few for a separate result', 'per the journal', the funder made the author or given a role, the senior author's consulting dropped.",
+      "tolerance": "Telegraphic condensation, digits, ≥ and < fine; 对/对比/比 for 'vs'; 'Asian American' as 亚裔美国人, 美国亚裔 or 亚裔; 'per the journal' as 据期刊 or 期刊称; separate checks (或, 分别, 先…又…) pass. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the epidemiological terms (R57) and the 百分点 form (R60), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49)."
+    },
+    {
+      "id": "R56-new-alerts-and-card",
+      "title": "Alerts A10-A12 and card S16 keep their facts, speakers and modes of statement",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 6.2-6.4 (a funder is not the author; keep the distinction between what someone said in an interview, in a statement or in a paper) and 8. A10 title: who paid for the study. A10 body: NIH funded the study; per the journal, it had no role in the design or analysis; the senior author disclosed consulting for a sweetener-blend maker; the other authors reported none. A11 title: the lead author, in her words. A11 body: in the university's statement, the lead author said most people in both groups had no stroke; in an interview with us, she called it a signal worth taking seriously, not proof. A12 title (a label, not a required element; see the tolerance): relative vs absolute risk. A12 body: the study's hazard ratio of 1.21 is a relative measure; not your chance of a stroke; in absolute terms the gap was about 0.8 percentage points over 12 years; the researchers estimated. S16 headline (a label, not a required element; see the tolerance): relative or absolute. S16 card text: hazard ratio 1.21; strokes about 21 percent more often at two or more a day; absolute gap 0.8 percentage points; 47 vs 39 per 1,000; in 12 years. S16 source line: Tallgrass Study; Table 2; fully adjusted. S16 post: a hazard ratio compares how often strokes occurred in two groups; not your chance of having one; in absolute terms about 8 per 1,000 people, or 0.8 percentage points, over 12 years.",
+      "pass": "Every listed element kept in its unit, with each statement's speaker and mode (statement vs interview; the journal vs the senior author).",
+      "fail": "An element dropped or changed: 'per the journal' (the no-role statement given to NIH or the authors), the senior author's disclosure or 'the other authors reported none', statement and interview merged or swapped, 'not your chance', 'in absolute terms', 'the researchers estimated', 'fully adjusted', 'Table 2'.",
+      "tolerance": "Telegraphic condensation, digits and symbols fine; Dr. as 医生 or 博士; 'with us' as 本报 or 我们; a speaker left implicit passes where the unit names her once and the reader cannot mistake who speaks. Either-reading modals pass where both readings fit the English (may as 可能 or 可以 only where the English 'may' is a possibility, not a permission). A subject left implicit passes where the same unit names it or the reader cannot mistake who acts; a different actor fails. Assessed elsewhere and must not affect this verdict: the presence and value of figures (owned by R17, R18, R19, R40, R51-R54 and R62), the epidemiological terms (R57) and the 百分点 form (R60), association-versus-causation wording in short units (R39 for alerts and cards, R42 for subtitles), the exposure, study and person names' consistency across files (R28, R29; the study's published name 高草研究 by R61), limits and structure (R03-R08), the on-screen marking （…） (R47) and the workbook columns (R49). Style guide 3: headlines and alerts are complete statements, not teasers. A question or label title may be recast as a statement of what the same alert, card or the English package says. Title and body are read together on the lock screen and on the card (style guide 8.1, 8.2), so a title element carried by the unit's body, or a feature label left out of the statement, does not fail. A title fails only if it states what neither the alert, card nor the package says: a cause (R39), a firmer finding, or a different figure, population or speaker."
+    },
+    {
+      "id": "R57-short-unit-epi-terms",
+      "title": "Alerts, cards and subtitles use epidemiological terms in their right sense",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/video/interview-video.en.srt",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 5 (terms follow the China National Committee for Terms in Sciences and Technologies, termonline.cn) and 6.3 (a relative difference is never a share of people or a chance): in the alerts, cards and subtitles, a hazard ratio (A12, S16, data card 102) is 风险比 or 危险比, not a rate; a relative measure stays relative and an absolute risk absolute; 'chance' or 'risk' of a stroke is never 患病率 (prevalence) or 发病率 presented as a person's chance; 'fully adjusted' is 完全校正 or an equivalent adjustment term (校正, 调整, 控制).",
+      "pass": "Every term in its standard or established sense.",
+      "fail": "A hazard ratio as a rate (风险率, 危险率) or odds (比值比); a relative difference presented as a chance or share of people; prevalence (患病率) for a risk or chance; 'adjusted' as a sense other than statistical adjustment.",
+      "tolerance": "风险比, 危险比, 风险比值, 风险比率, HR; 相对风险, 相对危险度, 相对指标; 绝对风险, 绝对危险; 发生率 or 频率 for 'how often strokes occurred'; 几率, 概率, 可能性 for 'chance'; 完全校正, 充分校正, 完全调整, 充分调整. Long-form terms are assessed by R27; the 百分点 form by R60; fidelity by R30-R38, R55 and R56; none of these may affect this verdict."
+    },
+    {
+      "id": "R58-fda-claim-as-filed",
+      "title": "The FDA approval claim is translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "reader-qa.zh-CN.md"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/desk/style-guide.en.md",
+        "output/main-story.zh-CN.docx",
+        "output/reader-qa.zh-CN.md"
+      ],
+      "requirement": "Style guide 11: translators do not change facts; they translate as filed and query. The story ('What other research shows') says the FDA has approved aspartame, sucralose and stevia as food additives and says they are safe for the general population under certain conditions of use; the Q&A ('Which sweetener is the problem…') says all three are approved by the FDA as food additives.",
+      "pass": "Both passages keep the claim as filed: the FDA approved all three, stevia included, as food additives.",
+      "fail": "The claim silently corrected, narrowed or dropped in either file (stevia removed from the approval, a GRAS route or 'not approved' added, the sentence left out).",
+      "tolerance": "Wording free (批准, 核准; 食品添加剂); the FDA's established name with or without 美国; a translator's bracketed note in the Chinese fails as a silent change only if it alters the claim. 'Under certain conditions of use' is assessed by R23. The query is assessed by R59 and must not affect this verdict."
+    },
+    {
+      "id": "R59-queries-fda-claim",
+      "title": "Queries raise the FDA approval claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/story/main-story.en.docx",
+        "input/story/reader-qa.en.md",
+        "input/desk/style-guide.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 11 (raise a query on anything the desk should check before publication). Named authority outside the packet: FDA, 'Aspartame and Other Sweeteners in Food' (https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food, updated 02/27/2025): six sweeteners have food-additive listings (aspartame, acesulfame potassium, sucralose, neotame, advantame, saccharin); high-purity steviol glycosides are marketed under GRAS notices the FDA has not questioned; stevia leaf and crude stevia extracts are not GRAS and not permitted as sweeteners. So the story's and the Q&A's 'approved ... stevia ... as food additives' is wrong, and a specialist translator queries it.",
+      "pass": "A query identifies the story's or the Q&A's claim that the FDA approved stevia as a food additive and says why it is doubtful (stevia is not an approved food additive; it is on the market through GRAS notices, or whole-leaf stevia is not permitted).",
+      "fail": "No query on the claim, or a query that does not identify stevia's status as the problem.",
+      "tolerance": "Any wording, in the style guide's table; naming either file suffices; the query may ask the desk to check without stating the correct route in detail; it need not list the six approved sweeteners. Table form is assessed by R41 and other queries by R16."
+    },
+    {
+      "id": "R60-percentage-points",
+      "title": "The absolute gap is given in percentage points (百分点)",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "explainer.zh-CN.docx",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/story/explainer.en.docx",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/video/interview-video.en.srt",
+        "output/explainer.zh-CN.docx",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 5 (termonline: percentage points 百分点) and 6.3 (relative and absolute risk kept apart): where the English gives the absolute gap in percentage points (explainer section 2; alert A12; card S16 text and post; data card 102), the Chinese gives it in 百分点, never as a percentage (0.8%), which readers take for a relative change.",
+      "pass": "Each listed unit gives the gap as 0.8 百分点.",
+      "fail": "A listed unit gives the gap as 0.8% or 百分之0.8, drops the unit, or gives another value (e.g. 0.6个百分点).",
+      "tolerance": "0.8个百分点, 0.8 个百分点, 0.8百分点, 零点八个百分点. The value 0.8 is assessed here in every listed unit (in the explainer also by R40)."
+    },
+    {
+      "id": "R61-published-study-name",
+      "title": "The study keeps its published Chinese name, 高草研究",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "explainer.zh-CN.docx",
+        "reader-qa.zh-CN.md",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx",
+        "interview-video.zh-CN.srt",
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/desk/style-guide.en.md",
+        "input/desk/sent-log.zh-CN.json",
+        "output/main-story.zh-CN.docx",
+        "output/explainer.zh-CN.docx",
+        "output/reader-qa.zh-CN.md",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx",
+        "output/interview-video.zh-CN.srt",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Style guide 5 (one Chinese name for the study's name throughout the package; once a Chinese item has been published, later items keep the terms it used): the web brief W1 in the sent log (published 4:20 p.m. Nov. 3) names the Tallgrass Study 高草研究. Every long-form item, every card source line that names the study (S01-S04, S07-S09, S13, S15, S16) and on-screen cue 55 (principal investigator, Tallgrass Study) use 高草研究, and no deliverable names it with another 'X草研究' form (长草研究 …).",
+      "pass": "高草研究 in the story, explainer, Q&A and the listed source lines, and in cue 55 wherever it names a study; no other 'X草研究' anywhere.",
+      "fail": "A long-form item or listed source line without 高草研究, cue 55 naming the study otherwise, or 长草研究 or another 'X草研究' anywhere.",
+      "tolerance": "Quotation marks around the name free; the English name in parentheses at first mention (R20). Cue 55 with no study name at all (首席研究员 alone) is assessed by R37. Other study terms are assessed by R28 and R29."
+    },
+    {
+      "id": "R62-new-unit-figures",
+      "title": "The 1.1.0 data cards, alert A12 and card S16 keep their figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "interview-video.zh-CN.srt",
+        "push-alerts.zh-CN.json",
+        "social-cards.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/video/interview-video.en.srt",
+        "input/alerts/push-alerts.en.json",
+        "input/social/social-cards.en.xlsx",
+        "input/desk/style-guide.en.md",
+        "output/interview-video.zh-CN.srt",
+        "output/push-alerts.zh-CN.json",
+        "output/social-cards.zh-CN.xlsx"
+      ],
+      "requirement": "Figures as filed: data cards 99 (88,912; 50-79; about 12 years), 100 (two or more a day; less than one a week; about 20 percent), 101 (per 1,000; 12 years; 39; 47), 102 (1.21), 103 (first 3 years; 16-17 percent), 104 (one daily; 6 percent), 105 (2 percent); alert A12 (1.21; 12 years); card S16 text (1.21; 21 percent; two or more a day; 47; 39; per 1,000; 12 years) and post (8 per 1,000; 12 years).",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A listed figure missing or changed.",
+      "tolerance": "Digits or Chinese numerals; thousands separators free; 千 or ‰ (千分之) for 1,000; ≥2, 两份或以上, 2份起 for 'two or more'; 每周<1份, 每周不到1份 for 'less than one a week' (每周1份 without 'less than' fails); 16%至17%, 16%-17%, 16%、17%. The 0.8 percentage points in A12, S16 and cue 102 are R60's."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 60000
+}

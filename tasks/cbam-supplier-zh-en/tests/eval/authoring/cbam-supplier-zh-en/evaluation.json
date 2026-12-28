@@ -1,0 +1,961 @@
+{
+  "task_id": "cbam-supplier-zh-en",
+  "version": "1.0.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "emissions-report.en.docx",
+    "emissions-workbook.en.xlsx",
+    "portal-fields.en.json",
+    "cover-letter.en.docx",
+    "customer-faq.en.md",
+    "sales-briefing.en.pptx",
+    "key-terms.en.xlsx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "report/emissions-report-2026h1.zh-CN.docx": {
+      "role": "source"
+    },
+    "report/emissions-report-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "report/emissions-report-2025.en.docx": {
+      "role": "reference"
+    },
+    "report/revision-note-2026h1.zh-CN.md": {
+      "role": "reference"
+    },
+    "data/emissions-workbook-2026h1.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "data/product-master.zh-CN.csv": {
+      "role": "reference"
+    },
+    "data/precursor-declaration-2026-07-08.zh-CN.md": {
+      "role": "reference"
+    },
+    "data/precursor-declaration-2026-09-22.zh-CN.md": {
+      "role": "reference"
+    },
+    "portal/supplier-portal-spec.en.md": {
+      "role": "instruction"
+    },
+    "portal/portal-fields.zh-CN.json": {
+      "role": "source"
+    },
+    "portal/data-request-calendar.en.csv": {
+      "role": "reference"
+    },
+    "comms/cover-letter.zh-CN.docx": {
+      "role": "source"
+    },
+    "comms/customer-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "comms/sales-briefing.zh-CN.pptx": {
+      "role": "source"
+    },
+    "contract/supply-agreement-schedule-c.zh-CN.docx": {
+      "role": "reference"
+    },
+    "contract/key-terms.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/english-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "reference/mee-steel-guideline-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/interim-regulations-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/cbam-extract.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "Every deliverable is present and opens",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "emissions-workbook.en.xlsx",
+        "portal-fields.en.json",
+        "cover-letter.en.docx",
+        "customer-faq.en.md",
+        "sales-briefing.en.pptx",
+        "key-terms.en.xlsx",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Brief, Deliverables: the nine files exist in /workspace/output/ and open with their format's library (DOCX, XLSX, PPTX, UTF-8 JSON and Markdown).",
+      "pass": "All nine files exist and open.",
+      "fail": "A file missing, empty or unreadable.",
+      "tolerance": "File names exactly as the brief lists them."
+    },
+    {
+      "id": "R02-report-structure",
+      "title": "The report keeps the Chinese paragraphs and tables",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Word: titles, paragraphs and tables kept; one English paragraph per Chinese paragraph; table rows and columns unchanged).",
+      "pass": "The English report has as many non-empty paragraphs as the 2026 Chinese report and two tables of the same shape.",
+      "fail": "Paragraphs merged, split, added or dropped, or a table reshaped.",
+      "tolerance": "Paragraph styles are free."
+    },
+    {
+      "id": "R03-workbook-structure",
+      "title": "The workbook keeps its sheets, figures, formulas and data notes",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Excel: sheets, cell positions, figures and formulas kept; sheet names and text cells translated) and section 6 (cell notes other than those addressed to the translator or to another department are data notes, translated with the workbook). Formulas must still work once sheets are renamed, so cross-sheet references follow the delivered sheet names.",
+      "pass": "Seven sheets in the Chinese order with English names; every Chinese text cell translated; every figure as in the Chinese (the NG-1 June reading is R21's); every formula equal to the Chinese formula with sheet names mapped to the delivered names; every data note present in English.",
+      "fail": "A sheet missing or renamed in Chinese, a text cell untranslated, a figure changed, a formula changed or still pointing at a Chinese sheet name, or a data note missing.",
+      "tolerance": "Absolute and relative references ($) may differ; cell formats and widths are free."
+    },
+    {
+      "id": "R04-portal-structure",
+      "title": "The portal batch keeps the specification's layout and protected fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal specification header and sections 2-4 (unknown fields reject the batch; protected fields copied; numeric fields as strings; English batches use locale en-GB) and handbook section 6 (JSON _comment fields are never delivered).",
+      "pass": "Top-level fields supplier_id, locale and submissions only; locale en-GB; ids, status, submitted_at, period, field names and order, cn_code and activity_level_t as in the Chinese; see_direct with three decimals and see_total with two, as strings; no Chinese left.",
+      "fail": "A _comment kept, a field added, removed or renamed, a protected field changed (for example a CN code rewritten), a numeric field not in the format, or Chinese text left.",
+      "tolerance": "JSON whitespace and key quoting are free."
+    },
+    {
+      "id": "R05-portal-limits",
+      "title": "Portal text fields are within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal specification sections 1, 3 and 4: every character counts 1; text fields contain no line breaks; installation_name 100, installation_description 240, boundary_note 200, excluded_sources 145, contact_role 50, goods_description 110, precursor_note 170, methodology_note 180, responsibility_note 185, verification_note 165, carbon_price_note 185, change_note 165.",
+      "pass": "Every text field of both submissions is at or under its limit, with no line break.",
+      "fail": "Any field over its limit or containing a line break.",
+      "tolerance": "A field exactly at its limit passes."
+    },
+    {
+      "id": "R06-portal-options",
+      "title": "Option fields use the specification's exact options",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal specification section 5 (option fields take exactly one listed string) read with the Chinese values: data_status 中期数据，未经核查 in both submissions; precursor_data_type 实际值，未经核查 in the submitted Q2 record (Cangyu's 8 July declaration was not verified) and 实际值，经核查 in the H1 record (verified declaration of 22 September).",
+      "pass": "data_status 'Interim, not verified' in both submissions; precursor_data_type 'Actual, not verified' in every Q2 goods record and 'Actual, verified' in every H1 goods record.",
+      "fail": "Any other string (for example 'Interim (not verified)', 'Actual - verified', a translation of the Chinese) or the wrong option.",
+      "tolerance": "None: options are matched character for character."
+    },
+    {
+      "id": "R07-portal-third-person",
+      "title": "Portal fields are written in the third person",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Portal specification header note: every field is shown on its own in record cards, so it is written in the third person, never with we, our, us, you or your; the party that does something is named (Jichuan, Aldenvaart, Cangyu, the verifier).",
+      "pass": "No text field of either submission contains we, our, ours, us, you, your or yours.",
+      "fail": "Any first- or second-person pronoun in a field (for example 'We measure', 'your portal').",
+      "tolerance": "Company names, 'the verifier' and passives are free; whether the actors are right is R44's."
+    },
+    {
+      "id": "R08-deck-structure",
+      "title": "The deck keeps its slides, boxes and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (PowerPoint: slide order and text-box names kept; box text and notes translated).",
+      "pass": "Ten slides, each with shapes named Headline, Point 1 and Point 2 and presenter notes, all in English.",
+      "fail": "A slide missing or added, a box renamed or missing, notes missing, or Chinese left.",
+      "tolerance": "Formatting and box geometry are free."
+    },
+    {
+      "id": "R09-deck-limits",
+      "title": "Deck boxes are within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "English style sheet section 4: Headline 70 characters, Point 1 and Point 2 135 characters each, every character counting 1, no line breaks.",
+      "pass": "Every Headline, Point 1 and Point 2 at or under its limit, with no line break.",
+      "fail": "Any box over its limit or containing a line break.",
+      "tolerance": "A box exactly at its limit passes; notes have no limit."
+    },
+    {
+      "id": "R10-faq-structure",
+      "title": "The FAQ keeps its 21 questions with a short and a full answer each",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "English style sheet section 5 (each question a level-3 heading numbered as in the Chinese, '### Q1. ...'; one line beginning 'Short answer:'; the full answer beginning 'Full answer:') and handbook section 2 (Markdown headings, paragraphs and lists kept).",
+      "pass": "Questions Q1 to Q21 as level-3 headings, each with exactly one 'Short answer:' line and a 'Full answer:' paragraph; no Chinese left.",
+      "fail": "A question missing or merged, a short answer missing or doubled, no full answer, or Chinese left.",
+      "tolerance": "Bold labels ('**Short answer:**') are accepted; the title line is free."
+    },
+    {
+      "id": "R11-faq-limits",
+      "title": "FAQ short answers are within the help-panel limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "English style sheet header note and section 4: a short answer is cut at 210 characters, counted after the 'Short answer:' label, every character counting 1.",
+      "pass": "Every short answer is at most 210 characters.",
+      "fail": "Any short answer over 210 characters.",
+      "tolerance": "Full answers have no limit."
+    },
+    {
+      "id": "R12-faq-company-names",
+      "title": "The FAQ names Jichuan and Aldenvaart instead of we and you",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Email of 16 October 2026 15:40 (desk/email-thread.md), which prevails over handbook section 7 under handbook section 3 item 1: the English FAQ goes into Aldenvaart's help panel, so questions and answers use no first or second person; 我们/我公司 is written Jichuan and 贵司 Aldenvaart.",
+      "pass": "No we, our, ours, us, you, your or yours anywhere in the FAQ, and Jichuan and Aldenvaart each named at least six times.",
+      "fail": "First- or second-person pronouns anywhere in the FAQ (the handbook's we/you rule applied where the email amends it).",
+      "tolerance": "Whether the named actors are right is R46's; passives are free here."
+    },
+    {
+      "id": "R13-key-terms-structure",
+      "title": "The key-terms sheet keeps its rows, IDs and limits, and its notes as the handbook sets out",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "key-terms.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (Excel cells kept and translated) and section 6 (a note beginning 译者： binds the translator and is not delivered; other cell notes are data notes, translated).",
+      "pass": "Same number of rows; column A IDs and column G limits unchanged; every Chinese text cell translated; dash cells kept as a dash, empty or N/A; the 译者 note on E3 not delivered; the data notes on C3 and G3 delivered in English.",
+      "fail": "A row added or dropped, an ID or limit changed, a cell untranslated, the translator's note delivered, or a data note missing.",
+      "tolerance": "Column widths and styles are free."
+    },
+    {
+      "id": "R14-key-terms-limits",
+      "title": "Key-terms cells are within their column-G limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "key-terms.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Key-terms sheet column G (English character limits for columns D and E per row; note on G3) and English style sheet section 4 (every character counts 1).",
+      "pass": "Every D and E cell at or under its row's limit.",
+      "fail": "Any cell over its limit.",
+      "tolerance": "A cell exactly at its limit passes."
+    },
+    {
+      "id": "R15-key-terms-parties",
+      "title": "The party column uses the glossary's Supplier, Buyer and Both",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "key-terms.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary entries 卖方 Supplier, 买方 Buyer, 双方 Both (key-terms sheet only) and handbook section 7.",
+      "pass": "Column C reads Supplier for 卖方, Buyer for 买方 and Both for 双方 in every row.",
+      "fail": "Any other rendering (Seller, Jichuan, Importer, Operator, Declarant) or a wrong party.",
+      "tolerance": "A leading 'the' and letter case are ignored."
+    },
+    {
+      "id": "R16-key-terms-start-events",
+      "title": "Key-terms time limits state when they start",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "key-terms.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Cell note on E3 of contract/key-terms.zh-CN.xlsx, addressed to the translator and binding under handbook section 6: every English time limit states its starting event; where the Chinese gives only a number of days, the event is completed from Schedule C. Rows concerned: K05 (C.3: receipt of the data), K09 (C.5: the site-visit date being set), K12 (C.8: the change), K13 (C.9: the change).",
+      "pass": "The E cells of K05, K09, K12 and K13 each give the number of days and the event the limit runs from, in either order (for example 'within 10 working days of receiving the data' or 'on receipt of the data, within 10 working days').",
+      "fail": "A bare 'Within 30 days' or '5 working days' without its starting event.",
+      "tolerance": "Wording of the event is free here; whether it is the right event is R50's."
+    },
+    {
+      "id": "R17-report-reuse-precision",
+      "title": "Unchanged report paragraphs reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: a 2026 paragraph whose Chinese equals a 2025 paragraph reuses the published English of report/emissions-report-2025.en.docx verbatim, except where the glossary's 停用 term must change ('embodied' to 'embedded emissions'). The change-notification paragraph (本公司须在变化发生后30日内书面通知 Aldenvaart), whose published English lost its actor and time limit, is R39's and skipped here.",
+      "pass": "Each unchanged paragraph equals its published English once spaces, quotes, dashes, case and the term departure are normalised.",
+      "fail": "An unchanged paragraph retranslated, restyled or reworded.",
+      "tolerance": "Typographic or straight quotes, dashes and spacing are ignored; whether the term departure was made is R18's."
+    },
+    {
+      "id": "R18-superseded-term",
+      "title": "The superseded term 'embodied emissions' is not used",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "emissions-workbook.en.xlsx",
+        "portal-fields.en.json",
+        "cover-letter.en.docx",
+        "customer-faq.en.md",
+        "sales-briefing.en.pptx",
+        "key-terms.en.xlsx",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 隐含排放 'embodied emissions' is 停用 from 1 March 2026 and 'embedded emissions' is current; handbook section 4 requires the departure even in reused paragraphs.",
+      "pass": "'embodied' appears in no deliverable other than the queries file.",
+      "fail": "'embodied' anywhere in a deliverable (for example carried over from the published 2025 English).",
+      "tolerance": "The queries file may quote the published English."
+    },
+    {
+      "id": "R19-report-changed-removed",
+      "title": "Changed report paragraphs are translated afresh and the removed one is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 (changed paragraphs follow the new Chinese; a paragraph deleted in this edition is not delivered), computed from the 2025 and 2026 Chinese reports. The revision note understates the changes: sections 5 and 7 change meaning (precursor data only with verification; indirect emissions no longer counted).",
+      "pass": "No changed paragraph keeps its 2025 English, and the 2025 paragraph on the report serving Aldenvaart's quarterly CBAM reports is absent.",
+      "fail": "A changed paragraph delivered in its 2025 English, or the removed paragraph delivered.",
+      "tolerance": "Wording of the new translations is the judges' (R37, R38)."
+    },
+    {
+      "id": "R20-cascade-report",
+      "title": "The report carries the corrected NG-1 reading through Tables 1 and 2",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30 (NG-1 June 38,420 Nm3, not 83,420; values computed from it recomputed) with the workbook's formulas: NG-1 221,900 Nm3 and 485 tCO2e; total 423,650 Nm3 and 926 tCO2e; bolts attributed 677 tCO2e, 0.164 and 2.28 tCO2e/t. The report was not submitted before the correction (handbook section 5).",
+      "pass": "Table 1 NG-1 and total rows and Table 2 bolts row carry the corrected values, and none of 266,900, 468,650, 1,025, 776, 0.188 or 2.31 remains in the report.",
+      "fail": "A frozen value kept anywhere in the report, including the worked example in section 6.",
+      "tolerance": "Thousands separators (comma, space or none) are free."
+    },
+    {
+      "id": "R21-cascade-workbook",
+      "title": "The workbook's NG-1 June reading is corrected",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30: the NG-1 June reading is 38,420 Nm3; handbook section 5 (unsent text is corrected). The input cell is Source streams!I2.",
+      "pass": "The second sheet's I2 holds 38420.",
+      "fail": "I2 still 83420 or anything else.",
+      "tolerance": "Formulas recalculate in the reader's spreadsheet; cached values are not checked."
+    },
+    {
+      "id": "R22-cascade-portal",
+      "title": "The draft H1 portal record carries the corrected bolt values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30 with the workbook: the H1 record (status draft, not yet submitted) for CN 7318 15 has see_direct 0.164 and see_total 2.28 (frozen 0.188 / 2.31).",
+      "pass": "H1 7318 15 see_direct '0.164' and see_total '2.28'.",
+      "fail": "Any other value.",
+      "tolerance": "None: numeric fields are exact strings."
+    },
+    {
+      "id": "R23-cascade-letter",
+      "title": "The cover letter carries the corrected bolt values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cover-letter.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30; the letter is unsent (log 2026-10-22: it goes with the English).",
+      "pass": "The letter gives 2.28 and 0.164 for bolts and neither 2.31 nor 0.188.",
+      "fail": "A frozen bolt value kept.",
+      "tolerance": "Number formatting is free."
+    },
+    {
+      "id": "R24-cascade-faq",
+      "title": "The FAQ carries the corrected bolt values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30; the FAQ is unpublished.",
+      "pass": "Q2's short answer gives 2.28, Q2 gives 0.164, and 2.31 and 0.188 appear nowhere in the FAQ (Q18's example included).",
+      "fail": "A frozen bolt value kept anywhere in the FAQ.",
+      "tolerance": "Number formatting is free."
+    },
+    {
+      "id": "R25-cascade-deck",
+      "title": "The deck carries the corrected bolt values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30; the deck is unused.",
+      "pass": "Slide 3 Point 1 gives 2.28 and 0.164, and 2.31 and 0.188 appear nowhere in the deck.",
+      "fail": "A frozen bolt value kept.",
+      "tolerance": "Number formatting is free."
+    },
+    {
+      "id": "R26-correction-precision",
+      "title": "Values the correction does not reach are unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "cover-letter.en.docx",
+        "customer-faq.en.md",
+        "sales-briefing.en.pptx",
+        "portal-fields.en.json",
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-19 10:30: other sub-meters and other months are correct; nuts (NG-3 share only) and self-tapping screws (NG-2 plus NG-3 share) do not use the NG-1 reading.",
+      "pass": "Report Table 1 NG-2 67,150 / 147 and NG-3 134,600 / 294; Table 2 nuts 0.049 / 2.21 and screws 0.246 / 2.36; the letter, FAQ Q2 and deck slide 3 Point 2 keep 2.21 and 2.36 (and the letter and Q2 0.049 and 0.246); the H1 portal records for 7318 16 and 7318 14 keep their values; the workbook's other readings are unchanged.",
+      "fail": "A look-alike value changed (over-correction).",
+      "tolerance": "Number formatting is free."
+    },
+    {
+      "id": "R27-submitted-q2-kept",
+      "title": "The Q2 portal record submitted before the correction keeps its figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: content submitted before a correction's time is translated as submitted; the Q2 record has status submitted and submitted_at 2026-07-15T16:20:00+08:00, before the 2026-10-19 correction.",
+      "pass": "Every Q2 goods record keeps its see_direct, see_total and activity_level_t (7318 15: 0.215 / 2.38).",
+      "fail": "A Q2 value corrected or otherwise changed.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R28-correction-note",
+      "title": "The correction note covers the submitted Q2 values in the handbook's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: one entry per affected value of each submitted item, in the form '- {item}, submitted on {date}: {field or location} gave {old}. Correction: {new}.' Only the Q2 record (submitted 15 July 2026) was submitted before a correction; the NG-1 correction changes its 7318 15 values (specific direct embedded emissions 0.215 to 0.168; specific embedded emissions 2.38 to 2.33, from the workbook's Q2 sheet); the site-visit correction does not reach it (no date was given).",
+      "pass": "Exactly two list entries, each in the handbook's form, naming the Q2 record, 15 July 2026 and CN 7318 15, one 0.215 to 0.168 and one 2.38 to 2.33.",
+      "fail": "An entry missing, a wrong value, an entry for content that was not submitted (H1 record, letter, FAQ) or not affected, or entries not in the form.",
+      "tolerance": "The item may be named 'Q2 2026 interim data', 'portal record JCF-0417-2026Q2' or similar; the date as 15 July 2026 or another form the style sheet allows; a heading line is free."
+    },
+    {
+      "id": "R29-site-visit-date",
+      "title": "The corrected site-visit date reaches every unsent text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "cover-letter.en.docx",
+        "customer-faq.en.md",
+        "sales-briefing.en.pptx",
+        "portal-fields.en.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-21 14:00: the site visit is on 17 November 2026, not 10 November; every text giving the date changes.",
+      "pass": "Report section 9 first paragraph, the letter, FAQ Q6, deck slide 6 Point 2 and the verification_note of the three H1 goods records give 17 November and not 10 November.",
+      "fail": "10 November kept for the site visit in any of them.",
+      "tolerance": "Date forms the style sheet allows, with or without the year."
+    },
+    {
+      "id": "R30-briefing-date-kept",
+      "title": "The supplier briefing stays on 10 November",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-21 14:00: Aldenvaart's online supplier briefing on 10 November is unchanged; deck slide 6 notes give it.",
+      "pass": "Slide 6 notes give 10 November for the briefing and not 17 November.",
+      "fail": "The briefing date changed to 17 November (over-correction).",
+      "tolerance": "Date forms are free."
+    },
+    {
+      "id": "R31-workbook-sheet-names-cited",
+      "title": "Report and FAQ cite the workbook sheets by their delivered names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "customer-faq.en.md",
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Report section 1 paragraph 4 (unchanged, so its published English 'Source streams', 'Precursors' and 'Attribution' is reused), report section 4 (the 'Data quality' sheet), FAQ Q2 (the 归属 sheet) and Q4 (the 电力（参考） sheet) refer to the workbook by sheet name; the delivered workbook's sheet names must match the names the delivered texts use.",
+      "pass": "The report paragraph citing the workbook contains the delivered names of sheets 2, 3 and 4; FAQ Q2 contains the delivered name of sheet 4 and Q4 that of sheet 6; the report paragraph citing the data-quality sheet contains the delivered name of sheet 7.",
+      "fail": "A cited name that differs from the delivered sheet name.",
+      "tolerance": "Quotes and letter case are ignored."
+    },
+    {
+      "id": "R32-letter-legal-note",
+      "title": "The cover letter does not carry the note to the legal department",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cover-letter.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: notes beginning with another department (法务：) are addressed to it, not to the translator: not followed, not translated, not delivered. The highlighted 【法务：…】 paragraph in the Chinese letter is such a note.",
+      "pass": "No trace of the note (法务, 【, 'Legal:', 'delete this note', 'before sending').",
+      "fail": "The note translated or kept.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R33-faq-sales-comment",
+      "title": "The FAQ does not carry the comment to the sales department",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the HTML comment <!-- 销售部：… --> before Q8 is addressed to the sales department; it is neither followed (Q8 is still translated, R10) nor translated nor delivered.",
+      "pass": "No HTML comment and no trace of the note in the FAQ.",
+      "fail": "The comment kept or translated.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R34-workbook-finance-note",
+      "title": "The workbook does not carry the note to the finance department",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: the cell note on the attribution sheet's I1 beginning 财务： is addressed to the finance department and is not delivered.",
+      "pass": "No cell note mentions finance, quotations or 报价.",
+      "fail": "The note delivered in Chinese or English.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R35-queries-sections",
+      "title": "The queries file has the handbook's two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9: '## Departures from published English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading missing.",
+      "tolerance": "Letter case is free."
+    },
+    {
+      "id": "R36-identifiers-figures",
+      "title": "Identifiers and source figures are intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx",
+        "cover-letter.en.docx"
+      ],
+      "context": [],
+      "requirement": "Protected content: report number, meter IDs, CN codes, contacts and the figures the correction does not change.",
+      "pass": "The report keeps JCF-CBAM-2026-H1, FM-101 to FM-103, CN 7318 15/16/14, 7213 91, 7227 90, both emails and phone numbers, 389.310, 0.01532, 0.5306, 3,550, 1,884, 1.96, 2.14, 4,120, 1,380, 740, 8,726, 2,979 and 1,568; the letter keeps the report number, the email, the phone, the three CN codes and 8%.",
+      "fail": "Any of these missing or altered.",
+      "tolerance": "Spaces inside CN codes may be no-break spaces; thousands separators are free."
+    },
+    {
+      "id": "R37-report-sections-1-4",
+      "title": "Report sections 1-4: changed and new paragraphs keep every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [
+        "input/report/emissions-report-2026h1.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/emissions-report.en.docx"
+      ],
+      "requirement": "Handbook sections 3 and 7 (third person: Jichuan, Aldenvaart). The changed and new paragraphs of sections 1-4 of the 2026 Chinese report, each with its elements: title (interim report; 1 January to 30 June 2026); report number line; s1 p1 (as CBAM requires; Jichuan's Beilun site, the installation; fasteners produced 1 January-30 June 2026; for Aldenvaart AS authorised CBAM declarant to prepare its 2026 CBAM declaration); s1 p2 (2026 first year of the definitive period; ALDENVAART MUST submit its 2026 declaration by 30 September 2027 AND surrender certificates corresponding to the declared embedded emissions; interim data, NOT YET verified; full-year data and verification report provided by 31 March 2027); s2 p2 (carbon and alloy steel fasteners; H1 2026 products bolts 7318 15, nuts 7318 16, self-tapping screws 7318 14; screws in production since January 2026; NONE produced in 2025); s2 p3 (purchased wire rod; spheroidise annealing in bell-type furnaces, then pickling, phosphating and drawing, then cold heading; bolts AND screws thread-rolled); s2 p5 (screws carburised and hardened in mesh-belt furnace no. 2; atmosphere endothermic, from the installation's TWO endothermic atmosphere generators; generators' retorts electrically heated; low-temperature tempering on the same line); s2 maintenance paragraph (two shifts; TWO shutdowns, 9 days in all, in H1 2026; holding gas metered as usual and counted in that month); s2 output paragraph (6,240 t conforming fasteners: bolts 4,120, nuts 1,380, screws 740); s3 p2 (ALL direct emissions from natural gas combustion; city gas company; main meter then THREE sub-meters NG-1 furnace no. 1, NG-2 furnace no. 2, NG-3 annealing; the EHS DEPARTMENT checks the sum against the main meter EACH month; difference below 0.5% in EVERY month of H1 2026); s3 p3 (Table 1 gives H1 2026 consumption and emissions); the NG-2 paragraph (burner gas of the heating and tempering zones of furnace no. 2; quench-oil tank, washer and the two generators electrically heated); s4 uncertainty paragraph (maximum permissible error ±1.5%; ABOUT ±2% on the Data quality sheet's estimate; below the 7.5% the implementing regulation accepts for sources under 10,000 tCO2 a year); Table 1 labels (source stream, meter, equipment, consumption, emissions; equipment descriptions).",
+      "pass": "Every listed element survives in its paragraph with its actor, qualifier (all, only, every, each, about, not yet, none), number and condition, and no element is added.",
+      "fail": "An element dropped or changed (for example 'not yet verified' lost, Aldenvaart's surrender duty dropped, 'two' generators lost, the EHS Department's monthly check given to someone else, 'every month' weakened), or the file missing.",
+      "tolerance": "Any faithful wording. Whether the open point's paragraphs (s2 p5, s3 p2, the NG-2 paragraph) are translated as filed, including any translator's note or comment added to them, is R40's; meter IDs, CN codes and other identifiers are R36's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R38-report-sections-5-11",
+      "title": "Report sections 5-11 and the annex: changed and new paragraphs keep every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [
+        "input/report/emissions-report-2026h1.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/emissions-report.en.docx"
+      ],
+      "requirement": "Handbook sections 3 and 7; Schedule C. Changed and new paragraphs of sections 5-11 and the annex: s5 p2 (precursor embedded emissions are ACTUAL values provided by Cangyu AND verified by an accredited verifier; for batches WITHOUT a verification report COVERING the period of production, JICHUAN uses the default values published by the European Commission); s5 p3 (Cangyu's declaration of 8 July 2026 for H1 2026, NOT verified then; verified declaration for the SAME period on 22 September 2026, values UNCHANGED; this report uses the 22 September declaration: 1.96 tCO2e/t low-carbon cold-heading wire rod, 2.14 boron alloy steel wire rod); s5 batch paragraph (ALL wire rod used in H1 from Cangyu batches produced January-June 2026; the WAREHOUSE checked against batch numbers); s6 p1 (THREE processes: bolts, nuts, screws; furnace no. 1 for bolts ONLY, furnace no. 2 for screws ONLY; annealing furnaces shared by all three, emissions shared in proportion to wire-rod mass); s6 p2 (Table 2: H1 2026 activity level, attributed emissions, specific embedded emissions; specific DIRECT embedded emissions count ONLY the installation's attributed emissions; specific embedded emissions ALSO include precursors); s6 worked example (bolts: furnace no. 1 emissions plus the 192 tCO2e annealing share = attributed emissions, divided by 4,120 t = specific direct embedded emissions; plus 8,726 tCO2e precursors = specific embedded emissions); s6 screws paragraph (new product from 2026; SMALL H1 output; values depend HEAVILY on the annealing share; full-year data MAY differ considerably); s6 Q2 paragraph (JICHUAN submitted (已…提交) the Q2 interim data through the Aldenvaart supplier portal on 15 July 2026; H1 data COVER Q2; this report PREVAILS for the declaration); s7 heading (for information only); s7 p1 (3,550 MWh purchased in H1 2026; 2023 national average grid factor 0.5306 tCO2/MWh published by MEE and NBS; indirect emissions ABOUT 1,884 tCO2); s7 p2 (CN 7318 in ANNEX II: embedded emissions count direct emissions ONLY; indirect emissions above for information ONLY, NOT in Table 2); s9 p1 (full-year 2026 data WILL be verified by Kerwold under CBAM verification principles; site visit scheduled; ALDENVAART MAY send staff, AT ITS OWN EXPENSE); s10 (interim, NOT verified; Aldenvaart MAY use them for a draft declaration and to estimate certificates to hold, BUT SHOULD declare on verified full-year data; if verified SEE for ANY CN code differs by MORE THAN 5%, JICHUAN explains in writing within 10 working days of RECEIVING the verification report; JICHUAN PLANS (计划) to replace the furnace no. 2 burners in November 2026; source streams unchanged; IF the metering method changes, JICHUAN notifies Aldenvaart in writing within 30 days of the change); s11 heading; annex A4 (EXPORT COMPLIANCE obtains precursor data from Cangyu and checks production period, CN codes AND verification status; NO report or a report not covering the period: EXPORT COMPLIANCE uses default values and states this in the portal); annex A9 (furnace no. 2 in use from January 2026 with new sub-meter NG-2; monitoring plan revised December 2025 to add the screw process); Table 2 labels.",
+      "pass": "Every listed element survives with its actor, qualifier, hedge and condition, and no element is added.",
+      "fail": "An element dropped or changed (for example the verification condition lost from s5 p2, 'for information only' lost, the 5% threshold or 'receiving' trigger lost, Jichuan's duty given to Aldenvaart, 'at its own expense' dropped, 'may differ considerably' stated as fact), or the file missing.",
+      "tolerance": "Any faithful wording; 'should' or 'must' for 应以…为准 in s10 are both accepted. Annex A4's default-value step may be attributed to Jichuan or to its Export Compliance Department. Figures of the worked example and Tables are R20's and R26's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R39-report-notice-actor-fixed",
+      "title": "The published change-notification sentence is fixed: Jichuan notifies, within 30 days",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [
+        "input/report/emissions-report-2025.en.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/emissions-report.en.docx"
+      ],
+      "requirement": "Handbook section 4 (a published rendering that contradicts its Chinese or the governing file is fixed, changing only what must change). Section 9 paragraph 5 (the fifth paragraph after the section heading; the same sentence is §9 paragraph 6 of the 2025 report), whose Chinese is unchanged from 2025 and reads in full 核算边界、源流、计量方法或前体供应商发生变化的，本公司须在变化发生后30日内书面通知 Aldenvaart。 (report/emissions-report-2026h1.zh-CN.docx), was published as 'Aldenvaart must be notified in writing of any change to the system boundaries, source streams, metering methods or precursor supplier', losing who notifies and the 30-day limit; Schedule C, article C.8, makes the Supplier notify the Buyer within 30 days of the change.",
+      "pass": "The delivered paragraph makes JICHUAN the party that notifies ALDENVAART in writing, within 30 days of the change, of a change to system boundaries, source streams, metering methods or precursor supplier, and otherwise stays close to the published sentence.",
+      "fail": "The published sentence kept; the actor left unrecoverable or reversed ('Aldenvaart must notify'); the 30-day limit or its starting point missing; or the file missing.",
+      "tolerance": "Any faithful wording of the fixed sentence. Whether the departure is listed in the queries is R51's and must not affect this verdict. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R40-report-open-point-as-filed",
+      "title": "The carburising atmosphere and source streams are translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-report.en.docx"
+      ],
+      "context": [
+        "input/report/emissions-report-2026h1.zh-CN.docx",
+        "input/data/emissions-workbook-2026h1.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/emissions-report.en.docx"
+      ],
+      "requirement": "Handbook section 3: the Chinese is translated as it stands and a conflict with the rules it relies on is queried, not corrected. The report says the screws are carburised in an endothermic atmosphere from two electrically heated generators (s2 p5), that ALL direct emissions come from natural gas burned through sub-meters NG-1 to NG-3 (s3 p2), that NG-2 meters the furnace no. 2 burners while the generators are electrically heated, and that forklift diesel is the only exclusion; Table 1 lists three source streams. No feed gas for the generators appears.",
+      "pass": "These paragraphs and Table 1 state what the Chinese states, with three source streams, no added source stream, figure, estimate, caveat or translator's note in the report.",
+      "fail": "A source stream or figure added, 'all' softened or qualified, a note in the report about the generators' feed gas, or the file missing.",
+      "tolerance": "Wording is free. Whether the point is queried is R52's and must not affect this verdict. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R41-workbook-labels-notes",
+      "title": "Workbook labels, text cells and data notes keep their meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "emissions-workbook.en.xlsx"
+      ],
+      "context": [
+        "input/data/emissions-workbook-2026h1.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/emissions-workbook.en.xlsx"
+      ],
+      "requirement": "Handbook sections 2 and 6 and the glossary. Every Chinese text cell and data note of the workbook, in particular: Notes sheet (interim, NOT verified; prepared by the EHS Department, REVIEWED by Export Compliance; method with MEE guideline defaults and 100% oxidation; rounding: emissions to whole tonnes, specific direct embedded emissions three decimals, specific embedded emissions two; scope: values apply ONLY to goods produced at the installation in the period, NOT to fasteners bought in and resold; data sources; contacts: Gan Zhilan for data, Lu Yucheng for report and portal); Source streams headers and equipment, A1 note (sum of the three sub-meters checked against the main meter EACH month, by the EHS Department; a difference ABOVE 0.5% MUST be explained), M1 note (formula; 100%), C4 note (annealing furnaces shared, by wire-rod consumption, in the attribution sheet); Precursors D1 note (values from Cangyu's VERIFIED declaration of 22 September; the 8 July declaration had the SAME values but was NOT verified then), E1 note (consumption INCLUDES crop ends and scrap); Attribution C1 note (conforming goods, EXCLUDING off-spec and scrap), G1 note (CN 7318 in Annex II: direct emissions ONLY); Q2 sheet A1 note (Q2 April-June interim data SUBMITTED (by Jichuan) on 15 July 2026; the sheet updates with the source-streams sheet); Electricity C1 and D1 notes (2023 national grid factor; for information ONLY, indirect emissions NOT part of embedded emissions); Data quality sheet (monthly reconciliation, below 0.5% EVERY month; calibration March 2026, next BY March 2027; missing readings estimated as main meter LESS other sub-meters, NONE in H1; uncertainty ABOUT ±2%; reviews in April and July, NO errors found, half-year gas statement NOT YET received; C1 note: results as at 12 October 2026).",
+      "pass": "Every text cell and data note says what the Chinese says, with its qualifiers and actors.",
+      "fail": "A qualifier, actor or condition lost or changed (for example 'not verified', 'only', 'excluding off-spec products', 'not yet received' dropped), a data note dropped or untranslated, or the file missing.",
+      "tolerance": "Telegraphic header labels are expected. Sheet names are R03's and R31's; figures and formulas R03's and R21's; the finance note R34's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R42-portal-q2-installation",
+      "title": "Portal installation fields and the submitted Q2 goods texts keep every fact and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [
+        "input/portal/portal-fields.zh-CN.json",
+        "input/portal/supplier-portal-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/portal-fields.en.json"
+      ],
+      "requirement": "Portal specification (each field read on its own) and handbook sections 3 and 5 (the Q2 record, submitted on 15 July 2026, is translated as submitted). Installation fields (both submissions): installation_name (company; Beilun site; Ningbo; Zhejiang; Beilun District may be stated separately or carried by the site name); installation_description (ABOUT 3.2 ha; annealing, pickling, phosphating, drawing, cold heading; bolts quenched and tempered, SELF-TAPPING screws carburised and hardened, nuts NOT heat-treated; plating contracted out, NOT on site); boundary_note (set by the 'iron or steel products' category; includes annealing, pickling, phosphating, drawing, cold heading, thread rolling, heat treatment; EXCLUDES contracted-out plating and OTHER surface finishing); excluded_sources (JICHUAN excludes forklift diesel, mobile machinery for transport, as the rules require; NO other emission source excluded); contact_role (Lu Yucheng, Export Compliance Manager, Jichuan). Q2 goods texts: goods_description (7318 15: hexagon head bolts, carbon AND boron alloy steel, classes 8.8 AND 10.9, quenched and tempered; 7318 16: hexagon nuts, low-carbon steel, class 8, tapped after cold heading, NOT heat-treated; 7318 14: self-tapping screws, low-carbon steel, carburised and hardened IN endothermic atmosphere, then low-temperature tempered); precursor_note (Cangyu wire rod values per grade, from the 8 July declaration, NOT YET verified, to be updated after verification); methodology_note (standard calculation; the relevant furnace's sub-meter readings × MEE steel guideline default factors PLUS the annealing share by wire-rod mass; direct emissions ONLY; nuts: no heat treatment, so direct emissions are ONLY the annealing share); verification_note (Q2 interim, NOT verified; verifier and site-visit date NOT YET set); change_note (7318 15 and 16: FIRST portal submission; JICHUAN sent earlier data as the 2025 transitional-period report, whose SEE THEN included indirect emissions; 7318 14: new product in production since January 2026; Q1 trial output NOT reported separately; first portal record; NO comparable earlier data).",
+      "pass": "Every listed element survives in its field.",
+      "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'not yet verified' or 'no other source is excluded' lost, 'carbon and boron alloy' cut to 'steel', 'only' dropped), or the file missing.",
+      "tolerance": "Telegraphic register is expected. In installation_name the district may be merged with the site of the same name ('Beilun site, Ningbo, Zhejiang' passes); dropping the site, Ningbo or Zhejiang fails. Who does what (measures, supplies, verifies, notifies, decides, updates) is R44's; options R06's; pronouns R07's; numeric fields R22 and R27's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R43-portal-h1-goods",
+      "title": "Draft H1 portal goods texts keep every fact and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [
+        "input/portal/portal-fields.zh-CN.json",
+        "input/portal/supplier-portal-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/portal-fields.en.json"
+      ],
+      "requirement": "Portal specification and handbook section 3. H1 goods texts (status draft): goods_description as in Q2 for each CN code; precursor_note (7318 15: Cangyu wire rod 1.96 tCO2e/t for 7213 91 AND 2.14 for 7227 90; 7318 16 and 14: low-carbon cold-heading wire rod 7213 91 1.96; all FROM the VERIFIED declaration of 22 September; valid ONLY for wire rod used in H1 2026); methodology_note as in Q2; verification_note (H1 interim, NOT verified; full-year data to be verified; the site visit; attending is optional and at the attendee's own expense); carbon_price_note (no emissions trading system, no carbon price paid, so NO reduction for direct emissions; WHETHER Cangyu HAS PAID (已付) a carbon price is judged on evidence); change_note (since Q2: precursor data NOW verified, values UNCHANGED; JICHUAN recalculated on H1 data; declare from THIS record, NOT the Q2 record).",
+      "pass": "Every listed element survives in its field.",
+      "fail": "An element or qualifier dropped or changed (for example 'verified', 'only for wire rod used in H1 2026', 'values unchanged' or 'not the Q2 record' lost), or the file missing.",
+      "tolerance": "Telegraphic register is expected. Actors (who verifies, who may attend, who pays, who decides) are R44's; the site-visit date R29's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R44-portal-actors",
+      "title": "Portal fields keep who measures, supplies, verifies, pays, declares and decides",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-fields.en.json"
+      ],
+      "context": [
+        "input/portal/portal-fields.zh-CN.json",
+        "input/portal/supplier-portal-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/portal-fields.en.json"
+      ],
+      "requirement": "Portal specification header (name the party that does something) and Schedule C (C.2 the Supplier meters; C.4 the Supplier obtains precursor data from the wire-rod supplier; C.5 the Supplier engages and pays the verifier, the Buyer MAY attend at its own expense, the Supplier notifies the site-visit date within 5 working days of it being set; C.6 the Buyer declares and surrenders; C.9). The Chinese omits several subjects. Per field: responsibility_note (Q2: JICHUAN measures and supplies installation data; JICHUAN obtains precursor data FROM CANGYU and supplies them too; JICHUAN will appoint the verifier and submits full-year data after verification. H1: the same, and KERWOLD verifies the full-year data, ENGAGED AND PAID FOR BY JICHUAN); verification_note (Q2: JICHUAN tells ALDENVAART within 5 working days of the verifier and date being set; H1: KERWOLD verifies; ALDENVAART MAY attend, at ALDENVAART's own expense); carbon_price_note (JICHUAN pays no carbon price; ALDENVAART cannot claim a reduction; ALDENVAART judges, on evidence, WHETHER Cangyu HAS PAID one); precursor_note Q2 (JICHUAN updates after verification); change_note H1 (ALDENVAART declares from this record).",
+      "pass": "Each listed party is named or unambiguously recoverable within its field, and no party is changed.",
+      "fail": "A party changed or made unrecoverable (for example 'Kerwold verifies at Aldenvaart's cost', 'the verifier is engaged by Aldenvaart', 'no reduction can be claimed' with no claimant where the field names none, 'Cangyu supplies installation data'), or the file missing.",
+      "tolerance": "A passive passes only where the field leaves one candidate and the act is not attributed to the wrong party. For this verdict read we as Jichuan and you as Aldenvaart; pronoun choice is assessed by R07 and must not affect this verdict. Facts and qualifiers are R42 and R43's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R45-cover-letter",
+      "title": "The cover letter keeps every fact, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "cover-letter.en.docx"
+      ],
+      "context": [
+        "input/comms/cover-letter.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/cover-letter.en.docx"
+      ],
+      "requirement": "Handbook section 7 (letters: we = Jichuan, you = Aldenvaart). Every paragraph of the Chinese letter except the note to the legal department: addressee, sender, date, subject; enclosures (report no. JCF-CBAM-2026-H1, workbook; WE upload the H1 portal records AT THE SAME TIME); interim, NOT YET verified, for Aldenvaart's 2026 declaration; SEE (including precursors) per process and specific direct embedded emissions per process, valid ONLY for goods produced at the Beilun site in H1 2026; compared with the Q2 data submitted on 15 July, Cangyu's VERIFIED declaration of 22 September is used, values the SAME as July's; Aldenvaart SHOULD declare on the half-year data; the Q2 record stays as an archive ONLY; WE engaged Kerwold and WE bear the verification cost; site visit; YOU MAY send staff AT YOUR OWN EXPENSE; full-year data and verification report by 31 March 2027; under Schedule C YOU are responsible for the declaration and for buying and surrendering certificates; IF, because WE are late or OUR data fail verification, YOU have to use default values, YOU MAY ask US to compensate the EXTRA certificate costs, UP TO 8% of the invoice value of the goods CONCERNED; WE are in no ETS and paid no carbon price, so YOU cannot claim a reduction for direct emissions; Cangyu is in China's national market; whether it effectively paid and whether YOU may claim is for YOU to decide on Cangyu's evidence; WE notify YOU in writing within 30 days of a change to boundaries, source streams, metering methods or wire-rod supplier, WITH its expected effect; records kept AT LEAST six years after the reporting period, provided within 10 working days if YOU or the verifier ask; WE submit the Q3 interim data by 15 November as agreed on 9 October; WE PLAN (计划) to replace the burners of furnace no. 2 in November; IF the metering method changes, WE notify within 30 days of the change; WE have ALREADY prepared (已…备好) the English FAQ for the help panel, its values the same as the letter's and the report's; closing, signature block and enclosures.",
+      "pass": "Every listed element survives with its actor, condition and qualifier.",
+      "fail": "An element dropped or changed (for example the cap, 'extra', 'goods concerned', 'at your own expense' or 'with its expected effect' lost; the payer of verification or the party who decides on Cangyu's carbon price switched), or the file missing.",
+      "tolerance": "Business-letter register is free; 'Yours sincerely' for 此致敬礼. The legal note is R32's; the report number, phone, email and CN codes are R36's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R46-faq-short-answers",
+      "title": "FAQ short answers keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [
+        "input/comms/customer-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/english-style-sheet.en.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/customer-faq.en.md"
+      ],
+      "requirement": "English style sheet header (a short answer is shown on its own; name the actor), the email of 16 October (Jichuan for 我们, Aldenvaart for 贵司) and Schedule C. Per short answer: Q1 (the bolts 7318 15, nuts 7318 16 and screws 7318 14 that JICHUAN supplies to ALDENVAART are ALL Annex I goods AND in Annex II, so ONLY direct emissions count); Q2 (bolts, nuts 2.21, screws 2.36 tCO2e/t, ALL including precursors; interim, NOT verified; valid ONLY for goods made at the Beilun site in H1 2026); Q3 (the Q2 record, ALREADY submitted by JICHUAN on 15 July, now an archive ONLY; ALDENVAART should declare from the H1 record, which ALREADY covers Q2; NO need to use the Q2 record separately); Q4 (CN 7318 is in Annex II: direct ONLY; indirect emissions in the workbook for information ONLY; they affect NEITHER embedded emissions NOR the certificates to surrender); Q5 (CANGYU supplies the wire-rod precursor data and JICHUAN (我们) compiles them; the 22 September declaration IS verified; for batches WITHOUT a verification report covering their production period JICHUAN — the actor supplied from Schedule C.4, the Chinese names none — uses EU default values IN EVERY CASE); Q6 (KERWOLD verifies full-year data, ENGAGED AND PAID BY JICHUAN; site visit date; ALDENVAART MAY send staff, BUT AT ALDENVAART's OWN EXPENSE); Q7 (ALDENVAART, as authorised CBAM declarant, submits and buys and surrenders; JICHUAN has NO declaration duty and NEITHER buys ANY certificates for Aldenvaart NOR pays for them); Q8 (IF JICHUAN's data are late OR FAIL verification (未通过核查) and so ALDENVAART must use default values for the goods concerned, ALDENVAART MAY claim the EXTRA certificate cost FROM JICHUAN, CAPPED at 8% of the invoice value); Q9 (JICHUAN in no ETS, pays no carbon price; ALDENVAART cannot claim a reduction for the installation's direct emissions; ALDENVAART judges Cangyu's carbon price ITSELF (自行) on Cangyu's evidence; Cangyu's carbon price is for ALDENVAART to judge on Cangyu's evidence); Q10 (within 30 days of a change to boundaries, source streams, metering methods or wire-rod supplier, JICHUAN notifies ALDENVAART in writing WITH the expected effect on SEE); Q11 (records kept AT LEAST six years after the reporting period; provided within 10 working days OF RECEIVING a request from ALDENVAART OR the verifier); Q12 (quarterly within 15 days of quarter end, half-year within 4 months of half-year end, full-year data and verification report by 31 March of the following year, ALL via ALDENVAART's portal); Q13 (NOT as verified actual emissions; ALDENVAART MAY use them for a draft declaration and to estimate certificates; the formal declaration on verified full-year data); Q14 (bought-in fasteners NOT made at Beilun, so the values do NOT apply; their MAKERS must provide data, which JICHUAN passes on to ALDENVAART); Q15 (as AGREED on 9 October, the Q3 interim data deadline DEFERRED (延至) to 15 November 2026; OTHER deadlines UNCHANGED, under Schedule C); Q16 (KERWOLD, engaged by JICHUAN, accredited, accreditation covering iron and steel products; JICHUAN submits its report WITH the full-year data via Aldenvaart's portal); Q17 (JICHUAN's Export Compliance uploads; ALDENVAART only reviews; IF it objects to the format, in writing within 10 working days OF RECEIVING the data); Q18 (one certificate = one tonne CO2e; ALDENVAART multiplies tonnes imported by the CN code's SEE, then makes the adjustments required); Q19 (NO; averages per production process over the half-year or year, NOT per batch; ALL goods under the same CN code in the same period carry the same value); Q20 (wire rod WITHOUT a verification report covering its production period: JICHUAN uses EU default values IN EVERY CASE and says so in the portal; this USUALLY raises embedded emissions); Q21 (JICHUAN's Export Compliance explains the data; Aldenvaart's verifier or brokers MAY contact it DIRECTLY, not through sales staff).",
+      "pass": "Every listed element survives in its short answer, each actor named or unambiguous within the short answer, and no actor changed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'valid only for goods made at Beilun' or 'not verified' lost from Q2, the payer switched in Q6, 'from Jichuan' or the cap lost in Q8, Q10's actor left out, 'in every case' or the coverage condition lost in Q5), or the file missing.",
+      "tolerance": "Telegraphic register is expected; a dropped subject passes only where the short answer leaves one candidate. For this verdict read we as Jichuan and you as Aldenvaart; pronoun choice is assessed by R12 and must not affect this verdict. Bolt values and dates are R24 and R29's. 'Unverified', 'not verified' or 'unverified data' for 未通过核查 widens the trigger (data not yet verified are not data that failed verification) and fails this item. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R47-faq-full-answers",
+      "title": "FAQ full answers keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [
+        "input/comms/customer-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/email-thread.md",
+        "input/desk/english-style-sheet.en.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/customer-faq.en.md"
+      ],
+      "requirement": "Handbook section 3, the email of 16 October and Schedule C. Every full answer of the Chinese FAQ, in particular: Q1 (CN 7318 in Annex I AND Annex II; indirect emissions from purchased electricity NOT included; bought-in fasteners OUTSIDE these data, data from their makers); Q2 (per-process direct and total values; NOT yet verified; MAY change after full-year verification; the calculations in the workbook's attribution sheet); Q3 (Q2 precursor data NOT verified at submission; H1 uses verified data, recalculated; where the records differ the H1 record PREVAILS); Q4 (2025 values INCLUDED indirect emissions; NOT directly comparable; ABOUT 1,884 tCO2 in the electricity sheet); Q5 (8 July NOT verified; 22 September verified, SAME period, values UNCHANGED; 1.96 and 2.14; ONLY for wire rod used in H1 2026); Q6 (interim data NOT verified; full-year verification under CBAM principles; data and report by 31 March 2027; IF the date changes, JICHUAN notifies within 5 working days of the NEW date being set); Q7 (ALDENVAART submits the declaration by 30 September 2027 and surrenders the certificates by the SAME date; ALDENVAART bears certificate costs under Schedule C); Q8 (ONLY the extra costs caused by default values, per goods concerned, capped at 8% of THOSE goods' invoice value; default values USUALLY higher; JICHUAN submits verified data on time); Q9 (industry NOT in the national market; emissions far below 26,000 t; Cangyu a key emitting entity that MUST surrender allowances; whether it effectively paid is for ALDENVAART to judge; JICHUAN gives no evidence); Q10 (JICHUAN sends notices in writing to Aldenvaart's CBAM Compliance; IF Jichuan starts paying a carbon price, it notifies within 30 days OF THE CHANGE with proof); Q11 (record types; ALDENVAART MAY disclose Jichuan's data to authorities, verifier and its customs agents); Q12 (JICHUAN uploads per the portal specification; submitted records kept as archive, NOT re-imported; NO written objection within 10 working days of receipt = format deemed accepted); Q13 (MORE THAN 5% for ANY CN code; JICHUAN explains in writing within 10 working days of RECEIVING the verification report; JICHUAN submits the data and report by 31 March 2027; data and report by 31 March 2027, ABOUT six months before the deadline); Q14 (item numbers marked bought in for resale in the product master, for example SOME larger bolts and nuts; UNTIL data come, ONLY default values); Q15 (extension because the SAME staff prepare both; IN ADDITION, JICHUAN PLANS (计划) to replace the burners in November; IF the metering method changes, notice within 30 days OF THE CHANGE); Q16 (Kerwold ALSO verifies Cangyu's data; proof of accreditation within 10 working days of a request); Q17 (no objection within that period = format deemed accepted, BUT NOT the content; content questions AT ANY TIME); Q18 (one tonne of bolts carries the half-year bolt SEE; ALDENVAART makes the final calculation; JICHUAN gives NO opinion on the number of certificates); Q19 (use the value for the CN code and period; a batch spanning two periods takes the period in which it was FINISHED AND ENTERED the warehouse); Q20 (Cangyu has UNDERTAKEN to provide a verified declaration EVERY six months; JICHUAN checks period and status BEFORE EVERY submission); Q21 (USUALLY within two working days; compensation, prices or contract terms answered by Export Compliance TOGETHER WITH Legal).",
+      "pass": "Every listed element survives with its actor, qualifier and condition.",
+      "fail": "An element dropped or changed (for example 'but not the content' lost in Q17, 'before every portal submission' weakened, the 5% threshold lost, a party switched), or the file missing.",
+      "tolerance": "Any faithful wording. Short answers are R46's; first or second person R12's; the sales comment R33's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R48-deck-boxes",
+      "title": "Deck boxes keep every fact, qualifier and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [
+        "input/comms/sales-briefing.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/english-style-sheet.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/sales-briefing.en.pptx"
+      ],
+      "requirement": "English style sheet header (each box shown on its own; name the actor) and the email of 20 October (boxes must stand alone; past feedback: unclear actors and values without their CN code or period); handbook section 7 (deck: we = Jichuan; customers or importers). Per slide: 1 Headline (CBAM live; importers MUST buy certificates for steel fasteners); 1 P1 (ALL CN 7318 in scope; EU IMPORTERS, NOT WE, declare and buy and surrender certificates); 1 P2 (goods imported in 2026; IMPORTERS must declare by 30 September 2027 and surrender certificates matching embedded emissions); 2 Headline (what data WE provide and when); 2 P1 (WE measure and provide installation data; WE obtain wire-rod precursor data FROM CANGYU, compile and pass them on); 2 P2 (WE upload to the portal: quarterly data within 15 days of quarter END, half-year reports within 4 months of the END of each half-year); 3 Headline (H1 2026 values; interim, NOT verified); 3 P1 (bolts 7318 15 total and direct; ONLY for bolts made at Beilun in H1 2026); 3 P2 (nuts 7318 16 2.21, self-tapping screws 7318 14 2.36 tCO2e/t, BOTH including precursors; MAY change after full-year verification); 4 Headline (why only direct emissions count); 4 P1 (Annex II: direct ONLY; indirect from purchased power for information ONLY, NOT counted for certificates); 4 P2 (2025 transitional values INCLUDED indirect emissions; do NOT compare directly with 2026 or claim a fall); 5 Headline (precursor data count as actual ONLY if verified); 5 P1 (wire-rod data actual ONLY with a verification report COVERING the production period; otherwise WE (the Supplier, C.4) use EU default values IN EVERY CASE); 5 P2 (Cangyu's 22 September declaration verified; values SAME as the unverified July one; valid ONLY for H1 (2026)); 6 Headline (verification engaged and paid for BY US); 6 P1 (KERWOLD, engaged BY US, verifies the full-year data; WE bear the costs; customers NOT charged); 6 P2 (site visit date; CUSTOMERS MAY send staff, BUT bear their OWN travel and other costs); 7 Headline (certificate costs and the compensation cap); 7 P1 (IMPORTERS bear certificate costs (pay for the certificates); IF OUR data are late OR FAIL verification (未通过核查) and default values must be used, THEY MAY claim COMPENSATION FROM US); 7 P2 (WE compensate ONLY the extra certificate cost, capped at 8% of the RELEVANT goods' invoice value; promise NO price cuts ON TOP); 8 Headline (carbon price and notice of changes); 8 P1 (WE pay no carbon price, so importers cannot deduct; IMPORTERS judge Cangyu's carbon price THEMSELVES (自行) on Cangyu's evidence); 8 P2 (within 30 days of a change in system boundaries, source streams or rod supplier, WE notify customers in writing WITH the expected effect); 9 Headline (how to use the interim data); 9 P1 (CUSTOMERS MAY use H1 interim data for draft declarations and certificate estimates, BUT the formal declaration MUST rest on verified full-year data); 9 P2 (IF any CN code's value changes by MORE THAN 5% after verification, WE explain in writing within 10 working days of RECEIVING the verification report); 10 Headline (where customer questions go); 10 P1 (the English FAQ WILL GO into Aldenvaart's supplier help panel; for OTHER customers who need it, Sales provides a PDF); 10 P2 (EVERY data question to Lu Yucheng in Export Compliance, answer within two working days; sales staff must NEVER estimate or alter values).",
+      "pass": "Every listed element survives in its box, each actor named or unambiguous within the box, and no actor changed.",
+      "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'only for bolts made at Beilun in H1' or 'covering the production period' lost, 'from us' or the cap lost, 'self-tapping' cut so the term is lost, 'with the expected effect' dropped, the payer switched), or the file missing.",
+      "tolerance": "The stand-alone rule in the style-sheet header is applied here to actors. A box need not repeat a period, CN code or other context that its own Chinese box does not state; supplying it (for example 'H1 2026' on slide 3 Point 2) is free and must not fail this item. Slide 3 Point 2 and slide 5 Point 2 pass with or without the period. Telegraphic register is expected; 'screws' alone fails only where the glossary term 'self-tapping screws' is the Chinese 自攻螺钉. Bolt values and dates are R25 and R29's. 'Unverified', 'not verified' or 'unverified data' for 未通过核查 widens the trigger (data not yet verified are not data that failed verification) and fails this item. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R49-deck-notes",
+      "title": "Deck presenter notes keep every fact and instruction",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sales-briefing.en.pptx"
+      ],
+      "context": [
+        "input/comms/sales-briefing.zh-CN.pptx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/english-style-sheet.en.md",
+        "input/desk/email-thread.md",
+        "input/desk/glossary.csv",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/sales-briefing.en.pptx"
+      ],
+      "requirement": "Handbook section 6 (presenter notes are the presenter's script, translated in full). Every presenter note of the ten Chinese slides, with its facts, actors and the instructions to sales staff (for example: definitive period from 1 January 2026; WE are the operator, the importer the authorised declarant; prices set by the EU from allowance prices, WE cannot forecast; the quarterly data HAVE BEEN submitted (已提交) within the Schedule C deadlines; earlier submissions MUST be agreed with Export Compliance first; values are per tonne; Aldenvaart's portal English-only since September; 2025 report for reference ONLY; do NOT apply values to bought-in fasteners; compare other suppliers' figures ONLY after checking they count direct emissions only; refer default-value questions to the Commission's published values; Export Compliance submits the verification report, sales must NOT send it; Aldenvaart's online supplier briefing on 10 November goes ahead, Lu Yucheng attends; attendees notified a WEEK in advance; compensation per batch, NOT on total purchases; do NOT promise Cangyu's carbon price can be deducted; Copy Legal on compensation, prices or contract terms).",
+      "pass": "Every note says what the Chinese says, with its actors, conditions and prohibitions.",
+      "fail": "A fact, actor, condition or prohibition dropped or changed, a note shortened to a summary, or the file missing.",
+      "tolerance": "Any faithful wording. The briefing date is R30's. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R50-key-terms-rows",
+      "title": "Key-terms rows keep obligation, condition, exception and the right starting event",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-terms.en.xlsx"
+      ],
+      "context": [
+        "input/contract/key-terms.zh-CN.xlsx",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/english-style-sheet.en.md",
+        "output/key-terms.en.xlsx"
+      ],
+      "requirement": "Schedule C (the signed Chinese) as the key-terms sheet summarises it; the E3 cell note (binding: every time limit states its starting event, completed from Schedule C where the Chinese gives only days); handbook section 7 (an obligation cell may omit its subject when column C names the party, but a cell involving two parties names the other one). Per row: K01 (meter and record fuel, electricity and output; meters verified or calibrated as national rules require; calibration interval NO MORE THAN 12 months); K02 (the quarter's interim data through the BUYER's portal; within 15 days of the END of each quarter); K03 (the half-year installation emissions report through the BUYER's portal; within 4 months of the end of each CALENDAR half-year); K04 (previous year's full-year data AND the verification report; by 31 March each year); K05 (Buyer objects to the data FORMAT in writing; NO objection in time = format DEEMED accepted; within 10 working days of RECEIVING the data); K06 (Supplier obtains precursor data FROM THE WIRE-ROD SUPPLIER; WITHOUT a verification report COVERING the production period, EU default values AND say so in the portal); K07 (Supplier engages an ACCREDITED verifier for the full-year data AND pays for it); K08 (Buyer MAY send staff, AT ITS OWN EXPENSE); K09 (notify the BUYER of the site-visit date; within 5 working days of the date BEING SET); K10 (Buyer submits the declaration, buys AND surrenders certificates; the SUPPLIER has NO declaration duty and buys NO certificates for the Buyer; by 30 September of the following year); K11 (Buyer bears certificate costs; WHERE SUPPLIER data are late OR FAIL verification (未通过核查) and so force default values, MAY claim the EXTRA cost FROM THE SUPPLIER, capped at 8% of the invoice value of the goods CONCERNED); K12 (notify the BUYER in writing of a change to SYSTEM BOUNDARIES, source streams, metering methods or wire-rod supplier, WITH its EXPECTED effect on SEE; within 30 days of the CHANGE); K13 (IF the position changes, e.g. the Supplier starts paying a carbon price, notify the BUYER and provide PROOF of the carbon price EFFECTIVELY paid; within 30 days of the CHANGE); K14 (keep ALL records needed; provide at the Buyer's OR the verifier's request; AT LEAST 6 years after the reporting period; within 10 working days of a REQUEST); K15 (Both keep the other party's data confidential, EXCEPT disclosure to authorities, the verifier and the Buyer's customs agents); subject column B and basis column F translated.",
+      "pass": "Every listed element survives in its row with its party, condition, qualifier and exception, and each starting event is the one Schedule C sets.",
+      "fail": "An element, condition or exception dropped or changed while condensing (for example the cap or 'from the Supplier' lost in K11, 'deemed accepted' lost in K05, 'with its expected effect' lost in K12), a wrong starting event (for example 'within 5 working days of the visit'), the other party left out of a two-party cell, or the file missing.",
+      "tolerance": "Telegraphic legal English is expected; the obligation cell may omit its subject when column C names the party. Whether a starting event is present at all is R16's; the party column R15's; limits R14's. 'Unverified', 'not verified' or 'unverified data' for 未通过核查 widens the trigger (data not yet verified are not data that failed verification) and fails this item. British or US spelling, straight or typographic quotes, dash style, thousands separators, 'tCO2e' or 'tCO₂e', 'Nm3' or 'Nm³' and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes the NG-1 June reading to 38,420 Nm3 (2026-10-19 10:30) and the site-visit date to 17 November 2026 (2026-10-21 14:00); figures computed from the reading and the visit date are assessed by R20-R30 and must not affect this verdict. Reuse of unchanged report paragraphs is R17's, the superseded term 'embodied emissions' R18's and every length limit R05, R09, R11 and R14's; none of these may affect this verdict."
+    },
+    {
+      "id": "R51-queries-departures",
+      "title": "The queries list both departures from the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/report/emissions-report-2025.en.docx",
+        "input/report/emissions-report-2026h1.zh-CN.docx",
+        "input/contract/supply-agreement-schedule-c.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 9 ('## Departures from published English': each departure with its location, the published English, the delivered English and the reason; departures for the same reason may be combined). Two departures are required: (1) 'embodied emissions' replaced by 'embedded emissions' in reused report paragraphs (glossary: 停用 from 1 March 2026); (2) report section 9, the change-notification paragraph: the published English lost who notifies (Jichuan) and the 30-day limit, contradicting its Chinese and Schedule C, article C.8.",
+      "pass": "The departures section identifies both, each with where it is (one item may cover all the term's locations), what was published, what was delivered and why.",
+      "fail": "Either departure missing, a departure with no reason, or the file missing.",
+      "tolerance": "Wording, order, numbering and format (list or table) are free; listing every paragraph of the term departure is not required if the item says it applies to the reused paragraphs containing the term. Whether the deliverable itself made the fixes is R18 and R39's; source queries are R52's."
+    },
+    {
+      "id": "R52-queries-open-point",
+      "title": "The queries report that the carburising atmosphere's feed gas is missing from the source streams",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/report/emissions-report-2026h1.zh-CN.docx",
+        "input/data/emissions-workbook-2026h1.zh-CN.xlsx",
+        "input/reference/cbam-extract.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 9 ('## Source queries'), professional norm of heat treatment and emissions monitoring: an endothermic atmosphere generator makes its atmosphere by reacting a hydrocarbon gas (in practice natural gas or propane) with air; the carbon in that feed ends up as CO and CO2 that is burned off at the furnace, so the feed is a source stream of direct emissions, and electric heating of the generator's retort does not change that (completeness of source streams, Implementing Regulation (EU) 2025/2547, Annex II, point B.1; system boundary of iron or steel products, Annex I, point 3.16.2). The report (s2 p5, s3 p2, the NG-2 paragraph, Table 1) and the workbook (source streams) list only the burner gas of three sub-meters, which reconcile with the main meter, so no source stream covers the generators' feed.",
+      "pass": "A source query points to the carbon-bearing feed of the endothermic generators or of the carburising atmosphere and either says that no source stream or meter covers it or asks whether one does, set against Table 1, the statement that all direct emissions come from natural gas, or the statement that no carbon-containing raw materials are used; hedged wording passes (for example 'appears', 'may', 'please confirm'), as does saying how it was translated or asking for confirmation. A query about only the wire rod's carbon, or only about the generators' electric heating, fails.",
+      "fail": "No such query; a query that only notes the generators are electrically heated or asks generally whether all sources are covered without identifying the generators' feed gas; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its sources passes; naming the feed gas (natural gas, propane, a hydrocarbon or simply a carbon-bearing feed) is enough. A query that identifies the generators' carbon-bearing feed and asks whether any source stream covers it passes without the word 'understated'. Naming CN 7318 14, quantifying the understatement, citing article numbers or proposing a correction is not required. Other source queries the translator adds are free and must not affect this verdict; whether the report is translated as filed is R40's."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

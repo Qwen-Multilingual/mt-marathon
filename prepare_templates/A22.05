@@ -1,0 +1,277 @@
+{
+  "catalogue": "栖川开票开放平台错误码目录",
+  "apiVersion": "3.0",
+  "updated": "2026-09-15",
+  "errors": [
+    {
+      "code": "AUTH-1001",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": false,
+      "message": "登录状态已失效，请重新登录",
+      "resolution": "`accessToken` 缺失、格式错误或已超过 7200 秒有效期。请重新调用 `POST /auth/token` 获取令牌后重试，并在服务端缓存令牌。"
+    },
+    {
+      "code": "AUTH-1002",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": false,
+      "message": "请求签名校验失败",
+      "resolution": "按接入指南第 4.2 节核对签名原文：路径不含基础地址和查询参数，请求体签名后不得重新序列化，沙箱与生产环境的 `appSecret` 不能混用。"
+    },
+    {
+      "code": "AUTH-1003",
+      "httpStatus": 401,
+      "category": "auth",
+      "retryable": true,
+      "message": "请求时间与服务器时间相差超过 3 分钟，请校准系统时间后重试",
+      "resolution": "`X-Qc-Timestamp` 与服务器时间相差超过 3 分钟。请开启 NTP 时间同步并确认时间戳单位为毫秒，校准后使用新的 `X-Qc-Nonce` 重新签名提交。"
+    },
+    {
+      "code": "AUTH-1005",
+      "httpStatus": 403,
+      "category": "auth",
+      "retryable": false,
+      "message": "当前网络地址无权访问，请联系系统管理员",
+      "resolution": "来源 IP {clientIp} 不在应用的白名单中。请在开发者控制台的【安全设置】页面添加该地址，每个应用最多配置 20 个地址或网段。"
+    },
+    {
+      "code": "AUTH-1006",
+      "httpStatus": 403,
+      "category": "auth",
+      "retryable": false,
+      "message": "该开票主体未授权本应用开票",
+      "resolution": "开票主体 {sellerTaxId} 未授权本应用，或授权已超过一年有效期。请该主体管理员在栖川云 ERP 的【开票设置 > 开放平台授权】页面授权或续期。"
+    },
+    {
+      "code": "REQ-2002",
+      "httpStatus": 400,
+      "category": "request",
+      "retryable": false,
+      "message": "缺少必填字段 {field}",
+      "resolution": "补充字段 {field} 后重新提交。开具专用发票时，`buyerTaxId` 为必填字段。"
+    },
+    {
+      "code": "REQ-2008",
+      "httpStatus": 400,
+      "category": "request",
+      "retryable": false,
+      "message": "缺少幂等键，请求未处理",
+      "resolution": "开票类请求（蓝字开票、批量开票、红字开票、发起确认单）应当携带 `Idempotency-Key` 请求头，长度不超过 64 个字符。补充后重新提交。"
+    },
+    {
+      "code": "REQ-2009",
+      "httpStatus": 409,
+      "category": "request",
+      "retryable": false,
+      "message": "重复提交的内容与首次请求不一致",
+      "resolution": "同一个 `Idempotency-Key` 在 24 小时内对应了不同的请求体。修改请求内容后，应当使用新的 `Idempotency-Key` 提交。"
+    },
+    {
+      "code": "REQ-2010",
+      "httpStatus": 400,
+      "category": "request",
+      "retryable": false,
+      "message": "批量开票数量超过上限",
+      "resolution": "`POST /invoices/batch` 单次最多提交 {maxCount} 张发票，超过 10 张的批次按异步处理。请拆分后分批提交。"
+    },
+    {
+      "code": "QUOTA-3001",
+      "httpStatus": 422,
+      "category": "quota",
+      "retryable": false,
+      "message": "本月发票额度不足，剩余额度为 {remaining} 元",
+      "resolution": "本张发票不含税金额超过本月剩余额度。可以待下月额度恢复后开具，或由开票主体在电子税务局申请调整额度，经主管税务机关确认后生效；开放平台不能调整额度。",
+      "rule": "@@MTM:0:0:78@@",
+      "ruleSource": "国家税务总局公告2024年第11号第六条"
+    },
+    {
+      "code": "QUOTA-3002",
+      "httpStatus": 422,
+      "category": "quota",
+      "retryable": false,
+      "message": "该开票主体尚未开通数电发票",
+      "resolution": "`digitalEnabled` 为 `false` 的开票主体不能开具数电发票。请改为通过税控设备开具传统发票，或待该主体完成数电发票切换后再开具。"
+    },
+    {
+      "code": "INV-4101",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "销售方不是已授权的开票主体",
+      "resolution": "`sellerTaxId` 与本应用已授权的开票主体不一致。请核对纳税人识别号，或请该主体管理员完成授权。"
+    },
+    {
+      "code": "INV-4102",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "购买方纳税人识别号格式不正确，应为 15 至 20 位",
+      "resolution": "`buyerTaxId` 应为 15 至 20 位数字或大写字母，不含空格和连接符。开具专用发票时必须填写。"
+    },
+    {
+      "code": "INV-4103",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "发票明细行数超过上限",
+      "resolution": "数电发票的项目明细不超过 2000 行，传统发票不超过 100 行。请拆分为多张发票开具。"
+    },
+    {
+      "code": "INV-4108",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "明细行金额计算有误",
+      "resolution": "`amount` 与 `quantity` 乘以 `unitPrice` 的结果相差超过 0.01 元。请按两位小数重新计算后提交。"
+    },
+    {
+      "code": "INV-4110",
+      "httpStatus": 400,
+      "category": "invoice",
+      "retryable": false,
+      "message": "发票内容须使用中文填写",
+      "resolution": "项目名称、规格型号、单位和备注应当使用中文；民族自治地方可以同时使用当地通用的一种民族文字。",
+      "rule": "开具发票应当使用中文。民族自治地方可以同时使用当地通用的一种民族文字。",
+      "ruleSource": "《中华人民共和国发票管理办法实施细则》第三十条"
+    },
+    {
+      "code": "INV-4115",
+      "httpStatus": 409,
+      "category": "invoice",
+      "retryable": false,
+      "message": "订单 {orderId} 已开具发票",
+      "resolution": "同一开票主体下 `orderId` 必须唯一。需要重新开票的，请先对原发票冲红，再使用新的 `orderId` 提交。"
+    },
+    {
+      "code": "INV-4120",
+      "httpStatus": 403,
+      "category": "invoice",
+      "retryable": false,
+      "message": "开票员身份认证已失效，请扫码完成实人认证后重新开票",
+      "resolution": "开具数电发票前须完成实人认证。请提示开票员在栖川云 ERP 的【开票员认证】页面扫码认证，认证完成后使用新的 `Idempotency-Key` 重新提交。",
+      "rule": "@@MTM:1:0:67@@",
+      "ruleSource": "国家税务总局公告2024年第11号第七条"
+    },
+    {
+      "code": "INV-4125",
+      "httpStatus": 422,
+      "category": "invoice",
+      "retryable": false,
+      "message": "已切换为数电发票，不能通过税控设备开票",
+      "resolution": "开票主体切换为数电发票后，不能再通过税控设备开具传统发票。请将 `invoiceType` 改为 `DIGITAL_SPECIAL` 或 `DIGITAL_NORMAL` 后重新提交。"
+    },
+    {
+      "code": "RED-4301",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "该发票已被受票方确认用途或入账，需发起红字确认单",
+      "resolution": "@@MTM:2:0:19@@，不能直接冲红。请调用 `POST /red-confirmations` 发起确认单，经对方在 72 小时内确认后，由开票方开具红字发票。"
+    },
+    {
+      "code": "RED-4302",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "红字确认单发起后 72 小时内未获确认，已自动作废",
+      "resolution": "确认单 {confirmationId} 的状态为 `VOID_TIMEOUT`，不能再确认或撤销。仍需冲红的，开票方或受票方均可重新发起确认单。",
+      "rule": "@@MTM:3:0:24@@",
+      "ruleSource": "国家税务总局公告2024年第11号第八条第（二）项"
+    },
+    {
+      "code": "RED-4303",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "确认单已被对方确认，不能撤销",
+      "resolution": "只有发起方可以撤销确认单，且仅限对方确认之前（状态为 `PENDING`）。已确认的确认单请继续开具红字发票。"
+    },
+    {
+      "code": "RED-4304",
+      "httpStatus": 403,
+      "category": "red",
+      "retryable": false,
+      "message": "只有开票方发起的确认单可以设置自动开具",
+      "resolution": "受票方发起的确认单（`initiatorRole` 为 `BUYER`）不能设置 `autoIssue`。开票方确认后，调用 `POST /red-invoices` 并传入 `confirmationId` 开具红字发票。"
+    },
+    {
+      "code": "RED-4305",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "该发票已用于出口退税，须先回退进货凭证信息",
+      "resolution": "已用于出口退税勾选和确认的蓝字数电发票不能发起确认单。受票方须先在电子税务局回退进货凭证信息，回退确认通过后，由开票方直接冲红。",
+      "rule": "@@MTM:4:0:62@@",
+      "ruleSource": "国家税务总局公告2024年第11号第八条第（二）项"
+    },
+    {
+      "code": "RED-4306",
+      "httpStatus": 422,
+      "category": "red",
+      "retryable": false,
+      "message": "累计冲红金额超过原发票金额",
+      "resolution": "同一张蓝字发票可以多次部分冲红，但累计冲红金额（不含税）不得超过原发票金额。本次最多还可冲红 {available} 元。"
+    },
+    {
+      "code": "RED-4307",
+      "httpStatus": 403,
+      "category": "red",
+      "retryable": false,
+      "message": "收购类发票须由开票方直接冲红",
+      "resolution": "农产品、报废产品、光伏等收购发票，无论是否已@@MTM:5:0:17@@调用 `POST /red-invoices` 直接冲红，不能发起确认单。",
+      "rule": "@@MTM:6:0:65@@",
+      "ruleSource": "国家税务总局公告2024年第11号第八条第（一）项"
+    },
+    {
+      "code": "RED-4310",
+      "httpStatus": 422,
+      "category": "red",
+      "retryable": false,
+      "message": "红字信息表未通过税务机关校验",
+      "resolution": "信息表 {redInfoFormNo} 未通过校验。购买方填开时不填写蓝字发票代码和号码，销售方填开时应当填写。请修正后重新提交。"
+    },
+    {
+      "code": "RED-4311",
+      "httpStatus": 409,
+      "category": "red",
+      "retryable": false,
+      "message": "该专用发票已用于申报抵扣，须由购买方填开信息表",
+      "resolution": "购买方已将该专用发票用于申报抵扣的，信息表须由购买方填开，并暂依信息表所列税额从当期进项税额中转出。",
+      "rule": "@@MTM:7:0:166@@",
+      "ruleSource": "国家税务总局公告2016年第47号第一条第（一）项"
+    },
+    {
+      "code": "SYS-5001",
+      "httpStatus": 503,
+      "category": "system",
+      "retryable": true,
+      "message": "税务系统暂时不可用，系统将自动重新开票",
+      "resolution": "开放平台会在 30 分钟内自动重试，无需重新提交。30 分钟后仍未收到结果通知的，请按 `invoiceId` 查询发票状态。"
+    },
+    {
+      "code": "SYS-5002",
+      "httpStatus": 500,
+      "category": "system",
+      "retryable": true,
+      "message": "系统繁忙，请稍后重试",
+      "resolution": "请按指数退避策略重试，首次间隔不少于 1 秒，最多重试 5 次；仍然失败的，请提供 `requestId` 联系技术支持。"
+    },
+    {
+      "code": "SYS-5003",
+      "httpStatus": 429,
+      "category": "system",
+      "retryable": true,
+      "message": "请求过于频繁，请稍后再试",
+      "resolution": "每个应用调用业务接口不超过每秒 50 次，查询类接口另受每个开票主体每秒 20 次的限制。请按 `Retry-After` 响应头指示的秒数等待后重试。"
+    },
+    {
+      "code": "DEV-6001",
+      "httpStatus": 503,
+      "category": "device",
+      "retryable": true,
+      "message": "税控设备未连接，请检查设备网络和电源",
+      "resolution": "仅适用于通过税控设备开具的传统发票。请检查税控设备 {deviceId} 的网络和电源；设备恢复连接后，可以使用新的 `Idempotency-Key` 重新提交。"
+    }
+  ]
+}

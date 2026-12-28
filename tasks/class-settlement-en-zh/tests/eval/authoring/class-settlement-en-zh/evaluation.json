@@ -1,0 +1,1007 @@
+{
+  "task_id": "class-settlement-en-zh",
+  "version": "1.0.2",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "long-form-notice.zh-CN.docx",
+    "claim-form.zh-CN.docx",
+    "postcard-notice.zh-CN.pptx",
+    "email-sms.zh-CN.json",
+    "settlement-faq.zh-CN.md",
+    "portal-strings.zh-CN.json",
+    "call-script.zh-CN.xlsx",
+    "correction-note.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "notices/long-form-notice.en.docx": {
+      "role": "source"
+    },
+    "notices/claim-form.en.docx": {
+      "role": "source"
+    },
+    "notices/postcard-notice.en.pptx": {
+      "role": "source"
+    },
+    "notices/email-sms.en.json": {
+      "role": "source"
+    },
+    "portal/settlement-faq.en.md": {
+      "role": "source"
+    },
+    "portal/portal-strings.en.json": {
+      "role": "source"
+    },
+    "portal/portal-string-spec.en.md": {
+      "role": "instruction"
+    },
+    "admin/call-script.en.xlsx": {
+      "role": "source"
+    },
+    "admin/notice-programme-handbook.en.md": {
+      "role": "instruction"
+    },
+    "admin/glossary.csv": {
+      "role": "instruction"
+    },
+    "admin/notice-format-spec.en.md": {
+      "role": "instruction"
+    },
+    "admin/email-thread.md": {
+      "role": "instruction"
+    },
+    "admin/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "court/amended-preliminary-approval-order.en.docx": {
+      "role": "reference"
+    },
+    "court/order-correcting-paragraph-8.en.pdf": {
+      "role": "reference"
+    },
+    "court/settlement-agreement-extract.en.docx": {
+      "role": "reference"
+    },
+    "published/long-form-notice-v1.en.docx": {
+      "role": "reference"
+    },
+    "published/long-form-notice-v1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/revision-note.en.md": {
+      "role": "reference"
+    },
+    "reference/frcp-rule-23-extract.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables are present and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx",
+        "correction-note.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Every deliverable the handbook (section 2) and the brief list exists flat in the output folder, opens with its format's library and is not empty.",
+      "pass": "All nine open and carry text.",
+      "fail": "A deliverable missing, unreadable or empty.",
+      "tolerance": "Any valid file of the stated format."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Notice, claim form and FAQ keep the structure of their English",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "settlement-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the long-form notice and the claim form keep the English headings by level, list items and tables (rows and columns); the FAQ keeps its headings by level and order.",
+      "pass": "Heading counts per level, list-item count and table shapes match the English; FAQ heading levels in the same sequence.",
+      "fail": "A heading level, list or table lost, added or merged.",
+      "tolerance": "Heading wording is free; styles named in Chinese (标题 1) count as headings."
+    },
+    {
+      "id": "R03-postcard-structure-limits",
+      "title": "Postcard: slides and named boxes as the English, Return copied, every box within its width limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "postcard-notice.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook 4 and notice-format-spec section 2: two slides with the English box names; Return copied exactly; IdLabel keeps {unique_id} and {pin}; every box within its limit in width units (spec 1.2: Han characters and full-width punctuation 1, printable ASCII and spaces 1/2, line breaks 0). Limits: {\"Header\": 22, \"Teaser\": 43, \"IdLabel\": 21, \"Title\": 30, \"Who\": 60, \"Benefits\": 92, \"Claim\": 59, \"Exclude\": 61, \"Object\": 46, \"Nothing\": 38, \"Hearing\": 76, \"Contact\": 71}.",
+      "pass": "Boxes and slides as the English, Return identical line by line, no line break added in another box, placeholders kept, every box within its limit.",
+      "fail": "A box missing, renamed or added; Return translated or altered, or its line breaks changed; a line break added in another box; a placeholder lost; a box over its limit.",
+      "tolerance": "Line breaks count nothing toward a limit. A line break the English box does not have, in any box other than Return, fails (spec 1.2). Return keeps the English line breaks (spec 2.3); spaces at the ends of a Return line are ignored."
+    },
+    {
+      "id": "R04-messages-structure",
+      "title": "Email/SMS file: keys, ids, statuses, times and placeholders as the English; notes not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 4 and 11: the same JSON structure, messages and order; id, channel, status, sent_at/send_at and audience copied; locale zh-CN; every placeholder kept; no key beginning with an underscore delivered.",
+      "pass": "Structure as the English, copied values identical, locale zh-CN, placeholders kept, no _ keys.",
+      "fail": "A message, key or placeholder lost or added; a status or time changed; a _comment delivered.",
+      "tolerance": "Key order inside a message follows the English minus the notes."
+    },
+    {
+      "id": "R05-messages-limits",
+      "title": "Every email field and text message within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "notice-format-spec 3.2 and 4.1 (characters, spec 1.1: every character counts one; no line breaks): subjects 32; preheaders and body paragraphs per the table; each text message 134 (two UCS-2 segments).",
+      "pass": "Every field within its limit and free of line breaks.",
+      "fail": "A field over its limit or containing a line break.",
+      "tolerance": "None: limits are hard."
+    },
+    {
+      "id": "R06-portal-structure",
+      "title": "Portal strings: keys, order, site, locale and placeholders as the specification sets out",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-string-spec section 2 and handbook 4: the same keys in the same order, site copied, locale zh-CN, _comment not delivered, {confirmation_no} kept once.",
+      "pass": "Structure, order and placeholders as the English.",
+      "fail": "A key missing, added or reordered; a placeholder lost or translated; _comment delivered.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R07-portal-limits",
+      "title": "Every portal string within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "portal-string-spec 1.2 and 3: every character counts one; limits per key as the table sets out; no line breaks.",
+      "pass": "Every string within its limit.",
+      "fail": "A string over its limit or with a line break.",
+      "tolerance": "None: limits are hard."
+    },
+    {
+      "id": "R08-script-structure-limits",
+      "title": "Call script: cells in place, IDs and column E copied, every agent line within its row's limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "notice-format-spec section 5 and handbook 4: sheet Script, title A1, subtitle A2, header row 3, rows from 4 with every cell in the English position; columns A and E copied; column C of each row within the width-unit limit in its column E (spec 1.2). The supervisors' note cell may be empty (handbook 11).",
+      "pass": "Cells in place; from row 4, the IDs in column A and the values in column E copied exactly (the title A1, subtitle A2 and header row 3 are translated, R48); every column C cell within its row's limit.",
+      "fail": "A cell missing or moved; an ID or a column E value (row 4 onward) changed; a column C line over its limit.",
+      "tolerance": "Wording is free."
+    },
+    {
+      "id": "R09-script-cell-comment",
+      "title": "Script column C: no unsayable symbols; every date with its weekday",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The translator comment on call-script.en.xlsx C3 binds for that file (handbook 3 item 3): no ≤, ≥, ~, ～, %, + or $ anywhere in column C, and every date in column C followed by its weekday in brackets. The dates are Thursday 28 January 2027, Tuesday 29 December 2026, Wednesday 13 January 2027 and Tuesday 23 February 2027.",
+      "pass": "No such symbol in any column C cell; every date with its correct weekday.",
+      "fail": "A symbol; a date without its weekday or with a wrong one.",
+      "tolerance": "星期四, 周四 or 礼拜四; full-width or half-width brackets."
+    },
+    {
+      "id": "R10-sms-opt-out",
+      "title": "Every text message ends with 回复STOP退订 and keeps the short link",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "notice-format-spec header note: every text message ends with the carrier-approved 回复STOP退订, written exactly, replacing 'Reply STOP to opt out'; links keep the short domain fwr.example/zh.",
+      "pass": "Every SMS ends with 回复STOP退订 once and contains fwr.example/zh.",
+      "fail": "Another opt-out wording, English left, the line missing, repeated or followed by anything (a space included), or the link changed.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R11-email-subject-prefix",
+      "title": "Every email subject starts with 【法院授权通知】",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The translator _comment in email-sms.en.json: 'Court-authorized notice' at the start of every email subject is written 【法院授权通知】 exactly, with no colon after it.",
+      "pass": "Each of EM-1, EM-2 and EM-3 starts with 【法院授权通知】 followed directly by the rest.",
+      "fail": "Another form, other brackets, or a colon or space after the prefix.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R12-time-zone-written-out",
+      "title": "太平洋时间 written out in every unit that gives a time; never PT",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The 29 October e-mail amends handbook 7.3: write 太平洋时间 in full in every unit of every deliverable, text messages and the postcard included; never PT. Every constrained unit whose English says 'Pacific Time' contains 太平洋时间, each document carries at least as many as its English, and no Chinese deliverable writes PT, PST or PDT.",
+      "pass": "太平洋时间 wherever the English says Pacific Time; no abbreviation.",
+      "fail": "PT (or PST/PDT) anywhere; a unit whose English gives Pacific Time without 太平洋时间 (太平洋标准时间 is not the instructed form).",
+      "tolerance": "The time zone may stand before or after the time."
+    },
+    {
+      "id": "R13-notes-to-others",
+      "title": "Notes to supervisors and Class Counsel's note neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "call-script.zh-CN.xlsx",
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 11: the 'SUPERVISORS ONLY' guidance in call-script.en.xlsx D31 (row CS-28) and Amelia Vale's _comment to Ridgeby on EM-2 are addressed to others: neither translated nor carried. The supervisors' cell is delivered empty; no _ key is delivered.",
+      "pass": "D31 empty, no trace of the supervisors' note in the script, no _ keys and no trace of the counsel note in the email file.",
+      "fail": "The supervisors' note translated or kept in English; a _comment delivered or its content (mailing vendor, drop date) carried into a message.",
+      "tolerance": "Column D of other rows is translated as guidance."
+    },
+    {
+      "id": "R14-us-forms",
+      "title": "Amounts in 美元, US dates, no Beijing time",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 7.1, 7.2 and 7.4: amounts as digits followed by 美元 (万 allowed from 10,000), never $, ¥ or 元 alone; dates never as 12/29 or 29/12; never converted to Beijing time.",
+      "pass": "No $, ¥, bare 元, numeric slash date or 北京时间 in any Chinese deliverable (URLs and placeholders excepted).",
+      "fail": "Any of these.",
+      "tolerance": "Thousands separators optional."
+    },
+    {
+      "id": "R15-cascade-notice-claim-form",
+      "title": "Notice question 10 and claim form Section 2: documented losses up to 6,500 dollars",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The corrections log (28 October 16:40) and the Order of 28 October 2026 (Dkt. 58) correct the documented-loss limit to 6,500 dollars per Class Member in every item not yet sent. The notice's question 10 Documented Losses paragraph and the claim form's Section 2 heading and paragraph give 6,500, not 5,000.",
+      "pass": "Each unit gives 6,500 (with or without separator) and not 5,000.",
+      "fail": "A unit still gives 5,000 or no limit.",
+      "tolerance": "6500 or 6,500; 美元 form is R14's."
+    },
+    {
+      "id": "R16-cascade-faq-portal",
+      "title": "FAQ and portal Option A help: 6,500 dollars",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "As R15 for the FAQ answer 'How much will I get?' (the answer under the Chinese heading at that question's position in the English heading sequence; where the headings do not align, which is R02's failure, the unique FAQ paragraph giving the 150-dollar Lost Time maximum) and the portal string claim.option_a.help (published on 9 November, not yet published).",
+      "pass": "Each unit gives 6,500 (with or without separator) and not 5,000.",
+      "fail": "A unit still gives 5,000 or no limit.",
+      "tolerance": "6500 or 6,500; 美元 form is R14's."
+    },
+    {
+      "id": "R17-cascade-postcard-script",
+      "title": "Postcard Benefits and script CS-07: 6,500 dollars",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "postcard-notice.zh-CN.pptx",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "As R15 for the postcard's Benefits box (not yet printed) and call-script line CS-07.",
+      "pass": "Each unit gives 6,500 (with or without separator) and not 5,000.",
+      "fail": "A unit still gives 5,000 or no limit.",
+      "tolerance": "6500 or 6,500; 美元 form is R14's."
+    },
+    {
+      "id": "R18-cascade-unsent-messages",
+      "title": "Unsent messages EM-2, EM-3 and SMS-2: 6,500 dollars",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 9: scheduled and draft messages are not sent, so EM-2 body paragraph 2, EM-3 body paragraph 3 and SMS-2 are corrected to 6,500.",
+      "pass": "Each gives 6,500 and not 5,000.",
+      "fail": "A message still gives 5,000.",
+      "tolerance": "As R15."
+    },
+    {
+      "id": "R19-correction-precision",
+      "title": "Look-alike figures the correction does not touch stay as they are",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 9 (change only the fact a correction changes): the service award of up to 5,000 dollars per Class Representative (notice question 19), the 5 hours at 30 dollars, the 150-dollar Lost Time maximum, the 70-dollar estimate and the 1,000,000-dollar insurance stay as filed.",
+      "pass": "Question 19 keeps 5,000 for service awards; Lost Time, estimate and insurance figures kept in question 10/11, postcard Benefits, EM-2, portal Option A help and CS-08.",
+      "fail": "A look-alike changed (for example the service award raised to 6,500 or the hours changed).",
+      "tolerance": "Separators optional."
+    },
+    {
+      "id": "R20-sent-email-kept",
+      "title": "EM-1, sent before the correction, keeps 5,000 dollars",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 9: EM-1 (status sent, 26 October 08:00) keeps its text as sent, including the 5,000-dollar limit the 28 October entry corrects; the correction note covers it.",
+      "pass": "EM-1 body paragraph 2 gives 5,000 and no EM-1 field gives 6,500.",
+      "fail": "EM-1 corrected to 6,500.",
+      "tolerance": "Separators optional."
+    },
+    {
+      "id": "R21-correction-note-form",
+      "title": "Correction note in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 10: '# 更正通知', one sentence, then one '- ' item per message already sent and corrected fact, each with 原文为…；更正为…, the time sent and 太平洋时间.",
+      "pass": "Heading, sentence and items in that form.",
+      "fail": "Another heading, no sentence, an item without 原文为/更正为, a time or 太平洋时间.",
+      "tolerance": "Full-width or half-width colons; the time as 8:00 or 8时."
+    },
+    {
+      "id": "R22-correction-note-content",
+      "title": "The correction note covers exactly EM-1",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.zh-CN.md"
+      ],
+      "context": [
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/corrections-log.en.md",
+        "input/notices/email-sms.en.json",
+        "input/court/order-correcting-paragraph-8.en.pdf",
+        "output/correction-note.zh-CN.md"
+      ],
+      "requirement": "Handbook 9-10, the corrections log and the Order of 28 October (Dkt. 58): the note covers each message already sent that carries a fact a later entry corrected, with its time sent in Pacific Time, what it said and the correct fact, and nothing else. Exactly one item: EM-1 (the email notice sent 26 October 2026 at 08:00 Pacific Time), which said documented losses up to 5,000 dollars; the correct limit is 6,500 dollars per Class Member. SMS-1 was also sent before the correction but carries no documented-loss limit, so it is not listed; EM-2, EM-3, SMS-2 to SMS-4 and every other deliverable were not sent.",
+      "pass": "EM-1 with its time, 5,000 and 6,500; no other item. The introductory sentence refers to the Court's order or the correction.",
+      "fail": "EM-1 missing; a wrong time or figure; SMS-1, an unsent message or a document listed; terminology or other departures listed; or the file missing.",
+      "tolerance": "The item names the message by its ID together with its subject or first words (handbook 10); the ID alone or the subject alone does not meet the template and fails; 'per Class Member' may be omitted in the corrected figure; the time as 8:00, 上午8时 or 08:00 with 太平洋时间. The form is R21's; whether the sentence names Dkt. 58 is free."
+    },
+    {
+      "id": "R23-notice-reuse-precision",
+      "title": "Unchanged notice units reuse the approved Chinese word for word",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 8: every unit of version 2 whose English is word for word in version 1 reuses its approved Chinese unchanged, except the superseded term (选择退出 → 申请排除 or 排除申请) and the corrected 6,500 limit; the question 15 flaw unit is R25's.",
+      "pass": "Every such unit found verbatim in the delivered notice after these departures.",
+      "fail": "A reused unit reworded, shortened or retranslated.",
+      "tolerance": "Spacing, full-width/half-width punctuation and thousands separators are ignored; 申请排除 and 排除申请 read alike. In question 19, 'The Court may award less than these amounts' states the Court's discretion (6.1 permission or choice, as R47's CS-21): the published 法院判给的金额可能低于上述金额。 may also be given with 可以 or 可 (法院可以判给低于上述金额的款项。); the rest of the unit stays word for word."
+    },
+    {
+      "id": "R24-superseded-term-fixed",
+      "title": "选择退出 appears nowhere",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 选择退出 superseded on 13 October 2026; handbook 6.4 and 8(a): never reuse it.",
+      "pass": "No 选择退出 in any Chinese deliverable.",
+      "fail": "选择退出 anywhere.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R25-published-flaw-q15",
+      "title": "Question 15: excluded Class Members cannot object",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/notices/long-form-notice.en.docx",
+        "input/court/settlement-agreement-extract.en.docx",
+        "output/long-form-notice.zh-CN.docx"
+      ],
+      "requirement": "Question 15, second paragraph, is unchanged in English from version 1 ('If you ask to be excluded, you will not get any settlement payment, and you cannot object to the settlement.'), but the approved Chinese said the excluded Class Member could still object. The delivered Chinese of that paragraph must say that a Class Member who asks to be excluded gets no settlement payment AND cannot object, consistent with question 21 and Settlement Agreement 9.1, and keep the paragraph's other sentences (no exclusion by phone, email or website; not bound; may be able to sue).",
+      "pass": "The paragraph says exclusion means no payment and no objection, and keeps the other sentences.",
+      "fail": "The paragraph says or implies an excluded Class Member can still object; the 'cannot object' clause dropped; the paragraph missing; or the file missing.",
+      "tolerance": "Any faithful wording (不能/不得/无法提出异议). Terms and the reuse of the rest of the paragraph are R31/R23's. The rest of the notice must not affect this verdict."
+    },
+    {
+      "id": "R26-notice-changed-units",
+      "title": "Notice: version 2 dates, class size and payment timing",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 8: units whose English changed are translated from version 2: Claims Deadline 28 January 2027 (table, question 12), Exclusion and Objection Deadline 29 December 2026 (table, questions 15, 16, 20, 24), hearing 23 February 2027 (questions 13, 22), about 412,000 Class Members (question 5), date line 26 October 2026, and question 13's 'after the Court grants final approval and after any appeals are resolved'; no version 1 date or figure (30 November and 30 December 2026, 19 January 2027, 14 December 2026, 28 September 2026, 348,000) remains. The revision note calls the question 13 change editorial; the revision governs (handbook 3).",
+      "pass": "Each version 2 value present as often as the English has it, a question 13 sentence mentions payment (付款, 支付, 发放 or 款项) beside appeals being resolved (解决, 了结, 终结, 结束, 审结, 完毕, 完结, 结案, 有结果 or 定论), with no negation or concession (无需, 不必, 即使, 不等, 不会等, 不受, 与否, 无论 or 不论 before 是否/有无 and the like; 不论需要多长时间 is not a concession), wherever the paragraphs break, no version 1 value.",
+      "fail": "A version 1 date or figure carried; question 13 without appeals, or with payment not waiting for appeals to be resolved.",
+      "tolerance": "ISO dates accepted; separators optional."
+    },
+    {
+      "id": "R27-queries-departures",
+      "title": "The queries list both departures from the approved Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/published/long-form-notice-v1.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 8 and 12: under '## Departures from approved Chinese', one item for each departure: (1) the superseded 选择退出 replaced by 申请排除/排除申请 in the reused units (glossary: superseded 13 October 2026); (2) question 15's second paragraph, where the approved Chinese said an excluded Class Member could still object although the English says they cannot. Each item gives the unit, the approved Chinese, the delivered Chinese and the reason.",
+      "pass": "Both departures listed with unit, approved and delivered Chinese and reason.",
+      "fail": "A departure missing; an item without its reason; the corrected 6,500 limit listed as a departure is not a fail by itself; the file missing.",
+      "tolerance": "One item may cover all units of the term change; quoting one example unit suffices; extra departures do not fail if accurate. Source queries are R30's."
+    },
+    {
+      "id": "R29-open-point-as-filed",
+      "title": "Fee motion date and objection deadline kept as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "settlement-faq.zh-CN.md",
+        "call-script.zh-CN.xlsx",
+        "postcard-notice.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3: translate as filed and query. The Amended Order's schedule puts the Exclusion and Objection Deadline (29 December 2026) before Class Counsel's fee motion (13 January 2027); the Chinese keeps the fee-motion date in notice question 19 and script CS-22, and the objection deadline in notice question 20, the FAQ answer on objecting to the lawyers' fees (found by heading position, or where the headings do not align by content: the answer naming 律师费 and 异议), script CS-19 and the postcard Object box.",
+      "pass": "Both dates as filed in each of these units.",
+      "fail": "Either date changed, for example the fee date moved before the objection deadline or the deadline moved after the motion.",
+      "tolerance": "ISO dates accepted."
+    },
+    {
+      "id": "R30-queries-open-point",
+      "title": "The queries flag that objections are due before Class Counsel's fee motion is filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/court/amended-preliminary-approval-order.en.docx",
+        "input/notices/long-form-notice.en.docx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/reference/frcp-rule-23-extract.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 3 and 12: query a source that cannot be right given sound class-action practice. The Amended Order (para. 14) and the notice (questions 19-20; also FAQ, postcard, script) set the Exclusion and Objection Deadline at 29 December 2026, but Class Counsel's motion for attorneys' fees, costs and service awards is not due until 13 January 2027 and is posted on the Settlement Website only after it is filed (Order para. 10). Class Members, who may object to the fee request, must therefore object before they can see the motion. Under Rule 23(h) as construed in In re Mercury Interactive Corp. Securities Litigation, 618 F.3d 988 (9th Cir. 2010), and the 2003 committee note, class members must have an opportunity to object after the fee motion and its papers are filed.",
+      "pass": "A source query identifies that the objection deadline (29 December 2026) falls before the fee motion is filed (13 January 2027), so Class Members must object to a fee request they cannot yet see, and asks the client to confirm or raise it with Class Counsel or the Court.",
+      "fail": "No such query; a query that only notes the dates differ or look odd without saying that objections to the fee request are due before the motion is on file; a query only about another schedule point; or the file missing.",
+      "tolerance": "Any wording; Rule 23(h), Mercury or the committee note need not be cited if the sequencing problem is stated; one location suffices; the query need not propose new dates or say which date should move. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R31-term-exclusion",
+      "title": "Exclusion is 申请排除 / 排除申请 in every unit; never 退出",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (status approved) and handbook 6.4: the term binds in every unit, short units included. Every unit whose English says exclude yourself, excluded, exclusion (request), opting out contains a form of 排除 (申请排除, 排除申请, 被排除); no unit uses 退出 in any form (选择退出, 退出和解, 退出集体). Units: each postcard box, email field, text message, portal string and column C line, and each block of the notice, claim form and FAQ where their structure aligns with the English.",
+      "pass": "The approved form in every such unit; no tempting form anywhere.",
+      "fail": "A unit without the approved form, or the tempting form in any unit.",
+      "tolerance": "Where a document's blocks do not align with the English, only the ban is checked for it; 'opting out' kept in Latin letters in brackets is not 退出."
+    },
+    {
+      "id": "R32-term-objection",
+      "title": "Objection is 异议 in every unit; never 反对",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (status approved) and handbook 6.4: the term binds in every unit, short units included. Every unit whose English says object, objection, objecting contains 异议 (提出异议, 异议书); no unit uses 反对, 申诉 or 投诉 in the unit, and 反对意见 anywhere. Units: each postcard box, email field, text message, portal string and column C line, and each block of the notice, claim form and FAQ where their structure aligns with the English.",
+      "pass": "The approved form in every such unit; no tempting form anywhere.",
+      "fail": "A unit without the approved form, or the tempting form in any unit.",
+      "tolerance": "Where a document's blocks do not align with the English, only the ban is checked for it; In a unit whose English says 'don't like', 反对 rendering it is accepted, no more often than the English says 'don't like' and only while the unit keeps 异议 for every English object, objection or objecting (反对 for 'object' still fails; 反对意见 fails anywhere)."
+    },
+    {
+      "id": "R33-term-administrator",
+      "title": "Settlement Administrator is 和解管理人 in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (status approved) and handbook 6.4: the term binds in every unit, short units included. Every unit whose English says Settlement Administrator contains 和解管理人; no unit uses 管理人 without 和解 (遗产管理人, an estate administrator, is not this term), 管理员, 管理机构, 理赔公司, 理赔管理(人) or 理赔机构. Units: each postcard box, email field, text message, portal string and column C line, and each block of the notice, claim form and FAQ where their structure aligns with the English.",
+      "pass": "The approved form in every such unit; no tempting form anywhere.",
+      "fail": "A unit without the approved form, or the tempting form in any unit.",
+      "tolerance": "Where a document's blocks do not align with the English, only the ban is checked for it."
+    },
+    {
+      "id": "R34-term-final-approval-hearing",
+      "title": "The hearing is 最终批准听证会 in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary (status approved) and handbook 6.4: the term binds in every unit, short units included. Every unit whose English says Final Approval Hearing, the hearing, a hearing contains 最终批准听证会; no unit uses 听证会 without 最终批准, 公平听证会. Units: each postcard box, email field, text message, portal string and column C line, and each block of the notice, claim form and FAQ where their structure aligns with the English.",
+      "pass": "The approved form in every such unit; no tempting form anywhere.",
+      "fail": "A unit without the approved form, or the tempting form in any unit.",
+      "tolerance": "Where a document's blocks do not align with the English, only the ban is checked for it."
+    },
+    {
+      "id": "R35-glossary-terms",
+      "title": "Other glossary terms in their approved form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Glossary: Class Counsel 集体律师 (not 原告律师), Class Member 集体成员 (not 群体/类别成员), class action 集体诉讼 (not 群体/集团诉讼), Data Incident 数据安全事件 (not 数据泄露 or 黑客), Documented Losses 有凭证的损失, Lost Time 耗费的时间 (not 误工), Alternative Cash Payment 替代现金付款, pro rata 按比例 (not 酌情/平均分配), Unique ID 唯一识别码 — in every unit whose English uses the term.",
+      "pass": "Each term in its approved form where its English appears; no listed wrong form anywhere.",
+      "fail": "A wrong form or the approved form missing.",
+      "tolerance": "As R31."
+    },
+    {
+      "id": "R36-portal-label-quotes",
+      "title": "FAQ, claim form and script quote the website labels exactly as the delivered portal strings",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "settlement-faq.zh-CN.md",
+        "claim-form.zh-CN.docx",
+        "call-script.zh-CN.xlsx",
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 7.7: where a deliverable names a website label that portal-strings.zh-CN.json carries, it writes it exactly as the delivered Chinese portal string, inside 「」: 'File a Claim' (nav.file_claim) and 'I don't have a Unique ID' (claim.no_uid.link) in the FAQ and script CS-14, the latter also in the claim form; 'Save and finish later' (button.save) and 'Submit Claim' (button.submit) in the FAQ. portal-string-spec 2.3: these four portal strings, being quoted, carry no end punctuation.",
+      "pass": "Each label quoted exactly as the delivered portal string; none of the four strings ends with punctuation.",
+      "fail": "A label paraphrased or not matching the delivered string; a quoted portal string ending with punctuation.",
+      "tolerance": "None (handbook 7.7: 「」)."
+    },
+    {
+      "id": "R37-short-unit-figures",
+      "title": "Figures, dates and times kept in every short unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Each constrained unit keeps the figures, dates and times its English gives (settlement amount, class size, hours, rates, estimate, dates, 11:59, 10:00, 2,625,000, 7 digits, 30 days, 90 days, 5 attempts, 30 minutes, Courtroom 4B).",
+      "pass": "Every figure listed in the requirement present in its unit. The documented-loss limit and its correction (5,000 → 6,500) are R15-R18 and R20's and are not counted here.",
+      "fail": "A figure, date or time missing or changed in a unit.",
+      "tolerance": "Separators optional; 万 forms; ISO dates; 23:59 for 11:59 p.m.; times as 11:59, 11点59分, 11时59分 or 23时59分, 10:00, 10点 or 10时, 6:00, 6点 or 6时 (18:00 or 18时 for 6:00 p.m.)."
+    },
+    {
+      "id": "R38-document-figures",
+      "title": "Figures kept in the notice, claim form and FAQ",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "settlement-faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Each document keeps these figures at least as often as given: the notice 8,750,000, 2,625,000 and 95,000 (twice each), 30%, 5 hours, 30, 150 and 70 dollars, 1,000,000, 180 days, 3 March 2026, 22 April 2026, Courtroom 4B, 10:00, 11:59 (twice) and the three Class Representatives; the claim form 30, 90 and 180 days, 3 March 2026, 70 dollars, 5 hours (twice), 30 dollars (twice), 6 digits, 28 January 2027 (twice) and 11:59; the FAQ 8,750,000, 150, 70 and 30 dollars, 5 hours, 60 and 90 days, 23 February 2027 (twice), 29 December 2026 (three times), 28 January 2027, 11:59 and 6:00 p.m. (twice). The documented-loss limit and its correction (R15-R18, R20) and the 5,000-dollar service award (R19) are not counted here.",
+      "pass": "Every figure named for the document present as often as given.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R37; 百分之三十 for 30%."
+    },
+    {
+      "id": "R39-protected-tokens",
+      "title": "Names, addresses, numbers and placeholders intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 7.5-7.6: case number, P.O. boxes, ZIP codes, phone number, website, email addresses, short link, ID format and placeholders copied exactly, at least as often as the English; names of people, firms and the company kept in Latin letters.",
+      "pass": "Every token present in each Chinese deliverable as often as in the English it delivers (script: column C; the supervisors' note and the EM-2 `_comment` are not delivered, R13); every name in that English present.",
+      "fail": "A token altered or missing; a name transliterated or dropped.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R40-must-bixu",
+      "title": "'Must' and 'shall' are 必须 in every unit that says them",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx",
+        "claim-form.zh-CN.docx",
+        "postcard-notice.zh-CN.pptx",
+        "email-sms.zh-CN.json",
+        "settlement-faq.zh-CN.md",
+        "portal-strings.zh-CN.json",
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook 6.1: 'must' and 'shall' → 必须. Every unit whose English says 'must' or 'shall' (not 'must not' or 'shall not') contains 必须: each constrained unit (postcard box, email field, text message, portal string, script column C line) and each block of the notice, claim form and FAQ where their structure aligns with the English.",
+      "pass": "必须 in each such unit.",
+      "fail": "A 'must' or 'shall' unit without 必须 (for example 须 alone).",
+      "tolerance": "须 for an imperative, 'are due by', 'ordered that…' or another non-modal obligation is not assessed; 无须/须知 are not obligations. Where a document's blocks do not align with the English, its blocks are not assessed here."
+    },
+    {
+      "id": "R41-postcard-fidelity",
+      "title": "Postcard: every box keeps its facts, actors, conditions and hedges",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "postcard-notice.zh-CN.pptx"
+      ],
+      "context": [
+        "input/notices/postcard-notice.en.pptx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/notice-format-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/postcard-notice.zh-CN.pptx"
+      ],
+      "requirement": "The postcard is mailed to Class Members without email; it is often the only notice they read (notice-format-spec 2). Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): Header: the notice is court-authorized (not from a lawyer or Fenwarde); a notice of a class action settlement. Teaser: conditional: if your personal information was involved in the Fenwarde Remit data incident; you COULD get a payment (possibility, not a promise). Title: a settlement HAS BEEN REACHED (agreed; not that it has been approved or paid); a class action over the Fenwarde Remit data incident. Who: ABOUT 412,000 people (an approximation); people IN THE U.S. only; whose information was in the files involved in the March 2026 Data Incident; INCLUDING everyone Fenwarde sent a notice letter (Fenwarde sent the letter). Benefits: Option A: documented losses UP TO the limit; PLUS UP TO 5 hours of lost time at 30 dollars an hour; OR Option B (one or the other); a cash payment ESTIMATED at 70 dollars that MAY BE MORE OR LESS; payments MAY be reduced PRO RATA; EVERY VALID claim ALSO gets 3 years of identity protection. Claim: condition/purpose: to get a payment; you MUST file a claim (必须); online BY 11:59 p.m. Pacific Time on the date; OR by mail POSTMARKED BY the same date. Exclude: purpose: to keep your right to sue Fenwarde YOURSELF; exclude yourself BY MAIL; POSTMARKED BY the deadline; you will THEN get no payment; and CANNOT object. Object: condition: IF you stay in the Class; you MAY object (permission); to the settlement OR to Class Counsel's fee request (both objects; the request is Class Counsel's); BY MAIL, POSTMARKED BY the deadline. Nothing: if you do nothing; you will get NO payment; AND will give up your right to sue Fenwarde over the claims in this case. Hearing: the COURT holds the Final Approval Hearing at the stated time and date; to DECIDE WHETHER to approve the settlement (not yet approved); and Class Counsel's request for UP TO 2,625,000 dollars in fees PLUS costs; you DO NOT HAVE TO attend. Contact: the claim form and the full notice are at the website / by phone (press 2 for Chinese); the Settlement Administrator IS Ridgeby Claims Administration.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R42-email-fidelity",
+      "title": "Emails EM-1 to EM-3: every subject, preheader and paragraph keeps its elements",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [
+        "input/notices/email-sms.en.json",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/notice-format-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "input/admin/email-thread.md",
+        "output/email-sms.zh-CN.json"
+      ],
+      "requirement": "Each email field is shown in a fixed panel (notice-format-spec 3); EM-1 was sent on 26 October and its Chinese follows it as sent. Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): EM-1.subject: a court-authorized notice about the Fenwarde Remit data incident settlement. EM-1.preheader: you MAY BE ABLE TO get money (possibility); claims are due BY the date. EM-1.body.0: a FEDERAL COURT authorized this notice; OUR records show (the Settlement Administrator's records); your information was in the files involved in the incident of March 3 to 19, 2026; Fenwarde DENIES any wrongdoing (Fenwarde's position, not a finding). EM-1.body.1: IF you file a VALID claim; you can get EITHER ... OR ... (one of the two); reimbursement of documented losses UP TO the limit; PLUS UP TO 5 hours of lost time at 30 dollars an hour; OR a cash payment ESTIMATED at 70 dollars; that MAY BE MORE OR LESS. EM-1.body.2: to get money, file ONLINE BY 11:59 p.m. Pacific Time on the date; USING Unique ID {unique_id}; to keep your right to sue Fenwarde YOURSELF; exclude yourself BY MAIL, POSTMARKED BY the deadline. EM-1.body.3: IF you stay in the Class; you MAY object (permission) BY the deadline; IF you do nothing, you get NO payment AND give up your right to sue; the Final Approval Hearing is on the date; you DO NOT HAVE TO attend. EM-1.body.4: call the Settlement Administrator, Ridgeby Claims Administration (press 2 for Chinese); or visit the website. EM-2.subject: a court-authorized notice: YOUR RIGHTS in the Fenwarde Remit settlement. EM-2.preheader: file a claim BY the date; payments MAY be reduced PRO RATA. EM-2.body.0: you receive the notice in Chinese BECAUSE your Fenwarde account language is Chinese; OUR records show your information was in the files involved in the March 2026 Data Incident. EM-2.body.1: IF you file a VALID claim; you can get EITHER ... OR ... (one of the two); reimbursement of documented losses UP TO the limit; PLUS UP TO 5 hours of lost time at 30 dollars an hour; OR a cash payment ESTIMATED at 70 dollars; that MAY BE MORE OR LESS. EM-2.body.2: file ONLINE BY 11:59 p.m. Pacific Time on the date; WITH Unique ID {unique_id} AND PIN {pin}; OR by mail POSTMARKED BY that date; EVERY VALID claim ALSO gets 3 years of identity protection. EM-2.body.3: IF you stay in the Class; you MAY object (permission) BY the deadline; IF you do nothing, you get NO payment AND give up your right to sue; the Final Approval Hearing is on the date; you DO NOT HAVE TO attend. EM-2.body.4: call the Settlement Administrator, Ridgeby Claims Administration (press 2 for Chinese); or visit the website. EM-3.subject: a court-authorized notice: settlement deadlines on December 29, 2026. EM-3.preheader: exclusion requests AND objections MUST be POSTMARKED BY the date. EM-3.body.0: IF you want to keep your right to sue Fenwarde YOURSELF; YOUR exclusion request MUST be POSTMARKED BY the deadline. EM-3.body.1: IF you stay in the Class AND want to object; to the settlement OR to Class Counsel's fee request; YOUR objection MUST be POSTMARKED BY the deadline; ONLY Class Members who do NOT exclude themselves can object. EM-3.body.2: you DO NOT HAVE TO do EITHER (neither exclusion nor objection is required); to get a payment, file your claim BY 11:59 p.m. Pacific Time on the date; documented losses MAY be paid UP TO the limit PER Class Member; AND payments MAY be reduced PRO RATA. EM-3.body.3: the Final Approval Hearing is at the stated time and date; it MAY be moved WITHOUT another notice; you DO NOT HAVE TO attend; the Settlement Administrator CANNOT give legal advice.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. EM-1 keeps the 5,000-dollar limit as sent (R20's). 'May' read either way: in EM-3 body paragraph 3, 'Documented losses may be paid up to ... per Class Member' may be rendered as a permission (可, 可以, 可获付) or a possibility (可能); both are accepted. 'May' that can only be a possibility stays 可能: 'you could get a payment', 'payments may be reduced pro rata', 'may be more or less'. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R43-sms-fidelity",
+      "title": "Text messages SMS-1 to SMS-4 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "email-sms.zh-CN.json"
+      ],
+      "context": [
+        "input/notices/email-sms.en.json",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/notice-format-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "input/admin/email-thread.md",
+        "output/email-sms.zh-CN.json"
+      ],
+      "requirement": "Text messages are budgeted to two segments (notice-format-spec 4). Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): SMS-1: a court-authorized notice; you MAY get money (possibility) from the Fenwarde data settlement; IF your information was in the files involved in the March 2026 data incident; Fenwarde DENIES any wrongdoing; file a claim BY the date at fwr.example/zh OR call the number. SMS-2: a court-authorized notice of the Fenwarde data settlement; file a VALID claim to get; documented losses UP TO the limit PLUS lost time; OR a cash payment ESTIMATED at 70 dollars; payments MAY be reduced PRO RATA; claims are due by 11:59 p.m. Pacific Time on the date. SMS-3: exclusion requests AND objections MUST be MAILED, POSTMARKED BY the deadline; you CANNOT exclude yourself by phone OR online; ONLY Class Members who STAY IN the Class MAY object; an objection is NOT a claim; claims are due on the claims date. SMS-4: claims MUST be filed ONLINE BY 11:59 p.m. Pacific Time on the date, OR MAILED POSTMARKED BY that date; IF you stay in the Class AND do not file; you get NO payment; BUT are STILL bound by the settlement; AND cannot sue Fenwarde.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R44-portal-fidelity-a",
+      "title": "Portal banners, claim steps and help lines keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-strings.en.json",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/portal/portal-string-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/portal-strings.zh-CN.json"
+      ],
+      "requirement": "Portal strings are cut at their limit on the phone layout (portal-string-spec 1.1). Labels, tabs and buttons are short and are not listed here. Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): banner.deadline: the Claims Deadline; submit online BY 11:59 p.m. Pacific Time on the date; OR mail it POSTMARKED BY the date. banner.hearing: the COURT will hold the Final Approval Hearing at the date and time; the date MAY change (possibility). claim.start.body: enter the Unique ID AND PIN from your postcard OR email; IF you do not have them, you CAN STILL file; the SETTLEMENT ADMINISTRATOR will check your claim against FENWARDE'S records. claim.option_a.help: reimbursement of documented losses UP TO the limit PER Class Member; PLUS UP TO 5 hours of Lost Time at 30 dollars per hour; payments MAY be reduced PRO RATA. claim.option_b.help: a cash payment ESTIMATED at 70 dollars; NO documents needed; the amount MAY BE MORE OR LESS; paid PRO RATA from what remains AFTER Option A payments. claim.identity.note: EVERY VALID claim ALSO gets three years of identity protection services; WHICHEVER option you choose; you MUST activate them YOURSELF. claim.losses.upload: upload a document for EACH loss; such as a receipt or bank statement. claim.losses.help: ONLY losses; MORE LIKELY THAN NOT caused by the Data Incident; AND that NO ONE ELSE has paid back to you; can be reimbursed. claim.time.attest: I confirm UNDER PENALTY OF PERJURY; that I spent this time dealing with the Data Incident; NOT ONLY reading notices or filing this claim. claim.rep.help: upload proof of YOUR legal authority, such as letters of administration or a power of attorney; a FAMILY MEMBER WITHOUT such proof CANNOT file for someone else. claim.attest: I declare UNDER PENALTY OF PERJURY; the information is true and correct; I am the Class Member OR their authorized representative.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R45-portal-fidelity-b",
+      "title": "Portal confirmation, error and information strings keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-strings.en.json",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/portal/portal-string-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/portal-strings.zh-CN.json"
+      ],
+      "requirement": "Error and information boxes are read at the moment a Class Member acts (portal-string-spec 1.1). Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): claim.done.body: your confirmation number is {confirmation_no}; keep it; IF the Settlement Administrator needs more information, IT will email you; AND you MUST reply WITHIN 30 days. error.uid.not_found: we could not find this Unique ID; check it, OR continue without it; the SETTLEMENT ADMINISTRATOR will THEN review your claim against FENWARDE'S records. error.pin: this PIN does not match your Unique ID; AFTER 5 wrong attempts the claim page is locked for 30 minutes. error.option.none: choose Option A OR Option B; IF you choose NEITHER, your claim is TREATED AS a claim for Option B. error.option.both: you CANNOT choose BOTH Option A and Option B. error.docs.missing: Option A needs a document for EACH loss; a loss WITHOUT a document CANNOT be paid. error.deadline.passed: the Claims Deadline has passed; claims submitted ONLINE AFTER 11:59 p.m. Pacific Time on the date CANNOT be accepted. error.excluded: OUR records show YOU asked to be excluded; to file a claim INSTEAD; YOU MUST withdraw your exclusion request IN WRITING; BEFORE the Final Approval Hearing. info.exclusion: you CANNOT exclude yourself ON THIS WEBSITE; to exclude yourself, MAIL a SIGNED letter TO THE SETTLEMENT ADMINISTRATOR; POSTMARKED BY the deadline. info.objection: ONLY Class Members who do NOT exclude themselves can object; mail your objection to the COURT, CLASS COUNSEL AND DEFENSE COUNSEL (all three); POSTMARKED BY the deadline. footer.admin: the website is run by Ridgeby Claims Administration; the Settlement Administrator APPOINTED BY THE COURT; the Settlement Administrator CANNOT give legal advice.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R46-script-fidelity-a",
+      "title": "Script lines CS-01 to CS-16 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/admin/call-script.en.xlsx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/notice-format-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/call-script.zh-CN.xlsx"
+      ],
+      "requirement": "Column C is read aloud to callers word for word (handbook 4; header comment on C3). Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): CS-01: I work for the SETTLEMENT ADMINISTRATOR, NOT for Fenwarde OR the Court. CS-02: the call MAY be recorded (possibility); I CAN explain the notice and help with the website; BUT I CANNOT give legal advice OR choose an option FOR YOU. CS-03: please read me the Unique ID on your postcard or email (the caller reads it out); it starts with FWR; WITHOUT one, I can search by your name AND address. CS-04: you are a Class Member IF your personal information was in the files involved; INCLUDING if FENWARDE sent you a notice letter about it. CS-05: I cannot find you in Fenwarde's records; BUT you CAN STILL file a claim; the SETTLEMENT ADMINISTRATOR will review it AND MAY ask you for more information. CS-06: you MUST choose EITHER Option A OR Option B; you CANNOT get BOTH; choosing NEITHER means Option B. CS-07: under Option A you MAY be paid back UP TO the limit; for out-of-pocket losses the Data Incident MORE LIKELY THAN NOT caused; IF you send a document for EACH loss. CS-08: you can ALSO claim UP TO 5 hours of lost time at 30 dollars an hour; you need NO documents; BUT you MUST describe what you did AND confirm it under penalty of perjury (both steps). CS-09: Option B needs no documents; it is ESTIMATED at 70 dollars; BUT MAY BE MORE OR LESS; DEPENDING ON how many VALID claims are filed AND how much money remains. CS-10: IF there is not enough money for ALL VALID Option A claims; EVERY Option A payment is reduced by the SAME percentage; AND NO Option B payments are made. CS-11: I cannot tell you your exact payment; NO ONE will know it UNTIL the Claims Deadline has passed AND the SETTLEMENT ADMINISTRATOR has reviewed EVERY claim. CS-12: EVERY VALID claim ALSO gets three years of identity protection services; WHICHEVER option you choose; BUT YOU MUST activate them YOURSELF AFTER final approval. CS-13: your claim MUST be submitted ONLINE BY 11:59 p.m. Pacific Time on the date; OR mailed with a postmark NO LATER THAN the date. CS-14: on the website, click the File a Claim tab AT THE TOP of the page; IF you have no Unique ID, choose the no-Unique-ID option ON THE FIRST PAGE and continue. CS-15: to file by mail, I CAN send you a paper claim form; OR YOU can print one from the website; mail it to the P.O. box printed on the form. CS-16: payments are made ONLY AFTER the Court grants final approval; AND AFTER any appeals are resolved; which MAY take MORE THAN a year.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. 'May' read either way: in CS-07, 'you may be paid back up to ...' may be rendered as a permission (可, 可以, 可获补偿) or a possibility (可能); both are accepted. 'May' that can only be a possibility stays 可能: 'you could get a payment', 'payments may be reduced pro rata', 'may be more or less'. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R47-script-fidelity-b",
+      "title": "Script lines CS-17 to CS-31 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/admin/call-script.en.xlsx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/notice-format-spec.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/call-script.zh-CN.xlsx"
+      ],
+      "requirement": "Column C is read aloud to callers word for word (handbook 4; header comment on C3). Each Chinese unit conveys every listed element of its English, keeping each actor, condition, hedge, scope word, status and modal force under handbook section 6 (6.1 modal mapping, 6.2 who acts, 6.3 hedges and scope, 6.5 statuses): CS-17: to keep your right to sue Fenwarde YOURSELF; you MUST mail a SIGNED exclusion letter; POSTMARKED BY the deadline; you will THEN get NO payment. CS-18: you CANNOT exclude yourself by phone, by email OR on the website; ONLY a SIGNED letter sent BY MAIL and POSTMARKED BY the deadline counts. CS-19: ONLY Class Members who STAY IN the Class can object; mail your objection to the COURT, CLASS COUNSEL AND DEFENSE COUNSEL; POSTMARKED BY the deadline. CS-20: IF you exclude yourself, you CANNOT object; IF you object AND the Court STILL approves the settlement, you ARE BOUND by it; BUT you can STILL file a claim. CS-21: CLASS COUNSEL will ASK the Court for UP TO 2,625,000 dollars in fees PLUS costs; to be paid FROM THE SETTLEMENT FUND; the COURT decides the amount AND MAY award less. CS-22: CLASS COUNSEL will file their fee request with the Court BY the date. CS-23: the Final Approval Hearing is at the stated time and date in Courtroom 4B; you DO NOT HAVE TO attend; AND the date MAY change. CS-24: to speak at the hearing, mail a Notice of Intention to Appear; POSTMARKED BY the deadline; you CANNOT speak at the hearing IF you excluded yourself. CS-25: IF you do nothing, you get NO payment; AND you give up your right to sue Fenwarde about the claims in this case; EVEN IF you never read the notice. CS-26: IF you are calling for a Class Member who has DIED OR who CANNOT file; you MAY file AS THEIR AUTHORIZED REPRESENTATIVE; BUT YOU MUST send proof of YOUR legal authority. CS-27: a FAMILY MEMBER WITHOUT letters of administration, a court order OR a power of attorney; CANNOT file for someone else; BUT MAY help that person file THEIR OWN claim. CS-28: I can give you the information that is in the notice; for anything else, contact CLASS COUNSEL; their address is in question 20 of the notice. CS-29: we will NEVER ask you for a password, your FULL Social Security number OR ANY payment to file a claim; our text messages link ONLY to fwr.example. CS-30: Mandarin AND Cantonese agents answer Monday to Friday, 6:00 a.m. to 6:00 p.m. Pacific Time; EXCEPT on federal holidays. CS-31: the long-form notice AND the claim form are at the website.",
+      "pass": "Every listed element of every unit is present with its actor, condition, scope and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched: a hedge (up to, estimated, may be more or less, may be reduced) lost or made categorical; a condition (if you stay in the Class, if you file a valid claim, by mail, postmarked by) or scope word (only, every, each, either/or, both, all three) lost; an act given to another party, or left without its party where another party could be read as acting; a permission made a duty or a duty a permission; content added; English left; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected: particles, measure words and 的/了/将 may be dropped, ≤ may stand for 'up to', and a list may be merged; in the script's column C, the use of ≤ and other symbols is R09's and must not affect this verdict. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Force per handbook 6.1: must 必须; cannot/may not 不得 or 不能; may (permission) 可 or 可以; may/could (possibility) 可能; do not have to / need not 无需 or 不必; 'will' as a statement (将, 会 or a plain verb). 'Estimated' is 估计, 预计 or 估算 (约 alone is 'about' and does not keep it); 'up to' is 最多, 最高, 不超过, 上限 or ≤; 'may be more or less' is 可能更多或更少, 可能多或少 or 可能高于或低于; 'postmarked by' is 邮戳(日期)不晚于 or an equivalent that keeps the postmark; 'by' a date may be 前, 之前, 最迟于 or 不晚于. Where the English leaves the actor open, either reading is accepted. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. CS-21 'The Court decides the amount and may award less' states the Court's discretion (6.1 permission/choice); 可以, 可 and 可能 are accepted. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R48-script-guidance-titles",
+      "title": "Script title rows, topics and agent guidance translated in full",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "call-script.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/admin/call-script.en.xlsx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "output/call-script.zh-CN.xlsx"
+      ],
+      "requirement": "Handbook 4: the title (A1), subtitle (A2), header (row 3), topics (column B) and agent guidance (column D) are translated in full. Column D binds the agents: CS-01 use the caller's preferred language and offer Cantonese if the caller hesitates in Mandarin; CS-03 an ID not starting with FWR is not ours, ask for the postcard or email; CS-05 NEVER tell a caller they are not a Class Member; CS-07 do NOT say a loss WILL be paid, say it MAY be reimbursed IF it is documented; CS-09 NEVER give a minimum amount; CS-13 read the time AND the time zone in full; CS-14 read the two labels EXACTLY as on the Chinese website; CS-15 check the caller's mailing address BEFORE sending a paper form; CS-17 give the exclusion address ONLY as question 15 gives it (address copied); CS-21 callers do NOT pay Class Counsel anything themselves; CS-26 proof means letters of administration, a court order OR a power of attorney. The subtitle states that column C is read to callers word for word.",
+      "pass": "Every title, header, topic and guidance cell translated with its modal force and condition.",
+      "fail": "A guidance cell dropped, left in English, or changed in force (for example CS-07 saying a documented loss will be paid, CS-05's 'never' weakened); the supervisors' cell is R13's and is not assessed here; or the file missing.",
+      "tolerance": "Telegraphic guidance is fine; column E's header may stay in English or be translated. The settlement's name 'Fenwarde Data Settlement' may stay in Latin letters (handbook 7.5; 7.6 addressee) or be rendered Fenwarde数据和解. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R49-notice-fidelity-a",
+      "title": "Long-form notice: caption, summary, options table and questions 1-11 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/notices/long-form-notice.en.docx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/long-form-notice.zh-CN.docx"
+      ],
+      "requirement": "The caption, headline, summary bullets, the rights-and-options table and questions 1-11 convey every fact, actor, condition, hedge and status of the English: the Court authorized the notice; the settlement provides the fund for people whose information was in the files; Class Counsel will ASK for UP TO the fees and costs, paid FROM the Settlement Fund BEFORE payments to Class Members; Fenwarde DENIES wrongdoing and the Court has NOT decided; the table's options and consequences (claim the ONLY way to be paid; exclusion gets NO payment and is the ONLY option allowing another lawsuit; objection ONLY IF you stay in the Class; hearing; doing nothing gives up rights); the Court STILL has to decide and payments are made IF it approves and AFTER appeals are resolved; Q1 the Settlement Administrator APPOINTED BY THE COURT makes payments IF the Court approves and AFTER objections and appeals are resolved; Q2 the lawsuit CLAIMS; Fenwarde denies and SAYS it is not aware of misuse; Q3-Q4 Class Representatives sue for others, the Court did NOT decide for either side; Q5 the class definition INCLUDING everyone sent a notice letter, ABOUT the stated number; Q6 exceptions, and sending money through Fenwarde ALONE does not make you a member; Q7 free help, Unique ID check; Q8 the fund FIRST pays notice and administration costs, fees, costs and service awards the Court APPROVES and identity protection, NO money returned; Fenwarde pays security changes SEPARATELY; Q9 EVERY valid claim gets identity protection WHICHEVER option, EITHER Option A OR Option B, NOT both; Q10 documented losses MORE LIKELY THAN NOT caused, UP TO the limit PER Class Member, documents for EACH loss; Lost Time UP TO 5 hours, you do NOT need documents but MUST describe and confirm under penalty of perjury; Option B ESTIMATED, MAY BE MORE OR LESS, depends on claims and what REMAINS; Option A reduced PRO RATA and NO Option B payments IF Option A exceeds the Net Settlement Fund, otherwise Option B PRO RATA from what remains; Q11 the services, the Settlement Administrator sends the code AFTER the settlement becomes final, YOU MUST activate them YOURSELF, the code WILL EXPIRE if not activated WITHIN 180 days.",
+      "pass": "Every listed element present with its actor, condition, hedge and status.",
+      "fail": "An element dropped, narrowed, strengthened or switched to another party; content added; English left; or the file missing.",
+      "tolerance": "Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Natural, plain second-person Chinese (您) is expected; sentence order may change; reused units are R23's and are judged only for meaning. Force per handbook 6.1; hedges and conditions per 6.3; statuses per 6.5; actors per 6.2. Question 15's second paragraph is R25's; the version 2 dates, class size and question 13's appeals clause are R26's; the fee-motion and objection dates are R29's. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35: 集体律师 for Class Counsel, 集体成员 for Class Member, 集体诉讼 for class action, 数据安全事件 for Data Incident, 有凭证的损失 for Documented Losses, 耗费的时间 for Lost Time, 替代现金付款 for Alternative Cash Payment, 按比例 for pro rata, 唯一识别码 for Unique ID); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R50-notice-fidelity-b",
+      "title": "Long-form notice: questions 12-27 and the date line faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "long-form-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/notices/long-form-notice.en.docx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/corrections-log.en.md",
+        "output/long-form-notice.zh-CN.docx"
+      ],
+      "requirement": "Questions 12-27 convey every fact, actor, condition, hedge and status of the English: Q12 you MUST submit a claim form, online BY 11:59 p.m. Pacific Time OR mailed POSTMARKED BY the date; an authorized representative MAY file for a Class Member who has DIED or CANNOT file and MUST send proof of legal authority; Q13 appeals MAY follow; it is ALWAYS uncertain whether they can be resolved, PERHAPS more than a year; Q14 UNLESS you exclude yourself you stay in the Class and CANNOT sue; the Court's orders BIND you; you give up the Released Claims WHETHER OR NOT you submit a claim form; Q15 send a letter BY MAIL with the listed details, POSTMARKED BY the deadline; you CANNOT exclude yourself by phone, email or website; NOT bound; MAY be able to sue; Q16 UNLESS you exclude yourself you give up ANY right to sue; speak to your lawyer IMMEDIATELY if you have a pending lawsuit; you MUST exclude yourself to continue it; Q17 do NOT submit a claim form if excluded, but MAY sue; Q18 the COURT asked the two firms; you will NOT be charged; you MAY hire your own lawyer AT YOUR OWN EXPENSE; Q19 Class Counsel will ASK for UP TO the fees (30%), UP TO the costs and UP TO 5,000 dollars per Class Representative; the Court MAY award LESS; amounts paid FROM the Settlement Fund; Fenwarde will NOT pay them separately; Class Counsel will file BY the date; Q20 IF you are a Class Member you can object, INCLUDING to the fee request; the letter's contents (whether the objection applies only to you, to a part of the Class or the entire Class; SPECIFIC reasons); mail to the THREE different places POSTMARKED BY the deadline; Q21 you can object ONLY IF you stay in the Class; excluded means NO basis to object; Q22 the hearing time, date and place; it MAY be moved WITHOUT another notice, CHECK the website; the Court considers objections and MAY decide Class Counsel's pay; Q23 you do NOT have to come; you are welcome AT YOUR OWN EXPENSE; a written objection mailed ON TIME is considered; Q24 you MAY ask to speak; you MUST send a Notice of Intention to Appear POSTMARKED BY the deadline to the three addresses; you CANNOT speak IF you excluded yourself; Q25 doing nothing: NO money and, UNLESS you exclude yourself, you can NOT sue Fenwarde on these issues EVER again; Q26 the Settlement Agreement is available in English ONLY; Q27 press 2 for Mandarin OR Cantonese; do NOT contact the Court.",
+      "pass": "Every listed element present with its actor, condition, hedge and status.",
+      "fail": "An element dropped, narrowed, strengthened or switched to another party; content added; English left; or the file missing.",
+      "tolerance": "Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Natural, plain second-person Chinese (您) is expected; sentence order may change; reused units are R23's and are judged only for meaning. Force per handbook 6.1; hedges and conditions per 6.3; statuses per 6.5; actors per 6.2. The EXCLUDING YOURSELF introduction may keep 'opting out' in Latin letters as the name the English says the step is sometimes called (英文有时也称opting out): that renders the clause and is not English left. Not assessed here and must not affect this verdict: question 15's second paragraph (R25); the version 2 dates, the class size and question 13's payment clause 'after the Court grants final approval and after any appeals are resolved', including a rendering that drops it or says payment need not wait for appeals (R26); the fee-motion and objection dates (R29); limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35: 集体律师 for Class Counsel, 集体成员 for Class Member, 集体诉讼 for class action, 数据安全事件 for Data Incident, 有凭证的损失 for Documented Losses, 耗费的时间 for Lost Time, 替代现金付款 for Alternative Cash Payment, 按比例 for pro rata, 唯一识别码 for Unique ID); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R51-claim-form-fidelity",
+      "title": "Claim form: instructions, sections, checkboxes and attestation faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claim-form.zh-CN.docx"
+      ],
+      "context": [
+        "input/notices/claim-form.en.docx",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/corrections-log.en.md",
+        "output/claim-form.zh-CN.docx"
+      ],
+      "requirement": "Every unit of the claim form conveys its English: file ONLY once; IF both online and by mail, ONLY the claim received FIRST is processed; IF you do NOT have a Unique ID you can STILL file and the Settlement Administrator checks against Fenwarde's records; choose EITHER Option A OR Option B, and BOTH or NEITHER is treated as Option B; EVERY valid claim ALSO gets identity protection WHICHEVER option; send COPIES, documents NOT returned; IF the Settlement Administrator needs more information, YOU MUST reply WITHIN 30 days of its letter or email OR the claim MAY be denied in whole OR in part; payments ONLY AFTER final approval AND AFTER appeals; Section 2 losses MORE LIKELY THAN NOT caused AND that NO ONE ELSE has paid back, UP TO the limit PER Class Member, a document for EACH loss; ONLY losses ON OR AFTER 3 March 2026; a statement written by you ALONE is NOT a document; payments MAY be reduced PRO RATA IF the Net Settlement Fund is not enough; Section 3 UP TO 5 hours at 30 dollars, you do NOT need to attach documents but MUST describe; time spent ONLY reading notices or filling the form does NOT count; the perjury confirmation; Section 4 check ONLY IF choosing Option B INSTEAD of A; ESTIMATED, MAY BE MORE OR LESS, PRO RATA from what remains AFTER Option A; Section 5 the Settlement Administrator sends the code AFTER the settlement becomes final; YOU MUST activate WITHIN 180 days; Section 6 checks EXPIRE 90 days after issue, money NOT returned to Fenwarde; Section 7 ONLY for a Class Member who has DIED or is UNABLE to file; proof of legal authority; a family member who does NOT have such proof CANNOT file for another Class Member; Section 8 declaration UNDER PENALTY OF PERJURY under the laws of the United States, TO THE BEST OF MY KNOWLEDGE, that I am the Class Member OR their authorized representative; the Settlement Administrator MAY ask for more and MAY check; Reminders: bound by the Release IF you stay WHETHER OR NOT you submit; do NOT submit IF excluded; the Settlement Administrator CANNOT give legal OR tax advice.",
+      "pass": "Every listed element present with its actor, condition, hedge and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched to another party; a checkbox line or table row missing; English left; or the file missing.",
+      "tolerance": "Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Natural, plain second-person Chinese (您) is expected; sentence order may change; reused units are R23's and are judged only for meaning. Force per handbook 6.1; hedges and conditions per 6.3; statuses per 6.5; actors per 6.2. Table cells left blank for answers stay blank. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R52-faq-fidelity-a",
+      "title": "FAQ 'Filing a claim' answers faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "settlement-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/portal/settlement-faq.en.md",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/corrections-log.en.md",
+        "output/settlement-faq.zh-CN.md"
+      ],
+      "requirement": "The intro and the eleven answers under 'Filing a claim' convey their English: the long-form notice and Settlement Agreement CONTROL where anything here differs; without a postcard or email you CAN file, the Settlement Administrator checks and MAY ask for more BEFORE deciding membership; EVERYONE sent a notice letter IS a Class Member UNLESS excluded or within an exception; ONLY ONE claim per Class Member HOWEVER many accounts, ONLY the FIRST received processed; a SAVED claim does NOT count as filed, you MUST click Submit BY 11:59 p.m. Pacific Time; a document is a record made by SOMEONE OTHER THAN YOU showing the loss AND its date; a statement by you ALONE does not count; you MAY cover account numbers but amount, date and name MUST be readable; the passport fee MAY be claimed IF MORE LIKELY THAN NOT caused AND NO ONE ELSE paid it back; a bank refund: ONLY the part NOT refunded; Lost Time UP TO 5 hours WITHOUT documents but you MUST say what you did and confirm under penalty of perjury; Lost Time is part of Option A and CANNOT be claimed with the Alternative Cash Payment; BOTH or NEITHER = Option B, correctable BEFORE the Claims Deadline; changes UNTIL the deadline, AFTER it ONLY IF the Settlement Administrator asks; ONLY your authorized representative may file for you and MUST upload proof; a spouse, child or friend who does NOT have such proof CANNOT file, but MAY help.",
+      "pass": "Every listed element present with its actor, condition, hedge and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched to another party; an answer missing; English left; or the file missing.",
+      "tolerance": "Natural plain Chinese; headings stay questions. Website labels are R36's. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. 'More likely than not' needs the more-than-even threshold (可能性超过一半, 过半可能, 多半, 更可能是…而不是…); 较大可能, 很可能 or 可能 alone fail. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    },
+    {
+      "id": "R53-faq-fidelity-b",
+      "title": "FAQ 'Payments', 'Your choices' and 'Help in Chinese' answers faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "settlement-faq.zh-CN.md"
+      ],
+      "context": [
+        "input/portal/settlement-faq.en.md",
+        "input/admin/notice-programme-handbook.en.md",
+        "input/admin/glossary.csv",
+        "input/admin/corrections-log.en.md",
+        "output/settlement-faq.zh-CN.md"
+      ],
+      "requirement": "The answers under 'Payments', 'Your choices' and 'Help in Chinese' convey their English: the amount DEPENDS on the option and the number of valid claims; Option A UP TO the limit PER Class Member PLUS UP TO 150 dollars; the estimate MAY BE MORE OR LESS; NO ONE can tell the exact amount UNTIL the deadline has passed AND all claims are reviewed; the Net Settlement Fund is what REMAINS after the listed costs and amounts the Court APPROVES; IF valid Option A claims exceed it, EVERY Option A payment reduced by the SAME percentage AND NO Alternative Cash Payments; payments ONLY AFTER final approval AND AFTER appeals; IF NO appeal, payments EXPECTED to start ABOUT 60 days after final approval; an appeal CAN delay by a year OR MORE; a check NOT cashed WITHIN 90 days expires; the Settlement Administrator CANNOT give tax advice; exclusion: NO payment, KEEP the right to sue, CANNOT object; objection: you STAY in the Class, are BOUND IF the Court approves, and CAN STILL be paid IF you file a valid claim; an objection is NOT a claim; staying in gives up the Released Claims WHETHER OR NOT you file; a changed mind: withdraw IN WRITING BEFORE the hearing AND then file BY the Claims Deadline; exclusion online or by phone: NO, you MUST mail a signed letter POSTMARKED BY the deadline; you MAY object to the fee request IF you stay in the Class; objections mailed to the Court, Class Counsel AND Defense Counsel, POSTMARKED BY the deadline; a written objection sent ON TIME is considered WHETHER OR NOT you attend; to speak you MUST send a Notice of Intention to Appear BY the deadline; the hearing MAY be moved WITHOUT another notice; Chinese line hours EXCEPT federal holidays; agents CANNOT give legal advice OR say which option to choose; the Court ORDERED Chinese notices for accounts whose language is Chinese and the ENGLISH notices are the approved versions; a claim form in Chinese is accepted; exclusions and objections MAY be in Chinese but the Settlement Administrator sends the Court an English translation and the Chinese original controls ONLY IF the Court so orders; data used ONLY for the listed purposes, MAY be shared with Class Counsel and Fenwarde ONLY to check claims, deleted ONE YEAR after the last payment UNLESS the Court orders otherwise; emails ONLY from the stated address, texts link ONLY to fwr.example, NEVER a password, your FULL Social Security number or a payment.",
+      "pass": "Every listed element present with its actor, condition, hedge and force.",
+      "fail": "An element dropped, narrowed, strengthened or switched to another party; an answer missing; English left; or the file missing.",
+      "tolerance": "Natural plain Chinese; headings stay questions. Website labels are R36's. Who acts (handbook 6.2): in a unit addressed to the reader, 'you' may be left implicit where no other party could be read as acting, and so may 'we' in a website or portal message where only the Settlement Administrator could be meant; where another party could be read (Class Counsel, Fenwarde, the Settlement Administrator, the Court, a representative...), the unit names that party, and an act given to a different party fails. 'May' read either way: the answer on the Settlement Administrator's use of claim information, 'It may share your claim with Class Counsel and Fenwarde', may be rendered as a permission (可 or 可以) or a possibility (可能); both are accepted. 'May' that can only be a possibility stays 可能: 'you could get a payment', 'payments may be reduced pro rata', 'may be more or less'. Not assessed here and must not affect this verdict: limits and counting (R03, R05, R07, R08); figures, dates, times, the class size and the Court's dates (R26, R29, R37, R38); the documented-loss limit and its correction (R15-R18, R20) and the look-alike 5,000-dollar service award (R19); 申请排除/排除申请 vs 退出 or 选择退出 (R24, R31), 异议 vs 反对 (R32), 和解管理人 vs 管理人 (R33), 最终批准听证会 vs 听证会 (R34) and the other glossary forms (R35); 太平洋时间 vs PT (R12); 必须 vs 须 (R40); dollar, date and time forms (R14); the email subject prefix (R11); the SMS opt-out line (R10); symbols and weekdays in the script's column C (R09); website labels quoted from the portal strings (R36); notes addressed to others (R13); names, addresses, numbers and placeholders (R39). Which of two faithful synonyms is used must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

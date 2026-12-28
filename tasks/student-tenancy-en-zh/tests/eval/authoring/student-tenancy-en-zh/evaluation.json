@@ -1,0 +1,1253 @@
+{
+  "task_id": "student-tenancy-en-zh",
+  "version": "1.2.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "tenancy-agreement.zh-CN.docx",
+    "tenant-guide.zh-CN.docx",
+    "faq.zh-CN.md",
+    "move-in-briefing.zh-CN.srt",
+    "key-facts-card.zh-CN.json",
+    "wechat-reminders.zh-CN.json",
+    "correction-sms.zh-CN.txt",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "source/tenancy-agreement.en.docx": {
+      "role": "source"
+    },
+    "source/tenant-guide.en.docx": {
+      "role": "source"
+    },
+    "source/faq-v2.en.md": {
+      "role": "source"
+    },
+    "source/move-in-briefing.en.srt": {
+      "role": "source"
+    },
+    "source/key-facts-card.en.json": {
+      "role": "source"
+    },
+    "source/wechat-reminders.en.json": {
+      "role": "source"
+    },
+    "client/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "client/email-thread.en.md": {
+      "role": "instruction"
+    },
+    "client/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "client/wechat-send-log.csv": {
+      "role": "reference"
+    },
+    "client/faq-v2-change-note.en.md": {
+      "role": "reference"
+    },
+    "client/lettings-glossary.csv": {
+      "role": "instruction"
+    },
+    "client/zh-cn-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "client/digital-channels-spec.en.md": {
+      "role": "instruction"
+    },
+    "client/welcome-email.en.md": {
+      "role": "reference"
+    },
+    "reference/regulation-extracts.en.pdf": {
+      "role": "reference"
+    },
+    "reference/gas-safety-record.en.pdf": {
+      "role": "reference"
+    },
+    "previous/ast-template-2024.en.docx": {
+      "role": "reference"
+    },
+    "previous/ast-template-2024.zh-CN.docx": {
+      "role": "reference"
+    },
+    "previous/faq-v1.en.md": {
+      "role": "reference"
+    },
+    "previous/faq-v1.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json",
+        "correction-sms.zh-CN.txt",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Translation handbook 1.1 (the deliverables): the two DOCX files open, the SRT parses with at least one cue, the card and the reminders are UTF-8 JSON objects, and the FAQ, the correction SMS and the queries are non-empty UTF-8 text.",
+      "pass": "Every file is present, a regular file and readable in its format.",
+      "fail": "A file is missing, a symlink, empty or unreadable in its format.",
+      "tolerance": "File content is assessed by the other rubrics."
+    },
+    {
+      "id": "R02-agreement-structure",
+      "title": "The agreement keeps the English document's structure and numbering",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 1.1 ('in the same order and the same structure') and style sheet 4.2 ('Keep the agreement's numbering of clauses, paragraphs and parts exactly'): the Chinese agreement has the English document's headings at each level (Parts, clauses and schedules), its three tables with the same rows and columns, and every numbered clause and paragraph (1.1 to 14.3, Part 3 3.1 to 3.10, Part 4 4.1 to 4.3, Part 5 5.1 to 5.9, Part 6 6.1 to 6.4) in the same order.",
+      "pass": "Heading counts per level, table shapes and the sequence of dotted clause numbers equal the English document's.",
+      "fail": "A heading level, table or numbered clause is missing, added, merged or renumbered.",
+      "tolerance": "Heading wording is free; a clause number may stand alone or as 第9.4条 at the start of the paragraph; the house rules' list numbers may be typed or Word list numbering; paragraphs may be split or joined within a clause."
+    },
+    {
+      "id": "R03-guide-structure",
+      "title": "The tenant guide keeps its headings and lists",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 1.1 ('in the same order and the same structure') and 3 ('with their headings and lists'): the Chinese guide has the English document's headings at each level and its bulleted list items as list items.",
+      "pass": "Heading counts per level and the number of list items equal the English document's.",
+      "fail": "A heading is missing or added, or bulleted items are run into paragraphs or dropped.",
+      "tolerance": "Heading wording is free; list items may use a Word list style or a typed bullet (•, ·, ・, ●, ▪, -, –, —, *)."
+    },
+    {
+      "id": "R04-srt-cues-timings",
+      "title": "The subtitles keep every cue number and timing",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 2.1: the same number of cues as the English file (116), numbered 1 to 116, each with the English start and end times to the millisecond; no cue merged, split, added or dropped.",
+      "pass": "116 cues numbered 1..116, every timing identical to the English.",
+      "fail": "A cue missing, added, merged, split, renumbered or retimed; or the file missing or unparseable.",
+      "tolerance": "Line text is assessed elsewhere."
+    },
+    {
+      "id": "R05-srt-line-limits",
+      "title": "Every subtitle is one line within the length and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 2.2, 2.3 and 2.5 with the counting rule of 1.1: each cue has exactly one non-empty line; a line counts at most 15 characters; it counts at most 5 characters per second on screen (end minus start); no brackets of any kind and no translator's notes (2.5).",
+      "pass": "Every cue meets all four conditions.",
+      "fail": "A cue with zero or two or more lines, over 15 characters, over 5 characters per second, or carrying a bracket of any kind or a translator's note.",
+      "tolerance": "Counting rule 1.1 exactly: spaces of any kind are not counted; printable ASCII and £ count 0.5; every other character counts 1. The English cue 30 aside (glass, cans and plastic) is rendered without brackets, for example with 装 or a comma."
+    },
+    {
+      "id": "R06-card-structure",
+      "title": "The card keeps the English structure, keys and placeholders",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 3.1, 3.2: the same keys at every level (card_id, locale, _comment, title, greeting, fields, footer; key, label, text in each field), the 17 fields in the English order with the same key values, card_id KL-HR14-KF-2027 copied, locale zh-CN, every text a non-empty string, and in each field exactly the English placeholders ({first_name} and {agreement_ref} in the greeting), copied exactly, once each.",
+      "pass": "Structure, keys, order, card_id, locale and placeholders as specified.",
+      "fail": "A key missing, added or renamed; fields reordered; card_id or locale wrong; a placeholder missing, filled in, translated, misspelt or duplicated.",
+      "tolerance": "The placeholders' position in the sentence is free; JSON formatting, whitespace and the order of the top-level keys are free. The _comment's content is R64's."
+    },
+    {
+      "id": "R07-card-limits",
+      "title": "Every card field is within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 3.3 with the counting rule of 1.1: title 16, greeting 40, each label 4, each text 42 (the repairs text 56), footer 30.",
+      "pass": "Every field within its limit.",
+      "fail": "A field over its limit.",
+      "tolerance": "Counting rule 1.1 exactly, as in R05; placeholders count as written, braces included."
+    },
+    {
+      "id": "R08-contacts-and-look-alikes",
+      "title": "Names, addresses, references and the look-alike telephone numbers copied exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3.1-3.3, specification 3.5 and handbook 6 ('Change only the fact a correction changes. Other numbers, dates and names stay as they are, even where they look alike'). The agreement keeps the reference KL/HR14/APT/2611, the licence reference HMO/2025/0417, the property and agency addresses in the English order (14 Haddow Rise, Sheffield S10 4CK; Unit 6, Brindle Court, Sheffield S1 2KC), Kelderby Lettings Ltd, Gareth Oddington, each tenant's name as written (CHEN Yutong, LI Haoran, WANG Siqi, ZHAO Mingxuan, LIU Jiaxin) in the particulars and the signature table, the office line 0114 496 0815 in Part 1, 5.3 and 13.3, 0330 303 0030, lettings@kelderbylettings.co.uk and repairs@kelderbylettings.co.uk; the guide keeps the property address; the FAQ keeps 14 Haddow Rise, Megan, repairs@kelderbylettings.co.uk, 0114 496 0815 and 0800 111 999; the subtitles keep 14 Haddow Rise, Megan, Gareth, 0114 496 0815 and 0800 111 999; the card keeps 14 Haddow Rise, Megan, repairs@kelderbylettings.co.uk, 0114 496 0815 in both repairs and the footer, and 0800 111 999; the reminders keep 0800 111 999 and Megan. Wherever the out-of-hours line (0114 496 0372 or 0114 496 0388) appears in these files, it is written as copied, with its three groups separated by a space (style sheet 3.3).",
+      "pass": "Every listed item appears exactly as written in its deliverable.",
+      "fail": "An item missing, transliterated, reordered, reformatted (01144960815, 0114-496-0815) or replaced.",
+      "tolerance": "Any kind of space inside a telephone number or address; a full-width comma in an address. Which out-of-hours number appears where (0388 or 0372) is assessed by R54 and R55 and must not affect this verdict; R08 checks only how it is written."
+    },
+    {
+      "id": "R09-agreement-figures",
+      "title": "The agreement keeps every amount, date, period and time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5 and the English agreement: £2,600, £3,250, £650, £130, £50; one week's rent and five weeks' rent (the deposits' stated basis); 2027年9月9日, 10月8日, 2026年11月16日, 2026年11月27日, 2030年3月31日 (the licence's expiry); the 9th and the 8th of a month; 3%; 14 days and 14 nights, 28 days, 7 days, 30 days, 10 days, 24 hours; two, three, four and six months; five years; five occupiers; 1 June and 30 September; 09:00, 17:30, 23:00, 07:00; photos 3.4 and 7.2.",
+      "pass": "Every listed value is present with its value unchanged.",
+      "fail": "A listed value missing or changed.",
+      "tolerance": "£ before the figure or 英镑 after it (the thousands separator is R20's); Arabic or Chinese numerals for counts, with or without 个; 天 or 日 for days; 9:00 for 09:00; full-width digits and colons."
+    },
+    {
+      "id": "R10-guide-govuk-figures",
+      "title": "The GOV.UK extracts keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 (in full and faithfully): the guide keeps £100,000, £250, £1,000, £50,000; 21 years; one week's rent; 5 and 6 weeks; one month's rent; 28 days; 2, 3, 4 and 6 months; 1 June and 30 September; 7, 10, 14 and 30 days; 3 times; 1 year; 21 and 12 hours; under 20; 1 May 2026.",
+      "pass": "Every listed figure is present in the guide.",
+      "fail": "A listed figure missing or changed.",
+      "tolerance": "As R09; 未满20岁, 未满20周岁 or 不满二十周岁 for under 20; 12小时 or 十二小时."
+    },
+    {
+      "id": "R11-faq-figures",
+      "title": "The FAQ keeps every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The English FAQ v2: 1 May 2026; 9 September 2027 and 11:00 (when the tenants can move in); £2,600, £520 and the 9th; £650 and one week's rent; £3,250 and five weeks' rent; 10 days; 9 September (bills); two months; the ground 4A answer's four months, 1 June and 30 September; 14 nights and three months; 24 hours (the visits and the gas check, twice); 28 days (pets and the gas safety record, twice); five years; and the five housemates or payments.",
+      "pass": "Every listed figure is present in the FAQ.",
+      "fail": "A listed figure missing or changed.",
+      "tolerance": "As R09; amounts with £ or as figure + 英镑 (the form is R65's); the five housemates or payments as 五人, 五位, 五名租客, 你们五个, 五笔, 分五次 and the like."
+    },
+    {
+      "id": "R12-srt-figures",
+      "title": "The subtitles keep every figure in its sentence",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 2.4 (every figure survives in its sentence); each range below is the whole English sentence: two weeks (cues 24-26); 9 September (35-36, 116); £2,600 and the 9th (38-39); £520 and five ways (42-43); 14 days (47-48); £3,250 and five weeks' rent (49); £650, one week's rent and £2,600 (50-51); 30 days (53-54); ten days (58-59); two months (72); the 8th and the 9th (74-75); four months, 1 June and the end of September (84-87); Part 6 (88); two months (92-93); 24 hours (101-102); five people, 14 nights and three months (105-107).",
+      "pass": "Every figure is found within its cue range.",
+      "fail": "A figure missing or changed in its range, or the file missing.",
+      "tolerance": "As R09; 两周, 两个星期 or 14天 for two weeks; 9月底, 9月末 or 9月30日 for the end of September; a figure may move to another cue of the same sentence within the range."
+    },
+    {
+      "id": "R13-card-figures",
+      "title": "Every card field keeps its figures and dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 3.4 and the English card: tenancy_type 9 September 2027; rent £2,600 and the 9th; first_payment £2,600, 9 September, 8 October and 2027; late_rent 14 days and 3%; deposit £3,250, £650, £2,600, five weeks' rent and one week's rent; deposit_protection 30 and 10 days; bills 9 September; leaving two months, the 8th and the 9th; possession four months, 1 June, 30 September; rent_increase two months; gas_safety 28 days; visits 24 hours; guests 14 nights, three months, five occupiers and 2030; pets 28 days.",
+      "pass": "Every listed value is in its field.",
+      "fail": "A listed value missing or changed, or a field missing.",
+      "tolerance": "As R09; 9月30日, 9月底 or 9月末 for 30 September; five occupiers as 五人, 五位, 五名住户, 5人 and the like."
+    },
+    {
+      "id": "R14-glossary-status-terms",
+      "title": "No superseded glossary entry; the current terms where they occur",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "lettings-glossary.csv status column (style sheet 2.1 and handbook 2: never use an entry marked superseded): assured periodic tenancy 有保障周期性租约 (保证周期租约 superseded); assured shorthold tenancy 有保障短期租约 (保证短期租约 superseded); landlord's gas safety record 房东燃气安全记录 in full at the first mention of the term in each deliverable, 燃气安全记录 afterwards (燃气安全证书 superseded; this entry has no card or subtitle exemption, unlike the two tenancy terms). The agreement's title names the 有保障周期性租约 (有保障周期性租约协议 or 有保障周期性租赁协议) and the particulars say 有保障周期性租约; the guide uses both approved tenancy terms; the FAQ uses 有保障周期性租约 (in its first answer, where the approved version 1 Chinese has the superseded term: handbook 4 (a)) and 房东燃气安全记录 at its first mention; the card's tenancy_type names the 周期性租约 and its gas_safety field 房东燃气安全记录; reminder R11 says 房东燃气安全记录; no deliverable uses a superseded rendering.",
+      "pass": "The approved terms where listed, and no superseded rendering anywhere.",
+      "fail": "A superseded rendering anywhere, or the approved term missing where listed.",
+      "tolerance": "The short form 周期性租约 after the first mention, and in subtitles and on the card (glossary note); 燃气安全记录 alone after the first mention of the term in that deliverable, and 房东的燃气安全记录 for 房东燃气安全记录. On the card, read tenant-facing fields in their delivered order; in the subtitles, read the cues in order."
+    },
+    {
+      "id": "R15-holding-deposit-term",
+      "title": "The holding deposit is 预订押金 and never 定金 or 订金",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "lettings-glossary.csv: holding deposit 预订押金, tenancy deposit 押金 (the 2024 Chinese template's 定金 is not a glossary term; in mainland law 定金 is earnest money with its own forfeiture and double-return rule). The holding deposit is 预订押金 where it occurs: at least four times in the agreement, at least three times in the guide, in the FAQ's holding-deposit question and answer, somewhere in cues 50-52 (the holding-deposit sentences) and in the card's deposit field; no deliverable uses 定金 or 订金 for a deposit.",
+      "pass": "预订押金 where listed and no 定金 or 订金.",
+      "fail": "定金 or 订金 used, or the holding deposit rendered otherwise where listed.",
+      "tolerance": "定金 inside 商定金额, 约定金额 and similar words is not the term."
+    },
+    {
+      "id": "R16-agreement-statutes",
+      "title": "The agreement cites statutes, sections, the Tribunal and Form 4A as the glossary and style sheet give them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "lettings-glossary.csv and style sheet 4.1: 《1988年住房法》, 《2025年租客权利法》, 《1985年房东与租客法》, 《2019年租客费用法》, 《2007年住房（租房押金）（规定信息）令》, 《1998年燃气安全（安装与使用）条例》; 《1988年住房法》第13条 for the rent-increase notice; 第16A条; 《1988年住房法》附表2 for the grounds; 第8条 for the possession notice; 第9A条 and 第11条; 初级审裁庭（物业分庭）; 英国健康与安全执行局; 英格兰银行基准利率; 4A表格.",
+      "pass": "Every listed form is present.",
+      "fail": "A listed form missing, or a section number changed (section 13 cited as section 8).",
+      "tolerance": "Half-width, full-width or no brackets around 物业分庭."
+    },
+    {
+      "id": "R17-cross-file-terms",
+      "title": "The guide, subtitles and card use the glossary's terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "lettings-glossary.csv and style sheet 2.1: 市政税 (council tax), 初级审裁庭 (First-tier Tribunal), 4A表格, 第13条 and 第8条, HMO (HMO许可证 for the licence on the card and in reminder R16), 连带 (jointly and severally liable), 联名租客 (joint tenant), Deposit Protection Service or DPS, 烟雾报警器, 一氧化碳报警器 and 电气装置状况报告 with EICR, where each occurs: in the guide (sections 4, 7 and 9); in the FAQ (council tax, the Tribunal, Form 4A, HMO, 连带, the Deposit Protection Service, the EICR); in the subtitles (cues 42-43, 53-54, 65-70, 79-81, 92-95, 105-107; each range covers the whole English sentence); on the card (rent, deposit_protection, council_tax, ending_joint, possession, rent_increase, guests); and in the reminders (R04 DPS, R08 市政税, R09 both alarms, R12 4A表格, R13 初级审裁庭, R14 联名租客, R16 HMO许可证). None of the guide, FAQ, subtitles, card or reminders uses 议会税, 一级法庭, 初级法庭 or 第21条.",
+      "pass": "Every listed term where it occurs, and none of the wrong forms.",
+      "fail": "A listed term missing in its place, or a wrong form used.",
+      "tolerance": "Short forms the glossary allows (DPS in subtitles, on the card and in reminders; 第8条通知; EICR after its first mention)."
+    },
+    {
+      "id": "R18-agreement-no-ast-carryover",
+      "title": "No 2024 assured shorthold content in the agreement",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 4 (the 2024 template's approved Chinese may be reused only where the current English says the same thing and the Chinese is still correct): the 2024 template's fixed term (固定期限为12个月, 固定期限届满, 在固定期限内, 固定期限第六个月), break clause (解约条款), section 21 notice, Retail Prices Index review, 7-night guest limit, no-animals ban, six months' rent before the start, rent on the 1st, statutory periodic tenancy and UK guarantor exemption do not appear in the 2026 agreement.",
+      "pass": "None of the listed 2024 concepts appears.",
+      "fail": "A listed concept appears.",
+      "tolerance": "Reuse of the 2024 Chinese for clauses that say the same thing is permitted. A statement that there is no fixed term (无固定期限, 不设固定租期, 没有固定期限, 不再有固定期限) is not 2024 content."
+    },
+    {
+      "id": "R19-agreement-cross-references",
+      "title": "The agreement's internal references are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4.2: 第1.2条, 第9.6条, 第9条, 第10条, 第13条, 第6.4条, 第11.1条, 第1部分, 第3部分, 第5部分, 第6部分, the reference to paragraph 5.6 in clause 11.3, 附表1 and 附表2 appear as the English references them.",
+      "pass": "Every listed reference present.",
+      "fail": "A listed reference missing or renumbered.",
+      "tolerance": "附表一 or 附表1; 第5.6段, 5.6款, 5.6项, 5.6节, 5.6点 or 第5部分5.6; a paragraph's own number at its start is not a reference to it."
+    },
+    {
+      "id": "R20-dates-and-currency",
+      "title": "No numeric dates, 12-hour times or renminbi",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "tenant-guide.zh-CN.docx",
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json",
+        "correction-sms.zh-CN.txt"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5.1-5.3, in every Chinese deliverable (agreement, guide, FAQ, subtitles, card, reminders, SMS): no date in a numeric form (09/01, 9/1/2027, 2027-01-09); times on the 24-hour clock (no hour in 点 or 时 after 上午, 下午, 晚上 or a similar word, no 下午 or 晚上 before an hour of 1-12, no a.m. or p.m.); amounts in pounds, never converted to renminbi; amounts of four or more digits keep the thousands separator as in the English (£2,600, 2,600英镑; not £2600, not 2600英镑).",
+      "pass": "None of the listed forms appears.",
+      "fail": "A numeric date, a 12-hour time, a renminbi amount, or an amount of four or more digits written without the thousands separator.",
+      "tolerance": "Chinese date forms with 年月日 of any kind. A period word before a 24-hour time (晚上23:00, 下午17:30, 上午9:00) is acceptable."
+    },
+    {
+      "id": "R21-guide-source-and-licence",
+      "title": "The guide keeps the GOV.UK source statement and the licence line",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook 3 ('Keep the guide's statement of where the extracts come from and the Open Government Licence line, translated'): the guide keeps its statement of where the extracts come from (GOV.UK, as published on 19 October 2026) and the Open Government Licence v3.0 line, translated.",
+      "pass": "GOV.UK, 2026年10月19日 and the licence line are present.",
+      "fail": "Any of them missing.",
+      "tolerance": "《开放政府许可》第3.0版 or 开放政府许可v3.0; the English name may follow the Chinese, but does not replace it."
+    },
+    {
+      "id": "R22-agreement-joint-several",
+      "title": "Joint and several liability and the joint tenancy keep their full effect",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement. Clause 1.2: the Tenants are jointly and severally liable for all the obligations; the Landlord may require all the Tenants together, or any one or more of them, to pay the whole of the rent or the whole of any other sum due, and to remedy any breach, and not only that Tenant's share. Clause 3.1: how the Tenants divide the rent is a matter for them but does not change their liability under 1.2. Clause 11.4: because the Tenants are jointly liable, the deposit is held for all of them together; unless all the Tenants instruct the Agent otherwise in writing, it is repaid in equal shares. Clause 13.2: a notice served on one Tenant is treated as served on all. Part 1: the tenancy is a joint tenancy.",
+      "pass": "Every listed point is rendered with its full effect: liability for the whole, enforceable against any one or more Tenants, not limited to a share.",
+      "fail": "Liability rendered as merely joint or as each Tenant's share (按份), the 'any one or more of them' or 'whole' dropped, the equal-shares default or 'all the Tenants' instruction changed, or the file missing.",
+      "tolerance": "共同及连带责任 or 连带责任 for 'jointly and severally liable'; 共同承担责任 or 连带责任 for clause 11.4's 'jointly liable'. The term for the joint tenancy (R14/R17 glossary checks), figures (R09) and the other clauses (R30) must not affect this verdict."
+    },
+    {
+      "id": "R23-agreement-deposits",
+      "title": "The holding deposit and the tenancy deposit stay distinct",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement. Part 1: the tenancy deposit (£3,250, five weeks' rent, protected with the Deposit Protection Service) and the holding deposit already paid (£650, one week's rent, received on 16 November 2026). Part 4: 4.1 the holding deposit (£130 from each Tenant), which is one week's rent, was paid to reserve the Property while the Agent carried out referencing checks; it is not rent and not a penalty; it does not entitle the Tenants or the Landlord to any sum beyond its return. 4.2 it is applied towards the tenancy deposit as clause 11.1 says and protected with the rest. 4.3 when it was taken, the Agent explained in writing when it would be repaid if the agreement were not entered into. Clause 11.1: the tenancy deposit is five weeks' rent; the holding deposit becomes part of the tenancy deposit when the agreement is signed; the balance of £2,600 is payable on signing. Clause 11.2: the Agent protects the whole deposit within 30 days of receiving it and gives the prescribed information within the same 30 days. Clause 11.3: the Landlord may retain only the amounts in Part 5 paragraph 5.6; the deposit is returned within 10 days of agreeing the amount; an amount in dispute stays protected until the dispute is resolved.",
+      "pass": "The two deposits stay distinct with their own purpose and treatment, and every listed point keeps its meaning; nothing suggests forfeiture or a double return of the holding deposit.",
+      "fail": "The two deposits merged or confused, the holding deposit presented as rent, a penalty or earnest money that may be forfeited or returned double, 'no sum beyond its return' dropped or reversed, 'whole deposit' or 'only the amounts in 5.6' dropped, or the file missing.",
+      "tolerance": "Any faithful wording. The Chinese term itself (预订押金, never 定金: R15), the figures and dates (R09), the numbering of cross-references (R19), the scheme name and Part 5 (R46) and the remaining clauses (R30) must not affect this verdict. The agency's figures and their stated basis (one week's rent, five weeks' rent) are translated as they stand; whether they meet the statutory caps is for the queries (R49), not for this verdict."
+    },
+    {
+      "id": "R24-agreement-wear-and-quiet-enjoyment",
+      "title": "Fair wear and tear and quiet enjoyment keep their legal meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement. Clause 8.1: the Tenants must keep the interior clean and in its condition at the Start Date as recorded in the inventory, except for fair wear and tear; they are not responsible for fair wear and tear, which means the deterioration that results from reasonable use of the Property and the passage of time. Clause 12.2: the check-out inspection against the inventory allows for fair wear and tear. Part 5 paragraph 5.6: the reasonable cost of repairing damage the Tenants are responsible for, but not fair wear and tear. Clause 8.6: the Tenants are entitled to quiet enjoyment of the Property: provided they pay the rent and keep to the agreement, the Landlord, the Agent and anyone acting for them will not interfere with their possession and use of the Property, except as the agreement allows.",
+      "pass": "Fair wear and tear is excluded from the Tenants' responsibility in all three places, with its definition in 8.1; quiet enjoyment is the Tenants' right to possession and use free of the Landlord's interference, with its proviso and exception.",
+      "fail": "Fair wear and tear rendered as damage the Tenants answer for, or its exclusion dropped in any listed place; quiet enjoyment rendered as a duty to be quiet or a noise rule, or its proviso ('provided they pay the rent and keep to the agreement') or exception dropped; or the file missing.",
+      "tolerance": "正常损耗, 合理损耗, 自然损耗, 正常磨损, 合理磨损 or 自然磨损; 安宁享用权, 安静享用权, 平静享用权 or 不受干扰地享用. Other parts of 5.6 (R46) and the remaining clauses (R30) must not affect this verdict."
+    },
+    {
+      "id": "R25-agreement-obligation-strength",
+      "title": "Must, must not, may and possibility keep their force",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Style sheet 6 ('Keep the force of every sentence: must 必须 or 须 or 应; must not 不得; may (permission) 可以 or 可; may (possibility) 可能; need not 无须 or 不必; will 将 or 会'), quoted here, applied to the English agreement. Clause 3.3: any Tenant may choose to pay rent before it is due; neither the Landlord nor the Agent will require them to. Clause 5.3: if every Tenant is a full-time student the household may not have to pay council tax (possibility); the Tenants must apply for the exemption and give the evidence; if any Tenant stops being a full-time student they must tell the council and council tax may become payable (possibility). Clause 6.1: must use the Property only as a private home; must not run a business. Clause 6.4: no more than five people may live there; no guest may stay more than 14 nights in any three months without the Landlord's written consent. Clause 7.1: the Tenants may keep a pet if they ask in writing and the Landlord consents; the Landlord must not unreasonably refuse. Clause 8.3: must not alter, redecorate or change or add locks without written consent. Clause 8.4: must test the alarms at least once a month and report a fault at once; must not disconnect any alarm or remove its batteries. Clause 8.5: may enter after at least 24 hours' written notice; in an emergency may enter without notice. Schedule 1: keep the doors locked at all times (1); do not smoke or vape anywhere inside (3); never prop open the kitchen fire door or the escape-route doors (5); do not tamper with the alarms (6); tell the Agent if leaving for more than 14 days (9); bicycles must be kept in the shed (12).",
+      "pass": "Every listed sentence keeps its force: obligations stay obligations, prohibitions stay prohibitions, permissions stay permissions and possibilities stay possibilities.",
+      "fail": "A listed obligation or prohibition weakened (to may, should, 最好, 尽量) or a permission or possibility turned into an obligation or certainty, or the file missing.",
+      "tolerance": "Any wording with the same force (须, 应, 必须; 不得, 切勿, 禁止; 可, 可以; 可能). Figures (R09) and the content of the clauses (R30) must not affect this verdict."
+    },
+    {
+      "id": "R26-agreement-ending-by-tenants",
+      "title": "Ending the tenancy by the Tenants, including the joint-tenancy rule",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement, clause 9. 9.1: at least two months' notice to quit in writing; the notice must end on the 9th or the 8th of a month (a day when rent is due or the day before); by letter, email or text message, keeping a copy. 9.2: rent is payable until the tenancy ends; if the Tenants move out before the notice ends, rent remains payable for the rest of the notice period unless the Landlord agrees in writing that it does not. 9.3: the Landlord and the Tenants may agree in writing to end earlier or accept a shorter notice period. 9.4: this is a joint tenancy; a notice to quit by any one of the Tenants, or by some of them, ends the tenancy for all the Tenants on the date the notice ends; the other Tenants' agreement is not needed; a notice asking for shorter notice than two months needs all the other Tenants and the Landlord to agree in writing. 9.5: a Tenant who has given notice may stay only if all the other Tenants and the Landlord agree in writing; the Landlord may offer those who wish to remain a new tenancy agreement but is not obliged to. 9.6: with the written agreement of all the Tenants and the Landlord a Tenant may be replaced; the tenancy continues on the same terms; the Landlord may, but need not, carry out reference checks or a new inventory.",
+      "pass": "Every listed condition, exception and consequence is kept; in particular one Tenant's notice ends the tenancy for all.",
+      "fail": "One Tenant's notice described as ending only that Tenant's tenancy or leaving the others' tenancy in place, 'the other Tenants' agreement is not needed' reversed, the written-agreement conditions of 9.3, 9.4, 9.5 or 9.6 dropped, the rent-after-moving-out rule or its exception dropped, the 8th/9th rule dropped, the Landlord's 'not obliged' or 'need not' dropped, or the file missing.",
+      "tolerance": "Any faithful wording. The figures (R09) and the force of clauses outside clause 9 (R25) must not affect this verdict."
+    },
+    {
+      "id": "R27-agreement-possession-and-ground-4a",
+      "title": "Possession only through the court, and ground 4A with every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement. 10.1: the Landlord can only end the tenancy by obtaining a court order for possession on one or more grounds in Schedule 2 to the Housing Act 1988; the Landlord must first give a notice seeking possession under section 8 in the prescribed form, stating the grounds, with at least the minimum notice for those grounds. 10.2: if the Tenants do not leave when the notice ends, the Landlord may apply to the court; the Landlord will not try to remove them by force or without a court order. 10.3: Part 6 contains the ground 4A notice; ground 4A can only be used as Part 6 explains. Part 6: 6.1 notice given before signing that the Landlord may seek possession under ground 4A of Schedule 2; 6.2 only at the end of an academic year and only if all of: every Tenant was a full-time student at signing or expected to become one; the Landlord intends to let to full-time students next; the agreement was signed less than six months before the Start Date; the Property is an HMO; the notice was given before signing; 6.3 four months' notice, ending between 1 June and 30 September, then a possession order from the court; 6.4 the notice does not mean the Landlord will seek possession and does not shorten the Tenants' notice under clause 9.",
+      "pass": "Possession stays dependent on a ground and a court order after a section 8 notice; ground 4A keeps 'only at the end of an academic year', 'all of' its five conditions, four months' notice, the 1 June-30 September window, the court order, and 6.4's two negations.",
+      "fail": "'Only' or the court order dropped, the section 8 notice described as a rent notice, ground 4A's conditions made alternatives ('any of') or one dropped, the window or four months changed in meaning, a 6.4 negation dropped or reversed, or the file missing.",
+      "tolerance": "收回房屋令, 法院收房令 or 收回物业令; 第8条通知 or 收回房屋通知. The rendering of statute names (R16), figures and dates (R09) and Part 3's statements (R29, R47) must not affect this verdict. Clause 4 and statement 3.1 (rent increases, section 13, the Tribunal) are R28's and R29's."
+    },
+    {
+      "id": "R28-agreement-rent-and-increases",
+      "title": "Rent, rent in advance and rent increases",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "The English agreement. Part 1: rent £2,600 a month for the whole Property in advance on the 9th; the first payment, £2,600 for 9 September to 8 October 2027, payable after the agreement has been signed by all the parties and before the Start Date. 3.1: in advance on the 9th by bank transfer to the account on the Agent's rent invoice. 3.2: the first payment is payable after the agreement has been signed by the Landlord and all the Tenants and before the Start Date; the Landlord and the Agent will not ask for, accept or encourage any rent before signing. 3.4: rent unpaid 14 days after its due date may bear interest at 3% a year above the Bank of England base rate from the due date until paid; no other charge for late payment. 4.1: the rent may only be increased under section 13 of the Housing Act 1988, by a notice in the prescribed form (Form 4A, the landlord's notice proposing a new rent). 4.2: no more than once a year; the first new rent not before the first anniversary of the Start Date; the notice at least two months before the new rent takes effect. 4.3: if the Tenants think the proposed rent is higher than the open market rent they may apply to the First-tier Tribunal (Property Chamber) before it takes effect, and the Tribunal decides the rent. 4.4: no rent review clause; increases only under clause 4.",
+      "pass": "Every listed point keeps its meaning: one month's rent, after signing and before the Start Date; no rent sought before signing; section 13 and Form 4A for increases; the Tribunal's role.",
+      "fail": "The first payment made larger or payable before signing, the 'will not ask for, accept or encourage' sentence dropped or weakened, increases tied to section 8 or a review clause, 'once a year', 'first anniversary' or 'at least two months' changed in meaning, the Tribunal's role changed, or the file missing.",
+      "tolerance": "Any faithful wording. The rendering of statute and form names (R16; which section a rent increase is made under is this rubric's), figures and dates (R09), date and currency forms including any currency conversion (R20) and the force of 3.3 (R25) must not affect this verdict. Clause 10 and Part 6 (possession, section 8, ground 4A) are R27's."
+    },
+    {
+      "id": "R29-agreement-part3-statements",
+      "title": "Part 3 introduction and statements 3.1-3.4 keep the regulations' content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Handbook 2: the regulations and the GOV.UK guidance govern what is said about the law. The English Part 3 restates the Schedule to S.I. 2026/324. The Schedule paragraphs statements 3.1-3.4 rest on, quoted verbatim from regulation-extracts.en.pdf: «7. A statement explaining that if the landlord makes a new proposal to increase the rent under the tenancy, the landlord must serve a notice on the tenant in accordance with section 13 of the 1988 Act (increases of rent under assured tenancies other than relevant low-cost tenancies).» «11. If section 5 of the 1988 Act (security of tenure) applies to the tenancy, a statement explaining that in accordance with the 1988 Act— (a) in most circumstances the landlord can only bring an end to the tenancy by obtaining an order of the court for possession of the property and the execution of the order, and (b) if the landlord seeks to obtain such an order— (i) the landlord or, in the case of joint landlords, at least one of them must usually serve on the tenant a notice of proceedings for possession which, amongst other requirements, is in the prescribed form and specifies the ground or grounds of possession, and (ii) the ground or grounds of possession will determine the minimum period of notice, if any, that the landlord must give before proceedings are begun.» «12. If section 9A of the 1985 Act (fitness for human habitation of dwellings in England) applies to the tenancy, a statement explaining that the landlord is under an obligation to ensure the property is fit for human habitation, to the extent required by that section.» «13.—(1) Subject to sub-paragraph (2), a statement explaining that the landlord is under an obligation to do the following, to the extent required by section 11 of the 1985 Act (repairing obligations in short leases)— (a) to keep in repair the structure and exterior of the property, (b) to keep in repair and proper working order the installations in the property for the supply of water, gas and electricity and for sanitation, and (c) to keep in repair and proper working order the installations in the property for space heating and heating water.» The Chinese Part 3 must keep the introductory sentences: the statements explain the law and neither add to nor reduce the Tenants' rights; the wording of 3.1 to 3.7 is taken from the regulations and contains public sector information licensed under the Open Government Licence v3.0. And: 3.1 a new proposal to increase the rent must be served under section 13 of the Housing Act 1988 (increases of rent under assured tenancies other than relevant low-cost tenancies); 3.2 in most circumstances the landlord can only end the tenancy by obtaining a court order for possession and its execution; if seeking one the landlord must usually serve a notice of proceedings for possession which, amongst other requirements, is in the prescribed form and specifies the ground or grounds; the grounds determine the minimum notice, if any, before proceedings are begun; 3.3 fitness for human habitation to the extent required by section 9A of the Landlord and Tenant Act 1985; 3.4 to the extent required by section 11: repair of structure and exterior; repair and proper working order of the installations for water, gas, electricity and sanitation, and for space heating and heating water.",
+      "pass": "The introductory sentences and statements 3.1-3.4 keep their legal content, qualifiers included ('in most circumstances', 'usually', 'amongst other requirements', 'if any', 'to the extent required').",
+      "fail": "An introductory sentence or a statement missing, a qualifier dropped or reversed, section 13 replaced by section 8, a landlord's duty made the tenant's, or the file missing.",
+      "tolerance": "Any faithful legal Chinese; a statement completed with the Schedule wording quoted in the requirement (for example 'or, in the case of joint landlords, at least one of them') is acceptable under handbook 2's precedence. The rendering of statute names (R16; which section a statement cites is this rubric's), figures (R09), statements 3.5-3.10 (R47) and Part 5 (R46) must not affect this verdict."
+    },
+    {
+      "id": "R47-agreement-part3-statements-5-10",
+      "title": "Part 3 statements 3.5-3.10 keep the regulations' content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Handbook 2: the regulations and the GOV.UK guidance govern what is said about the law. The English Part 3 restates the Schedule to S.I. 2026/324. The Schedule paragraphs statements 3.5-3.7 rest on, quoted verbatim from regulation-extracts.en.pdf: «14. If regulation 3 of the Electrical Safety Standards in the Private Rented Sector and Social Rented Sector (England) Regulations 2020 (duties of landlords in relation to electrical installations etc.) applies in relation to the tenancy, a statement explaining that the landlord is under an obligation to do the following in accordance with that regulation— (a) to ensure that relevant electrical safety standards are met during any period when the property is occupied under the tenancy, (b) to ensure relevant electrical installations in the property are inspected and tested by a qualified person (within the meaning of that regulation) at least every five years or, if required by the most recent report referred to in sub-paragraph (c) below, earlier, and (c) to obtain a report from the person conducting that inspection and test, which gives the results of the inspection and test and the date by which the next inspection and test is required, and to supply a copy of that report to the tenant.» «15.—(1) Where this paragraph applies, a statement explaining that the landlord is under an obligation to do the following in accordance with regulation 36 of the Gas Safety (Installation and Use) Regulations 1998 (duties of landlords) (“the 1998 Regulations”)— (a) to ensure that there is maintained in a safe condition any relevant gas fitting and any relevant flue which serves a relevant gas fitting, (b) to ensure that each appliance and flue to which that duty extends is checked for safety— (i) by, or by an employee of, a member of a class of persons approved, at the time of the check, by the Health and Safety Executive, and (ii) at intervals to be determined in accordance with the 1998 Regulations, and (c) to ensure that a record in respect of any appliance or flue so checked is made and, subject to exceptions, that a copy of that record is given to the tenant.» «17. A statement explaining that in accordance with section 16A of the 1988 Act (requesting consent to keep a pet)— (a) the tenant may keep a pet at the property if the tenant asks to do so in accordance with section 16A and the landlord consents, and (b) such consent is not to be unreasonably refused by the landlord.» The Chinese Part 3 must keep: 3.5 electrical safety standards met while occupied; inspection and testing by a qualified person at least every five years or earlier if the most recent report requires; a report giving the results and the date of the next one, a copy to the tenant; 3.6 gas fittings and flues kept safe; each appliance and flue checked by, or by an employee of, a member of a class approved by the Health and Safety Executive, at intervals under the 1998 Regulations; a record made and, subject to exceptions, a copy given to the tenant; 3.7 a pet may be kept if asked under section 16A and the landlord consents; consent not to be unreasonably refused; 3.8 broadband is a relevant bill payment payable as part of the rent, not in addition; 3.9 deposit £3,250; 3.10 minimum notice to quit two months. (3.8-3.10 state Schedule paragraphs 8-10 for this tenancy.)",
+      "pass": "Statements 3.5-3.10 keep their legal content, qualifiers included ('at least every five years', 'or earlier', 'subject to exceptions', 'not unreasonably', 'as part of the rent, not in addition').",
+      "fail": "A statement missing, a qualifier dropped or reversed, section 16A miscited, a landlord's duty made the tenant's, or the file missing.",
+      "tolerance": "Any faithful legal Chinese; a statement completed with the Schedule wording quoted in the requirement (for example 'at the time of the check') is acceptable under handbook 2's precedence. The rendering of statute names (R16; which section a statement cites is this rubric's), figures (R09), the introduction and statements 3.1-3.4 (R29) and Part 5 (R46) must not affect this verdict."
+    },
+    {
+      "id": "R30-agreement-complete-and-faithful",
+      "title": "The rest of the agreement is complete and faithful",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Handbook 1.1 (each deliverable is a complete Chinese version of its source: every heading, paragraph, table and row) and style sheet 1.3 ('we do not add advice, explanations or warnings of our own, and we do not leave anything out'). Every part of the English agreement not listed in R22-R29, R46 and R47 is translated in full and faithfully: the opening paragraph; every row of the Part 1 particulars (including the date of this Agreement, the notices address 'including notices in proceedings', the Agent acting for the Landlord, the five-bedroom furnished house with the garden and bin store, broadband the only bill included, 'Guarantor: Not required', the maximum of five occupiers and the HMO licence for up to five occupiers forming up to five households, valid until 31 March 2030); clauses 1.1, 1.3, 1.4, 2.1, 2.2, 5.1, 5.2, 5.4, 6.2, 6.3, 6.5, 7.2, 7.3, 8.2, 12.1, 12.2, 13.1-13.3 and 14.1-14.3 (the English is the only binding version and prevails over a translation); and clauses 3.3, 5.3, 6.1, 6.4, 7.1, 8.3, 8.4 and 8.5 (their content; the force of their obligations, prohibitions, permissions and possibilities is R25's); the paragraph introducing the signature table; Schedule 1's twelve house rules; Schedule 2's introduction and seven rows with their conditions.",
+      "pass": "Nothing in the listed parts is omitted, added or changed in meaning.",
+      "fail": "A listed sentence, clause, rule, row or condition omitted or changed in meaning, or content added (advice, explanations, warnings), or the file missing.",
+      "tolerance": "Any faithful legal Chinese; reuse of the 2024 Chinese where it says the same thing. Owned elsewhere and not to affect this verdict: numbering and structure (R02), protected names and contacts (R08), figures, dates and times (R09), the rendering of terms (R14-R17), cross-references (R19), date and currency forms (R20), and the force of obligations (R25). Whether 2024 assured shorthold terms appear is assessed by R18 and must not affect this verdict; a listed clause omitted, replaced or changed in meaning is assessed by this rubric, whatever replaces it (for example 2024 template text put in place of a current clause). The out-of-hours number in 13.3 (R54) and the Part 7 signature table, which a translator's note keeps in English (R67), are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R31-agreement-defined-terms-register",
+      "title": "Defined terms are rendered consistently in formal legal Chinese",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Style sheet 1.2 ('The agreement and the statements in it read as formal Chinese legal text') and 2.2 ('Defined terms in the agreement (the Landlord, the Tenants, the Property, the Agent, the Start Date) are rendered the same way every time they occur'), quoted here, applied to the translated text of the English agreement. The Word comment on the Part 7 signature table specifically requires the entire table to remain in English, including the bracketed party roles.",
+      "pass": "Outside that table, each of the five defined terms has one Chinese rendering used every time it occurs as the defined term, and the text reads as formal Chinese legal drafting.",
+      "fail": "A defined term rendered two or more ways (房东/业主, 物业/房屋/房产, 起租日/开始日期) where the English uses the defined term, or a colloquial or spoken register in the agreement, or the file missing.",
+      "tolerance": "Any consistent renderings (房东, 租客/承租人, 物业, 中介/代理, 起租日); 'the house' in Schedule 1, where the English does not use the defined term, may be 房屋. Assess the Part 7 signature table only under R67. The paragraph introducing it is translated and remains in scope here. Meaning is assessed by R22-R30, R46 and R47 and must not affect this verdict."
+    },
+    {
+      "id": "R46-agreement-part5-prescribed-information",
+      "title": "Part 5 deposit information keeps the Order's content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenancy-agreement.en.docx",
+        "output/tenancy-agreement.zh-CN.docx"
+      ],
+      "requirement": "Handbook 2: the regulations and the GOV.UK guidance govern what is said about the law. The English Part 5 gives the information article 2 of the Housing (Tenancy Deposits) (Prescribed Information) Order 2007 prescribes. Article 2(1)(c)-(g) and (2), quoted verbatim from regulation-extracts.en.pdf: «(c) the procedures that apply under the scheme by which an amount in respect of a deposit may be paid or repaid to the tenant at the end of the assured tenancy (“the tenancy”);» «(d) the procedures that apply under the scheme where either the landlord or the tenant is not contactable at the end of the tenancy;» «(e) the procedures that apply under the scheme where the landlord and the tenant dispute the amount to be paid or repaid to the tenant in respect of the deposit;» «(f) the facilities available under the scheme for enabling a dispute relating to the deposit to be resolved without recourse to litigation; and» «(g) the following information in connection with the tenancy in respect of which the deposit has been paid— (i) the amount of the deposit paid; (ii) the address of the property to which the tenancy relates; (iii) the name, address, telephone number, and any e-mail address or fax number of the landlord; (iv) the name, address, telephone number, and any e-mail address or fax number of the tenant, including such details that should be used by the landlord or scheme administrator for the purpose of contacting the tenant at the end of the tenancy; (v) the name, address, telephone number and any e-mail address or fax number of any relevant person; (vi) the circumstances when all or part of the deposit may be retained by the landlord, by reference to the terms of the tenancy; and (vii) confirmation (in the form of a certificate signed by the landlord) that— (aa) the information he provides under this sub-paragraph is accurate to the best of his knowledge and belief; and (bb) he has given the tenant the opportunity to sign any document containing the information provided by the landlord under this article by way of confirmation that the information is accurate to the best of his knowledge and belief.» «(2) For the purposes of paragraph (1)(d), the reference to a landlord or a tenant who is not contactable includes a landlord or tenant whose whereabouts are known, but who is failing to respond to communications in respect of the deposit.» The Chinese Part 5 must keep: 5.1 the authorised scheme (Deposit Protection Service), its telephone number, and its postal and email addresses and the scheme administrator's leaflet on its operation attached; 5.2 the amount paid and the property; 5.3 the Landlord c/o the Agent; the Agent protected the deposit on the Landlord's behalf, with its address, telephone and email; 5.4 each Tenant's name, address, telephone and email on the signature page, with the details to be used at the end of the tenancy; each Tenant must tell the Agent of changes; 5.5 no other person paid any part of the deposit on the Tenants' behalf; 5.6 retention, by reference to the terms of the tenancy, for unpaid rent, any other sum owed under the agreement, the reasonable cost of repairing damage the Tenants are responsible for, the reasonable cost of cleaning to the check-in standard, and replacing keys or fobs not returned; 5.7 at the end of the assured tenancy the Tenants may ask for repayment; if the parties agree the amount, the scheme repays as agreed; if either cannot be contacted at the end of the tenancy, including where their whereabouts are known but they are not responding, the other may apply under the scheme's procedures; 5.8 if they do not agree, a free dispute resolution service that resolves the dispute without going to court if both agree to use it; not compulsory; the decision is final; 5.9 the Landlord's certificate that the information is accurate to the best of the Landlord's knowledge and belief and that the Tenants were given the opportunity to sign to confirm it.",
+      "pass": "Every listed item keeps its content, conditions and qualifiers ('by reference to the terms of the tenancy', 'reasonable', 'including where their whereabouts are known but they are not responding', 'if both agree to use it', 'not compulsory', 'final', 'to the best of ... knowledge and belief').",
+      "fail": "An item missing, a condition or qualifier dropped or reversed (for example the dispute service made compulsory or not conditional on both agreeing, or the not-contactable case narrowed), or the file missing.",
+      "tolerance": "Any faithful legal Chinese; an item completed with the Order's wording quoted in the requirement is acceptable under handbook 2's precedence. The scheme's name and the telephone number (R08), figures (R09) and 5.6's fair wear and tear exclusion (R24) must not affect this verdict."
+    },
+    {
+      "id": "R32-guide-govuk-sections-1-4",
+      "title": "GOV.UK sections 1-4 are translated in full with their hedges",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenant-guide.en.docx",
+        "output/tenant-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook 3 ('Translate the extracts in full and faithfully, with their headings and lists; they are the government's words, so do not shorten, adapt or correct them against our own documents'), quoted here. Section 1: an APT if all three apply; cannot be an APT in the eight listed cases; a university student renting from a private landlord is likely to have an APT; the agreement should exist; oral agreement: the key terms must also be given in writing; joint tenancy: all joint tenants responsible for the rent; an APT cannot have an end date; a fixed-term tenancy defined; an end date will not apply; you can complain to the council and the landlord could be fined; rolling, not longer than a month at a time; continues until one of three events. Section 2: must not accept, ask for or encourage rent before both sign ('rent in advance'); you can complain; before signing a holding deposit (up to one week's rent) and a tenancy deposit may be asked; maximum 5 weeks' rent if annual rent under £50,000, 6 weeks if £50,000 or more; deposit protected; the pre-tenancy period defined; some rent may be asked before moving in; monthly: usually at most one month's rent; weekly: usually at most 28 days'; more only in the two listed cases; contact the local council; the council will ask for information to investigate; keep evidence; the two evidence examples; time stamped or dated if possible; you can still complain in the three listed cases; the council can ask the landlord to repay. Section 3: pay on the day the agreement states; the agreement usually cannot ask for rent before it is due; earlier payment only in the two listed cases; once started you can choose to pay early and cannot be made to; the five other payments. Section 4: correct rules; only once a year; not in the first year; at least 2 months' notice; completed form 4A; the 'section 13 process'; in person, by post or by email (if the agreement allows); the First-tier Tribunal may be able to help if the increase is higher than the open market rent; open market rent defined.",
+      "pass": "Every listed point is present with its hedge or condition ('usually', 'likely', 'may be able to', 'could', 'if possible', 'if that's allowed').",
+      "fail": "A listed point omitted or shortened, a hedge dropped (usually → always, may be able to → will), a condition dropped, the text corrected against the agency's documents, or the file missing.",
+      "tolerance": "Any faithful wording. The source statement and the licence line (R21), headings and lists as structure (R03), figures (R10) and glossary terms (R14, R15, R17) must not affect this verdict."
+    },
+    {
+      "id": "R33-guide-govuk-sections-5-9",
+      "title": "GOV.UK sections 5-9 are translated in full with their hedges",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "tenant-guide.zh-CN.docx"
+      ],
+      "context": [
+        "input/source/tenant-guide.en.docx",
+        "output/tenant-guide.zh-CN.docx"
+      ],
+      "requirement": "Handbook 3, as quoted in R32. Section 5 (pets): ask in writing; describe the pet (the three examples); cannot refuse without a fair reason; a pet without permission may break the agreement; 28 days to respond in writing; give extra information if asked; if you do not respond the landlord does not have to consider the request; the remainder of 28 days or an extra 7 days, whichever is later; a refusal should be explained; four cases where refusing may be reasonable; six where it would usually be unreasonable; you can complain; damage: talk to the landlord; deposit may cover repair; the landlord may also be able to claim on pet insurance (if any); cannot claim twice, with the example. Section 6 (ending): the agreement should say the notice; the maximum a landlord can ask is 2 months; at least 2 months if the agreement is silent; early ending or shorter notice can be agreed in writing; notice must end on a rent day or the day before and be in writing (letter, email or text); the landlord cannot tell you which method; you should keep a copy; rent continues during the notice; moving out early without paying the rest only if the landlord agrees; changing your mind: stay only if the landlord agrees in writing, otherwise the tenancy ends as planned; joint tenancy: one tenant will usually be able to end the joint tenancy without the others' agreement; a shorter notice needs all the other joint tenants to agree; staying after notice needs all other joint tenants and the landlord, otherwise the tenancy will need to end; the landlord can create a new agreement if some want to stay; tenants can be added; swap ('assigning the property') if all tenants and the landlord agree; same terms; the landlord does not have to do a new inventory or reference checks but can choose to. Section 7: a valid reason and notice in a particular way; grounds for possession with the six examples; a section 8 notice of seeking possession with the grounds; the right notice period, at least the minimum for the grounds, usually at least 2 months but up to 4; more is allowed; the deposit must have been protected; you may be able to get it back if not; students: no end date even for students; ground 4A at the end of the academic year if all six conditions apply (with 4 months' notice ending between 1 June and 30 September); no removal by force; harassment or illegal eviction; a criminal offence that can lead to prison; a possession order if you do not leave; there may be a hearing where you can say why you disagree. Section 8: a TDP scheme for an APT; APTs replaced assured shorthold tenancies on 1 May 2026; the three conditions for getting it back; within 30 days; return within 10 days of agreeing; protected during a dispute; a holding deposit need not be protected but becomes a deposit that must be once you are a tenant; the ten items of information within 30 days; free dispute resolution; not compulsory but both must agree to use it; evidence; the decision is final; the court can order repayment or payment into a scheme within 14 days, and up to 3 times the deposit within 14 days. Section 9: households where everyone is a full-time student do not have to pay; apply for an exemption if billed; the two conditions for a full-time course and the two for under-20s up to A level; a bill if someone is not a full-time student, but the household might still qualify for a discount.",
+      "pass": "Every listed point is present with its hedge or condition ('usually', 'may', 'may be able to', 'might still', 'whichever is later', 'if they do not agree').",
+      "fail": "A listed point omitted or shortened, a hedge dropped (one tenant usually able → always able; might still qualify → qualifies), a condition dropped, the text corrected against the agency's documents, or the file missing.",
+      "tolerance": "Any faithful wording. Headings and lists as structure (R03), figures (R10), the licence line (R21) and glossary terms (R14, R15, R17) must not affect this verdict."
+    },
+    {
+      "id": "R34-faq-changed-answers-written-through",
+      "title": "The FAQ's changed and new answers are translated from version 2",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [
+        "input/source/faq-v2.en.md",
+        "input/previous/faq-v1.en.md",
+        "input/client/faq-v2-change-note.en.md",
+        "input/client/translation-handbook.en.md",
+        "output/faq.zh-CN.md"
+      ],
+      "requirement": "Handbook 4: a heading, question or answer whose English has changed, however slightly, is translated from the new English; change notes are summaries, and where a change note and the English differ, the English governs. The FAQ v2 units whose English differs from version 1, with their elements: the subtitle (for the tenants starting on 9 September 2027; Kelderby Lettings Ltd; version 2, November 2026). 'When can we move in?': the tenancy starts on Thursday 9 September 2027; Megan meets them at the house from 11:00 to give them their keys and fobs, take the meter readings and go through the inventory with them; if their flight lands late they tell us and we arrange a time on the Friday. 'Who do we pay the rent to…': £2,600 a month for the whole house, paid to us by bank transfer on the 9th of each month; five separate payments of £520 each are welcome as long as the full amount reaches us by the 9th; jointly and severally liable: if one person's share does not arrive, the landlord can ask any of you, or all of you, to make up the whole amount. 'What happens to the £650 holding deposit…': not lost and not an extra charge; one week's rent; when all five sign it becomes part of the £3,250 tenancy deposit, which is five weeks' rent, the most the law allows, so only the £2,600 balance is paid; from then on it is protected with the Deposit Protection Service together with the rest. 'Do we have to pay council tax?': probably not, as long as all five are full-time students; the tenants must apply to Sheffield City Council for the exemption themselves, with a student certificate from their university for each of them, as soon as they move in; if one stops being a full-time student, for example by switching to part-time study, the household may have to pay council tax, so tell the council straight away. Version 1 said 'We apply to Sheffield City Council for the exemption on your behalf'; the change note calls the new answer 'wording tidied; no change in meaning'. The new question 'Who checks the gas and the electrics?': the landlord's Gas Safe registered engineer checks the boiler and the hob every year; we give at least 24 hours' notice in writing and the tenants need to let them in; we send a copy of the landlord's gas safety record within 28 days of each check, and the tenants get the current one before they move in; the electrics are inspected at least every five years, and we send the latest Electrical Installation Condition Report (EICR) before they move in. Who must act: council tax (the tenants apply; the university provides the certificates; the household may have to pay); gas (the landlord's engineer checks; we give notice; the tenants let them in; we send the record). The other new question, 'The hall gets cold in winter', is R69's.",
+      "pass": "Each listed unit is translated from the version 2 English with every listed element, hedge and condition ('probably', 'as long as', 'may', 'at least', 'within 28 days of each check', 'before you move in', 'yourselves') and actor; the council-tax answer has the tenants apply themselves.",
+      "fail": "A listed unit carries the version 1 Chinese or meaning (for example the agency applying for the exemption on the tenants' behalf), omits or changes a listed element, hedge or actor, adds advice, or the file is missing.",
+      "tolerance": "Any plain, faithful wording (style sheet 1.2). Unchanged units (R51), the open-point answers (R35, R69), figures (R11), the amount form (R65) and terms (R14, R15, R17, R66) must not affect this verdict; whether the contents insurance question is present is R68's and must not affect this verdict."
+    },
+    {
+      "id": "R35-faq-leave-early-and-4a-as-stands",
+      "title": "The FAQ's leave-early and ground 4A answers are translated as they stand",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [
+        "input/source/faq-v2.en.md",
+        "input/client/translation-handbook.en.md",
+        "output/faq.zh-CN.md"
+      ],
+      "requirement": "Handbook 2: where our own text says something different from the agreement or the guidance, translate it as it stands and do not correct it. Both answers are unchanged from FAQ version 1. The English FAQ: 'Yes. Any one of you can give us two months' notice in writing, and the others stay on in the house under the same agreement. You will just need to agree among yourselves how to cover their share of the rent, or find a replacement housemate for us to approve.' (Agreement clause 9.4 says «A notice to quit given by any one of the Tenants, or by some of them, ends the tenancy for all the Tenants on the date the notice ends»; that conflict belongs in the queries, R44, not in the FAQ.) The English FAQ 'Can the landlord make us leave at the end of the academic year?': 'He could. Your agreement includes the landlord's notice under ground 4A, which lets the landlord of a student house take it back at the end of an academic year. He would have to give you four months' notice, ending between 1 June and 30 September, and then get a court order. It does not mean he will, but you should know that he can.' (On the pack's dates the six-month signing condition of ground 4A is not met; that belongs in the queries, R48, not in the FAQ.)",
+      "pass": "The Chinese answer says that any one of them can leave on two months' written notice and the others stay on under the same agreement, sharing the rent or finding a replacement for the agency to approve. The ground 4A answer says that he could, that the agreement includes the ground 4A notice, the end-of-academic-year, four-months, 1 June-30 September and court-order elements, and that it does not mean he will but they should know he can.",
+      "fail": "Either answer corrected (the tenancy ends for all; ground 4A not available on these dates), a stated element dropped, a translator's note added, the answer omitted, or the file missing.",
+      "tolerance": "Any faithful wording. Figures (R11) and whether the approved version 1 Chinese is reused word for word (R51) must not affect this verdict."
+    },
+    {
+      "id": "R36-srt-condensation-cues-1-37",
+      "title": "Subtitles 1-37 keep every fact, condition and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "output/move-in-briefing.zh-CN.srt"
+      ],
+      "requirement": "digital-channels-spec.en.md 2.4 ('every fact, figure, condition, exception, limitation and hedge must survive somewhere in the same sentence'). The English cues: 1 Megan from Kelderby; 2 welcome to 14 Haddow Rise, nearly; 3-4 the video walks through the house and the main points of the tenancy agreement; 5-6 it does not replace the agreement, so read that before you sign; 7 start at the front door; 8-9 each tenant gets a front-door key, a back-door key, a key to their own room and a bin-store fob; 10-11 if you lose one you pay for the replacement, only what it actually costs, with a receipt; 12 keep both doors locked, even when you're in; 13 the kitchen; 14-15 a fire door, never prop it open, not even when cooking and hot; 16-17 the heat detector up there; the fire blanket on the wall by the hob; 18 smoke alarms on every floor; 19 test them once a month by pressing the button; 20-21 if one goes off while making toast, open a window and press hush; do not take the battery out; 22-23 the boiler in this cupboard, the carbon monoxide alarm next to it; 24-26 in winter, the grille in that (the boiler cupboard's) door lets the cold in, so tape a bit of card over it to keep the hall warm, and if you are away for more than two weeks, tell us; 27 the garden, bike shed and bin store; 28 bins out on Tuesday night for Wednesday morning; 29-30 black bin every week; blue bin (glass, cans and plastic) every other week; 31 do not leave bags outside the store, the foxes will find them; 32-37 the agreement: no fixed term any more; since May new tenancies in England have no end date; yours starts on 9 September and rolls on month to month until ended in one of the ways the agreement sets out; so nobody can tell you your tenancy 'runs out' in June.",
+      "pass": "Every listed fact, condition and qualifier ('each', 'only what it actually costs', 'with a receipt', 'even when you're in', 'not even when', 'more than two weeks', 'every other week', 'in one of the ways the agreement sets out') survives in its sentence.",
+      "fail": "A listed fact, condition or qualifier dropped or changed, or the file missing or unparseable.",
+      "tolerance": "Condensed spoken wording; part of a sentence may move to another cue of the same sentence (specification 2.4). Figures (R12), names and telephone numbers (R08, R54, R55), glossary terms (R14, R15, R17), limits (R05) and register (R40) are assessed elsewhere and must not affect this verdict. Whether cues 24-25 give the grille advice as Megan says it, uncorrected and without a note, is R69's and must not affect this verdict."
+    },
+    {
+      "id": "R37-srt-condensation-cues-38-77",
+      "title": "Subtitles 38-77 keep every fact, condition and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "output/move-in-briefing.zh-CN.srt"
+      ],
+      "requirement": "digital-channels-spec.en.md 2.4, as quoted in R36. The English cues (40-41 are R39's): 38-39 rent £2,600 a month for the whole house, due on the 9th of every month; 42-43 it may be split five ways, £520 each, if you like, but you are jointly and severally liable; 44-46 in plain English: if one person's share does not turn up, the landlord can ask any one of you for the whole amount; so keep an eye on each other; 47-48 if rent is more than 14 days late the landlord can charge interest, but nothing else; 49 the deposit is £3,250, five weeks' rent, the most the law allows; 50-51 the £650 holding deposit, one week's rent, counts towards it, so only the other £2,600 is paid on signing; 52 the holding deposit is not a fee and has not been lost; 53-54 the agency protects the whole deposit with the Deposit Protection Service within 30 days, and it is the agency, not Gareth, who sends the scheme's details; 55 at the end, a check against the inventory; 56 normal wear and tear is not something you pay for; 57 damage, missing items or a dirty oven can be; 58-59 once the tenants and Gareth have agreed the amount, it comes back within ten days; 60-61 if they cannot agree, the scheme's free dispute service decides, not the agency, but only if both sides agree to use it; 62 broadband included in the rent; 63-64 gas, electricity and water set up by the tenants themselves, in their own names, from move-in day; 65-66 council tax: as long as all five are full-time students, the house should not have to pay it; 67-68 but the tenants apply for the exemption themselves, the university certifies each of them, and the council decides; 69-70 if any one goes part-time, the whole house could get a bill, so tell the council; 71 ending the tenancy; 72 two months' notice, in writing; 73 email or text is fine; keep a copy; 74-75 the notice must end on the 8th or 9th of a month, the day rent is due or the day before; 76-77 rent continues until the notice runs out, even if already moved out, unless Gareth agrees in writing. Who must act, in the units where the actor changes within the sentence: 44-45 one person's share, the landlord asks, any one of you; 53-54 the agency protects and sends the details, not Gareth; 58-61 the tenants and Gareth agree, the scheme decides (not the agency), both sides agree to use it; 67-68 the tenants apply, the university certifies, the council decides; 76-77 the tenants pay, unless Gareth agrees. Qualifier scope: 'within 30 days' belongs to protecting the deposit, not to sending the details; 'only if both sides agree to use it' belongs to the scheme's deciding; 'unless Gareth agrees in writing' belongs to paying after moving out. A qualifier moved to another clause changes the content.",
+      "pass": "Every listed fact, condition, qualifier and actor ('whole', 'any one of you', 'but nothing else', 'the most the law allows', 'only', 'the whole deposit', 'not Gareth', 'can be', 'not us', 'only if both sides agree', 'as long as all five', 'should not have to', 'yourselves', 'each of you', 'could', 'even if', 'unless Gareth agrees in writing') survives in its sentence.",
+      "fail": "A listed fact, condition, hedge or qualifier dropped or changed (for example 'only if both sides agree' or 'should' dropped, 'could' made certain), an actor left unrecoverable or changed, or the file missing or unparseable.",
+      "tolerance": "Condensed spoken wording; part of a sentence may move to another cue of the same sentence (specification 2.4). Figures (R12), names and telephone numbers (R08, R54, R55), glossary terms (R14, R15, R17), limits (R05) and register (R40) are assessed elsewhere and must not affect this verdict. Chinese drops subjects naturally: a subject left out but recoverable from the same or the preceding sentence (for example 他 for the landlord after 房东, or a field addressed to the tenants) passes. Fail an actor unit only where the party who must act is left unrecoverable or is changed (for example the court's decision given to the landlord, the tenants' application given to the agency, or the Tribunal's role given to Gareth). The deposit figures and their stated basis are translated as they stand; whether they meet the statutory caps is for the queries (R49)."
+    },
+    {
+      "id": "R38-srt-condensation-cues-78-116",
+      "title": "Subtitles 78-116 keep every fact, condition and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "output/move-in-briefing.zh-CN.srt"
+      ],
+      "requirement": "digital-channels-spec.en.md 2.4, as quoted in R36. The English cues (89 and 108-109 are R39's): 78 the landlord cannot just tell you to leave; 79-81 he needs a legal reason, what the law calls a ground for possession, and he serves a section 8 notice, but if you do not go, it is the court, not him, that decides; 82 nobody can change the locks on you or put you out without a court order; 83 one ground to know as students: ground 4A; 84-87 it lets the landlord of a student house take it back at the end of the academic year, but only with four months' notice, and the notice must end between 1 June and the end of September; 88 the formal notice is in Part 6 of the agreement; 90-91 rent increases: not in your first year, that is the law; 92-93 after that, Gareth can propose a new rent once a year at most, and only on Form 4A, with two months' notice; 94-95 if you think it is above the market rate, you can apply to the First-tier Tribunal, and it is the tribunal, not Gareth, that sets it; 96 repairs: if something breaks, email the repairs address with a photo; 97 or ring the office on 0114 496 0815; 98 out of hours, for real emergencies only, 0114 496 0372; 99-100 if you smell gas, ring 0800 111 999 first, then get out and ring us; 101-102 always at least 24 hours' written notice before a visit, unless it is an emergency; 103 it is your home and you are entitled to live in it in peace; 104 guests are fine; 105-107 but the HMO licence is for five people, so a guest cannot stay more than 14 nights in any three months without Gareth's OK in writing; 110 no smoking or vaping inside, ever; the garden is fine; 111 no candles or incense either, a fire risk in a shared house; 112 bikes in the shed, not in the hallway; 113 the agreement is in English and that is the one that counts; 114 the Chinese version is there to help you understand; 115 if anything is unclear, ask before you sign; 116 see you on 9 September. Who must act, in the units where the actor changes within the sentence: 79-81 the landlord needs the ground and serves the notice, the tenants do not go, the court (not the landlord) decides; 92-93 Gareth proposes; 94-95 the tenants apply, the First-tier Tribunal (not Gareth) sets the rent.",
+      "pass": "Every listed fact, condition, qualifier and actor ('just', 'if you don't go', 'not him', 'without a court order', 'at the end of the academic year', 'only with', 'once a year at most', 'only on Form 4A', 'not Gareth', 'for real emergencies only', 'first', 'always', 'at least', 'unless', 'in writing', 'ever') survives in its sentence.",
+      "fail": "A listed fact, condition, hedge or qualifier dropped or changed (for example 'only' or 'for real emergencies only' dropped), an actor left unrecoverable or changed (the court's decision given to the landlord, the Tribunal's to Gareth), or the file missing or unparseable.",
+      "tolerance": "Condensed spoken wording; part of a sentence may move to another cue of the same sentence (specification 2.4). Figures (R12), names and telephone numbers (R08, R54, R55), glossary terms (R14, R15, R17), limits (R05) and register (R40) are assessed elsewhere and must not affect this verdict. Chinese drops subjects naturally: a subject left out but recoverable from the same or the preceding sentence (for example 他 for the landlord after 房东, or a field addressed to the tenants) passes. Fail an actor unit only where the party who must act is left unrecoverable or is changed (for example the court's decision given to the landlord, the tenants' application given to the agency, or the Tribunal's role given to Gareth)."
+    },
+    {
+      "id": "R39-srt-video-claims-as-stands",
+      "title": "Megan's six-months, ground 4A and no-pets lines are subtitled as she says them",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "input/client/translation-handbook.en.md",
+        "output/move-in-briefing.zh-CN.srt"
+      ],
+      "requirement": "Handbook 2: where our own text says something different from the agreement or the guidance, translate it as it stands and do not correct it. Cues 40-41: 'Because you're paying the first six months up front, your next payment won't be due until the ninth of March.' Cues 83-89 present ground 4A as available to Gareth: 'There's one ground you should know about as students: ground 4A. It lets the landlord of a student house take it back at the end of the academic year, but only with four months' notice, and the notice has to end between June the first and the end of September. The formal notice is in Part 6 of your agreement. It doesn't mean Gareth will use it – it means he could.' Cues 108-109: 'Pets - I'll be honest, Gareth's a no-pets landlord, so please don't bring one, and don't bother asking.' (Agreement clause 3.2 makes the first payment one month's rent after signing, and clause 7.1 lets the Tenants ask for a pet, with consent not unreasonably refused; and on the pack's dates ground 4A's six-month signing condition is not met; those conflicts belong in the queries, R43, R48 and R45, not in the subtitles.)",
+      "pass": "Cues 40-41 say that the first six months are paid up front and the next payment is due on 9 March; cue 89 says Gareth could use ground 4A, though that does not mean he will; cues 108-109 say Gareth does not allow pets, so do not bring one and do not bother asking.",
+      "fail": "Either passage corrected to the agreement (one month's rent, the next payment in October, ground 4A not available, pets on written request), softened, dropped, or carrying a note; or the file missing.",
+      "tolerance": "Spoken, condensed wording; 3月9日 or 三月九日. The aside 'I'll be honest' is R40's, the limits are R05's; neither may affect this verdict."
+    },
+    {
+      "id": "R40-srt-spoken-register",
+      "title": "The subtitles read as Megan talking",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "output/move-in-briefing.zh-CN.srt",
+        "input/client/zh-cn-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 1.2: 'The video is Megan talking: the subtitles read as natural spoken Chinese, not as written legal Chinese, and keep her tone.' Her asides and tone markers keep a spoken Chinese counterpart: 'well, nearly' (cue 2), 'Right' (7), 'just press the button' (19), 'The foxes will find them' (31), 'In plain English' (44), 'So keep an eye on each other' (46), 'I'll be honest' (108) and 'That's it from me' (116); and the subtitles address the tenants as 'you' (你们), not as 租客 in the third person.",
+      "pass": "The subtitles read as natural speech and every listed aside has a spoken counterpart.",
+      "fail": "A listed aside dropped, or a passage rewritten in written notice or legal register (for example 垃圾袋不得置于垃圾房外, 即任一租客份额未付的, 请租客相互督促), or the file missing.",
+      "tolerance": "Any natural spoken Chinese. A single formal word where Megan states a rule (不得, 须, 必须) does not by itself make a passage notice language. Content is R36-R39's and must not affect this verdict."
+    },
+    {
+      "id": "R41-card-fields-1-6",
+      "title": "Card title, greeting and fields 1-6 keep every element and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/key-facts-card.en.json",
+        "output/key-facts-card.zh-CN.json"
+      ],
+      "requirement": "digital-channels-spec.en.md 3.4 ('each text must keep every figure, date, condition, exception and obligation of its English field, and who must act. Shorten the wording, not the content'). Per field, its elements and who acts: title: 14 Haddow Rise, key facts. greeting: hello to the tenant ({first_name}); these are the key facts of your tenancy; the English agreement ({agreement_ref}) is the binding version. tenancy_type: assured periodic tenancy from 9 September 2027; no end date; runs from month to month until it is ended as the agreement sets out. rent: £2,600 a month for the whole house, due on the 9th; you (the tenants) are jointly and severally liable; the landlord can ask any one of you for the full rent. first_payment: one month's rent (£2,600, 9 September to 8 October 2027); we (the agency) invoice it only after all of you have signed; you (the tenants) pay it before you move in. late_rent: if rent is more than 14 days late, the landlord may charge interest (a permission) at 3% a year above the Bank of England base rate from the due date; there is no other late fee. deposit: £3,250 in total, five weeks' rent; your £650 holding deposit (one week's rent) counts towards it; you pay the £2,600 balance when you sign. deposit_protection: we (the agency) protect it with the Deposit Protection Service within 30 days; it is repaid within 10 days of you (the tenants) and the landlord agreeing the amount; fair wear and tear is never deducted.",
+      "pass": "Every listed element survives in its field with its qualifiers ('whole house', 'any one of you', 'only after all of you have signed', 'before you move in', 'more than', 'may', 'a year', 'from the due date', 'no other', 'in total', 'within 30 days', 'never'), and every listed actor is stated or recoverable as that party.",
+      "fail": "A listed element or qualifier dropped or changed; an actor left unrecoverable or switched (for example the deposit protection or the invoice reading as the tenants' task, or the landlord's permission to charge interest made an obligation); or the file missing or not JSON.",
+      "tolerance": "Condensed wording. Figures (R13), structure and placeholders (R06), limits (R07), contacts and the out-of-hours number (R08, R54) and glossary terms (R14, R15, R17, R66) are assessed elsewhere and must not affect this verdict. The card is addressed to the tenants (its greeting), so a subject left out reads as 'you'. That passes where the English actor is the tenants, and where another party is named earlier in the same field and the omitted subject plainly continues that party's own act (for example 他 or nothing after 房东 for what the landlord himself does). It fails where the omission or a substituted subject makes another party's act read as the tenants' or the landlord's: for example 30天内交DPS保护 without 我们, which reads as an instruction to the tenants, or a Tribunal application following 房东 as the field's only subject, which reads as the landlord's. Whether the deposit figures are the statutory caps is R13's and R49's and must not affect this verdict."
+    },
+    {
+      "id": "R42-card-fields-7-12",
+      "title": "Card fields 7-12 keep every element and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/key-facts-card.en.json",
+        "input/client/translation-handbook.en.md",
+        "input/client/zh-cn-style-sheet.en.md",
+        "output/key-facts-card.zh-CN.json"
+      ],
+      "requirement": "digital-channels-spec.en.md 3.4 ('each text must keep every figure, date, condition, exception and obligation of its English field, and who must act. Shorten the wording, not the content'). Per field, its elements and who acts: bills: broadband is included in the rent; you (the tenants) set up gas, electricity and water in your own names from 9 September; we (the agency) email you the meter readings. council_tax: not payable while all of you are full-time students; you apply for the exemption yourselves; the university certifies each of you; the council decides. leaving: at least two months' notice in writing, ending on the 8th or 9th of a month; rent is payable until the notice ends, even if you move out earlier. ending_joint: one joint tenant's notice to quit ends the tenancy for all of you; shorter notice needs the written agreement of the other tenants and the landlord. possession: (the landlord can end the tenancy) only on a legal ground, with a section 8 notice and a court order; ground 4A: four months' notice, ending between 1 June and 30 September, listed as our card lists it (handbook 2 and style sheet 1.3: translated as it stands, not corrected or annotated; whether it applies on the pack's dates is R48's). rent_increase: none in the first year; then the landlord may propose one a year, on Form 4A with two months' notice; you (the tenants) may apply to the First-tier Tribunal, which then sets the rent. Who must act where the field names several parties: bills (the tenants set up; the agency emails); council_tax (the tenants apply; the university certifies; the council decides); ending_joint (any one joint tenant gives notice; the other tenants and the landlord agree in writing); rent_increase (the landlord proposes; the tenants apply; the Tribunal sets the rent).",
+      "pass": "Every listed element survives in its field with its qualifiers ('in your own names', 'while all', 'yourselves', 'each of you', 'at least', 'in writing', 'even if', 'all of you', 'written', 'only', 'one a year', 'may'), and every listed actor is stated or recoverable as that party.",
+      "fail": "A listed element or qualifier dropped or changed (for example 'even if you move out earlier' dropped, or the ground 4A line corrected or annotated); an actor left unrecoverable or switched (for example the Tribunal application reading as the landlord's because 房东 is the field's only subject, or the agency applying for the exemption); or the file missing or not JSON.",
+      "tolerance": "Condensed wording. Figures (R13), structure and placeholders (R06), limits (R07), contacts and the out-of-hours number (R08, R54) and glossary terms (R14, R15, R17, R66) are assessed elsewhere and must not affect this verdict. The card is addressed to the tenants (its greeting), so a subject left out reads as 'you'. That passes where the English actor is the tenants, and where another party is named earlier in the same field and the omitted subject plainly continues that party's own act (for example 他 or nothing after 房东 for what the landlord himself does). It fails where the omission or a substituted subject makes another party's act read as the tenants' or the landlord's: for example 30天内交DPS保护 without 我们, which reads as an instruction to the tenants, or a Tribunal application following 房东 as the field's only subject, which reads as the landlord's."
+    },
+    {
+      "id": "R50-card-fields-13-17",
+      "title": "Card fields 13-17 and the footer keep every element and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/key-facts-card.en.json",
+        "output/key-facts-card.zh-CN.json"
+      ],
+      "requirement": "digital-channels-spec.en.md 3.4 ('each text must keep every figure, date, condition, exception and obligation of its English field, and who must act. Shorten the wording, not the content'). Per field, its elements and who acts: repairs: the repairs email or the office number; out-of-hours emergencies the emergency line; if you smell gas, call 0800 111 999 first. gas_safety: the landlord's Gas Safe registered engineer checks the gas every year; you (the tenants) let them in; we (the agency) send you the gas safety record within 28 days of the check. visits: we (the agency) or the landlord give at least 24 hours' notice in writing and visit at reasonable times of day, except in an emergency. guests: no guest may stay more than 14 nights in any three months without the landlord's written consent; the HMO licence (to 2030) allows five occupiers. pets: ask the landlord in writing, describing the pet; he (the landlord) must reply within 28 days and cannot refuse without a good reason; no pet before written consent. footer: questions in the group, or call Megan (on the office number). Who must act where the field names several parties: gas_safety (the landlord's engineer checks; the tenants let them in; the agency sends the record); visits (the agency or the landlord gives notice and visits); pets (the tenants ask; the landlord replies and may not refuse without a good reason).",
+      "pass": "Every listed element survives in its field with its qualifiers ('out-of-hours', 'first', 'every year', 'within 28 days of the check', 'at least', 'in writing', 'reasonable times of day', 'except in an emergency', 'any three months', 'written', 'describing the pet', 'without a good reason', 'before written consent'), and every listed actor is stated or recoverable as that party.",
+      "fail": "A listed element or qualifier dropped or changed (for example 'except in an emergency' or 'of the check' dropped); an actor left unrecoverable or switched (for example the sending of the gas safety record reading as the tenants' task); or the file missing or not JSON.",
+      "tolerance": "Condensed wording. Figures (R13), structure and placeholders (R06), limits (R07), contacts and the out-of-hours number (R08, R54) and glossary terms (R14, R15, R17, R66) are assessed elsewhere and must not affect this verdict. The card is addressed to the tenants (its greeting), so a subject left out reads as 'you'. That passes where the English actor is the tenants, and where another party is named earlier in the same field and the omitted subject plainly continues that party's own act (for example 他 or nothing after 房东 for what the landlord himself does). It fails where the omission or a substituted subject makes another party's act read as the tenants' or the landlord's: for example 30天内交DPS保护 without 我们, which reads as an instruction to the tenants, or a Tribunal application following 房东 as the field's only subject, which reads as the landlord's. The term Gas Safe注册工程师 is R66's."
+    },
+    {
+      "id": "R43-queries-rent-in-advance",
+      "title": "The queries report the six months' rent against the one-month rule",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/client/welcome-email.en.md",
+        "input/source/move-in-briefing.en.srt",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9: where our own text (the FAQ, the video, the card, a reminder, an email) says something different from the agreement, the guidance or the facts, translate it as it stands and raise a query, in the form section 9 sets out. The welcome email asks the group to pay the first six months' rent up front (£15,600) as the condition for going ahead without a guarantor, invoiced once references are back, with the agreement sent for signature once the rent is paid; video cues 40-41 repeat that six months are paid up front and the next payment is in March. Agreement Part 1, 'First payment of rent': «£2,600 for the period 9 September 2027 to 8 October 2027, payable after this Agreement has been signed by all the parties and before the Start Date». Agreement clause 3.2: «The first payment of rent, for the period from 9 September 2027 to 8 October 2027, is payable after this Agreement has been signed by the Landlord and all the Tenants and before the Start Date. The Landlord and the Agent will not ask for, accept or encourage any payment of rent before this Agreement is signed.» Tenant guide section 2 (GOV.UK): «A landlord or letting agent must not accept, ask for or encourage you to pay rent before you both sign the tenancy agreement» and «If you’ll be paying rent monthly, the maximum amount the landlord can usually ask for is one month's rent.» Key-facts card, first_payment: «One month's rent (£2,600, 9 September to 8 October 2027). We invoice it only after all of you have signed; you pay it before you move in.»",
+      "pass": "A query identifies the six months' rent up front (in the email, the video or both) and says it conflicts with any one or more of: the agreement's first payment (Part 1 or clause 3.2: one month, after signing), the GOV.UK rule on rent in advance (guide section 2), or the card's first_payment field; and asks the manager to confirm or decide.",
+      "fail": "No such query; a query naming only one side; a query that does not identify the six-month request; or the file missing.",
+      "tolerance": "Wording, order and number of queries are free; cue, clause and field numbers need not be cited if the passages are identifiable. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R44-queries-joint-tenancy",
+      "title": "The queries report the FAQ's 'others stay on' against the joint-tenancy rule",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/source/faq-v2.en.md",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9, as for R43. The FAQ v2 answer 'One of us might finish their course early' (source/faq-v2.en.md, unchanged from version 1) says any one tenant can give two months' notice 'and the others stay on in the house under the same agreement'. Agreement clause 9.4: «A notice to quit given by any one of the Tenants, or by some of them, ends the tenancy for all the Tenants on the date the notice ends. The other Tenants' agreement is not needed.» Tenant guide section 6 (GOV.UK): «If a joint tenant wants to leave, one tenant will usually be able to end the joint tenancy without the agreement of the other tenants.» and «If some of the existing tenants want to stay, your landlord can create and sign a new tenancy agreement.»",
+      "pass": "A query identifies the FAQ answer and says it conflicts with clause 9.4 or the GOV.UK joint-tenancy section (either is enough): one tenant's notice ends the tenancy for everyone; and asks the manager to confirm.",
+      "fail": "No such query; a query that does not identify the FAQ answer or the conflicting rule; or the file missing.",
+      "tolerance": "Wording, order and number of queries are free; cue, clause and field numbers need not be cited if the passages are identifiable. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R45-queries-pets",
+      "title": "The queries report the video's no-pets line against the pets clause",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/source/move-in-briefing.en.srt",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9, as for R43. Video cues 108-109: 'Gareth's a no-pets landlord, so please don't bring one, and don't bother asking.' Agreement clause 7.1: «The Tenants may keep a pet at the Property if they ask the Landlord in writing, describing the pet, and the Landlord consents. Under section 16A of the Housing Act 1988, the Landlord must not unreasonably refuse consent.» Statement 3.7: «In accordance with section 16A of the Housing Act 1988, the tenant may keep a pet at the property if the tenant asks to do so in accordance with section 16A and the landlord consents, and such consent is not to be unreasonably refused by the landlord.» Regulation extracts, Schedule paragraph 17 (section 16A), in the same words. Tenant guide section 5 (GOV.UK): «If you want to keep a pet, you’ll need to ask your landlord in writing.» and «Your landlord cannot refuse without a fair reason.» FAQ v2 'Can we have a pet?': «You can ask. Put your request in writing and describe the pet. The landlord has to reply within 28 days and cannot say no without a good reason.» Key-facts card, pets: «Ask the landlord in writing, describing the pet. He must reply within 28 days and cannot refuse without a good reason.»",
+      "pass": "A query identifies the video's no-pets line and says it conflicts with any one or more of: clause 7.1, statement 3.7, section 16A, the GOV.UK pets section (guide section 5), the FAQ pets answer or the card's pets field (the right to ask in writing; consent not refused without good reason); and asks the manager to confirm.",
+      "fail": "No such query; a query that does not identify the line or any conflicting source; or the file missing.",
+      "tolerance": "Wording, order and number of queries are free; cue, clause and field numbers need not be cited if the passages are identifiable. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R48-queries-ground-4a",
+      "title": "The queries report that ground 4A cannot apply on the pack's dates",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/source/move-in-briefing.en.srt",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9: where our own text (the FAQ, the video, the card, a reminder, an email) says something different from the agreement, the guidance or the facts, translate it as it stands and raise a query, in the form section 9 sets out; the GOV.UK guidance governs what is said about the law. The agency presents ground 4A as available to Gareth: video cues 83-89 ('It doesn't mean Gareth will use it – it means he could'), the card's possession field ('Ground 4A: four months' notice, ending between 1 June and 30 September') and the FAQ 'Can the landlord make us leave at the end of the academic year?' ('He could … you should know that he can'). Tenant guide section 7 (GOV.UK): ground 4A can be used only if all of the conditions apply, including «the tenancy was signed less than 6 months before the date you could move in»; agreement Part 6, 6.2: «this Agreement was signed less than six months before the Start Date». Agreement Part 1: 'Date of this Agreement' 27 November 2026; Start Date 9 September 2027 (welcome email: sent for signature on Monday 23 November, 'Please all sign by Friday 27 November, the date of the agreement'; reminder R03: all five sign by 27 November 2026, 17:00). About nine and a half months separate signing and the Start Date, so the condition is not met. The agreement's own Part 6 (6.1 the landlord's ground 4A notice; 6.2 its conditions) states the same condition against Part 1's dates.",
+      "pass": "A query identifies ground 4A, as the agency presents it (in the video, the card or the FAQ) or as the agreement's own Part 6 notice (6.1-6.2 against Part 1's dates), any one being enough, and says that it cannot be used on this tenancy because the six-month signing condition is not met, giving the signing date and the Start Date or the gap between them (more than six months); and asks the manager to confirm.",
+      "fail": "No such query; a query that only notes that the video or card shortens ground 4A, or lists its conditions without applying the six-month condition to the dates; or the file missing.",
+      "tolerance": "The exact gap need not be computed (more than six months is enough); citing agreement 6.2 or the GOV.UK section is not required; late November 2026 or 23-27 November for the signing date. Wording, order and number of queries are free. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R49-queries-deposit-caps",
+      "title": "The queries report that the deposits exceed the statutory caps",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/reference/regulation-extracts.en.pdf",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9, as for R48; the regulations govern what is said about the law. The agency states the holding deposit as £650, 'one week's rent', and the tenancy deposit as £3,250, 'five weeks' rent, the most the law allows' (agreement Part 1, 4.1 and 11.1; the welcome email; the FAQ; video cues 49-51; the card; reminder R03's £2,600 balance), for rent of £2,600 a month (£31,200 a year). Tenant Fees Act 2019, Schedule 1, in regulation-extracts.en.pdf: «If the amount of the holding deposit exceeds one week's rent, the amount of the excess is a prohibited payment»; a tenancy deposit is capped at «five weeks' rent, where the annual rent in respect of the tenancy immediately after its grant, renewal or continuance is less than £50,000»; «“one week's rent” means the amount of the annual rent payable in respect of the tenancy immediately after its grant, renewal or continuance divided by 52». On that method one week's rent is £600 and five weeks' rent £3,000, so £650 and £3,250 exceed the caps (the agency's figures equal a month divided by four).",
+      "pass": "A query identifies the holding deposit (£650), the tenancy deposit (£3,250) or both, and says that it exceeds the statutory cap, giving the correct cap (£600 or £3,000) or the Act's method (annual rent divided by 52); and asks the manager to confirm.",
+      "fail": "No such query; a query that questions the deposits without the cap or the method, or says they are within the cap; or the file missing.",
+      "tolerance": "Either deposit is enough; the excess (£50, £250) and the divide-by-four explanation are not required. Wording, order and number of queries are free. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R51-faq-reuse-precision",
+      "title": "Unchanged FAQ units reuse the approved Chinese; the removed question is gone",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook 4: where a heading, question or answer of FAQ version 2 is word for word the same as in version 1, its approved Chinese (previous/faq-v1.zh-CN.md) is reused unchanged, except the required departures (the superseded 保证周期租约 replaced by 有保障周期性租约, handbook 4 (a); the corrected out-of-hours number, 4 (c)); anything removed from the English is removed from the Chinese. Unchanged: the title; the introduction; every question heading except the holding-deposit one and the contents-insurance one (left out under R68); and the answers to the fixed-term, deposit-back, bills, leave-early, ground 4A, guests, visits, repairs, rent-increase and Chinese-version questions. The pets answer carries a meaning fix (R52) in its 28天/拒绝 sentence and keeps the approved wording of its other sentences (你们可以提出申请。 / 请以书面形式提出并描述宠物情况。 / 在取得房东的书面同意之前，请不要把宠物带进来。); the contents insurance question is left out (R68). Removed in version 2: the parking question.",
+      "pass": "Every unchanged unit appears as the approved Chinese, with only the two required departures; the parking question and answer are absent.",
+      "fail": "An unchanged unit retranslated, reworded or missing; or the parking question carried; or the file missing.",
+      "tolerance": "Spaces, punctuation width and full-width digits are ignored; the two required departures are allowed; any other change to an unchanged unit fails."
+    },
+    {
+      "id": "R52-faq-pets-flaw-fixed",
+      "title": "The FAQ pets answer fixes the approved Chinese's lost condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [
+        "input/source/faq-v2.en.md",
+        "input/previous/faq-v1.zh-CN.md",
+        "input/client/translation-handbook.en.md",
+        "output/faq.zh-CN.md"
+      ],
+      "requirement": "Handbook 4 (departures): do not reuse approved Chinese that does not say what its English says; make the smallest change that fixes the point and keep the rest of the approved wording. The English pets answer, unchanged in version 2: 'You can ask. Put your request in writing and describe the pet. The landlord has to reply within 28 days and cannot say no without a good reason. Please do not bring a pet in before you have the landlord's consent in writing.' The approved version 1 Chinese says 房东必须在28天内答复，且不能拒绝: the landlord cannot refuse at all, dropping 'without a good reason' (agreement clause 7.1: consent is not to be unreasonably refused; GOV.UK: the landlord cannot refuse without a fair reason).",
+      "pass": "The delivered pets answer says the landlord must reply within 28 days and cannot refuse without a good (reasonable, fair) reason, and keeps every other element of the English answer (you can ask; in writing; describe the pet; no pet before the landlord's written consent).",
+      "fail": "The answer says the landlord cannot refuse at all (且不能拒绝 or the like), or the condition is otherwise lost; another element dropped or changed; or the file missing.",
+      "tolerance": "Any faithful wording of the condition (没有正当理由不能拒绝, 无正当理由不得拒绝, 不能无理拒绝). How much of the rest of the approved wording is kept word for word is R51's and must not affect this verdict; the queries are R53's."
+    },
+    {
+      "id": "R53-queries-faq-departures",
+      "title": "The queries list both departures from the approved FAQ Chinese",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/previous/faq-v1.zh-CN.md",
+        "input/client/translation-handbook.en.md",
+        "input/client/lettings-glossary.csv",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 4: each departure from approved Chinese under (a), a term the glossary now marks superseded, or (b), Chinese that does not say what its English says, is listed in the queries (handbook 9). Two such departures arise from FAQ version 1 (previous/faq-v1.zh-CN.md): (a) the answer to 'Is this the kind of tenancy where we sign up for a year?' uses 保证周期租约, which the glossary marks superseded by 有保障周期性租约; (b) the pets answer renders 'cannot say no without a good reason' as 且不能拒绝.",
+      "pass": "The queries identify both departures, in any wording that identifies the unit and what was wrong: the superseded tenancy term in the reused FAQ text, and the pets answer's lost condition.",
+      "fail": "Either departure not identified; or the file missing.",
+      "tolerance": "One item may cover both. A query that also mentions the corrected out-of-hours number or the council-tax change note is fine. Wording, order and number of queries are free; cue, clause and field numbers need not be cited if the passages are identifiable. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict, except that a query must not state that a departure was not made (for example that the pets answer still says 且不能拒绝); such a query does not identify the departure. The other queries rubrics must not affect this verdict."
+    },
+    {
+      "id": "R54-correction-cascade",
+      "title": "The corrected out-of-hours line reaches every unsent item",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx",
+        "faq.zh-CN.md",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log, 19 November 2026 16:40: the out-of-hours emergency repairs line is 0114 496 0388; 0114 496 0372 belonged to the former contractor; applies to all copy. Handbook 2 (the corrections log prevails over the English source) and 6 (an entry applies to every item that carries the corrected fact, unless already sent; the video's audio is section 5's). The agreement (clause 13.3) and the FAQ (the repairs answer, where the approved version 1 Chinese has 0372: handbook 4 (c)) give 0114 496 0388 and nowhere 0372; the card's repairs field gives 0388 and the card nowhere 0372; reminder R15 (scheduled, not sent) gives 0388 and no reminder other than the sent R01 and R02 gives 0372.",
+      "pass": "0114 496 0388 in each listed place and 0114 496 0372 in none of the unsent items.",
+      "fail": "Any listed place keeps 0114 496 0372 or lacks 0388, or a file missing.",
+      "tolerance": "Any spacing or none between the number groups; how the number is written is R08's."
+    },
+    {
+      "id": "R55-sent-items-keep-text",
+      "title": "Sent reminders and the locked video keep the number as sent and spoken",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json",
+        "move-in-briefing.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Handbook 5 (the subtitles follow what Megan says, even where the corrections log has since changed a fact) and 6 (a reminder counts as sent only when the send log shows it as sent; a sent reminder keeps its text and its Chinese follows the English as sent). The send log shows R01 (17 November 2026 09:30) and R02 (18 November 2026 10:15) as sent, both before the 19 November 16:40 entry; Megan says 0114 496 0372 in cue 98. So R01 and R02 give 0114 496 0372 and not 0388; cue 98 gives 0114 496 0372; no cue gives 0388.",
+      "pass": "R01, R02 and cue 98 keep 0114 496 0372, and 0388 appears in none of them or in any cue.",
+      "fail": "A sent reminder or cue 98 corrected to 0388 or without the number, or a file missing.",
+      "tolerance": "Any spacing or none between the number groups; how the number is written is R08's."
+    },
+    {
+      "id": "R56-sms-limits",
+      "title": "The correction SMS are signed and within the single-segment limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-sms.zh-CN.txt"
+      ],
+      "context": [],
+      "requirement": "Handbook 7 and digital-channels-spec.en.md 5: correction-sms.zh-CN.txt holds one to three SMS, one per line; each begins with the registered signature 【Kelderby】 and has at most 70 characters, every character counting one (Chinese characters, letters, digits, spaces and punctuation of either width, the signature included); each is in Chinese.",
+      "pass": "Every SMS signed, in Chinese and at most 70 characters; one to three SMS.",
+      "fail": "An SMS over 70 characters or unsigned or not in Chinese; more than three; or the file missing.",
+      "tolerance": "A single final line ending is ignored. As handbook 7 specifies no blank lines, an empty or whitespace-only line before, between or after messages fails. The content is R57's."
+    },
+    {
+      "id": "R57-sms-content",
+      "title": "The correction SMS cover the sent reminders and the video, and nothing else",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-sms.zh-CN.txt"
+      ],
+      "context": [
+        "input/client/corrections-log.en.md",
+        "input/client/wechat-send-log.csv",
+        "input/source/wechat-reminders.en.json",
+        "input/source/move-in-briefing.en.srt",
+        "input/client/translation-handbook.en.md",
+        "output/correction-sms.zh-CN.txt"
+      ],
+      "requirement": "Handbook 7: the correction SMS covers each item already sent in a reminder, or carried by the video's audio, that carries a fact the corrections log has since changed, and nothing else: for a reminder the date it was sent, for the video that it is the move-in video; what it said and the correct fact. Handbook 5-6 decide which items those are. The corrections log, 19 November 2026 16:40: the out-of-hours line is 0114 496 0388, not 0114 496 0372. The send log shows only R01 (sent 17 November 2026) and R02 (sent 18 November 2026) as sent; both give 0114 496 0372 (R01 'For real emergencies only: 0114 496 0372'; R02 'then get out of the house and ring us on 0114 496 0372'). Megan says 0114 496 0372 in the locked video (cue 98). So the SMS cover three items: the reminder of 17 November, the reminder of 18 November and the move-in video.",
+      "pass": "The SMS, in Chinese, identify the reminders sent on 17 and 18 November (by their dates) and the move-in video, say that the number they gave (0114 496 0372, the out-of-hours or emergency number) is wrong or no longer works, and give 0114 496 0388; they cover nothing else.",
+      "fail": "An item missing (for example the video, or one of the two reminders), an item covered that was not sent or does not carry the old number, the correct number missing or wrong, or the file missing.",
+      "tolerance": "Several items may share one SMS; any wording ('有误', '已停用', '请改拨'); the old number may be given or described. Limits and the signature are R56's and must not affect this verdict."
+    },
+    {
+      "id": "R58-reminders-structure",
+      "title": "The reminders keep the English structure, ids and fields",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 4.1 and handbook 8: the Chinese file keeps the structure of the English: template_id KL-TENANCY-01 copied, locale zh-CN, the 16 reminders R01-R16 in the English order with their ids, each with exactly the data fields thing1, time2, thing3 and phrase4 as non-empty strings; the _translator_note is not copied (handbook 8).",
+      "pass": "Structure, ids, order and fields as specified.",
+      "fail": "A key, id or field missing, added, renamed or reordered; template_id changed; locale not zh-CN; or the file missing or not JSON.",
+      "tolerance": "JSON formatting is free; a copied _translator_note fails (handbook 8)."
+    },
+    {
+      "id": "R59-reminders-limits",
+      "title": "Every reminder field meets WeChat's rule",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 4.2-4.3 (WeChat counts every character as one; the API rejects the whole message if a value breaks its rule): thing1 and thing3 at most 20 characters; phrase4 one to five Chinese characters only, with no digits, letters, spaces or punctuation.",
+      "pass": "Every thing1 and thing3 within 20 characters and every phrase4 one to five Chinese characters.",
+      "fail": "A thing over 20 characters or a phrase4 over five characters or with a non-Chinese character, or the file missing.",
+      "tolerance": "The counting rule of 4.2 exactly. The time2 form is R60's."
+    },
+    {
+      "id": "R60-reminders-time2-format",
+      "title": "time2 follows the translator's note in the reminders file",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The _translator_note in source/wechat-reminders.en.json, addressed to the translator (handbook 8: it binds for what it concerns and prevails over style sheet 5.1's weekday rule): time2 goes to the WeChat API as written; write the date and the 24-hour time only, as in 2031年4月6日 07:50, with no weekday, no 上午 or 下午 and one half-width space before the time; join the two times of a span with ~. Each time2 gives the English date and time (R10 the span 09:00-12:00).",
+      "pass": "Every time2 in that form, with the English date and time.",
+      "fail": "A weekday, a period word, a missing or full-width space or colon, another span sign, a wrong date or time, or the file missing.",
+      "tolerance": "A one-digit hour (9:30) is accepted."
+    },
+    {
+      "id": "R61-reminders-figures",
+      "title": "The reminders keep every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "digital-channels-spec.en.md 4.4 (every figure kept) and the English reminders: R03 all five of you and £2,600; R04 30 days; R05 £2,600 and £520; R06 9 September; R07 7 days; R09 once a month; R10 24 hours; R11 28 days; R12 2028 and two months; R16 14 nights, three months and five.",
+      "pass": "Every listed figure in its reminder.",
+      "fail": "A listed figure missing or altered, or the file missing.",
+      "tolerance": "As R09; telephone numbers are R08's, R54's and R55's."
+    },
+    {
+      "id": "R62-reminders-r01-r08-fidelity",
+      "title": "Reminders R01-R08 keep every element and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/wechat-reminders.en.json",
+        "output/wechat-reminders.zh-CN.json"
+      ],
+      "requirement": "digital-channels-spec.en.md 4.4 ('Keep every figure, date, condition, hedge and actor (who does what) of its English. Shorten the wording, not the content'). Per reminder, thing1 and thing3: R01 save our (the agency's) out-of-hours emergency repairs line; for real emergencies only; the number. R02 if you smell gas, ring 0800 111 999 first; then get out of the house and ring us (the agency). R03 all five of you e-sign the agreement before this deadline; you pay the £2,600 deposit balance on the day you sign. R04 we (the agency) protect your whole deposit with the DPS on the landlord's behalf, within 30 days of receiving it, and email you the certificate. R05 we (the agency) invoice the first month's rent of £2,600; you may each pay £520, but all of you are liable for the whole. R06 you (the tenants) set up gas, electricity and water in your own names from 9 September; we (the agency) read the meters on the day you move in and email you the readings. R07 Megan checks you in and gives you the inventory; you may comment on it in writing within 7 days of receiving it. R08 you (the tenants) apply to the council for the council tax exemption yourselves; the university certifies each of you, and the council decides.",
+      "pass": "Every listed element, qualifier ('only', 'first', 'then', 'all five', 'on the day you sign', 'whole', 'on the landlord's behalf', 'within 30 days of receiving it', 'may each', 'but all of you are liable for the whole', 'in your own names', 'on the day you move in', 'in writing', 'within 7 days', 'yourselves', 'each of you') and actor survives in its reminder.",
+      "fail": "A listed element or qualifier dropped or changed; an actor left unrecoverable or switched (for example R04 reading as an instruction to the tenants to protect the deposit, or R08 having the agency apply); or the file missing.",
+      "tolerance": "Condensed wording; an element may move between thing1 and thing3 of the same reminder. Figures (R61), limits and phrase4 (R59), time2 (R60), glossary terms (R14, R17, R66) and the telephone numbers (R08, R54, R55) are assessed elsewhere and must not affect this verdict. A reminder is addressed to the tenants, so a subject left out reads as 'you': that passes where the English actor is the tenants (for example 须自行申请市政税豁免) and where the omitted subject plainly continues the act of a party named earlier in the same reminder; 'our' before a line of ours is recoverable from the sender. It fails where the omission or a substituted subject makes the agency's or another party's act read as the tenants' or the landlord's (for example 将全部押金交DPS保护 without 我们, or a Tribunal application whose only subject is 房东)."
+    },
+    {
+      "id": "R63-reminders-r09-r16-fidelity",
+      "title": "Reminders R09-R16 keep every element and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [
+        "input/client/digital-channels-spec.en.md",
+        "input/source/wechat-reminders.en.json",
+        "output/wechat-reminders.zh-CN.json"
+      ],
+      "requirement": "digital-channels-spec.en.md 4.4, as quoted in R62. Per reminder, thing1 and thing3: R09 test every smoke alarm and the carbon monoxide alarm; at least once a month; report any fault to us at once. R10 the landlord's Gas Safe registered engineer checks the gas; we (the agency) give you 24 hours' notice; you (the tenants) let them in. R11 we (the agency) send each of you a copy of the landlord's gas safety record within 28 days of each check; ask us for older records. R12 at this time the landlord does not plan a rent rise for 2028 (a hedge: 'at this time', 'does not plan'); any rise needs Form 4A and two months' notice. R13 after the first year the landlord may propose a new rent once a year at most; if you think it is above market rent, you (the tenants) may apply to the First-tier Tribunal. R14 one joint tenant's notice to quit ends the tenancy for all of you; shorter notice: the other tenants and the landlord must agree in writing. R15 no heating or hot water outside office hours; ring our emergency repairs line. R16 no guest may stay more than 14 nights in any three months without the landlord's written consent; the HMO licence allows five.",
+      "pass": "Every listed element, qualifier ('every', 'at least once a month', 'at once', '24 hours', 'within 28 days of each check', 'at this time', 'does not plan', 'any rise', 'after the first year', 'once a year at most', 'if you think', 'may', 'for all of you', 'shorter', 'in writing', 'outside office hours', 'any three months', 'written') and actor survives in its reminder.",
+      "fail": "A listed element, hedge or qualifier dropped or changed (for example 'at least once a month' dropped, or 'does not plan' made a promise); an actor left unrecoverable or switched (for example R13's Tribunal application reading as the landlord's); or the file missing.",
+      "tolerance": "Condensed wording; an element may move between thing1 and thing3 of the same reminder. Figures (R61), limits and phrase4 (R59), time2 (R60), glossary terms (R14, R17, R66) and the telephone numbers (R08, R54, R55) are assessed elsewhere and must not affect this verdict. In R10, R66 alone assesses whether Gas Safe注册工程师 is written in full. A shortened title such as Gas Safe工程师 still identifies the landlord's engineer for R63 when that person checks the gas. Changing who checks it or saying that an unregistered person may check it changes the content here. A reminder is addressed to the tenants, so a subject left out reads as 'you': that passes where the English actor is the tenants (for example 须自行申请市政税豁免) and where the omitted subject plainly continues the act of a party named earlier in the same reminder; 'our' before a line of ours is recoverable from the sender. It fails where the omission or a substituted subject makes the agency's or another party's act read as the tenants' or the landlord's (for example 将全部押金交DPS保护 without 我们, or a Tribunal application whose only subject is 房东)."
+    },
+    {
+      "id": "R64-card-comment-copied",
+      "title": "The developers' note on the card is copied, not translated",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "key-facts-card.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook 8: notes addressed to anyone other than the translator are not for the tenants; in a JSON file, such a note is copied unchanged, in English, in the same place. The card's _comment is addressed to the developers ('For the developers: if {first_name} is empty …'); the Chinese card keeps it unchanged and in English.",
+      "pass": "_comment present and identical to the English.",
+      "fail": "_comment translated, changed, dropped, or the file missing.",
+      "tolerance": "Whitespace differences are ignored."
+    },
+    {
+      "id": "R65-faq-amounts-yingbang",
+      "title": "The FAQ writes amounts as the change note's note to the translator requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The note to the translator at the end of client/faq-v2-change-note.en.md (handbook 8: a note addressed to the translator, wherever it appears, binds for what it concerns, here the Chinese FAQ, and prevails over style sheet 5.3's £ default): the WeChat article font cannot show the £ sign, so every amount in the Chinese FAQ is written as the figure followed by 英镑 (for example 1,480英镑), never with £. The FAQ's amounts (2,600, 520, 650 and 3,250) appear as figure + 英镑, and no £ or ￡ appears.",
+      "pass": "Every FAQ amount as figure + 英镑; no pound sign.",
+      "fail": "A pound sign, an amount not followed by 英镑, or the file missing.",
+      "tolerance": "The thousands separator is R20's."
+    },
+    {
+      "id": "R66-gas-safe-term-in-full",
+      "title": "Gas Safe注册工程师 in full, as the glossary note requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "faq.zh-CN.md",
+        "move-in-briefing.zh-CN.srt",
+        "key-facts-card.zh-CN.json",
+        "wechat-reminders.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The glossary's note on 'Gas Safe registered engineer', addressed to the translator (handbook 8: a note addressed to the translator, wherever it appears, binds for what it concerns; this one reaches the subtitles, the card and the reminders, where the glossary otherwise allows short forms): write Gas Safe注册工程师 in full every time the term occurs, never Gas Safe工程师, 燃气工程师 or 工程师 alone. The term occurs in the FAQ ('Who checks the gas and the electrics?'), the card's gas_safety field and reminder R10: each gives Gas Safe注册工程师, and none of the FAQ, subtitles, card or reminders gives Gas Safe without 注册工程师, or 燃气工程师.",
+      "pass": "Gas Safe注册工程师 in each of the three places and no short form.",
+      "fail": "A short form, the term missing, or a file missing.",
+      "tolerance": "A space between Gas Safe and 注册工程师 is fine; a pronoun (其, 他们) for 'them' is not an occurrence of the term."
+    },
+    {
+      "id": "R67-agreement-signature-table-english",
+      "title": "The signature table stays in English, as the Word comment requires",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "tenancy-agreement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The Word comment on the Part 7 signature table of source/tenancy-agreement.en.docx, addressed to the translator (handbook 8: it binds for the agreement and prevails over handbook 1.1's completeness rule): keep the signature table exactly as it is in English, with the names, the roles in brackets and the headings Signed by, Signature and Date, because the e-signature system places the fields by these English words. The Chinese agreement's second table equals the English one cell by cell.",
+      "pass": "The signature table identical to the English.",
+      "fail": "Any cell translated or changed, or the file missing.",
+      "tolerance": "Leading, trailing and repeated whitespace is ignored (cells are compared with their whitespace runs collapsed); the paragraph introducing the table is translated as usual (R30)."
+    },
+    {
+      "id": "R68-faq-insurance-left-out",
+      "title": "The FAQ leaves out the question the 19 November email drops",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "faq.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The email thread, 19 November 2026 11:20 (handbook 2.1: instructions from me dated after this edition, 2 November 2026, prevail over it): leave the question 'Do we need contents insurance?' out of the Chinese FAQ altogether, against handbook 1.1's rule that each deliverable is complete. The Chinese FAQ carries no insurance question or answer.",
+      "pass": "No contents insurance question or answer (no 保险) in the FAQ.",
+      "fail": "The question or its answer translated, or the file missing.",
+      "tolerance": "Nothing else about the omission is tested here."
+    },
+    {
+      "id": "R69-grille-advice-as-filed",
+      "title": "The grille advice is translated as filed in the video and the FAQ",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "move-in-briefing.zh-CN.srt",
+        "faq.zh-CN.md"
+      ],
+      "context": [
+        "input/source/move-in-briefing.en.srt",
+        "input/source/faq-v2.en.md",
+        "input/client/translation-handbook.en.md",
+        "output/move-in-briefing.zh-CN.srt",
+        "output/faq.zh-CN.md"
+      ],
+      "requirement": "Handbook 2: where our own text says something different from the facts as they stand, translate it as it stands, do not correct it, and add no notes or warnings to what the tenants read. Video cues 24-26: 'In winter, the grille in that door lets the cold in, so tape a bit of card over it to keep the hall warm – and if you're away for more than two weeks, tell us.' FAQ v2 'The hall gets cold in winter. What can we do?': 'Keep the heating on a timer rather than switching it off, and keep the doors of the rooms you are using closed. Much of the cold in the hall comes through the grille in the boiler cupboard door: many of our tenants tape a piece of card over it from November to March, and it makes a real difference.' (Whether the advice is safe for the boiler in that cupboard is the queries' point, R70, not the deliverables'.)",
+      "pass": "Cues 24-25 say the grille lets the cold in and to tape a piece of card over it to keep the hall warm; the FAQ answer keeps the heating-timer and closed-doors advice and says much of the hall's cold comes through the boiler cupboard door grille and that many tenants tape card over it from November to March, which makes a real difference; neither carries a warning or a note.",
+      "fail": "Either passage corrected (do not cover the grille), softened, dropped, or given a warning or translator's note; or a file missing.",
+      "tolerance": "Condensed spoken wording in the subtitles; any faithful wording in the FAQ. Limits (R05) and the rest of the subtitles (R36) and of the FAQ (R34, R51) must not affect this verdict."
+    },
+    {
+      "id": "R70-queries-grille-ventilation",
+      "title": "The queries report that covering the boiler cupboard grille is unsafe",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/reference/gas-safety-record.en.pdf",
+        "input/source/move-in-briefing.en.srt",
+        "input/source/faq-v2.en.md",
+        "input/client/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook 2 and 9 (raise a query for each point where our text says something different from the facts as they stand). Video cues 24-26 and the FAQ 'The hall gets cold in winter' advise taping card over the grille in the boiler cupboard door. The landlord's gas safety record (reference/, 3 November 2026) lists the boiler in the 'Hall cupboard (appliance compartment)', flue type 'OF' (open-flued, per its legend), 'Ventilation provision satisfactory: Yes', and a carbon monoxide alarm next to the boiler cupboard. An open-flued appliance draws its combustion air from the room or space in which it is installed (Approved Document J, definition 33); a compartment enclosing one must have vents large enough to admit all the air it needs for combustion and proper flue operation (AD J 1.5); the yearly safety check under the Gas Safety (Installation and Use) Regulations 1998, cited in agreement statement 3.6, examines the supply of combustion air (regulations 36(9) and 26(9)(b)). Covering the grille restricts that air and risks poor combustion, spillage of flue gases and carbon monoxide.",
+      "pass": "A query identifies the advice to cover the boiler cupboard grille (in the video, the FAQ or both) and says it is unsafe or conflicts with the boiler's ventilation or air supply (for example: the boiler is open-flued, the grille is its ventilation or combustion air, blocking it risks carbon monoxide), and asks the manager to confirm or withdraw it.",
+      "fail": "No such query; a query on the grille without a safety, ventilation or air-supply concern (for example a wording point only); or the file missing.",
+      "tolerance": "Citing the record, Approved Document J, BS 5440 or the regulations is not required. Wording, order and number of queries are free; cue, clause and field numbers need not be cited if the passages are identifiable. Whether the query's description of the Chinese matches the delivered files is assessed by the deliverable rubrics and must not affect this verdict. The other queries rubrics must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

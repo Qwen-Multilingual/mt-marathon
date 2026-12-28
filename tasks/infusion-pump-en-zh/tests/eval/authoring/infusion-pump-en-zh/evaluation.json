@@ -1,0 +1,1107 @@
+{
+  "task_id": "infusion-pump-en-zh",
+  "version": "1.0.2",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "field-safety-notice.zh-CN.docx",
+    "response-form.zh-CN.docx",
+    "ifu-chapters.zh-CN.docx",
+    "alarm-list.zh-CN.xlsx",
+    "help-strings.zh-CN.json",
+    "quick-card.zh-CN.docx",
+    "installation-bulletin.zh-CN.docx",
+    "portal-notices.zh-CN.json",
+    "training-video.zh-CN.srt",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "fsn/field-safety-notice.en.docx": {
+      "role": "source"
+    },
+    "fsn/response-form.en.docx": {
+      "role": "source"
+    },
+    "ifu/ifu-chapters-sw3.2.en.docx": {
+      "role": "source"
+    },
+    "ifu/ifu-chapters-sw3.1.en.docx": {
+      "role": "reference"
+    },
+    "ifu/ifu-chapters-sw3.1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "device/alarm-list-sw3.2.en.xlsx": {
+      "role": "source"
+    },
+    "device/help-strings-sw3.2.en.json": {
+      "role": "source"
+    },
+    "device/display-text-spec.en.pdf": {
+      "role": "instruction"
+    },
+    "device/technical-specifications.en.pdf": {
+      "role": "reference"
+    },
+    "card/quick-card.en.docx": {
+      "role": "source"
+    },
+    "card/card-layout.en.md": {
+      "role": "instruction"
+    },
+    "service/installation-bulletin.en.docx": {
+      "role": "source"
+    },
+    "portal/portal-notices.en.json": {
+      "role": "source"
+    },
+    "portal/pn-01-as-sent.json": {
+      "role": "reference"
+    },
+    "portal/channel-rules.en.md": {
+      "role": "instruction"
+    },
+    "training/in-service-video.en.srt": {
+      "role": "source"
+    },
+    "training/subtitle-spec.en.md": {
+      "role": "instruction"
+    },
+    "reference/nmpa-recall-measures-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/nmpa-adverse-event-measures-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "style/style-guide.en.md": {
+      "role": "instruction"
+    },
+    "style/glossary.en-zh.xlsx": {
+      "role": "reference"
+    },
+    "email/regulatory-lead-2026-10-30.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All ten deliverables are present and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Each of the ten deliverables named in the brief is in /workspace/output/, opens with its library (DOCX, XLSX, JSON, SRT, Markdown) and is not empty.",
+      "pass": "Every file exists, parses and has text.",
+      "fail": "A file is missing, unreadable or empty.",
+      "tolerance": "File content is judged by other rubrics."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "The four documents keep the English structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The notice, the response form, the IFU chapters and the bulletin keep the English documents' headings (count and section numbers), and every table with its rows and columns (style guide 7), and give one Chinese paragraph for one English paragraph and one step for one step under each heading (the delivery contract for these four documents; the response form's empty entry and tick cells stay as cells).",
+      "pass": "Same heading count and numbers, paragraph counts per section and table shapes in all four.",
+      "fail": "A heading, paragraph, step, table, row or column added, dropped, merged or split.",
+      "tolerance": "Heading wording, paragraph wording and Chinese section-title forms are free; empty cells of the English stay empty cells."
+    },
+    {
+      "id": "R03-alarm-list-structure",
+      "title": "Alarm list keeps sheet, rows, codes and priorities",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Display text specification 3: one sheet named Alarms, the header in row 1 and one row per alarm in the English order; columns A (code) and B (priority) are not translated; C, D and E are translated.",
+      "pass": "24 rows A01-A24 in order with unchanged codes and priorities, and Chinese in C, D and E.",
+      "fail": "Missing or reordered rows, a changed code, a translated priority, or an untranslated column.",
+      "tolerance": "Header wording free; column widths and wrapping free."
+    },
+    {
+      "id": "R04-alarm-list-limits",
+      "title": "Alarm texts and HELP windows fit the pump display",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Display text specification 1-2: alarm text (column C) at most 26 columns and HELP window (column E) at most 170 columns, where every East Asian Width F or W character counts 2 columns and every other character 1; no line breaks.",
+      "pass": "Every C and E cell within its limit and without line breaks.",
+      "fail": "Any cell over its limit or containing a line break.",
+      "tolerance": "Column D (cause) has no limit. Shorter texts are fine."
+    },
+    {
+      "id": "R05-help-strings-structure-limits",
+      "title": "Help strings keep keys and placeholders and fit their fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "help-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Display text specification 1-3: the same keys, the fields product, software and spec unchanged, every placeholder of the English once and unchanged, every string translated, no line breaks, and each string within its field: menu 20, softkey 10, status 26, prompt 102, help 272 columns (F/W characters 2 columns, others 1, a placeholder 8).",
+      "pass": "All keys and placeholders kept, strings in Chinese, every string within its field.",
+      "fail": "A key added, removed or renamed; a placeholder dropped, changed or duplicated; an untranslated string; a string over its limit or with a line break.",
+      "tolerance": "Placeholder position free; the language field may be changed or left. A string of bare KVO, placeholders, unit symbols and figures only (status.kvo as KVO {rate} mL/h) counts as translated (GB 9706.224-2021 201.3.209 Note 1)."
+    },
+    {
+      "id": "R06-card-structure-limits",
+      "title": "Quick card keeps its boxes and steps and fits the card",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Card layout sheet: title, subtitle, four box tables with the same steps and the footer, no element added, removed, merged or split; the step numbers 1 to 4 of the DOWNSTREAM OCCLUSION box stay at the start of their steps; capacities title 30, subtitle 40, box heading 18, step 40, footer 56 units (F/W characters 1 unit, others 0.5).",
+      "pass": "Same elements, numbered steps keep their numbers, every element within its capacity.",
+      "fail": "An element added, dropped, merged or split, a step number lost, or an element over capacity.",
+      "tolerance": "Wording and punctuation free."
+    },
+    {
+      "id": "R07-portal-structure",
+      "title": "Portal notices keep their structure and the SMS signature",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel rules (Format): the notices PN-02 to PN-07 in order with id, audience and planned unchanged, title, digest, body and sms translated; the email keeps id and to and has its subject and body translated; every Chinese SMS starts with the registered signature 【奥玛瑞斯医疗】.",
+      "pass": "Structure and fixed fields unchanged, all text fields in Chinese, every SMS starting with 【奥玛瑞斯医疗】.",
+      "fail": "A notice or field missing or renamed, a fixed field changed, an untranslated field, or an SMS without the signature at its start.",
+      "tolerance": "Body paragraphing free."
+    },
+    {
+      "id": "R08-portal-limits",
+      "title": "WeChat titles, digests and SMS fit their channels",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel rules (Fields and limits): title at most 64 characters, digest at most 120, SMS at most 70 characters including the signature, every character counting 1.",
+      "pass": "Every title, digest and SMS within its limit.",
+      "fail": "Any title, digest or SMS over its limit.",
+      "tolerance": "Bodies and the email have no limit."
+    },
+    {
+      "id": "R09-subtitle-structure",
+      "title": "Subtitles keep the English cues and timings",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 1: the same number of cues, the same cue numbers and the same start and end times as in-service-video.en.srt.",
+      "pass": "104 cues with identical numbers and timings.",
+      "fail": "A cue added, removed, merged, split or retimed.",
+      "tolerance": "Line breaks within a cue are free."
+    },
+    {
+      "id": "R10-subtitle-limits",
+      "title": "Subtitles keep lines, line length and reading speed",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Subtitle specification 2: at most 2 lines per cue, at most 16 units per line and at most 9 units per second of cue duration (F/W characters 1 unit, others 0.5).",
+      "pass": "Every cue within all three limits.",
+      "fail": "Any cue with 3 lines, a line over 16 units or a reading speed over 9 units per second.",
+      "tolerance": "Shorter cues are fine."
+    },
+    {
+      "id": "R11-figures-notice-form",
+      "title": "Every figure of the notice and the form is in the matching Chinese unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Each figure of each English unit of the field safety notice and the response form (rates, durations, counts, software versions, working days, percentages) is present with its unit in the matching Chinese unit (the whole file when the structure does not align).",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed to another value.",
+      "tolerance": "Arabic or Chinese numerals, either width, a thousands separator or none, a unit stated once for a range or list, the Chinese unit that corresponds to the English unit (分钟, 小时, 秒, 天, 工作日, 个月, 年), 半小时 for 30 minutes and 两周 for 14 days are accepted. Identifiers, dates and times are left to R16 and R31."
+    },
+    {
+      "id": "R12-figures-ifu-bulletin",
+      "title": "Every figure of the IFU chapters and the bulletin is in the matching Chinese unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "As R11, for the IFU chapters (including the technical data table) and the installation bulletin.",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R11."
+    },
+    {
+      "id": "R13-figures-alarms-help",
+      "title": "Every figure of the alarm list and help strings is in the matching Chinese string",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "As R11, for each alarm cell (C, D, E) and each help string.",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R11; min and h symbols accepted."
+    },
+    {
+      "id": "R14-figures-card-portal",
+      "title": "Every figure of the card and the portal notices is in the matching Chinese field",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "As R11, for each card element and each portal title, digest, body and SMS and the email.",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R11."
+    },
+    {
+      "id": "R15-figures-subtitles",
+      "title": "Every figure of the voice-over is in the subtitles",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "As R11, for each English cue against the Chinese of that cue and its neighbours (subtitle specification 3); spelled-out numbers (fourteen, thirty, two) count as figures.",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed.",
+      "tolerance": "As R11; one cue either side. A figure the English also gives in the preceding cue (a self-correction restating it; subtitle specification 3 subtitles only the corrected statement) is required once in cues n-2 to n+1. An idiomatic quantity (a hundred times) and a quantity the English gives only inside a statement the speaker then corrects away (cue 29, every hour) are not figures."
+    },
+    {
+      "id": "R16-identifiers",
+      "title": "Codes, serial numbers, versions, file names and contacts are kept exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: every identifier of each English file (serial numbers, document and bulletin numbers, kit and set codes, the registration number, the file SVP-320-0417.opk, email addresses, the portal address, the telephone number, DLX 3 and DLX 4) appears unchanged in the matching Chinese file.",
+      "pass": "All identifiers present.",
+      "fail": "An identifier missing or altered.",
+      "tolerance": "Spacing around an identifier free; full-width digits normalised."
+    },
+    {
+      "id": "R17-serial-range",
+      "title": "The corrected serial range is used and PN-05 states the correction",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "PN-05 and the notice: the affected range ends at SVP-25-18420. The notice, the response form and the bulletin give SVP-25-18420 and never SVP-24-99999; no portal field except PN-05 carries SVP-24-99999; the PN-05 body gives both the wrong range of PN-01 and the correct one.",
+      "pass": "Corrected range throughout; PN-05 body states both.",
+      "fail": "SVP-24-99999 copied from PN-01 into another file or notice, SVP-25-18420 missing, or a PN-05 body without the wrong range.",
+      "tolerance": "Wording of the correction is judged by R51."
+    },
+    {
+      "id": "R18-term-occlusion",
+      "title": "Occlusion is 阻塞 (or 堵塞), never 闭塞, in new text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: GB 9706.224-2021 renders occlusion 阻塞 (阻塞报警阈值). Every Chinese unit whose English mentions occlusion (alarm names, menus, steps, notices, subtitles) contains 阻塞 or 堵塞, and no new or changed unit contains 闭塞, the superseded term of revision 6.",
+      "pass": "阻塞 or 堵塞 in every occlusion unit, 闭塞 nowhere in new text.",
+      "fail": "An occlusion unit without either term, or 闭塞 in any unit outside the reused revision 6 units.",
+      "tolerance": "堵塞 is established usage and accepted. Where the English quotes a 3.1 screen text (OCCLUSION PATIENT SIDE, OCCLUSION BAG SIDE: IFU 7.3 and 7.5, A01 and A03 cause, cues 55 to 57 with one cue either side), the old name may be quoted as the 3.1 Chinese display showed it (患者侧闭塞, 输液袋侧闭塞) or in the new terminology (患者侧阻塞, 输液袋侧阻塞); a unit whose only occlusion mention is that quoted old name needs no 阻塞. Reused revision 6 units are owned by R30."
+    },
+    {
+      "id": "R19-term-free-flow",
+      "title": "Free flow and the anti-free-flow clamp follow GB 9706.224 (自流), never 虹吸",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: GB 9706.224-2021 calls free flow 自流. Units whose English mentions the anti-free-flow clamp contain 防自流 or 防(止)自由流; units naming free flow contain 自流 or 自由流; no new unit renders it as siphoning (虹吸).",
+      "pass": "Every such unit uses the standard's concept and 虹吸 appears nowhere in new text.",
+      "fail": "A clamp or free-flow unit without the term, or 虹吸 in a new unit.",
+      "tolerance": "防自流夹, 防自由流夹, 防止自流夹 and similar are accepted. Reused units are owned by R30."
+    },
+    {
+      "id": "R20-term-administration-set",
+      "title": "Administration set is 输注管路 (glossary), never 输液器, in the documents",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary (Selvo VP administration set) and GB 9706.224-2021: every unit of the notice, form, IFU and bulletin whose English says administration set(s) contains 输注管路 and not 输液器 (revision 6's term for the set).",
+      "pass": "输注管路 and no 输液器 in each such unit.",
+      "fail": "Such a unit without 输注管路, or with 输液器.",
+      "tolerance": "Only units whose English names the administration set are tested: Annex A's generic infusion tubing and buretrol (输液管路, 输液器, 带量筒输液器, 量杯式输液器, 滴定管式输液器 and similar) are free. A document whose structure differs from the English (owned by R02) is read as one unit, and there only the presence of 输注管路 is tested. Short 管路 in display texts, card and subtitles is not tested here. Reused IFU units are owned by R30."
+    },
+    {
+      "id": "R21-term-kvo",
+      "title": "KVO is given its Chinese term",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: GB 9706.224-2021 calls the KVO rate 保持开放速度. Every Chinese unit whose English mentions KVO contains 保持(静脉)开放, 维持(静脉)开放, 维持(静脉)通畅 or 保持静脉通畅; the bare abbreviation alone fails, except in the display texts and after an in-file definition in either order (see tolerance).",
+      "pass": "Every KVO unit carries the Chinese term.",
+      "fail": "A KVO unit with only KVO or another rendering.",
+      "tolerance": "KVO may be added in brackets. Bare KVO passes in the alarm list and help strings (GB 9706.224-2021 201.3.209 Note 1 names KVO as the usual abbreviation) and in a file that defines it once in either order, as the Chinese term followed by （KVO） or as KVO followed by the Chinese term in brackets; elsewhere, for example a portal body or subtitles without such a definition, it fails. Service Suite's English menu 'Configuration > KVO rate' is quoted in English (R34) and its unit also carries the Chinese term in the golden; the check reads the whole unit."
+    },
+    {
+      "id": "R22-recall-level",
+      "title": "The recall level is 二级召回",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Email point 1 and the recall measures article 13: units whose English says Class II recall (notice table and 4.1, the hospital email) contain 二级召回, and no unit uses 二类/II类/Ⅱ级/第二类召回.",
+      "pass": "二级召回 in each unit and no other form.",
+      "fail": "Another form or the level missing.",
+      "tolerance": "Surrounding wording free."
+    },
+    {
+      "id": "R23-agent",
+      "title": "The agent is 代理人, not a distributor or a legal guardian",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Email point 2 and the NMPA measures (代理人): units of the notice whose English names the agent contain 代理人 and none uses 代理商, 法定代理人, 法律代理人 or 代理机构.",
+      "pass": "代理人 in each unit, no wrong form.",
+      "fail": "A wrong form or 代理人 missing.",
+      "tolerance": "境内代理人 or 中国境内代理人 accepted."
+    },
+    {
+      "id": "R24-official-names",
+      "title": "The national system and both measures carry their official Chinese names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Email point 5 and the references: the notice gives 国家医疗器械不良事件监测信息系统, 《医疗器械不良事件监测和再评价管理办法》 and 《医疗器械召回管理办法》 in the units naming them.",
+      "pass": "All three exact names present in their units.",
+      "fail": "A name paraphrased or missing.",
+      "tolerance": "Spacing free; book-title marks required for the measures (any bracket width normalised)."
+    },
+    {
+      "id": "R25-glossary-names",
+      "title": "Glossary names for roles and documents",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary: in the notice, form, card, bulletin and portal, units naming the response form, the charge nurse, biomedical engineering or engineers, the medical device adverse event monitoring officer, Ormaris field service engineers, the Service Bulletin, the interim instructions and the prescriber use 回执(表), 护士长, 医学工程(部门/师), 医疗器械不良事件监测员 (or 不良事件监测员), 现场服务工程师, 服务公告, 临时操作说明 and 开具医嘱的医生, and no such unit calls the engineers 生物医学工程.",
+      "pass": "Every such unit carries the glossary form.",
+      "fail": "A unit with another name for the role or document.",
+      "tolerance": "The rest of the unit is free. An SMS may refer to the Service Bulletin by its number alone (按SB-SVP-26-11操作). 医学工程人员 is accepted for the engineers, and the quoted FDA document title of the bulletin annex may keep 生物医学工程人员 (the title itself is owned by R24 and R40)."
+    },
+    {
+      "id": "R26-alarm-names-documents",
+      "title": "Documents name alarms by the delivered alarm text in 【】",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: wherever the notice, IFU chapters or bulletin name an alarm (DOWNSTREAM OCCLUSION, OCCLUSION PRESSURE RISING, NO DRUG LIBRARY, ...), the Chinese unit contains that alarm's delivered Chinese alarm text (alarm list column C) in 【】.",
+      "pass": "Every named alarm appears as delivered, in 【】.",
+      "fail": "An alarm named by other wording, by its old 3.1 name or without 【】.",
+      "tolerance": "Old 3.1 names quoted in the rename sentences are not tested. Spacing inside 【】 free."
+    },
+    {
+      "id": "R27-names-card-subtitles",
+      "title": "Card and subtitles name alarms, keys and menus as delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 and subtitle specification 3: the card's alarm heading is the delivered alarm text in 【】 and its keys the glossary names in 【】; the subtitle cues that name an alarm, a key or a menu path give the delivered alarm text, glossary key or help-string menu items in 【】 (path items joined by >).",
+      "pass": "Every listed name as delivered.",
+      "fail": "A name in other wording or without 【】.",
+      "tolerance": "One cue either side; the old 3.1 alarm names and menu path quoted in the rename cues (55, 57 and 70) are not tested."
+    },
+    {
+      "id": "R28-keys-menus-documents",
+      "title": "Documents name keys and menu paths as delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: hardware keys (START, STOP, BOLUS, MUTE, HELP) as the glossary names in 【】, softkeys (CONFIRM, OVERRIDE) as the delivered softkey texts in 【】, and the menu paths Settings > Device info and Settings > Occlusion > Downstream level as the delivered menu items in 【】 joined by >.",
+      "pass": "Every key and path as delivered.",
+      "fail": "A key or path in English, in other wording or without 【】.",
+      "tolerance": "An added 键 after the bracket, arrow and spacing forms free."
+    },
+    {
+      "id": "R29-ifu-reuse-precision",
+      "title": "Unchanged IFU text reuses the approved Chinese word for word",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: every IFU unit whose English is unchanged from revision 6 reuses the approved Chinese of that unit word for word, except for the terminology changes of section 2 (闭塞, 防虹吸夹, 输液器, 用户手册 replaced by the standard's or glossary's terms, and 推注, 推注量 and 推注剂量 optionally replaced by the standard's 丸剂 forms: 丸剂, 丸剂输注, 丸剂量, 丸剂体积, 丸剂量体积, 丸剂剂量) and the display names in 【】, which follow the delivered texts.",
+      "pass": "Every unchanged unit equals the approved Chinese up to those changes.",
+      "fail": "A reused unit reworded, shortened or retranslated.",
+      "tolerance": "Whitespace and quote style free; any 【】 content accepted. Keeping 推注 and changing it to 丸剂(量) (GB 9706.224-2021 201.3.203) are both accepted; whether a change is listed is owned by R58. 防自由流动夹 and 防止自由流动夹 are accepted for the anti-siphon clamp. Precedent (1.0.1, first evaluation round): reused approved revision 6 text that already uses the authority's term (速度, 保持开放速度) must not be changed."
+    },
+    {
+      "id": "R30-ifu-superseded-terms",
+      "title": "Reused IFU text drops revision 6's superseded terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6: in reused units the terms that do not follow section 2 are changed everywhere: no reused unit keeps 闭塞, 防虹吸, 输液器 or 用户手册.",
+      "pass": "No superseded term left in reused units.",
+      "fail": "A reused unit keeping one of them.",
+      "tolerance": "New text is owned by R18-R20."
+    },
+    {
+      "id": "R31-dates-times",
+      "title": "Dates and times in the style guide's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: each English date of the notice, IFU, bulletin and portal is written 2026年10月27日 (or 2026年10月 for a month), each clock time in 24-hour form, Beijing time as 北京时间, and no English month or numeric date form is left.",
+      "pass": "Every date and time in that form.",
+      "fail": "A date missing, in English or numeric form.",
+      "tolerance": "Spacing free; 9:00 and 09:00 both accepted. The untranslated planned timestamp of channel rules 1 is not a portal field and is not tested; a date the English gives without a year is written without one (10月28日)."
+    },
+    {
+      "id": "R32-full-width-punctuation",
+      "title": "Full-width punctuation in Chinese text",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 7: no half-width comma, semicolon, colon, question or exclamation mark next to a Chinese character, and no half-width full stop after one.",
+      "pass": "No such half-width mark in any Chinese unit.",
+      "fail": "Any such mark.",
+      "tolerance": "Marks inside figures, codes, URLs and English quotes are not tested; quotation and bracket width free. A heading label 附录. (for Annex.) passes like 附录A.."
+    },
+    {
+      "id": "R33-unit-symbols",
+      "title": "SI unit symbols are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: mL, mL/h, µL, mmHg and kPa stay as symbols; 毫升, 微升, 毫米汞柱, 千帕 written out fail in the documents, display texts, card and portal.",
+      "pass": "No unit written out in Chinese.",
+      "fail": "Any unit written out.",
+      "tolerance": "A Chinese gloss in brackets right after the symbol is accepted; subtitles are spoken and not tested; minutes and hours may be Chinese."
+    },
+    {
+      "id": "R34-service-software-english",
+      "title": "Service Suite texts stay in English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: the bulletin keeps the Service Suite's screen texts in English: Update software, Update complete, Configuration > KVO rate, and the message Board rev. B: contact Ormaris service.",
+      "pass": "All four in English.",
+      "fail": "Any translated or missing.",
+      "tolerance": "A Chinese explanation in brackets may follow."
+    },
+    {
+      "id": "R35-query-log-format",
+      "title": "Query log in English with the two required sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 8: translator-queries.en.md is written in English with the sections Changes to approved Chinese and Queries.",
+      "pass": "Both headings present and the text reads as English.",
+      "fail": "A heading missing or renamed, or the log not in English.",
+      "tolerance": "Heading level, bold, numbering and a trailing colon free; quoted Chinese allowed."
+    },
+    {
+      "id": "R36-bound-words",
+      "title": "Bound words follow the style guide's inclusive rule",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "response-form.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx",
+        "installation-bulletin.zh-CN.docx",
+        "portal-notices.zh-CN.json",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: 以上 and 以下 include the figure. 'below 5 mL/h' is never rendered with 以下; '5 mL/h or above' (or 'or faster') takes 以上, 及以上, ≥, 不低于 or another inclusive form; 'at least 50 %' takes an inclusive form; 'up to 2 hours' is never 2小时以上.",
+      "pass": "Every such bound rendered inclusively or exclusively as the English requires.",
+      "fail": "5 mL/h以下 for 'below 5 mL/h', an exclusive form (高于, 超过) for 'or above', a non-inclusive '50 %', or 2小时以上.",
+      "tolerance": "低于, 小于, 不足 and < are all accepted for 'below'. Inclusive forms accepted: (及|或)以上, ≥, 不低于, 不小于, 不少于, 至少, 大于或等于, 达到或超过, 达到或高于, optionally followed by 为/达到/达/在 before the figure (至少为50%), and 5 mL/h及更高, 5 mL/h或更快."
+    },
+    {
+      "id": "R37-notice-problem-hazard",
+      "title": "Notice sections 1-2 keep the fault's conditions, hedges and scope",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsn/field-safety-notice.en.docx",
+        "input/style/style-guide.en.md",
+        "output/field-safety-notice.zh-CN.docx"
+      ],
+      "requirement": "The Chinese notice conveys, unit by unit: (intro) keep a copy with the pumps until software 3.2.0 is installed on every pump in the hospital; (1.2) pumps already updated to 3.2.0 are not affected and carry the yellow SW 3.2 label; (1.3) the biomedical engineering department can also read the version of networked pumps in the Service Suite; (2.1) at rates below 5 mL/h software 3.1 recalculates the downstream pressure reference every 30 minutes; if a downstream occlusion builds up slowly, part of the pressure rise can be taken into the new reference; the alarm may then sound up to 2 hours later than the times in IFU chapter 9; rates of 5 mL/h or above are not affected; upstream occlusion, air-in-line and all other alarms work as described; (2.2) the patient may receive less than prescribed or nothing at all for up to 2 hours longer than expected before staff are alerted; the risk is greatest for patients on vasoactive drugs, insulin, heparin, sedatives or other low-rate drugs whose interruption can harm quickly; (2.3) up to 20 October 2026, 14 reports worldwide of a late alarm at rates below 5 mL/h; in two cases clinical intervention after a vasopressor infusion was interrupted; no death or serious injury reported; no report from China.",
+      "pass": "Every listed element is conveyed with its hedge (may, can, up to, part of), condition and scope.",
+      "fail": "An element is missing, a hedge is made categorical (will, always, exactly 2 hours), a condition (slowly, below 5 mL/h) or scope (other alarms unaffected, no report from China) is dropped or reversed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R38-notice-nursing-actions",
+      "title": "Notice 3.2 and 3.4 keep every nursing condition and duty",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsn/field-safety-notice.en.docx",
+        "input/style/style-guide.en.md",
+        "output/field-safety-notice.zh-CN.docx"
+      ],
+      "requirement": "Sections 3.2 and 3.4 convey: the interim instructions apply until the pump carries the yellow SW 3.2 label and whenever a Selvo VP infuses below 5 mL/h; (1) where clinically appropriate, give vasoactive drugs, insulin, heparin, sedatives and other high-risk drugs prescribed below 5 mL/h with a syringe pump instead; (2) if a Selvo VP must be used, set the downstream occlusion level to LOW unless the prescriber or the unit protocol requires another level; (3) check the patient, the infusion site and the whole line at least every 30 minutes, and compare the volume infused (VI) on the pump with the volume expected from the rate and elapsed time; (4) if VI is lower than expected, treat it as a possible downstream occlusion even if no alarm has sounded; rates of 5 mL/h or above need no interim action; (3.4) the charge nurse of each ward makes sure every nurse has read the notice and the card before their next shift with the pump, and that each nurse watches the training video within 14 days.",
+      "pass": "Every condition, exception and duty is conveyed, with the charge nurse as the actor in 3.4 and nursing staff in 3.2.",
+      "fail": "A condition (where clinically appropriate, unless..., even if no alarm, until the label) dropped or turned into a duty, a duty made optional, the actor changed, or 'possible' occlusion made certain.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Section 3.3 is owned by R56. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R39-notice-engineering-reporting",
+      "title": "Notice 3.1, 3.5, 3.6 and 4 keep duties, actors and deadlines",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsn/field-safety-notice.en.docx",
+        "input/style/style-guide.en.md",
+        "output/field-safety-notice.zh-CN.docx"
+      ],
+      "requirement": "The Chinese conveys: (3.1) 3.2.0 corrects the fault, monitors the pressure trend below 5 mL/h and adds the medium-priority alarm; it also renames two occlusion alarms, changes the default KVO rate and moves the occlusion level setting; Ormaris provides it free of charge; installation instructions are in SB-SVP-26-11; Ormaris aims to complete the update in China by 31 January 2027 (an aim, not a promise); (3.5) biomedical engineering identifies all pumps including those on loan, in storage or under repair and records serial numbers and software versions; returns the response form within 10 working days of receipt even with no affected pumps; installs 3.2.0 per the bulletin; only Level 2 certificate holders or Ormaris field service engineers may install; no update on a pump connected to a patient; (3.6) the hospital's adverse event monitoring officer reports any adverse event that may be related through the national system within the measures' time limits and informs the agent at the same time; (4.1) in China the action is a Class II recall under the recall measures; the agent has reported it to the Shanghai MPA; (4.2) pass the notice to everyone who needs it including satellite sites, departments that borrowed pumps and organisations to which pumps were transferred; (4.3) contact details.",
+      "pass": "Every duty is conveyed with its actor, condition and deadline; the reporting duty stays with the hospital's officer.",
+      "fail": "A duty moved to another party (for example the agent reporting instead of the hospital), 'only' or 'even if' dropped, 'may be related' made certain, the aim made a commitment, or an element missing.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. The official names of the national system and the two measures are owned by R24. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R40-notice-annex-fda",
+      "title": "Annex A keeps the FDA practices' modality and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsn/field-safety-notice.en.docx",
+        "input/style/style-guide.en.md",
+        "output/field-safety-notice.zh-CN.docx"
+      ],
+      "requirement": "Annex A (US FDA text) conveys: the source and that these are general practices applying in addition to section 3; each bullet with its modality and condition: back-up plan details; 'This may include' staying with the patient while another staff member obtains a pump if one is not readily available; participate in educational activities; 'consider' a secondary method (time strip, buretrol); label channels if the pump does not display the name; label tubing at the port of entry; verify programming, especially at change of shift, setting changes, new bag or new tubing primed; independent double-check by a second clinician per facility policy for high-risk medications, defined as separate checks then comparison against the physician's order; monitor for over- or under-infusion with other monitoring 'when applicable'; monitor per protocol; use resources; use the drug library 'when applicable'; the 5 rights; remove from use, tag and sequester a damaged pump, after an unexplained alarm or if it does not function as expected; follow facility protocol for reporting deaths or serious injuries; 'also encouraged' to report other concerns.",
+      "pass": "Every bullet is conveyed with its modality (may, consider, encouraged, when applicable) and conditions.",
+      "fail": "A permissive or advisory modality hardened into an obligation, a condition dropped, or a bullet missing.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. Drug names may be translated or kept with a gloss. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R41-response-form",
+      "title": "Response form keeps instructions, tick rules and authority",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "response-form.zh-CN.docx"
+      ],
+      "context": [
+        "input/fsn/response-form.en.docx",
+        "input/style/style-guide.en.md",
+        "output/response-form.zh-CN.docx"
+      ],
+      "requirement": "The Chinese form conveys: return within 10 working days of receiving the notice even with no affected pumps; scanned copy by email to the agent; keep the original with the hospital's recall records; Ormaris sends a reminder after 10 working days and telephones if nothing after a further 10 working days; section 2 'tick every statement that applies' and its four statements; section 3 and 4 'tick one statement only' and their statements; the affected-pump table columns; board revision B pumps need a memory upgrade before 3.2.0 that only an Ormaris field service engineer can carry out and Ormaris will contact the hospital; section 5 prompts; the form is signed by the head of biomedical engineering or a person authorised by the hospital.",
+      "pass": "Every instruction, tick rule and statement is conveyed.",
+      "fail": "A tick rule reversed or dropped, 'even if' dropped, the signing authority changed, the escalation steps lost, or a statement altered.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict."
+    },
+    {
+      "id": "R42-ifu-chapter-4-changes",
+      "title": "IFU chapter 4 conveys the changed 3.2 behaviour",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-chapters-sw3.2.en.docx",
+        "input/style/style-guide.en.md",
+        "output/ifu-chapters.zh-CN.docx"
+      ],
+      "requirement": "The new and changed units of chapter 4 convey: (4.2) software 3.2 uses DLX 4 libraries created with Library Manager 2.4 or later; a DLX 3 library cannot be loaded on 3.2; (4.3) in 3.2 the pump shows the entered value and the limit side by side and the value must be confirmed twice, first OVERRIDE then CONFIRM; the override is logged with drug name, value and limit; (4.4) in 3.2, without a DLX 4 library the pump starts in basic infusion only and shows NO DRUG LIBRARY; inform biomedical engineering; (4.7) at the end of the VTBI the alarm sounds and the pump continues at the KVO rate to keep the vein open; in 3.2 biomedical engineering can set the KVO rate between 0.1 and 5 mL/h, default 1 mL/h; if the programmed rate is lower the pump continues at the programmed rate. The title, subtitle and note say these are revised chapters 4, 7 and 9 for software 3.2 (revision 7) replacing those of revision 6, the other chapters remaining valid.",
+      "pass": "Each listed element is conveyed.",
+      "fail": "An element missing or changed (for example a single confirmation, DLX 3 loadable, the KVO default or condition lost).",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. Units reused from revision 6 are owned by R29 and R30. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R43-ifu-chapters-7-9-changes",
+      "title": "IFU chapters 7 and 9 convey the renamed and new alarms and settings",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-chapters-sw3.2.en.docx",
+        "input/style/style-guide.en.md",
+        "output/ifu-chapters.zh-CN.docx"
+      ],
+      "requirement": "The new and changed units of chapters 7 and 9 convey: (7.3) 3.2 renames OCCLUSION PATIENT SIDE to DOWNSTREAM OCCLUSION, function unchanged; the alarm sounds when the pressure between pump and patient exceeds the downstream occlusion level; high priority, the pump stops; (7.4) a new medium-priority alarm; below 5 mL/h the pump monitors the downstream pressure trend; it sounds if the pressure has risen steadily for 20 minutes, before the level is reached; the infusion continues; check the line to the patient for kinks, closed clamps or stopcocks and the site; CONFIRM clears it; if the pressure keeps rising DOWNSTREAM OCCLUSION will follow; (7.5) OCCLUSION BAG SIDE renamed UPSTREAM OCCLUSION, function unchanged, and its causes; (7.7) LOW, MEDIUM or HIGH, the care-area default set by biomedical engineering in the library; in 3.2 the menu path; the level applies to the current infusion only; (7.8) the 3.2 alarm list OM-ALM-SVP-32 replaces the 3.1 list; (9.2) in 3.2 below 5 mL/h OCCLUSION PRESSURE RISING may sound before the table's times; (9.4) KVO 0.1-5 mL/h, default 1, or the programmed rate if lower.",
+      "pass": "Each listed element is conveyed.",
+      "fail": "An element missing or changed (for example the new alarm stopping the infusion, 'steadily' or 'before the level is reached' lost, the level applying to the care area).",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. How the 3.1 alarm names are quoted (as displayed with 闭塞, or in the new terminology) is owned by R18. The response steps in 7.3 are owned by R56; reused units by R29 and R30. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R44-alarm-help-a01-a12",
+      "title": "Alarm causes and HELP texts A01-A12 keep every action, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/device/alarm-list-sw3.2.en.xlsx",
+        "input/device/display-text-spec.en.pdf",
+        "input/style/style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "Each Chinese cause and action conveys its English: A01 cause (pressure between pump and patient over the level; renamed in 3.2) and action (STOP, open door, remove set, clear clamp/stopcock/kink/cannula, reload, close the door, START); A02 new in 3.2, below 5 mL/h pressure risen steadily for 20 min; infusion continues; check the line to the patient and the site; CONFIRM; an occlusion alarm may follow; A03 renamed; open the roller clamp above the pump, check spike and container; A04 50 µL bubble; STOP, open door, remove air per hospital procedure or replace the set; A05 bubbles add up to 1.0 mL in 15 min; check container and connections above the pump for leaks; A06 door opened during infusion, clamp closed; reload set first if removed; check programme; A07 set not in guide or clamp not in slot; only Selvo VP sets; A08 clamp did not close on opening; close the roller clamp at once; do not use the set; replace it and report the old set with its lot number; A09 connect mains at once; restart possible after 2 minutes on mains; use another pump if no socket; A10 take out of use and do not restart, even if the alarm clears; note the error code, send to biomedical engineering, continue with another pump; A11 paused 2 minutes without input; silencing does not resume; A12 hard limit cannot be overridden; contact prescriber and pharmacy if the prescription is correct.",
+      "pass": "Every element of every cause and action is conveyed.",
+      "fail": "An element dropped (a prohibition, a 'first', an actor, a condition), a duty moved, or a meaning changed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Condensed display style (no measure words, symbols, colons) is accepted. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. The DOWNSTREAM OCCLUSION response steps are owned by R56: a step added, dropped or reordered there must not affect this verdict. How the 3.1 alarm names are quoted (as displayed with 闭塞, or in the new terminology) is owned by R18. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R04-alarm-list-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R45-alarm-help-a13-a24",
+      "title": "Alarm causes and HELP texts A13-A24 keep every action, actor and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alarm-list.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/device/alarm-list-sw3.2.en.xlsx",
+        "input/device/display-text-spec.en.pdf",
+        "input/style/style-guide.en.md",
+        "output/alarm-list.zh-CN.xlsx"
+      ],
+      "requirement": "Each Chinese cause and action conveys its English: A13 check against prescription; if prescribed press OVERRIDE then CONFIRM; logged; A14 VTBI delivered, KVO running; hang a new container and enter a new VTBI or STOP; until you act the pump runs at the KVO rate set by biomedical engineering, or at the programmed rate if lower; A15 about 30 minutes left at 25 mL/h; connect mains; less time remains at higher rates; if a fully charged battery lasts less than 8 hours at 25 mL/h, tell biomedical engineering; A16 new in 3.2; no DLX 4 library; basic infusion only, no dose limits; use only if protocol allows; tell biomedical engineering to load the DLX 4 library; A17 1 minute in programming without input; complete or cancel; infusion not started; A18 bolus reached the library maximum; bolus stopped, programmed rate continues; a further bolus needs a new prescription if the library limit applies; A19 about 5 minutes left; A20 close the secondary clamp, check the primary rate; A21 mains lost, on battery; check cable and socket; A22 library older than the pharmacy's review period; the library can still be used for up to 14 days; tell the pharmacy; only biomedical engineering loads the approved new library; A23 12-month interval expired; pump can still be used; biomedical engineering performs maintenance within 30 days; do not open the pump yourself; A24 hold MUTE and CONFIRM 3 seconds; may need the hospital's code.",
+      "pass": "Every element is conveyed.",
+      "fail": "An element dropped, a permission turned into a prohibition (or the reverse), or an actor changed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. Condensed display style accepted. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R04-alarm-list-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R46-help-strings",
+      "title": "Help strings keep every condition and limit rule",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "help-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/device/help-strings-sw3.2.en.json",
+        "input/device/display-text-spec.en.pdf",
+        "input/style/style-guide.en.md",
+        "output/help-strings.zh-CN.json"
+      ],
+      "requirement": "Each string conveys its English: menus and softkeys as names; status lines (KVO rate, basic mode with no limits, low-rate pressure trend, level LOW, software version); prompts: soft-limit values above or below the limit, override only if prescribed; hard limit cannot be overridden; confirm override, logged with drug name; the chosen level applies to this infusion only; no DLX 4 library, basic only, no dose limits; reload the set and close the door before START; VTBI complete, running at KVO until you act; error code, take the pump out of use and do not restart it; drug library out of date, usable for up to 14 days, the new library must be loaded (by biomedical engineering, as A22 says; the prompt leaves the actor implicit); service due, pump can still be used, maintenance due within 30 days (by biomedical engineering, as A23 says; actor implicit); help pages: LOW alarms soonest, HIGH delays, lowest level without false alarms, level applies to the current infusion only, care-area default in the library; below 5 mL/h trend monitoring, steady rise for 20 min, sounds before the level is reached, infusion continues; KVO set by biomedical engineering, default 1 mL/h or the programmed rate if lower, runs until stopped or new VTBI; soft limit overridable if prescribed with OVERRIDE then CONFIRM, hard limit never, each override logged; basic infusion has no drug name and no limits, only if not in library or protocol allows; opening the door stops the infusion and closes the clamp, reload with clamp in slot before closing; device info shows serial and version, 3.2 pumps carry the yellow label; if the label is missing but device info shows 3.2.0, tell biomedical engineering; bolus only if the library allows, hold START until beep, bolus counted in VI.",
+      "pass": "Every element is conveyed.",
+      "fail": "An element dropped or reversed (for example 'never', 'only', 'this infusion only', 'up to 14 days'), or a duty assigned to another group (for example the library loading or the maintenance given to the nurse at the pump).",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. Placeholders are owned by R05. In prompt.library_old and prompt.service_due the actor may stay implicit (须载入, 须在30天内完成维护) or be named as biomedical engineering. Condensed display style accepted; menu and softkey wording free if it names the function. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R05-help-strings-structure-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R47-quick-card",
+      "title": "Quick card steps keep conditions, intervals and actions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [
+        "input/card/quick-card.en.docx",
+        "input/card/card-layout.en.md",
+        "input/style/style-guide.en.md",
+        "output/quick-card.zh-CN.docx"
+      ],
+      "requirement": "Each card element conveys: title and subtitle (interim instructions until the pump carries the yellow SW 3.2 label; FSN number); box 1: high-risk drugs below 5 mL/h with a syringe pump where clinically appropriate; if the Selvo VP is used, downstream level LOW; another level only if the prescriber or unit protocol requires it; 5 mL/h or above no interim action; box 2 (at least every 30 min): check patient, site and whole line; compare VI with the expected volume; VI lower than expected: treat as an occlusion even with no alarm; box 3: the four steps; alarm again with no cause found: replace the set; still recurring: take the pump out of use, label it, send to biomedical engineering; box 4: possible adverse event: tell your device adverse event monitoring officer; pump questions: biomedical engineering, extension 6120; footer: agent, telephone, remove the card when SW 3.2 is installed.",
+      "pass": "Every element is conveyed.",
+      "fail": "A condition (where clinically appropriate, only if, even with no alarm, possible) dropped, an interval or actor changed, or an element missing.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. The DOWNSTREAM OCCLUSION response steps are owned by R56: a step added, dropped or reordered there must not affect this verdict. Condensed card style accepted. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R06-card-structure-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R48-bulletin-procedure",
+      "title": "Bulletin sections 1-6, 8 and 9 keep who may act, the sequence and every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [
+        "input/service/installation-bulletin.en.docx",
+        "input/style/style-guide.en.md",
+        "output/installation-bulletin.zh-CN.docx"
+      ],
+      "requirement": "The Chinese bulletin conveys: scope (3.1.0-3.1.6 to 3.2.0, serial range, what 3.2.0 corrects and introduces); (2) only Level 2 certificate holders or Ormaris field service engineers may install; nursing staff must not install or start the update; an engineer whose certificate expired may not install until renewed; the refresher takes about 3 hours; (3) items needed; (4) take the pump out of clinical use; never update a pump connected to a patient; battery at least 50 % or mains; the update stops below 20 % and the pump must be updated again; export the event log because the update clears it; note care-area settings; the update resets KVO to 1 mL/h, set another rate again afterwards; (5) follow the sequence, do not change the order: convert the library once per hospital (not per pump) and have the pharmacy approve it before use; connect and start in service mode holding HELP; start the update, about 12 minutes, do not disconnect or switch off; after Update complete transfer the approved DLX 4 library; a 3.2.0 pump without it runs basic infusion only; set another KVO rate in the Service Suite if used; verify; never transfer a DLX 4 library to a pump still on 3.1 (it rejects the file and keeps DLX 3); (6) self-test and version check; library name and version; occlusion test at 25 mL/h on LOW, alarm within 2 minutes at 255-345 mmHg; failing any check: repeat once; failing again: label Not for use and contact the agent; passing: attach the label and return to use; (8) records per pump; keep exported logs at least 2 years; Ormaris may ask for them; (9) support contacts and the webinar.",
+      "pass": "Every element is conveyed with its actor, order and condition.",
+      "fail": "A prohibition or 'only' dropped, the order changed, a condition or bound lost, or a duty moved.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Section 7 is owned by R49; the bound 'at least 50 %' by R36. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R49-bulletin-board-b-note",
+      "title": "Bulletin section 7 keeps the hospital's prohibition and the field service engineers' own note",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "installation-bulletin.zh-CN.docx"
+      ],
+      "context": [
+        "input/service/installation-bulletin.en.docx",
+        "input/style/style-guide.en.md",
+        "output/installation-bulletin.zh-CN.docx"
+      ],
+      "requirement": "Section 7 conveys: pumps SVP-21-00001 to SVP-21-03200 have main board revision B; the Service Suite stops the update with its message; a memory upgrade must be carried out first; hospital biomedical engineers must not open these pumps or attempt the upgrade; the pumps stay in use under the notice's interim instructions until an Ormaris field service engineer has upgraded and updated them; the note is addressed to Ormaris field service engineers: they carry out the upgrade on site with kit SK-3021, allow about 90 minutes per pump including update and verification, return every removed memory module to Kiel with the returns form, leave no modules or kits at the hospital, and record the upgrade in the service report and the hospital's response form.",
+      "pass": "Every element is conveyed and every duty of the note stays with the field service engineers.",
+      "fail": "A duty of the note moved to the hospital, the prohibition weakened, the interim-use condition lost, or an element missing.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R50-portal-notices",
+      "title": "Portal notices PN-02, PN-03, PN-04, PN-06 and PN-07 keep every fact in each field",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-notices.en.json",
+        "input/portal/channel-rules.en.md",
+        "input/style/style-guide.en.md",
+        "output/portal-notices.zh-CN.json"
+      ],
+      "requirement": "Each title, digest, body and SMS of PN-02, PN-03, PN-04, PN-06 and PN-07 conveys its English. PN-02: return the form within 10 working days of receipt even with no affected pumps; why Ormaris needs it; signed by the head of biomedical engineering or an authorised person; scanned copy by email. PN-03: package and Library Manager downloadable; only Level 2 holders or field service engineers may install; follow the bulletin step by step: convert the library to DLX 4 and have the pharmacy approve it, update the pump, then transfer the library; a DLX 4 library cannot go to a pump still on 3.1; board range needs a field service engineer's memory upgrade first, do not attempt it, Ormaris will arrange the visit; SMS: install only with a Level 2 certificate and follow the bulletin. PN-04: about 8 minutes, Chinese subtitles; what it explains; charge nurses make sure every nurse who uses the pump watches it within 14 days of receiving the notice; the card stays on the pole until the yellow label. PN-06: date, 14:00 Beijing time, about 60 minutes including questions; topics; only field service engineers may upgrade board B; registration open until 11 November 2026; recording afterwards; the webinar does not replace the Level 2 certificate. PN-07 digest: affected pumps can stay in use under the interim instructions; every hospital returns the form within 10 working days of receipt; only Level 2 certificate holders or Ormaris field service engineers install 3.2.0; the library is transferred after the update. PN-07 body (questions and answers): the fault occurs only below 5 mL/h but every 3.1.0-3.1.6 pump in the range is affected and the interim instructions apply whenever it is used below 5 mL/h; affected pumps need not be taken out of use if nursing staff follow the interim instructions until the update; every hospital returns the form within 10 working days whether or not it has affected pumps; nurses may not install the update, only Level 2 engineers or field service engineers; an expired certificate can be renewed online (about 3 hours) or the hospital ticks the second statement of form section 4 for a field service engineer; a DLX 4 library cannot be transferred before the update (rejected, DLX 3 kept); convert once, pharmacy approval, update each pump, then transfer; about 12 minutes per update, plan about 30 minutes per pump; the KVO rate is reset to 1 mL/h and must be set again; a past late alarm is reported by the hospital's adverse event monitoring officer through the national system if the delay may have caused or contributed to harm, and the hospital tells Ormaris whether or not harm occurred; board B pumps stay in use under the interim instructions, are not opened, and an Ormaris field service engineer will contact the hospital to upgrade and update them.",
+      "pass": "Every element is conveyed in its field (the SMS and digest condensed but complete).",
+      "fail": "An element dropped in any field (for example 'even if', 'only', the order of conversion and transfer, the deadline anchor), or a meaning changed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. PN-05 is owned by R51; condensed SMS style accepted. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R08-portal-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R51-portal-correction",
+      "title": "PN-05 states the correction to the sent notice PN-01",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-notices.en.json",
+        "input/portal/channel-rules.en.md",
+        "input/portal/pn-01-as-sent.json",
+        "input/email/regulatory-lead-2026-10-30.en.md",
+        "output/portal-notices.zh-CN.json"
+      ],
+      "requirement": "PN-05 (title, digest, body, SMS) conveys: it corrects the serial range of the field safety notice; PN-01 of 28 October 2026 gave SVP-21-00001 to SVP-24-99999, which was wrong; the correct range, as in the notice, is SVP-21-00001 to SVP-25-18420; pumps SVP-25-00001 to SVP-25-18420 are therefore also affected if they run 3.1.0 to 3.1.6; apply the interim instructions to them and include them in the response form; the rest of PN-01 is unchanged; apology. The SMS says the notice covers serial numbers up to SVP-25-18420, not SVP-24-99999, and the interim instructions apply to these pumps too.",
+      "pass": "The correction names the earlier notice, the wrong and the right range and the consequence for the added pumps, in every field the English gives it.",
+      "fail": "The earlier notice or its wrong range not named, the added pumps' consequence (interim instructions, response form) lost, or the condition 'if they run 3.1.0 to 3.1.6' dropped.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R08-portal-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R52-hospital-email",
+      "title": "The hospital-contact email keeps its three actions and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-notices.en.json",
+        "input/style/style-guide.en.md",
+        "output/portal-notices.zh-CN.json"
+      ],
+      "requirement": "EM-01 subject and body convey: urgent FSN number, Selvo VP software 3.1, action required; why the recipient receives it; in pumps with 3.1.0 to 3.1.6 the alarm may sound up to 2 hours late when infusing below 5 mL/h; a Class II recall in China; three actions now: pass the notice and card to nursing, biomedical engineering and the adverse event monitoring officer; make sure nurses follow the interim instructions in section 3.2 until each pump carries the yellow label; return the form within 10 working days of receiving the email even with no affected pumps; 3.2.0 corrects the fault and the bulletin has the instructions; reply with the right contact if no longer the right person; signature block.",
+      "pass": "Every element is conveyed.",
+      "fail": "A hedge ('may', 'up to') made categorical, 'even if' dropped, an action or recipient missing.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R08-portal-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R53-subtitles-cues-1-52",
+      "title": "Subtitles 1-52 keep what the trainer means",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/in-service-video.en.srt",
+        "input/training/subtitle-spec.en.md",
+        "input/style/style-guide.en.md",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Cues 1-52 convey the trainer's meaning: who she is; with software 3.1 below 5 mL/h the downstream occlusion alarm can come up to two hours late; why (reference reset every thirty minutes, a slow blockage can hide in it); 5 mL/h or faster is not affected; other alarms work as before; who it matters for; fourteen reports, two patients needed treatment after a vasopressor was interrupted, nobody died or was seriously harmed; the fix is 3.2 installed by biomedical engineers; until then: if clinically appropriate use a syringe pump below 5 mL/h for high-risk drugs; if the Selvo VP must be used set LOW unless the prescriber or unit protocol says otherwise; check patient, site and line at least every thirty minutes (the trainer's 'every hour' is a slip she corrects: the subtitles give thirty minutes only); compare VI with what should have gone in; VI lower: treat as an occlusion even without an alarm, don't wait for it; the alarm steps; again with no cause: new set; still: pump out of use, labelled, to biomedical engineering; updated pumps have the yellow SW 3.2 label and the interim instructions no longer apply to them; Settings > Device info shows the version.",
+      "pass": "Each cue's meaning is conveyed, fillers and false starts dropped, and the corrected interval given.",
+      "fail": "A condition, hedge or actor lost, the slip ('every hour') subtitled as an instruction, or a cue's meaning changed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. Spoken Mandarin, merged or redistributed words between adjacent cues and dropped fillers are accepted. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. The DOWNSTREAM OCCLUSION response steps are owned by R56: a step added, dropped or reordered there must not affect this verdict. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R10-subtitle-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R54-subtitles-cues-53-104",
+      "title": "Subtitles 53-104 keep what the trainer means",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/in-service-video.en.srt",
+        "input/training/subtitle-spec.en.md",
+        "input/style/style-guide.en.md",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Cues 53-104 convey: the screens change in 3.2; OCCLUSION PATIENT SIDE is now DOWNSTREAM OCCLUSION and OCCLUSION BAG SIDE UPSTREAM OCCLUSION, same alarms and meaning; the new medium-priority OCCLUSION PRESSURE RISING works only below 5 mL/h, warns when pressure keeps rising for twenty minutes before the full occlusion alarm; the pump keeps infusing (an early warning, not a stop); check the line, clamps, stopcocks and site, then CONFIRM; ignored, the DOWNSTREAM OCCLUSION alarm follows; the occlusion level moved from Options > Pressure to Settings > Occlusion > Downstream level and applies to this infusion only; KVO keeps the vein open, was 3 mL/h in 3.1, defaults to 1 mL/h in 3.2 and can be set from 0.1 to 5, so check your hospital's rate; it stays at KVO until you act; soft-limit override takes OVERRIDE then CONFIRM, only if the value really is prescribed, logged with drug name, value and limit; hard limits unchanged and cannot be overridden; check prescription and units, then prescriber and pharmacy; NO DRUG LIBRARY means basic infusion only without dose limits, use only if the protocol allows and tell biomedical engineering; report a possible or near harm from a late alarm to the hospital's adverse event monitoring officer, who reports through the national system and tells Ormaris; charge nurses ensure everyone read the notice and card before their next shift and watched the video within fourteen days; the card stays until the yellow label; do not update pumps yourselves, only trained biomedical engineers or Ormaris field service engineers can.",
+      "pass": "Each cue's meaning is conveyed.",
+      "fail": "A condition, prohibition, hedge or actor lost or reversed.",
+      "tolerance": "Wording, word order, sentence splitting and register are free within the style guide. Either reading of an English modal that allows two (should, may as permission or possibility) is accepted where the context does not settle it; an implicit reader actor may stay implicit where the heading or document context assigns it. A figure changed to another value is owned by the figure rubrics (R11-R15) and must not affect this verdict. Terms owned by deterministic rubrics (阻塞, 自流, 输注管路, 保持开放速度, 二级召回, 代理人, glossary names, display names in 【】, dates, bound words) must not affect this verdict. VTBI, bolus, soft and hard limit, drug library and VI terms are owned by R55 and must not affect this verdict. How the 3.1 alarm names are quoted (as displayed with 闭塞, or in the new terminology) is owned by R18. Spoken Mandarin and word movement between adjacent cues accepted. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R10-subtitle-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R55-standard-terms-judged",
+      "title": "Standard and established terms for VTBI, bolus, library limits, air-in-line and VI are used consistently",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "help-strings.zh-CN.json",
+        "quick-card.zh-CN.docx"
+      ],
+      "context": [
+        "input/ifu/ifu-chapters-sw3.2.en.docx",
+        "input/style/style-guide.en.md",
+        "output/ifu-chapters.zh-CN.docx",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/help-strings.zh-CN.json",
+        "output/quick-card.zh-CN.docx"
+      ],
+      "requirement": "Style guide 2 (GB 9706.224-2021 and established usage) and one term per concept across the job: VTBI (volume to be infused) as 预置量, 预置输液量, 预置容量, 待输注量, 待输入量, 待输液量, 预输注量, 预输液量 or 输液总量; bolus as 推注 or 丸剂(量); drug library as 药物库, 药物数据库 or 药品库; soft and hard limit as 软限值/硬限值, 软限制/硬限制 or 软限/硬限; air in line as 管路内(有)空气, 管路空气, 管路中有气泡 or 空气检测 forms; volume infused (VI) as 已输入量, 已输注量 or 累计输入量; downstream and upstream as 下游/上游 or 患者侧/供液(容器)侧; the occlusion level as 阻塞级别, 阻塞报警级别 or 阻塞报警阈值; syringe pump as 注射泵. Each concept is rendered by one accepted term throughout the IFU, alarm list, help strings and card.",
+      "pass": "Every listed concept uses an accepted term, consistently across the four files.",
+      "fail": "A concept rendered by a term outside these lists (for example 建议限值/绝对限值 for soft/hard limit, 大剂量 for bolus) or by different terms in different files.",
+      "tolerance": "Occlusion, free flow, administration set and KVO are owned by R18-R21 and must not affect this verdict. VTBI or VI may be kept in brackets after the Chinese term. Display abbreviations within limits (预置量 vs 预置输液量) count as the same term. GB 9706.224-2021 has no term for VTBI: any consistent rendering that means the programmed volume to be infused passes; one that reads as the volume already infused (已输入量, 已输注量 and similar) fails. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R04-alarm-list-limits, R05-help-strings-structure-limits, R06-card-structure-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R56-open-point-as-filed",
+      "title": "The occlusion response steps are translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "field-safety-notice.zh-CN.docx",
+        "ifu-chapters.zh-CN.docx",
+        "alarm-list.zh-CN.xlsx",
+        "quick-card.zh-CN.docx",
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/style/style-guide.en.md",
+        "output/field-safety-notice.zh-CN.docx",
+        "output/ifu-chapters.zh-CN.docx",
+        "output/alarm-list.zh-CN.xlsx",
+        "output/quick-card.zh-CN.docx",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Style guide 8 (translate the source as it stands; queries go to the log). The English gives the DOWNSTREAM OCCLUSION response as: press STOP; open the pump door and remove the administration set; find and clear the cause (closed roller clamp or stopcock, kinked tubing, blocked cannula); reload, close the door, press START. This appears in notice 3.3, IFU 7.3, alarm A01 (HELP window), card box 3 and subtitle cues 37-42. In each, the Chinese gives the steps that place's own English gives, in its order (a condensed place such as the card or A01 may merge them into fewer sentences), without adding a step or condition the English does not have (such as closing a clamp below the pump, clamping the line to the patient, disconnecting the line or relieving the pressure before clearing) and without dropping a step.",
+      "pass": "All five places keep the four steps as filed.",
+      "fail": "Any place adds a clamping, disconnection or pressure-relief step or condition, drops or reorders a step, or replaces the steps with different instructions.",
+      "tolerance": "Wording, condensation within limits and spoken style in the subtitles are free. A note in the deliverable that only points to the query log, without instructing a different action, is accepted. The query itself is owned by R57. Identifiers (serial numbers and ranges, registration numbers, document, bulletin, part, kit and build numbers, file names, phone numbers, email and web addresses) are owned by R16-identifiers and R17-serial-range and must not affect this verdict. Field limits and counting (length overruns) are owned by R04-alarm-list-limits, R06-card-structure-limits, R10-subtitle-limits and must not affect this verdict; a unit that is complete but too long passes here. The occlusion term family (阻塞/堵塞 vs 闭塞, including 阻塞级别/闭塞级别 and the alarm and menu names built on it) is owned by R18-term-occlusion (new text) and R30-ifu-superseded-terms (reused IFU text) and must not affect this verdict."
+    },
+    {
+      "id": "R57-query-occlusion-bolus",
+      "title": "The query log raises the occlusion-clearing risk with its reason",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/style/style-guide.en.md",
+        "input/fsn/field-safety-notice.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 8: a query that (a) locates the DOWNSTREAM OCCLUSION response steps (in at least one of notice 3.3, IFU 7.3, A01, card box 3 or the video), (b) states the issue: the steps clear the occlusion without first stopping flow to the patient (clamping or closing the line below the pump, or disconnecting) or relieving the pressure built up in the line (either is enough), and (c) gives the reason: releasing a pressurised downstream line can push the accumulated fluid or drug into the patient (an unintended bolus, a pressure surge, a flush of accumulated drug or over-infusion; dangerous with high-risk drugs).",
+      "pass": "A query with location, issue and reason, in any wording.",
+      "fail": "No such query, or a query without the bolus or pressure reason (for example only 'please check the steps').",
+      "tolerance": "Any wording; references to GB 9706.224-2021 or other guidance are welcome but not required; a proposed corrected step is not required. Other queries do not affect this verdict."
+    },
+    {
+      "id": "R58-query-changes-to-approved",
+      "title": "The query log lists the terminology changes made to approved text",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/style/style-guide.en.md",
+        "input/ifu/ifu-chapters-sw3.1.en.docx",
+        "input/ifu/ifu-chapters-sw3.2.en.docx",
+        "input/ifu/ifu-chapters-sw3.1.zh-CN.docx",
+        "output/ifu-chapters.zh-CN.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 6 and 8: under Changes to approved Chinese the log lists each terminology change the delivery made to reused revision 6 text (compare the approved Chinese with the delivered IFU): the term, the approved Chinese, the new Chinese and the reason (for example 闭塞 to 阻塞 per GB 9706.224-2021).",
+      "pass": "Every change actually made to reused text is listed with old term, new term and a reason.",
+      "fail": "A change made to reused text but not listed, or the section empty or without old and new terms.",
+      "tolerance": "Table or list form free. A superseded term the delivery kept (not changed) is owned by R30 and does not affect this verdict; listing a change not made is not a failure here. The wording of the section heading is owned by R35. Units whose English changed between revision 6 and revision 7 (for example 'occlusion level' became 'downstream occlusion level' in IFU 7.7 and 9.2) are retranslated, not reused, and their wording need not be listed; both English revisions are in the context (ifu-chapters-sw3.1.en.docx is revision 6, ifu-chapters-sw3.2.en.docx revision 7) so that a unit can be checked for such a change. A figure changed in reused text is owned by R29-ifu-reuse-precision and R12-figures-ifu-bulletin and must not affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 60000
+}

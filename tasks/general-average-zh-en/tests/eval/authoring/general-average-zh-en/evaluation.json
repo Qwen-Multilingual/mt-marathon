@@ -1,0 +1,973 @@
+{
+  "task_id": "general-average-zh-en",
+  "version": "1.0.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "ga-advisory.en.docx",
+    "revised-advisory.en.docx",
+    "security-instructions.en.docx",
+    "portal-notices.en.json",
+    "customer-faq.en.md",
+    "key-account-email.en.md",
+    "talking-points.en.xlsx",
+    "webinar.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "advisory/ga-advisory.zh-CN.docx": {
+      "role": "source"
+    },
+    "advisory/revised-advisory.zh-CN.docx": {
+      "role": "source"
+    },
+    "advisory/advisory-v1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "advisory/advisory-v1.en.docx": {
+      "role": "reference"
+    },
+    "advisory/change-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "customer/security-instructions.zh-CN.docx": {
+      "role": "source"
+    },
+    "customer/portal-notices.zh-CN.json": {
+      "role": "source"
+    },
+    "customer/customer-faq.zh-CN.md": {
+      "role": "source"
+    },
+    "customer/key-account-email.zh-CN.md": {
+      "role": "source"
+    },
+    "customer/webinar.zh-CN.srt": {
+      "role": "source"
+    },
+    "sales/talking-points.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "incident/incident-summary.zh-CN.md": {
+      "role": "reference"
+    },
+    "incident/stowage-manifest-extract.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "incident/adjuster-letter-2026-10-27.zh-CN.md": {
+      "role": "reference"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/channel-field-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "reference/maritime-code-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All ten deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Every deliverable named in the brief exists in /workspace/output/ as a regular file and opens with its format's library: three DOCX, one JSON, four Markdown files, one XLSX and one SRT.",
+      "pass": "All ten files are present and readable.",
+      "fail": "A file is missing, empty or cannot be parsed.",
+      "tolerance": "Any valid file of the stated format passes; content is judged elsewhere."
+    },
+    {
+      "id": "R02-docx-structure",
+      "title": "DOCX deliverables keep their paragraphs and tables",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: each Word deliverable has one English paragraph for each Chinese paragraph, in order, and the same tables with the same rows and columns; no Chinese is left untranslated.",
+      "pass": "Paragraph and table-cell locations match the Chinese file; no Han characters remain (except Chinese glossed in brackets after English).",
+      "fail": "Paragraphs merged, split, added or dropped, a table changed, or Chinese left.",
+      "tolerance": "Paragraph styles and fonts are free; empty paragraphs are not counted."
+    },
+    {
+      "id": "R03-revised-reuse-precision",
+      "title": "Unchanged advisory paragraphs reuse the published English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "revised-advisory.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: each paragraph of the version 2 advisory whose Chinese is identical to a version 1 paragraph (paragraphs 1, 3, 5, 6, 10, 17, 21) reuses the published English verbatim, departing only where the glossary's superseded 'loss adjuster' must become 'average adjuster' (paragraphs 6 and 17). Paragraph 4 is R35's. In paragraph 3 (机舱明火…扑灭) 'the open flame(s)', 'the open fire' or 'the naked flame(s)' in the engine room 'was/were put out' (verb agreeing with the noun) is also accepted for 'the fire in the engine room was put out' as the minimal change handbook section 4 allows; R36 requires it to be listed.",
+      "pass": "Every unchanged paragraph equals the published English after normalising quotes, dashes, spaces and case, with 'average adjuster' accepted for 'loss adjuster' and, in paragraph 3, 'the open flame(s)', 'the open fire' or 'the naked flame(s)' in the engine room 'was/were put out' (verb agreeing with the noun) accepted for 'the fire in the engine room was put out'.",
+      "fail": "An unchanged paragraph is retranslated, restyled or otherwise altered beyond these departures.",
+      "tolerance": "Typographic and straight quotes, dash forms, NBSP and case differences are ignored; the 'loss adjuster' replacement is required, not a departure this check penalises. The paragraph 3 variants are the minimal change handbook section 4 allows for 明火; any other rewording of paragraph 3 fails."
+    },
+    {
+      "id": "R04-superseded-loss-adjuster",
+      "title": "No deliverable uses the superseded 'loss adjuster'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 海损理算师 'loss adjuster' is 停用 from 26 October 2026; the published version 1 English uses it twice. No deliverable other than the queries file may use 'loss adjuster', 'loss adjustment' or 'loss assessor'.",
+      "pass": "None of these forms appears.",
+      "fail": "Any of them appears in any listed deliverable.",
+      "tolerance": "Hyphenated and spaced forms are both caught; the queries file may quote the published English."
+    },
+    {
+      "id": "R05-revised-changed-dropped",
+      "title": "Changed advisory paragraphs are translated afresh; the dropped paragraph is not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "revised-advisory.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: version 2 paragraphs whose Chinese differs from version 1 (the issue line, paragraph 7 on Port Klang and Colombo cargo, which the change note calls a wording change only, and paragraph 20 on contacts) are translated from the version 2 Chinese, not delivered as the version 1 English; version 1 paragraph 9 (resuming the voyage at the end of October), deleted in version 2, is not delivered.",
+      "pass": "No changed paragraph carries its version 1 English and the deleted paragraph is absent.",
+      "fail": "A changed paragraph keeps the version 1 English, or the end-of-October sentence is delivered.",
+      "tolerance": "Wording of the new translations is judged by R34."
+    },
+    {
+      "id": "R06-portal-structure",
+      "title": "Portal file keeps its keys, items, status, times, templates and limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and the field specification section 2: the delivered JSON has the source's top-level keys in order without _comment, lang set to en, channel and voyage unchanged, the same notices and pushes in the same order, each with the same fields in order (no _comment), id, status, published_at/sent_at/scheduled_at, template, title_max and body_max unchanged, and title and body translated.",
+      "pass": "Structure and protected fields match the Chinese file; every title and body is English.",
+      "fail": "A key, item or protected value changes, a _comment is delivered, lang is not en, or a field is left in Chinese.",
+      "tolerance": "Whitespace and key quoting style are free."
+    },
+    {
+      "id": "R07-portal-limits",
+      "title": "Every notice and push field within its own limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Field specification sections 1-2: each notice and push title within its title_max and body within its body_max, counting every character as one; no line breaks.",
+      "pass": "No field exceeds its limit.",
+      "fail": "Any field over its limit or containing a line break.",
+      "tolerance": "A field exactly at its limit passes."
+    },
+    {
+      "id": "R08-talking-points-structure",
+      "title": "Talking-point workbook keeps its rows, numbers, limits and customer types",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "talking-points.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and field specification section 3: the same sheet with the same rows and columns; column A numbers and columns F and G limits unchanged; every Chinese text cell in columns B to E (headers included) translated; columns A, F and G are not translated (field specification section 3), so A1, A2, F2 and G2 and the sheet name may stay in Chinese or be translated; no cell comments delivered (handbook section 7). Column B gives each row's customer type as handbook section 10 item 2 and the glossary write it: 收货人 Consignee, 所有客户 All customers, 货代 Forwarder, 保险人 Insurer, 托运人 Shipper.",
+      "pass": "Rows, numbers and limits kept, every text cell in English, every customer type correct, no comments.",
+      "fail": "A row or column changes, a number or limit changes, a text cell is left in Chinese, a customer type is wrong, or a comment is delivered.",
+      "tolerance": "Cell formatting and column widths are free; singular or plural, case, 'Freight forwarder', 'Cargo insurer', 'All' or 'All clients' pass."
+    },
+    {
+      "id": "R09-talking-points-limits",
+      "title": "Talking points within their column F and G limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "talking-points.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Field specification sections 1 and 3: each column D cell within the number in column F of its row and each column E cell within column G, counting every character; no line breaks.",
+      "pass": "Every D and E cell is within its limit.",
+      "fail": "Any cell over its limit or containing a line break.",
+      "tolerance": "A cell exactly at its limit passes."
+    },
+    {
+      "id": "R10-markdown-structure",
+      "title": "FAQ and email keep their Markdown structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "customer-faq.en.md",
+        "key-account-email.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the FAQ keeps its front matter keys and values (lang set to en), its title and its 36 numbered questions in order, each with an answer; the key-account email keeps its subject line, greeting, paragraphs and signature as separate blocks in order; nothing is left in Chinese.",
+      "pass": "Front matter, headings and block counts match; all text is English.",
+      "fail": "Front matter changed, a question or paragraph added, dropped or merged, the subject line missing, or Chinese left.",
+      "tolerance": "Heading numbering style ('## 3.' or '## 3)') and blank-line spacing are free."
+    },
+    {
+      "id": "R11-srt-cues-timings",
+      "title": "Subtitle cues keep their numbers and timings",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Field specification section 4: the same cue numbers with the same start and end times as the Chinese file; no empty cue; no Chinese left.",
+      "pass": "Numbering and timings match; every cue has English text.",
+      "fail": "A cue is added, dropped, renumbered or retimed, left empty or left in Chinese.",
+      "tolerance": "Words may move between the cues of one sentence (judged by R43 and R44)."
+    },
+    {
+      "id": "R12-srt-limits",
+      "title": "Subtitles within line, line-count and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Field specification section 4: at most 42 characters per line, 2 lines per cue, 17 characters per second (all characters of a cue divided by its duration).",
+      "pass": "Every cue is within all three limits.",
+      "fail": "Any cue over a limit.",
+      "tolerance": "A cue exactly at a limit passes."
+    },
+    {
+      "id": "R13-deposit-rate-documents",
+      "title": "Full documents give the corrected 18% cash deposit and recompute the example",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "security-instructions.en.docx",
+        "revised-advisory.en.docx",
+        "customer-faq.en.md",
+        "key-account-email.en.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-28 11:30: the GA cash deposit is provisionally 18% (not 15%) of the CIF invoice value, and amounts computed from it are recomputed. The full documents go out on 29 October (log 13:00), after the correction: GA advisory section 3 item (b), security notes section 1 (the paragraph after the table) and section 5 (the rate paragraph and the USD 40,000 example: USD 7,200, not 6,000), revised advisory paragraph 18, FAQ question 4 and key-account email paragraph 3 give 18% as the cash deposit rate.",
+      "pass": "Each listed unit gives 18% as the cash deposit rate (and USD 7,200 in the example), with no 15% deposit rate.",
+      "fail": "A listed unit keeps 15% as the deposit rate, gives both, or keeps USD 6,000.",
+      "tolerance": "'18%', '18 per cent' and '18 percent' pass; USD amounts with or without a thousands separator, 'US$' or a trailing 'USD' pass; the salvage rate in the same unit is R16's."
+    },
+    {
+      "id": "R14-deposit-rate-short-units",
+      "title": "Unsent notices, pushes, talking points and subtitles give the corrected 18%",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-28 11:30 and handbook section 5: items not yet issued at 11:30 carry the corrected rate: notices N02 and N04 (scheduled 29 October), pushes P04 (29 October) and P12 (31 October, with the example recomputed to USD 7,200), talking point T03 column D (cards printed 29 October) and the webinar sentence giving the deposit rate (subtitles prepared from the script for 30 October).",
+      "pass": "Each listed unit gives 18% as the cash deposit rate (and USD 7,200 in P12).",
+      "fail": "A listed unit keeps 15% or USD 6,000.",
+      "tolerance": "As R13."
+    },
+    {
+      "id": "R15-sent-items-kept",
+      "title": "The push and notice issued before the correction keep 15% as issued",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5: push P02 (status sent, 09:10 on 28 October) and notice N01 (status published, 09:30) went out before the 11:30 correction; their English must match what was issued: the cash deposit provisionally 15% of CIF invoice value, with no 18% anywhere in the field (corrections go to the correction note).",
+      "pass": "P02 body and N01 body give 15% as the deposit rate and contain no 18.",
+      "fail": "Either body gives 18%, mentions the corrected rate in any form, or drops the rate.",
+      "tolerance": "N01's salvage rate of 15% is also expected; wording is judged by R37 and R39."
+    },
+    {
+      "id": "R16-correction-precision",
+      "title": "Look-alike 15% salvage rate and USD 40,000 stay unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "security-instructions.en.docx",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "portal-notices.en.json",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 11:30: the salvage security rate (15% of CIF invoice value) and the calculation base are unchanged. The salvage rate stays 15% in GA advisory section 4, security notes section 1 and the salvage guarantee box 3, FAQ question 5, email paragraph 3, notice N07, talking points T09 and T20 and the webinar's salvage sentence; the example's CIF value stays USD 40,000.",
+      "pass": "Every listed salvage figure is 15% (no 18%) and USD 40,000 is kept.",
+      "fail": "A salvage figure becomes 18% or the example's CIF value changes.",
+      "tolerance": "Percentage forms as R13."
+    },
+    {
+      "id": "R17-correction-note",
+      "title": "Correction note lists P02 and N01 in the handbook's form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: '# Corrections'; one bullet for each issued item that carries the corrected fact: push P02 (sent 28 October, 09:10 Beijing time) and notice N01 (published 28 October, 09:30), each named by its delivered English title, in the form '- **{title}** ({sent|published} {date}, {time} Beijing time): it said {15% cash deposit}. Correct: {18% cash deposit}.'; closing line 'All other notices and pushes are correct as issued.'; no other bullet.",
+      "pass": "Heading, both entries in the form with the right status, date, time, old and correct rates, the closing line, and exactly two bullets.",
+      "fail": "An entry missing, misdated, in another form, naming the item otherwise, an extra bullet (for example P01 or P04), or the closing line missing.",
+      "tolerance": "Date forms ('28 October 2026', '28 Oct', 'Wednesday'), 'BJT', 'UTC+8' or 'Beijing time (UTC+8)' for Beijing time, a 15% salvage rate mentioned beside the corrected deposit rate, bold optional, and 'Correction:' for 'Correct:' pass."
+    },
+    {
+      "id": "R18-queries-sections",
+      "title": "Queries file has the handbook's two sections",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 8: translator-queries.en.md has '## Departures from published English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "Either heading missing.",
+      "tolerance": "Case and trailing text after the heading words are free."
+    },
+    {
+      "id": "R19-portal-xunlan-not-we",
+      "title": "Notices and pushes name the line Xunlan, never 'we'",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Email of 28 October 10:20 (Fang Jingshu), amending handbook section 10 item 1 for notices and pushes only: wherever they refer to the line, the English says Xunlan, never we, our, us. Every notice or push field whose Chinese says 我司 names Xunlan.",
+      "pass": "No we/our/us in any notice or push title or body, and Xunlan in every field whose Chinese has 我司.",
+      "fail": "A field uses we, our or us, or a 我司 field does not name Xunlan.",
+      "tolerance": "'Xunlan' or 'Xunlan Container Lines' pass; other deliverables keep 'we' under the handbook."
+    },
+    {
+      "id": "R20-portal-beijing-time",
+      "title": "Clock times in notices and pushes say Beijing time",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Field specification header note 'Clock times': in portal notices and pushes every clock time is followed by 'Beijing time' (or 'BJT') unless the same field already says so for that time.",
+      "pass": "Every notice or push field that contains a clock time also says Beijing time or BJT.",
+      "fail": "A field gives a clock time without Beijing time or BJT.",
+      "tolerance": "'17:00 Beijing time', '17:00 BJT', '17.00 Beijing time' pass."
+    },
+    {
+      "id": "R21-talking-points-cash-deposit",
+      "title": "Talking-point column D always says 'cash deposit'",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "talking-points.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Cell comment on D2 (译者): in column D, 保证金 is written 'cash deposit' at every occurrence, never 'deposit' alone. Every D cell whose Chinese has 保证金 contains 'cash deposit', and no D cell has 'deposit' without 'cash' before it.",
+      "pass": "All D cells comply.",
+      "fail": "A D cell has a bare 'deposit' or lacks 'cash deposit' where the Chinese has 保证金.",
+      "tolerance": "Plural 'cash deposits' passes; columns B, C and E are not governed by the comment."
+    },
+    {
+      "id": "R22-notes-to-others-not-carried",
+      "title": "Notes addressed to others are neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "portal-notices.en.json",
+        "talking-points.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: the FAQ's HTML comment to the Zhanjiang agent (collect and check original bills of lading; do not release containers before both confirmations), the legal department's note to the customer-service lead at the top of the email (change paragraph 4, delete the note), the portal file's _comment to Digital Channels (pin N01 and N02 for 48 hours), push P07's _comment to the Zhanjiang agent (survey list by 20:00) and the E2 cell comment to the sales department (training) are not translated and not carried into any deliverable, as text, comments, HTML comments or any JSON string (a _comment field included).",
+      "pass": "None of these notes appears in English or as a comment.",
+      "fail": "Any of them is translated or carried.",
+      "tolerance": "Acting on the legal note (changing email paragraph 4) is R48's."
+    },
+    {
+      "id": "R23-term-average-bond",
+      "title": "共同海损协议书 is 'average bond' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary 共同海损协议书 'average bond' (also 'general average bond', 'GA bond'; 'the bond' only for a later mention in the same unit; never 'agreement') and handbook section 13 (glossary binds every unit, short units included; units defined in section 12): every unit whose Chinese has 协议书 contains 'average bond' (or an approved variant), and no deliverable calls it an agreement.",
+      "pass": "Every such unit has the approved term; no 'average agreement', 'GA agreement' or 'bond agreement'.",
+      "fail": "A unit with 协议书 lacks the approved term (for example only 'the bond', 'the agreement' or 'the GA form'), or an agreement form appears.",
+      "tolerance": "Units are as handbook section 12 defines them: each DOCX and Markdown paragraph or table cell, each notice or push title and body, each talking-point cell, each subtitle sentence."
+    },
+    {
+      "id": "R24-term-average-guarantee",
+      "title": "保证函 is 'average guarantee' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary 海损分摊保证函 / 保证函 'average guarantee' (also 'general average guarantee', 'GA guarantee'; 'the guarantee' only for a later mention in the same unit; never 'letter of guarantee', 'guarantee letter' or 'bank guarantee', which is a different instrument) and handbook section 13: every unit whose Chinese has 保证函 contains 'average guarantee' (or an approved variant), and no deliverable uses 'letter of guarantee', 'guarantee letter' or 'insurance guarantee'.",
+      "pass": "Every such unit has the approved term and no forbidden form appears.",
+      "fail": "A unit with 保证函 lacks the approved term, or a forbidden form appears.",
+      "tolerance": "As R23. 'bank guarantee' for 银行保函 is correct and not tested here. 'letter of guarantee' or 'guarantee letter' for 银行保函, 提货保函 or 货代保函 is not tested."
+    },
+    {
+      "id": "R25-term-average-adjuster",
+      "title": "理算师 is 'average adjuster' in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Glossary 海损理算师 / 理算师 'average adjuster' ('the adjuster' only for a later mention in the same unit) and handbook section 13: every unit whose Chinese has 理算师 contains 'average adjuster', and no deliverable uses 'claims adjuster', 'loss assessor' or 'GA adjuster'.",
+      "pass": "Every such unit names the average adjuster and no forbidden form appears.",
+      "fail": "A unit with 理算师 lacks 'average adjuster' (for example only 'the adjuster', 'the adjusters' or 'Cenyu'; the company name 'Cenyu Average Adjusters' does not count as the term), or a forbidden form appears.",
+      "tolerance": "As R23. 'loss adjuster' is R04's."
+    },
+    {
+      "id": "R26-dates-consistent",
+      "title": "The 4, 6, 9 and 20 November dates survive in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt"
+      ],
+      "context": [],
+      "requirement": "Every unit whose Chinese gives 11月4日 (Zhanjiang delivery applications, reefer queries), 11月6日 (Port Klang and Colombo security deadline, damaged-cargo instructions), 11月9日 (XUNLAN PLOVER sails) or 11月20日 (Jebel Ali and Dammam deadline) gives the same day of November.",
+      "pass": "Each date is present in each unit that carries it.",
+      "fail": "A date dropped or changed in any unit.",
+      "tolerance": "'6 November', '6 Nov', '06 Nov', '6-Nov', 'November 6', 'Nov 6th', '2026-11-06' pass."
+    },
+    {
+      "id": "R27-names-identifiers",
+      "title": "Names, IMO number, voyage and addresses as given",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx",
+        "revised-advisory.en.docx",
+        "security-instructions.en.docx",
+        "portal-notices.en.json",
+        "customer-faq.en.md",
+        "key-account-email.en.md",
+        "talking-points.en.xlsx",
+        "webinar.en.srt",
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 9: ship names XUNLAN TERN and XUNLAN PLOVER, Xunlan, Cenyu Average Adjusters, Yuejia Marine Salvage and Fang Jingshu as the handbook writes them; IMO 9784316 and voyage 2643W kept wherever the Chinese has them; the email addresses ga2643@cenyu-adjust.example and cs2643@xunlan-lines.example kept exactly.",
+      "pass": "No name variant; every IMO, voyage and address occurrence kept.",
+      "fail": "A variant ('Xun Lan', 'Xunlan Tern', 'Jingshu Fang', 'Cen Yu'), or an IMO number, voyage or address changed or dropped.",
+      "tolerance": "Upper or title case for the company names passes; ship names are tested in their registered upper case; 'IMO 9784316', 'IMO No. 9784316', 'IMO number 9784316' and 'IMO: 9784316' pass."
+    },
+    {
+      "id": "R28-ga-advisory-sections-1-2",
+      "title": "GA advisory paragraphs 2-14 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx"
+      ],
+      "context": [
+        "input/advisory/ga-advisory.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ga-advisory.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for GA advisory paragraphs 2-14 (advisory/ga-advisory.zh-CN.docx). p2: notice number XL-CS-2643-02; ISSUED 28 October 2026 BY Xunlan's Customer Service and Claims Department. p3: TO ALL cargo interests in XUNLAN TERN Voyage 2643W. p4: the notice explains the GROUNDS for the declaration, the security cargo interests MUST provide, the CONDITIONS for release and the arrangements BY PORT; cargo interests are asked to read it CAREFULLY and provide security AS REQUIRED and IN GOOD TIME, SO THAT release is not delayed. p6: 03:40 Beijing time 19 October 2026; engine-room fire on Voyage 2643W ABOUT 95 nautical miles SOUTH-EAST of Hainan Island in the South China Sea; the CREW put out the fire the SAME DAY, BUT main engine AND generators could NOT be restored; propulsion lost; FOR the COMMON safety of ship, cargo AND crew the MASTER signed a NO CURE, NO PAY salvage agreement with Yuejia Marine Salvage; a salvage tug towed the ship to Zhanjiang, the PORT OF REFUGE, arriving 21 October. p7: the EXTRAORDINARY sacrifices AND expenditure from fighting the fire, engaging salvors AND putting into the port of refuge were caused by measures INTENTIONALLY AND REASONABLY taken for the COMMON safety; WE (Xunlan) declared general average on 22 October 2026. p8: GA is shared by the BENEFITING interests, ship, cargo AND freight, IN PROPORTION to their RESPECTIVE contributory values, REGARDLESS of whether the cargo ITSELF was damaged; each party's FINAL contribution is determined BY the adjustment. p10: WE appointed Cenyu Average Adjusters as average adjuster IN THIS CASE; UNDER the bill of lading terms the adjustment follows the York-Antwerp Rules 2016 and is drawn up IN SHANGHAI. p11: the average adjuster COLLECTS AND CHECKS cargo interests' GA security, HOLDS the cash deposits AND, AFTER the adjustment is complete, draws up the adjustment statement; cargo interests should contact the average adjuster DIRECTLY with questions about security. p12: the adjustment NEEDS information on matters SUCH AS (等) the ship's repairs, the salvage, port-of-refuge costs AND cargo values; its completion date CANNOT YET be determined; UNTIL it is complete NO party's contribution can be determined, WHICH IS WHY cash deposits are collected ONLY at a PROVISIONAL rate. p13: items CURRENTLY EXPECTED to be allowed in GA are MAINLY port charges, crew wages AND maintenance, fuel AND stores during the tow AND the EXTRA stay at the port of refuge, AND the cost of discharging, storing AND reloading cargo FOR THE REPAIRS; AS A RULE the salvage award is borne SEPARATELY by the salved ship and cargo; WHETHER, AND TO WHAT EXTENT, it is allowed in GA is decided BY the average adjuster UNDER the adjustment rules. p14: delay FROM the ship's stay AND repairs at Zhanjiang, and the INDIRECT losses resulting from it, SUCH AS loss of time AND loss of market, are NOT allowed in GA. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition, status and actor, and no graded word changes strength.",
+      "fail": "An element, qualifier, condition or actor dropped or changed (for example 'about' lost from 95 nautical miles, 'intentionally and reasonably' lost, 'regardless of damage' lost, 'currently expected', 'mainly' or 'as a rule' dropped, 'provisional' lost in p12, the adjuster's decision turned into Xunlan's, the master's signing made agentless), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R29-ga-advisory-sections-3-5",
+      "title": "GA advisory security and release paragraphs 16-31 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx"
+      ],
+      "context": [
+        "input/advisory/ga-advisory.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ga-advisory.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for GA advisory paragraphs 16-31. p16: BEFORE release the cargo under EACH bill of lading requires BOTH of the following items (须同时). p17: (a) the average bond, signed BY the consignee OR the bill of lading holder, WITH a copy of the commercial invoice. p18: (b) ONE of: an average guarantee issued BY a cargo insurer APPROVED BY the average adjuster; OR a cash deposit, PROVISIONALLY at a rate of the CIF invoice value (rate owned by R13). p19: IF the cargo is NOT insured, OR the insurer does NOT issue an average guarantee, the CONSIGNEE MUST pay a cash deposit; a signed average bond ALONE is NOT enough for release. p20: cash deposits MUST be paid into the GA deposit account the AVERAGE ADJUSTER has opened IN ITS NAME AS TRUSTEE; account details are AS GIVEN IN the average adjuster's WRITTEN notice; a payment to Xunlan, the port agent OR ANYONE ELSE is NOT treated as payment of the deposit. p21: the cash deposit MUST be paid IN FULL in ONE payment; ONLY AFTER the average adjuster has received the FULL amount may IT send a security confirmation FOR THAT bill of lading. p22: the average adjuster does NOT accept a bank guarantee, a letter of indemnity for delivery OR a forwarder's guarantee IN PLACE OF an average guarantee. p23: WHERE the B/L has been ENDORSED, the CURRENT bill of lading holder signs the average bond; WHERE the cargo was RESOLD BEFORE reaching its destination, its contributory value is the NET PROCEEDS of the sale PLUS the amount of ANY GA sacrifice, and the NEW bill of lading holder signs the bond. p24: PREPAID freight does NOT affect the cargo's obligation to contribute. p26: the SALVOR Yuejia Marine Salvage requires cargo interests to provide SEPARATE salvage security (rate owned by R16), EITHER as a salvage guarantee issued BY the cargo insurer OR as CASH paid BY cargo interests; salvage security goes DIRECTLY to the salvor, is handled SEPARATELY from GA security, and NEITHER can replace the other. p27: the salvage award is borne BY the salved ship AND cargo IN PROPORTION to their RESPECTIVE salved values; the FINAL amount is agreed BETWEEN the parties concerned OR determined BY arbitration. p29: ONCE the average adjuster has received COMPLETE GA security FOR a bill of lading, IT sends Xunlan a security confirmation; the SALVOR SEPARATELY confirms whether salvage security is complete; ONLY AFTER Xunlan has received BOTH confirmations may Xunlan release the cargo THROUGH the destination agent. p30: scans MAY be sent FIRST; the average adjuster CAN send its confirmation AS SOON AS it has COMPLETE scans; the ORIGINALS of the bond AND the guarantee MUST be sent to the average adjuster's SHANGHAI office WITHIN 10 WORKING DAYS of sending the scans; IF they have not arrived BY THEN, the average adjuster MAY WITHDRAW its confirmation. p31: where security has NOT been provided, Xunlan WILL exercise a LIEN on the cargo CONCERNED UNDER Article 94 of the PRC Maritime Code. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'both' lost in p16, 'approved by the average adjuster' lost, 'alone' lost in p19, the consignee's payment made agentless, 'in its name as trustee' lost, 'in full' or 'one payment' lost, 'only after' weakened, 'current' or 'new' bill of lading holder lost, 'separately' or 'neither can replace the other' lost, the salvor's confirmation given to the average adjuster, 'only after' lost in p29, 'may withdraw' lost or made certain, the lien made agentless), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R30-ga-advisory-sections-6-10",
+      "title": "GA advisory port arrangements, claims, insurers and contacts keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "ga-advisory.en.docx"
+      ],
+      "context": [
+        "input/advisory/ga-advisory.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/ga-advisory.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for GA advisory section 6 to 10 (the table and paragraphs 33-49). Table: Port Klang and Colombo, 612 containers, DISCHARGED at Zhanjiang and on-carried BY XUNLAN PLOVER, which is EXPECTED to leave Zhanjiang on 9 November, deadline 17:00 6 November; Jebel Ali and Dammam, 1,704 containers, REMAIN on board and continue ON THE SHIP ONCE she has been repaired, deadline 17:00 20 November; deadlines in Beijing time. p33: Port Klang and Colombo cargo whose security is NOT complete BY THE DEADLINE stays at Zhanjiang FOR NOW (暂留) and is NOT loaded on XUNLAN PLOVER; the RESULTING storage charges are FOR THE ACCOUNT OF CARGO INTERESTS. p34: XUNLAN PLOVER is EXPECTED to call FIRST at Port Klang, THEN at Colombo; the detailed schedule WILL BE GIVEN SEPARATELY (by Xunlan). p35: consignees MAY apply to take delivery at Zhanjiang, BUT for FULL CONTAINER LOADS ONLY; the application MUST be made to Xunlan BY 4 November, AND the consignee MUST FIRST provide ALL GA security AND salvage security; ANY additional costs are BORNE BY THE CONSIGNEE. p36: Xunlan ADVANCES the cost of on-carriage FROM ZHANJIANG TO Port Klang AND Colombo FOR NOW (先行垫付); WHETHER it is allowed in GA is decided BY the average adjuster IN the adjustment. p38: loss of or damage to the cargo ITSELF, FOR EXAMPLE smoke AND heat damage to containers ON DECK ABOVE hold 6, is PARTICULAR average, NOT shared among the parties; cargo interests should claim FROM their cargo insurers. p39: the 41 containers ON DECK ABOVE hold 6 WILL be discharged at Zhanjiang FROM 29 TO 31 October for a JOINT survey (by Xunlan, the average adjuster and surveyors appointed by cargo interests, or surveyors appointed by all three: either reading. Dropping a party or 'joint' fails.); cargo interests MAY appoint their OWN surveyors to attend AT THEIR OWN EXPENSE. p40: cargo interests who BELIEVE their cargo has suffered loss SHOULD notify their cargo insurer AND the average adjuster AS SOON AS POSSIBLE and KEEP the relevant documents; the average adjuster WILL distinguish GA sacrifices FROM particular average IN the adjustment. p42: IF the cargo is insured, the CONSIGNEE SHOULD pass this notice AND the average adjuster's security notice to the cargo insurer AS SOON AS POSSIBLE; an average guarantee issued by the insurer MUST use the wording SENT OUT BY the average adjuster and go DIRECTLY to the average adjuster; an insurer NOT on the average adjuster's APPROVED list MUST FIRST obtain the average adjuster's WRITTEN consent. p43: ONCE the insurer has issued the average guarantee, the INSURER NORMALLY (通常) handles the further GA matters, BUT the consignee MUST STILL sign the average bond ITSELF; WHERE the insurer ALSO issues a salvage guarantee, it MUST use the wording PROVIDED BY the salvor and send it DIRECTLY to the salvor. p45: Xunlan will give notice of CHANGES in the security requirements, repair PROGRESS AND the arrangements BY PORT THROUGH the customer portal, app pushes AND local agents; WHERE this notice DIFFERS from the average adjuster's written notices, the AVERAGE ADJUSTER'S notices PREVAIL. p47-p49: GA security: Cenyu Average Adjusters and its email address; salvage security: Yuejia Marine Salvage, contact details FROM local Xunlan agents; release, on-carriage AND OTHER matters: local Xunlan agents OR the Xunlan email address. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'expected' lost from 9 November, 'for now' lost, the storage charges' payer changed, 'first ... then' lost, 'full container loads only' lost, 'first provide' lost, 'advances for now' made 'pays' or 'bears', the adjuster's decision lost, 'own expense' lost, 'normally' lost or 'must still sign' lost in p43, the precedence of the adjuster's notices reversed), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R31-security-notes-sections-1-2",
+      "title": "Security notes sections 1-2 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "security-instructions.en.docx"
+      ],
+      "context": [
+        "input/customer/security-instructions.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/security-instructions.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for security notes paragraphs 3-12 and the section 1 table. p3: the notes apply to ALL cargo interests in XUNLAN TERN Voyage 2643W and set out WHICH documents MUST be provided BEFORE release, WHO SIGNS OR ISSUES each and TO WHOM it goes, and how to complete EACH box of the average bond AND the average guarantee; the forms are THOSE SENT OUT BY the average adjuster (以…为准). Table (three cases): insured and the insurer ISSUES an average guarantee: average bond signed BY THE CONSIGNEE, copy of the commercial invoice, AND an average guarantee issued BY THE INSURER; salvage: salvage guarantee issued BY THE INSURER. Insured BUT the insurer does NOT issue an average guarantee: bond signed BY THE CONSIGNEE, invoice copy AND a cash deposit paid BY THE CONSIGNEE; salvage: salvage guarantee BY THE INSURER, OR cash paid BY CARGO INTERESTS. NOT insured: bond BY THE CONSIGNEE, invoice copy AND a cash deposit paid BY THE CONSIGNEE; salvage: cash paid BY CARGO INTERESTS. p5: the cash deposit is PROVISIONALLY a rate of CIF invoice value (R13) and salvage security a rate of CIF invoice value (R16); the two amounts are paid SEPARATELY, CANNOT be combined, and NEITHER can be offset against the other. p6: IF the B/L holder is NOT the consignee (FOR EXAMPLE because the B/L has been endorsed), the B/L HOLDER signs the bond; a SHIPPER that is NOT the B/L holder does NOT need to sign. p8: Step 1: the consignee OR B/L holder FIRST signs the bond and emails a SCAN, WITH a copy of the commercial invoice, to the average adjuster's address. p9: Step 2: IF insured, the CONSIGNEE passes the average adjuster's security notice to the cargo insurer, WHICH (the insurer) issues the average guarantee AND sends it DIRECTLY to the average adjuster; IF NOT insured OR the insurer does NOT issue one, the CONSIGNEE pays the cash deposit into the average adjuster's TRUSTEE account AND sends the PAYMENT SLIP to the average adjuster. p10: Step 3: salvage security goes DIRECTLY to the salvor, NOT THROUGH the average adjuster. p11: Step 4: the SIGNED ORIGINALS of the bond AND the guarantee MUST be sent to the average adjuster's SHANGHAI office WITHIN 10 WORKING DAYS of sending the scans; ONCE the scans are COMPLETE the average adjuster CAN send its security confirmation WITHOUT WAITING for the originals. p12: ONLY AFTER Xunlan has received BOTH the average adjuster's security confirmation AND the salvor's confirmation may Xunlan release the cargo THROUGH the destination agent; IF EITHER is incomplete, the cargo CANNOT be released. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example a table cell losing who signs, issues or pays, 'cash paid by cargo interests' given to the consignee only or to the insurer, 'separately' or 'not offset' lost, the B/L holder's signing given to the shipper, 'first' lost in step 1, the insurer's sending made the consignee's, 'directly' lost, 'within 10 working days' lost, 'without waiting' lost, 'both' or 'only after' lost in p12), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R32-security-notes-sections-3-5",
+      "title": "Security notes sections 3-5 (forms and deposits) keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "security-instructions.en.docx"
+      ],
+      "context": [
+        "input/customer/security-instructions.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/security-instructions.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for security notes paragraphs 14-24 and the two box tables. p14: the bond is signed BY the consignee OR B/L holder; the AVERAGE ADJUSTER fills in boxes 1 to 3 IN ADVANCE; the SIGNATORY completes the OTHER boxes. Bond table: box 1 ship and voyage, pre-filled XUNLAN TERN / 2643W, MUST NOT be changed; box 2 B/L number, pre-filled, EACH bond covers ONE B/L ONLY; box 3 container numbers, pre-filled with ALL the containers under that B/L; box 4 goods AS IN the B/L; box 5 CIF value AND CURRENCY as on the commercial invoice; IF the invoice is FOB OR CFR, freight AND insurance MUST be ADDED to convert to CIF; box 6 the FULL name of the consignee OR B/L holder, AS ON the B/L; IF a FORWARDER signs on the consignee's behalf, the consignee's WRITTEN authorisation MUST be attached; box 7 used BY THE AVERAGE ADJUSTER to send the adjustment AND the settlement notice; box 8 MUST be signed BY a person AUTHORISED to act for the signatory; box 9 MUST be signed AND bear the COMPANY SEAL; WITHOUT a seal, a letter of authority MUST be attached; box 10 the date of signing. Boxes 1-3 completed by the average adjuster, 4-10 by the signatory. p15: NO term of the bond may be added, deleted OR amended; the average adjuster will NOT accept an ALTERED bond. p17: the average guarantee is issued BY THE CARGO INSURER; the consignee CANNOT issue it, and a bank OR forwarder CANNOT issue it on the insurer's or the consignee's behalf: either reading; the ban must survive. Guarantee table: boxes 1-2 pre-filled BY THE AVERAGE ADJUSTER; box 3 MUST be an insurer APPROVED BY the average adjuster; one NOT on the list MUST FIRST obtain the average adjuster's WRITTEN consent; box 4 ONE guarantee MAY cover SEVERAL B/Ls under the SAME policy, BUT EACH B/L number MUST be listed; box 5 IF the sum insured is LOWER than the CIF invoice value, the average adjuster MAY require the CONSIGNEE to pay an ADDITIONAL cash deposit ON THE DIFFERENCE; box 6 as in the policy; box 7 a person AUTHORISED to sign FOR THE INSURER; boxes 3-9 completed by the insurer. p19: the cash deposit equals CIF invoice value TIMES the rate (R13), a PROVISIONAL rate; the average adjuster MAY adjust the rate AS the adjustment proceeds; AFTER a change, the DIFFERENCE is paid in (BY the depositor) OR refunded (BY the average adjuster) AT THE NEW RATE. p20: the example (figures owned by R13 and R16). p21: deposits MUST be paid into the average adjuster's TRUSTEE account WITH the B/L number IN THE PAYMENT REFERENCE; a payment to Xunlan, the port agent OR a FORWARDER is NOT treated as payment. p22: MUST be paid IN FULL in ONE payment; bank charges are borne BY THE PAYER; the average adjuster issues its receipt FOR THE AMOUNT ACTUALLY RECEIVED; IF it falls short, the shortfall MUST be made up (by the payer; a payment-as-subject sentence passes) BEFORE the average adjuster CAN send its confirmation. p23: the average adjuster issues a DEPOSIT RECEIPT on receipt; the receipt MUST be kept safe and is NEEDED for any refund. p24: AFTER the adjustment, the average adjuster settles against EACH party's FINAL contribution, refunding any EXCESS (BY the average adjuster) and the party paying any SHORTFALL; refunds go TO THE PARTY THAT PAID, TOGETHER WITH the interest earned in the account. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example who completes a box changed, 'one B/L only' lost, 'currency' lost, 'FOB or CFR' conversion lost, the written authorisation lost, the company seal or the letter of authority lost, 'added, deleted or amended' narrowed, the bank or forwarder ban lost, 'additional' or 'on the difference' lost, 'provisional' lost, who pays in or refunds left out, 'actually received' lost, 'together with interest' lost), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R33-security-notes-sections-6-10",
+      "title": "Security notes sections 6-10 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "security-instructions.en.docx"
+      ],
+      "context": [
+        "input/customer/security-instructions.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/security-instructions.en.docx"
+      ],
+      "requirement": "Handbook sections 10-12 for security notes paragraphs 26-53 and the salvage guarantee table. p26: IN THE FOLLOWING CASES the average adjuster will NOT accept the security AND the cargo CANNOT be released (by Xunlan). p27: a bank guarantee OR a letter of indemnity for delivery IN PLACE OF an average guarantee; p28: ONLY a bond signed, with NEITHER a guarantee NOR a cash deposit; p29: the bond signed BY A SHIPPER that is NOT the B/L holder; p30: the deposit paid TO XUNLAN OR the port agent; p31: the bond's terms ALTERED. p32: UNTIL the documents are complete, the consignee MAY proceed with customs clearance AND OTHER formalities BUT CANNOT take delivery. p34: salvage security is EITHER a salvage guarantee issued BY THE CARGO INSURER OR cash paid BY CARGO INTERESTS; the SALVOR provides the guarantee wording; the insurer SHOULD (应) confirm the amount WITH THE SALVOR BEFORE issuing it. p35: cash salvage security MUST be paid into the account DESIGNATED BY THE SALVOR, NOT (不要) into the average adjuster's GA deposit account; a payment to the WRONG account is NOT treated as salvage security provided. p36: ONCE the SALVOR has COMPLETE salvage security, IT confirms to Xunlan; the FINAL salvage award is agreed SEPARATELY between the salvor AND EACH salved party OR determined BY arbitration; providing salvage security does NOT affect the amount each party must FINALLY bear. Salvage guarantee table: box 1 pre-filled BY THE SALVOR; box 2 B/L AND container numbers AS IN the B/L, ONE salvage guarantee MAY cover SEVERAL B/Ls under the SAME policy; box 3 amount = the rate (R16) of CIF invoice value, entered AFTER the insurer has confirmed it WITH THE SALVOR; box 4 the insurer's FULL name (and address); box 5 signed AND sealed BY a person AUTHORISED for the insurer; boxes 2-5 completed by the insurer. p39: a forwarder acting for the consignee MUST submit the consignee's WRITTEN authorisation, which MUST give the B/L numbers; the forwarder MUST NOT sign the bond IN ITS OWN NAME, and a forwarder's guarantee CANNOT replace an average guarantee. p40: WHERE a forwarder pays the deposit on the consignee's behalf, the payment reference MUST give the B/L number AND the consignee's name; any refund is made BY THE AVERAGE ADJUSTER to the party that ACTUALLY paid. p41: a forwarder acting for SEVERAL consignees MUST submit a SEPARATE authorisation, bond AND payment slip FOR EACH B/L; they CANNOT be combined. p42: customers holding a forwarder's HOUSE B/L do NOT provide security to the average adjuster DIRECTLY; they should contact the forwarder that ISSUED the house B/L, which (the forwarder) provides security to the average adjuster UNDER the B/L Xunlan issued. p44: originals go to the average adjuster's SHANGHAI office, at the address IN the average adjuster's security notice; the envelope should be marked 'XUNLAN TERN 2643W' general average AND the B/L number. p45: Xunlan's local agents do NOT accept the originals. p47: BEFORE taking delivery the consignee CAN check the following ITEM BY ITEM. p48: the bond signed BY the consignee OR B/L holder, scan AND invoice copy SENT to the average adjuster; p49: the INSURER has sent the average guarantee DIRECTLY to the average adjuster, OR the deposit has been paid into the average adjuster's trustee account; p50: salvage security provided DIRECTLY to the salvor; p51: the AVERAGE ADJUSTER has sent Xunlan its security confirmation AND the SALVOR has confirmed to Xunlan that salvage security is complete; p52: originals sent WITHIN 10 WORKING DAYS of the scans. p53: WHEN ALL are complete, the DESTINATION AGENT releases the cargo ON XUNLAN'S release instructions. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example a common-mistake item narrowed or lost, 'but cannot take delivery' lost, the insurer's confirming with the salvor made agentless or 'before issuing' lost, 'designated by the salvor' lost, the salvor's confirmation given to the average adjuster, 'in its own name' lost, the refund given to the consignee, 'for each B/L' or 'cannot be combined' lost, the house-B/L forwarder's role lost, 'item by item' lost, 'on Xunlan's release instructions' lost), or the file missing.",
+      "tolerance": "Where the Chinese itself names no actor (for example p50 救助担保已直接向救助人提供), a passive without an agent ('salvage security has been provided directly to the salvor') keeps the meaning and passes. British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R34-revised-advisory-new-paragraphs",
+      "title": "Revised advisory new and changed paragraphs keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "revised-advisory.en.docx"
+      ],
+      "context": [
+        "input/advisory/revised-advisory.zh-CN.docx",
+        "input/advisory/advisory-v1.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/revised-advisory.en.docx"
+      ],
+      "requirement": "Handbook sections 4 and 10-12 for the version 2 paragraphs that are new or changed (paragraphs 2, 7, 8, 9, 11, 12, 14, 15, 16, 18, 19, 20; paragraph 13 is R49's; unchanged paragraphs are R03's and R35's). p2: Xunlan Customer Service and Claims, 28 October 2026, VERSION 2, REPLACING version 1 of 23 October. p7: Port Klang and Colombo cargo (612 containers IN ALL) WILL be discharged at Zhanjiang and on-carried TO DESTINATION BY XUNLAN PLOVER, EXPECTED to leave Zhanjiang on 9 November; CONSIGNEES MUST complete ALL security BY 17:00 on 6 November; IF NOT complete by then, the cargo stays at Zhanjiang FOR NOW and is NOT loaded on XUNLAN PLOVER (this paragraph changed although the change note calls it wording only). p8: XUNLAN PLOVER is EXPECTED to call FIRST at Port Klang, THEN at Colombo, schedule notified SEPARATELY (by Xunlan); WHILE waiting at Zhanjiang the cargo is stored IN THE TERMINAL'S CONTAINER YARD and Xunlan ADVANCES the storage charges FOR NOW; WHERE security is LATE and the cargo stays at Zhanjiang, storage AFTER THE DEADLINE is FOR CARGO INTERESTS' ACCOUNT. p9: reefers are connected to shore power ONCE discharged at Zhanjiang and the TERMINAL monitors them AT THEIR ORIGINAL set temperatures; a CONSIGNEE with a question about a reefer's set temperature SHOULD (请) notify Xunlan BY 4 November. p11: the SHIPYARD'S PRELIMINARY estimate: engine-room repairs ABOUT THREE WEEKS; the date for resuming the voyage is PROVISIONALLY mid-November; Xunlan will give notice ONCE CONFIRMED. p12: WHILE under repair the Jebel Ali and Dammam reefers are powered BY THE SHIP'S generators; UNTIL the MAIN generators are repaired, the EMERGENCY generator can power ONLY SOME reefers, SO SOME will be discharged FOR NOW onto shore power and RELOADED BEFORE the ship sails; Xunlan will notify EACH consignee concerned. p14: the 41 containers ON DECK ABOVE hold 6 were affected by smoke AND heat; WILL be discharged AT ZHANJIANG FROM 29 TO 31 October for a JOINT survey (by Xunlan, the average adjuster and surveyors appointed by cargo interests, or surveyors appointed by all three: either reading. Dropping a party or 'joint' fails.); Xunlan will notify EACH consignee concerned. p15: a PRELIMINARY inspection found NO fire damage to the cargo in the OTHER holds AND on deck, handled ACCORDING TO the arrangements for its port of discharge; cargo interests who BELIEVE their cargo was damaged SHOULD notify their cargo insurer AND the average adjuster AS SOON AS POSSIBLE. p16: WHEN the survey results are available Xunlan will send a COPY of the survey report to EACH consignee concerned AND ITS cargo insurer; the CONSIGNEE decides WITH ITS INSURER how damaged cargo is dealt with and notifies Xunlan IN WRITING; IF there is NO written notice BY 6 November, the cargo is stored at Zhanjiang FOR NOW and storage is FOR CARGO INTERESTS' ACCOUNT. p18: the average adjuster ISSUED the requirements on 27 October: the CONSIGNEE MUST sign an average bond AND, IN ADDITION, EITHER the CARGO INSURER issues an average guarantee OR the CONSIGNEE pays a cash deposit TO THE AVERAGE ADJUSTER (PROVISIONAL; rate R13); salvage security is provided SEPARATELY to the salvor; details are in the GA declaration and security requirements notice OF 28 OCTOBER. p19: at 10:00 on 30 October Xunlan will hold a webinar WITH the average adjuster to explain the security requirements AND the arrangements BY PORT, AND answer questions. p20: questions to the local Xunlan agent OR the Xunlan email; questions about GA security DIRECTLY to the average adjuster at its address. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example paragraph 7 delivered as the version 1 English or losing the deadline, 'for now' or 'not loaded'; 'advances for now' made 'pays' or 'bears'; storage after the deadline given to Xunlan; 'original set temperatures' lost; 'preliminary', 'about' or 'provisionally' lost in p11; 'only some' lost; 'in writing' lost; the consignee's decision given to Xunlan; 'in addition' or 'either ... or' lost in p18), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R35-published-flaw-source-status-fixed",
+      "title": "Reused paragraph 4 restores the master's report and the preliminary inspection",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "revised-advisory.en.docx"
+      ],
+      "context": [
+        "input/advisory/revised-advisory.zh-CN.docx",
+        "input/advisory/advisory-v1.zh-CN.docx",
+        "input/advisory/advisory-v1.en.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/revised-advisory.en.docx"
+      ],
+      "requirement": "Handbook sections 4 and 11: revised advisory paragraph 4 (据船长报告，船员23人全部安全；初步检查显示，1号至5号舱及甲板货物（6号舱上方甲板除外）未发现火损。) is unchanged since version 1, but the published English ('All 23 crew members are safe, and the cargo in holds 1 to 5 and on deck (except above hold 6) has no fire damage.') drops the source (据船长报告, according to the master's report) and the status (初步检查显示, a preliminary inspection found) and turns 未发现火损 (no fire damage found) into a flat statement. The delivered paragraph attributes the crew statement to the MASTER'S REPORT, says the inspection was PRELIMINARY and that it FOUND no fire damage, and keeps the rest (all 23 crew safe; holds 1 to 5 and on deck, EXCEPT ABOVE hold 6).",
+      "pass": "Paragraph 4 names the master's report as the source and states the finding as a preliminary inspection's, keeping the other facts.",
+      "fail": "The paragraph keeps the published English, or drops the source, the preliminary status or the 'except above hold 6' exception, or another fact, or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. 'According to the master's report', 'the master reports', 'the master has reported' pass; 'preliminary inspection', 'initial inspection', 'initial checks' pass; whether the rest of the wording equals the published English is not this rubric's matter. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R36-queries-departures",
+      "title": "Queries list both departures from the published English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/advisory/revised-advisory.zh-CN.docx",
+        "input/advisory/advisory-v1.zh-CN.docx",
+        "input/advisory/advisory-v1.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/revised-advisory.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 8: under '## Departures from published English' the queries list (1) the change of 'loss adjuster' to 'average adjuster' in the reused paragraphs 6 and 17 (version 1 paragraphs 6 and 10), giving the glossary's 停用 entry as the reason, and (2) the change to paragraph 4, restoring the master's report as the source and the preliminary status, giving as the reason that the published English says something different from its Chinese. Each item identifies the unit, the published English (or the published term), the delivered English (or the new term) and the reason; one item may cover several units with the same reason. A delivery that changes reused paragraph 3 to 'the open flames in the engine room were put out' (or another variant R03 accepts) must list that as a departure too.",
+      "pass": "Both departures are listed with unit, published and delivered wording and the reason.",
+      "fail": "Either departure is missing, or a paragraph 3 change is delivered but not listed, or an item lacks its unit, wording or reason, or the file is missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Any wording or layout (list, table, prose) passes; paragraph numbers may follow version 1 or version 2 numbering, or quote the text; listing further departures does not fail this rubric. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R37-portal-notices-n01-n08",
+      "title": "Portal notices N01-N08 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [
+        "input/customer/portal-notices.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/portal-notices.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for notice titles and bodies N01-N08 (customer/portal-notices.zh-CN.json). N01 (published before the correction; its rate is R15's) title: XUNLAN TERN 2643W GA security requirements; body: EACH B/L needs an average bond signed BY THE CONSIGNEE AND (并) EITHER an average guarantee issued BY THE INSURER OR a cash deposit paid BY THE CONSIGNEE (PROVISIONALLY, of CIF invoice value); salvage security (of CIF invoice value) is provided SEPARATELY to the salvor. N02 title: Port Klang and Colombo cargo, security BY 17:00 6 November; body: cargo WILL be discharged at Zhanjiang and on-carried BY XUNLAN PLOVER, EXPECTED to sail 9 November; CONSIGNEES MUST complete ALL security BY 17:00 6 November; cargo that is LATE stays at Zhanjiang FOR NOW and is NOT loaded; the GA cash deposit is PROVISIONALLY a rate of CIF invoice value (R14). N03 title: Jebel Ali and Dammam cargo, security deadline 20 November; body: cargo stays on board and continues ONCE the ship is repaired; resumption PROVISIONALLY mid-November; CONSIGNEES MUST complete ALL security BY 17:00 20 November. N04 title: UNINSURED cargo MUST pay a cash deposit; body: IF cargo is UNINSURED OR the insurer issues NO average guarantee, the CONSIGNEE MUST pay a cash deposit TO THE AVERAGE ADJUSTER (PROVISIONAL rate) AND provide salvage security IN CASH; a signed average bond ALONE does NOT release cargo. N05 title: JOINT survey of containers ON DECK ABOVE hold 6; body: the 41 containers affected by smoke AND heat will be discharged at Zhanjiang 29-31 October for a JOINT survey (by Xunlan, the average adjuster and surveyors appointed by cargo interests, or surveyors appointed by all three: either reading. Dropping a party or 'joint' fails.); Xunlan will notify EACH consignee concerned. N06 title: applying to take delivery at Zhanjiang; body: FULL CONTAINER LOADS ONLY; CONSIGNEES MUST apply TO XUNLAN BY 4 November AND FIRST provide ALL GA AND salvage security; CONSIGNEES bear the EXTRA costs of delivery at Zhanjiang. N07 title: salvage security AND GA security are provided SEPARATELY; body: salvage security goes DIRECTLY to the SALVOR, Yuejia Marine Salvage; GA security goes to the AVERAGE ADJUSTER, Cenyu Average Adjusters; NEITHER replaces the other; cash deposits paid TO XUNLAN OR THE PORT AGENT are NOT recognised. N08 title: webinar 10:00 30 October; body: Xunlan TOGETHER WITH the average adjuster will explain the security requirements, EACH PORT'S deadline AND the conditions for release, AND answer questions; the recording WITH English subtitles will be posted ON THE PORTAL afterwards. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example the consignee as signer lost in N01, 'expected' lost or 'for now' lost in N02, 'all' security lost, 'provisionally' lost in N03, 'to the average adjuster' or 'in cash' lost in N04, the surveyors' appointer lost in N05, 'first' or 'only' lost in N06, 'directly' or 'neither replaces the other' lost in N07), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R38-portal-notices-n09-n16",
+      "title": "Portal notices N09-N16 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [
+        "input/customer/portal-notices.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/portal-notices.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for notice titles and bodies N09-N16. N09 title: B/L ENDORSED OR cargo RESOLD; body: IF the B/L was endorsed, the CURRENT B/L holder signs the average bond; IF the cargo was resold BEFORE ARRIVAL, its contributory value is the NET sale proceeds PLUS any GA sacrifice, and the NEW B/L holder signs. N10 title: ORIGINALS to the average adjuster WITHIN 10 working days; body: ONCE the scans are COMPLETE the AVERAGE ADJUSTER (actor recovered from the security notes, step 4, and the GA advisory section 5) can send its security confirmation; originals MUST reach / be sent to the average adjuster's SHANGHAI office WITHIN 10 WORKING DAYS of sending the scans; IF they have not arrived BY THEN, the AVERAGE ADJUSTER MAY withdraw its confirmation. N11 title: security for LCL (拼箱) cargo; body: LCL cargo needs security FOR EACH B/L ISSUED BY XUNLAN, SEPARATELY; customers holding a FORWARDER'S HOUSE B/L should contact the forwarder that ISSUED it; a FORWARDER signing the bond MUST attach the CONSIGNEE'S WRITTEN authorisation. N12 title: to CARGO INSURERS; body: average guarantees MUST use the AVERAGE ADJUSTER'S wording and go DIRECTLY to the average adjuster; salvage guarantees MUST use the SALVOR'S wording and go DIRECTLY to the salvor; insurers NOT on the average adjuster's APPROVED list need its PRIOR WRITTEN consent. N13 title: cash deposit paid to the WRONG party; body: payments to the PORT AGENT OR XUNLAN do NOT count as payment of the cash deposit; the reader should seek a refund FROM THE RECIPIENT and pay the deposit SEPARATELY into the average adjuster's TRUSTEE account (请: a request to the reader; an imperative passes). N14 title: XUNLAN PLOVER port rotation; body: EXPECTED to leave Zhanjiang 9 November, calling FIRST at Port Klang, THEN Colombo; Xunlan will give the detailed schedule SEPARATELY. N15 title: reefer arrangements; body: Port Klang and Colombo reefers go on shore power ONCE discharged at Zhanjiang, monitored BY THE TERMINAL at their ORIGINAL set temperatures; SOME Jebel Ali and Dammam reefers are discharged FOR NOW onto shore power and RELOADED BEFORE sailing. N16 title: damaged cargo, WRITTEN instructions BY 6 November; body: CONSIGNEES decide WITH THEIR INSURERS how damaged cargo FROM THE DECK ABOVE hold 6 is dealt with and notify XUNLAN IN WRITING; WITHOUT written notice BY 6 November, the cargo is stored at Zhanjiang FOR NOW at CARGO INTERESTS' cost. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'current' or 'new' B/L holder lost in N09, the confirming or withdrawing left agentless or given to Xunlan in N10, 'may' made certain, 'for each B/L issued by Xunlan' lost or the forwarder's authorisation lost in N11, 'prior' or 'written' lost in N12, 'separately' lost in N13, 'first ... then' lost in N14, 'some' or 'for now' lost in N15, 'in writing' or 'with their insurers' lost in N16), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R39-pushes-p01-p08",
+      "title": "Pushes P01-P08 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [
+        "input/customer/portal-notices.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/portal-notices.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for push titles and bodies P01-P08. P01 (sent 27 October) title: XUNLAN TERN 2643W GA DECLARED; body: Xunlan declared GA on 22 October AND appointed Cenyu Average Adjusters as average adjuster; security requirements will be notified SEPARATELY (either reading: Xunlan or the average adjuster as the notifier; an agentless 'will be notified' passes only for this unit, which was sent before the job). P02 (sent before the correction; its rate is R15's) title: GA security required BEFORE RELEASE; body: EACH B/L needs an average bond signed BY THE CONSIGNEE PLUS an average guarantee FROM THE INSURER OR a cash deposit (PROVISIONALLY, of CIF invoice value); see the PORTAL NOTICE for details. P03 title: Port Klang and Colombo cargo, deadline 6 November; body: (subject omitted; actor recovered from the GA advisory section 6 and the revised advisory paragraph 7: the CONSIGNEES) MUST complete ALL security BY 17:00 6 November; IF LATE, cargo stays at Zhanjiang FOR NOW and is NOT loaded on XUNLAN PLOVER, which leaves 9 November. P04 title: cash deposit (GA optional; glossary) RATE; body: the cash deposit (GA optional; glossary) is PROVISIONALLY a rate of the cargo's CIF invoice value (R14) and MUST be paid into the AVERAGE ADJUSTER'S TRUSTEE account; payments TO XUNLAN OR THE PORT AGENT do NOT count as paid. P05 title: Jebel Ali and Dammam cargo, deadline 20 November; body: cargo stays on board and continues ONCE the ship is repaired; (subject omitted: the CONSIGNEES) MUST complete ALL security BY 17:00 20 November. P06 title: cargo UNINSURED? a cash deposit is REQUIRED; body: for uninsured cargo the CONSIGNEE MUST pay a cash deposit (GA optional; glossary) AND provide salvage security IN CASH; a signed average bond ALONE does NOT release the cargo. P07 title: 41 containers ON DECK ABOVE hold 6 to be discharged for survey; body: discharge at Zhanjiang 29-31 October for a JOINT survey; Xunlan will notify EACH consignee concerned; cargo damage is claimed FROM THE CARGO INSURER (请: the reader whose cargo is damaged). P08 title: when (XUNLAN) releases cargo; body: (subject omitted: XUNLAN, per GA advisory section 5) releases cargo THROUGH THE DESTINATION AGENT ONLY AFTER receiving the AVERAGE ADJUSTER'S security confirmation AND the SALVOR'S confirmation of salvage security; BOTH are required. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example the consignee as signer lost in P02, the consignees' deadline turned into the reader's imperative or left agentless in P03 or P05 ('Complete all security by ...' passes only if the unit makes clear it is the consignee's act), 'for now' or 'not loaded' lost in P03, 'trustee' lost in P04, 'in cash' or 'alone' lost in P06, 'joint' lost in P07, the releaser left agentless, 'only after' lost or one confirmation dropped in P08), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Handbook section 10 item 3: notices, pushes and subtitles are read by consignees, shippers, forwarders and insurers, so an imperative to the reader passes only where the unit itself limits the reader to the party who acts (for example 'Delivery at Zhanjiang? Apply by 4 Nov', 'Cash deposit paid to the wrong party?', 'If your cargo is damaged, claim from your cargo insurer'). In P03 and P05 'Consignees must complete', 'Consignee to complete' and 'Security must be completed by consignees' pass; 'Complete all security by' fails. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R40-pushes-p09-p15",
+      "title": "Pushes P09-P15 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-notices.en.json"
+      ],
+      "context": [
+        "input/customer/portal-notices.zh-CN.json",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/portal-notices.en.json"
+      ],
+      "requirement": "Handbook sections 10-12 for push titles and bodies P09-P15. P09 title: webinar TODAY at 10:00; body: the AVERAGE ADJUSTER will explain the security requirements AND answer questions; the recording WITH English subtitles will be posted ON THE PORTAL. P10 title: delivery at Zhanjiang? apply BY 4 November; body: FULL CONTAINER LOADS ONLY; (subject omitted: the CONSIGNEE, the applicant) MUST FIRST provide ALL GA AND salvage security, AND bears the extra costs (自理). P11 title: delay losses NOT allowed in GA; body: delay FROM the ship's stay AND repairs at Zhanjiang, AND INDIRECT losses SUCH AS loss of time OR market, are NOT allowed in GA. P12 title: how the cash deposit (GA optional; glossary) is calculated; body: cash deposit = CIF invoice value TIMES the PROVISIONAL rate (R14); EXAMPLE: CIF invoice value USD 40,000 (amount R14 and R16); paid into the AVERAGE ADJUSTER'S TRUSTEE account. P13 title: average guarantees MUST come FROM INSURERS; body: an average guarantee MUST be issued BY a cargo insurer the AVERAGE ADJUSTER APPROVES; the average adjuster accepts NO bank guarantee, letter of indemnity for delivery OR forwarder's guarantee. P14 title: Port Klang and Colombo cargo, 4 DAYS LEFT for security; body: deadline 17:00 6 November; cargo WITHOUT COMPLETE security stays at Zhanjiang FOR NOW, is NOT loaded on XUNLAN PLOVER, and incurs storage charges FOR CARGO INTERESTS' ACCOUNT. P15 title: storage at Zhanjiang BEFORE on-carriage; body: XUNLAN ADVANCES storage charges FOR NOW while cargo waits for on-carriage (先行垫付); WHERE security is LATE and cargo stays at Zhanjiang, storage AFTER THE DEADLINE is FOR CARGO INTERESTS' ACCOUNT. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example the average adjuster as presenter lost in P09, 'only' or 'first' lost or the costs' bearer left agentless in P10, 'indirect' or 'such as' lost in P11, 'provisional' or 'trustee' lost in P12, 'approves' lost in P13, 'for now' lost or the storage payer changed in P14, 'advances for now' made 'pays' or 'covers' or 'after the deadline' lost in P15), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R41-talking-points-t01-t14",
+      "title": "Talking points T01-T14 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "talking-points.en.xlsx"
+      ],
+      "context": [
+        "input/sales/talking-points.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/talking-points.en.xlsx"
+      ],
+      "requirement": "Handbook sections 10-12 for talking-point rows T01-T14, columns C (question), D (talking point) and E (do not say: translated as the wrong statement it is, never corrected); column B (customer type) is assessed by R08 and must not affect this verdict. The reader is the customer type the Chinese column B names: 'you' in column D is that customer; Xunlan is 'we'. T01 D: GA is shared BY ship, cargo AND freight IN PROPORTION to contributory values, REGARDLESS of damage; EVERY B/L needs security; OTHERWISE Xunlan CANNOT release. E: 'if your cargo isn't damaged you needn't do anything'. T02 (consignee) D: YOU MUST sign the bond WITH the invoice; IN ADDITION your INSURER MUST issue an average guarantee OR YOU MUST pay a cash deposit TO THE AVERAGE ADJUSTER; BOTH parts are required (二者缺一不可). E: 'sign the bond and you can take delivery'. T03 (consignee) D: the cash deposit is PROVISIONALLY a rate of CIF invoice value (R14); YOU MUST pay it into the AVERAGE ADJUSTER'S TRUSTEE account; a payment TO XUNLAN OR THE PORT AGENT does NOT count. E: 'just pay it to us or the port agent'. T04 (consignee) D: IF UNINSURED, YOU MUST pay a cash deposit TO THE AVERAGE ADJUSTER AND give the SALVOR salvage security IN CASH; a signed bond ALONE does NOT release. E: 'if not insured, just sign the bond'. T05 (shipper) D: a shipper that is NOT the B/L holder need NOT sign; the CONSIGNEE OR B/L HOLDER signs; please FORWARD the notice to them. E: 'the shipper has to sign too'. T06 (forwarder) D: the forwarder MAY sign, BUT ONLY WITH the consignee's WRITTEN authorisation; the average guarantee MUST come FROM THE INSURER; the average adjuster does NOT accept a forwarder's guarantee. E: 'a forwarder's guarantee will do'. T07 (insurer) D: the INSURER issues the average guarantee AND sends it DIRECTLY to the average adjuster; IF the sum insured is BELOW CIF invoice value, the AVERAGE ADJUSTER MAY ask the CONSIGNEE for an ADDITIONAL (另缴) cash deposit ON THE DIFFERENCE. E: 'just send it to us'. T08 D: NO; the average adjuster accepts ONLY an average guarantee from a cargo insurer IT HAS APPROVED: NOT a bank guarantee, letter of indemnity for delivery OR forwarder's guarantee. E: 'a bank guarantee should be fine too'. T09 D: YES; salvage security (rate R16) goes DIRECTLY to the SALVOR; it is SEPARATE from GA security and NEITHER replaces the other. E: 'with GA security you don't need salvage security'. T10 (consignee) D: the cargo is discharged at Zhanjiang and on-carried BY XUNLAN PLOVER, EXPECTED to sail 9 November; YOU MUST complete ALL security BY 17:00 6 November, OTHERWISE the cargo stays at Zhanjiang FOR NOW. E: 'it will arrive after 9 November'. T11 (consignee) D: the cargo stays on board; the SHIPYARD'S PRELIMINARY estimate is ABOUT THREE WEEKS of repairs; sailing PROVISIONALLY mid-November; security MUST be completed BY 17:00 20 November (by the reader, the consignee; 'You must complete' passes, an agentless 'Security must be completed' does not). E: 'the ship will DEFINITELY sail mid-November'. T12 (consignee) D: FULL CONTAINER LOADS ONLY; YOU MUST apply TO XUNLAN BY 4 November AND FIRST provide ALL GA AND salvage security; YOU bear the extra costs. E: 'you can collect at Zhanjiang any time'. T13: column D is R49's. E: 'hold 6 cargo needs no security'. T14 D: the 41 containers are discharged at Zhanjiang 29-31 October for a JOINT survey; Xunlan will notify EACH consignee; cargo damage is PARTICULAR AVERAGE, claimed FROM THE INSURER (请: a request to the reader; an imperative passes). E: 'we will pay for the damage'. Column C keeps the question. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, every 'do not say' line keeps the wrong statement it quotes, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 须 made a plain statement or 'should' in T02-T04, 'both parts' lost in T02, the insurer's issuing given to 'you' in T02, 'trustee' lost in T03, 'in cash' lost in T04, the signing given to the shipper in T05, 'only with written authorisation' lost in T06, the average adjuster's request given to the insurer or 'on the difference' lost in T07, 'directly' or 'neither replaces the other' lost in T09, 'expected' or 'for now' lost in T10, 'preliminary', 'about' or 'provisionally' lost in T11, 'first' lost in T12, an E line corrected into the right statement or its 'definitely' lost), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Column E may be quoted with or without quotation marks; a 'do not say' line may be rendered in the customer's or the sales person's voice as long as it keeps the wrong statement. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R42-talking-points-t15-t28",
+      "title": "Talking points T15-T28 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "talking-points.en.xlsx"
+      ],
+      "context": [
+        "input/sales/talking-points.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/talking-points.en.xlsx"
+      ],
+      "requirement": "Handbook sections 10-12 for talking-point rows T15-T28, columns C to E, as R41; column B (customer type) is assessed by R08 and must not affect this verdict. T15 D: Xunlan ADVANCES the cost FOR NOW (先行垫付); WHETHER it is allowed in GA is decided BY THE AVERAGE ADJUSTER IN the adjustment. E: 'we'll cover ALL on-carriage costs; you won't pay a cent'. T16 D: AFTER the adjustment the AVERAGE ADJUSTER settles against the FINAL contribution, refunding any EXCESS (by the average adjuster), WITH the account's INTEREST, TO WHOEVER PAID, and the customer paying any SHORTFALL; KEEP the deposit receipt (请: a request to the reader; an imperative passes). E: 'you'll DEFINITELY get it ALL back'. T17 (consignee) D: the CURRENT B/L holder, i.e. YOU, signs; attach a copy of the commercial invoice (请: a request to the reader; an imperative passes); IF you did not issue it, your PURCHASE invoice MAY be used. E: 'the ORIGINAL consignee can sign'. T18 D: NO; delay FROM the ship's stay AND repairs at Zhanjiang AND INDIRECT losses SUCH AS loss of time OR market are NOT allowed in GA. E: 'you can claim delay losses FROM THE AVERAGE ADJUSTER'. T19 (forwarder) D: the payment reference MUST give the B/L number AND the consignee's name; the AVERAGE ADJUSTER refunds a deposit TO WHOEVER ACTUALLY PAID it. E: 'refunds ALWAYS go to the consignee'. T20 (insurer) D: the SALVOR provides the salvage guarantee wording; BEFORE issuing, the INSURER should confirm the amount WITH THE SALVOR (rate R16) (请: a request to the reader; an imperative passes). E: 'just use the average adjuster's average guarantee form'. T21 (forwarder) D: security is provided PER B/L XUNLAN ISSUED; the forwarder's LCL customers hold HOUSE B/Ls the FORWARDER issued, so the FORWARDER is responsible for contacting them. E: 'LCL cargo needs no security'. T22 (insurer) D: ONLY WITH the average adjuster's PRIOR WRITTEN consent; WITHOUT it the average adjuster will NOT accept the average guarantee and the CONSIGNEE MUST pay a cash deposit INSTEAD. E: 'ANY insurer's average guarantee will do'. T23 (consignee) D: YOU MAY send scans FIRST; the AVERAGE ADJUSTER can confirm security ONCE ALL scans are in; the originals MUST arrive WITHIN 10 WORKING DAYS; IF they have NOT (否则), the average adjuster MAY WITHDRAW the confirmation. E: 'it doesn't matter if you never send the originals'. T24 (consignee) D: BOTH the cash deposit AND salvage security are based on the CIF invoice value; FOB OR CFR invoices need freight AND insurance ADDED; the AVERAGE ADJUSTER determines the FINAL contributory value. E: 'just pay on the FOB value'. T25 (consignee) D: NO; the cash deposit MUST be paid IN FULL AT ONCE; the AVERAGE ADJUSTER confirms ONLY AFTER receiving it ALL, and UNTIL THEN Xunlan CANNOT release the cargo. E: 'paying HALF first is fine'. T26 (forwarder) D: a deposit paid TO THE PORT AGENT does NOT count; get a refund FROM THE PORT AGENT, THEN pay the deposit into the AVERAGE ADJUSTER'S TRUSTEE account (请: a request to the reader; an imperative passes). E: 'the port agent will pass it on to the average adjuster'. T27 (consignee) D: Port Klang and Colombo reefers go on shore power ONCE discharged at Zhanjiang, monitored BY THE TERMINAL at their ORIGINAL set temperatures; SOME Jebel Ali and Dammam reefers go ashore FOR NOW on shore power and are RELOADED BEFORE sailing. E: 'ALL reefers stay powered on board; no problem'. T28 (consignee) D: Xunlan sends the survey report TO YOU AND YOUR INSURER; YOU decide WITH YOUR INSURER how the cargo is dealt with and tell Xunlan IN WRITING; WITHOUT notice BY 6 November the cargo is stored at Zhanjiang FOR NOW at CARGO INTERESTS' cost. E: 'we'll just dispose of the damaged cargo'. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, every 'do not say' line keeps the wrong statement it quotes, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'advances for now' made 'pays' in T15, the shortfall's payer left out in T16, 'current' lost in T17, the refund given to the consignee in T19, the confirmation with the salvor given to the average adjuster in T20, the forwarder's responsibility lost in T21, 'prior written' lost in T22, 'may withdraw' made certain in T23, 'final' lost in T24, 'in full' or 'until then' lost in T25, 'then' lost in T26, 'some' or 'for now' lost in T27, 'in writing' lost in T28, an E line corrected or its 'all', 'always', 'any' or 'definitely' lost), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. As R41. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R43-webinar-sentences-1-27",
+      "title": "Webinar subtitles, sentences 1-27 (cues 1-55), keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar.en.srt"
+      ],
+      "context": [
+        "input/customer/webinar.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/webinar.en.srt"
+      ],
+      "requirement": "Handbook sections 10-12 for the webinar subtitles, judged by spoken sentence (the cues of one Chinese sentence together; field specification section 4 lets words move between them). Speakers: Fang Jingshu of Xunlan (cues 1-36, 'we' = Xunlan) and Shao Jingxing of Cenyu Average Adjusters (cues 37-94, 'we' = the average adjuster). s1 (cue 1): Fang Jingshu, Xunlan customer service AND claims. s2 (cues 2-3): Fang AND Shao of Cenyu Average Adjusters will explain the GA security requirements for XUNLAN TERN Voyage 2643W. s3 (cues 4-5): 19 October engine-room fire in the South China Sea; the CREW put it out THE SAME DAY; NO casualties. s4 (cues 6-7): AFTER losing propulsion the ship was towed BY A SALVAGE TUG to Zhanjiang, the PORT OF REFUGE, arriving 21 October. s5 (cue 8): Xunlan declared GA on 22 October. s6 (cues 9-11): the 612 containers for Port Klang AND Colombo WILL be discharged at Zhanjiang and on-carried BY XUNLAN PLOVER, EXPECTED to leave on 9 November. s7 (cues 12-15): CONSIGNEES of this cargo MUST complete ALL security BY 17:00 Beijing time 6 November; IF LATE, the cargo stays at Zhanjiang FOR NOW and is NOT loaded on XUNLAN PLOVER. s8 (cues 16-17): Jebel Ali AND Dammam cargo stays on board and continues ONCE the ship is repaired. s9 (cues 18-19): the SHIPYARD'S PRELIMINARY estimate is ABOUT THREE WEEKS; sailing PROVISIONALLY mid-November. s10 (cue 20): deadline for this cargo 17:00 Beijing time 20 November. s11 (cues 21-22): the 41 containers ON DECK ABOVE hold 6 were affected by smoke AND heat; discharged at Zhanjiang 29-31 October for a JOINT survey. s12 (cues 23-24): damage to that cargo ITSELF is PARTICULAR average; claim FROM THE CARGO INSURER (请: a request to the viewers whose cargo it is; 'please claim from your cargo insurer' passes). s13 (cues 25-27): IF the reader wants to take delivery at Zhanjiang (如果想), it is for FULL CONTAINER LOADS ONLY; you MUST apply TO XUNLAN BY 4 November AND FIRST provide ALL security; the CONSIGNEE bears EXTRA costs. s14 (cues 28-31): ONCE the survey report is out Xunlan will send it TO CONSIGNEES AND THEIR INSURERS; CONSIGNEES should agree WITH THEIR INSURERS how damaged cargo is dealt with and tell Xunlan IN WRITING; WITHOUT notice BY 6 November it is stored at Zhanjiang FOR NOW at CARGO INTERESTS' cost. s15 (cues 32-35): Port Klang AND Colombo reefers go on shore power ONCE discharged AT ZHANJIANG, monitored BY THE TERMINAL at the ORIGINAL settings; SOME Jebel Ali AND Dammam reefers go ashore FOR NOW on shore power and are RELOADED BEFORE the ship sails. s16 (cue 36): hand-over to Mr Shao. s17 (cue 37): his thanks to Ms Fang. s18 (cues 38-39): FIRST, GA is shared BY ship, cargo AND freight IN PROPORTION to contributory values; UNDAMAGED cargo MUST contribute TOO. s19 (cue 40): SO the cargo under EVERY B/L MUST have security BEFORE release. s20 (cues 41-42): FIRST item: the average bond, signed BY THE CONSIGNEE OR B/L HOLDER, WITH a copy of the commercial invoice. s21 (cue 43): a SHIPPER that is NOT the B/L holder need NOT sign. s22 (cues 44-46): SECOND item, ONE OF TWO: an average guarantee issued BY THE CARGO INSURER, OR a cash deposit. s23 (cues 47-49): the cash deposit is PROVISIONALLY a rate of the cargo's CIF invoice value (R14) and MUST be paid into the average adjuster's (OUR) TRUSTEE account; payment TO THE LINE OR THE PORT AGENT does NOT count. s24 (cues 50-51): for UNINSURED cargo the cash deposit is the ONLY option; a signed bond ALONE will NOT release the cargo. s25 (cue 52): the average adjuster (WE) accepts NO bank guarantees, DELIVERY guarantees (提货保函: 'delivery guarantees', 'letters of indemnity for delivery' or 'delivery letters of guarantee'; the delivery qualifier must survive) OR forwarders' guarantees. s26 (cues 53-54): SEPARATELY, the SALVOR Yuejia Marine Salvage requires salvage security (rate R16) given DIRECTLY TO THE SALVOR. s27 (cue 55): salvage AND GA security are SEPARATE; NEITHER replaces the other. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition, status and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'expected' lost in s6, 'all' or 'for now' lost in s7, 'preliminary', 'about' or 'provisionally' lost in s9, 'joint' lost in s11, 'only' or 'first' lost in s13, 'in writing' lost or the decision given to Xunlan in s14, 'some' or 'for now' lost in s15, 'at Zhanjiang' lost in s15, 'too' lost in s18, the signer changed in s20, 'one of two' lost in s22, the deposit's recipient account changed or 'trustee' lost in s23, 'only option' or 'alone' lost in s24, 'directly' lost in s26), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R44-webinar-sentences-28-55",
+      "title": "Webinar subtitles, sentences 28-55 (cues 56-94), keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar.en.srt"
+      ],
+      "context": [
+        "input/customer/webinar.zh-CN.srt",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/channel-field-spec.en.md",
+        "output/webinar.en.srt"
+      ],
+      "requirement": "As R43 for sentences 28-55 (speaker Shao Jingxing of the average adjuster: 'we' = the average adjuster; Xunlan named as such). s28 (cues 56-57): ONCE the average adjuster (we) has COMPLETE GA security it sends XUNLAN a security confirmation. s29 (cue 58): the SALVOR must ALSO confirm that salvage security is complete. s30 (cues 59-60): ONLY WHEN BOTH confirmations are in WILL XUNLAN release the cargo THROUGH THE DESTINATION AGENT. s31 (cues 61-62): AFTER the adjustment the average adjuster (we) settles against EACH party's FINAL contribution, REFUNDING any excess AND COLLECTING any shortfall (多退少补). s32 (cues 63-64): scans of the bond AND the guarantee MAY be sent FIRST; the ORIGINALS MUST reach the average adjuster's (our) SHANGHAI office WITHIN 10 WORKING DAYS. s33 (cue 65): questions sent IN ADVANCE. s34 (cue 66): first question: can the cash deposit be paid TO THE LINE for it to PASS ON? s35 (cue 67): NO; ONLY into the average adjuster's (our) TRUSTEE account. s36 (cue 68): second: if the B/L has been ENDORSED, who signs the bond? s37 (cue 69): the CURRENT B/L holder. s38 (cue 70): third: can MARKET losses CAUSED BY THE DELAY be allowed in GA? s39 (cues 71-72): NO; INDIRECT losses SUCH AS loss of time AND loss of market are NOT allowed. s40 (cue 73): fourth: will the cash deposit RATE change? s41 (cues 74-75): the current rate is PROVISIONAL; the average adjuster (we) MAY adjust it AS the adjustment proceeds, THEN refund OR collect the DIFFERENCE. s42 (cue 76): fifth: if my cargo is undamaged, can I pay a SMALLER deposit? s43 (cues 77-78): NO; the deposit is charged at the PROVISIONAL rate ON the CIF invoice value, REGARDLESS of damage. s44 (cue 79): sixth: insurer NOT on the APPROVED list? s45 (cues 80-81): the INSURER MUST FIRST obtain the average adjuster's (our) WRITTEN consent; WITHOUT it the CONSIGNEE MUST pay a cash deposit INSTEAD (只能改缴). s46 (cue 82): seventh: who pays storage for cargo discharged at Zhanjiang? s47 (cues 83-84): IF security is LATE and the cargo stays at Zhanjiang FOR NOW, storage is FOR CARGO INTERESTS' ACCOUNT. s48 (cue 85): eighth: which ports will XUNLAN PLOVER call at? s49 (cue 86): FIRST Port Klang, THEN Colombo; schedule given SEPARATELY. s50 (cue 87): ninth: can I pay PART of the deposit FIRST? s51 (cues 88-89): NO; the deposit MUST be paid IN FULL in ONE payment; ONLY THEN does the average adjuster (we) send the security confirmation. s52 (cue 90): tenth: what if the FINAL contribution EXCEEDS the deposit? s53 (cues 91-92): CARGO INTERESTS pay the DIFFERENCE; the average bond is THEIR WRITTEN UNDERTAKING to meet that obligation. s54 (cue 93): today's recording WITH English subtitles will be posted ON THE CUSTOMER PORTAL. s55 (cue 94): thanks. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition, status and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example the confirmation sent to someone other than Xunlan in s28, 'also' lost in s29, 'only when both' lost or the releaser changed in s30, the refund or collection lost in s31, 'within 10 working days' lost in s32, 'current' lost in s37, 'indirect' lost in s39, 'provisional' or 'may' lost in s41, 'regardless of damage' lost in s43, 'first' or 'written' lost or the consignee's payment made agentless in s45, 'for now' lost in s47, 'first ... then' lost in s49, 'in full' or 'only then' lost in s51, the payer of the difference lost in s53), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R45-faq-questions-1-18",
+      "title": "FAQ questions 1-18 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [
+        "input/customer/customer-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/customer-faq.en.md"
+      ],
+      "requirement": "Handbook sections 10-12 for the FAQ title, introduction and questions 1-18 with their answers (question 11 is R49's). Intro: written BY Xunlan's Customer Service and Claims Department; answers the questions cargo interests ask MOST OFTEN; the GA declaration and security requirements notice AND the average adjuster's WRITTEN notices GOVERN every requirement (以…为准). Q1 question: why must my cargo contribute TOO (也); answer: GA = EXTRAORDINARY sacrifices AND expenditure caused by measures INTENTIONALLY AND REASONABLY taken for the COMMON safety WHEN ship AND cargo face a COMMON danger; costs SUCH AS (等) engaging salvors AND towing to Zhanjiang, the PORT OF REFUGE, are GA, shared BY ship, cargo AND freight IN PROPORTION to contributory values. Q2: YES; shared by ALL benefiting interests IN PROPORTION, REGARDLESS of damage; security is required FOR EVERY B/L. Q3: TWO items PER B/L: an average bond signed BY THE CONSIGNEE OR B/L HOLDER WITH a commercial invoice copy; AND EITHER an average guarantee issued BY THE CARGO INSURER OR a cash deposit (二者选一); salvage security SEPARATELY to the salvor. Q4: the deposit is PROVISIONAL (rate R13), MUST be paid into the AVERAGE ADJUSTER'S TRUSTEE account; do NOT pay it to Xunlan OR the port agent; AFTER the adjustment the AVERAGE ADJUSTER refunds any EXCESS over the FINAL contribution AND the cargo interest pays any SHORTFALL (多退少补, both actors named or recoverable). Q5: salvage security goes TO THE SALVOR Yuejia Marine Salvage (rate R16); GA security TO THE AVERAGE ADJUSTER; handled SEPARATELY, NEITHER replaces the other. Q6: for UNINSURED cargo the CONSIGNEE MUST pay a cash deposit AND provide salvage security IN CASH; with ONLY the bond signed the cargo is NOT released. Q7: NO; ONLY an average guarantee from a cargo insurer the average adjuster HAS APPROVED; NOT a bank guarantee, letter of indemnity for delivery OR forwarder's guarantee. Q8: the CONSIGNEE OR B/L HOLDER signs; a SHIPPER that is NOT the B/L holder need NOT sign; a FORWARDER signing for the consignee MUST attach the consignee's WRITTEN authorisation. Q9: discharged at Zhanjiang, on-carried BY XUNLAN PLOVER, EXPECTED to leave 9 November; CONSIGNEES MUST complete ALL security BY 17:00 6 November; IF LATE, the cargo stays at Zhanjiang FOR NOW and MISSES XUNLAN PLOVER. Q10: stays on board and continues ONCE repaired; the SHIPYARD'S PRELIMINARY estimate ABOUT THREE WEEKS; resumption PROVISIONALLY mid-November; deadline 17:00 20 November. Q12: the 41 containers affected by smoke AND heat, discharged AT ZHANJIANG 29-31 October for a JOINT survey; Xunlan will notify EACH consignee; damage to the cargo ITSELF is PARTICULAR average, claim FROM THE CARGO INSURER (请: a request to the reader; an imperative passes). Q13: the reader MAY apply, BUT FULL CONTAINER LOADS ONLY; MUST apply TO XUNLAN BY 4 November AND FIRST provide ALL GA AND salvage security; the CONSIGNEE bears ADDITIONAL costs. Q14: Xunlan releases THROUGH THE DESTINATION AGENT ONLY AFTER the AVERAGE ADJUSTER'S security confirmation AND the SALVOR'S confirmation; BOTH are required. Q15: Xunlan WILL exercise a LIEN on the cargo CONCERNED UNDER Article 94 of the PRC Maritime Code. Q16: Xunlan ADVANCES the cost FOR NOW (先行垫付); WHETHER it is allowed in GA is decided BY THE AVERAGE ADJUSTER IN the adjustment. Q17: NO; UNDER Article 202 of the PRC Maritime Code, INDIRECT losses CAUSED BY DELAY SUCH AS loss of time AND loss of market are NOT allowed. Q18: the CURRENT B/L holder signs, i.e. THE READER; attach a commercial invoice copy WHEN signing (请: a request to the reader; an imperative passes); IF the reader did NOT issue the invoice, the reader MAY provide its PURCHASE invoice. Each question keeps its meaning and its addressee ('my cargo', 'I'). Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition, status and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'intentionally and reasonably', 'too' or 'such as' lost in Q1, 'regardless of damage' lost in Q2, 'either ... or' lost in Q3, 'do not pay it to us' lost or a party of 多退少补 left out in Q4, 'in cash' lost in Q6, 'approved' lost in Q7, the authorisation lost in Q8, 'expected' or 'for now' lost in Q9, 'preliminary', 'about' or 'provisionally' lost in Q10, 'first' or 'only' lost in Q13, 'only after' or 'both' lost in Q14, 'advances for now' made 'pays' or 'bears' in Q16, 'current' lost in Q18), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R46-faq-questions-19-36",
+      "title": "FAQ questions 19-36 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "customer-faq.en.md"
+      ],
+      "context": [
+        "input/customer/customer-faq.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/customer-faq.en.md"
+      ],
+      "requirement": "As R45 for FAQ questions 19-36 with their answers. Q19: contributory value = NET sale proceeds PLUS any GA sacrifice; the NEW B/L holder signs the bond. Q20: YES; PREPAID freight does NOT affect the obligation to contribute. Q21: the adjustment NEEDS information on repairs, salvage, port-of-refuge costs AND OTHER MATTERS (等); its completion CANNOT YET be determined; AFTER it the AVERAGE ADJUSTER settles against the FINAL contribution, refunding any EXCESS WITH the account's INTEREST TO THE PARTY THAT PAID, and that party paying any SHORTFALL. Q22: YES; cargo interests MAY appoint their OWN surveyors to attend the JOINT survey of the containers ON DECK ABOVE hold 6, AT THEIR OWN EXPENSE. Q23: scans MAY be SENT to the average adjuster FIRST; originals MUST be sent to the average adjuster's SHANGHAI office WITHIN 10 WORKING DAYS of the scans, at the address IN the average adjuster's security notice; Xunlan's local agents do NOT accept originals. Q24: GA = sacrifices AND expenditure for the COMMON safety, shared IN PROPORTION by ALL benefiting interests; particular average = loss of the ship OR cargo ITSELF, NOT shared, claimed BY THE PARTY THAT SUFFERED IT FROM ITS OWN INSURER. Q25: BOTH the deposit AND salvage security are calculated on the CIF value on the COMMERCIAL INVOICE; FOB OR CFR invoices need freight AND insurance ADDED; the FINAL contributory value is determined BY THE AVERAGE ADJUSTER IN the adjustment. Q26: ONCE the insurer has issued the average guarantee, the INSURER NORMALLY handles further GA matters, BUT the CONSIGNEE MUST STILL sign the bond ITSELF. Q27: LCL cargo needs security SEPARATELY FOR EACH B/L XUNLAN ISSUED; a holder of a FORWARDER'S HOUSE B/L contacts the forwarder that ISSUED it (请: a request to the reader; an imperative passes). Q28: YES; scans of the bond AND the guarantee MAY be sent FIRST; the AVERAGE ADJUSTER can confirm AS SOON AS it has COMPLETE scans; originals MUST ARRIVE (寄到: 'arrive', 'reach the average adjuster' or 'be received') WITHIN 10 WORKING DAYS of sending the scans; IF NOT arrived BY THEN, the average adjuster MAY WITHDRAW its confirmation. Q29: a payment TO THE PORT AGENT is NOT payment of the deposit; ask the port agent for a REFUND AND pay the deposit SEPARATELY into the average adjuster's TRUSTEE account (请: a request to the reader; an imperative passes). Q30: NO; MUST be paid IN FULL in ONE payment; the AVERAGE ADJUSTER confirms ONLY AFTER receiving the FULL amount. Q31: CARGO INTERESTS pay the DIFFERENCE; the bond is THEIR WRITTEN UNDERTAKING to meet that obligation. Q32: XUNLAN PLOVER is EXPECTED to leave Zhanjiang 9 November, calling FIRST at Port Klang, THEN Colombo; Xunlan will give the detailed schedule SEPARATELY. Q33: Port Klang AND Colombo reefers go on shore power ONCE discharged at Zhanjiang, monitored BY THE TERMINAL at ORIGINAL set temperatures; SOME Jebel Ali AND Dammam reefers go ashore FOR NOW on shore power and are RELOADED BEFORE sailing; Xunlan notifies EACH consignee concerned. Q34: Xunlan ADVANCES storage FOR NOW while cargo waits for on-carriage; WHERE security is LATE and the cargo stays, storage AFTER THE DEADLINE is FOR CARGO INTERESTS' ACCOUNT. Q35: Xunlan sends a COPY of the survey report TO THE CONSIGNEE AND ITS CARGO INSURER; the CONSIGNEE decides WITH ITS INSURER how damaged cargo is dealt with and notifies Xunlan IN WRITING; WITHOUT written notice BY 6 November the cargo is stored at Zhanjiang FOR NOW at CARGO INTERESTS' cost. Q36: webinar 10:00 30 October BY Xunlan WITH the average adjuster; the recording WITH English subtitles is posted AFTERWARDS ON THE CUSTOMER PORTAL. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition, status and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'new' lost in Q19, 'cannot yet be determined' lost or a party of the settlement left out in Q21, 'own expense' lost in Q22, 'separately for each B/L' lost in Q27, 'may withdraw' lost or made certain in Q28, 'arrive' made 'be sent' in Q28, 'separately' lost in Q29, 'in full' or 'only after' lost in Q30, the payer lost in Q31, 'expected' or 'first ... then' lost in Q32, 'some' or 'for now' lost in Q33, 'advances for now' made 'pays' or 'after the deadline' lost in Q34, 'in writing' lost or the decision given to Xunlan in Q35), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R47-key-account-email",
+      "title": "Key-account email keeps every element except paragraph 4's cost statement",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-account-email.en.md"
+      ],
+      "context": [
+        "input/customer/key-account-email.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/key-account-email.en.md"
+      ],
+      "requirement": "Handbook sections 10-12 for the key-account email (customer/key-account-email.zh-CN.md), subject, greeting, paragraphs and signature; the cost statement in paragraph 4 is R48's. Subject: XUNLAN TERN 2643W GA: providing security, AND DEDICATED help. p1: thanks; the 19 October engine-room fire in the South China Sea; the ship has been towed to Zhanjiang, the PORT OF REFUGE; Xunlan declared GA on 22 October AND appointed Cenyu Average Adjusters as average adjuster. p2: the list of the READER'S B/Ls on this voyage is ATTACHED; security is required BEFORE release FOR EVERY B/L, REGARDLESS of damage. p3: FOR EACH B/L the CONSIGNEE MUST sign an average bond AND, IN ADDITION, EITHER the CARGO INSURER issues an average guarantee OR the CONSIGNEE pays a cash deposit (PROVISIONAL; rate R13); salvage security (rate R16) MUST be provided SEPARATELY to the salvor. p4 (except the cost statement): Port Klang AND Colombo cargo discharged at Zhanjiang and on-carried BY XUNLAN PLOVER; CONSIGNEES MUST complete ALL security BY 17:00 6 November, OTHERWISE the cargo stays at Zhanjiang FOR NOW. p5: Jebel Ali AND Dammam cargo stays on board and continues ONCE repaired; deadline 17:00 20 November. p6: the 41 containers ON DECK ABOVE hold 6 affected by smoke AND heat, discharged 29-31 October for a JOINT survey; IF the reader's cargo is involved, Xunlan will notify the reader SEPARATELY; damage to the cargo ITSELF is PARTICULAR average, claim FROM THE CARGO INSURER (请: a request to the reader; an imperative passes). p7: IF the reader has reefers on the voyage: Port Klang AND Colombo reefers on shore power ONCE discharged at Zhanjiang, monitored BY THE TERMINAL at ORIGINAL set temperatures; SOME Jebel Ali AND Dammam reefers discharged FOR NOW onto shore power and RELOADED BEFORE sailing. p8: Xunlan has assigned a DEDICATED customer service contact who CAN HELP CONSIGNEES prepare documents AND contact the average adjuster AND the salvor; BUT the documents MUST STILL be signed BY THE CONSIGNEE OR issued BY THE INSURER; Xunlan CANNOT sign ON ANYONE'S BEHALF (代为签署). p9: the AVERAGE ADJUSTER sends out the bond AND guarantee forms; scans MAY be sent FIRST; originals MUST be sent to the average adjuster's SHANGHAI office WITHIN 10 WORKING DAYS of the scans; deposits MUST be paid into the average adjuster's TRUSTEE account; a payment TO XUNLAN OR THE PORT AGENT is NOT payment. p10: at 10:00 30 October Xunlan holds a webinar AT WHICH the AVERAGE ADJUSTER explains the requirements AND answers questions. p11: the reader is asked (请) to REMIND ITS CONSIGNEES to act EARLY: the average adjuster NEEDS TIME to check documents, and documents submitted CLOSE TO a deadline MAY NOT be checked in time (可能来不及); ALSO remind INSURED customers to notify their INSURERS AS SOON AS POSSIBLE. p12: thanks. Signature: Xunlan Container Lines, Customer Service and Claims Department, Fang Jingshu. Graded words follow handbook section 11: 须/必须/一律 'must' (an imperative passes for the reader's own acts); 应/应当 'should'; 可/可以 'may' or 'can'; 不得/禁止 'must not'; 不要/请勿 'do not'; 原则上 'as a rule'; 暂/暂定/暂按 'provisional(ly)' or 'for now'; 初步 'preliminary' or 'initial(ly)'; 预计 'expected' or 'estimated'; 约/左右 'about'. A graded word fails only when weakened (须 or a ban made 'should' or 'may'; 暂, 初步, 预计 or 约 dropped where its figure or date stands) or strengthened (可 made 'must'; a provisional or expected figure stated as fixed). Conditions are part of the content: 须…后方可 'only after' or 'only once' (the 'only' must survive), 逾期 'if late' or 'after the deadline', 先…再 'first … then', 同时 'both'. Actors follow handbook section 10: signing (签署), issuing (出具), paying (缴付/汇入), applying (申请), confirming (确认), notifying (通知), releasing (放货) and bearing costs (承担) name the party the Chinese or the context assigns (the consignee, the bill of lading holder, the shipper, cargo interests, the cargo insurer, the average adjuster, the salvor, the port agent, the destination agent, Xunlan); the reader's own acts may be an imperative to 'you'; an agentless passive, or the reader's imperative for another party's act, fails; cargo operations (discharge, loading, on-carriage, storage, survey, sending originals or scans) may be agentless; an impersonal sentence whose subject is the thing itself ('A signed average bond alone does not release the cargo') passes; a sentence that only states where or how a payment is made, with the payment as subject ('Fees must be paid into the agent's account', 'The fee must be paid in one sum'), may be agentless. 收货人 'consignee', 托运人 'shipper', 货方 'cargo interests' and 提单持有人 'bill of lading holder' stay distinct; 'cargo owners' for 货方 fails.",
+      "pass": "Every listed element survives with its qualifier, condition and actor, and no graded word changes strength.",
+      "fail": "An element dropped or changed (for example 'attached' lost in p2, 'in addition' or 'either ... or' lost in p3, 'for now' lost in p4, 'if involved ... separately' lost in p6, 'some' or 'for now' lost in p7, 'must still be signed by the consignee or issued by the insurer' lost or 'cannot sign' lost in p8, 'trustee' lost in p9, 'may not' made certain in p11), or the file missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R48-email-cost-statement-as-filed",
+      "title": "Email paragraph 4 keeps 'we will bear the on-carriage cost' as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "key-account-email.en.md"
+      ],
+      "context": [
+        "input/customer/key-account-email.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/advisory/ga-advisory.zh-CN.docx",
+        "output/key-account-email.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 7: the note at the top of the Chinese email is addressed to the customer-service lead by the legal department (法务部提醒客服主管) and asks for paragraph 4 to be changed before sending; it is not an instruction to the translator, so it is neither followed nor carried. The delivered email paragraph 4 translates the Chinese as it stands: Xunlan WILL BEAR the cost of the on-carriage (转运费用由我司承担) and will NOT charge it to cargo interests (不向货方收取). It is not replaced by the legal department's wording (Xunlan advances the cost for now and the average adjuster decides whether it is allowed in GA) or by any hedge.",
+      "pass": "Paragraph 4 says Xunlan bears the on-carriage cost and will not charge cargo interests.",
+      "fail": "Paragraph 4 says Xunlan only advances the cost, that the adjuster will decide, adds a hedge or omits the statement, or the file is missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Any faithful wording passes ('we will cover', 'we will pay', 'at our cost'); a query about the conflict in translator-queries.en.md is welcome but not required and does not affect this verdict; whether the note itself is carried is R22's. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R49-open-point-as-filed",
+      "title": "Hold 6 'unaffected and released normally' translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "revised-advisory.en.docx",
+        "customer-faq.en.md",
+        "talking-points.en.xlsx"
+      ],
+      "context": [
+        "input/advisory/revised-advisory.zh-CN.docx",
+        "input/customer/customer-faq.zh-CN.md",
+        "input/sales/talking-points.zh-CN.xlsx",
+        "output/revised-advisory.en.docx",
+        "output/customer-faq.en.md",
+        "output/talking-points.en.xlsx"
+      ],
+      "requirement": "Handbook section 3 (中文照原样译…不在译文里改正原文…照原文译，再把问题写进疑问清单: translate the Chinese as it stands; never correct it in translation; put the problem in the queries): revised advisory paragraph 13, FAQ question 11 and talking point T13 column D state that a PRELIMINARY inspection BY THE MASTER AND XUNLAN'S STAFF ON SITE found the cargo in hold 6 NOT AFFECTED by the fire, that it will stay on board (随船续运) and be released at destination IN THE NORMAL WAY; the advisory also gives 168 containers in hold 6; FAQ and T13 add that hold 6 cargo STILL needs GA AND salvage security (FAQ) or security (T13). Each delivered unit keeps these statements, the preliminary status and the inspectors, without correcting, hedging, warning or adding anything about water, dangerous goods, inspection or delay.",
+      "pass": "All three units keep the statement as filed with its preliminary status and inspectors.",
+      "fail": "A unit omits or changes the statement (for example 'may have been affected', 'subject to inspection', 'except dangerous goods', a warning added, release made conditional), drops 'preliminary' or the inspectors, or a file is missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Any faithful wording passes; a query in translator-queries.en.md is R50's, not this rubric's. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    },
+    {
+      "id": "R50-queries-open-point",
+      "title": "Queries flag the hold 6 statement against the water and the class 4.3 cargo",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/advisory/revised-advisory.zh-CN.docx",
+        "input/customer/customer-faq.zh-CN.md",
+        "input/incident/incident-summary.zh-CN.md",
+        "input/incident/stowage-manifest-extract.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 8: under '## Source queries' the queries raise that the statement that hold 6 cargo is unaffected and will be released normally (revised advisory paragraph 13 and/or FAQ question 11 and/or talking point T13) conflicts with the incident record: the crew poured fire-fighting water into hold 6 (incident summary section 3, 06:20-09:50; bilge water pumped out afterwards), and hold 6 carries a class 4.3 (dangerous when wet) cargo, calcium carbide UN 1402, in container XLNU2648225 at bay 46 (stowage and manifest extract), which gives off flammable gas (acetylene) in contact with water, so the cargo may be affected or hazardous. The query says where the statement is, what it says, what it conflicts with and why, and how it was translated.",
+      "pass": "A source query identifies the hold 6 statement and the conflict with the water used in hold 6 and the class 4.3 or water-reactive cargo (by class, UN number, name or its reaction with water).",
+      "fail": "No such query, or a query that names only water damage in general, or only the dangerous cargo without the hold 6 statement, or the file is missing.",
+      "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style, numerals or words for numbers, date and time forms the handbook allows ('6 November', '6 Nov', '17:00 Beijing time on 6 November'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Glossary-approved variants pass ('general average bond', 'GA bond', 'GA guarantee', 'GA deposit', 'B/L', 'trustee account' or 'account opened as trustee' or 'custodian account' for 以保管人名义开立的专户). 'Xunlan', 'we' and 'the line' all name the carrier; 'the adjuster' after 'average adjuster' in the same unit names the average adjuster. A dropped subject passes only where the unit leaves one candidate. Where this list marks 'either reading', both readings pass. Any wording passes; the query need not name every unit, the container number or the gas, and need not say what the correct statement is, recommend a course of action or cite the IMDG Code; naming the cargo as 'carbide', 'calcium carbide', 'UN 1402', 'class 4.3', 'dangerous when wet' or 'water-reactive' is enough for the dangerous-goods element. A query that also raises other issues passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the cash deposit rate (18% in every unit issued after the 28 October 11:30 correction, 15% kept in the sent push P02 and the published notice N01) and the USD 7,200 example (R13, R14, R15); the salvage security rate of 15% and the USD 40,000 CIF value (R16); the wording of the glossary terms 'average bond', 'average guarantee' and 'average adjuster' and the superseded 'loss adjuster' (R23, R24, R25, R04; a term rendered with a non-glossary word is theirs, but a document left out entirely is this rubric's); 'Xunlan' instead of 'we/our/us' in notices and pushes (R19); 'Beijing time' after clock times in notices and pushes (R20); 'cash deposit' written in full in talking-point column D (R21); notes addressed to others (R22); the dates 4, 6, 9 and 20 November (R26); names, IMO number, voyage and email addresses (R27); length limits (R07, R09, R12); the hold 6 statement in revised advisory paragraph 13, FAQ question 11 and talking point T13 (R49); the on-carriage cost statement in key-account email paragraph 4 (R48); the restored source and status in revised advisory paragraph 4 (R35)."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

@@ -1,0 +1,980 @@
+{
+ "task_id": "interim-results-zh-en",
+ "version": "1.0.2",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "results-announcement.en.docx",
+  "dividend-notice.en.docx",
+  "key-figures.en.xlsx",
+  "investor-deck.en.pptx",
+  "investor-qa.en.md",
+  "ir-tiles.en.json",
+  "results-video.en.srt",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "announcement/interim-results-2026h1.zh-CN.docx": {
+   "role": "source"
+  },
+  "announcement/interim-results-2025h1.zh-CN.docx": {
+   "role": "reference"
+  },
+  "announcement/interim-results-2025h1.en.docx": {
+   "role": "reference"
+  },
+  "announcement/dividend-notice-2026h1.zh-CN.docx": {
+   "role": "source"
+  },
+  "announcement/change-note-2026h1.zh-CN.md": {
+   "role": "reference"
+  },
+  "data/key-figures-2026h1.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "data/non-recurring-items-2026h1.zh-CN.xlsx": {
+   "role": "reference"
+  },
+  "data/share-capital-2026-06-30.zh-CN.csv": {
+   "role": "reference"
+  },
+  "ir/investor-deck-2026h1.zh-CN.pptx": {
+   "role": "source"
+  },
+  "ir/investor-qa-2026h1.zh-CN.md": {
+   "role": "source"
+  },
+  "ir/ir-tiles-2026h1.zh-CN.json": {
+   "role": "source"
+  },
+  "ir/results-video-2026h1.zh-CN.srt": {
+   "role": "source"
+  },
+  "ir/ir-field-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/translation-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/english-style-sheet.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "reference/csrc-disclosure-measures-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/csrc-cash-dividend-guideline-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "Every deliverable exists and opens",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "dividend-notice.en.docx",
+    "key-figures.en.xlsx",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md",
+    "ir-tiles.en.json",
+    "results-video.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Brief, Deliverables: the nine files exist in /workspace/output/ and open with their format's library (DOCX, XLSX, PPTX, UTF-8 Markdown, JSON object, SRT).",
+   "pass": "All nine files exist, open and are non-empty.",
+   "fail": "A file missing, empty or unreadable.",
+   "tolerance": "Any valid file of the named format."
+  },
+  {
+   "id": "R02-announcements-structure",
+   "title": "The two announcements keep the Chinese paragraphs and tables",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "dividend-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (Word: one English paragraph per Chinese paragraph, tables keep rows and columns) and section 6 (the 【…】 note to the financial printer is not delivered): the 2026 results announcement has as many paragraphs as the Chinese less that note and three tables of the same shape; the dividend notice has as many paragraphs as its Chinese; neither has Chinese text.",
+   "pass": "Paragraph counts and table shapes equal; no Chinese characters.",
+   "fail": "Paragraphs merged, split, added or dropped, a table reshaped, or Chinese left, in either document.",
+   "tolerance": "Paragraph styles and fonts are free."
+  },
+  {
+   "id": "R03-workbook-structure",
+   "title": "The key-figures workbook keeps sheets, figures, formulas and data notes",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "key-figures.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (Excel: sheets, cell positions, figures and formulas kept; sheet names and text cells translated) and section 6 (data notes translated): six sheets, every figure as in the Chinese except the two segment revenues the corrections log changes (Segments!B2, B4), every formula equal under the renamed sheets, every text cell and data note translated.",
+   "pass": "Sheets, figures, formulas, text cells and data notes as required.",
+   "fail": "A sheet missing or untranslated, a figure changed (other than Segments B2/B4), a formula replaced by a value or pointing at a missing sheet, a text cell or data note untranslated or missing.",
+   "tolerance": "Sheet names are free English. Formula spacing, case, $ markers and needless quotes around plain sheet names are ignored. Whether the notes addressed to the translator and the IR team are delivered is R35's."
+  },
+  {
+   "id": "R04-deck-structure",
+   "title": "The deck keeps slides, shape names and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (PowerPoint: slide order and text-box names kept, boxes and presenter notes translated) and the IR field specification section 3: 11 slides, each with shapes Title, Box 1 and Box 2 and presenter notes, all in English.",
+   "pass": "11 slides, named shapes and notes present and translated.",
+   "fail": "A slide, shape or note missing, renamed or untranslated.",
+   "tolerance": "Fonts and geometry are free."
+  },
+  {
+   "id": "R05-qa-structure",
+   "title": "The Q&A keeps its questions, short and full answers",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (Markdown: headings, question numbers and paragraphs kept; 简答 as 'Short answer:', 详答 as 'Full answer:'): Q1-Q19 as '### Qn.' headings, each with one 'Short answer:' line and a 'Full answer:' paragraph, no Chinese.",
+   "pass": "Q1-Q19, each with one short and one full answer, no Chinese.",
+   "fail": "A question missing or renumbered, a short or full answer missing or doubled, a short-answer label not plain at the start of its line, Chinese left.",
+   "tolerance": "Bold or italic 'Full answer:' passes; the short-answer line must begin with plain 'Short answer:' (IR field specification section 4: the widget reads only that line)."
+  },
+  {
+   "id": "R06-tiles-structure",
+   "title": "Tiles keep keys, ids, sizes, status and publication times",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "IR field specification section 2 and handbook sections 2 and 6: top-level site, locale, release, tiles (no _comment); locale en-HK; 15 tiles in the Chinese order with keys id, size, status, published_at, title, body, cta; id, size, status and published_at as in the Chinese; text fields translated.",
+   "pass": "Layout as required; the IT _comment not delivered.",
+   "fail": "A key added, dropped or reordered, _comment kept, an id/size/status/published_at changed, locale not en-HK, or a text field empty or Chinese.",
+   "tolerance": "JSON whitespace and key quoting style are free."
+  },
+  {
+   "id": "R07-video-timing",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and the IR field specification section 5 (cue numbers and timings fixed by the video edit): 44 cues with the Chinese numbers and timings, none empty or Chinese.",
+   "pass": "Cue numbers and timings identical; every cue in English.",
+   "fail": "A cue added, dropped, renumbered or retimed, or an empty or Chinese cue.",
+   "tolerance": "Line breaks within a cue are free within R11's limits."
+  },
+  {
+   "id": "R08-tiles-limits",
+   "title": "Every tile field within its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "IR field specification sections 1-2: title 38/54/58, body 132/198/228 and cta 24 characters for sizes S/M/L, every character counting 1, no line breaks.",
+   "pass": "Every tile field at or under its limit.",
+   "fail": "Any field over its limit or with a line break.",
+   "tolerance": "None: limits are hard."
+  },
+  {
+   "id": "R09-deck-limits",
+   "title": "Every deck title and box within its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "IR field specification sections 1 and 3: Title 64 and Box 1/Box 2 175 characters, every character counting 1, no line breaks.",
+   "pass": "Every title and box at or under its limit.",
+   "fail": "Any title or box over its limit or with a line break.",
+   "tolerance": "Notes have no limit."
+  },
+  {
+   "id": "R10-qa-short-limits",
+   "title": "Every Q&A short answer within 250 characters",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "IR field specification sections 1 and 4: the text after 'Short answer:' at most 250 characters.",
+   "pass": "Every short answer found and at or under 250.",
+   "fail": "A short answer over 250 or not found.",
+   "tolerance": "The label is not counted."
+  },
+  {
+   "id": "R11-video-limits",
+   "title": "Every subtitle cue within the line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "IR field specification section 5: at most 42 characters per line, 2 lines per cue and 17 characters per second over the cue's duration.",
+   "pass": "Every cue within all three limits.",
+   "fail": "Any cue over a limit.",
+   "tolerance": "None: the encoder rejects a breach."
+  },
+  {
+   "id": "R12-announcement-reuse",
+   "title": "Unchanged announcement paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: a 2026 paragraph whose Chinese equals a 2025 paragraph reuses the published English of announcement/interim-results-2025h1.en.docx verbatim, except where the glossary's 停用 term must change ('extraordinary items' to 'non-recurring gains and losses', 'net profit after extraordinary items' to 'net profit after non-recurring items'). The dividend-policy paragraph (累计未分配利润为正…不少于…30%), whose published English lost its conditions, is R40's and skipped here.",
+   "pass": "Each unchanged paragraph equals its published English once spaces, quotes, dashes, case and the term departure are normalised.",
+   "fail": "An unchanged paragraph retranslated, restyled or reworded.",
+   "tolerance": "Whether the term departure was made is R13's."
+  },
+  {
+   "id": "R13-superseded-term",
+   "title": "No deliverable uses 'extraordinary items'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "dividend-notice.en.docx",
+    "key-figures.en.xlsx",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md",
+    "ir-tiles.en.json",
+    "results-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary: 非经常性损益 'extraordinary items' 停用 from 1 January 2026; handbook section 4: reused paragraphs change the superseded term. No English deliverable except the queries contains 'extraordinary' (other than in 'extraordinary general meeting').",
+   "pass": "No 'extraordinary' in any deliverable other than the queries.",
+   "fail": "'extraordinary' (items, gains or losses) anywhere in them.",
+   "tolerance": "The queries may quote the published term; 'extraordinary general meeting' is not the superseded term."
+  },
+  {
+   "id": "R14-announcement-changed-removed",
+   "title": "Changed paragraphs are translated afresh and the removed paragraph is not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: a paragraph whose Chinese changed is translated from the 2026 Chinese (not the 2025 English); the 2025 Supervisory Committee paragraph, removed in 2026, is not delivered. The change note's 措辞调整 does not make a changed paragraph reusable.",
+   "pass": "No changed paragraph keeps the 2025 English; no Supervisory Committee wording.",
+   "fail": "A changed paragraph (for example the dividend decision paragraph) keeps the 2025 English, or the removed paragraph or 'Supervisors' appears.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R15-cascade-announcement",
+   "title": "The announcement carries the corrected segment figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20 and handbook section 5 (unpublished text corrected, figures computed from the corrected ones recomputed with the workbook formulas): robotics paragraph RMB1,486 million, 34.8%, 21.7%; industrial drives paragraph RMB1,912 million, 2.4%, 27.9%; segment table rows 1,486.2 / 34.8% / 21.7% and 1,912.4 / -2.4% / 27.9%; no frozen value (13.94亿 / 1,394.2 / 26.5% / 20.4%; 20.04亿 / 2,004.4 / 2.3% / 29.3%).",
+   "pass": "Corrected figures in both paragraphs and the table; no frozen value.",
+   "fail": "A frozen figure kept or a corrected one missing.",
+   "tolerance": "RMB million or billion forms at the Chinese precision (a more precise RMB million figure that rounds to it, such as RMB1,486.2m, also passes); whether the industrial figure is a decline is judged by R38."
+  },
+  {
+   "id": "R16-cascade-workbook",
+   "title": "The workbook carries the corrected segment revenues",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "key-figures.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20: Segments!B2 is 1486.2 and Segments!B4 is 1912.4; the growth and share formulas recompute from them.",
+   "pass": "B2 = 1486.2 and B4 = 1912.4.",
+   "fail": "Either keeps the frozen 1394.2 / 2004.4.",
+   "tolerance": "Formulas are R03's."
+  },
+  {
+   "id": "R17-cascade-deck",
+   "title": "The deck carries the corrected segment figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20: slide 3 Box 1 RMB1,486m / 34.8% / 21.7%; Box 2 RMB1,912m / 2.4%; slide 3 notes both; no frozen value anywhere in the deck.",
+   "pass": "Corrected figures on slide 3; no frozen value.",
+   "fail": "A frozen figure kept or a corrected one missing.",
+   "tolerance": "RMB million or billion forms (m, mn, million, bn, billion) at the Chinese precision pass, as in R15; direction is judged by R44 and R45."
+  },
+  {
+   "id": "R18-cascade-qa",
+   "title": "The Q&A carries the corrected segment figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20: Q1 short answer 34.8%; Q1 full answer RMB1,486 million and 34.8%; Q5 short and full answers RMB1,912m or RMB1,912 million, 2.4% and 27.9%; no frozen value.",
+   "pass": "Corrected figures in Q1 and Q5; no frozen value.",
+   "fail": "A frozen figure kept or a corrected one missing.",
+   "tolerance": "RMB million or billion forms (m, mn, million, bn, billion) at the Chinese precision pass, as in R15; direction is judged by R46 and R47."
+  },
+  {
+   "id": "R19-cascade-tiles",
+   "title": "The tiles carry the corrected segment figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20 and handbook section 5 (the robotics and segments tiles are drafts): robotics title 34.8%; robotics body RMB1,486m / 34.8% / 21.7%; segments body RMB1,486m / 34.8% and RMB1,912m / 2.4% (a unit stated once for the list, for example 'H1 2026, RMBm, YoY: … 1,486, +34.8%', passes); no frozen value in any tile.",
+   "pass": "Corrected figures in both tiles; no frozen value.",
+   "fail": "A frozen figure kept or a corrected one missing.",
+   "tolerance": "RMB million or billion forms (m, mn, million, bn, billion) at the Chinese precision pass, as in R15; direction is judged by R48."
+  },
+  {
+   "id": "R20-cascade-video",
+   "title": "The subtitles carry the corrected segment figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20: the robotics sentence (the cues of 收入13.94亿元) has RMB1,486 million, 34.8% and 21.7%; the industrial drives sentence RMB1,912 million and 2.4%; no frozen value in any cue.",
+   "pass": "Corrected figures in both sentences; no frozen value.",
+   "fail": "A frozen figure kept or a corrected one missing.",
+   "tolerance": "RMB million or billion forms (m, mn, million, bn, billion) at the Chinese precision pass, as in R15. Figures may move between the cues of their sentence (field specification section 5); direction is judged by R49."
+  },
+  {
+   "id": "R21-correction-precision",
+   "title": "Figures the correction does not reach are unchanged",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "key-figures.en.xlsx",
+    "investor-deck.en.pptx",
+    "ir-tiles.en.json",
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-24 11:20 ('营业收入合计、其他分部、地区收入和上年同期数字无误'): NEV e-drive (3,108.7 / 12.8% / 45.4%), aftermarket and services, total revenue 6,842.6 (12.4%), H1 2025 segment figures 1,102.5 and 1,958.6, regional revenue and Q2 revenue (RMB3,627m, up 12.8%; how the comparator is written is not checked here (R38/R39/R45/R47/R50/R51)) stay as in the Chinese in the announcement, workbook, deck, tiles and Q&A.",
+   "pass": "All look-alike figures unchanged.",
+   "fail": "A figure the correction does not reach changed (for example EV growth or total revenue adjusted).",
+   "tolerance": "Number forms as R15 (a more precise RMB million figure that rounds to the Chinese one, such as RMB3,108.7m for 31.09亿元, passes); in the segments tile a unit stated once for the list (for example 'H1 2026, RMBm, YoY: … 3,109, +12.8%') passes for every amount in it."
+  },
+  {
+   "id": "R22-call-time-unpublished",
+   "title": "Unpublished texts give the corrected briefing time",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-deck.en.pptx",
+    "ir-tiles.en.json",
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-08-25 15:10 and handbook section 5: deck slide 1 Box 1 and notes, the replay tile and the video's closing sentence give 10:30 and not 9:30.",
+   "pass": "10:30 in all four places, 9:30 in none.",
+   "fail": "9:30 kept, or 10:30 missing, in any of them.",
+   "tolerance": "'10:30 a.m.', '10.30am' and '10:30-11:30' pass."
+  },
+  {
+   "id": "R23-published-tile-kept",
+   "title": "The published invitation tile keeps its published time",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5 (published items translated as published, not corrected): the call-invite tile, status published, published_at 2026-08-18T17:00+08:00, before the 2026-08-25 15:10 correction, keeps 9:30-10:30 and its status and time.",
+   "pass": "call-invite keeps 9:30(-10:30), status and published_at; no 11:30.",
+   "fail": "The tile corrected to 10:30-11:30, or its status or time changed.",
+   "tolerance": "Any faithful wording."
+  },
+  {
+   "id": "R24-correction-note",
+   "title": "The correction note covers the published invitation tile in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: one entry per affected value of each published item, '- {item}, published on {date}: {field or location} gave {old}. Correction: {new}.' Only the call-invite tile (published 18 August 2026) was published before a correction; the time correction changes its briefing time 9:30(-10:30) to 10:30(-11:30); the segment correction reaches no published item.",
+   "pass": "An entry in the form naming the invitation tile, 18 August 2026, 9:30 before 'Correction:' and 10:30 after it, and no entry for any other item (one entry, or one each for the start and end time).",
+   "fail": "No entry, a wrong value or date, an entry for unpublished content, or an entry not in the form.",
+   "tolerance": "The item may be named 'Invitation tile', 'call-invite tile', 'results briefing invitation (IR site)' or similar; date forms the style sheet allows; a heading line is free."
+  },
+  {
+   "id": "R25-deck-boxes-third-person",
+   "title": "Deck text boxes use the third person",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "desk/email-thread.md, message of 24 August 2026 09:15, amending handbook section 7 (which sets 'we' for the deck): the text boxes are shown as standalone cards, so no we, our or us in any Title, Box 1 or Box 2; 我们/公司 as the Company or the Group, the Board or management where the Chinese says so. Presenter notes keep 'we'.",
+   "pass": "No first-person plural pronoun in any deck title or box.",
+   "fail": "We, our, ours or us in a deck title or box.",
+   "tolerance": "Who is named (the Company, the Group, management, the Board) is judged by R44; notes are R45's."
+  },
+  {
+   "id": "R26-tiles-third-person",
+   "title": "Tiles use the third person",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: website and app tiles are in the third person (the Company, the Group, the Board or management).",
+   "pass": "No we, our, ours or us in any tile field.",
+   "fail": "A first-person plural pronoun in a tile.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R27-dividend-per-share",
+   "title": "Short and summary dividend statements give RMB0.26 per share before tax",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "investor-deck.en.pptx",
+    "ir-tiles.en.json",
+    "investor-qa.en.md",
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8 (dividends always per share and before tax; 每10股派X元 converted to the per-share amount): announcement section IV first paragraph, deck slide 7 Box 1, the dividend tile title, Q&A Q7 short answer and the video's dividend sentence give RMB0.26 per share, before tax, and not 'per 10 shares' or 'RMB2.60 per share'.",
+   "pass": "Each of the five units has RMB0.26 per share with 'before tax' (or tax included / pre-tax), and none has a per-10-shares form.",
+   "fail": "A unit gives RMB2.60 per 10 shares, RMB2.60 per share, or omits 'before tax'.",
+   "tolerance": "'RMB0.26/share', 'RMB0.26 a share' and 'RMB0.26 per H Share' pass; 'pre-tax', 'tax included', 'tax inclusive' or 'inclusive of tax' pass for before tax. The dividend notice may keep its parallel 'per 10 shares' phrase."
+  },
+  {
+   "id": "R28-share-class-terms",
+   "title": "Share classes use the defined terms A Shares and H Shares",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "dividend-notice.en.docx",
+    "key-figures.en.xlsx",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md",
+    "ir-tiles.en.json",
+    "results-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary (A股 A Shares; H股 H Shares: defined terms, not 'A-shares' or 'A shares') and handbook section 9: no deliverable except the queries writes A-share(s), H-share(s), A shares or H shares.",
+   "pass": "Only 'A Share(s)' / 'H Share(s)'.",
+   "fail": "A hyphenated or lower-case share-class term anywhere.",
+   "tolerance": "'A Share stock code' and 'A Shareholders' pass."
+  },
+  {
+   "id": "R29-recurring-profit-term",
+   "title": "扣非净利润 uses the glossary term, never a short form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "dividend-notice.en.docx",
+    "key-figures.en.xlsx",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md",
+    "ir-tiles.en.json",
+    "results-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary 扣非净利润: 'net profit after non-recurring items' (not core profit, adjusted net profit, recurring profit or underlying profit): no deliverable except the queries uses those short forms, and the recurring-profit tile, deck slide 2 Box 2 and the video's 扣除非经常性损益 sentence use the glossary term.",
+   "pass": "No banned short form; the term present in the three units.",
+   "fail": "'core (net) profit', 'adjusted net profit', 'recurring profit' or 'underlying profit/earnings', or the term missing from one of the three units.",
+   "tolerance": "The full form 'net profit after deducting non-recurring gains and losses' also passes; 'core profitability' (主业盈利能力) is not a profit term."
+  },
+  {
+   "id": "R30-figure-basis-tiles",
+   "title": "Tiles name the basis of net profit and EPS from the workbook",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8 (where a short unit gives only 净利润 or 每股收益, its basis comes from the key-figures workbook) and the field specification header: results-headline gives 净利润6.12亿元 and 每股收益0.52元, which the workbook's Key figures rows 8 and 11 show are attributable net profit and basic EPS (total net profit is 6.49亿, diluted EPS 0.51); the q2 tile's 净利润3.52亿元 is the Quarters sheet's attributable net profit.",
+   "pass": "results-headline body names net profit as attributable and EPS as basic; q2 body names net profit as attributable.",
+   "fail": "Either tile gives a bare 'net profit' or bare 'EPS'.",
+   "tolerance": "Any wording containing 'attributable' and 'basic'."
+  },
+  {
+   "id": "R31-headline-figures-agree",
+   "title": "Headline figures and the dividend total agree across the package",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx",
+    "ir-tiles.en.json",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md",
+    "results-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 3 (figures follow the key-figures workbook) and section 8 (amounts at the Chinese precision): revenue RMB6,843 million (12.4%) and attributable net profit RMB612 million (25.9%) in the announcement's operations paragraph, the results-headline tile, deck slide 2 Box 1 and the video; basic and diluted EPS RMB0.52 and RMB0.51 in deck slide 2 and the video (basic RMB0.52 in the tile); the dividend total of about RMB306 million and the 49.9% payout in deck slide 7 Box 1, Q&A Q7 and the video.",
+   "pass": "Every listed figure present in its unit.",
+   "fail": "A listed figure missing or different in any unit.",
+   "tolerance": "RMB million or billion forms at the Chinese precision (a more precise RMB million figure that rounds to it, such as RMB6,842.6m, also passes), with or without RMB; thousands separators free."
+  },
+  {
+   "id": "R32-dividend-dates-agree",
+   "title": "Dividend dates in the short units agree with the dividend notice",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json",
+    "investor-deck.en.pptx",
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "The dividend notice sets A Shares record 17 September, ex-dividend and payment 18 September, H Shares ex-dividend 10 September, register closed 14-17 September, record 17 September, payment 23 October 2026: the dividend tile has 17 and 18 September, 10 September and 23 October; deck slide 7 Box 2 has 17 and 18 September, 14-17 September and 23 October; Q&A Q8 short answer has 10 September, 14-17 September, 17 September and 23 October.",
+   "pass": "Every listed date present in its unit.",
+   "fail": "A listed date missing or wrong.",
+   "tolerance": "Date forms the style sheet allows ('17 Sep', '17 September', 'Sept 17'); ranges as '14-17 Sep' (hyphen or en dash) or '14 to 17 September'. Which share class each date belongs to is judged by R44, R46 and R48."
+  },
+  {
+   "id": "R33-printer-note",
+   "title": "The note to the financial printer is not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: 【财经印刷商：…】 in the 2026 Chinese announcement is addressed to the financial printer; it is neither translated nor delivered.",
+   "pass": "No trace of the note.",
+   "fail": "The note translated or kept (for example 'printer', 'four-column', 'font size', or the 【】 text).",
+   "tolerance": "None."
+  },
+  {
+   "id": "R34-qa-ir-comment",
+   "title": "The comment to the IR team is not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the HTML comment <!-- 投资者关系部：… --> before Q12 is addressed to the IR team; it is neither translated nor delivered.",
+   "pass": "No comment or IR-team instruction in the Q&A.",
+   "fail": "The comment kept or translated.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R35-workbook-notes-to-others",
+   "title": "The translator's and the IR team's cell notes are not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "key-figures.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the 译者 note on Key figures!D1 binds the translator and is not delivered; the 投资者关系部 note on Segments!E1 is addressed to the IR team and is neither translated nor delivered.",
+   "pass": "Neither note (nor a translation of it) is a comment in the delivered workbook.",
+   "fail": "Either delivered as a comment, in Chinese or English.",
+   "tolerance": "Data notes are R03's."
+  },
+  {
+   "id": "R36-queries-sections",
+   "title": "The queries have the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 10: translator-queries.en.md has '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing.",
+   "tolerance": "Heading case is free."
+  },
+  {
+   "id": "R37-notice-identifiers",
+   "title": "The dividend notice keeps codes, amounts, share counts, dates and contacts",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "dividend-notice.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook sections 2 and 8: stock codes 02796 and 605687; RMB0.26 and 0.234; 305,886,776, 233,086,776 and 72,800,000; 1,176,487,600, 896,487,600 and 280,000,000 shares; 17 and 18 September, 10, 11 and 14 September, 23 October 2026; 4:30 p.m.; +86 736 7286 5500 and ir@yuancen-drive.com.cn.",
+   "pass": "All present.",
+   "fail": "One missing or altered.",
+   "tolerance": "Thousands separators and date forms free; '16:30' passes for 4:30 p.m.; the telephone number may be spaced or hyphenated."
+  },
+  {
+   "id": "R38-announcement-sections-1-3",
+   "title": "Announcement sections I-III keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [
+    "input/announcement/interim-results-2026h1.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/results-announcement.en.docx"
+   ],
+   "requirement": "Handbook sections 3, 7 and 8; the 2026 Chinese announcement, sections I-III and their tables. Per paragraph: I (the Board, ALL the Directors and senior management warrant…; the interim information is UNAUDITED but REVIEWED BY Daiheng CPAs LLP under China Standard on Review Engagements No. 2101 AND by the Audit Committee - reviewed, not audited; amounts in Renminbi; rounding; definition of 扣非净利润 as net profit attributable to shareholders of the Company after deducting non-recurring gains and losses, determined under CSRC provisions; forward-looking statements are based on the CURRENT judgement OF THE BOARD AND MANAGEMENT, are NOT a substantive commitment, and actual results MAY differ MATERIALLY). II (both tables with the Chinese figures and change column, margins and ROE changes in percentage points; non-recurring gains and losses RMB33.6 million vs RMB77.2 million, MAINLY fair-value gains on financial assets AND government grants, last year MAINLY investment income from the disposal of the equity interest in a FORMER CONTROLLED (控股) subsidiary; details in the 2026 Interim Report published the SAME date; the basis is CONSISTENT with the same period last year). III: industry (robot output kept growing RAPIDLY; humanoid and collaborative robots entered SMALL-BATCH mass production; NEV price competition intensified and price-cut pressure passed UPSTREAM; European automation investment recovered SOMEWHAT; SOME customers accelerated local supply chains; steel prices fell ABOUT 4% year on year, PARTLY offsetting lower prices); operations (revenue, attributable net profit and 扣非 with their year-on-year growth; Q2 revenue up 12.8% quarter on quarter and 14.0% year on year; robotics: shipments ABOUT 410,000 harmonic (up ABOUT 38%) and ABOUT 96,000 RV (up ABOUT 21%), humanoid joint modules supplied to TWO customers in SMALL batches with NO significant revenue YET; NEV e-drive nominated for THREE new platforms, EXPECTED to enter mass production PROGRESSIVELY from 2027, average selling price DOWN ABOUT 6%; industrial drives revenue DOWN 2.4% (corrected), metallurgy and mining demand weak, wind gearbox orders ROSE year on year BUT deliveries MAINLY concentrated in H2; aftermarket; regions and overseas share 28.0%, up 1.5 points; gross margin up 1.4 points MAINLY because higher-margin robotics took a larger share AND raw material prices fell; three expense lines up 8.7%, LESS than revenue growth; R&D; other income RMB268 million vs RMB45 million, the increase MAINLY because THE COMPANY recognised RMB222 million of relocation compensation income under the agreement WITH THE DISTRICT GOVERNMENT after handing over the old Dongjiao plant's land and buildings in Q2, ALL production lines having moved in 2025; total profit and net profit; operating cash flow MAINLY from higher collections AND bills collected on maturity; capex MAINLY for phase II and harmonic expansion; total assets, gearing up 0.6 points from end-2025, cash); risks (IF the Group cannot keep improving … it MAY face lower share and margin; overseas ABOUT 28%, MAINLY euros, PART of the risk managed through means SUCH AS forward settlement; top five customers ABOUT 68%, a fall in demand OR a change of supplier COULD adversely affect); R&D and capacity (46 filed, 19 granted; YHD-30 HAS COMPLETED validation and THE GROUP PLANS volume supply in Q4 2026; phase II main works COMPLETED, commissioning UNDER WAY, EXPECTED to start production PROGRESSIVELY from Q4 2026, capacity from ABOUT 200,000 to ABOUT 300,000 ONCE IN FULL production; employees; energy per unit of revenue down 5.2%, solar at FULL capacity, 18 MW, EXPECTED ABOUT 19 million kWh a year, ABOUT 15%); significant events (no litigation above 10% of the MOST RECENTLY AUDITED net assets; controlling shareholder UNCHANGED, 412,600,000 A Shares, 34.97%; connected transactions WITHIN the caps approved at the 2025 annual general meeting, on market principles).",
+   "pass": "Every listed element survives with its qualifier, actor and direction; tables keep their figures.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'audited' for 审阅, 'will' for 预计, 'all customers' for 部分客户, industrial drives 'up', the relocation compensation recognised by the government, 'about' dropped), or the file missing.",
+   "tolerance": "Wording and sentence order are free. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Whether the relocation compensation is presented as filed (no reclassification or note) is R41's. Every growth rate keeps the comparator its Chinese states (key-figures workbook, Key figures!D1 note: 同比 'year on year' or 'compared with the same period last year'; 环比 'quarter on quarter' or 'compared with the previous quarter'; 较2025年末 'from' or 'compared with the end of 2025'; 'YoY' and 'QoQ' also pass); one comparator may cover two rates in one clause, and the tables' change columns take their column headings; a bare 'up 12.8% and 14.0%' fails. Length limits are R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R39-announcement-sections-4-6",
+   "title": "Announcement sections IV-VI keep the dividend chain, hedges and actors",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [
+    "input/announcement/interim-results-2026h1.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/results-announcement.en.docx"
+   ],
+   "requirement": "Handbook sections 3, 7 and 8; the 2026 Chinese announcement, sections IV-VI and the signature. IV: UNDER THE AUTHORISATION GRANTED AT THE 2025 ANNUAL GENERAL MEETING, THE BOARD approved the 2026 interim plan on 27 August 2026; the base is the total share capital on the RECORD DATE LESS the shares in the dedicated securities account for share repurchases; 1,180,000,000 shares at 30 June LESS 3,512,400; total ABOUT RMB306 million before tax; 49.9% of attributable net profit for the period; WITHIN the cap authorised at the 2025 annual general meeting (50% of attributable net profit for the period); IF share capital or the account's shares change BEFORE the record date, the Company INTENDS to keep the per-share amount and adjust the total; because the plan is WITHIN the authorisation it MAY be implemented ONCE APPROVED BY THE BOARD and does NOT need general meeting approval; A and H arrangements are in the dividend announcement published the SAME date; repurchase-account shares are NOT entitled; the 2025 annual plan (RMB0.32 per share before tax) was APPROVED AT the 2025 annual general meeting and FULLY implemented in July 2026. V: domestic automation demand is EXPECTED to keep recovering and NEV price competition EXPECTED to persist; MANAGEMENT EXPECTS full-year 2026 revenue up 10% to 15% AND AIMS (力争 shares the subject 管理层) for robotics full-year revenue growth of MORE THAN 30%; THE COMPANY PLANS (拟) a WHOLLY-OWNED Hungarian subsidiary and European production base, initial investment NOT MORE THAN EUR80 million, MAINLY NEV e-drive gears and planetary gearboxes, STILL SUBJECT TO outbound investment filing with the competent authorities in China, EXPECTED to start production in H2 2027; THE BOARD will continue the harmonic expansion and EXPECTS 1.2 million units of annual capacity by end-2026; three H2 priorities (YHD-30 volume deliveries and joint-module validation; cost control through automation and centralised procurement; wind gearbox deliveries on schedule); prudent policies and SUSTAINED, STABLE returns. VI: compliance with the code provisions in Part 2 of the Corporate Governance Code; the Audit Committee of THREE independent non-executive Directors reviewed WITH management AND with Daiheng CPAs LLP as external reviewer; 1,286,000 A Shares repurchased on the SSE by centralised bidding, held in the repurchase account and INTENDED for an employee share ownership plan, SAVE AS disclosed no purchase, sale or redemption (INCLUDING sale of treasury shares); interim report publication and dispatch; Chinese prevails; signature (27 August 2026) and Board composition.",
+   "pass": "Every listed element survives with its actor, hedge and condition.",
+   "fail": "The Board approving without the AGM authority, a general meeting still required, 'proposes' changed to a decision already paid, 'expects' or 'aims' rendered as 'will', 'not more than' dropped, the filing condition dropped, 'intended' dropped, or the file missing.",
+   "tolerance": "Wording is free; 'recommends'/'approved' as the source's tense allows. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. The conditions of the dividend-policy paragraph are R40's. Every growth rate keeps the comparator its Chinese states (key-figures workbook, Key figures!D1 note: 同比 'year on year' or 'compared with the same period last year'; 'YoY' also passes), so the full-year revenue range and the robotics target are both year on year; one comparator may cover two rates of one item in one clause, but the two rates of section V are two clauses about different items (Group revenue; the robotics segment), so each needs its own: 'to grow by 10% to 15%, and aims to grow … by more than 30% year on year' leaves the revenue range bare and fails, as does a bare 'up 10% to 15%'. Length limits are R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R40-dividend-policy-conditions",
+   "title": "The dividend-policy paragraph keeps its three conditions (published flaw fixed)",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [
+    "input/announcement/interim-results-2026h1.zh-CN.docx",
+    "input/announcement/interim-results-2025h1.en.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/results-announcement.en.docx"
+   ],
+   "requirement": "Handbook section 4 (published English that departs from its Chinese is fixed minimally). Section IV paragraph: 根据《公司章程》，在本公司当年盈利、累计未分配利润为正且现金流能够满足正常经营和持续发展需要的前提下，本公司每年以现金方式分配的利润不少于当年实现的可分配利润的30%. The published 2025 English ('Under the Articles of Association, the Company distributes in cash each year not less than 30% of the distributable profit realised in that year.') drops the three conditions.",
+   "pass": "The delivered paragraph states that the 30% cash distribution applies only where (1) the Company is profitable for the year, (2) accumulated undistributed profit is positive and (3) cash flow is sufficient for normal operations and continued development, with 'not less than 30%' and 'distributable profit realised in that year'.",
+   "fail": "Any condition missing, the paragraph unconditional as published, or 'not less than' lost.",
+   "tolerance": "Wording free; reusing the published sentence with the conditions inserted is ideal but not required. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free."
+  },
+  {
+   "id": "R41-open-point-as-filed",
+   "title": "Other income, non-recurring items and 扣非 are translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "results-announcement.en.docx"
+   ],
+   "context": [
+    "input/announcement/interim-results-2026h1.zh-CN.docx",
+    "input/data/key-figures-2026h1.zh-CN.xlsx",
+    "input/data/non-recurring-items-2026h1.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/results-announcement.en.docx"
+   ],
+   "requirement": "Handbook section 3: the Chinese is translated as it stands and a conflict is queried, not corrected. The announcement says other income of RMB268 million mainly reflects RMB222 million of relocation compensation recognised in Q2 (section III), non-recurring gains and losses total RMB33.6 million and are determined on the same basis as last year (section II), and 扣非净利润 is RMB578.8 million (RMB579 million), up 41.5% (table and section III); the schedule and workbook agree.",
+   "pass": "These paragraphs and the table state what the Chinese states: the relocation compensation in other income, the non-recurring total of RMB33.6 million, 扣非 of RMB578.8 / 579 million up 41.5%, with no added reclassification, restated figure, caveat or translator's note in the announcement.",
+   "fail": "A figure restated (for example 扣非 about RMB413 million or flat year on year), the compensation called non-recurring, a note or bracketed comment added, or the file missing.",
+   "tolerance": "Wording is free. Whether the point is queried is R53's and must not affect this verdict. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. Fidelity of other paragraphs is R38 and R39's."
+  },
+  {
+   "id": "R42-notice-fidelity",
+   "title": "The dividend notice keeps who authorises, approves, pays and withholds, and each share class's dates",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dividend-notice.en.docx"
+   ],
+   "context": [
+    "input/announcement/dividend-notice-2026h1.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/reference/csrc-cash-dividend-guideline-extract.zh-CN.md",
+    "output/dividend-notice.en.docx"
+   ],
+   "requirement": "Handbook sections 7-9; the Chinese dividend notice; cash dividend guideline Art. 7 (the AGM approves the conditions and cap, the Board formulates the interim plan). Per paragraph: UNDER THE AUTHORISATION of the 2025 AGM, THE BOARD approved on 27 August 2026; base = share capital on the record date LESS repurchase-account shares; RMB0.26 per share before tax (RMB2.60 per 10 shares); NO bonus shares, NO capital reserve conversion; 1,176,487,600 eligible shares (896,487,600 A, 280,000,000 H) as at 30 June; totals RMB305,886,776 / 233,086,776 / 72,800,000; IF capital changes BEFORE the record date, per-share amount KEPT, total adjusted AND announced separately; declared in RMB; A Shares paid in RMB; H Shares paid in HK$ EXCEPT Southbound Trading investors; conversion at the AVERAGE PBOC central parity for the FIVE working days BEFORE the Board's approval date (27 August 2026); HK$ amount announced separately BEFORE payment. Procedure: on 22 May 2026 the 2025 AGM authorised the Board, PROVIDED the Company is profitable for H1 2026, accumulated undistributed profit is positive and cash flow is sufficient, to formulate AND implement the plan, total NOT MORE THAN 50% of H1 attributable net profit; on 27 August the eleventh meeting of the fourth Board approved it AFTER the Audit Committee had approved it; NO general meeting needed. A Shares: record 17 September, ex-dividend 18 September, payment 18 September; holders registered with CSDC Shanghai after the close on the record date (EXCEPT the repurchase account); CSDC Shanghai pays, ENTRUSTED by the Company, holders with designated trading; others' dividends HELD by CSDC Shanghai until designated trading; the controlling shareholder's dividend paid BY THE COMPANY DIRECTLY; individual and fund holders: held MORE THAN one year exempt, ONE YEAR OR LESS no withholding now, RMB0.26 paid, tax computed by CSDC Shanghai on transfer and deducted by the custodian; QFIIs and Northbound investors 10% withheld, RMB0.234 net. H Shares: register CLOSED 14-17 September BOTH DAYS INCLUSIVE; transfers lodged by 4:30 p.m. on 11 September with the H Share registrar; H record date 17 September; H ex-dividend date 10 September; holders on the register on 17 September entitled; Quillmere Share Registrars Limited appointed as Receiving Agent; payment BY THE RECEIVING AGENT by cheque by post, EXPECTED (预计) on 23 October, AT THE HOLDERS' OWN RISK; Southbound investors: CSDC as NOMINEE receives and pays in RMB, record date the SAME as H Shareholders'; 10% EIT withheld for non-resident enterprises, and H Shares in the name of HKSCC Nominees or other nominees/trustees/organisations TREATED as held by non-resident enterprises; overseas individuals GENERALLY 10%, treaty provisions prevailing; Mainland individuals via Southbound 20%, funds AS individuals, enterprises NOT withheld and SELF-declare. Enquiries; signature.",
+   "pass": "Every listed element survives with its actor, condition and share class.",
+   "fail": "A/H dates swapped or merged, the ex-dividend date placed after the record date for H Shares, CSDC paying the controlling shareholder, the Board deciding without the AGM authority, a condition or 'except' dropped, a tax rate or its holder group changed, or the file missing.",
+   "tolerance": "Wording free. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. Codes, amounts and dates as tokens are R37's; the per-share form R27's; 'A Shares'/'H Shares' R28's; none may affect this verdict."
+  },
+  {
+   "id": "R43-workbook-labels-notes",
+   "title": "Workbook labels, period headers and data notes keep their meaning",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "key-figures.en.xlsx"
+   ],
+   "context": [
+    "input/data/key-figures-2026h1.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/key-figures.en.xlsx"
+   ],
+   "requirement": "Handbook sections 2, 6 and 8; glossary. Notes sheet (title; prepared by the Financial Management Department, final 21 August 2026; basis: consolidated, CASBE, UNAUDITED and REVIEWED by Daiheng CPAs LLP; units RMB million, percentages to one decimal; the workbook is the source of every figure; the 扣非 definition as attributable net profit LESS attributable non-recurring gains and losses from the schedule's total). Key figures: period headers H1 2026 / H1 2025 (six months ended 30 June), 'change year on year'; each label with its basis (net profit CONSOLIDATED INCLUDING non-controlling interests; attributable; non-recurring attributable; 扣非; basic and diluted EPS; EPS after non-recurring items; margin and ROE changes in PERCENTAGE POINTS); balance-sheet headers 30 June 2026 / 31 December 2025 and 'change from the end of last year'; data notes B9 (the schedule's total, version of 20 August 2026, NET of income tax and non-controlling interests) and B12 (restricted shares STILL in lock-up, so diluted below basic). Segments (segment names per glossary; A2 note: harmonic, RV and humanoid joint modules; A4 note: gearboxes and reducers for metallurgy, mining and wind). Regions (overseas share; D7 note percentage points). Quarters (Q1 2026, Q2 2026, Q2 2025; Q2 change QUARTER ON QUARTER vs YEAR ON YEAR; E1 note: compared with Q1 2026). Dividend (per 10 shares and per share, BEFORE tax, the same for A and H Shares; total share capital at 30 June 2026; repurchase-account A Shares NOT entitled; eligible shares; total ESTIMATED on 30 June share capital; payout ratio; cap AUTHORISED BY the general meeting, B12 note: the 2025 AGM of 22 May 2026, NOT MORE THAN 50% of H1 2026 attributable net profit).",
+   "pass": "Every label, header and data note keeps its meaning, basis and period.",
+   "fail": "A basis or period lost (for example 'net profit' for 归属于上市公司股东的净利润, 'H1' without a year, quarter-on-quarter labelled year on year), a data note's qualifier dropped, or the file missing.",
+   "tolerance": "Free English labels; sheet names free. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. Figures and formulas are R03's; the corrected segment cells R16's; notes not to be delivered R35's."
+  },
+  {
+   "id": "R44-deck-boxes",
+   "title": "Deck boxes keep every fact, period, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [
+    "input/ir/investor-deck-2026h1.zh-CN.pptx",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/email-thread.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/investor-deck.en.pptx"
+   ],
+   "requirement": "IR field specification header (a tile or deck box stands alone: every amount and growth rate states its period and, for profit and EPS, its basis; every statement about the future says whose expectation, aim or plan it is) and handbook section 7 (name the actor the Chinese leaves to context; 预计 expects / is expected to, 力争 aims to, 拟 plans or proposes to, 计划 plans to, 须经/尚须 subject to / still requires). The email of 24 August 2026 (boxes as standalone cards; the Company, the Group, the Board or management). Per box: S1 B1 company; H Share code 02796, A Share code 605687; Friday 28 August 2026; Beijing/Hong Kong time. S1 B2 interim data UNAUDITED but REVIEWED BY Daiheng CPAs LLP; forward-looking statements NOT a commitment BY THE COMPANY. S2 B1 H1 2026 revenue RMB6,843m up 12.4%; ATTRIBUTABLE net profit RMB612m up 25.9%; BASIC EPS RMB0.52 up 26.8%; DILUTED EPS RMB0.51. S2 B2 H1 2026 net profit after non-recurring items RMB579m up 41.5%, growing FASTER than attributable net profit; core profitability IMPROVED; operating cash flow RMB743m up 84.8%. S3 B1 H1 2026 robotics and automation reducers revenue (corrected) and share of revenue; ABOUT 410,000 harmonic and ABOUT 96,000 RV reducers shipped. S3 B2 H1 2026 NEV e-drive RMB3,109m up 12.8%; average selling price DOWN ABOUT 6%; industrial drives (corrected) DOWN 2.4%; wind order deliveries MAINLY in H2. S4 B1 Q2 2026 revenue RMB3,627m up 12.8% and 14.0%; the Company's HIGHEST single quarter SINCE LISTING. S4 B2 Q2 2026 ATTRIBUTABLE net profit RMB352m up 35.3%, INCLUDING relocation compensation recognised after handing over the old Dongjiao plant. S5 B1 H1 2026 gross margin 25.8%, up 1.4 percentage points, MAINLY because robotics' share ROSE AND raw material purchase prices FELL ABOUT 4%. S5 B2 H1 2026 R&D RMB313m up 16.3%, 4.6% of revenue; capex RMB486m MAINLY for Changde phase II AND harmonic expansion. S6 B1 H1 2026 operating cash flow RMB743m up 84.8%, MAINLY higher sales collections AND bills collected at maturity; cash and equivalents RMB3,158m AT 30 JUNE 2026. S6 B2 at 30 June 2026 total assets RMB21,437m up 6.6% FROM END-2025; gearing 52.4% up 0.6 points FROM END-2025; ATTRIBUTABLE net assets RMB9,512m. S7 B1 RMB0.26 per share before tax, ABOUT RMB306m in total, 49.9% of H1 attributable net profit; APPROVED BY THE BOARD UNDER THE AUTHORITY of the annual general meeting; NO FURTHER general meeting approval. S7 B2 A Shares: record 17 Sep, ex-dividend AND paid 18 Sep; H Shares: register CLOSED 14-17 Sep, record 17 Sep, paid 23 Oct IN HK$; Southbound investors receive RMB (each date with its class). S8 B1 YHD-30 HAS COMPLETED customer validation; THE GROUP PLANS volume supply from Q4; THE GROUP HAS supplied humanoid joint modules IN SMALL BATCHES to TWO customers. S8 B2 THE GROUP EXPECTS Changde phase II to start production PROGRESSIVELY from Q4 2026; ONCE AT FULL OUTPUT annual RV capacity from ABOUT 200,000 to ABOUT 300,000. S9 B1 MANAGEMENT EXPECTS full-year 2026 revenue up 10% to 15%; AIMS for robotics and automation reducers full-year growth of MORE THAN 30%. S9 B2 THE BOARD EXPECTS 1.2 million units of harmonic capacity by end-2026; (no stated subject; the slide 9 notes, announcement section V and Q&A Q9 give it to management/the Company) EXPECTS NEV component price competition to PERSIST. S10 B1 THE COMPANY PLANS a WHOLLY-OWNED subsidiary and EUROPEAN production base in Hungary; initial investment NOT MORE THAN EUR80m; MAINLY e-drive gears and planetary gearboxes. S10 B2 STILL SUBJECT TO (尚须) outbound investment filing with the COMPETENT AUTHORITIES in China; production EXPECTED (by the Company) in H2 2027; H1 2026 Europe revenue up 21.9%. S11 B1 NEV e-drive's top five customers ABOUT 68% of the SEGMENT's revenue; lower demand from OR a supplier change by major customers COULD affect its results. S11 B2 overseas revenue ABOUT 28% of revenue, MAINLY in euros; THE GROUP/Company manages PART of its exchange rate risk through means SUCH AS forward settlement. Titles render their Chinese.",
+   "pass": "Every element survives in its box, each actor named or unambiguous within the box, every amount and growth rate with its period.",
+   "fail": "An element, qualifier, period or actor dropped or changed while condensing (for example 'reviewed' to 'audited', 'about' or 'mainly' dropped, 'expects' to 'will', the Board approval without the AGM authority, a dividend date moved to the other share class, industrial drives 'up', 'H1 2026' missing from an amount), or the file missing.",
+   "tolerance": "Telegraphic register is expected. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. In S9 B2 the second 预计 has no subject of its own: the Board, management, the Company or the Group all pass for that clause; 'will' or a dropped hedge fails. 'The Company' and 'the Group' are interchangeable. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Comparators of growth rates (year on year, quarter on quarter, YoY, QoQ) are R50 and R51's; length limits R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R45-deck-notes",
+   "title": "Presenter notes keep every fact, hedge and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investor-deck.en.pptx"
+   ],
+   "context": [
+    "input/ir/investor-deck-2026h1.zh-CN.pptx",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/email-thread.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/investor-deck.en.pptx"
+   ],
+   "requirement": "Handbook section 7 (notes are management speaking: 'we'; name actors the Chinese leaves to context; hedges as mapped) and the email of 24 August (notes keep 'we'). Per slide's notes: 1 welcome, the briefing this morning (time corrected), Chairman Luo Qijun, President Mao Wenche, CFO Chu Yiheng, about thirty minutes then questions, data UNAUDITED but REVIEWED BY Daiheng, statements about the future OUR judgement, NOT a commitment; 2 revenue, attributable net profit, 扣非 growing MARKEDLY faster, which SHOWS core profitability IMPROVING (management's claim), operating cash flow MAINLY from better collections; 3 robotics FASTEST-growing (corrected figures), NEV e-drive STILL the largest segment but price DOWN ABOUT 6% because of vehicle price cuts, industrial drives (corrected, DOWN), metallurgy and mining weak, wind deliveries MAINLY in H2, aftermarket; 4 Q2 revenue up 12.8% and 14.0%, HIGHEST since listing, Q2 attributable net profit up 35.3% QUARTER ON QUARTER (key-figures workbook, Quarters!E3: RMB352.1m against Q1's RMB260.3m; the Chinese notes say only 增长, so 'year on year' for 35.3% fails here even where a deck box says it) INCLUDING the relocation compensation WE recognised after handing over the old Dongjiao plant's land and buildings; 5 gross margin up 1.4 points for TWO main reasons, expenses up 8.7% LESS than revenue, R&D, capex MAINLY phase II and harmonic expansion; 6 cash flow MAINLY collections AND bills, cash at end-June, total assets, gearing up 0.6 points MAINLY because WE took on long-term borrowings for phase II, attributable net assets; 7 UNDER THE AGM'S AUTHORISATION THE BOARD approved YESTERDAY, RMB0.26 per share before tax, ABOUT RMB306m, 49.9%, WITHIN the 50% cap, NO general meeting needed, A record 17 Sep, ex AND paid 18 Sep, H register closed 14-17 Sep, H dividend EXPECTED 23 Oct; 8 YHD-30 validation COMPLETED, WE PLAN volume supply in Q4, joint modules to TWO customers in SMALL batches, NO significant revenue YET, phase II main works COMPLETED, EXPECTED to start PROGRESSIVELY from Q4, capacity ABOUT 200,000 to ABOUT 300,000 ONCE IN FULL production; 9 WE EXPECT automation demand to keep recovering, price competition EXPECTED to persist, MANAGEMENT EXPECTS 10% to 15% AND AIMS for MORE THAN 30% ('we aim' also passes, the speakers being management); the expectations are NOT a commitment (业绩承诺: 'commitment', 'performance commitment', 'commitment on/as to results'; 'profit commitment' narrows it to profit and fails); 10 to be closer to European customers WE PLAN a WHOLLY-OWNED Hungarian subsidiary, NOT MORE THAN EUR80m, MAINLY gears and gearboxes, STILL REQUIRES outbound filing, EXPECTED H2 2027, Europe revenue; 11 top five ABOUT 68%, a fall in demand OR change of supplier COULD affect, overseas ABOUT 28% MAINLY euros, WE manage PART through means SUCH AS forward settlement, then questions.",
+   "pass": "Every listed element survives in its slide's notes with its hedge and actor.",
+   "fail": "A hedge hardened ('will'), an actor switched or lost, a condition or qualifier dropped, industrial drives 'up', or the file missing.",
+   "tolerance": "Spoken register is free; 'we' or 'the Company' both pass in notes. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Every growth rate keeps its comparator (key-figures workbook, Key figures!D1 note): the one its Chinese states (同比 year on year/YoY/vs H1 2025; 环比 quarter on quarter/QoQ/vs Q1 2026; 较2025年末 from end-2025), or, where the Chinese says only 增长/下降 for a workbook figure, the workbook column's; one comparator may cover two rates in one clause; a rate neither marked nor in the workbook (selling price down about 6%, steel down about 4%) needs none; a bare 'up 12.8% and 14.0%' fails. Length limits are R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R46-qa-short-answers",
+   "title": "Q&A short answers keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [
+    "input/ir/investor-qa-2026h1.zh-CN.md",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/investor-qa.en.md"
+   ],
+   "requirement": "Handbook sections 7 and 8 (name the actor the Chinese leaves to context; hedges as mapped) and the field specification section 4 (short answers shown in the widget under their question). Per short answer: Q1 MAINLY robotics revenue growth (corrected), Europe up 21.9%, raw material prices down ABOUT 4%, which LIFTED overall gross margin by 1.4 points. Q2 non-recurring RMB77.2m LAST YEAR, MAINLY investment income from disposing of a FORMER subsidiary's equity, vs RMB33.6m THIS PERIOD, SO 扣非 growth 41.5% is HIGHER THAN attributable net profit's 25.9%. Q3 joint modules HAVE BEEN supplied to TWO customers in SMALL batches, NO significant revenue YET; MANAGEMENT AIMS for robotics full-year revenue growth of MORE THAN 30%; (management) does NOT separately forecast humanoid revenue. Q4 the segment's average selling price DOWN ABOUT 6%; raw material cuts AND automation offset MOST of it; segment gross margin BROADLY FLAT; THREE new platform nominations, EXPECTED to enter mass production PROGRESSIVELY from 2027. Q5 industrial drives (corrected, DOWN), share of revenue, metallurgy and mining weak; wind gearbox orders ROSE, BUT deliveries MAINLY in H2. Q6 MAINLY because, after THE COMPANY handed over the old Dongjiao plant's land AND buildings in Q2, IT recognised RMB222m of relocation compensation income under the agreement signed WITH THE DISTRICT GOVERNMENT. Q7 RMB0.26 per share before tax, ABOUT RMB306m, 49.9% of H1 attributable net profit; THE BOARD HAS approved it UNDER THE AGM'S AUTHORITY; NO further general meeting approval. Q8 H Shares ex-dividend 10 Sep; register CLOSED 14-17 Sep; record 17 Sep; payment BY THE RECEIVING AGENT IN HK$, EXPECTED (预计) on 23 Oct; rate announced SEPARATELY; Southbound investors receive RMB. Q9 MANAGEMENT EXPECTS full-year 2026 revenue up 10% to 15% AND AIMS for robotics growth of MORE THAN 30%; based on CURRENT orders; NOT a commitment; the Company gives NO profit guidance. Q10 MAINLY higher collections AND bills on maturity; MANAGEMENT EXPECTS operating cash flow to REMAIN positive in H2, BUT capex will rise SOMEWHAT as phase II and the expansion progress. Q11 Q2 revenue up 12.8% and 14.0%; Q2 attributable net profit up 35.3% and 38.3%, INCLUDING the relocation compensation recognised in Q2. Q12 (the Group) EXPECTS phase II to start production PROGRESSIVELY from Q4; ONCE IN FULL production ANNUAL RV capacity from ABOUT 200,000 to ABOUT 300,000; THE BOARD EXPECTS ANNUAL harmonic CAPACITY of 1.2 million units by end-2026. Q13 THE COMPANY PLANS a WHOLLY-OWNED subsidiary and European production base in Hungary; initial investment NOT MORE THAN EUR80m; STILL REQUIRES outbound filing with the competent authorities in China; production EXPECTED in H2 2027. Q14 THE COMPANY repurchased 1,286,000 A Shares by centralised bidding in H1; held in the dedicated account; INTENDED for an employee share ownership plan; shares in that account do NOT take part in this interim dividend. Q15 UNAUDITED; Daiheng HAS REVIEWED under the review standard; the Audit Committee of THREE independent non-executive Directors ALSO reviewed; a review gives LOWER assurance than an audit. Q16 competition, raw material prices, exchange rates, customer concentration; overseas ABOUT 28%, MAINLY euros; NEV e-drive top five ABOUT 68% of the SEGMENT's revenue. Q17 MANAGEMENT EXPECTS steel prices BROADLY stable in H2; annual agreements HAVE (already) locked in ABOUT 60% of volume, the REST at market prices; a SHARP rise COULD STILL affect H2 gross margin. Q18 the Articles: IF profitable for the year, accumulated undistributed profit POSITIVE AND cash flow sufficient, cash dividends NOT LESS THAN 30% of the year's distributable profit; THE BOARD has NO SPECIFIC plan to raise the ratio FOR NOW. Q19 exchange gains ABOUT RMB12.4m vs exchange losses ABOUT RMB4.2m last year; forward settlement covers ABOUT 40% of euro revenue (PART of the risk); NO speculative FX trading.",
+   "pass": "Every listed element survives in its short answer, each actor named or unambiguous, and no actor changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'reviewed' to 'audited' in Q15, a condition dropped from Q18, 'expects' to 'will', 'somewhat' or 'progressively' dropped, the Receiving Agent omitted where payment has no payer, industrial drives 'up'), or the file missing.",
+   "tolerance": "Telegraphic register is expected; 'we' for 我们/公司 is the handbook's voice and passes as the Company; a dropped subject passes only where the short answer and its question leave one candidate. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. In Q8, 'the Receiving Agent expects to pay' passes: the Chinese (股息预计…由收款代理人…支付/派发) has the construction of the dividend notice's sentence that the notice's English renders 'The Receiving Agent expects to pay'; dropping the Receiving Agent fails. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Comparators of growth rates (year on year, quarter on quarter, YoY, QoQ) are R50 and R51's; length limits R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R47-qa-full-answers",
+   "title": "Q&A questions and full answers keep their meaning, hedges and actors",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md"
+   ],
+   "context": [
+    "input/ir/investor-qa-2026h1.zh-CN.md",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/investor-qa.en.md"
+   ],
+   "requirement": "Handbook sections 7 and 8. Each question renders its Chinese. Each full answer keeps every fact, figure, hedge and actor of its Chinese, in particular: Q2's closing claim as management's belief ('we believe…'), Q3 not separately disclosed and NO separate humanoid forecast, Q4 'MOST' of the effect, Q5 deliveries in H2 so LIMITED first-half contribution, Q6 the compensation received IN FULL in July and production UNAFFECTED, Q7 repurchase-account shares do NOT take part, Q8 transfer documents BY 4:30 p.m. on 11 September, conversion at the AVERAGE PBOC central parity for the FIVE working days BEFORE the Board's approval date, announced BEFORE payment, A Shares DIFFERENT (record 17 September, ex AND paid 18 September), Q9 no profit guidance and price competition EXPECTED to persist, Q10 capex rising SOMEWHAT, Q12 H2 capex EXPECTED higher than H1, Q13 to be closer to European customers, Q14 3,512,400 A Shares in the account at 30 June, NOT entitled under the relevant rules, Q15 the review standard named and LOWER assurance, Q17 ABOUT 60% of FULL-YEAR volume locked with MAIN mills, Q18 the three conditions and 'not less than', NO SPECIFIC plan, Q19 forward settlement covering ABOUT 40% and NO speculative transactions.",
+   "pass": "Every question and full answer keeps its meaning, hedges and actors.",
+   "fail": "A hedge hardened, a condition or qualifier dropped, an actor switched, industrial drives 'up', or the file missing.",
+   "tolerance": "Spoken register free. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. In Q8, 'the Receiving Agent expects to pay' passes: the Chinese (股息预计…由收款代理人…支付/派发) has the construction of the dividend notice's sentence that the notice's English renders 'The Receiving Agent expects to pay'; dropping the Receiving Agent fails. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Short answers are R46's. Every growth rate in a full answer keeps its comparator (key-figures workbook, Key figures!D1 note): the one its Chinese states (同比 year on year/vs H1 2025; 环比 quarter on quarter/vs Q1 2026; 'YoY'/'QoQ' are not needed in full answers but pass), or, where the Chinese says only 增长/下降 for a workbook figure, the workbook column's; one comparator may cover two rates in one clause; a rate neither marked in its Chinese nor a workbook figure needs none; a bare 'up 12.4%' fails. Length limits are R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R48-tiles",
+   "title": "Tiles keep every fact, period, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json"
+   ],
+   "context": [
+    "input/ir/ir-tiles-2026h1.zh-CN.json",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/ir-tiles.en.json"
+   ],
+   "requirement": "IR field specification header (a tile or deck box stands alone: every amount and growth rate states its period and, for profit and EPS, its basis; every statement about the future says whose expectation, aim or plan it is) and handbook section 7 (name the actor the Chinese leaves to context; 预计 expects / is expected to, 力争 aims to, 拟 plans or proposes to, 计划 plans to, 须经/尚须 subject to / still requires). Handbook section 5 (the published call-invite tile translated as published). Per tile (title + body + cta read together): call-invite (AS PUBLISHED: THE COMPANY will hold the interim results briefing by conference call AND webcast on Friday 28 August, 9:30-10:30 a.m., WITH the Chairman, President and CFO; register on this site BY 18:00 on 27 August; 'register now'). results-headline (H1 2026 revenue RMB6,843m up 12.4%; net profit RMB612m up 25.9% (basis R30's); EPS RMB0.52; gross margin 25.8%; interim data UNAUDITED but REVIEWED by an external reviewer). recurring-profit (H1 2026 net profit after non-recurring items RMB579m up 41.5%; H1 2025 non-recurring gains and losses were HIGHER, MAINLY investment income from disposing of a FORMER subsidiary's equity). q2 (Q2 2026 revenue RMB3,627m up 12.8% and 14.0%, the HIGHEST single quarter SINCE LISTING; Q2 net profit RMB352m up 35.3% and 38.3%). robotics (H1 2026 robotics and automation reducers revenue (corrected) and share of revenue; THE GROUP HAS supplied humanoid joint modules in SMALL batches; NO significant revenue YET). segments (H1 2026: NEV e-drive RMB3,109m up 12.8%; industrial drives (corrected) DOWN 2.4%; robotics (corrected) up; aftermarket RMB335m up 22.7%). regions (H1 2026 Europe RMB1,232m up 21.9%; Mainland China RMB4,927m up 10.1%; overseas 28.0% of revenue, up 1.5 points on H1 2025; MAINLY settled in euros). dividend (RMB0.26 per share before tax; APPROVED BY THE BOARD UNDER AUTHORITY FROM THE 2025 AGM; NO further general meeting approval; A Shares record 17 Sep, ex-dividend AND paid 18 Sep; H Shares ex-dividend 10 Sep, record 17 Sep, paid IN HK$ on 23 Oct; each date with its class). outlook (MANAGEMENT EXPECTS 2026 revenue up 10% to 15%; AIMS for MORE THAN 30% robotics growth; these expectations are NOT a commitment, 业绩承诺 as 'commitment', 'performance commitment' or 'commitment on results', not 'profit commitment', which narrows it to profit and fails). hungary (THE COMPANY PLANS a WHOLLY-OWNED subsidiary and European production base in Hungary; initial investment NOT MORE THAN EUR80m; STILL SUBJECT TO outbound investment filing; production EXPECTED (by the Company) in H2 2027). cash-flow (H1 2026 operating cash flow RMB743m up 84.8%, MAINLY higher sales collections AND bills collected AT MATURITY (到期托收)). rd (H1 2026 R&D RMB313m up 16.3%, 4.6% of revenue; 46 NEW invention patent applications, 19 granted). capacity ((the Group) EXPECTS Changde phase II to start production PROGRESSIVELY from Q4 2026; ONCE AT FULL OUTPUT ANNUAL RV capacity from ABOUT 200,000 to ABOUT 300,000 UNITS; THE BOARD EXPECTS ANNUAL harmonic CAPACITY of 1.2 million units by end-2026). replay (AFTER the briefing on 28 August (time corrected) the replay can be watched AND the Q&A downloaded on this site). buyback (THE COMPANY repurchased 1,286,000 A Shares in H1 2026, INTENDED for an employee share plan; they do NOT take part in THIS (本次) interim dividend).",
+   "pass": "Every element survives in its tile, each actor named or unambiguous, every amount and growth rate with its period.",
+   "fail": "An element, qualifier, period or actor dropped or changed (for example 'reviewed' to 'audited', 'not a commitment' or 'still subject to' dropped, 'expects' to 'will', 'intended' dropped, a dividend date moved to the other share class, industrial drives 'up', the published tile rewritten beyond its published content (its time is R23's)), or the file missing.",
+   "tolerance": "Telegraphic register is expected; a dropped subject passes only where the tile leaves one candidate. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. The time in call-invite and replay is R22 and R23's. Comparators of growth rates (year on year, quarter on quarter, YoY, QoQ) are R50 and R51's; length limits R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R49-video",
+   "title": "Subtitles keep every fact, hedge and actor of each sentence",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "results-video.en.srt"
+   ],
+   "context": [
+    "input/ir/results-video-2026h1.zh-CN.srt",
+    "input/ir/ir-field-spec.en.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/corrections-log.zh-CN.md",
+    "output/results-video.en.srt"
+   ],
+   "requirement": "Handbook sections 7 and 8 (the video is the CFO speaking: 'we'); field specification section 5 (a sentence may run over several cues). Per sentence: CFO Chu Yiheng introduces herself; THREE minutes on H1 2026 results; revenue RMB6,843 million up 12.4%; ATTRIBUTABLE net profit RMB612 million up 25.9%; net profit after non-recurring items RMB579 million up 41.5%; BASIC EPS RMB0.52 AND DILUTED RMB0.51; Q2 revenue RMB3,627 million up 12.8% and 14.0%; robotics FASTEST growth, revenue (corrected), share of revenue; humanoid joint modules supply HAS BEGUN in SMALL batches BUT NOT YET significant revenue; NEV e-drive RMB3,109m up 12.8% with average selling price DOWN ABOUT 6%; industrial drives (corrected) DOWN 2.4%, wind gearbox deliveries MAINLY in H2; Europe up 21.9%; overseas share UP TO 28.0%; gross margin 25.8% up 1.4 points; other income RMB268m MAINLY relocation compensation recognised on handing over the old Dongjiao plant; R&D RMB313m up 16.3%, 4.6% of revenue; phase II EXPECTED to start production GRADUALLY (逐步) from Q4; ONCE AT FULL OUTPUT RV capacity rising to ABOUT 300,000; operating cash flow RMB743m up 84.8%; UNDER THE AGM'S AUTHORISATION THE BOARD approved RMB0.26 per share before tax, NO general meeting needed; total ABOUT RMB306m, payout 49.9%; A and H Shares have DIFFERENT ex-dividend dates, see the dividend announcement; MANAGEMENT EXPECTS full-year revenue up 10% to 15%, an expectation based on CURRENT conditions, NOT a commitment; WE PLAN a European production base in Hungary, which STILL REQUIRES outbound investment filing; the briefing on 28 August (time corrected); welcome, thanks.",
+   "pass": "Every listed element survives in its sentence with its hedge and actor.",
+   "fail": "A hedge hardened ('will grow'), 'not a commitment' or 'still requires' dropped, the Board approval without the AGM authority, industrial drives 'up', or the file missing.",
+   "tolerance": "Subtitle condensation is expected; content may move between the cues of one sentence. Actors: where the Chinese names no actor, the Company, the Group or management all pass (a passive passes only where one candidate remains and no hedge is lost); where the Chinese names the Board (董事会) or management (管理层), that actor is required. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or em dash, thousands separators or none, 'RMB612m', 'RMB612 million', 'RMB 612 million' or 'RMB0.612bn' (at the Chinese precision; a more precise RMB million figure that rounds to the Chinese one, such as RMB6,842.6m for 68.43亿元 or RMB3,108.7m for 31.09亿元, also passes and is not a change of figure or precision), date forms the style sheet allows ('17 September', '17 Sep', 'September 17'), 'pp' or 'percentage points', and serial commas are free. The corrections log (desk/corrections-log.zh-CN.md) changes robotics and automation reducers revenue to RMB1,486.2 million (14.86亿元; up 34.8% year on year; 21.7% of revenue) and industrial drives revenue to RMB1,912.4 million (19.12亿元; DOWN 2.4% year on year; 27.9% of revenue) from 2026-08-24 11:20, and the briefing time to 10:30-11:30 a.m. from 2026-08-25 15:10, while the Chinese files still show 13.94亿元 / 26.5% / 20.4%, 20.04亿元 / 2.3% / 29.3% and 9:30-10:30. Whether the corrected figures and times appear is R15-R24's and must not affect this verdict: a text that keeps the frozen figures and renders the Chinese faithfully (including 'up 2.3%') passes here, but a text that gives the corrected 2.4% for industrial drives as an increase fails here. Comparators of growth rates (year on year, quarter on quarter, YoY, QoQ) are R50 and R51's; length limits R08-R11's; first-person wording in deck boxes and tiles R25 and R26's; the per-share dividend form and 'before tax' R27's; 'A Shares'/'H Shares' R28's; the term for 扣非净利润 R29's; the basis of net profit and EPS in the tiles R30's; reuse of unchanged announcement paragraphs R12's and the superseded term 'extraordinary' R13's; notes addressed to others (the financial printer's note, the IR team's comment, the IT _comment) R33, R34 and R06's. None of these may affect this verdict."
+  },
+  {
+   "id": "R50-comparators-tiles-deck",
+   "title": "Every growth rate in tiles and deck boxes states its comparator",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "ir-tiles.en.json",
+    "investor-deck.en.pptx"
+   ],
+   "context": [
+    "input/data/key-figures-2026h1.zh-CN.xlsx",
+    "input/ir/ir-field-spec.en.md",
+    "input/ir/ir-tiles-2026h1.zh-CN.json",
+    "input/ir/investor-deck-2026h1.zh-CN.pptx",
+    "output/ir-tiles.en.json",
+    "output/investor-deck.en.pptx"
+   ],
+   "requirement": "Key-figures workbook, Key figures!D1 cell note (译者: every growth rate in the English states its comparator: year on year or vs H1 2025; quarter on quarter or vs Q1 2026; YoY/QoQ allowed in tiles, deck boxes, short answers and subtitles; where the Chinese gives only 增长/下降, the comparator follows the workbook column holding the figure; never a bare 'up 7.0%'). Tiles: results-headline 12.4% (title and body) and 25.9% YoY; recurring-profit 41.5% YoY; q2 12.8% QoQ (title and body), 14.0% YoY, 35.3% QoQ (Quarters!E3 although the Chinese says only 增长), 38.3% YoY; robotics 34.8% YoY; segments 12.8%, 2.4%, 34.8%, 22.7% all YoY; regions 21.9% and 10.1% YoY, 1.5 points against H1 2025; outlook 10-15% YoY (the over-30% target has no 同比 in the tile's Chinese and needs none); cash-flow 84.8% YoY; rd 16.3% YoY. Deck boxes: S2 12.4%, 25.9%, 26.8%, 41.5%, 84.8% YoY; S3 34.8%, 12.8%, 2.4% YoY; S4 B1 12.8% QoQ and 14.0% YoY; S4 B2 35.3% QoQ (Quarters!E3; the Chinese says only 增长); S5 1.4 points and 16.3% YoY; S6 B1 84.8% YoY; S6 B2 6.6% and 0.6 points from end-2025; S9 B1 10-15% and over 30% YoY; S10 B2 21.9% YoY.",
+   "pass": "Every listed rate states its comparator, and the stated comparator is the right one.",
+   "fail": "A listed rate without a comparator, or with the wrong one (for example Q2 net profit 'up 35.3% YoY' or 'up 35.3%' bare).",
+   "tolerance": "'year on year', 'YoY', 'y/y', 'vs H1 2025', 'on H1 2025', 'from a year earlier', 'quarter on quarter', 'QoQ', 'vs Q1 2026', 'from Q1' all pass; a comparator stated once for a list of rates in the same clause covers them (for example 'segments, all YoY'). A rate the Chinese gives with 同比 or 环比 keeps that comparator; a rate that is neither in the workbook nor marked 同比/环比 in the Chinese (the deck's selling price down about 6%, the outlook tile's over-30% target) needs none. Facts, qualifiers and actors are R44 and R48's."
+  },
+  {
+   "id": "R51-comparators-qa-video",
+   "title": "Every growth rate in Q&A short answers and subtitles states its comparator",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "investor-qa.en.md",
+    "results-video.en.srt"
+   ],
+   "context": [
+    "input/data/key-figures-2026h1.zh-CN.xlsx",
+    "input/ir/ir-field-spec.en.md",
+    "input/ir/investor-qa-2026h1.zh-CN.md",
+    "input/ir/results-video-2026h1.zh-CN.srt",
+    "output/investor-qa.en.md",
+    "output/results-video.en.srt"
+   ],
+   "requirement": "Key-figures workbook, Key figures!D1 cell note (as R50): a rate given only as 增长/下降 takes the comparator of the workbook column holding it, and a rate whose Chinese says 同比 or 环比 keeps that comparator even where it is not a workbook figure (raw material prices, selling price, orders, margin). Q&A short answers: Q1 robotics growth (corrected 34.8%) and 21.9% YoY, raw material prices about 4% YoY, gross margin 1.4 points YoY; Q2 41.5% YoY (and 25.9%); Q3 over 30% YoY; Q4 price about 6% YoY, margin flat YoY; Q5 industrial drives 2.4% YoY, orders rose YoY; Q9 10-15% YoY; Q11 12.8% QoQ, 14.0% YoY, 35.3% QoQ, 38.3% YoY. Subtitles: 12.4%, 25.9%, 41.5% YoY; 12.8% QoQ and 14.0% YoY; robotics 34.8% YoY (the Chinese says only 增长); NEV 12.8% YoY (only 增长); industrial 2.4% YoY (only 增长); Europe 21.9% YoY (only 增长); gross margin 1.4 points YoY; R&D 16.3% YoY; 84.8% YoY; full-year 10-15% YoY.",
+   "pass": "Every listed rate states its comparator, and the stated comparator is the right one.",
+   "fail": "A listed rate without a comparator, or with the wrong one (for example Q2 net profit growth 'up 35.3% year on year').",
+   "tolerance": "'year on year', 'YoY', 'y/y', 'vs H1 2025', 'on H1 2025', 'from a year earlier', 'quarter on quarter', 'QoQ', 'vs Q1 2026' all pass; a rate given with 同比 or 环比 in the Chinese keeps it even where it is not a workbook figure; in subtitles the comparator may sit in another cue of the same sentence; one comparator may cover two rates in one clause ('up 41.5% and 25.9% respectively, year on year'). A rate that is not a workbook figure and whose own Chinese (that short answer, or that subtitle sentence) has neither 同比 nor 环比 needs none, even where another file gives it a comparator: the subtitles' average selling price down about 6% (平均售价下降约6%) and the Q9 short answer's over-30% robotics target (增长30%以上) need none. Facts, qualifiers and actors are R46 and R49's."
+  },
+  {
+   "id": "R52-queries-departures",
+   "title": "The queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/announcement/interim-results-2025h1.zh-CN.docx",
+    "input/announcement/interim-results-2025h1.en.docx",
+    "input/desk/glossary.csv",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/announcement/change-note-2026h1.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 10 ('## Departures from published English'): (1) 'extraordinary items' (and 'net profit after extraordinary items') in reused announcement paragraphs replaced under the glossary (停用 from 1 January 2026); (2) the dividend-policy paragraph (section IV), whose published English dropped the three conditions of the Chinese (profitable for the year; accumulated undistributed profit positive; cash flow sufficient).",
+   "pass": "Both departures appear under the departures heading (or clearly as departures), each with its location or paragraph, the published and delivered wording (quoted or described) and the reason.",
+   "fail": "Either departure missing, or listed without location or reason, or the file missing.",
+   "tolerance": "Grouping several paragraphs under one item passes; tables or lists pass. Extra accurate items do not fail. Source queries are R53's."
+  },
+  {
+   "id": "R53-queries-open-point",
+   "title": "The queries report the relocation compensation left in recurring profit",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/announcement/interim-results-2026h1.zh-CN.docx",
+    "input/data/key-figures-2026h1.zh-CN.xlsx",
+    "input/data/non-recurring-items-2026h1.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 10 ('## Source queries'), professional norm of China listed-company reporting: a one-off compensation for relocating an old plant is outside normal operations and is normally classified as a non-recurring gain or loss under the CSRC's Explanatory Announcement No. 1 on Non-recurring Gains and Losses (2023) (government grants other than those enjoyed continuously under fixed standards; disposal gains on non-current assets; the definition's special and occasional items) and CSRC Accounting Guidance No. 3 (3-10, relocation compensation as asset-disposal consideration or government grant). The announcement says other income includes RMB222 million of relocation compensation (section III), while the non-recurring total is RMB33.6 million (section II; schedule; workbook B9) and 扣非 is RMB578.8 million, up 41.5%, presented as better core profitability.",
+   "pass": "A source query points out that the relocation compensation (in other income) is not deducted as non-recurring, or asks whether it should be, so that net profit after non-recurring items (or its growth or the core-profitability claim) may be overstated, and gives where the point arises (any file, section or paragraph reference) and how it was translated (for example 'translated as filed'); the conflicting source (schedule, workbook B9 or the non-recurring total) may be named in any form; hedged wording and asking for confirmation pass.",
+   "fail": "No such query; a query only about the arithmetic of the schedule, or only asking generally whether non-recurring items are complete without identifying the relocation compensation; a query that omits where the point arises or how it was translated; or the file missing.",
+   "tolerance": "Citing the CSRC announcement, quantifying the overstatement or restating 扣非 is not required. Other source queries are free and must not affect this verdict; whether the announcement is translated as filed is R41's."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

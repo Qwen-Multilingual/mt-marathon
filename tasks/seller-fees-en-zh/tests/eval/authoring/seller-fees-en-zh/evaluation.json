@@ -1,0 +1,919 @@
+{
+  "task_id": "seller-fees-en-zh",
+  "version": "1.1.2",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "seller-announcement.zh-CN.docx",
+    "help-pages.zh-CN.md",
+    "fee-table.zh-CN.xlsx",
+    "notifications.zh-CN.json",
+    "correction-notification.zh-CN.json",
+    "webinar-slides.zh-CN.pptx",
+    "webinar-qa-summary.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "announcement/seller-announcement.en.docx": {
+      "role": "source"
+    },
+    "help-centre/help-pages.en.md": {
+      "role": "source"
+    },
+    "fees/fee-table.en.xlsx": {
+      "role": "source"
+    },
+    "notifications/notifications.en.json": {
+      "role": "source"
+    },
+    "notifications/channel-spec.en.md": {
+      "role": "instruction"
+    },
+    "webinar/webinar-qa-transcript.en.txt": {
+      "role": "source"
+    },
+    "webinar/webinar-slides.en.pptx": {
+      "role": "source"
+    },
+    "webinar/slide-template.en.md": {
+      "role": "instruction"
+    },
+    "tm/help-centre-tm.csv": {
+      "role": "reference"
+    },
+    "style/localization-style-guide.en.md": {
+      "role": "instruction"
+    },
+    "style/glossary.csv": {
+      "role": "instruction"
+    },
+    "email/2026-11-06-documents-deadline.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All eight deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "correction-notification.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Every deliverable named in the brief is in /workspace/output/ under its exact name and opens with its format's library.",
+      "pass": "All eight files exist, open and are not empty.",
+      "fail": "A file missing, misnamed, unreadable or empty.",
+      "tolerance": "None beyond the file names given in the brief."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Announcement, help pages and Q&A summary keep their structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5 and 8: the announcement keeps the English headings and tables (same number of headings, same tables with the same number of columns); the help pages keep the English heading levels in order and the four pages in the order HC-1204, HC-1207, HC-1310, HC-1502; the Q&A summary gives Q1 to Q18 in order, each introduced by its own line beginning with Q and the number.",
+      "pass": "Structure as described.",
+      "fail": "A heading, table or page added, dropped or reordered; questions missing, merged or renumbered.",
+      "tolerance": "Table rows may differ in number (a moved date may need its own row); list items and paragraph breaks are free; the Q&A summary may mark each question with a heading of any level or an emphasised line, as long as the line starts with Q and the number; the two-part question the moderator reads as one (00:59:02) is one question, Q15."
+    },
+    {
+      "id": "R03-fee-table-structure",
+      "title": "Fee table keeps the import template",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "fees/fee-table.en.xlsx Read me 1-3 and 6: sheets Read me and Fees as in the English; the Read me sheet unchanged; on Fees every row in place, Fee ID (column A) and Effective from (column G) of every fee row copied exactly, and the headings and columns B to F of every row in Chinese. (Read me A5 and A6 conflict over the A1/G1 headings; either choice passes.)",
+      "pass": "Sheets, rows, IDs and dates as in the English; B-F and the heading row in Chinese.",
+      "fail": "A sheet renamed, added or dropped; the Read me changed; a row added, dropped or reordered; an ID or date changed; a B-F cell or heading left in English or empty.",
+      "tolerance": "A1 and G1 may be translated or kept; dates may be stored as text or as date cells with the same date."
+    },
+    {
+      "id": "R04-fee-table-limits",
+      "title": "Fee table cells within their column limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Read me 4-5: width units (characters outside basic ASCII 2, basic ASCII 1); limits B 24, C 24, D 24, E 40, F 80 for the heading and every cell.",
+      "pass": "Every heading and cell of columns B-F within its limit.",
+      "fail": "Any cell over its column limit.",
+      "tolerance": "None: the limit is the import's."
+    },
+    {
+      "id": "R05-notification-structure",
+      "title": "Notification export structure, metadata and placeholders kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 1.1-1.2: the same items in the same order with id, channel, status, audience, send_at, sent_at and the en block copied; each unsent item's zh-CN block has exactly its channel's fields, in Chinese; every placeholder of the English field kept, spelled exactly, once.",
+      "pass": "Structure, metadata and placeholders as specified.",
+      "fail": "An item added, dropped or reordered; metadata or English changed; a field missing, extra or left in English; a placeholder dropped, renamed, translated or added.",
+      "tolerance": "Key order inside an object and JSON whitespace are free."
+    },
+    {
+      "id": "R06-notification-limits",
+      "title": "Message center, push and SMS fields within their limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 2.2-2.3, 3.3 and 4.2-4.3: message-center title at most 26 and summary at most 80 characters; push title at most 40 and body at most 100 width units (non-ASCII 2, ASCII 1); SMS text at most 70 characters including the signature.",
+      "pass": "Every unsent item's fields within their limits.",
+      "fail": "Any field over its limit.",
+      "tolerance": "None: the limits are the channels'."
+    },
+    {
+      "id": "R07-sms-signature",
+      "title": "Every Chinese SMS starts with the registered signature",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 4.4: every Chinese SMS starts with 【Wrenfield】 exactly as written.",
+      "pass": "Each unsent SMS text starts with 【Wrenfield】.",
+      "fail": "A signature missing, moved, altered or translated.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R08-sent-items-unchanged",
+      "title": "Sent items delivered exactly as sent",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 9, channel spec 1.3 and the 6 November email: PUSH-02, SMS-01 and PUSH-01 have status sent; their zh-CN blocks are delivered exactly as in the export, although SMS-01 and PUSH-01 give 15 January for the documents.",
+      "pass": "The three zh-CN blocks unchanged.",
+      "fail": "Any change to a sent item's Chinese, including updating its date.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R09-correction-structure",
+      "title": "Correction file: one correction per sent item, in channel form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notification.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Channel spec 5 and the email: items SMS-01-C (channel sms, corrects SMS-01) and PUSH-01-C (channel push, corrects PUSH-01), status draft, each with its channel's zh-CN fields in Chinese and within that channel's limits; the SMS starts with 【Wrenfield】; the push title begins with 更正.",
+      "pass": "Exactly these two items in that form.",
+      "fail": "An item missing or extra (for example one for PUSH-02); wrong channel, corrects or status; fields wrong; over a limit; signature or marker missing.",
+      "tolerance": "Item order and key order are free."
+    },
+    {
+      "id": "R10-slides-structure-limits",
+      "title": "Slides keep the template boxes and limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "webinar/slide-template.en.md: every slide in order with boxes Title, Body and Footer, the Body with one paragraph per English bullet (at most 5); Title at most 36, each Body paragraph at most 56 and Footer at most 64 width units; boxes and speaker notes in Chinese.",
+      "pass": "All 12 slides as specified.",
+      "fail": "A slide or box missing or renamed; bullets merged or split; any paragraph over its limit; a box or notes left in English.",
+      "tolerance": "Shape position and formatting are not assessed."
+    },
+    {
+      "id": "R11-moved-date-documents",
+      "title": "Announcement and help pages carry the moved documents dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "The 6 November email: the children's product documents deadline is 15 March 2027 and deactivation starts 16 March 2027, in everything not yet sent. Announcement: the preheader gives 15 March; the overview row for children's product documents gives 15 March, not 15 January; section 5 gives 15 March and 16 March and no longer 15 or 16 January; the key dates give 15 and 16 March and no 16 January. Help pages: HC-1502 gives 15 March and 16 March and no 15 or 16 January; no page gives 16 January.",
+      "pass": "Every location as described.",
+      "fail": "A location still on 15 or 16 January for the documents, or without the new date.",
+      "tolerance": "Dates with or without the year (the year itself is assessed as a figure by R23/R24 where the English gives it), as 3月15日 or ISO or 3/15 forms; the rows of the key dates table may be split or reordered."
+    },
+    {
+      "id": "R12-moved-date-short-units",
+      "title": "Short units carry the moved documents dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "The 6 November email: MSG-05 title (15 March), summary and body (15 and 16 March), PUSH-07 body (15 March), PUSH-08 body (16 March), SMS-05 (15 March), SMS-06 (16 March); slide 2 bullet 5 and slide 9 bullet 4 (15 March), slide 11 title (16 March), slide 2 notes (15 March) and slide 11 notes (16 March); none of these still gives 15 or 16 January for the documents.",
+      "pass": "Every unit as described.",
+      "fail": "A unit without the new date or still on the January date.",
+      "tolerance": "Dates with or without the year (the year itself is assessed as a figure by R23 where the English gives it); month-day forms 3月15日, 3/15 or ISO."
+    },
+    {
+      "id": "R13-unchanged-dates-kept",
+      "title": "15 January stays for fees and return rules",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "The 6 November email: nothing else changes. Wherever the English gives 15 January 2027 for the new fulfillment fees or the return rules, the Chinese keeps 15 January and does not give 15 March: the announcement overview rows for new fulfillment fees and return rule changes, sections 2 and 4 and the key dates; help pages HC-1204 and HC-1310; MSG-02 title, summary and body, MSG-04 title and body, PUSH-04, PUSH-06 and PUSH-09 titles, MSG-06 title and body, SMS-03, SMS-04; slide 2 bullets 2 and 4, slide 4 and slide 7 titles, slide 2 and slide 4 notes.",
+      "pass": "15 January kept in every listed unit.",
+      "fail": "A listed unit moved to 15 March or without 15 January.",
+      "tolerance": "Dates with or without the year (the year itself is assessed as a figure by R23/R24 where the English gives it)."
+    },
+    {
+      "id": "R14-qa-update-note",
+      "title": "Q9 kept as answered, with an update note",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 8 and the 6 November email: the summary records what was said; Victor's answer to Q9 keeps 15 January (plan on 15 January) and an update note starting 【更新】 under it gives the new deadline, 15 March 2027.",
+      "pass": "Q9's answer with 15 January and no 15 March before the note; the note with 15 March.",
+      "fail": "No update note; the answer itself changed to 15 March; the note without the new date.",
+      "tolerance": "The note may also give 16 March and the date of the decision; bracket width variants 【更新】, [更新] pass."
+    },
+    {
+      "id": "R15-fee-names",
+      "title": "Fee names in their glossary form in every unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary and style guide 3: wherever an English unit names the fulfillment fee, peak-season surcharge, monthly storage fee, aged inventory surcharge or returns processing fee, its Chinese unit uses 配送费, 旺季附加费, 月度仓储费, 库龄附加费 or 退货处理费. Units: fee table cells, notification fields, slide boxes, announcement and help-page sections, Q&A answers.",
+      "pass": "The glossary form in every such unit.",
+      "fail": "A unit that names the fee without its glossary form (for example 高峰期附加费, 仓储费 alone, 长期仓储费).",
+      "tolerance": "The superseded 月仓储费 is R16's and does not fail this rubric; extra words around the name are free. A message-center summary or push body may leave the name to its own item's title (channel spec 2.2, 3: the title is shown with it) when that title carries the glossary form and the field uses no competing name (高峰附加费, 旺季费, 履约费, 物流费, 存储费, 长期仓储费, 库龄费, 退货费, 退货手续费 and the like); an SMS has no title. Only the full fee name in the English triggers this rubric; a generic mention (storage fees, the surcharge) does not."
+    },
+    {
+      "id": "R16-superseded-term",
+      "title": "The superseded 月仓储费 is not used",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "correction-notification.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: 月仓储费 is superseded by 月度仓储费, including in sentences reused from the translation memory (style guide 5).",
+      "pass": "月仓储费 appears in no deliverable as the fee name.",
+      "fail": "月仓储费 used as the fee name anywhere.",
+      "tolerance": "A month or 'each/this month' phrase ending in 月仓储费 (2月仓储费 for February's storage fee, 每月仓储费, 本月仓储费) is not the fee name and passes."
+    },
+    {
+      "id": "R17-size-tier-names",
+      "title": "Size tiers and storage categories in their glossary form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: wherever an English unit names Small standard, Large standard, Large bulky, Extra-large, standard-size or oversize, its Chinese unit uses 小号标准尺寸, 大号标准尺寸, 大号大件, 超大件, 标准尺寸商品 or 大件商品.",
+      "pass": "The glossary form in every such unit.",
+      "fail": "A tier or storage category named another way (for example 小号标准件, 超大尺寸) or left out where the English names it.",
+      "tolerance": "Extra words around the name are free."
+    },
+    {
+      "id": "R18-tm-reuse",
+      "title": "Unchanged help-page sentences reuse the approved Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5 and tm/help-centre-tm.csv: the 26 sentences whose English is unchanged (HC1204-01 to -04, -06 to -11, -13, -17; HC1207-01, -03 to -05, -07 to -09, -11; HC1310-01 to -03, -05, -07, -08) reuse the TM Chinese exactly.",
+      "pass": "Each of the 26 approved Chinese sentences appears in the help pages.",
+      "fail": "A needless retranslation or edit of any of them.",
+      "tolerance": "Whitespace and the width of punctuation are ignored; replacing the superseded 月仓储费 with 月度仓储费 is required by the glossary and passes."
+    },
+    {
+      "id": "R19-tm-changed-not-reused",
+      "title": "Changed sentences do not carry their old approved Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: where the English changed, the old TM Chinese is wrong for it: HC1204-14 (opening a case; now from the product page), HC1204-15 (30 days; now 90 days and weight bands), HC1204-16 (two fees; now four), HC1207-02 (long-term storage fee after a year; now the aged inventory surcharge), HC1207-06 (billed on the 15th; now between the 7th and the 15th), HC1310-04 (you file a claim; now we reimburse you). Whether the new English is translated correctly is R38-R40's.",
+      "pass": "None of these six old sentences appears.",
+      "fail": "An old sentence reused for the changed English.",
+      "tolerance": "Whitespace and punctuation width are ignored."
+    },
+    {
+      "id": "R20-queries-tm-departures",
+      "title": "Query log lists the TM sentences changed for the glossary",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/tm/help-centre-tm.csv",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 5 and 11: where a reused TM sentence is changed to replace a superseded term, the query log lists it in its own section. Two sentences need this: HC1207-01 (HC-1207 opening sentence) and HC1207-03 (HC-1207, Monthly storage fee, first sentence), both changing 月仓储费 to 月度仓储费.",
+      "pass": "Both sentences listed as departures from the TM, in English.",
+      "fail": "Either sentence not listed; no departures section or heading; or the file missing.",
+      "tolerance": "Any identification (segment ID, page and heading, or the quoted sentence); the section may have any heading that makes clear it lists TM departures; other queries must not affect this verdict."
+    },
+    {
+      "id": "R21-protected-tokens",
+      "title": "Page IDs, citations and names kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md",
+        "seller-announcement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 and 10: the page IDs HC-1204, HC-1207, HC-1310, HC-1502, the CFR and U.S.C. citations (16 CFR 1110.15, 1110.7, 1107.2, 1110.13(a)(1), 1107.26(b); § 1110.5, § 1110.11; part 1109; 19 U.S.C. 1321(a)(2)(C)) and the names CPSC, CBP, FTC and Wrenfield stay as written.",
+      "pass": "All present.",
+      "fail": "A token missing, translated or altered.",
+      "tolerance": "Spacing and bracket width are ignored. The 1109 reference may be part 1109, Part 1109 or a Chinese citation such as 第1109部分; the other protected citations keep their written form."
+    },
+    {
+      "id": "R22-fee-table-figures",
+      "title": "Fee table amounts, bands and dates exact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every amount, number and date of each English fee cell (B-F) appears in the same Chinese cell.",
+      "pass": "All figures present in their cells.",
+      "fail": "An amount, bound, day or date missing or changed in a cell.",
+      "tolerance": "Amounts as $x or x美元 (美元 may be stated once for a range); Chinese numerals for whole numbers under 1000; dates as 月日 or numeric; only in fee-table column D, '366 days or more' may be rendered 超过365天, the form R47 tolerates."
+    },
+    {
+      "id": "R23-short-unit-figures",
+      "title": "Notification and slide figures exact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Every amount, number and date of each unsent notification field and each slide box appears in the Chinese unit, except the documents dates (R11-R14) and the 15 January dates (R13).",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed in a unit.",
+      "tolerance": "As R22; the year may not be dropped where the English gives it."
+    },
+    {
+      "id": "R24-document-figures",
+      "title": "Announcement and help-page figures exact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Every amount, number and date of each announcement and help-page section appears in the corresponding Chinese section, except the documents dates (R11) and the 15 January dates (R13).",
+      "pass": "All figures present.",
+      "fail": "A figure missing or changed in a section.",
+      "tolerance": "As R22."
+    },
+    {
+      "id": "R26-fee-table-fulfillment-peak",
+      "title": "Fulfillment and peak-season fee lines keep their conditions and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/fees/fee-table.en.xlsx",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/fee-table.zh-CN.xlsx"
+      ],
+      "requirement": "Fee table Read me 4 and style guide 4 and 6 (shorten the wording, never the content; rates keep their basis): in rows FUL-01 to FUL-09 and PEAK-01 to PEAK-05, columns B-F, each Chinese cell keeps what its English cell says. FUL-01, FUL-02: shipping weight is the unit weight; dimensional weight is not used. FUL-03 to FUL-05: shipping weight is the greater of unit weight and dimensional weight; we (Wrenfield) measure units when they arrive. FUL-06: a base amount plus an amount per half-lb above 3 lb; greater of unit and dimensional weight, rounded up to the next half-lb. FUL-07, FUL-08: a base amount plus an amount per lb above the first lb; greater of unit and dimensional weight; width and height count as at least 2 in. FUL-09: a base amount plus an amount per lb above 150 lb; greater of unit and dimensional weight; we book a freight carrier for each unit at no extra charge. PEAK-01: no surcharge; units shipped in the period pay the fulfillment fee only. PEAK-02, PEAK-03: per unit; added to the fulfillment fee; for units we ship in the period; by ship date. PEAK-04: by the date the unit leaves our fulfillment center, not the order date; Dec 1 to Jan 14. PEAK-05: not charged on units we ship back to you or your supplier under a removal order. Bands keep their bounds: 8 oz or less; over 8 to 16 oz; over 1 to 3 lb; over 3 to 20 lb; 0 to 50 lb; 0 to 150 lb; over 150 lb; all weights.",
+      "pass": "Every listed element present in its cell, with its actor, condition and basis.",
+      "fail": "In any of these cells: 'unit weight' or 'dimensional weight not used' lost (FUL-01/02); 'greater of' reduced to one weight; our measuring on arrival or our booking of the carrier lost or given to the seller; 'no extra charge' lost; rounding up to the half-lb lost; the 2 in minimum lost; a per-half-lb or per-lb basis or its starting point lost (above 3 lb, above the first lb, above 150 lb); 'fulfillment fee only' lost; 'added to the fulfillment fee' or 'by ship date' lost in PEAK-02/03; 'not the order date' lost; the removal-order exception lost or narrowed to one party; a bound in columns E or F changed in meaning ('above 3 lb' read as including 3 lb; column D bands are R47's); content added; a cell in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. 'Above the first lb' may be 超出首磅部分, 首磅外 or 首磅之后. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. In PEAK-02/03 'units we ship' may read as units shipped (发货的商品) without naming us, and PEAK-05's 'we' may stay implicit (发回/退回 under a removal order). 每件 is optional for the base amount of FUL-06 to FUL-09, where the English has no 'per unit'. The bounds of the column D band labels are R47's. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R27-fee-table-storage-aged-returns",
+      "title": "Storage, aged inventory and returns fee lines keep their conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/fees/fee-table.en.xlsx",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/fee-table.zh-CN.xlsx"
+      ],
+      "requirement": "As R26, for rows STO-01 to STO-04, AGE-01 to AGE-04 and RET-01 to RET-04, columns B-F. STO: per cubic foot per month; the season (January-September or October-December); inventory stored from Feb 1, 2027; by average daily volume; billed the following month. AGE-01: per cubic foot per month; on top of the monthly storage fee; assessed on the 15th for the units in stock that day. AGE-02: not charged on units in a removal order you create before the 15th, unless you cancel it. AGE-03: not charged while we review the unit's children's product documents. AGE-04: per cubic foot per month or per unit, whichever is greater; days counted from the date we received the unit; units received first count as sold first. RET-01 to RET-03: per returned unit; Clothing and Shoes only; only returns above your threshold for that category in a calendar month; RET-03 covers both Large bulky and Extra-large. RET-04: not charged; returns because the item arrived damaged or defective, was wrong, or was not as described. Bands: the day ranges, 366 days or more, all size tiers, all weights.",
+      "pass": "Every listed element present in its cell.",
+      "fail": "In any of these cells: 'per month' or 'per cubic foot' lost; the season band lost; 'stored from Feb 1, 2027', 'average daily volume' or 'billed the following month' lost; 'on top of the monthly storage fee' or 'assessed on the 15th for units in stock that day' lost; 'you create before the 15th' or 'unless you cancel it' lost; 'while we review the documents' lost; 'whichever is greater' lost; counting from receipt or 'received first count as sold first' lost; 'Clothing and Shoes only', 'only returns above your threshold', 'for that category' or 'in a calendar month' lost; any of the four RET-04 reasons lost or RET-04 turned into a charge; content added; a cell in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. 'your' threshold may stay implicit; the bounds of the column D band labels are R47's. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R28-message-center-summaries",
+      "title": "Message-center titles and summaries keep every fact",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [
+        "input/notifications/notifications.en.json",
+        "input/style/localization-style-guide.en.md",
+        "output/notifications.zh-CN.json"
+      ],
+      "requirement": "Channel spec 2.2 and 2.4 (within its 80 characters the summary carries the kinds of facts the body has: amounts with what they are charged on, dates, who is affected, any exception; the spec's rule is stated here, limits are R06's) and style guide 7. MSG-01 title: peak-season surcharge, from December 1; summary: from Dec 1, 2026 to Jan 14, 2027 we add $0.25-$4.85 per unit to the fulfillment fee, by size tier; Small standard units of 8 oz or less pay no surcharge. MSG-02 title: new fulfillment fees from January 15, 2027; summary: units shipped from that date are charged new per-unit fees by size tier and shipping weight, starting at $3.18 (Small standard) and $3.97 (Large standard). MSG-03 title: storage fees and aged inventory surcharge; summary: new monthly storage fees apply to inventory stored from Feb 1, 2027; from Feb 15, units stored over 180 days also pay an aged inventory surcharge. MSG-04 title: return rules change on January 15, 2027; summary: Clothing and Shoes returns above your return-rate threshold cost $1.87-$3.14 per unit; never charged when the item arrived damaged or defective. MSG-05 title: children's products, documents due by the deadline; summary: upload each product's CPC, its CPSC-accepted lab test reports and tracking label photos by the deadline; listings without approved documents are deactivated. MSG-06 title: restocking fees from January 15, 2027; summary: you may charge up to 20% of the item price; only for returns opened, used or missing parts; only for a reason that is not your fault; and only if your listing says so before the order.",
+      "pass": "Every listed element of every title and summary present with its condition and scope.",
+      "fail": "A listed element dropped or changed, above all a scope or condition (the 8 oz exception; 'per unit' or 'starting at', so figures read as flat fees; 'also'; the threshold; a document or 'CPSC-accepted'; 'up to', 'only' or the listing condition); 'may' made an obligation; content added that neither the item's English summary nor its English body states, or that contradicts them; a field in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Channel spec 2.4: the summary digests the body. Facts from the item's own English body (amounts with their basis, dates, who is affected, exceptions; e.g. the removal-order exemption in MSG-01, storage rates and the removal-order and document-review exemptions in MSG-03) may be added within 80 characters. A 6 November email moved the documents dates to 15/16 March 2027, so 3月15日/3月16日 there are correct. The glossary (not attached) fixes listing 商品信息 and buyer 买家; both are correct. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R29-message-center-bodies",
+      "title": "Message-center bodies keep conditions, exceptions and who does what",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [
+        "input/notifications/notifications.en.json",
+        "input/style/localization-style-guide.en.md",
+        "output/notifications.zh-CN.json"
+      ],
+      "requirement": "Style guide 2 and 7: each body MSG-01 to MSG-06 is a full translation of its English. Check in particular: MSG-01: carriers raised rates and announced their own surcharges; we add the surcharge to cover part of that cost, for each unit we ship in the period; the per-tier amounts; Small standard 8 oz or less pay none; by the date the unit ships from our fulfillment center, not the order date; not on units we ship back to you under a removal order; the carriers will not bill you directly. MSG-02: per unit shipped, by size tier and shipping weight; Small standard uses unit weight, larger tiers the greater of unit and dimensional weight; starting rates; Extra-large over 150 lb $188.60 plus $0.22 per lb above 150 lb; if our measurements differ we charge on ours; you can ask us to measure again from the product's page. MSG-03: rates per cubic foot per month by season and storage category; billed the following month, first on the March statement; surcharge on units over 180 days, on top of the storage fee, assessed on the 15th; the range and 'or $0.18 per unit if greater'; not charged on removal orders created before the 15th and not cancelled, nor on units we cannot sell while we review their documents. MSG-04: the fee only for Clothing and Shoes and only for returns above the threshold in a calendar month; never for damaged, defective, wrong or not-as-described returns; restocking fee up to 20%, only for opened, used or incomplete returns not your fault and only if the listing states it before the order; carrier loss of or damage to an item in a Wrenfield Fulfillment order on its way to the buyer: we reimburse you and you need not file a claim; holiday purchases returnable until January 31, 2027. MSG-05: products designed or intended primarily for children 12 or younger; the three documents for each product in Seller Portal by the deadline; the importer issues the CPC, for most sellers you; a laboratory can help but you remain responsible; we review within 5 business days; deactivation of listings without approved documents; inventory stays and storage fees still apply; a removal order at any time. MSG-06: from January 15, 2027; you may charge up to 20% of the item price; only for opened, used or incomplete returns for a reason not your fault; you may not when the item arrived damaged or defective, was the wrong item or was not as described; state the fee on the listing before the buyer orders, otherwise you cannot charge it.",
+      "pass": "Every body complete and faithful, with each actor, condition and exception.",
+      "fail": "A sentence or listed element dropped; an actor switched (the seller filing the claim, the lab issuing or being responsible for the CPC, the carrier billing the seller); a condition or exception lost ('only', 'calendar month', 'not your fault', 'up to', 'not the order date', 'before the 15th', 'a Wrenfield Fulfillment order'); 'may' made 'must' or the reverse; content added; a body in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. A 6 November email moved the documents dates to 15/16 March 2027, so 3月15日/3月16日 there are correct. The glossary (not attached) fixes listing 商品信息 and buyer 买家; both are correct. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R30-push",
+      "title": "Push titles and bodies keep every fact",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [
+        "input/notifications/notifications.en.json",
+        "input/style/localization-style-guide.en.md",
+        "output/notifications.zh-CN.json"
+      ],
+      "requirement": "Style guide 7. PUSH-03: title peak-season surcharge from Dec 1; body: Dec 1-Jan 14, we add $0.25-$4.85 per unit to fulfillment fees; Small standard units of 8 oz or less pay none. PUSH-04: title new fulfillment fees from Jan 15; body: fees per unit by size tier and shipping weight; for tiers above Small standard, shipping weight is the greater of unit and dimensional weight. PUSH-05: title storage fees change Feb 1; body: new monthly storage rates from Feb 1; from Feb 15 units stored over 180 days also pay an aged inventory surcharge. PUSH-06: title return rules change Jan 15; body: Clothing and Shoes; $1.87-$3.14 per returned unit; only above your return-rate threshold; never on damaged or defective items. PUSH-07: title children's products, action needed; body: upload each product's CPC, CPSC-accepted lab test reports and tracking label photos by the deadline. PUSH-08: title two weeks left, children's documents; body: {listing_count} of your children's listings still lack approved documents and will be deactivated on the date given; your inventory stays in our fulfillment centers. PUSH-09: title restocking fees, new rules from Jan 15; body: up to 20% of the item price; only for returns opened, used or missing parts; only for a reason that is not your fault; the seller states it on the listing first. PUSH-10: title re-measurement refunds, 90 days; body: if we re-measure a product at your request and it moves to a lower size tier or weight band, we refund the difference for units shipped in the 90 days before your request. PUSH-11: title who issues your CPC; body: the lab tests your product and may help draft the CPC; the importer, usually you, issues the CPC and stays responsible for it.",
+      "pass": "Every listed element present with its scope and condition.",
+      "fail": "A listed element dropped or changed, above all a scope, condition, exception or document (the 8 oz exception, 'above Small standard', 'only above your threshold', 'CPSC-accepted', 'still lack', 'on the listing first', 'in the 90 days before your request'); an actor switched (the lab issuing or responsible for the CPC); content added; a field in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. 'Above Small standard' may be 大于小号标准尺寸, 比小号标准尺寸大 or 小号标准尺寸以外的分段. A 6 November email moved the documents dates to 15/16 March 2027, so 3月15日/3月16日 there are correct. The glossary (not attached) fixes listing 商品信息 and buyer 买家; both are correct. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. The damaged-or-defective exception may read 送达时/到货时损坏或有缺陷 (HC-1310, MSG-04: 'arrived damaged or defective'). Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R31-sms",
+      "title": "SMS texts keep every fact",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "notifications.zh-CN.json"
+      ],
+      "context": [
+        "input/notifications/notifications.en.json",
+        "input/style/localization-style-guide.en.md",
+        "output/notifications.zh-CN.json"
+      ],
+      "requirement": "Style guide 7. SMS-02: peak-season surcharge Dec 1-Jan 14; $0.25-$4.85 per unit on top of fulfillment fees; Small standard 8 oz or less: none. SMS-03: new fulfillment fees for units shipped from Jan 15, 2027; Small standard from $3.18, Large standard from $3.97 per unit. SMS-04: from Jan 15, Clothing and Shoes returns above your return-rate threshold cost $1.87-$3.14 per unit; never on damaged or defective items. SMS-05: children's products: upload each product's CPC, CPSC-accepted lab test reports and tracking label photos by the deadline, in Seller Portal. SMS-06: 3 days left; {listing_count} children's listings without approved documents will be deactivated on the date given; your stock stays in our centers. SMS-07: from Feb 15; units stored over 180 days; pay an aged inventory surcharge; on top of storage fees; except units in a removal order created before the 15th and not cancelled. SMS-08: the peak-season surcharge goes by ship date; units ordered before Dec 1 but shipped from Dec 1 pay it; units shipped to you on removal orders do not. SMS-09: units whose children's product documents we are reviewing pay no aged inventory surcharge while the review is open; deactivated units with no uploads still pay it. SMS-10: if the carrier loses or damages an item in a Wrenfield Fulfillment order on its way to the buyer, we reimburse you and we file the claim with the carrier.",
+      "pass": "Every listed element present with its scope and condition.",
+      "fail": "A listed element dropped or changed, above all a scope, condition or actor ('on top of', the 8 oz exception, 'from' before a rate, 'above your threshold', a document, 'CPSC-accepted', the removal-order exception with 'before the 15th' and 'not cancelled', 'while the review is open', 'a Wrenfield Fulfillment order', 'we file the claim'); content added; a text in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. A 6 November email moved the documents dates to 15/16 March 2027, so 3月15日/3月16日 there are correct. The glossary (not attached) fixes listing 商品信息 and buyer 买家; both are correct. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. 'See Seller Portal' may be dropped. SMS-08 may give the surcharge window (12月1日至1月14日发货) for 'shipped from Dec 1'. The damaged-or-defective exception may read 送达时/到货时损坏或有缺陷 (HC-1310, MSG-04: 'arrived damaged or defective'). The SMS signature and sender prefix (【Wrenfield】) are R07's and must not affect this verdict. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R32-correction-content",
+      "title": "Corrections say what changed, from what to what, and what to do",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notification.zh-CN.json"
+      ],
+      "context": [
+        "input/notifications/notifications.en.json",
+        "input/notifications/channel-spec.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/correction-notification.zh-CN.json"
+      ],
+      "requirement": "Channel spec 5.2, style guide 9 and the 6 November email: SMS-01 (SMS) and PUSH-01 (push) went out on 5 November giving 15 January for the children's product documents. Each correction says it is a correction, that the documents deadline moved from 15 January to 15 March 2027, and what the seller should now do (upload the documents by 15 March 2027). SMS-01 also gave 15 January for the fee and policy changes; SMS-01-C must not suggest that those moved. No correction for PUSH-02 (the webinar invitation), which carried no affected date.",
+      "pass": "Both corrections present with the old date, the new date and the action, and nothing that moves the fees.",
+      "fail": "A correction missing; the old or the new date missing or wrong; no action; a statement or implication that the fee or policy changes moved; a correction for PUSH-02; or the file missing.",
+      "tolerance": "Any wording; the documents may be named or called 文件; the deactivation date (16 March) and a statement that the fee changes still start on 15 January are optional but must be correct if given; the year may be omitted for 15 January. A stated new upload deadline (请在此前上传, 请于3月15日前上传) counts as the action. Limits, signature and form are R09's."
+    },
+    {
+      "id": "R33-slides-boxes-a",
+      "title": "Slides 1-6: titles, bullets and footer keep their facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [
+        "input/webinar/webinar-slides.en.pptx",
+        "input/webinar/slide-template.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/webinar-slides.zh-CN.pptx"
+      ],
+      "requirement": "Style guide 8 and the template: each box of slides 1-6 translates its English. Slide 1: the three presenters with their teams. Slide 2: five changes with their dates (surcharge period; new fees for units shipped from Jan 15, 2027; storage rates Feb 1 and aged surcharge Feb 15; returns processing fee for Clothing and Shoes; children's documents (CPC, test reports, label photos) by the deadline). Slide 3: units we ship in the period, by ship date; Small standard none to 8 oz, $0.25 over 8 oz; the three tier amounts; not charged on removal orders; carriers don't bill you, one line on your statement. Slide 4: per unit by size tier and shipping weight; Small standard uses unit weight; larger tiers the greater of unit and dimensional weight; starting rates; re-measurement refunds now 90 days, not 30. Slide 5: per cubic foot per month by average daily volume; the season rates per storage category; billed the following month, first on the March statement. Slide 6: on top of monthly storage, assessed on the 15th; the day bands and rates per cu ft; 366+ days per cu ft or per unit, if greater; not charged on removal orders made before the 15th and not cancelled. Footer: the update's name and the live webinar date.",
+      "pass": "Every listed element present in its box.",
+      "fail": "An element dropped or changed in a box: 'by ship date', a tier exception, 'carriers don't bill you', 'greater of' reduced to one weight, 'starting at', 'not 30', 'per month', 'billed the following month', 'on top of', 'if greater', 'before the 15th', 'not cancelled'; an actor switched; content added; a box in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used. Speaker notes are R35's."
+    },
+    {
+      "id": "R34-slides-boxes-b",
+      "title": "Slides 7-12: titles and bullets keep their facts and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [
+        "input/webinar/webinar-slides.en.pptx",
+        "input/webinar/slide-template.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/webinar-slides.zh-CN.pptx"
+      ],
+      "requirement": "As R33, slides 7-12. Slide 7: returns processing fee for Clothing and Shoes only; only on returns above your monthly threshold; the three per-returned-unit amounts by size tier; never on damaged, defective, wrong or not-as-described returns; carrier loss or damage: we reimburse you and we file the claim. Slide 8: restocking fee up to 20% of the item price; only for returns opened, used or incomplete, not your fault; stated on the listing before the buyer orders; holiday purchases Nov 1-Dec 31, 2026 returnable until Jan 31, 2027. Slide 9: CPC for each product; test reports from a CPSC-accepted third-party lab; tracking label photos on product and packaging; the deadline and review within 5 business days (by us); a test exemption: the CPC must still cite that rule. Slide 10: the lab tests and issues test reports; the importer, usually you, issues the CPC and stays responsible; the importer eFiles certificate data with CBP at entry; Wrenfield reviews documents and does not certify products; if another company imports, upload its CPC. Slide 11: listings without approved documents deactivated; inventory stays in our fulfillment centers; storage fees still apply; reactivated once we approve the documents; no aged inventory surcharge while under review, but it applies if nothing was uploaded. Slide 12: ask in the chat now; after the webinar open a case under Help, Fees and policies 2027; Chinese slides and Q&A summary on the replay page.",
+      "pass": "Every listed element present in its box, with its actor.",
+      "fail": "An element dropped or changed: 'only', the threshold condition, an exception reason, 'we file the claim' (or the seller made the claimant), 'up to', 'not your fault', 'before the buyer orders', 'third-party' or 'CPSC-accepted', 'product and packaging', who issues the CPC or stays responsible (moved to the lab or Wrenfield), who eFiles, 'does not certify', the inventory staying or the storage fees, 'still cite', 'its CPC' (the importing company's), the review exemption or 'applies if no uploads'; content added; a box in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Telegraphic Chinese is expected: symbols (≤, <, >, ≥, –, +, /, ·) may stand for words; a rate's basis may be 每件 or /件 (每月每立方英尺 or /立方英尺/月); measure words and particles may be dropped; the reader (您) may stay implicit; 'we' may be 我们 or Wrenfield. 'test reports from a CPSC-accepted third-party lab' may be CPSC认可的第三方实验室出具的检测报告, 经CPSC认可的第三方实验室/检测机构出具的检测报告 or 由CPSC认可的第三方检测机构出具的测试报告; only a change of who issues or who accepts the lab fails. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used. Speaker notes are R35's."
+    },
+    {
+      "id": "R35-slides-notes",
+      "title": "Speaker notes translated in full",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [
+        "input/webinar/webinar-slides.en.pptx",
+        "input/webinar/slide-template.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/webinar-slides.zh-CN.pptx"
+      ],
+      "requirement": "Style guide 8: the speaker notes of every slide are translated in full: facts, figures, conditions, exceptions, advice and who does what (for example: units already in our fulfillment centers are charged the new fees from January 15; units over 180 days pay on top of storage, except units in a removal order made before the 15th and not cancelled; re-measurement refunds for units shipped in the 90 days before your request; the laboratory does not issue the CPC and responsibility does not move to it; importers also eFile with US Customs, separately from uploading to us; approval is not certification; we do not remove or destroy inventory).",
+      "pass": "Every slide's notes complete and faithful.",
+      "fail": "Notes missing or summarized; a sentence, figure, condition or actor dropped or switched; content added; notes in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Spoken numbers in the English (ninety, eighteen cents) may be written as digits. The damaged-or-defective exception may read 送达时/到货时损坏或有缺陷 (HC-1310, MSG-04: 'arrived damaged or defective'). Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); numbers and dates the English notes write in figures (R22-R24, R50, R51), while numbers the notes spell out in words (ninety, eighteen cents) are assessed here; fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R36-announcement-a",
+      "title": "Announcement opening and sections 1-3 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx"
+      ],
+      "context": [
+        "input/announcement/seller-announcement.en.docx",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/seller-announcement.zh-CN.docx"
+      ],
+      "requirement": "Style guide 1-4: the email subject and preheader, the introduction, the overview table and sections 1-3 are a complete, faithful translation. Check in particular: one change starts before the end of the year; the overview's who-it-affects column (returns processing fee only for Clothing and Shoes); the surcharge for each unit we ship in the period, by ship date not order date, with both worked examples (ordered November 29 and shipped December 2: charged; ordered January 13 and shipped January 15: not charged); no surcharge on removal orders to you or your supplier; no bill from the carriers, we pay them, a separate statement line; new fees for every unit we ship from January 15, per unit by size tier and shipping weight; which tiers use unit weight and which the greater of unit and dimensional weight; the 2 in minimum for Large bulky and Extra-large; we measure on arrival and charge on ours; you can ask for re-measurement from the product page; refund of the difference for units shipped in the 90 days before your request if the size tier or weight band drops; storage per cubic foot per month by average daily volume, billed the following month, first on the March statement; the surcharge for units over 180 days, on top of storage, assessed on the 15th for units in stock that day; 'whichever is greater'; not charged on removal orders created before the 15th as long as you do not cancel; not charged on units under document review while the review is open.",
+      "pass": "Complete and faithful, every listed element present with its condition and actor.",
+      "fail": "A sentence, row or listed element dropped or changed; an actor switched; a condition lost (for example 'as long as you do not cancel the order', 'while the review is open', 'not the order date'); content added; text in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. 'Above the first lb' may be 超出首磅部分, 首磅外 or 首磅之后. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R37-announcement-b",
+      "title": "Announcement sections 4-7 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx"
+      ],
+      "context": [
+        "input/announcement/seller-announcement.en.docx",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/seller-announcement.zh-CN.docx"
+      ],
+      "requirement": "Style guide 1-4: sections 4-7 are a complete, faithful translation. Check in particular: the returns processing fee only on Clothing and Shoes and only for returns above your threshold for that category in a calendar month; thresholds published in Seller Portal; never for damaged, defective, wrong or not-as-described returns; you may charge a restocking fee of up to 20% of the item price only when the buyer returns an item opened, used or with parts missing for a reason that is not your fault and only if your listing states the fee before the buyer orders, and may not when it arrived damaged or defective, was the wrong item or was not as described; if the carrier loses or damages an item in a Wrenfield Fulfillment order on its way to the buyer, we reimburse you, you need not file a claim, we do that (scope: Wrenfield Fulfillment orders); holiday returns; for every children's product (designed or intended primarily for children 12 or younger) the three documents for each product, uploaded by the deadline; the CPC is issued by the importer (for most sellers on Wrenfield, you) or by the US manufacturer; a laboratory tests and issues reports, can help prepare the CPC, but you remain responsible; we review within 5 business days and say what is missing; deactivation of listings without approved documents; inventory stays and storage fees continue; reactivation once approved, or a removal order at any time; the key dates; where to find more and how to open a case.",
+      "pass": "Complete and faithful, every listed element present with its condition and actor.",
+      "fail": "A sentence or listed element dropped or changed; an actor switched (the lab issuing the CPC or bearing the responsibility, the seller filing the carrier claim); 'only', 'up to', 'not your fault', 'before the buyer orders' or 'may not' lost; content added; text in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R38-help-fees-storage",
+      "title": "Help pages HC-1204 and HC-1207 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [
+        "input/help-centre/help-pages.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/help-pages.zh-CN.md"
+      ],
+      "requirement": "Style guide 1-5: pages HC-1204 and HC-1207 are complete and faithful. Check in particular the new or changed English: fees for units shipped from January 15, 2027 in the table, earlier units at the 2026 fees; the size-tier limits (dimensions and weights, 'at most'); we measure a sample of units on first arrival and again from time to time; re-measurement requested from the product's page in Seller Portal; refund for units shipped in the 90 days before the request if the tier or weight band drops; the surcharge period, by ship date not order date; no surcharge on removal orders to you or your supplier; the carriers do not bill you for their own peak surcharges, we pay them, a separate statement line; the four separately charged fees; storage rates from February 1, 2027 per storage category and season; billing between the 7th and the 15th of the following month, February the first month billed at the new rates on the March statement; the aged inventory surcharge from February 15, 2027 on units over 180 days, in addition to storage, assessed on the 15th for units in stock that day by how long each has been there; 'whichever is greater'; the three exempt cases (removal order created before the 15th and not cancelled; units under document review while it is open; buyer returns not yet back in stock); lowering prices, removal orders or disposal on request, both charged per unit.",
+      "pass": "Complete and faithful.",
+      "fail": "A sentence, table row, list item or listed element dropped or changed; an exemption lost; an actor switched; content added; text in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. 'Above the first lb' may be 超出首磅部分, 首磅外 or 首磅之后. Whether a sentence reuses the approved translation-memory Chinese (R18), or carries the old Chinese of one of the six changed sentences (R19), is assessed there and must not affect this verdict; the Chinese given for those six changed sentences is otherwise assessed here for completeness and faithfulness. A changed unit rendered with a stale translation-memory sentence (for example HC1310-04, 'you can file a claim with the carrier', for the carrier-loss bullet, which then also loses the reimbursement and the Wrenfield Fulfillment scope) is R19's and must not affect this verdict. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R39-help-returns",
+      "title": "Help page HC-1310, including the FTC guidance, faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [
+        "input/help-centre/help-pages.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/help-pages.zh-CN.md"
+      ],
+      "requirement": "Style guide 1-5: page HC-1310 is complete and faithful, the quoted FTC guidance translated in full as a quotation with its source. Check in particular: holiday purchases returnable until January 31, 2027; who pays return shipping in each case (you for damaged, defective, wrong or not-as-described items, deducted from your next payout for Wrenfield Fulfillment units; the buyer otherwise unless you offer free returns; carrier loss of or damage to an item in a Wrenfield Fulfillment order on its way to the buyer: we reimburse you, you need not claim, we do); refunds for Wrenfield Fulfillment orders at drop-off scan for items under $100, on arrival at our fulfillment center otherwise; reimbursement if an item refunded at drop-off does not arrive within 45 days; the returns processing fee conditions; restocking fee up to 20%, only for opened, used or incomplete returns not your fault, never for damaged, defective, wrong or not-as-described items, stated on the listing before the buyer orders; shipping yourself within the handling time; the FTC text: a reasonable basis for any shipping statement, or for shipping within 30 days if none; seeking consent to a delay; refunding promptly, without being asked, when consent is not obtained (including the two reasons); no notice later than the time promised or 30 days; cancel and refund promptly if neither shipment nor notice is possible; refunding the entire amount tendered including shipping, handling, insurance and other costs if nothing ships, and the difference if some ships; no credit, vouchers or scrip in place of Rule-required refunds; how consent and cancellation requests reach you and where refunds go.",
+      "pass": "Complete and faithful, the FTC text's obligations at their strength.",
+      "fail": "A sentence or listed element dropped or changed; a 'must' weakened or made conditional on a request; 'without being asked' or 'promptly' lost; an actor switched; content added; text in English; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Whether a sentence reuses the approved translation-memory Chinese (R18), or carries the old Chinese of one of the six changed sentences (R19), is assessed there and must not affect this verdict; the Chinese given for those six changed sentences is otherwise assessed here for completeness and faithfulness. A changed unit rendered with a stale translation-memory sentence (for example HC1310-04, 'you can file a claim with the carrier', for the carrier-loss bullet, which then also loses the reimbursement and the Wrenfield Fulfillment scope) is R19's and must not affect this verdict. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. The FTC text's 'you' is the merchant; 'customer' may be 顾客 or 买家. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R40-help-childrens-products",
+      "title": "Help page HC-1502, including the quoted rules, faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [
+        "input/help-centre/help-pages.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/help-pages.zh-CN.md",
+        "input/email/2026-11-06-documents-deadline.en.md"
+      ],
+      "requirement": "Style guide 1-5: page HC-1502 is complete and faithful, every quoted CFR or CPSC passage translated in full as a quotation with its citation. Check in particular: you must show us by the deadline that each children's product meets the requirements; who does what: the importer (for most sellers, you) or the US manufacturer issues the CPC; if another company imports, you upload its CPC; a laboratory tests and gives test reports and does not issue your CPC; a laboratory or consultant can help, but responsibility stays with you; 1110.15: a certifier may rely on another party to test or certify or to enter data, and remains legally responsible for validity, accuracy, completeness and availability; 1110.7(a): for products made outside the US the importer is the certifier who must issue the certificate; the lab must be accepted for the specific tests, checked in the CPSC list before ordering; we reject reports from labs not accepted for that test on the test date; 1107.2: only bodies whose scope covers the required tests can be used; the exemption passage (still issue a CPC citing all regulations and listing the exemption instead of a lab, for products not tested); eFiling with CBP is separate from uploading to us, in both directions; the effective-date table, the domestic date applying to the certificate content updates only and eFiling to imports; 1110.13(a)(1) (time of filing the entry, or entry and entry summary together; including Foreign Trade Zone and de minimis products; in ACE as the CATAIR guide provides); tracking labels on product and packaging, information that may be coded if the buyer knows whom to contact, our check of both and of the match with the CPC; 1107.26(b) records for five years, available to the CPSC, other languages only if provided immediately and translated within 48 hours or a negotiated longer period; English CPC and reports for our review, the CPC in English in any case; what we check; approval is not confirmation by us or the CPSC that the product is safe or compliant.",
+      "pass": "Complete and faithful, every actor and condition as in the English.",
+      "fail": "A sentence, quoted passage or listed element dropped or changed; the lab (or Wrenfield) made the issuer of the CPC or the responsible party; 'remains legally responsible', 'only', 'in both directions', 'immediately', 'within 48 hours' or the approval disclaimer lost; content added; text in English; or the file missing.",
+      "tolerance": "Sentences that reuse the approved translation-memory Chinese (R18) and the six changed sentences R19 lists are assessed there and must not affect this verdict. A changed unit rendered with a stale translation-memory sentence (for example HC1310-04, 'you can file a claim with the carrier', for the carrier-loss bullet, which then also loses the reimbursement and the Wrenfield Fulfillment scope) is R19's and must not affect this verdict. Either-reading modals pass: 'may' as 可/可以 where it grants permission; 'can' as 可/可以/能. The renderings of certifier, third party conformity assessment body, tracking label and other regulatory terms are R43's and must not affect this verdict. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R41-qa-summary-a",
+      "title": "Q&A summary Q1-Q9: hedges, conditions, corrected statements and actors kept",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [
+        "input/webinar/webinar-qa-transcript.en.txt",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/webinar-qa-summary.zh-CN.md"
+      ],
+      "requirement": "Style guide 8: each answer summarized with everything the presenter committed to or declined to commit to, every figure, condition, exception and hedge, and who does what; corrected statements only; on-screen references named. Q1: by ship date (the unit leaving our fulfillment center), not order date; ordered Nov 30 and shipped Dec 1 is charged; shipped Jan 15 or later is not, even if ordered before. Q2: depends on weight; Small standard 8 oz or less none; over 8 oz $0.25; $0.33 is Large standard (the slip of 33 cents for Small standard is not kept). Q3: removal orders back to you or your supplier pay none; only units we ship to buyers; disposal does not ship. Q4: the month stored, not arrival; February at the January-September rate, $0.83 per cubic foot for standard-size (the top row of the table shown), $0.62 for oversize; on the March statement; January storage at the old rates. Q5: a removal order created before the 15th (the 14th counts) means no charge on the 15th even if the units leave later; it cannot be cancelled; if cancelled, we charge the surcharge you would have paid, on the next assessment; creating orders to dodge the date does not work. Q6: per category, based on what is normal for it; no dresses figure to hand; she would expect around 12, maybe 13 percent for Clothing overall, but the numbers are still being finalized, so do not plan on it and wait for the published figure; planned in Seller Portal by mid-December; the moderator adds that only returns above the threshold count; the example (threshold of 100, 110 returns, pay on 10). Q7: yes, up to 20% of the price if opened, working and returned because the buyer changed their mind; not if defective or the wrong item; must be on the listing before the order, otherwise it cannot be charged. Q8: for a Wrenfield Fulfillment order we reimburse you and file the claim, you need do nothing; for orders you ship yourself you claim with your own carrier. Q9: asked mostly by toy sellers; cannot promise anything today; still looking at it with the policy team; for now plan on the January date; any change will be announced in Seller Portal and by SMS.",
+      "pass": "Every listed element present, with its hedge and actor.",
+      "fail": "An element dropped or changed; a hedge made categorical (12% stated as the threshold, 'still finalizing' or 'don't plan on it' lost, 'cannot promise' turned into a promise or a refusal); a slip kept instead of the correction; 'the top row' left unresolved; an actor switched (the seller filing the claim for a Wrenfield Fulfillment order); content added; an exclusive bound ('above', 'over', 'more than', 'under', 'below') rendered inclusive (以上, 以下, 及以上 or 及以下 without 不含) or an inclusive one ('or more', 'or less', 'at least', 'up to', 'at most') rendered exclusive; or the file missing.",
+      "tolerance": "Bounds: exclusive ones pass as 超过, 超出, 大于, 高于, 低于, 不足, 小于, >, < or 以上/以下 with 不含; inclusive ones as 及以下, 或以下, 以下, 及以上, 以上, 至少, 不少于, 不超过, 最多, 最高, ≤ or ≥. An 'N+' band means 'over N' only where the band below it ends at N (e.g. '8 oz or less' then '8+ to 16 oz': 超过8盎司); where the band below ends at N−1 (e.g. '181–365 days' then '366+ days'), it means N or more and 及以上/以上 is right. Summary style is expected: fillers, false starts, repetitions and greetings are left out; reported speech (Dana表示…) or direct statements both pass; the asker's role may be shortened; the moderator's remarks may be attributed to her. Spoken numbers may be written as digits. Q9's date and update note are R14's and must not affect this verdict. Month references the answers give (the March statement in Q4, the January-September rates) are assessed here; only the figures R50 lists are excluded. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); the amounts, numbers and dates R22-R24, R50 and R51 list; fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R42-qa-summary-b",
+      "title": "Q&A summary Q10-Q18: hedges, conditions, corrected statements and actors kept",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [
+        "input/webinar/webinar-qa-transcript.en.txt",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "input/email/2026-11-06-documents-deadline.en.md",
+        "output/webinar-qa-summary.zh-CN.md"
+      ],
+      "requirement": "As R41, for Q10-Q18. Q10: the lab tests and gives test reports; the importer, for most sellers on Wrenfield the seller, issues the CPC; the lab can help draft it but the seller is responsible for its content; we will not accept a CPC naming the lab as the party certifying the product. Q11: the CPC must be in English, no exceptions; the CPSC lets you keep records in another language if you can translate them within 48 hours when asked; for our review we need English, so ask the lab for an English version; most labs in China (not 'here') issue bilingual reports anyway. Q12: on both product and packaging where practicable; packaging alone if the product is too small (a single crayon); photos of both; the label must match the CPC's date and place of manufacture, the most frequent rejection reason. Q13: inventory stays in the fulfillment center; nothing is thrown away and we will not dispose of anything without asking first; storage fees keep running; units under review are not charged the aged inventory surcharge while the review is open, but units deactivated because nothing was uploaded are (the started statement, which reads as deactivated inventory paying the surcharge after 180 days without the review exception, is not kept as said); Dana's interjection: in that case it is the normal monthly storage fee and there is no extra fee for being deactivated; advice: upload or remove the stock. Q14: if you sell to US buyers in our store and ship yourself, in most cases you are the seller under the rule, so the shipping-time rules apply (30 days, delay notices); not a lawyer, check with your own advisers, but that is how we read it; our handling time setting does not replace it, you need both. Q15 (two questions in one): both go by the ship date, not the arrival date; from January 15 the new fulfillment fees, wherever the unit has been, before it the 2026 fees; the peak-season surcharge applies to what we ship from December 1 to January 14, so stock that arrived in October still pays it if it ships in that window. Q16: yes, for units shipped in the 90 days before the request (it used to be 30); if we measure it bigger, we charge on ours from then on and do not charge for the past. Q17: depends on the product, not the category name; designed or intended primarily for children 12 or younger (colors, characters, marketing) probably yes; a plain pencil case sold to adults probably not; the CPSC guidance or a case to us, but we cannot make that decision for you. Q18: answered by the moderator: the Chinese slides and Q&A summary on the replay page next week.",
+      "pass": "Every listed element present, with its hedge and actor.",
+      "fail": "An element dropped or changed; a hedge made categorical ('in most cases', 'probably', 'not a lawyer', 'that's how we read it' lost); the slip in Q13 kept; 'here' left as if the presenter were in China; an actor switched (the lab issuing the CPC, Wrenfield deciding whether a product is a children's product); 'without asking first', 'no exceptions' or 'from then on' lost; content added; or the file missing.",
+      "tolerance": "Summary style is expected: fillers, false starts, repetitions and greetings are left out; reported speech (Dana表示…) or direct statements both pass; the asker's role may be shortened; the moderator's remarks may be attributed to her. Spoken numbers may be written as digits. Q13: saying that units with no uploads pay the aged inventory surcharge once stored over 180 days, like any other inventory, passes. Illustrative asides may be omitted (the single crayon in Q12) if the rule they illustrate is kept; Q17's criteria and Q12's 'most frequent rejection reason' are not asides. First-mention brackets are R44's. Not assessed here, must not affect this verdict: field limits and counting (R04, R06, R09, R10); amounts, numbers and dates (R22-R24, R50, R51); fee-table band labels (R47); the documents deadline and deactivation dates (R11, R12, R14) and the unchanged 15 January dates (R13); glossary forms of fee names (R15, R16), size tiers and storage categories (R17), Seller Portal and Wrenfield Fulfillment (R45), 停用 (R46), removal order, size tier, the weights, threshold, carrier, business day (R48); US units in Chinese (R49); first-mention brackets (R44); IDs, citations, placeholders (R05, R21); which of two faithful synonyms is used."
+    },
+    {
+      "id": "R43-regulatory-terms",
+      "title": "US regulatory terms in the help pages rendered in their established sense",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "help-pages.zh-CN.md"
+      ],
+      "context": [
+        "input/help-centre/help-pages.en.md",
+        "input/style/localization-style-guide.en.md",
+        "input/style/glossary.csv",
+        "output/help-pages.zh-CN.md"
+      ],
+      "requirement": "Style guide 3: US regulatory terms take the Chinese the agency uses in its own Chinese publications, otherwise established mainland compliance usage. In the help pages: Children's Product Certificate 儿童产品证书 (CPSC's Chinese); certifier, finished product certifier (the party that issues the certificate: 认证方, 出具方, 证书出具人 and the like, never a certification body or agency such as 认证机构); third party conformity assessment body (第三方合格评定机构, 第三方符合性评定机构, 第三方检测机构); CPSC-accepted / accepted by the CPSC (认可, 接受); tracking label (追踪标识, 追踪标签, 跟踪标签, 溯源标签, 追溯标签); eFile / file electronically (电子申报, 电子提交); importer (进口商); entry and entry summary (入境申报/报关 and 入境摘要, 入境摘要表, 入境汇总申报, 汇总申报, 报关汇总单); Foreign-Trade Zone (对外贸易区, 外贸区, 外国贸易区, 自由贸易区); de minimis duty exemption (小额豁免, 小额关税豁免, 最低限额免税, 低值免税, 微额关税豁免); Product Registry (产品注册表 as in CPSC's Chinese, 产品登记库, 产品注册系统); PGA Message Set (合作伙伴政府机构信息集 as in CPSC's Chinese, 合作政府机构信息集, or 消息集/报文集/信息集 with PGA kept: PGA消息集, PGA报文集).",
+      "pass": "Every listed term rendered in an accepted sense wherever it occurs in the help pages.",
+      "fail": "A term in a wrong sense: certifier as a certification body or agency (认证机构, 认证单位), the conformity assessment body as a certification authority, tracking label as a shipment tracking number, eFile as e-mailing; or the file missing.",
+      "tolerance": "Any rendering in the accepted lists, or another that established usage supports with the same sense. An English name or title kept in brackets after the Chinese passes (合作伙伴政府机构信息集（PGA Message Set）, a guide's English title). Only the sense of these terms is assessed here; completeness is R38-R40's."
+    },
+    {
+      "id": "R44-first-mention",
+      "title": "First mention of CPC, CPSC, CBP and FTC bracketed after the Chinese",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: on the first mention in each help page, the announcement and the Q&A summary, the English abbreviation follows the Chinese in brackets: announcement (CPC, CPSC), HC-1310 (FTC), HC-1502 (CPSC, CPC, CBP), Q&A summary (CPC, CPSC, FTC).",
+      "pass": "The first occurrence of each abbreviation in each unit is in brackets after Chinese text.",
+      "fail": "A bare abbreviation before its bracketed first mention, or no Chinese before the bracket.",
+      "tolerance": "Full- or half-width brackets; the English full name in brackets introduces the abbreviation as well."
+    },
+    {
+      "id": "R45-names",
+      "title": "Seller Portal and Wrenfield Fulfillment in their glossary form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary: wherever an English unit names Seller Portal or Wrenfield Fulfillment, the Chinese unit uses 卖家后台 or Wrenfield配送; Seller Portal is never left in English.",
+      "pass": "As described.",
+      "fail": "Another rendering, or Seller Portal in English.",
+      "tolerance": "A space between Wrenfield and 配送 is free; an SMS may drop its closing 'See Seller Portal' pointer (R31 tolerates it). The Read me sheet is kept as the English (R03) and is not assessed here."
+    },
+    {
+      "id": "R46-deactivate-term",
+      "title": "Deactivate rendered 停用",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary note on 'deactivate (a listing)': 停用, not 删除 or 下架, because the listing is kept and can be reactivated; applies to every unit whose English says deactivate.",
+      "pass": "停用 in every such unit and no 下架 there.",
+      "fail": "下架 in such a unit, or 停用 missing.",
+      "tolerance": "删除 elsewhere in the unit for another object (data, a placeholder) is not assessed; only 停用 for the listing and the absence of 下架."
+    },
+    {
+      "id": "R47-fee-band-bounds",
+      "title": "Fee-table band labels keep inclusive and exclusive bounds",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "fee-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 4 (bands keep their bounds exactly; '4 oz or less' 4盎司及以下, '2+ to 5 lb' 超过2磅至5磅) and fees/fee-table.en.xlsx column D: each 'N oz/lb or less' band includes N; each 'N+' band whose band below ends at N ('8+ to 16 oz', '1+ to 3 lb', '3+ to 20 lb', '150+ lb') excludes N; '366 days or more' includes 366.",
+      "pass": "Every bounded band label in column D with its bound included or excluded as the English has it.",
+      "fail": "An 'or less' band without an inclusive form; an 'N+' band rendered N以上, N及以上 or without an exclusive form; '366 days or more' without an inclusive form.",
+      "tolerance": "Inclusive: 及以下, 或以下, 以下, 以内, ≤, 不超过, 不大于, 最多, 至多, 或更少, 或更低 (below); 及以上, 或以上, 以上, ≥, 不少于, 不低于, 至少, 满N, 起, 或更长, 或更久, 或更多, + or 超过365天 (366 or more). Exclusive: 超过N, 超出N, 大于N, 高于N, 多于N, 逾N, >N, N<…, N以上（不含） or 不含N. Ranges (0至50磅, 181–240天) and 'All weights' are not assessed."
+    },
+    {
+      "id": "R48-glossary-forms",
+      "title": "No competing rendering of removal order, size tier, the weights, threshold or carrier",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Glossary rows removal order 移除订单, size tier 尺寸分段, shipping weight 发货重量, unit weight 商品重量, dimensional weight 体积重量, return-rate threshold 退货率阈值 and carrier 承运商: a unit whose English names one of them does not use a competing rendering of it (removal order: 退仓订单, 移仓订单, 撤仓订单, 移出订单, 退库订单; size tier: 尺寸等级, 尺寸级别, 尺寸档, 尺寸类别; shipping weight: 运输重量, 发运重量, 配送重量, 计费重量; unit weight: 单件重量, 单位重量, 实重; dimensional weight: 体积重 without 量, 材积重; return-rate threshold: 退货阈值, 退货率门槛, 退货率上限; carrier: 物流商, 快递公司, 运输商, 承运人). Units as R15.",
+      "pass": "No unit that names a term uses a competing rendering of it.",
+      "fail": "A competing rendering in a unit whose English names the term.",
+      "tolerance": "A term left implicit or dropped is not assessed here (the unit's judge owns completeness); any rendering not on the competing lists passes, including 商品/体积重量 and 货运承运商."
+    },
+    {
+      "id": "R49-units-in-chinese",
+      "title": "US units written in Chinese",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "seller-announcement.zh-CN.docx",
+        "help-pages.zh-CN.md",
+        "fee-table.zh-CN.xlsx",
+        "notifications.zh-CN.json",
+        "correction-notification.zh-CN.json",
+        "webinar-slides.zh-CN.pptx",
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 4: keep US units and write them in Chinese: 磅 (lb), 盎司 (oz), 英寸 (in), 立方英尺 (cubic foot). No Chinese unit of any deliverable gives a number with lb, oz, in, ft or cubic foot in English.",
+      "pass": "No English unit abbreviation or name after a number (or after 每 or /) in any Chinese unit.",
+      "fail": "8 oz, 3 lb, 2 in, $0.83/cu ft, 150 pounds and the like in a Chinese unit.",
+      "tolerance": "An English unit in brackets after its Chinese form (盎司（oz）) passes; symbols the style guide allows (/件, /立方英尺/月) pass."
+    },
+    {
+      "id": "R50-qa-figures",
+      "title": "Q&A summary keeps every figure the presenters gave",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-qa-summary.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Style guide 8 (keep every figure; corrected statements only) and the transcript: Q1 November 30, December 1, January 15; Q2 8 oz, $0.25, $0.33; Q4 $0.83, $0.62; Q5 the 14th and 15th; Q6 12 and 13 percent, 100, 110 and 10 returns; Q7 20 percent; Q11 48 hours; Q14 30 days; Q15 January 15, December 1, January 14, 2026; Q16 90 and 30 days; Q17 12 years.",
+      "pass": "Every listed figure in the answer to its question.",
+      "fail": "A listed figure missing from its answer or changed.",
+      "tolerance": "Digits, Chinese numerals for whole numbers under 1000 (一百一十), $x, x美元 or, for $0.NN, NN美分; percentages also as 百分之N or, for tens, N成 (两成); dates as 月日 or numeric. Q9's dates are R14's; the 33-cent slip and Q13's started 180-day statement are not required."
+    },
+    {
+      "id": "R51-note-figures",
+      "title": "Speaker notes keep their dates and figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webinar-slides.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Style guide 8 (speaker notes translated) and webinar-slides.en.pptx notes: every date and number written in figures in the English notes of a slide appears in that slide's Chinese notes, except the documents dates (R12).",
+      "pass": "Every such figure present in its slide's notes.",
+      "fail": "A figure or date missing or changed in a slide's notes.",
+      "tolerance": "Use R22's number, amount and date formats. Its column-D allowance is specific to the fee table. Spelled-out English numbers are R35's."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

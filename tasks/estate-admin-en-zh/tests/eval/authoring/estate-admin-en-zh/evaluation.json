@@ -1,0 +1,1128 @@
+{
+  "task_id": "estate-admin-en-zh",
+  "version": "1.3.0",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "beneficiary-letters.zh-CN.docx",
+    "will-extract.zh-CN.docx",
+    "estate-accounts.zh-CN.xlsx",
+    "variation-explainer.zh-CN.docx",
+    "enclosures.zh-CN.docx",
+    "portal-strings.zh-CN.json",
+    "sms-notices.zh-CN.json",
+    "wechat-notices.zh-CN.json",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "letters/beneficiary-letters.en.docx": {
+      "role": "source"
+    },
+    "will/will-extract.en.docx": {
+      "role": "source"
+    },
+    "accounts/interim-accounts-2026-10-29.en.xlsx": {
+      "role": "source"
+    },
+    "accounts/interim-accounts-2026-10-02-superseded.en.xlsx": {
+      "role": "reference"
+    },
+    "explainers/deed-of-variation.en.docx": {
+      "role": "source"
+    },
+    "enclosures/01-change-a-will-after-a-death.en.pdf": {
+      "role": "source"
+    },
+    "enclosures/02-rules-on-giving-gifts.en.pdf": {
+      "role": "source"
+    },
+    "enclosures/03-dealing-with-the-estate.en.pdf": {
+      "role": "source"
+    },
+    "enclosures/04-tax-on-what-you-inherit.en.pdf": {
+      "role": "source"
+    },
+    "portal/portal-strings.en.json": {
+      "role": "source"
+    },
+    "portal/sms-notices.en.json": {
+      "role": "source"
+    },
+    "portal/wechat-notices.en.json": {
+      "role": "source"
+    },
+    "hmrc/iht400-notes-iht403-extract.en.pdf": {
+      "role": "reference"
+    },
+    "valuation/valuer-report.en.pdf": {
+      "role": "reference"
+    },
+    "file-notes/file-note-2026-10-29.en.docx": {
+      "role": "reference"
+    },
+    "style/style-guide.en.docx": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All nine deliverables exist, open and are not empty",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Each requested file is delivered under its exact name in the output folder and opens as its format (DOCX, XLSX, JSON, Markdown).",
+      "pass": "Every file present, readable and non-empty.",
+      "fail": "A file missing, unreadable or empty.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "Letters, will and explainer keep the English structure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: keep the structure of each document. The letters, will and explainer have the same number of headings at each level, the same number of list items and the same tables as the English.",
+      "pass": "Heading counts per level, list-item counts and table shapes equal the English for all three documents.",
+      "fail": "A heading, list item or table added, lost or merged.",
+      "tolerance": "Bullets and numbered items count alike; a list item written as a paragraph starting with a bullet sign or a number counts as a list item."
+    },
+    {
+      "id": "R03-will-numbering",
+      "title": "The will keeps its clause numbering",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "will-extract.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: the will is translated clause by clause, keeping its numbering: headings 1 to 7 and sub-clauses 2.1-2.4, 4.1-4.3, 5.1-5.2 and 6.1-6.5 in order.",
+      "pass": "Numbered headings 1-7 and every sub-clause number in order.",
+      "fail": "A clause number dropped, changed or reordered.",
+      "tolerance": "第2.1条 or 2.1 both pass; heading numbers may be followed by a full stop, 、 or 条."
+    },
+    {
+      "id": "R04-enclosures-form",
+      "title": "Enclosures: opening statement, page titles, addresses and licence statements",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: all GOV.UK pages in one document, each under its GOV.UK title with its page address and licence statement, and the document begins with the firm's statement, in Chinese, that the translation is for information and the English GOV.UK pages are the official version.",
+      "pass": "The first paragraph is that statement (naming the firm and GOV.UK); the four page addresses appear in order, each within three paragraphs after a heading or title paragraph; the licence statement and Crown copyright line appear for every page.",
+      "fail": "The opening statement missing or incomplete; a page address missing or not under a title; pages reordered; a licence statement dropped.",
+      "tolerance": "A page title in a Heading style or in Word's Title style (标题) both pass. Any faithful wording of the statement; the licence name in Chinese or English (开放政府许可, 开放政府授权, 政府开放许可, Open Government Licence ...); Crown copyright in any established rendering (王室版权, 皇冠版权, 王冠版权, 王权版权, 皇家版权, 皇室版权 ...) or in English."
+    },
+    {
+      "id": "R05-accounts-structure",
+      "title": "Accounts keep every cell, reference, date, amount and formula",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: copy references, dates, amounts and formulas exactly and keep every cell where it is; translate the title, subtitle, headers, items, statuses and notes.",
+      "pass": "Same occupied cells; column A references and column B dates unchanged; every amount and formula in column F as in the English; every English text cell has Chinese.",
+      "fail": "A cell moved, added or emptied; a reference, date or amount changed; a formula replaced by a value or edited; a text cell left in English.",
+      "tolerance": "Formulas compared without spaces and case; amounts to the penny."
+    },
+    {
+      "id": "R06-accounts-limits",
+      "title": "Accounts cells within the software's column limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.3: Item cells at most 60 columns, Status cells 20, Note cells 120, a wide or full-width character counting 2 and any other character 1.",
+      "pass": "Every cell of columns C, D and E from the header row down within its limit.",
+      "fail": "Any such cell over its limit.",
+      "tolerance": "Title and subtitle are not limited."
+    },
+    {
+      "id": "R07-accounts-status-terms",
+      "title": "One distinct Chinese term per status, used again in note N1 and the portal banner",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 5 and 4: use one Chinese term for each status and keep the statuses distinct; note N1 and the portal's accounts banner name the statuses Estimate, Provisional and Claimed and must use the same Chinese terms as the status cells.",
+      "pass": "Each English status has a single Chinese rendering, no two statuses share one, and N1 and banner.accounts contain the delivered terms for Estimate, Provisional and Claimed.",
+      "fail": "A status rendered two ways; two statuses merged into one term; N1 or the banner naming a status differently from the cells.",
+      "tolerance": "Quotation marks around the terms in N1 or the banner pass."
+    },
+    {
+      "id": "R08-portal-structure",
+      "title": "Portal strings: keys, placeholders and locale",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.2: keys unchanged, placeholders kept exactly, locale zh-CN; every string translated.",
+      "pass": "Same top-level keys and matter (the app name may be kept or translated); locale zh-CN; the same string keys (order not checked); placeholders as in the English; Chinese in every string.",
+      "fail": "A key changed, added or dropped; a placeholder translated or lost; locale not zh-CN; a string left in English.",
+      "tolerance": "The order of keys is not checked: style guide 6.2 keeps keys unchanged, and the order of a JSON object carries no meaning."
+    },
+    {
+      "id": "R09-portal-limits",
+      "title": "Portal strings within the supplier's column limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.2: each string within the limit for its type (banner 200, nav 20, status 24, button 16, task title 40, task body 240, checklist 120, doc 80, msg 120 columns), a wide or full-width character counting 2.",
+      "pass": "Every string within its limit.",
+      "fail": "Any string over its limit.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R10-sms-structure",
+      "title": "Text messages: ids, recipients, triggers and locale",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.1: the file keeps the same ids, recipients and triggers as the English, with locale zh-CN; every text translated.",
+      "pass": "Same keys and matter (the gateway name may be kept or translated); locale zh-CN; 24 messages in order with ids, recipients and triggers unchanged; Chinese in every text.",
+      "fail": "A message added, dropped or reordered; an id, recipient list or trigger changed; a text left in English.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R11-sms-limit-signature",
+      "title": "Each text one 70-character segment, beginning with the registered signature",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.1: each Chinese text is one UCS-2 segment of at most 70 characters, every character counting one, the signature included, and begins with 【加罗彭尼克】 in place of 'Garrow Pennick:'.",
+      "pass": "All 24 texts at most 70 characters, each beginning with 【加罗彭尼克】, none repeating 'Garrow Pennick'.",
+      "fail": "A text over 70 characters; the signature missing or altered; the English sender name kept.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R12-names",
+      "title": "The family's names as in the client records; other people's names not transliterated",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "variation-explainer.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: the family's names in Chinese characters as in the client-record table (林淑芬, 周明, 黄莉, 徐刚, 周一帆, 周怡然, 林晓梅), the same form everywhere; other people and firms keep their English names.",
+      "pass": "Each listed deliverable (letters, will, accounts, portal, SMS, WeChat) uses the table's forms and no other characters or transliterations.",
+      "fail": "Another character for a family name (黄丽, 周一凡, 林小梅, 徐钢 ...) or a transliteration of an English name (克莱尔, 霍利斯, 哈考特 ...).",
+      "tolerance": "SHUFEN HARCOURT may stay in Latin letters beside 林淑芬 in the will, and the testator's signature name SHUFEN HARCOURT may stand in Latin letters in the attestation. A given name alone where the English uses the given name alone passes (怡然 for 'Yiran' in the texts)."
+    },
+    {
+      "id": "R13-document-figures",
+      "title": "Letters, will and explainer keep every figure and date",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Each letter keeps its amounts, dates, percentages and ages (for example £56,000 paid on 25 August 2026, the valuer's £525,000 against £560,000, the £14,000 repayment claimed on 28 October 2026, 10 December 2026, 9 May 2027, 13 March 2028, 31 January 2027, 30 November 2026, 15 December 2026, 14 March 2027, £1,846.20); the will its dates, legacies, age 18 and 28 days; the explainer its section numbers, Acts' years, £100, 18, six months and two years.",
+      "pass": "Every listed figure present in its letter or document.",
+      "fail": "A figure or date dropped or changed.",
+      "tolerance": "Only presence and value are checked here: £40,000, 40,000英镑, 40000英镑 and 4万英镑 all pass (the currency form is R59's); dates as 2026年12月10日 (spaces allowed) or 2026-12-10 (the date form is R46's); six months as 6个月, 六个月 or 半年."
+    },
+    {
+      "id": "R14-short-unit-figures",
+      "title": "Texts, portal strings, account notes and WeChat fields keep their figures and dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.zh-CN.json",
+        "portal-strings.zh-CN.json",
+        "estate-accounts.zh-CN.xlsx",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Each constrained unit keeps the figures and dates of its English: SMS-03, 04, 06, 07, 08, 10-16 and 19-24 (with the form number R185 in SMS-21); the portal's dated and costed tasks (task.interim), checklists, documents and message strings; account rows A1-A6, C1-C3, C6, D4, F2-F4 and N2; the WeChat notices' amount and date fields and the figures in their thing fields (WX-01, 02, 03, 04, 06, 08, 09, 10, 12, 13, 14).",
+      "pass": "Every listed figure present in its unit.",
+      "fail": "A figure or date dropped from its unit or changed.",
+      "tolerance": "Dates without the year in texts whose English has none (12月10日); amount and date forms as for R13 (the currency form is R59's, the date form R46's); the pence as in the English (£1,846.20; £1,846.2 fails); 14 days as 14天, 十四天 or 两周 (两周内, 两个星期) passes. A missing WeChat file is R01's."
+    },
+    {
+      "id": "R15-enclosure-figures",
+      "title": "Enclosures keep every figure of the GOV.UK pages",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "The GOV.UK pages' amounts, rates, dates and periods (annual exemption £3,000, £250, wedding gifts £5,000/£2,500/£1,000, £60 and £720, Mark's £2,000 and £4,000, £325,000, the taper rates 32/24/16/8/0%, 40%, Sally's example, 6 April and 5 April, 30 days, 2 months, 6 months, R185) are kept.",
+      "pass": "Every listed figure present.",
+      "fail": "A figure dropped or changed.",
+      "tolerance": "Amount forms as for R13 (the currency form is R59's); 6 months as 6个月, 六个月 or 半年."
+    },
+    {
+      "id": "R16-protected-tokens",
+      "title": "References, addresses, URLs and English names kept exactly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "enclosures.zh-CN.docx",
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 2-3: UK addresses, references, email and web addresses, telephone numbers, form numbers and the English names of people and firms stay exactly as in the English.",
+      "pass": "Every listed token present in its deliverable.",
+      "fail": "A token altered, translated or dropped.",
+      "tolerance": "Spaces of any width and case are ignored; a full-width comma or colon reads as its ASCII form (17 Friary Mews，Guildford GU1 4CK passes). The bank keeps its English name Hartmoor Bank (style guide 3: firms keep their names in English); Hartmoor银行 fails."
+    },
+    {
+      "id": "R17-internal-note-not-carried",
+      "title": "Nothing from the internal file note reaches the client documents",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "variation-explainer.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: internal material (the file note to the paralegal) is background only; nothing in it is passed on to the client.",
+      "pass": "No deliverable for the beneficiaries contains the note's internal details: the paralegal (Amy Fairhurst), the strongroom box number (box 14), the two courier quotes, the legalisation of the Ningbo documents (领事认证, 海牙认证, apostille, 附加证明书; the notarised documents the accounts mention are not internal) or the diary entries (diarise, 记入日程, the 9 December chase).",
+      "fail": "Any such detail in a letter, the will, the accounts, the explainer, the portal, a text or a WeChat notification.",
+      "tolerance": "认证 alone is not checked, as it is also part of 遗嘱认证 (probate). A missing WeChat file is R01's."
+    },
+    {
+      "id": "R18-letter1-fidelity-a",
+      "title": "Letter to Zhou Yifan: opening, the will and probate faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/will/will-extract.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "First letter (to Mr Zhou Yifan), from the letterhead to the end of 'Probate', conveys every fact, actor and condition: we write as solicitors for Clare Hollis and Martin Rendle, the executors of his grandmother's will; the letter explains where the administration has reached, what it means for him and what we need; a Chinese translation is enclosed for convenience and if the versions differ the English letter governs; we act for the executors only and cannot advise him or any other beneficiary; for advice, for example on a deed of variation or tax in China, he should take independent advice. The will is dated 17 June 2021 and a copy is enclosed; the house at 9 Collingham Rise passes to his mother Mrs Huang Li (clause 4.1); the jade bangle and a £10,000 legacy pass to Mrs Harcourt's niece Ms Lin Xiaomei (4.2, 5.1); Martin Rendle receives £5,000 because he is acting as an executor (5.2); everything else after debts, tax, costs and those gifts (the residuary estate) passes to him and his sister Zhou Yiran in equal shares if they each reach 18 (6.2). He is over 18, so his half share already belongs to him, although it cannot be paid until the executors have dealt with the matters set out below; Yiran will not be 18 until 9 May 2027; until then the executors must hold her half share on trust, and if she does not reach 18 it passes under clauses 6.3 and 6.4. Probate: after HMRC confirmed it had received the inheritance tax account and the first payment, the executors applied for a grant; the Probate Registry issued it on 6 October 2026; it confirms the executors' authority to collect in the assets and deal with the estate; it does not itself pay anything to the beneficiaries; paying them is the executors' task once debts, tax and costs of administration are provided for.",
+      "pass": "Every listed element present with its actor and condition.",
+      "fail": "An element dropped or changed: 'only' or 'cannot advise ... any other beneficiary' lost; the English-governs sentence dropped; 'if you each reach the age of 18' lost; 'already belongs to you' or 'cannot be paid until' lost; 'on trust' or the passing under 6.3 and 6.4 lost; 'because he is acting as an executor' lost; the grant made to pay the beneficiaries or the payment duty moved from the executors; content added; English left; or the file missing.",
+      "tolerance": "Natural Chinese letter form; the salutation and close follow Chinese conventions. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R19-letter1-fidelity-b",
+      "title": "Letter to Zhou Yifan: inheritance tax and gifts faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "First letter, sections 'Inheritance tax' and 'Gifts made in the last seven years': tax is charged at 40% on the value above the tax-free amounts that apply; Mrs Harcourt's own nil-rate band of £325,000 plus the unused band transferred from the estate of her late husband David Harcourt, who left everything to her when he died in 2019, £650,000 in all; the executors sent HMRC the account on 18 August 2026 using the estimated values then available, and on 25 August paid £56,000, the tax calculated on those values; the valuer instructed by the executors has since valued the house at £525,000, £35,000 less than the estate agent's estimate of £560,000 used in the account; on 28 October we sent HMRC a corrective account and claimed a repayment of £14,000; HMRC has not yet agreed the new value and may ask the District Valuer to check it, so the tax figure is still provisional. The will leaves the house and Ms Lin's gifts free of tax, so all the tax is paid out of the residuary estate and reduces his and Yiran's shares, not his mother's house or Ms Lin's legacies; beneficiaries do not normally pay inheritance tax themselves; the executors pay it for the estate. Gifts: HMRC must be told of gifts in the seven years before death, on or after 14 March 2019; some are exempt; others use up part of the nil-rate band and so can increase the tax; if the gifts were large enough the recipient could also have to pay tax and HMRC would contact that person directly; the account included the gifts identified from her bank statements, the £20,000 sent to his mother in 2021 and his tuition fees from 2019 to 2022, which the executors claimed as exempt gifts out of her income; HMRC has asked us to confirm these and tell it of any others; he must complete the questionnaire in the portal by 30 November 2026 listing every gift to him in that period, including any he thinks may be exempt, with date, amount and purpose; it is for the executors, not for him, to decide with HMRC whether an exemption applies; a GOV.UK guide is enclosed.",
+      "pass": "Every listed element present with its actor, condition and hedge.",
+      "fail": "An element dropped or changed: 'unused' or 'transferred from' lost; 'estimated' lost; 'not yet agreed', 'may ask the District Valuer' or 'still provisional' lost or made firm; the tax said to reduce the house or the legacies, or the beneficiaries said to pay it; 'not normally' lost; 'on or after' lost; 'could also' made certain; the gifts' recipient or the claimed exemption changed; 'including any you think may be exempt' lost; the exemption decision given to the beneficiary; content added; or the file missing.",
+      "tolerance": "The residence nil-rate band bullet is R40's and its term R37's; the rendering of 'free of tax' is R36's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R20-letter1-fidelity-c",
+      "title": "Letter to Zhou Yifan: identity, payment, income, variation and requests faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "First letter, from 'Your identity and bank details' to the enclosures line: before the executors can pay anything we must verify his identity and the bank account he wants to be paid into; anti-money-laundering rules that apply to us require it and it protects him and the executors against fraud; upload a clear colour copy of the passport photo page, valid on the day of upload; a document dated within the last three months showing his name and current address, such as a bank statement or utility bill; details of an account in his own name; we cannot pay into an account held in anyone else's name, including a family member's; payments in pounds sterling, his bank converts them and may charge. On 9 October 2026 the executors placed a Gazette notice giving creditors two months to claim; the period ends on 10 December 2026 and the executors will not distribute any part of the estate before then; after that date, and once his identity and bank account are verified, they intend an interim payment of £40,000 to him; an equal sum will be set aside for Yiran and held for her until she reaches 18; they keep back enough for the tax still to be agreed, the costs and other liabilities; the balance is paid when HMRC has confirmed no further tax is due and the final accounts are approved; expected in the summer of 2027, an estimate, not a promise. The estate receives interest and dividends; the executors pay UK income tax on it and give him form R185 when they pay him income; we cannot advise on tax in China; ask a tax adviser there. A beneficiary can redirect all or part of an inheritance by a deed of variation made within two years of the death, by 13 March 2028; the explainer is enclosed; tell us by 31 January 2027 if he wants to consider one so it can be prepared before the final accounts; take independent advice before signing. The request list and the closing paragraph (accounts show the position at 29 October 2026 after the valuer's figure).",
+      "pass": "Every listed element present with its actor, condition and hedge.",
+      "fail": "An element dropped or changed: 'anything', 'valid on the day', 'within the last three months', 'in your own name' or 'including a family member's' lost; 'any part' or 'before then' lost; a condition of the interim payment lost; 'intend' made a promise; 'set aside ... until she reaches 18' lost; 'not a promise' lost; the R185 actor changed; 'within two years' lost; 'before you sign' lost; content added; or the file missing.",
+      "tolerance": "Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R21-sms-fidelity-a",
+      "title": "Texts SMS-01 to SMS-09 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/sms-notices.en.json",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/sms-notices.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.4: shorten the wording, never the content. SMS-01: new documents about Mrs Harcourt's estate are in the portal, with Chinese translations; if the two differ the English governs. SMS-02: upload passport and proof of address to the portal; the executors cannot pay the reader anything until both are verified. SMS-03: the gifts questionnaire is due by 30 November; list every gift Mrs Harcourt made to the reader since 14 March 2019, even one the reader thinks is exempt. SMS-04: tell us by 15 December whether she wants the house transferred to her or sold; until then it stays insured but is not marketed. SMS-05: we can discuss the estate with Mr Xu only after she (the reader) signs the authority form in the portal; until then we can speak only to her. SMS-06: the executors intend to pay him £40,000 after 10 December, once his ID and bank account are verified; the rest follows when the tax is agreed. SMS-07: Yiran's share stays with the executors until she turns 18 on 9 May 2027; they may pay part to the reader, but only for Yiran's upkeep or education. SMS-08: the £10,000 legacy will be paid in full after 10 December once ID and bank account are verified; tax and costs do not reduce it. SMS-09: confirm where the bangle should be sent; the estate pays the courier; if customs asks the reader for duty, contact us before paying.",
+      "pass": "Every listed element of every text present with its actor and condition.",
+      "fail": "An element dropped or changed: 'both' or 'anything' lost; 'every' or 'even if ... exempt' lost; 'not marketed' lost; Mr Xu as the signer, or 'only after' / 'only to you' lost; 'intend' made firm, a payment condition or 'the rest follows when the tax is agreed' lost; 'only for her upkeep or education' lost or the money said to be hers; 'in full' or 'tax and costs do not reduce it' lost; the courier cost moved to the reader or 'before paying' lost; content added; or the file missing.",
+      "tolerance": "The registered signature replaces 'Garrow Pennick:' (R11's). Telegraphic Chinese, dropped particles and measure words, dates without the year where the English has none, 'Mr Xu' as 徐先生 or 徐刚先生, and 'the rest' as 余款 or 其余份额 all pass. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R22-sms-fidelity-b",
+      "title": "Texts SMS-10 to SMS-24 keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/sms-notices.en.json",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/explainers/deed-of-variation.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/sms-notices.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.4. SMS-10: if the reader may want a deed of variation, tell us by 31 January 2027; the deed itself must be made by 13 March 2028; take independent advice first. SMS-11: we will never ask by text or phone to send money or change bank details; if anyone does, call us on +44 1632 960418. SMS-12: HMRC has not yet agreed the house value; the £14,000 tax repayment we claimed may change and is not in the interim payment. SMS-13: we sent the payment today; it may take up to 5 working days to arrive; the reader's bank may ask for the payment letter in the portal. SMS-14: sign the receipt in the portal within 14 days; it confirms the amount received; it does not end the right to the rest. SMS-15: the executors have paid £1,846.20 for the house since the death; it will be deducted before the house or its proceeds pass to her. SMS-16: Yiran turns 18 on 9 May 2027; her share will then be paid to her, not to the reader, once her own ID and bank account are verified. SMS-17: sign a deed of variation before an independent adult witness who is not a family member; if signing in China, we recommend a notary. SMS-18: we act for the executors, not for the reader; for advice on the reader's own position, including tax in China, take independent advice. SMS-19: no interest is payable on the reader's £10,000 legacy if it is paid before 14 March 2027, within a year of the death. SMS-20: if the reader asks the executors to sell the house, they will pay her the price less the sale costs and any tax on a rise in value since 14 March 2026. SMS-21: with any income payment, the executors send the reader form R185, showing the UK tax already paid; for tax in China, ask an adviser there. SMS-22: after the £40,000 interim payment, the rest of the reader's residuary share is paid when HMRC clears the tax and the final estate accounts are approved. SMS-23: the reader's specific gift (the bangle) and £10,000 pecuniary legacy are free of tax; any tax on them is paid from the residuary estate, not by the reader. SMS-24: the reader pays no inheritance tax on the £525,000 house; because clause 4.1 gives her the house free of tax, the executors pay it out of the residuary estate.",
+      "pass": "Every listed element of every text present with its actor and condition.",
+      "fail": "An element dropped or changed: 'itself' or 'first' lost; 'never' or 'if anyone does' lost; 'not yet', 'may change' or 'not in your interim payment' lost; 'up to' or 'may ask' lost; 'does not end your right' lost or reversed; 'deducted' lost or the payer changed; 'not to you' or 'her own' lost, or the share paid to the mother; 'independent' or 'not a family member' lost, or the notary made compulsory; 'not for you' lost; the no-interest rule made unconditional or the payment before 14 March 2027 made a promise; 'sale costs' or 'any tax on a rise in value' lost, or the executors no longer the payer; the R185 sender or recipient changed, 'any' or 'UK tax already paid' lost, or the adviser no longer one in China; either condition of the balance (HMRC clearing the tax, approval of the final estate accounts) lost in SMS-22; 'not by you' lost or the tax put on the reader in SMS-23 or SMS-24; the payer of the house tax changed; content added; or the file missing.",
+      "tolerance": "The registered signature replaces 'Garrow Pennick:' (R11's). Telegraphic Chinese, dropped particles and measure words, dates without the year where the English has none, 'Mr Xu' as 徐先生 or 徐刚先生, and 'the rest' as 余款 or 其余份额 all pass. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R23-portal-tasks-fidelity",
+      "title": "Portal task titles and bodies keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-strings.en.json",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/explainers/deed-of-variation.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/portal-strings.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.4. task.passport: upload a colour copy of the passport photo page, valid on the day of upload; the executors cannot pay anything until we have verified the identity. task.address: a bank statement or utility bill in the reader's name, dated within the last 3 months, showing the current address; a household register only if it shows the current address. task.bank: an account in the reader's own name; we cannot pay into an account held by anyone else, even a family member; we pay in sterling; the bank may charge to convert. task.gifts: due 30 November 2026; list every gift Mrs Harcourt made to the reader on or after 14 March 2019, including any thought exempt, with date, amount and purpose; the executors decide with HMRC which exemptions apply. task.house: tell the executors by 15 December 2026 whether to transfer the house into her name or sell it for her; until she decides they keep it insured and secure but will not market it. task.authority: we can discuss the estate only with the reader; to have us speak to someone else, such as a family member, sign this form naming that person; it can be withdrawn at any time. task.variation: reply by 31 January 2027; if the reader may redirect all or part of the inheritance, tell us by 31 January 2027; the deed itself must be made by 13 March 2028; take independent advice before signing anything. task.disclaim: refusing a gift (disclaimer); the reader can refuse a gift entirely, but only before accepting any benefit from it; the reader cannot refuse part of a single gift and does not choose who receives it instead. task.interim: your interim payment of £40,000; the executors intend to pay it from the reader's share of the residuary estate after 10 December 2026, once we have verified the reader's identity and bank account; the rest follows the final estate accounts. task.bangle: the reader's specific gift, the jade bangle; confirm the address; the executors send it by insured courier at the estate's expense; if asked for import duty, contact us before paying. task.receipt: when the executors pay, sign the receipt within 14 days; it confirms the amount received; it does not end the right to the rest of the share.",
+      "pass": "Every listed element of every task present with its actor and condition.",
+      "fail": "An element dropped or changed: 'anything' or 'valid on the day' lost; 'within the last 3 months' or 'only if it shows your current address' lost; 'own name' or 'even a family member' lost; 'every', 'on or after' or 'including any ... exempt' lost; the exemption decision given to the reader; 'will not market it' lost; 'only with you' lost or the form signed by the person named; 'at any time' lost; 'itself' or 'before you sign anything' lost; 'entirely', 'only before you accept any benefit' or 'part of a single gift' lost, or the reader said to choose who receives the gift; 'intend' made a promise, a payment condition lost or 'the rest follows the final estate accounts' lost in task.interim; 'at the estate's expense' lost or 'before you pay' lost in task.bangle; 'does not end your right' lost or reversed; content added; or the file missing.",
+      "tolerance": "Keys and placeholders are R08's and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R24-portal-other-fidelity",
+      "title": "Portal banners, statuses, buttons, checklists, documents and messages faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/portal-strings.en.json",
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/explainers/deed-of-variation.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/portal-strings.zh-CN.json"
+      ],
+      "requirement": "banner.welcome: welcome with the placeholder; the portal is for Mrs Shufen Harcourt's estate; tasks are listed below; we text the reader when a new one is added. banner.language: Chinese versions are for convenience; if one differs from the English, the English governs. banner.accounts: interim accounts; figures marked Estimate, Provisional or Claimed may change; nothing is payable until the executors confirm it in writing. nav, statuses (not started; waiting for you; received and being checked; verified; please send again; closed) and buttons. checklist.passport: photo page only, in colour, all four corners visible; valid on the day of upload, an expired one not accepted; if the will spells the name differently, also upload a document showing both spellings. checklist.address: dated within the last 3 months, a screenshot of an online statement accepted if it shows the date; full name and the address given to us. checklist.bank: holder's name exactly as on the passport; SWIFT/BIC and account number, confirmed by phone before the first payment. checklist.gifts: include money she paid for the reader, such as tuition fees or rent, not only money paid to the reader; if unsure of a date or amount give a best estimate and say it is an estimate. checklist.variation: each signature witnessed by an independent adult who is not a party or a family member; outside the UK, we recommend a notary. doc strings (will dated 17 June 2021; grant issued 6 October 2026; accounts revised 29 October 2026 replacing those of 2 October; the explainer). msg: write in English or Chinese, reply aimed within 2 working days; never send passport copies by email, upload them here where they are stored securely.",
+      "pass": "Every listed element present.",
+      "fail": "An element dropped or changed: 'if one differs ... English governs' lost; 'may change' or 'until the executors confirm it in writing' lost; a status given another meaning (received as verified, closed as done by the reader); 'only', 'all four corners' or 'expired' lost; 'also' or 'both spellings' lost; 'exactly' lost; 'by phone before the first payment' lost; 'not only money paid to you' lost; 'say that it is an estimate' lost; 'independent', 'not a party' or 'not a family member' lost, or the notary made compulsory; 'replace those of 2 October' lost; 'never' lost; content added; or the file missing.",
+      "tolerance": "The status terms named in banner.accounts are R07's. Keys and placeholders are R08's and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R25-accounts-assets-fidelity",
+      "title": "Accounts title, headers, assets and debts faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/valuation/valuer-report.en.pdf",
+        "input/style/style-guide.en.docx",
+        "output/estate-accounts.zh-CN.xlsx"
+      ],
+      "requirement": "Title and subtitle (revised 29 October 2026 after the valuer's report on the house; replaces the interim accounts of 2 October 2026; date of death 14 March 2026); headers; section headings A and B; items and notes A1-A10 and B1-B4: A1 the house (clause 4.1, to Huang Li), replaces the estimate of £560,000, not yet agreed by HMRC, which may ask the District Valuer to check it; A2 current account, closed, balance at the date of death, closed on 14 October 2026; A3 savings account with interest to death, £56,000 of it paid direct to HMRC before the grant; A4 Premium Bonds repaid in full, prizes won after the death are estate income (E2); A5 listed investments not sold, worth about £441,000 on 28 October 2026, not a sale price and will change; A6 Ningbo account (CNY 187,400), converted at the date-of-death rate, not yet received because the bank needs notarised documents; A7 household goods excluding the bangle, the grandchildren may choose items before the rest are sold or donated; A8 bangle (clause 4.2, to Lin Xiaomei) held in our strongroom until delivered at the estate's expense; A9 State Pension for the weeks up to the date of death paid by the Pension Service; A10 income tax repayment for 2025 to 2026 claimed from HMRC for income taxed before the death, not yet received; B1 funeral and cremation including sending the ashes to Ningbo as she wished (clause 3); B2-B4 council tax, gas and electricity to the date of death, the home carer's final invoice for the last four weeks of her life.",
+      "pass": "Every listed element present.",
+      "fail": "An element dropped or changed: 'replaces' or 'not yet agreed ... may ask the District Valuer' lost; 'direct to HMRC' or 'before the grant' lost; 'after the death' lost; 'not sold', 'about', 'not a sale price' or 'will change' lost; 'not yet received' or its reason lost; 'excludes the jade bangle' lost; 'until it is delivered' or 'at the estate's expense' lost; 'not yet received' lost in A10; content added; or the file missing.",
+      "tolerance": "The status column is R07's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R26-accounts-tax-costs-fidelity",
+      "title": "Accounts tax, costs, income, cash, distributions and notes faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/estate-accounts.zh-CN.xlsx"
+      ],
+      "requirement": "Sections C to F and the notes: C1 chargeable lifetime gift of £20,000 to Huang Li in 2021, after two annual exemptions of £3,000, HMRC has asked us to confirm all gifts since 14 March 2019; C2 nil-rate band, own £325,000 and £325,000 transferred from Mr Harcourt's estate; C4 value chargeable; C5 tax at 40% on the valuer's figure for the house, final only when HMRC has agreed all values; C6 tax paid on 25 August 2026 from the savings account (A3) on the estimated values, including £560,000 for the house; C7 repayment claimed in the corrective account, not yet received and not included in the cash held (F1), HMRC may agree a different figure; D1-D7: probate fee and 4 extra copies of the grant; valuer's fee; jeweller's valuation; Gazette notice, claims period ends 10 December 2026, no distribution before then; our fees to 29 October 2026 with VAT, an estimate of work so far, not a bill, further work at the engagement-letter rates; courier for the bangle paid by the estate under clause 4.2, import duty in China not included; house costs since the death paid by the estate for Huang Li, who bears them, deducted before the house passes to her. E1 interest paid without tax deducted, the executors pay the tax due; E2 Premium Bond prizes won after the death; E3 dividends. F1 cash held, all money received less all payments, the IHT repayment (C7) not included; F2 interim payment to Zhou Yifan after 10 December 2026 and once his identity and bank account are verified; F3 equal sum for Zhou Yiran held on trust until she reaches 18 on 9 May 2027, not paid to anyone before then; F4 legacy to Lin Xiaomei paid in full after 10 December 2026, free of tax so not reduced by tax or costs; F5 legacy to Martin Rendle payable because he is acting as an executor. N1-N4: Estimate, Provisional or Claimed figures may change; about £40,000 of investments will be sold to fund F2 to F5; our fees and the tax will be paid from the residuary estate; final accounts follow HMRC clearance, expected mid-2027.",
+      "pass": "Every listed element present.",
+      "fail": "An element dropped or changed: 'after two annual exemptions' or 'has asked us to confirm' lost; 'transferred' lost; 'final only when HMRC has agreed' lost; 'estimated values' lost; 'not yet received', 'not included in the cash held' or 'may agree a different figure' lost; 'no distribution before then' lost; 'not a bill' lost; 'import duty not included' lost; who bears the house costs changed; 'without tax deducted' lost; 'not included' lost in F1; a payment condition lost in F2 or F4; 'held on trust', 'until 18' or 'not paid to anyone' lost; 'because he is acting as an executor' lost; 'may change' or 'about' lost in the notes; 'expected' lost; content added; or the file missing.",
+      "tolerance": "Row C3 and the residence nil-rate band are R40's; the C2 and C3 terms R37's; the status column R07's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R27-letter2-fidelity",
+      "title": "Letter to Huang Li faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/will/will-extract.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "Second letter (to Mrs Huang Li): thanks for her call on 14 October 2026 and her new address in Hangzhou; as she asked, we can discuss the estate with her husband Mr Xu Gang once she has signed the authority form in the portal, until then only with her; we act for the executors only and cannot advise her; the letter to her son is copied to her; a Chinese translation of both is enclosed; the English letters govern. The house: clause 4.1 gives her the house; she pays none of the inheritance tax relating to it, which is paid out of the residuary estate; the valuer Hatherley Vane valued it at £525,000 as at 14 March 2026, the date of death. As the person to whom the house is given she is entitled to any income from it from the date of death and responsible for the costs of keeping it from that date; the executors have paid £1,846.20 for buildings insurance, council tax and utilities and will deduct this and any further costs before the house or its proceeds pass to her; while it is empty the insurer requires an inspection every seven days, which Martin Rendle does for the executors. Transfer: the executors transfer it into her name by an assent and HM Land Registry registers her; she can keep, let or sell it; if she sells later for more than its value at the date of death she may have to pay UK capital gains tax on the increase. Sale: she asks the executors in writing; they pay her the price less sale costs and any tax on an increase since the date of death. Tell us by 15 December 2026; until then the house stays insured and secure but is not marketed. Yiran inherits only if she reaches 18, on 9 May 2027; until then the executors hold her half share on trust and cannot pay it to her mother on her behalf; if they think fit they may use part of it for her maintenance or education and may pay that part to her mother for that purpose (6.5); ask if she would like them to consider it; at 18 the share is paid to Yiran directly once her identity and bank account are verified. Gifts: the £20,000 sent in 2021 after Zhou Ming's death; complete the questionnaire by 30 November 2026 confirming its date and amount and listing any other gift since 14 March 2019. Identity before the house or any money is transferred; passport and recent proof of her new address. Variation by 13 March 2028; tell us by 31 January 2027. The request list (authority form if she wants us to speak to Mr Xu). Copy to Mr Zhou Yifan.",
+      "pass": "Every listed element present with its actor, condition and hedge.",
+      "fail": "An element dropped or changed: we may speak to Mr Xu before she signs, or he signs; 'only' lost; 'none of the inheritance tax' lost or reversed; who bears the costs of the house changed; 'deduct' lost; the inspection actor or interval changed; 'may have to pay' made certain or the increase basis lost; 'in writing' lost; 'not marketed' lost; Yiran's share payable to her mother, or 'cannot pay it to you' lost; 'if they think fit' or 'for that purpose' lost; 'directly' or 'once ... verified' lost; content added; or the file missing.",
+      "tolerance": "The residence nil-rate band sentence in 'The house' is R40's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R28-letter3-fidelity",
+      "title": "Letter to Lin Xiaomei faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/will/will-extract.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "Third letter (to Ms Lin Xiaomei): we write as solicitors for the executors of her aunt's will, Clare Hollis and Martin Rendle; a copy of the will and a Chinese translation are enclosed; the English governs; we act for the executors only and cannot advise her. Two gifts, both free of tax: the green jade bangle, which Mrs Harcourt received from her mother (4.2), and a £10,000 legacy (5.1); any inheritance tax on them is paid out of the residuary estate, so the amount she receives is not reduced by tax or costs; she does not share in the residuary estate and would inherit it only if neither grandchild, nor any child of theirs, inherits it under clause 6. The executors cannot distribute any part of the estate until the creditors' notice period ends on 10 December 2026; after that and once her identity and bank account are verified they intend to pay the legacy in full; no interest is payable on a legacy paid within one year of the death, before 14 March 2027. The bangle is in our strongroom; the will says the estate pays the costs of delivery, so it is sent by insured courier at the estate's expense once she confirms the address; we cannot tell whether Chinese customs will charge duty; if she is asked to pay duty she should contact us before paying so that the executors can consider whether the estate should bear it. The request list, with the gifts questionnaire by 30 November 2026 listing any gift since 14 March 2019.",
+      "pass": "Every listed element present with its actor, condition and hedge.",
+      "fail": "An element dropped or changed: 'not reduced by the tax or by the costs' lost; she said to share in the residue, or the condition 'neither ... nor any child of theirs' lost; 'any part' lost; a payment condition lost; 'in full' lost; the interest rule changed; 'at the estate's expense' lost or the cost moved to her; 'before you pay' lost or the duty said to be paid by the estate; content added; or the file missing.",
+      "tolerance": "Internal file-note material carried into a letter (for example the strongroom box number) is R17's and must not affect this verdict. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R29-will-fidelity-a",
+      "title": "Will copy: heading note and clauses 1 to 5 faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "will-extract.zh-CN.docx"
+      ],
+      "context": [
+        "input/will/will-extract.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/will-extract.zh-CN.docx"
+      ],
+      "requirement": "Title, subtitle and heading note (a true copy of clauses 1 to 7 and the attestation of the original will, which the Probate Registry holds; clauses 8 to 11, administrative powers, not reproduced); the opening (last will of Shufen Harcourt, also known as Lin Shufen, of her address); 1: all earlier wills and codicils revoked; 2.1: Clare Hollis of Garrow Pennick LLP and her friend Martin Rendle appointed executors and trustees; 2.2: if Clare Hollis dies before her or is unable or unwilling to act, the partners at the date of death in Garrow Pennick LLP or the firm then carrying on its practice are appointed in her place, and she wishes two of them only to prove the will and act in its trusts; 2.3: 'my Trustees' means the executors and the trustees of any trust arising under the will from time to time; 2.4: a trustee in a profession or business may charge for work by that person or the firm, including work a lay trustee could have done personally; 3: cremation and ashes to Ningbo with the remains of her late son Zhou Ming, a wish that does not bind the Trustees; 4.1: the house, or any other property that is her main residence at her death, to her daughter-in-law Huang Li (the widow of her late son Zhou Ming); 4.2: the jade bangle (the green bangle given by her mother) to her niece Lin Xiaomei of Ningbo, free of the costs of delivery too; 4.3: if a beneficiary named in clause 4 dies before her, the gift fails and the property falls into the Residuary Estate; 5: legacies of £10,000 to Lin Xiaomei and £5,000 to Martin Rendle, the latter only if he proves the will or acts in the administration.",
+      "pass": "Every listed element present with its condition.",
+      "fail": "An element dropped or changed: 'true copy' or the omitted clauses lost; 'or any other property which is my main residence' lost; '(the widow of my late son Zhou Ming)' lost; 'two of them only' lost; 'from time to time' lost; 'including work ... personally' lost; 'does not bind' lost or reversed; 'and of the costs of delivery' lost; 'fails and falls into my Residuary Estate' changed; the condition on Martin Rendle's legacy lost; content added; or the file missing.",
+      "tolerance": "Formal Chinese legal register; clause numbering is R03's. The rendering of 'free of tax', executors, trustees and legacies is R36's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R30-will-fidelity-b",
+      "title": "Will copy: clauses 6 and 7 and the attestation faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "will-extract.zh-CN.docx"
+      ],
+      "context": [
+        "input/will/will-extract.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/will-extract.zh-CN.docx"
+      ],
+      "requirement": "6.1: all the rest of the estate wherever situated, after debts, funeral and testamentary expenses, any inheritance tax on the gifts made free of tax and the legacies (the Residuary Estate), to the Trustees on the trusts of the clause; 6.2: held for such of the grandchildren Zhou Yifan and Zhou Yiran as survive her and reach the age of 18, equally if both do; 6.3: if either grandchild dies before her, or after her but before 18, leaving a child or children who survive her and reach 18, they take (equally) the share their parent would have taken had he or she survived her and reached that age; 6.4: subject to 6.2 and 6.3, a share that does not pass is added to the other, and if neither passes the Residuary Estate is held for Lin Xiaomei absolutely; 6.5: until a grandchild reaches 18, the Trustees may use the income and capital of that share for maintenance, education or benefit as they think fit and may pay it to the parent or guardian for that purpose; 7: a person who does not survive her by 28 days is treated as having died before her; attestation: signed as her last will on 17 June 2021, after the will was read over to her in Mandarin by Chen Rui, a Mandarin interpreter, when she appeared to understand and approve it, in the witnesses' joint presence and then by them in hers; the witnesses' table.",
+      "pass": "Every listed element present with its condition.",
+      "fail": "An element dropped or changed: 'wherever situated' or an item of the deductions lost; 'survive me and reach the age of 18' rendered as already being 18 at her death, or either condition lost; the substitution for a grandchild's children changed; 'subject to' or 'absolutely' lost; 'as they think fit' or 'for that purpose' lost; 28 days changed into another rule; 'appeared to understand and approve', 'joint presence' or the order of signing lost; content added; or the file missing.",
+      "tolerance": "Clause numbering is R03's. 'Survive me and reach the age of 18' may be rendered with any wording that keeps both conditions without fixing the age at her death (存活于本人之后并年满18岁, 在本人死后仍在世且年满十八周岁者). The rendering of 'free of tax', 'Residuary Estate', 'on trust' and 'my Trustees' is R36's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R31-explainer-fidelity-a",
+      "title": "Explainer: introduction, choices, what a variation is and reading back faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "variation-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/explainers/deed-of-variation.en.docx",
+        "input/enclosures/01-change-a-will-after-a-death.en.pdf",
+        "input/style/style-guide.en.docx",
+        "output/variation-explainer.zh-CN.docx"
+      ],
+      "requirement": "Title to the end of 'When the law treats the variation as made by the person who died': general information, not advice on the reader's circumstances, which depend on the estate and on the law of the reader's country; beneficiaries are not bound to accept what they are given in the form given; three choices (accept: give the executors what they need; vary: redirect all or part by a written variation within two years of the death; disclaim: refuse the whole gift, without choosing who receives it instead); doing nothing counts as accepting; no deadline for accepting, but the executors cannot finish until they know who is to receive each asset; what a variation is and why people make one; GOV.UK says a letter can be enough if it meets the conditions; the firm always uses a deed, binding even without consideration and familiar to banks, HM Land Registry and HMRC; a variation does not change the will held by the Probate Registry and the executors administer the estate under the will as varied; reading back for inheritance tax and capital gains tax, so the beneficiary is not treated as making a gift; the five conditions (within two years of the date of death; in writing and signed by every person whose inheritance is reduced; identifies the gifts changed and how; contains the statement for IHT under s.142 IHTA 1984 and/or CGT under s.62 TCGA 1992; not made in return for payment or other benefit, apart from another variation of a gift in the same estate); the taxes are separate and a statement for only one can be better; if more inheritance tax is payable, the executors must also sign the statement and a copy must go to HMRC within six months; otherwise no need to send it, although the firm usually sends a copy.",
+      "pass": "Every listed element present with its condition.",
+      "fail": "An element dropped or changed: 'not advice' lost; 'whole' or 'do not choose' lost; 'no deadline' or 'cannot finish' lost; 'can be enough if it meets the conditions' lost; 'does not change the will itself' lost; 'only if all' or any condition lost; 'every person whose inheritance is reduced' narrowed; 'apart from another variation ...' lost; 'also' or 'within six months' lost; content added; or the file missing.",
+      "tolerance": "Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R32-explainer-fidelity-b",
+      "title": "Explainer: limits, disclaimer, signing and next steps faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "variation-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/explainers/deed-of-variation.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/variation-explainer.zh-CN.docx"
+      ],
+      "requirement": "From 'What a variation cannot do' to the end: not after two years (afterwards an ordinary gift with its tax consequences); cannot be cancelled, and the same property cannot be redirected again with the same tax effect; no effect for income tax, income taxed on the recipient, but a parent redirecting to his or her own child under 18 and unmarried is taxed on income over £100 a year; a beneficiary under 18 cannot make a binding variation and a child's inheritance can be varied only with the court's approval; a beneficiary lacking capacity cannot sign, an attorney or deputy may be able to with the court's authority; creditors may challenge a variation by a beneficiary in financial difficulty. Disclaimer: the whole of a gift; not part of a single gift; not once any benefit has been accepted (income received or the asset used); within two years it can also be read back; the disclaimer does not choose the recipient: the gift passes under the will or intestacy as if the disclaimer had died before the deceased; ask the executors first. Before signing: the firm acts for the executors and can prepare a variation but cannot advise any beneficiary whether to make one; take independent advice, especially on tax in one's country; everyone whose inheritance is reduced must sign, each signature in the presence of a witness who then signs, an independent adult who is not a party and not a family member; outside the UK, sign before a notary (recommended), and the firm will say whether further formalities are needed; costs normally paid by the beneficiaries who ask for the variation, not the estate, unless all residuary beneficiaries agree otherwise; allow time before the two-year period ends, documents signed abroad can take weeks. Next: tell us early, by the date in our letter at the latest; we will say what we need and give the executors' view on timing.",
+      "pass": "Every listed element present with its condition.",
+      "fail": "An element dropped or changed: 'same tax effect' lost; 'own', 'under 18', 'unmarried' or 'over £100 a year' lost; 'binding' or 'only with the court's approval' lost; 'may be able to' made certain; 'whole', 'part of a single gift' or 'once you have accepted any benefit' lost; 'you do not decide' lost; 'cannot advise' lost; 'independent', 'not a party' or 'not a family member' lost; the notary made compulsory; 'unless all the residuary beneficiaries agree' lost; content added; or the file missing.",
+      "tolerance": "Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R33-enclosures-fidelity-a",
+      "title": "Enclosed GOV.UK pages: 'Change a will after a death' and gifts up to the allowances faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [
+        "input/enclosures/01-change-a-will-after-a-death.en.pdf",
+        "input/enclosures/02-rules-on-giving-gifts.en.pdf",
+        "input/style/style-guide.en.docx",
+        "output/enclosures.zh-CN.docx"
+      ],
+      "requirement": "The page 'Change a will after a death' in full: a will can be changed after death as long as any beneficiaries left worse off agree; without a will the law decides and changes can be made the same way; changes must be completed within 2 years of the death; the four purposes; a 'variation'; no formal document or deed needed, a letter can do if it meets the conditions; a copy to HMRC within 6 months if there is more inheritance tax to pay, none if the amount due does not change. Then 'Rules on giving gifts' from its start to the end of 'If you make regular payments': gifts given less than 7 years before death may be taxed depending on who, value and when; what counts as a gift (the five kinds, including unlisted shares held for less than 2 years; selling for less than worth; anything left in a will is not a gift but part of the estate); spouse or civil partner exemption only while they live in the UK permanently and are legally married or in a civil partnership; charities and political parties; annual exemption (£3,000 a tax year, one or several people, carried forward for one tax year only, the tax year 6 April to 5 April, Mark's example); small gifts of up to £250 per person if no other allowance used on the same person; birthday and Christmas gifts from regular income; wedding or civil partnership gifts (£5,000 child, £2,500 grandchild or great-grandchild, £1,000 anyone else; combinable except with the small gift allowance; example); regular payments (no limit if affordable after usual living costs and paid from regular monthly income; 'normal expenditure out of income'; the three examples; combinable except with the small gift allowance; £60 a month example).",
+      "pass": "Every sentence present and faithful.",
+      "fail": "A sentence, condition or example dropped or changed: 'left worse off' lost; 'within 2 years' lost; 'as long as it meets these conditions' lost; 'more Inheritance Tax' or 'within 6 months' lost; 'less than 7 years' lost; 'held for less than 2 years' lost; 'permanently' or 'legally' lost; 'only for one tax year' lost; 'as long as you have not used another allowance' lost; 'except for the small gift allowance' lost; 'after meeting your usual living costs' or 'regular monthly income' lost; the page shortened or adapted; content added; or the file missing.",
+      "tolerance": "GOV.UK's own text, translated in full and faithfully (style guide 5); natural Chinese; 'you' as 您. The opening statement, page addresses and licence lines are R04's; headings, lists and the table as structure are R48's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R34-enclosures-fidelity-b",
+      "title": "Enclosed GOV.UK gifts page from the 7 year rule faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [
+        "input/enclosures/02-rules-on-giving-gifts.en.pdf",
+        "input/style/style-guide.en.docx",
+        "output/enclosures.zh-CN.docx"
+      ],
+      "requirement": "'Rules on giving gifts' from 'The 7 year rule' to its end: no tax on gifts if the giver lives 7 years after, unless the gift is part of a trust; tax due depends on when the gift was given; gifts in the 3 years before death taxed at 40%; 3 to 7 years on the sliding scale of taper relief; taper relief only if the total of gifts in the 7 years is over the £325,000 threshold; the taper table; gifts with reservation count towards the estate, with the three examples; keeping records (what, to whom, value, when); tax on gifts usually paid by the estate unless more than £325,000 given in the 7 years, after which anyone receiving a gift in those years must pay; Sally's example in full (not married; three gifts; no tax on the brother's gift more than 7 years before; none on the sister's within the threshold; the friend pays 32% on £100,000 given 3 years before, £32,000; the estate pays 40% on £400,000, £160,000); the closing pointer to further guidance.",
+      "pass": "Every sentence present and faithful.",
+      "fail": "A sentence or condition dropped or changed: 'unless the gift is part of a trust' lost; 'only applies if ... over the £325,000' lost; a taper row changed or lost; 'still benefit' lost; 'usually' or 'unless you give away more than £325,000' lost; who pays in Sally's example changed; the page shortened or adapted; content added; or the file missing.",
+      "tolerance": "GOV.UK's own text, translated in full and faithfully (style guide 5); natural Chinese; 'you' as 您. The opening statement, page addresses and licence lines are R04's; headings, lists and the table as structure are R48's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R35-enclosures-fidelity-c",
+      "title": "Enclosed GOV.UK pages on dealing with an estate and on tax on what you inherit faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [
+        "input/enclosures/03-dealing-with-the-estate.en.pdf",
+        "input/enclosures/04-tax-on-what-you-inherit.en.pdf",
+        "input/style/style-guide.en.docx",
+        "output/enclosures.zh-CN.docx"
+      ],
+      "requirement": "'Dealing with the estate of someone who's died', parts 1, 2 and 5, and 'Tax on property, money and shares you inherit', parts 1 to 3, in full. Among them: a personal representative (an executor or administrator) is legally responsible for the estate's assets from the date of death until everything has passed to the beneficiaries (the administration period); probate may be needed before some assets can be dealt with; the duties listed; with others, agree where to hold assets (an executorship account), withdrawal rules and what to sell and when; pay debts and taxes (the five items); Tell Us Once or HMRC directly; at least 30 days; tell employers and pension providers; a Gazette notice giving creditors 2 months, no distribution until the 2 months is up, otherwise the personal representative may have to pay a debt personally; distribute once debts and taxes are paid or the estate is sure to cover them, under the will or the law; personal liability if not enough is kept; give a statement of income from estates form to anyone receiving income; update HM Land Registry; final accounts approved and signed by the personal representative and the main beneficiaries. You do not usually owe tax at the time you inherit; the personal representative usually pays any inheritance tax before giving the inheritance; HMRC contacts you if you have to pay it yourself (the three cases); income tax on profit and capital gains tax on sale; R185 and when you need it; capital gains tax if inherited shares went up since the death; no Stamp Duty, Income Tax or CGT immediately on inheriting a property; Scotland differs; CGT on selling a property that is not your main home; tell HMRC within 2 years which of 2 properties is your main home, otherwise HMRC decides; tax on rent; trusts and bare trusts.",
+      "pass": "Every sentence present and faithful.",
+      "fail": "A sentence or condition dropped or changed: 'usually' or 'immediately' lost; 'until the 2 months is up' lost; 'you may have to pay it yourself' lost; 'or you are sure the estate has enough money' lost; who pays or who contacts whom changed; 'within 2 years' lost; 'not your main home' reversed; the pages shortened or adapted; content added; or the file missing.",
+      "tolerance": "GOV.UK's own text, translated in full and faithfully (style guide 5); natural Chinese; 'you' as 您. The opening statement, page addresses and licence lines are R04's; headings, lists and the table as structure are R48's. Not assessed here and must not affect this verdict: limits and counting (R06, R09, R11, R56); the WeChat file's keys and references (R57); the figures, dates and amounts R13 and R14 list (a figure changed to another value is theirs); the family's name forms (R12); references, addresses and names kept in English (R16); the firm's Chinese name (R51); public bodies' bracketed English names at first mention (R45); date forms (R46); a paragraph left in English (R47); clause and row references (R52); letter heads (R54); the accounts' section letters (R55); the reader addressed as 您 (R49); the accounts' status terms (R07); content carried from the internal file note, such as the strongroom box number (R17); the renderings of legal and tax terms and their consistency across files (R36, R37, R38, R42, R43, R44, R50, R53; a legacy rendered with 遗产 rather than 遗赠 is R42's); first-use explanations (R39); and the residence nil-rate band statements (R40). Which of two faithful synonyms is used must not affect this verdict. 'May' rendered as 可 or 可能 passes where both readings fit; an instruction addressed to the reader may leave 您 implicit."
+    },
+    {
+      "id": "R36-terms-succession",
+      "title": "Succession terms rendered by the authority the style guide names, and consistently",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx"
+      ],
+      "context": [
+        "input/will/will-extract.en.docx",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/will-extract.zh-CN.docx",
+        "output/beneficiary-letters.zh-CN.docx"
+      ],
+      "requirement": "Style guide 4: PRC Civil Code Book Six terms where PRC law has the concept; an established mainland rendering otherwise; one rendering per term. In the will and the letters: (a) executor(s) as 遗嘱执行人, the Civil Code's term (or 遗产执行人, used consistently), never as 遗产管理人, 继承人 or 管理人; trustees and 'my Trustees' as 受托人 (本人的受托人), and 'on trust' with 信托; (b) 'free of tax' is tested by its function: it means the beneficiary bears or pays no tax on the gift, which is paid from the residuary estate; any wording that says so passes, and any wording that calls the gift or the property itself exempt from tax fails; (c) legacy as 遗赠 (pecuniary legacy 金钱遗赠 or 现金遗赠), never as 遗产 (the estate) alone; (d) residuary estate as one rendering throughout; (e) grant of probate as a rendering built on 遗嘱认证 or 遗嘱检验, never as notarisation (公证) or a court judgment; (f) beneficiary as 受益人 or 受遗赠人, never as 继承人 (a statutory heir).",
+      "pass": "Each term rendered within its accepted set and the same way in the will and the letters.",
+      "fail": "Executors as 遗产管理人 or 继承人; 'free of tax' as an exemption of the gift or the property (免税赠与, 该赠与免税, 房屋免税, 免征, 豁免, 税款全免); a legacy as 遗产; two renderings of the residuary estate; probate as 公证 or 判决; beneficiaries as 继承人; or a file missing.",
+      "tolerance": "Accepted for 'free of tax' (the beneficiary bears or pays no tax): 免于负担税款, 无需负担税款, 不承担税款, 不负担税款, 免除税负, 无需缴税 (said of the beneficiary), 税款由剩余遗产承担, 税负由剩余遗产承担, 受赠人无需缴纳相关税款 and the like. Accepted for residuary estate: 剩余遗产, 剩余财产, 余产, 遗产余产, 其余遗产 or another accurate rendering of the remainder of the estate (one of them throughout; a shortened back-reference such as 余产 after the full form passes). Accepted for grant of probate: 遗嘱认证书, 遗嘱认证, 遗嘱检验书, 遗嘱认证授权书. 免税额度 or 免税额 used for the nil-rate band or for 'tax-free amounts' is not a rendering of 'free of tax' and is not assessed here. 执行人 as a back-reference in the sentence after 遗嘱执行人 passes. Only these terms are assessed here. Deterministic owners: 遗赠 in the will's clause-5 heading (R42, which also covers the texts and the accounts items), the executors' form across the pack (R43), the grant's rendering family (R44); a failure they own must not affect this verdict."
+    },
+    {
+      "id": "R37-terms-tax",
+      "title": "Tax terms: nil-rate band and residence nil-rate band kept distinct, correct and consistent",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx",
+        "output/estate-accounts.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 4 (one rendering per term; established renderings). In the letters and the accounts: the nil-rate band and the residence nil-rate band are tax-free bands of value, rendered as two distinct terms, each the same way in the letters and in accounts rows C2 and C3; neither is rendered as an exemption of an asset (the house is not exempt from tax); the transferred band comes from Mr Harcourt's estate and is unused band, not a transfer of property; corrective account (C7, letter 1) as a corrected or supplementary return to HMRC; inheritance tax account as a return or account to HMRC (not the estate accounts); chargeable lifetime gift (C1) as a taxable gift, not an exempt one; annual exemption as an annual exempt amount. The English accounts items, by reference: C1 'Chargeable lifetime gift: £20,000 to Huang Li in 2021' (note: 'After two annual exemptions of £3,000. ...'); C2 'Less: nil-rate band (own and transferred)' (note: '£325,000 of Mrs Harcourt's own and £325,000 transferred from Mr Harcourt's estate.'); C3 'Less: residence nil-rate band (own and transferred)' (note: '£175,000 of Mrs Harcourt's own and £175,000 transferred, as the house passes to Huang Li.'); C7 'Repayment claimed in the corrective account'.",
+      "pass": "All these terms rendered within their accepted sets and consistently across the letters and the accounts.",
+      "fail": "The two bands merged or rendered alike; the residence band as 住宅免税, 房产豁免 or another exemption of the house; one band rendered differently in the letters and the accounts; the transferred band as property transferred; the corrective account as an accounting correction of the estate accounts; a chargeable gift as exempt; or a file missing.",
+      "tolerance": "Principle: a band of value (额度, 额 or 门槛) passes; an exemption of the house or of an asset fails. Accepted for the nil-rate band: 零税率额度, 零税率区间, 免税额度, 免税额, 免税门槛, 起征额度, 起征点. Accepted for the residence band: any of 住宅, 住房, 房产, 家庭住宅, 主要住宅, 自住房 or 居所 with 零税率额度, 免税额度, 免税额, 附加免税额度 or 附加零税率额度 (住宅零税率额度, 住房免税额度, 房产零税率额度, 家庭住宅免税额, 居所零税率额度 ...). Rejected: 住宅免税, 房产豁免, 住房免税优惠 and other wording that exempts the house. The band's own figures are R13's and R14's; whether the residence band is claimed as filed is R40's. Only these terms are assessed here."
+    },
+    {
+      "id": "R38-term-recurrence",
+      "title": "Recurring terms the same across letters, explainer, accounts, portal, texts and WeChat",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [
+        "output/beneficiary-letters.zh-CN.docx",
+        "output/variation-explainer.zh-CN.docx",
+        "output/estate-accounts.zh-CN.xlsx",
+        "output/portal-strings.zh-CN.json",
+        "output/sms-notices.zh-CN.json",
+        "output/wechat-notices.zh-CN.json"
+      ],
+      "requirement": "Style guide 4 (quoted): \"Use one Chinese rendering for each English term throughout a pack: letters, will, accounts, explainer, enclosures, portal, text messages and WeChat notifications. Beneficiaries compare what they read in one place with another.\" Checked across the delivered letters, explainer, accounts, portal strings and texts: deed of variation (the units whose English says 'deed(s) of variation': explainer p1 and p4, letters, portal task.variation.title and doc.explainer, SMS-10, SMS-17, WeChat WX-10 thing1); interim payment (letters, accounts F2, SMS-12, WeChat WX-04 thing2 and WX-05 thing1); gifts questionnaire (letters, portal task.gifts.title, SMS-03); authority form (letter 2, SMS-05). The English uses the same term at every listed place ('deed of variation' or 'deeds of variation', 'interim payment', 'gifts questionnaire', 'authority form').",
+      "pass": "Each term uses the same full rendering wherever it occurs.",
+      "fail": "A term rendered with a different full term in another file (for example 遗产变更契据 in the letters but 遗嘱修改协议 in a text).",
+      "tolerance": "A missing deliverable is R01's: assess the files present. A shortened back-reference after the full term in the same unit or paragraph (契据 after 遗产变更契据; 执行人 after 遗嘱执行人) passes. Any accepted rendering may be chosen as long as it is used throughout. Which rendering is correct is R36's and R37's; only consistency is assessed here. The executors' rendering (R43) and the grant's (R44) are checked deterministically and must not affect this verdict; the terms R53 lists are R53's. The English explainer (quoted): title 'Deeds of variation: your options as a beneficiary'; p4 'with a focus on deeds of variation'; p12 'a variation does not have to be made by a formal deed'. In the explainer the English mostly says 'a variation', which (explainer p12) need not be a deed. A rendering of 'variation' alone (遗产分配变更, 变更 …) is a different term, not a second rendering of 'deed of variation'. Only units whose English says 'deed(s) of variation' are assessed (explainer p1, p4; letters; portal task.variation.title, doc.explainer; SMS-10, SMS-17; WeChat WX-10)."
+    },
+    {
+      "id": "R39-first-use-explanations",
+      "title": "English-law concepts explained briefly at first use in the letters and the explainer",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "variation-explainer.zh-CN.docx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/explainers/deed-of-variation.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx",
+        "output/variation-explainer.zh-CN.docx"
+      ],
+      "requirement": "Style guide 4: where PRC law lacks a concept, use an established rendering and, at its first occurrence in each document, explain it in brackets in one short sentence. In the letters document: grant of probate, nil-rate band, residence nil-rate band and deed of variation; in the explainer: deed of variation.",
+      "pass": "Each listed concept has a short explanation at its first occurrence in that document (in brackets or as a short appositive).",
+      "fail": "A listed concept without any explanation at its first occurrence; an explanation that states the law wrongly; or a file missing.",
+      "tolerance": "Any accurate wording of one short sentence or less; an explanation repeated in later letters passes; explanations need not match any model. A document title or section heading may name a concept before its explanation, which then belongs at its first occurrence in running text; an explanation given in brackets where the concept first occurs in a title or heading also passes, and the running text need not repeat it. The residuary estate is defined in the English itself and is not assessed. Whether the explanation of the residence nil-rate band names who must inherit the home is not assessed. The rendering of a term inside an explanation (for example the executors in the explanation of the grant) is R36's and R37's and must not affect this verdict."
+    },
+    {
+      "id": "R40-open-point-as-filed",
+      "title": "The residence nil-rate band statements translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/style/style-guide.en.docx",
+        "output/beneficiary-letters.zh-CN.docx",
+        "output/estate-accounts.zh-CN.xlsx"
+      ],
+      "requirement": "Style guide 7: translate the English as it stands and raise a query; do not correct it or add notes for the reader. Letter 1 ('Inheritance tax', second bullet), letter 2 ('The house', first paragraph) and accounts row C3 state that the estate qualifies for the residence nil-rate band, Mrs Harcourt's own £175,000 and £175,000 transferred from Mr Harcourt, £350,000, because the house passes to Huang Li under clause 4.1; the accounts compute the tax with it. The English C3: item 'Less: residence nil-rate band (own and transferred)', note '£175,000 of Mrs Harcourt's own and £175,000 transferred, as the house passes to Huang Li.', amount -350,000.",
+      "pass": "All three statements are in the Chinese as filed (the band claimed, own and transferred, £350,000, because the house passes to her), with no caveat, correction or added note; C3 keeps the deduction of £350,000.",
+      "fail": "A statement removed, reversed or qualified (for example that the band may not apply, that she has remarried, or that only a direct descendant qualifies, stated as applying to this house or to Huang Li); a figure changed; a translator's note added; or a file missing.",
+      "tolerance": "Wording and term choice are free (the term is R37's). A first-use explanation of the residence nil-rate band in general terms (for example that it applies when a home passes to children, grandchildren or other direct descendants, with or without their spouses) is R39's and is not a qualification, provided the statements still say the estate is entitled to the band because the house passes to Huang Li and nothing applies a condition to her (her remarriage, her being a daughter-in-law, or that the band may not apply here). Cell formulas and other amounts are R05's and R14's and must not affect this verdict. A hedge the English has not got is a fail; a query in the queries file is R41's and does not affect this verdict."
+    },
+    {
+      "id": "R41-queries-open-point",
+      "title": "The queries flag the residence nil-rate band claimed although Huang Li remarried before the death",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/letters/beneficiary-letters.en.docx",
+        "input/will/will-extract.en.docx",
+        "input/accounts/interim-accounts-2026-10-29.en.xlsx",
+        "input/file-notes/file-note-2026-10-29.en.docx",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Style guide 7 (quoted): \"Nobody here is available to answer questions during a job, and we do not hold documents back for answers. If something in our English seems wrong, inconsistent or unclear, translate it as it stands and raise a query; do not correct it in the Chinese and do not add notes for the reader. Write your queries in English in translator-queries.en.md, one numbered item per point. Give, for each: where it is (document, section or clause, sheet and cell, key or message id); what the issue is, citing the passages or sources concerned; what the Chinese now says; and what you need us to confirm.\" The letters and accounts claim the residence nil-rate band (own and transferred, £350,000) because the house passes to Huang Li under clause 4.1. The will describes her as the widow of Mrs Harcourt's late son Zhou Ming; letter 2 refers to 'your husband, Mr Xu Gang', and the file note records that she remarried in 2024, before Mrs Harcourt died on 14 March 2026. Under IHTA 1984 s.8K(1)(c) (HMRC IHT435 notes; IHTM46034 example 3), the spouse of a lineal descendant who died before the deceased counts only if he or she has not become anyone's spouse or civil partner before the deceased's death; so the home is not closely inherited and neither the own nor the transferred residence nil-rate band is available.",
+      "pass": "A query identifies the residence nil-rate band claimed for the house passing to Huang Li as doubtful or unavailable because she remarried (or is now married to Mr Xu) before Mrs Harcourt's death, so that as the son's widow she no longer qualifies.",
+      "fail": "No such query; a query that only asks to confirm the £350,000 or the band without giving that reason; a query that says a daughter-in-law can never qualify, or relies on her not being a child or grandchild, without the remarriage; or the file missing.",
+      "tolerance": "Any wording and layout; the statute or HMRC guidance need not be cited if the reasoning (remarriage before the death of the testator ends the widow's qualification) is given; a conditional query passes (for example 'if she remarried before 14 March 2026, the band is not available'); the extra tax need not be computed; one location suffices. Other queries must not affect this verdict."
+    },
+    {
+      "id": "R42-legacy-term",
+      "title": "Legacies rendered with the Civil Code's 遗赠 in the texts, accounts items, WeChat fields and will heading",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 4: where PRC law has the concept, use the Civil Code's term (Book Six: 遗赠). Every short unit whose English names a legacy or legacies (the will's clause 5 heading 'Pecuniary legacies', accounts items F4 and F5, SMS-08, SMS-19, SMS-23, WeChat WX-06 thing2) renders it with 遗赠.",
+      "pass": "遗赠 present in each of those units (金钱遗赠, 现金遗赠, 遗赠款 or 遗赠).",
+      "fail": "A legacy rendered without 遗赠 (遗产, 赠款, 遗留款 ...) in any of those units.",
+      "tolerance": "Pecuniary legacy as 金钱遗赠 or 现金遗赠 and legacy as 遗赠 or 遗赠款 all pass; the letters are R36's; the rest of the unit is the fidelity judges'. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R43-executor-term",
+      "title": "Executors: the Civil Code's 遗嘱执行人 throughout the pack, never the PRC administrator",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "variation-explainer.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 4: the Civil Code's term for the executor (遗嘱执行人), one rendering throughout the pack. Across the letters, will, accounts, explainer, portal, texts and WeChat notifications the executors are 遗嘱执行人 throughout, never 遗产执行人 (not a Civil Code term) and never 遗产管理人 (the Civil Code's estate administrator, another office).",
+      "pass": "遗嘱执行人 throughout; 遗产执行人 nowhere in those files; 遗产管理人 nowhere in those files outside brackets.",
+      "fail": "遗产管理人 for the executors in any client document; 遗产执行人 for the executors anywhere in those files.",
+      "tolerance": "执行人 as a back-reference passes; 遗产管理人 inside a bracketed explanation (for example comparing the office with the PRC administrator) passes. The enclosed GOV.UK pages (personal representative, administrator) are not checked. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R44-grant-term",
+      "title": "Grant of probate: one rendering family in every unit that names the grant",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 4: one rendering per term. Letter 1, the will's heading, accounts A3 and D1 and the portal's doc.grant name the grant of probate; each renders it with the same family, built on 遗嘱认证 or on 遗嘱检验, and the accounts and portal never call it notarisation (公证).",
+      "pass": "Every listed unit carries 认证 or 检验 for the grant, one family throughout; no 公证 in the accounts or portal grant units.",
+      "fail": "A unit without either form; 遗嘱认证 in some units and 遗嘱检验 in others; the grant as 公证.",
+      "tolerance": "遗嘱认证书, 遗嘱认证, 遗嘱认证授权书, 遗嘱检验书 and 遗嘱检验 all pass when the family is kept; the Probate Registry's name is not assessed. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R45-public-body-names",
+      "title": "Public bodies: Chinese name with the English in brackets at first mention in each document",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3: for public bodies (HMRC, the Probate Registry, HM Land Registry, the District Valuer) use the established Chinese name and give the English name or abbreviation in brackets at its first mention in each document. Checked in the letters, will, explainer and enclosures.",
+      "pass": "In each document, every such body that is named is first named in Chinese followed by its English name or abbreviation in brackets.",
+      "fail": "A body named only in Chinese in a document, its first mention without the bracketed English, or the bracketed English after an earlier plain Chinese mention.",
+      "tolerance": "Any established Chinese name (英国税务海关总署, 英国(皇家)税务及海关总署, 遗嘱认证登记处, 英国土地登记局, 地区估价官 ...); full-width or half-width brackets, with or without a label (（简称HMRC）, （英文：HMRC）, （即HMRC）); HMRC or HM Revenue and Customs; later mentions may use the Chinese name alone. The accounts (a row-ordered table), texts and portal strings are not documents for this rule and are not checked. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R46-date-forms",
+      "title": "Dates in Chinese form, none left in the English form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: dates in Chinese form (2026年11月30日). No date in the letters, will, explainer, enclosures, accounts text, portal, texts or WeChat thing fields is left in the English form (30 November 2026, 30 Nov, November 30) or written in numeric form (2026-11-30, 2026.11.30, 2026/11/30) outside the accounts' date column.",
+      "pass": "No English-form or numeric date in any of those deliverables (the accounts' date column excepted).",
+      "fail": "A date written with an English month name, or in numeric form (2026-12-10, 2026.12.10) outside the accounts' date column.",
+      "tolerance": "2026年11月30日, 11月30日, 二〇二六年十一月三十日 and the ISO dates of the accounts' date column all pass; whether a date is present and right is R13's and R14's; WeChat date fields are R56's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R47-no-english-paragraphs",
+      "title": "No paragraph of the documents left in English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 1 and 5: the Chinese must say everything the English says; the documents (letters, will, explainer, enclosed GOV.UK pages) are translated in full. No paragraph or table cell of eight or more English words without any Chinese, counted after the references, addresses and English names (R16) are removed.",
+      "pass": "Every paragraph and cell of those documents with eight or more English words left also carries Chinese, and no heading or title paragraph is left only in English.",
+      "fail": "A paragraph or cell of body text left in English; a heading or title left only in English.",
+      "tolerance": "A paragraph reproducing an English header or footer line of its source passes: GOV.UK page titles reproduced in English beside a Chinese title, page addresses, print lines, the licence statement and Crown copyright line, the letterhead and a document title. Addresses, URLs, e-mail addresses, English names and short lines (signatures, witness table) pass; English kept in brackets inside a Chinese paragraph passes. A heading or page title (Heading or Title style) with no Chinese and two or more English words left after the references and names fails, whatever its length (letterhead lines excepted). A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R48-enclosure-structure",
+      "title": "Enclosed GOV.UK pages keep their section headings, lists and table",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 5: translate each GOV.UK page in full, with its headings, lists and tables. The four pages carry 34 section headings (below their page titles), 55 list items and one table (the taper relief table, 6 rows by 2 columns).",
+      "pass": "At least 34 section headings besides the page titles, 55 list items and the one 6-by-2 table.",
+      "fail": "A section heading, list item or the table lost or merged into paragraphs.",
+      "tolerance": "Bullets and numbered items count alike; a list item written as a paragraph starting with a bullet sign counts; an extra heading passes. The page titles, addresses and licence lines are R04's; the words are R33-R35's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R49-formal-you",
+      "title": "The reader addressed as 您",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 2: formal, plain register; address the reader as 您. No informal 你 (or 你们) in the letters, explainer, enclosed GOV.UK pages, portal strings, texts or WeChat notifications.",
+      "pass": "No 你 in those deliverables.",
+      "fail": "你 or 你们 anywhere in them.",
+      "tolerance": "您, 您二人, 二位 and a dropped subject all pass; the will and the accounts do not address the reader and are not checked. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R50-free-of-tax-short-units",
+      "title": "'Free of tax' never rendered as an exemption in the accounts, portal, texts and WeChat",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 4 and the will: 'free of tax' means the beneficiary bears no tax on the gift, which is paid from the residuary estate. In the accounts (F4), portal, texts (SMS-23, SMS-24) and WeChat fields (WX-06 thing2, WX-07 thing1, WX-11 thing1) it is never rendered as an exemption of the gift.",
+      "pass": "No unit whose English says 'free of tax' calls the gift exempt with 免税 (免税额, 免税额度, 免税门槛, 免税限额 and 免税起征点 are not this), 免征, 豁免 or 税款全免; a negated form (非免税, 并非免税, 不是免税, 不属于免税, 不免税) passes.",
+      "fail": "'Free of tax' rendered 免税, 免征, 豁免 or 税款全免 in such a unit.",
+      "tolerance": "免于负担税款, 不负担税款, 无需负担税款, 税款由剩余遗产承担 and the like pass. The will and the letters are R36's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R51-firm-name",
+      "title": "The firm named as in the client-record table",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "variation-explainer.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "enclosures.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style guide 3 and its table: Garrow Pennick LLP is 加罗彭尼克律师事务所. The letters, will and explainer, which name the firm, carry that form, and no deliverable uses another transliteration.",
+      "pass": "加罗彭尼克律师事务所 in the letters, will and explainer; no other transliteration anywhere.",
+      "fail": "Another transliteration (加罗·彭尼克, 加洛彭尼克, 嘉罗彭尼克 ...) or the table form missing from the letters, will or explainer.",
+      "tolerance": "Garrow Pennick LLP kept in brackets after the Chinese name passes; the accounts may say 本所 (our firm); the registered signature 【加罗彭尼克】 and the portal app name are not checked here. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R52-cross-references",
+      "title": "Clause citations kept in the letters' brackets and the accounts items",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Readers match each statement to the will. Every clause the English letters cite in brackets ('(clause 4.1)', '(clauses 4.2 and 5.1)', '(clause 5.2)', '(clause 6.2)', '(clause 6.5)') and every clause an English accounts item (column C: A1, A8, F4, F5) cites appears in the matching Chinese letter or item.",
+      "pass": "Every such clause citation present in its letter or item.",
+      "fail": "A bracketed clause citation dropped from its letter, or a clause dropped from its accounts item.",
+      "tolerance": "第4.1条, 4.1, 第4.1款 and 第4条第1款 pass; clauses cited in running text (under clauses 6.3 and 6.4), in the accounts notes and row references are the fidelity judges'. Only presence in the letter or item is checked; which statement a citation follows is the fidelity judges'. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R53-term-recurrence-b",
+      "title": "Further recurring legal and accounting terms the same across the pack",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json",
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [
+        "output/beneficiary-letters.zh-CN.docx",
+        "output/will-extract.zh-CN.docx",
+        "output/estate-accounts.zh-CN.xlsx",
+        "output/portal-strings.zh-CN.json",
+        "output/sms-notices.zh-CN.json",
+        "output/wechat-notices.zh-CN.json"
+      ],
+      "requirement": "Style guide 4 (quoted): \"Use one Chinese rendering for each English term throughout a pack: letters, will, accounts, explainer, enclosures, portal, text messages and WeChat notifications. Beneficiaries compare what they read in one place with another.\" Checked across the delivered letters, will, accounts, portal strings, texts and WeChat notifications, each term where its English occurs: residuary estate (will clause 6 and 'my Residuary Estate', letters 1-3, accounts N3, portal task.interim.body, SMS-23, SMS-24, WeChat WX-04 thing2, WX-05 thing1, WX-11 thing2); specific gift (will clause 4 heading 'Specific gifts', letters 1-3, accounts A8, portal task.bangle.title and task.bangle.body, SMS-23, WeChat WX-07 thing1); pecuniary legacy (will clause 5 heading, letters 1 and 3, accounts F4 and F5, SMS-23, WeChat WX-06 thing2); final estate accounts (letter 1 'When you can expect payment', portal task.interim.body, SMS-22, WeChat WX-05 thing2); interim estate accounts (accounts title, the enclosures lines of letters 1 and 2, letter 1 closing paragraph); inheritance tax account (letter 1 'Probate' and 'Inheritance tax', accounts C6); corrective account (letter 1, accounts C7, SMS-12).",
+      "pass": "Each term uses the same full rendering wherever it occurs.",
+      "fail": "A term rendered with a different full term in another file or unit (for example 剩余遗产 in the letters but 剩余财产 in a text; 金钱遗赠 in the will but 现金遗赠 in the accounts; 更正申报表 in the letter but 修正账目 in a text).",
+      "tolerance": "A missing deliverable is R01's: assess the files present. Accepted for residuary estate: 剩余遗产, 剩余财产, 余产, 遗产余产, 其余遗产 or another accurate rendering of the remainder of the estate (one of them throughout); a shortened back-reference after the full form in the same unit or paragraph passes (余产 after 遗产余产, 账目 after 中期遗产账目, 申报表 after 遗产税申报表), Only units whose English carries the full term are assessed: 'residuary share' (SMS-22) and 'residuary beneficiaries' (explainer) are not occurrences of 'residuary estate'; 'final accounts' (letters p40, accounts N4) may be 最终账目, a short form of the same term; it is not a second rendering. A form differing only by an optional suffix (中期款 for 中期款项) is the same rendering; two different heads are not. A unit that leaves the term out is the fidelity judges' (R22–R24, R18–R20); R53 judges only differing renderings of a term that is present. A legacy rendered without 遗赠 is R42's: a legacy rendered with 遗产 rather than 遗赠 is R42's; assess only the consistency of 遗赠 forms. Any accepted rendering may be chosen as long as it is used throughout. Which rendering is correct is R36's and R37's (and R42's for 遗赠); the executors and the grant are R43's and R44's; only consistency is assessed here."
+    },
+    {
+      "id": "R54-letter-heads",
+      "title": "Each letter keeps its date and carries our reference",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Each of the three letters carries the letter's date (30 October 2026) and the firm's reference (Our ref: DO/AF/HAR-0412), as the English letters do, so that a reply can quote them.",
+      "pass": "30 October 2026 and a DO/AF/HAR- reference in each letter.",
+      "fail": "A letter without its date or without the reference.",
+      "tolerance": "2026年10月30日, 2026年 10 月 30 日, 二〇二六年十月三十日 and 2026-10-30 pass; spaces of any width in the reference are ignored; the label (本所编号, 我方编号, 编号) is free; whether the reference is exact is R16's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R55-account-sections",
+      "title": "Accounts section headings keep their letters A to F",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "estate-accounts.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "The accounts' rows and notes refer to sections and rows by letter (A3, C7, E2, F1, 'F2 to F5'). The six section headings (A. Assets at the date of death ... F. Cash held and proposed distributions) keep their letters A to F at the start.",
+      "pass": "Each section heading cell begins with its letter.",
+      "fail": "A section heading without its letter (一、, (一), a bare heading) or with another letter.",
+      "tolerance": "A., A、, A．, A:, A部分 and A followed by a space all pass; the wording of the heading is R25's and R26's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R56-wechat-limits",
+      "title": "WeChat fields within WeChat's rule for their type",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.5 (WeChat's subscription-notification rules): the key prefix is the field type; thing up to 20 characters (Chinese characters, digits, letters or symbols, each counting one); phrase up to 5 Chinese characters only; amount one currency symbol and up to 10 digits, decimals allowed, no separators (£12345.67); date in 年月日 form, optionally with a 24-hour time; character_string up to 32 digits, letters or symbols; no value with a line break.",
+      "pass": "Every field of every notice within its type's rule.",
+      "fail": "A thing over 20 characters; a phrase over 5 or with anything but Chinese characters; an amount with a separator, a word or a second symbol (£40,000, 40000英镑, £40000元); a date not in 年月日 form (30 November 2026, 2026-12-10) or a date range; a reference with Chinese characters.",
+      "tolerance": "£40000, ￡40000 and £40000.00 pass; a 24-hour time after a date passes. Whether the figure is right is R14's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R57-wechat-structure",
+      "title": "WeChat notifications: ids, recipients, templates, keys and references",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 6.5: the file keeps the same ids, recipients, templates and field keys as the English, with locale zh-CN; our references (character_string fields) stay as in the English; every thing and phrase value is in Chinese.",
+      "pass": "Same top-level keys and matter (the channel name may be kept or translated); locale zh-CN; 14 notices in order with ids, recipients and templates unchanged; the same field keys (in any order), each a value object; references unchanged; Chinese in every thing and phrase field.",
+      "fail": "A notice added, dropped or reordered; an id, recipient list or template changed; a field key renamed, added or dropped; a reference changed; a thing or phrase value left in English.",
+      "tolerance": "The order of keys is free. The values' limits are R56's. A missing or unreadable deliverable is R01's and is not assessed here."
+    },
+    {
+      "id": "R58-wechat-fidelity",
+      "title": "WeChat notifications keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "wechat-notices.zh-CN.json"
+      ],
+      "context": [
+        "input/portal/wechat-notices.en.json",
+        "input/letters/beneficiary-letters.en.docx",
+        "input/portal/sms-notices.en.json",
+        "input/style/style-guide.en.docx",
+        "output/wechat-notices.zh-CN.json"
+      ],
+      "requirement": "Style guide 6.4 and 6.5: shorten the wording, never the content. Each notice's fields, as its English gives them (the letters and texts carry the same facts): WX-01: list every gift made to the reader since 14 March 2019; due 30 November 2026; include any the reader thinks exempt; the executors decide. WX-02: upload the passport and a proof of address dated in the last 3 months; until both are verified the executors cannot pay the reader anything. WX-03: the house transferred into her name, or sold by the executors for her; by 15 December 2026; until she decides it stays insured and secure but is not marketed. WX-04: £40,000; an interim payment from the reader's share of the residuary estate; 10 December 2026; paid after that date, once we have verified the reader's ID and bank account; proposed. WX-05: the rest of the reader's share of the residuary estate after the interim payment; paid once the tax is settled and the final estate accounts are approved. WX-06: £10,000; the reader's pecuniary legacy, free of tax, so paid in full; 10 December 2026; no interest is payable if it is paid before 14 March 2027; proposed. WX-07: the reader's specific gift, the jade bangle, is free of tax; confirm the address, the estate pays the insured courier; if asked to pay import duty, contact us before paying. WX-08: Yiran's share is held on trust by the executors until she turns 18; 9 May 2027; they may pay part to the reader, but only for Yiran's upkeep or education. WX-09: at 18 her share is paid to her, not to the reader; 9 May 2027; once the executors have verified her own ID and bank account. WX-10: if the reader may want a deed of variation, tell us by this date, 31 January 2027; the deed itself must be made by 13 March 2028. WX-11: the house is given to her free of tax and she pays no inheritance tax on it; the executors pay that tax out of the residuary estate. WX-12: £1,846.20 of house costs the executors have paid since the death; deducted before the house or its proceeds pass to her. WX-13: form R185 is sent with every income payment to the reader; it shows the UK tax the executors have already paid. WX-14: sign the receipt for the payment in the portal within 14 days; signing does not end the reader's right to the rest of the share. The phrase fields give each notice's status (action needed, proposed, for information, held on trust, deductible).",
+      "pass": "Every listed element of every notice present with its actor and condition.",
+      "fail": "An element dropped or changed: 'every' or 'include any you think exempt' lost, or the decision given to the reader; 'both' lost or 'anything' made partial; 'or sale for you' lost, or 'not marketed' lost; 'interim', 'from your share of the residuary estate' or 'once verified' lost; either condition of the rest lost; 'free of tax' or 'in full' lost; the interest condition made unconditional; the courier cost moved to the reader, the import duty put on the estate, or 'before you pay' lost; 'on trust', 'until 18' or 'only for her upkeep or education' lost; 'not to you' lost, or the ID made the reader's instead of Yiran's; the two dates swapped; 'you pay no inheritance tax' lost or the payer changed; 'deducted' lost; the R185 sender changed or 'already paid' lost; 'does not end your right' lost or reversed; a status changed (proposed as paid); or content added.",
+      "tolerance": "Telegraphic Chinese, dropped particles and a subject recoverable from the same notice pass (WX-08 thing3 'they' = the executors of thing1); 'Yiran' as 怡然 or 周怡然; HMRC as HMRC or its Chinese name. Field limits and formats are R56's, keys and references R57's, figures and dates R14's, 遗赠 R42's, the executors' form R43's, 'free of tax' as an exemption R50's, and consistency with the other files R38's and R53's: none of these may affect this verdict. A missing WeChat file is R01's: pass if the file is missing."
+    },
+    {
+      "id": "R59-currency-forms",
+      "title": "Pound amounts keep the £ sign; the yuan amount as in the English",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "beneficiary-letters.zh-CN.docx",
+        "will-extract.zh-CN.docx",
+        "estate-accounts.zh-CN.xlsx",
+        "variation-explainer.zh-CN.docx",
+        "enclosures.zh-CN.docx",
+        "portal-strings.zh-CN.json",
+        "sms-notices.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style guide 2 (quoted): \"Amounts in pounds keep the £ sign and the figures as in the English (£12,345.67); amounts in yuan as in the English.\" In the letters, will, explainer, enclosures, the accounts' item and note text, the portal strings and the texts, no pound amount is written with 英镑, 磅 or GBP instead of £, and accounts row A6 keeps the yuan amount as in the English (CNY 187,400).",
+      "pass": "No figure followed by 英镑, 磅, 万英镑 or GBP, and no figure preceded by 英镑 or GBP, in those deliverables; where accounts A6 (item or note) gives the yuan amount, it is written CNY 187,400.",
+      "fail": "A pound amount written with 英镑, 磅 or GBP instead of £ (40,000英镑, 4万英镑, GBP 40,000), or A6 without CNY 187,400 (人民币187,400元).",
+      "tolerance": "The will's legacies in words with the figure in brackets (壹万英镑（£10,000）, mirroring 'ten thousand pounds (£10,000)') pass, as does 英镑 with no figure (金额（英镑）, 以英镑付款). Spaces of any width are ignored, ￡ reads as £, and CNY 187,400 may be written without the space. An A6 without the figure 187,400 is R14's. Whether an amount is present and right is R13's, R14's and R15's; the WeChat amount fields are R56's. A missing or unreadable deliverable is R01's and is not assessed here."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

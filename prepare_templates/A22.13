@@ -1,0 +1,338 @@
+# 栖川开票开放平台 API 接入指南（v2.4）
+
+文档版本：2.4.0　|　适用接口版本：v2.4　|　发布日期：2024-06-20
+
+本指南面向将自有系统（电商平台、零售 POS、仓储管理系统等）与栖川云 ERP 开票能力对接的开发者和系统集成商。
+
+<a id="overview"></a>
+## 1 概述
+
+<a id="scope"></a>
+### 1.1 适用范围
+
+栖川开票开放平台（以下简称“开放平台”）以 REST API 的形式提供发票开具、红字发票处理、发票查询下载等能力。调用方通过开放平台提交开票请求，由栖川云 ERP 完成校验、排队以及与税务系统的交互，并将结果通知调用方。
+
+本指南适用于 API v2.4。v2.0 至 v2.3 的调用方可以直接升级，接口保持向后兼容。
+
+<a id="terms"></a>
+### 1.2 术语
+
+| 术语 | 说明 |
+|---|---|
+| 蓝字发票 | 正常开具的发票，与红字发票相对 |
+| 红字发票 | 用于冲减已开具蓝字发票的发票，金额和税额为负数 |
+| 冲红 | 针对一张蓝字发票开具红字发票，可以全额冲红，也可以部分冲红 |
+| 作废 | 收回开具有误的纸质发票全部联次并注明“作废”字样，使其失效；电子发票不能作废，只能冲红 |
+
+<a id="regulatory-basis"></a>
+## 2 政策依据
+
+开放平台的开票和红字处理规则以国家税务总局的规定为准。本指南在相关章节以“政策依据”注释摘录规定原文，摘录不代替原文。以下规定适用于全部发票类型。
+
+> **政策依据**　《中华人民共和国发票管理办法实施细则》第二十七条：开具电子发票后，如发生销售退回、开票有误、应税服务中止、销售折让等情形的，应当按照规定开具红字发票。
+
+> **政策依据**　《中华人民共和国发票管理办法实施细则》第三十条：开具发票应当使用中文。民族自治地方可以同时使用当地通用的一种民族文字。
+
+因此，开票请求中的项目名称、规格型号、单位和备注等票面内容应当使用中文填写，本指南的请求示例均按此填写。
+
+<a id="preparation"></a>
+## 3 接入准备
+
+<a id="app-registration"></a>
+### 3.1 创建应用
+
+登录栖川开发者控制台，在【应用管理】页面点击【创建应用】，填写应用名称、默认回调地址和联系人信息后提交审核。审核通过后，控制台显示该应用的 `appId` 和 `appSecret`。`appSecret` 只显示一次，请立即妥善保存；如有遗失，只能重置，重置后原密钥立即失效。
+
+一个应用可以绑定多个开票主体（即作为销售方的纳税人）。每个开票主体需要由其管理员在栖川云 ERP 的【开票设置 > 开放平台授权】页面完成授权。授权有效期为一年，到期前 30 日起，控制台会提示续期。
+
+<a id="environments"></a>
+### 3.2 环境
+
+| 环境 | 基础地址 | 说明 |
+|---|---|---|
+| 沙箱 | `https://sandbox.openapi.qichuan.example/v2` | 用于联调；开具的发票不具有法律效力，不报送税务机关 |
+| 生产 | `https://openapi.qichuan.example/v2` | 正式开票 |
+
+沙箱环境的数据每周日 02:00（北京时间）清空一次。沙箱与生产使用不同的 `appSecret`，请勿混用。
+
+<a id="sandbox-data"></a>
+### 3.3 沙箱测试数据
+
+沙箱环境预置了三个开票主体和若干购买方，纳税人识别号可在开发者控制台的【沙箱数据】页面查看。为便于测试异常流程，沙箱对以下金额作特殊处理：项目明细中任一行的 `amount` 为 `"99.99"` 时，开票请求固定返回开票失败；为 `"88.88"` 时，开票结果在 10 分钟后才推送。生产环境没有这些规则。
+
+沙箱中的通知可以调用沙箱专用的 `POST /sandbox/notifications/replay` 重放。
+
+<a id="auth"></a>
+## 4 认证与签名
+
+<a id="access-token"></a>
+### 4.1 获取访问令牌
+
+调用业务接口前，先使用 `appId` 和 `appSecret` 调用 `POST /auth/token` 获取 `accessToken`。`accessToken` 的有效期为 7200 秒，有效期内重复获取会返回同一个令牌。请在服务端缓存令牌，不要在每次调用前重新获取；获取令牌接口每个应用每分钟最多调用 10 次。
+
+```bash
+# 获取访问令牌（沙箱环境）
+curl -X POST "https://sandbox.openapi.qichuan.example/v2/auth/token" \
+  -H "Content-Type: application/json" \
+  -d '{"appId": "qc_app_7f3a9e21", "appSecret": "<YOUR_APP_SECRET>"}'
+```
+
+<a id="signature"></a>
+### 4.2 请求签名
+
+除获取令牌接口外，所有请求都必须携带以下请求头：
+
+| 请求头 | 说明 |
+|---|---|
+| `Authorization` | `Bearer` 加一个空格再加 `accessToken` |
+| `X-Qc-Timestamp` | 发起请求时的 Unix 时间戳，单位为毫秒 |
+| `X-Qc-Nonce` | 随机字符串，长度为 16 至 32 个字符，10 分钟内不得重复 |
+| `X-Qc-Signature` | 按下文规则计算的签名 |
+
+`X-Qc-Timestamp` 与开放平台服务器时间相差超过 5 分钟的请求将被拒绝，并返回 `AUTH-1003`。请确保服务器已开启 NTP 时间同步。
+
+签名原文由以下五部分按顺序以换行符（`\n`）连接而成：HTTP 方法（大写）、请求路径（不含基础地址和查询参数）、`X-Qc-Timestamp`、`X-Qc-Nonce`、请求体的 SHA-256 摘要（小写十六进制；无请求体时为空字符串的摘要）。以 `appSecret` 为密钥，对签名原文计算 HMAC-SHA256，再进行 Base64 编码，即得到签名。
+
+```text
+POST
+/invoices
+1789123456789
+k3f9a0c2d7e14b6a
+<body-sha256-hex>
+```
+
+<a id="signature-sample"></a>
+### 4.3 签名示例代码
+
+```python
+import base64
+import hashlib
+import hmac
+
+
+def sign(app_secret: str, method: str, path: str, timestamp: str, nonce: str, body: bytes) -> str:
+    # 请求体摘要；无请求体时传入 b""
+    body_digest = hashlib.sha256(body).hexdigest()
+    # 五个部分按顺序以换行符连接
+    message = "\n".join([method.upper(), path, timestamp, nonce, body_digest])
+    digest = hmac.new(app_secret.encode("utf-8"), message.encode("utf-8"), hashlib.sha256).digest()
+    # 签名为 HMAC-SHA256 结果的 Base64 编码
+    return base64.b64encode(digest).decode("ascii")
+```
+
+常见的签名错误包括：路径中误带了基础地址或查询参数；请求体在签名后被重新序列化（例如改变了字段顺序或空格）；使用沙箱环境的 `appSecret` 调用生产环境。签名校验失败时返回 `AUTH-1002`。
+
+<a id="conventions"></a>
+## 5 通用约定
+
+<a id="format"></a>
+### 5.1 请求与响应格式
+
+请求体和响应体均使用 UTF-8 编码的 JSON。金额字段以字符串表示，单位为元，保留两位小数，例如 `"1130.00"`；税率以小数字符串表示，例如 `"0.13"`。日期时间采用带时区的 ISO 8601 格式，例如 `2024-06-20T10:30:00+08:00`。
+
+所有响应都包含 `code`、`message` 和 `requestId` 三个字段。`code` 为 `0` 表示成功，其他值为错误码，含义见错误码目录。排查问题时请提供 `requestId`。
+
+<a id="idempotency"></a>
+### 5.2 幂等
+
+调用开票类接口（蓝字开票、批量开票和红字开票）时，可以在请求头中携带 `Idempotency-Key`，长度不超过 64 个字符。同一个 `Idempotency-Key` 在 24 小时内重复提交的，开放平台不会重复处理，而是返回首次请求的处理结果。
+
+`Idempotency-Key` 相同但请求体不同的，返回 `REQ-2009`。建议使用业务单号加操作类型生成该值，例如 `SO20240620001-issue`。
+
+<a id="rate-limits"></a>
+### 5.3 限流
+
+每个应用调用业务接口的频率不超过每秒 20 次，超出后返回 HTTP 429 和错误码 `SYS-5003`。收到 429 时，请按响应头 `Retry-After` 指示的秒数等待后再重试，不要立即重试。
+
+<a id="errors"></a>
+### 5.4 错误处理
+
+错误码由类别前缀和四位数字组成，例如 `INV-4101`。类别前缀的含义如下：`AUTH`（认证与签名）、`REQ`（请求格式与参数）、`INV`（蓝字开票）、`RED`（红字发票）、`SYS`（系统与限流）、`DEV`（税控设备）、`OFF`（离线开票）。
+
+响应中的 `message` 可以直接展示给最终用户；`resolution` 面向开发者，说明处理方法，不应展示给最终用户。错误码目录中标记为 `retryable: true` 的错误可以按退避策略重试，其他错误应当修正请求后再提交。
+
+<a id="security"></a>
+### 5.5 安全建议
+
+`appSecret` 只能保存在服务端，不得写入移动端、浏览器端代码或版本库。建议在开发者控制台的【安全设置】页面配置调用方出口 IP 白名单，每个应用最多可以配置 20 个 IP 地址或网段；配置白名单后，来自其他地址的请求一律返回 `AUTH-1005`。
+
+开放平台只接受 TLS 1.2 及以上版本的 HTTPS 连接。回调地址同样应当使用 HTTPS，并使用由公共证书机构签发的有效证书。
+
+<a id="issue"></a>
+## 6 开具蓝字发票
+
+<a id="invoice-types"></a>
+### 6.1 发票类型
+
+`invoiceType` 字段的取值如下：
+
+| 取值 | 发票类型 | 开具渠道 |
+|---|---|---|
+| `TAX_DEVICE_SPECIAL` | 增值税专用发票（纸质） | 税控设备 |
+| `TAX_DEVICE_NORMAL` | 增值税普通发票（纸质） | 税控设备 |
+| `TAX_DEVICE_E_NORMAL` | 增值税电子普通发票 | 税控设备 |
+
+开具成功后，开放平台返回 12 位的 `invoiceCode` 和 8 位的 `invoiceNo`。
+
+<a id="request-fields"></a>
+### 6.2 主要请求字段
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `orderId` | string | 是 | 调用方业务单号，同一开票主体下唯一 |
+| `invoiceType` | string | 是 | 发票类型，见[第 6.1 节](#invoice-types) |
+| `sellerTaxNo` | string | 是 | 销售方纳税人识别号，须为已授权的开票主体 |
+| `buyerName` | string | 是 | 购买方名称 |
+| `buyerTaxNo` | string | 专用发票必填 | 购买方纳税人识别号，15 至 20 位 |
+| `items` | array | 是 | 项目明细，不超过 100 行 |
+| `remark` | string | 否 | 备注，不超过 100 个字符 |
+| `callbackUrl` | string | 否 | 开票结果通知地址；不填写时使用应用的默认回调地址 |
+
+`items` 中的每一行包含 `itemName`（项目名称）、`taxCode`（19 位税收分类编码）、`specification`（规格型号）、`unit`（单位）、`quantity`（数量）、`unitPrice`（单价）、`amount`（不含税金额）、`taxRate`（税率）和 `taxAmount`（税额）。`amount` 与按 `quantity` 乘以 `unitPrice` 计算的结果相差不得超过 0.01 元，否则返回 `INV-4108`。
+
+<a id="issue-sample"></a>
+### 6.3 开票示例
+
+请求：`POST /invoices`
+
+```json
+{
+  "orderId": "SO20240620001",
+  "invoiceType": "TAX_DEVICE_SPECIAL",
+  "sellerTaxNo": "91330106MA2KX8L05P",
+  "buyerName": "上海澄远贸易有限公司",
+  "buyerTaxNo": "91310115MA1H7Q2E3R",
+  "items": [
+    {
+      "itemName": "*信息技术服务*软件维护服务",
+      "taxCode": "3040201030000000000",
+      "specification": "年度维保",
+      "unit": "项",
+      "quantity": "1",
+      "unitPrice": "10000.00",
+      "amount": "10000.00",
+      "taxRate": "0.06",
+      "taxAmount": "600.00"
+    }
+  ],
+  "remark": "合同编号 QC-2024-0415",
+  "callbackUrl": "https://erp.example.com/qc/notify"
+}
+```
+
+响应：
+
+```json
+{
+  "code": 0,
+  "message": "success",
+  "requestId": "req_2b7e41c0d3",
+  "data": {
+    "invoiceId": "inv_01HZQ8P2KD",
+    "status": "ISSUED",
+    "invoiceCode": "033002400111",
+    "invoiceNo": "05817362",
+    "issueTime": "2024-06-20T10:30:12+08:00"
+  }
+}
+```
+
+<a id="batch-issue"></a>
+### 6.4 批量开票
+
+`POST /invoices/batch` 一次最多提交 50 张发票，每张发票的字段与单张开票相同。单次提交 10 张以上的，开放平台转为异步处理，立即返回 `batchId`，开具结果通过开票结果通知逐张推送，也可以调用 `GET /invoices/batch/{batchId}` 查询；不足 10 张的，同步返回每张发票的开具结果。
+
+批量请求中任意一张发票校验失败的，整批不予受理，响应中的 `errors` 列出每张失败发票在数组中的序号和错误码。
+
+<a id="notify"></a>
+### 6.5 开票结果通知
+
+发票开具成功或失败后，开放平台向 `callbackUrl`（未填写时为应用的默认回调地址）发送 `POST` 请求，请求体格式见下例。调用方应当在 5 秒内返回 HTTP 200 和响应体 `success`，否则视为推送失败。
+
+```json
+{
+  "event": "invoice.issued",
+  "invoiceId": "inv_01HZQ8P2KD",
+  "orderId": "SO20240620001",
+  "status": "ISSUED",
+  "invoiceCode": "033002400111",
+  "invoiceNo": "05817362",
+  "occurredAt": "2024-06-20T10:30:12+08:00"
+}
+```
+
+推送失败的，开放平台在 24 小时内最多重试 8 次，重试间隔依次为 1、2、5、10、30、60、120 和 240 分钟。通知可能重复送达，调用方应当以 `invoiceId` 和 `event` 去重。
+
+同一回调地址连续推送失败 3 次以上的，开放平台暂停向该地址推送 30 分钟，并在开发者控制台显示告警；暂停期间产生的通知不会丢失，恢复推送后按发生时间顺序补发。
+
+通知请求同样携带 `X-Qc-Timestamp`、`X-Qc-Nonce` 和 `X-Qc-Signature` 请求头，签名方法与[第 4.2 节](#signature)相同。调用方应当先验证签名，再处理通知。
+
+<a id="issue-failure"></a>
+### 6.6 开票失败的处理
+
+开票失败时，发票状态为 `FAILED`，`failCode` 和 `failReason` 说明失败原因。因请求内容错误而失败的，修正后应当使用新的 `orderId` 重新提交；因税务系统暂时不可用而失败的（`failCode` 为 `SYS-5001`），开放平台会在 30 分钟内自动重试，调用方无需重新提交。
+
+<a id="red"></a>
+## 7 红字发票
+
+<a id="red-when"></a>
+### 7.1 何时开具红字发票
+
+蓝字发票开具@@MTM:0:0:20@@或销售折让的，应当开具红字发票冲减原发票，不能删除或修改原发票。开具红字发票时，应当在 `redReason` 字段中填写冲红原因，不超过 50 个字符。
+
+<a id="red-legacy"></a>
+### 7.2 增值税专用发票的红字信息表
+
+增值税专用发票需要开具红字发票的，先调用 `POST /red-info-forms` @@MTM:1:0:23@@“信息表”），税务机关系统校验通过后返回 `redInfoNo`；开票方再调用 `POST /red-invoices` 并传入 `redInfoNo`，通过税控设备开具红字发票。
+
+> **政策依据**　《@@MTM:2:0:24@@》（@@MTM:3:0:17@@）第一条第（一）项：@@MTM:4:0:166@@
+
+信息表由购买方填开的，`applicantRole` 为 `BUYER`，不填写 `blueInvoiceCode` 和 `blueInvoiceNo`；由销售方填开的，`applicantRole` 为 `SELLER`，应当填写对应蓝字发票的代码和号码。红字专用发票应当与信息表一一对应。
+
+<a id="red-normal"></a>
+### 7.3 增值税普通发票
+
+增值税普通发票和增值税电子普通发票需要开具红字发票的，无需信息表，可以在对应蓝字发票的金额范围内直接开具一张或多张红字发票。
+
+<a id="query"></a>
+## 8 查询与下载
+
+<a id="query-invoice"></a>
+### 8.1 查询发票
+
+调用 `GET /invoices/{invoiceId}` 查询单张发票的状态和票面信息，调用 `GET /invoices` 按 `orderId`、开票日期范围或 `status` 分页查询。分页参数为 `pageNo`（从 1 开始）和 `pageSize`（不超过 100），开票日期范围不超过 31 天。
+
+<a id="download"></a>
+### 8.2 下载发票文件
+
+调用 `GET /invoices/{invoiceId}/file`，并通过 `format` 参数指定 `PDF` 或 `OFD`，可以下载发票文件。
+
+<a id="file-formats"></a>
+### 8.3 文件格式说明
+
+`PDF` 和 `OFD` 文件是发票的版式文件，可以直接打印或归档。文件下载链接的有效期为 15 分钟，过期后需要重新调用接口获取。
+
+<a id="offline"></a>
+## 9 离线开票
+
+<a id="offline-quota"></a>
+### 9.1 离线开票额度
+
+调用 `GET /quota` 查询税控设备的离线开票额度。返回字段包括 `offlineLimit`（离线开票总金额上限）和 `offlineHours`（离线开票时限，单位为小时）。
+
+<a id="offline-issue"></a>
+### 9.2 离线开具与上传
+
+税控设备无法连接税务系统时，可以在离线开票时限内继续开具发票，但离线开具的发票金额累计不得超过离线开票总金额上限。超过时限或上限的，须恢复网络连接并上传离线发票后才能继续开票。设备恢复联网后，调用方应当调用 `POST /devices/{deviceId}/upload` 上传离线发票；上传完成前，相关发票的状态为 `OFFLINE_PENDING`。
+
+<a id="common-errors"></a>
+## 10 附录：常见错误提示
+
+下表列出集成商反馈最多的错误，以及栖川云 ERP 向最终用户显示的提示文字。完整列表见错误码目录。
+
+| 错误码 | 提示文字 |
+|---|---|
+| `AUTH-1003` | 请求时间与服务器时间相差超过 5 分钟，请校准系统时间后重试 |
+| `INV-4102` | 购买方纳税人识别号格式不正确，应为 15 至 20 位 |
+| `OFF-7001` | 离线开票已超过时限，请联网上传后再开票 |
+| `SYS-5003` | 请求过于频繁，请稍后再试 |

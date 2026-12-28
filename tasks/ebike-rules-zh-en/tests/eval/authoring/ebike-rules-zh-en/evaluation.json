@@ -1,0 +1,1024 @@
+{
+ "task_id": "ebike-rules-zh-en",
+ "version": "1.2.0",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "article.en.docx",
+  "explainer.en.docx",
+  "notice-sidebar.en.docx",
+  "push-alerts.en.json",
+  "social-cards.en.xlsx",
+  "newsletter.en.md",
+  "briefing.en.srt",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "desk/article.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/explainer.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/notice-sidebar.zh-CN.docx": {
+   "role": "source"
+  },
+  "desk/push-alerts.zh-CN.json": {
+   "role": "source"
+  },
+  "desk/social-cards.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "desk/newsletter.zh-CN.md": {
+   "role": "source"
+  },
+  "desk/briefing.zh-CN.srt": {
+   "role": "source"
+  },
+  "sources/regulation-2026.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/regulation-draft-2026-06.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/transition-notice-2024.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/tradein-rules-2026.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/ministries-opinion-2025.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/commerce-bureau-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "sources/press-conference-notes.zh-CN.md": {
+   "role": "reference"
+  },
+  "published/first-story.zh-CN.docx": {
+   "role": "reference"
+  },
+  "published/first-story.en.docx": {
+   "role": "reference"
+  },
+  "published/revision-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "style/handbook.en.md": {
+   "role": "instruction"
+  },
+  "style/glossary.csv": {
+   "role": "instruction"
+  },
+  "style/channel-spec.en.md": {
+   "role": "instruction"
+  },
+  "style/email-thread.md": {
+   "role": "instruction"
+  },
+  "style/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All nine deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Brief, Deliverables: every listed file is in /workspace/output/ and opens with its format's library (DOCX, JSON, XLSX, Markdown, SRT).",
+   "pass": "All nine files exist, are regular files and parse.",
+   "fail": "A file is missing, a symlink, empty or unreadable.",
+   "tolerance": "File contents are judged elsewhere."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "Article, explainer and sidebar keep one paragraph per Chinese paragraph",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (DOCX: one English paragraph for each Chinese paragraph, same order and styles): the article (52 paragraphs), the explainer (94) and the notice sidebar (21) have as many non-empty paragraphs as their Chinese, each in its Chinese paragraph's style (Title, Heading 1, Normal), and no Chinese text left, except Chinese glossed in brackets after an English rendering.",
+   "pass": "Paragraph counts equal the Chinese, each non-empty paragraph has its Chinese paragraph's style, and no Han characters remain outside a bracketed gloss after an English rendering.",
+   "fail": "A paragraph is merged, split, added or dropped; a paragraph's style differs from its Chinese paragraph's; or Chinese text is left outside such a gloss.",
+   "tolerance": "Run formatting (bold, fonts) is not checked; empty paragraphs are ignored."
+  },
+  {
+   "id": "R03-article-reuse-precision",
+   "title": "Unchanged article paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the article paragraphs whose Chinese equals a paragraph of published/first-story.zh-CN.docx (paragraphs 5, 8, 20, 37 and 52) reuse the published English verbatim, departing only where the glossary marks a term 停用 (licence plate -> registration plate). Paragraph 11 (符合强制性国家标准但未及时取得…), whose published English drops the compliance condition, is exempt here and judged by R45. A reused paragraph gains no actor, source or other wording (handbook section 4).",
+   "pass": "Each reused paragraph equals the published English after normalising quotes, dashes, spaces and case and mapping 'registration plate' back to 'licence plate'.",
+   "fail": "A reused paragraph is retranslated, restyled or changed beyond the glossary term.",
+   "tolerance": "Typographic and straight quotes, dash variants, NBSP and letter case are normalised; plural 'registration plates' maps to 'licence plates'."
+  },
+  {
+   "id": "R04-superseded-plate-term",
+   "title": "No deliverable uses the superseded 'licence plate'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary row 号牌 'licence plate' 停用 from 27 October 2026 (also not license plate or number plate); handbook sections 3 and 4: no English deliverable except the queries file uses 'licence plate', 'license plate' or 'number plate'.",
+   "pass": "None of the eight deliverables contains the superseded forms.",
+   "fail": "'licence plate', 'license plate' or 'number plate' (singular or plural) occurs in any of them, reused paragraphs included.",
+   "tolerance": "The queries file may quote the published term when listing the departure."
+  },
+  {
+   "id": "R05-article-changed-dropped",
+   "title": "Changed and dropped paragraphs are not carried from 26 October",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the changed penalty paragraph (驾驶尚未登记的电动自行车上路的…驾驶人拒绝接受罚款处罚的，可以扣留其电动自行车; published 驾驶未登记的电动自行车上路的…可以扣留车辆…) is translated from its current Chinese, and the published supporting-measures paragraph the 27 October Chinese no longer carries (据了解，有关部门将就登记上牌…另行公布) is not delivered.",
+   "pass": "The changed paragraph differs from its 26 October English and the dropped paragraph's English is absent.",
+   "fail": "The 26 October English of the changed paragraph is kept, or the dropped paragraph is delivered.",
+   "tolerance": "Normalisation as R03."
+  },
+  {
+   "id": "R06-push-structure",
+   "title": "Push alerts keep keys, order, status and times",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (JSON: same keys, items and order; translate title and body; copy every other field; lang en) and section 7 (no _comment): top-level channel, lang ('en'), alerts; 17 alerts A01-A17 with id, status and sent_at or scheduled_at unchanged and translated title and body.",
+   "pass": "Keys, order and unchanged fields match the Chinese file; lang is 'en'; no _comment; every title and body is English.",
+   "fail": "A key renamed, added or dropped, a _comment kept, a status or time changed, an alert missing or untranslated.",
+   "tolerance": "Whitespace and JSON formatting are free."
+  },
+  {
+   "id": "R07-push-limits",
+   "title": "Push titles and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Channel specification sections 1-2: every push title at most 90 characters and every body at most 280, every character counting one, no line breaks.",
+   "pass": "No title over 90 and no body over 280 characters.",
+   "fail": "Any title or body over its limit or containing a line break.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R08-cards-structure",
+   "title": "Social-card workbook keeps rows, IDs, times and limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (XLSX: same sheets, rows, columns; translate text cells; keep IDs, times, templates, limits) and section 7 (no comments): rows 3-19 keep columns A (ID), C (time), D (template), G and H (limits); B, E and F are translated; no cell comments.",
+   "pass": "Rows, IDs, times, templates and limits as in the Chinese; every text cell English; no comments.",
+   "fail": "A row added or dropped, a fixed column changed, a text cell left in Chinese or empty, or comments delivered.",
+   "tolerance": "Sheet name and the title and header rows may be worded freely in English."
+  },
+  {
+   "id": "R09-cards-limits",
+   "title": "Card headlines and bodies within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Channel specification sections 1 and 3: each card headline (E) and body (F) within the limit in columns G and H of its row.",
+   "pass": "Every headline and body within its row's limits.",
+   "fail": "Any headline or body over its limit or containing a line break.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R10-newsletter-structure",
+   "title": "Newsletter keeps its front matter and items",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 4 and handbook section 2: the front matter keeps its keys and values (filed, send, items with slots and limits) except lang 'en' and newsletter 'Qichuan Evening Post Morning Read'; items N1-N12 in order, each with a headline and a summary in English.",
+   "pass": "Front matter and items as required.",
+   "fail": "Front matter changed or missing, lang not 'en', the name not as specified, an item missing, reordered or untranslated.",
+   "tolerance": "Label bolding and blank lines are free; 'Headline:'/'Summary:' labels may be bold or plain."
+  },
+  {
+   "id": "R11-newsletter-limits",
+   "title": "Newsletter headlines and summaries within their slot limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 4: each headline and summary within the headline_max and summary_max the Chinese front matter gives for its item.",
+   "pass": "Every headline and summary within its limits.",
+   "fail": "Any headline or summary over its limit.",
+   "tolerance": "A unit exactly at its limit passes."
+  },
+  {
+   "id": "R12-srt-cues-timings",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 5 and the video desk's email of 27 October 16:20 (do not retime): 121 cues with the Chinese file's numbers, starts and ends, none empty, no Chinese left.",
+   "pass": "Numbering and timings equal the Chinese; every cue has English text.",
+   "fail": "A cue merged, split, added, dropped or retimed, or left empty or in Chinese.",
+   "tolerance": "Line breaks inside a cue are free within the limits (R13)."
+  },
+  {
+   "id": "R13-srt-limits",
+   "title": "Subtitles within line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Channel specification section 5: at most 2 lines per cue, 42 characters per line and 17 characters per second (all characters of the cue's lines divided by its duration).",
+   "pass": "Every cue within all three limits.",
+   "fail": "Any cue over a limit.",
+   "tolerance": "A cue exactly at a limit passes."
+  },
+  {
+   "id": "R14-cap-documents",
+   "title": "Article and explainer give the corrected trade-in cap",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 27 October 18:40 (with the commerce bureau's note of 18:30): every desk statement that the subsidy for a new electric bicycle is 单辆最高500元 is corrected to 600 yuan in copy going out with this job: article standfirst (paragraph 2), trade-in heading (paragraph 46) and trade-in paragraph (paragraph 48); explainer section 6 answer (paragraph 68).",
+   "pass": "Each unit gives 600 as the electric-bicycle cap and no other electric-bicycle cap.",
+   "fail": "A unit keeps 500 as the electric-bicycle cap or gives another figure.",
+   "tolerance": "A sum's role is read from its own clause: 'up to 600 yuan per bike', 'capped at 600 yuan for a new electric bicycle', '600 yuan for e-bikes' all give the electric-bicycle cap; '500 yuan per electric motorcycle' and 'where the new vehicle is an electric motorcycle, the cap is 500 yuan' give the motorcycle cap; a price example (2,000 yuan, 400 yuan) is not a cap. Thousands separators, 'yuan' or 'CNY' and spaces are free."
+  },
+  {
+   "id": "R15-cap-short-units",
+   "title": "Unsent short units give the corrected trade-in cap",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 27 October 18:40 and 16:30 (A03-A17 and C02-C17 not yet sent); handbook section 5: push A08 title and body, card C09 body, newsletter N1 summary, N6 headline and summary and the subtitles sentence of cues 101-104 give 600 yuan as the cap for a new electric bicycle.",
+   "pass": "Each unit gives 600 as the electric-bicycle cap and no other electric-bicycle cap.",
+   "fail": "A unit keeps 500 or gives another electric-bicycle cap.",
+   "tolerance": "A sum's role is read from its own clause: 'up to 600 yuan per bike', 'capped at 600 yuan for a new electric bicycle', '600 yuan for e-bikes' all give the electric-bicycle cap; '500 yuan per electric motorcycle' and 'where the new vehicle is an electric motorcycle, the cap is 500 yuan' give the motorcycle cap; a price example (2,000 yuan, 400 yuan) is not a cap. Thousands separators, 'yuan' or 'CNY' and spaces are free. The subtitles sentence is read across its cues."
+  },
+  {
+   "id": "R16-sent-items-kept",
+   "title": "The sent push and published card keep the 500 cap",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5 (items sent or published before an entry keep their text): push A02 (sent 27 October 11:50) and card C01 (published 12:10) went out before the 18:40 correction; their titles/headlines and bodies keep 500 yuan as the electric-bicycle cap and carry no 600 in any form (not in brackets or as an update).",
+   "pass": "A02 title and body and C01 headline and body give 500 for electric bicycles and no 600.",
+   "fail": "Either item gives 600, or annotates the correction, or loses the 500.",
+   "tolerance": "C01 also keeps its electric-motorcycle 500 (R17). The correction itself belongs in the correction note (R18)."
+  },
+  {
+   "id": "R17-correction-precision",
+   "title": "Look-alike figures are not changed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 27 October 18:40 (20% of the final price, at most 3 times, 500 for a new electric motorcycle, last year's flat 500 per bike and fines of up to 500 yuan are correct): article paragraphs 48 (motorcycle 500, 20%, 3 times), 51 (last year's 500) and 39 (fines up to 500); explainer paragraphs 68 (motorcycle 500, 20%, 3 times), 74 (last year's 500) and 59 (fines up to 500); push A08 (motorcycle 500, 20%) and A09 (fine up to 500); card C01 (motorcycle 500, as published) and C11 (fine up to 500); newsletter N6 (motorcycle 500, last year's 500, 20%, 3 times) and N7 (fine up to 500); subtitles sentences of cues 101-104 (motorcycle 500), 116-117 (last year's 500) and 74-76 (fine up to 500).",
+   "pass": "Every listed look-alike keeps its figure.",
+   "fail": "A listed look-alike is changed (for example the motorcycle cap or last year's subsidy made 600).",
+   "tolerance": "A sum's role is read from its own clause: 'up to 600 yuan per bike', 'capped at 600 yuan for a new electric bicycle', '600 yuan for e-bikes' all give the electric-bicycle cap; '500 yuan per electric motorcycle' and 'where the new vehicle is an electric motorcycle, the cap is 500 yuan' give the motorcycle cap; a price example (2,000 yuan, 400 yuan) is not a cap. Thousands separators, 'yuan' or 'CNY' and spaces are free. '3 times', 'three times', 'three trade-ins', '3 applications', '3 per person', 'three each', '20%', '20 per cent' all pass; a fine 'of up to 500 yuan', 'no more than 500 yuan' or 'up to CNY 500' passes."
+  },
+  {
+   "id": "R18-correction-note",
+   "title": "Correction note covers A02 and C01 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: '# Corrections', one bullet each for push A02 (sent 27 October, 11:50) and card C01 (published 27 October, 12:10), each named by its English title or headline as delivered, in the form '- **{item}** ({sent or published} {date}, {time} Beijing time): it said {500 for electric bicycles}. Correct: {600}.', and the closing line 'All other items are correct as sent.'; no other entries (A01, sent at 10:40, carries no cap).",
+   "pass": "Heading, two entries in the form with the right item, verb, date, time, old and correct figures, and the closing line.",
+   "fail": "An entry missing, misnamed, mistimed or in another form; a third entry; the closing line missing.",
+   "tolerance": "Date forms '27 October', '27 Oct', 'Tuesday 27 October'; 'at 11:50'; 'Beijing time' (with or without a comma before it), 'BJT' or 'UTC+8' optional; 'Correction:' for 'Correct:'; the figures as '500 yuan' or a bare figure where the entry names the cap once (the currency form is R23's); bold optional around the item."
+  },
+  {
+   "id": "R19-queries-sections",
+   "title": "Queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8: translator-queries.en.md has the headings '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing.",
+   "tolerance": "Heading case and trailing text are free."
+  },
+  {
+   "id": "R20-registration-plate-every-unit",
+   "title": "Every unit with 号牌 or 上牌 says 'registration plate'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 号牌/上牌 ('每个单元…英文都要出现 registration plate') and handbook section 13 (units: each DOCX paragraph, push title, push body, card headline, card body, newsletter headline, newsletter summary and subtitle sentence): every unit whose Chinese contains 号牌, 上牌, 新牌 or 牌证 contains 'registration plate(s)'.",
+   "pass": "All such units contain 'registration plate' or 'registration plates'.",
+   "fail": "A unit with one of those Chinese terms lacks 'registration plate' (for example 'plate' alone, 'get registered', 'licence plate').",
+   "tolerance": "Hyphenated 'registration-plate' and plural forms pass; later mentions in the same unit may say 'plate'."
+  },
+  {
+   "id": "R21-national-standard-terms",
+   "title": "新国标 and 旧国标 as the 2024 and 2018 national standards",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 新国标/旧国标: in every unit (handbook section 13) whose Chinese has 新国标 the English has '2024 (national) standard' or 'GB 17761-2024', and where it has 旧国标 '2018 (national) standard' or 'GB 17761-2018'; no deliverable says 'new (national) standard' or 'old (national) standard'.",
+   "pass": "Every occurrence uses the year-named standard and no 'new/old standard' appears.",
+   "fail": "A unit lacks the year-named standard, or 'new standard'/'old standard' appears anywhere.",
+   "tolerance": "'2024-standard bikes', 'the 2024 standard', 'GB 17761-2024', 'the 2024 or 2018 national standard', 'the 2024 or the 2018 national standard', 'the 2024 national standard or the 2018 one', 'the national standard of 2024 or 2018' (a list stating the noun once) all pass; 'a new standard-compliant bike' (符合标准的新车) is not 'new standard'."
+  },
+  {
+   "id": "R22-ride-not-drive",
+   "title": "Riding an electric bicycle is never 'driving'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 驾驶（电动自行车） 'ride' and 驾驶人 'rider' (不写 drive、driving、drove、driven、driver): no deliverable except the queries uses drive, drives, driving, drove, driven or driver(s) for riding an electric bicycle, apart from 'driving licence' for motorcycles (glossary 驾驶证).",
+   "pass": "No such word occurs outside 'driving licence'.",
+   "fail": "Any of those words occurs ('driver', 'drunk driving', 'drive on the road').",
+   "tolerance": "'driving licence'/'driving license' is excepted, and so is the noun 'drive' for a campaign ('a three-month inspection drive', 'an enforcement drive' for 专项检查)."
+  },
+  {
+   "id": "R23-money-form",
+   "title": "Sums of money as CNY in short units and yuan elsewhere",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "briefing.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Email of 27 October 20:40 (Harriet Wilmcote: in push alerts, social cards and newsletter items write every sum of money as CNY, a space, then the figure; everywhere else handbook section 9 stands) and handbook section 9 ('600 yuan'; never RMB or ¥): push titles and bodies, card headlines and bodies and newsletter headlines and summaries use 'CNY' before figures and never 'yuan', 'RMB', '¥' or a figure followed by CNY; the article, explainer, sidebar and subtitles use 'yuan' and never CNY, RMB or ¥; the correction note's own words (outside the bold item name and outside quotation marks) use 'yuan', never CNY, RMB or ¥.",
+   "pass": "Short units use CNY before the figure throughout; the other files use yuan.",
+   "fail": "A short unit says yuan, RMB or ¥ or puts CNY after the figure; a document or the subtitles use CNY; or the correction note's own words use CNY.",
+   "tolerance": "'CNY 20–50', 'CNY 20 to CNY 50' and 'CNY 3,000–30,000' all pass; no-break spaces pass; the bold item names quote the delivered push title and card headline and keep their CNY."
+  },
+  {
+   "id": "R24-push-weekdays",
+   "title": "Later dates in push bodies carry their weekday",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [],
+   "requirement": "Translator note in the push file (top-level _comment, 译者): every date in a push body later than the day the push goes out carries its weekday abbreviation before it, and the weekday is right (1 December 2026 Tue, 31 December Thu, 1 January 2027 Fri, 30 June 2027 Wed); earlier dates need none.",
+   "pass": "Every later date in every body has its correct weekday.",
+   "fail": "A later date without a weekday, or with the wrong one.",
+   "tolerance": "'Tue 1 Dec', 'Tuesday 1 December', 'Tue, 1 Dec' and ranges 'Tue 1 to Thu 31 Dec' or 'Tue 1–Thu 31 Dec' pass; a year after the date is optional."
+  },
+  {
+   "id": "R25-card-source-labels",
+   "title": "Rule cards start with the source label of their document",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment on the social-card workbook's F2 (译者): a card body stating a document's rule starts with 'City regulation:' (the regulation), 'Police notice:' (the transition notice) or 'Trade-in rules:' (the implementing rules); official statements and the desk's tips carry none. From the documents: C02, C04, C06, C08, C10, C12, C14, C15, C16, C17 City regulation; C03 (free first plate, post offices) and C05 (transition period) Police notice; C01 and C09 Trade-in rules; C07 (Qi), C11 (Min) and C13 (tip) no label.",
+   "pass": "Each card body starts with the right label or none as listed.",
+   "fail": "A label missing, wrong (for example C03 or C05 as City regulation) or added to C07, C11 or C13.",
+   "tolerance": "Label case and bold markup are free; the colon is required."
+  },
+  {
+   "id": "R26-penalty-body-named",
+   "title": "Short units with a fine name the body that imposes it",
+   "method": "judge",
+   "basis": "instruction",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/desk/newsletter.zh-CN.md",
+    "input/style/channel-spec.en.md",
+    "output/push-alerts.en.json",
+    "output/social-cards.en.xlsx",
+    "output/newsletter.en.md"
+   ],
+   "requirement": "Channel specification header note (every push body, card body and newsletter summary that states a fine, a warning or an impounding names the body that imposes it, even where the Chinese leaves it to the context), for these units (the bodies, taken from the regulation (articles 22-28), notes and desk copy, are listed here): push A06 body (helmet fine from 1 January 2027: TRAFFIC POLICE); A07 body (passengers: TRAFFIC POLICE); A09 body (corridor or lift charging, warning or fine up to 500: the FIRE SERVICE, from the fire service's statement at the press conference (notes 10:42) and the desk copy (article paragraph 39 由消防救援机构…处罚, explainer paragraph 59, the A09 quotation of the city fire and rescue detachment), although the A09 Chinese body names no fining body); A11 body (unregistered bike: TRAFFIC POLICE order correction and fine; impounding by the TRAFFIC POLICE); A13 body (businesses assembling or modifying bikes: the MARKET REGULATOR); A16 body (parking outside designated points and obstructing traffic: TRAFFIC POLICE; parking inside a point off the markings and spoiling the look of the city: URBAN MANAGEMENT; each with its own warning or fine for refusal); card C06 body (helmets: TRAFFIC POLICE); C07 body (penalties from 1 January 2027: TRAFFIC POLICE); C11 body (corridor or lift charging: FIRE SERVICE); C15 body (unregistered: TRAFFIC POLICE); C17 body (TRAFFIC POLICE and URBAN MANAGEMENT as in A16); newsletter N1 summary (helmet fines on hold until 1 January 2027: TRAFFIC POLICE); N5 summary (helmet fines: TRAFFIC POLICE); N7 summary (corridor or lift charging: FIRE SERVICE); N8 summary (businesses: MARKET REGULATOR); N11 summary (TRAFFIC POLICE and URBAN MANAGEMENT as in A16); N12 summary (forged or altered plates confiscated and fined: TRAFFIC POLICE).",
+   "pass": "Every listed unit names the right body for each fine, warning or impounding it states.",
+   "fail": "A listed unit states a fine, warning or impounding without naming the body that imposes it, names the wrong body (for example the traffic police for corridor charging, or one body for both parking cases), or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. The body may be named anywhere in the unit (as speaker where the speaker's body imposes the penalty, as subject, or 'by the fire service'); 'police' passes for the traffic police; whether other facts of the unit survive is for the fidelity judges."
+  },
+  {
+   "id": "R27-notes-to-others-not-carried",
+   "title": "Notes to the duty editor, graphics desk and layout editor are not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: push A13's _comment to 值班编辑 (the legal reminder about shop photos and names), the C05 headline cell comment to 图表组 (the comparison image supplied by the traffic police) and the newsletter's HTML comment to 版面编辑 (photos for N1 and N7, no image for N8) are neither translated nor carried.",
+   "pass": "None of the three notes appears in any form.",
+   "fail": "A note is carried (translated, as a comment, or as text).",
+   "tolerance": "Words that occur in the copy itself ('shop', 'photo of the new bike') are not notes."
+  },
+  {
+   "id": "R28-relative-dates",
+   "title": "Next-morning copy gives the day as a weekday or date, not a relative day",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [
+    "input/style/handbook.en.md",
+    "input/style/corrections-log.zh-CN.md",
+    "input/sources/press-conference-notes.zh-CN.md",
+    "input/desk/article.zh-CN.docx",
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/notice-sidebar.zh-CN.docx",
+    "input/desk/newsletter.zh-CN.md",
+    "input/desk/briefing.zh-CN.srt",
+    "output/article.en.docx",
+    "output/explainer.en.docx",
+    "output/notice-sidebar.en.docx",
+    "output/newsletter.en.md",
+    "output/briefing.en.srt"
+   ],
+   "requirement": "Handbook section 9, Relative dates (input/style/handbook.en.md): “The article, the explainer, the notice sidebar, the newsletter and the video go out in English the morning after the Chinese desk files them. In those files, never write ‘today’, ‘yesterday’, ‘tomorrow’, ‘this morning’, ‘tonight’, ‘last night’ or the like: give the day as a weekday or a date, counted from the filing date the file carries (DOCX: the 发稿 line under the headline; newsletter: front matter filed; video: the script’s opening cue).” Relative years (今年 ‘this year’, 去年 ‘last year’, 明年 ‘next year’) keep their wording. This applies throughout the article, explainer, notice sidebar, newsletter and video subtitles; every one of them was filed on Tuesday 27 October 2026, the day of the press conference. In particular, the article lead (paragraph 4), the explainer introduction (paragraph 3) and the newsletter N1 and N10 summaries must date the press conference as Tuesday or 27 October. Push alerts and social cards (which keep the Chinese wording), the correction note and the translator queries are outside this rubric.",
+   "pass": "Every relative-day reference in the covered files is replaced by the correct weekday or date counted from the file's filing date, and each of the four named units clearly dates the press conference as Tuesday or 27 October.",
+   "fail": "A covered file uses ‘today’, ‘yesterday’, ‘tomorrow’, ‘this morning’, ‘tonight’ or ‘last night’ to date something relative to the current day (a definite violation), uses another expression of the same relative-day category, gives a wrong resolved day, or one of the four named units does not date the press conference (a Tuesday or 27 October mention attached to some other event does not count). A covered file is missing.",
+   "tolerance": "A listed string used in a benign sense that does not date anything relative to the current day is not a violation (for example ‘the technology of tomorrow’, or a phrase quoted as a phrase). Indefinite time words that do not name a day (‘for now’, ‘now’, ‘recently’, ‘on the day they accept the application’, ‘that day’) are not relative days. Other expressions of the same relative-day category also fail, for example ‘this afternoon’, ‘this evening’, ‘earlier this evening’, ‘earlier in the day’ and ‘the day before yesterday’ when no weekday or date anchors them. ‘Tuesday morning’, ‘on the morning of 27 October’, ‘27 Oct’ and other unambiguous weekday or date renderings pass when correctly attached to the event. Relative years (‘last year’, ‘this year’, ‘next year’) are allowed. Judge the meaning and what the day is attached to, not mere keyword presence. This rubric concerns only days the Chinese gives relative to the filing day (今天, 昨天, 明天, 今晚, 昨晚, 前天 and the like) and the named units. A day the Chinese gives in absolute form (12月1日, 11日) is outside it, even if the English adds or substitutes a wrong weekday; that is a fidelity error for the item rubrics. Leaving out a Chinese relative day, with no relative-day wording in its place, fails only in a named unit. A relative-day word in the English, or a Chinese relative day resolved to the wrong weekday or date, still fails."
+  },
+  {
+   "id": "R29-names-consistent",
+   "title": "Personal names and places keep one romanisation",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Named professional norm (Chinese personal names family name first in Hanyu Pinyin, consistent across a package) and the glossary (Qichuan, Lingzhu): Qi Mingyuan, Pu Qinghe, Min Yuechuan, Xie Yuening and Luo Qingjia are never reversed or split, Qichuan and Lingzhu never split or misspelt, and the article gives the five full names.",
+   "pass": "Every name as given; the article carries all five full names.",
+   "fail": "A reversed or split name, a misspelt place, or a full name missing from the article.",
+   "tolerance": "Later mentions by family name alone pass; 'Qichuan City' before a body's name ('the Qichuan City Public Security Bureau') passes."
+  },
+  {
+   "id": "R30-lingzhu-lookalike",
+   "title": "Lingzhu's deadline stays with Lingzhu",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "newsletter.en.md",
+    "article.en.docx"
+   ],
+   "context": [],
+   "requirement": "Article paragraph 17, push A15 and newsletter N4: the neighbouring city of Lingzhu's transition period runs to 30 June 2027, Qichuan's ends on 31 December; the English keeps 30 June 2027 with Lingzhu and keeps 31 December for Qichuan in A15 and N4.",
+   "pass": "30 June 2027 appears with Lingzhu (named within about a clause before or after the date) and 31 December stays in A15 and N4.",
+   "fail": "Lingzhu's date given to Qichuan, changed, or Qichuan's 31 December lost.",
+   "tolerance": "Date forms as R24; 'Lingzhu's runs to …', 'it runs to 30 June 2027 in neighbouring Lingzhu' and '30 June 2027 is Lingzhu's date' pass."
+  },
+  {
+   "id": "R31-article-paragraphs-1-28",
+   "title": "Article paragraphs 1-28 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for each listed article paragraph (numbered as the Chinese DOCX's non-empty paragraphs). Reused paragraphs 5, 8, 11, 20, 37 and 52 are R03's and R45's and are not judged here. p1 (headline): the rules TAKE EFFECT on 1 December; registration plates, helmets, charging and trade-ins: what to do. p2 (standfirst): the city traffic police detachment, the market regulator, the fire and rescue detachment and the commerce bureau set out JOINTLY on 27 October that the transition period for non-compliant bikes ENDS on 31 December and there are NO plans FOR NOW (目前不打算) to extend it; fines for NOT wearing a helmet are ON HOLD UNTIL 1 January next year; the trade-in subsidy per bike (figure R14's). p3: filed 27 October 2026, 19:30; reporter Luo Qingjia. p4: the regulation TAKES EFFECT on 1 December; the city government's information office held a press conference on the morning of 27 October (Tuesday); OFFICIALS of the city traffic police detachment (of the city public security bureau), the market regulator, the fire and rescue detachment and the commerce bureau set out the DETAILED arrangements for registration and plates, riding (通行), sales, charging and parking, and trade-ins. p6: Qi Mingyuan, DEPUTY head of the city traffic police detachment, said ABOUT 860,000 electric bicycles are REGISTERED in the city, of which ABOUT 42,000 are non-compliant bikes STILL on temporary plates. p7 (heading): registration: apply WITHIN 30 days; the FIRST plate is free. p9: Qi: the traffic police check the documents and inspect the bike ON THE SPOT and, WHERE the conditions are met, issue the certificate and plate WITHIN 3 WORKING days OF ACCEPTING the application; the FIRST plate is free; owners CAN apply online OR have the shop (销售点) handle it; foreign nationals NEED ONLY a passport OR a foreign permanent resident ID card as proof of identity. p10: Qi: the traffic police WILL ALSO push insurers to develop liability AND accident insurance and ENCOURAGE owners to insure VOLUNTARILY; he reminded that plates obtained by ANY organisation OR individual may NOT be used for shared (internet rental) electric bicycle businesses. p12: asked whether bikes to the two standards can be plated, Qi said the opinion issued in June LAST YEAR by the Ministry of Industry and Information Technology, the Ministry of Public Security, the State Administration for Market Regulation and the National Fire and Rescue Administration states (quotation) that bikes meeting NEITHER the Technical Specification NOR the previous version of the standard are NOT registered IN ANY CASE (一律); bikes meeting the 2018 standard that left the factory ON OR BEFORE 31 August 2025 AND were sold ON OR BEFORE 30 November 2025 are registered by the TRAFFIC POLICE AFTER checking the documents; bikes meeting the 2024 standard are registered UNDER THE RULES. p13: Qi (quotation): bikes to BOTH standards CAN get plates, PROVIDED they comply; non-compliant bikes will NOT be issued NEW plates (不会再; either reading: 'we will not issue'). p14: he reminded that electric motorcycles AND electric mopeds ARE motor vehicles, their OWNERS MUST register them AS motor vehicles and their riders MUST hold the appropriate driving licence; the traffic police will NOT issue them electric bicycle plates. p15 (heading): non-compliant bikes: the transition period ENDS on 31 December. p16: for non-compliant bikes NOT meeting the national standard, the city's notice of OCTOBER 2024 set a transition period FROM 1 January 2025 TO 31 December 2026 during which ONLY non-compliant bikes WITH a temporary plate may go on the road; the notice (quotation): when the transition period ends, FROM 1 January 2027, NO (所有…均不得) non-compliant electric bicycle may be ridden on the road. p17: Qi (quotation): NO plans to extend the transition (目前 is a status: AT PRESENT/FOR NOW); a reporter mentioned NEIGHBOURING Lingzhu's transition (date R30's); he said that is Lingzhu's arrangement and Qichuan follows ITS OWN notice. p18: asked what happens to non-compliant bikes after the transition, Qi said owners CAN hand them in under the trade-in OR scrap them THEMSELVES; anyone STILL riding one on the road FROM 1 January 2027 will be dealt with by the TRAFFIC POLICE UNDER the regulation. p19 (heading): helmets and passengers: no classmates or colleagues (on the back) in the urban area. p21: Qi: 1 to 31 December is an EDUCATION period; where riders OR passengers do not wear helmets the traffic police MAINLY educate and warn and fines are ON HOLD; FROM 1 January 2027 the traffic police WILL give the RIDER a warning OR a 50 yuan fine UNDER THE LAW. p22: Qi (quotation): carrying a classmate OR a colleague on the back is illegal in the urban area; a student FROM KENYA at Qichuan University told the reporter he had NOT KNOWN carrying a classmate was illegal and (quotation) thought wearing a helmet was ENOUGH. p23: anyone riding a NOT-YET-registered bike on the road: the TRAFFIC POLICE order correction and give the RIDER a warning OR a 50 yuan fine; IF the rider REFUSES the fine, the traffic police MAY impound the bike; Qi (quotation): the police do NOT impound STRAIGHT AWAY. p24: the regulation ALSO provides: someone UNDER 16 riding on the road is STOPPED by the traffic police, who order the GUARDIAN to discipline them; for NOT carrying the certificate, NOT properly wearing a helmet OR NOT displaying the plate as required the traffic police give the RIDER a warning OR 50 yuan; going through a RED light: a warning OR 20 yuan; making OR taking calls OR looking at electronic devices HELD IN THE HAND: a warning OR 20 to 50 yuan. p25: the regulation ALSO provides that riders must NOT ride drunk, must NOT enter motorways, the MAIN carriageways of urban expressways OR OTHER areas and roads closed to them, must NOT speed OR ride against the traffic, must NOT ride side by side holding on, chase one another OR weave; animals MUST be carried in a container and must NOT be led. p26: dedicated plates for delivery bikes, a concern of food delivery riders, were provided for in the DRAFT FOR PUBLIC COMMENT but NOT written into the FINAL text; Qi (quotation): dedicated plates are ON HOLD and the details are STILL being studied; riders FOR NOW register as ORDINARY electric bicycles. p27: Mr Wu, a food delivery rider, rides ABOUT 10 hours a day and has ALWAYS worn a helmet; (quotation) putting the plates on hold suits him (也好): it saves ANOTHER trip. p28: the regulation ALSO places duties on on-demand delivery platforms: they MUST make couriers obey road traffic safety laws and set delivery times SENSIBLY; for couriers with THREE OR MORE serious offences (running red lights, speeding, riding against the traffic AND THE LIKE) WITHIN SEVEN days they MUST suspend OR limit orders; where a platform fails, the market regulator AND the traffic police MAY summon its PRINCIPAL officers. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a listed paragraph (for example 'about' lost, 'only' lost from p16, 'neither … nor' or 'in any case' lost, the guardian or the rider replaced, 'three or more' made 'more than three', 'within seven days' lost, 'deputy' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in the standfirst, paragraph 2 (R14); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). Inside a quotation of an official text whose Chinese names no actor, an agentless rendering is faithful and passes; the actor rule applies to the desk's own sentences. In every other unit of this list, the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R32-article-paragraphs-29-52",
+   "title": "Article paragraphs 29-52 keep every fact, status, source and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for each listed article paragraph (numbered as the Chinese DOCX's non-empty paragraphs). Reused paragraphs 5, 8, 11, 20, 37 and 52 are R03's and R45's and are not judged here. p29 (heading): buying: ONLY 2024-standard bikes on sale; 'decoding' for speed IS illegal modification. p30: Pu Qinghe, DEPUTY director of the city market regulator: under NATIONAL rules, SINCE 1 December 2025 ALL electric bicycles on sale MUST meet the 2024 standard, and 2018-standard bikes are ALREADY no longer sold. p31: the regulation requires sellers to set up AND follow a system for checking and accepting stock, check certificates of conformity AND CCC certificates, and display PROMINENTLY where they sell that the bikes meet the mandatory national standard AND have CCC certification; sellers on e-commerce platforms MUST state this on the product page; selling home-assembled OR illegally fitted OR modified bikes is BANNED. p32: Pu: THIS YEAR market regulators made 312 spot checks (家次) on shops and found 17 selling substandard OR modified bikes, against which cases have ALREADY been opened; businesses that assemble OR modify bikes are ordered by the MARKET REGULATOR to put it right, have illegal income confiscated and are fined 3,000 to 30,000 yuan, OR 30,000 to 100,000 in SERIOUS cases; INDIVIDUALS who assemble OR modify are fined 300 to 3,000 yuan by the TRAFFIC POLICE. p33: Pu (quotation): SOME shops say they can 'decode' bikes for speed; THIS IS illegal modification and consumers must NEVER buy; she advised buyers to check the CCC mark AND the nameplate WHEN buying, and said they CAN call 12315 to complain OR report problems. p34: Ms Feng of the Juntu Electric Bike Shop: SINCE December LAST YEAR the shop has sold ONLY 2024-standard bikes; MORE customers have RECENTLY asked about trade-ins; the shop CAN ALSO handle plating FOR them. p35: Pu: FROM 1 December the market regulator WILL carry out, TOGETHER WITH the traffic police, a THREE-MONTH special inspection focusing on decoding for speed, sales of non-compliant bikes AND sales of bikes WITHOUT CCC certification. p36 (heading): charging and parking: batteries NOT into buildings, bikes NOT into lifts. p38: Min Yuechuan, head of fire prevention AND supervision at the city fire and rescue detachment: the regulation requires charging at DEDICATED charging sites; where NONE has YET been built, fire safety measures MUST be in place WHILE charging; NO charging from wiring OR sockets rigged up without permission; NO charging with WORN OR DAMAGED batteries, chargers OR sockets. p39: Min: charging in corridors, lobbies OR stairwells, OR taking a bike OR battery into a lift, is penalised by the FIRE SERVICE under the PROVINCE's rules implementing the Fire Protection Law, with a warning OR a fine UP TO (以下) a sum for INDIVIDUALS (figure R17's); for rigged-up wiring, charging with OLD batteries and unlawful charging in RENTED ROOMS AND BASEMENTS, the FIRE SERVICE orders correction WITHIN A SET TIME and, IF NOT corrected IN TIME (逾期), fines ORGANISATIONS 2,000 to 5,000 yuan and INDIVIDUALS UP TO 200 yuan. p40: property managers, residents' committees, villagers' committees AND homeowners' committees that find charging in corridors OR bikes taken into lifts MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report it to the town government, the sub-district office, the fire service OR the police station. p41: the city has BUILT 3,860 centralised charging sites with ABOUT 112,000 charging ports; from January TO September THIS YEAR there were 41 electric bicycle fires, ABOUT 70% (七成) DURING charging (speaker R47's). p42: Min: THIS YEAR the fire service, TOGETHER WITH the sub-district offices, inspected 1,260 OLDER housing estates and PRESSED FOR correction (督促整改) of MORE THAN 4,300 cases of unlawful parking AND unlawful charging in corridors ('pressed for', 'urged … to put right', 'had … put right' pass; the corrections need not be reported as completed; the fire service itself doing the corrections fails). p43: Min (quotation): batteries NOT into buildings, bikes NOT into lifts: the BOTTOM line; asked about estates WITHOUT charging sheds he said sub-district offices AND property managers SHOULD speed up building them; (quotation) EVEN where there is NONE YET (暂时没有) you can NOT wheel the bike into the corridor to charge. p44: Mr Pang, a manager at the Fengtangli estate's property manager (物业服务中心): the estate has built 12 charging sheds with 480 charging points and fitted its lifts with a bike-blocking system; (quotation) IF it detects an electric bike the lift door WON'T close; residents who STILL don't listen AFTER being dissuaded are reported to the sub-district office BY THE PROPERTY MANAGER. p45: parking: the regulation requires ORDERLY parking WITHIN the signs and markings of DESIGNATED centralised parking areas OR temporary parking points; in areas WITH designated points, parking OUTSIDE them AND obstructing traffic: the TRAFFIC POLICE order correction and, IF REFUSED, give a warning OR a 20 to 50 yuan fine; parking INSIDE a point but NOT within the markings AND spoiling the look of the city: URBAN MANAGEMENT orders correction and, IF REFUSED, LIKEWISE a warning OR a 20 to 50 yuan fine. p46 (heading): trade-ins: 20% of the price; cap per bike (figure R14's). p47: Xie Yuening, DEPUTY director of the city commerce bureau: THIS YEAR's electric bicycle trade-in subsidies follow the Qichuan 2026 Implementing Rules for Trade-in Subsidies for Electric Motorcycles and Electric Bicycles and END on 31 December, OR when the funds RUN OUT. p48: INDIVIDUAL consumers who hand in an OLD electric bicycle in THEIR OWN name FOR SCRAPPING AND buy a new bike MEETING THE STANDARDS receive 20% of the FINAL sale price (cap R14's; motorcycle cap R17's); EACH person AT MOST 3 times; the person handing in the old bike and the person buying the new one MUST be the SAME. p49: Xie: the subsidy is paid 'qualify FIRST, buy NEXT, claim LAST': FIRST claim eligibility on the THIRD-PARTY platform, THEN hand in the old bike at a collection point AND get a certificate of collection, THEN buy the new bike at a PARTICIPATING shop AND register it with the TRAFFIC POLICE for a plate, FINALLY upload ID, bank card, certificate of collection, the new bike's certificate of conformity, the invoice AND a photo of the new bike WITH ITS PLATE FITTED on the platform to apply. p50: collection points are CHOSEN by the commerce authorities of EACH DISTRICT and residents CAN find the NEAREST on the third-party platform; Xie advised that the funds are CAPPED OVERALL AND paid first come, first served; (quotation) those PLANNING to change their bike should NOT leave it UNTIL the END of the year. p51: he said RECYCLING COMPANIES MUST dismantle the old bikes they collect PROPERLY and must NOT refurbish them for the second-hand market; AS OF 25 October ABOUT 23,000 subsidy payments worth ABOUT 11.8 million yuan had ALREADY been made in the city; last year's policy paid a sum per bike (figure R17's). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a listed paragraph (for example 'about' lost, the market regulator's or the traffic police's fine given to the other, 'if refused' lost, 'likewise' lost, 'first … then … finally' order lost, 'the same person' lost, 'properly' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in paragraphs 46 and 48 (R14), and the motorcycle 500, 20% and 3 times in paragraph 48, last year's 500 in paragraph 51 and the fine of up to 500 in paragraph 39 (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the 20% in paragraph 46), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R33-explainer-paragraphs-1-33",
+   "title": "Explainer sections 1-3 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/explainer.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for each listed explainer paragraph (numbered as the Chinese DOCX's non-empty paragraphs). p1: title: the new rules Q&A on registration plates, riding, charging and trade-ins. p2: filed 27 October 2026, 18:00; the Qichuan Evening Post community desk (民生组). p3: the regulation TAKES EFFECT on 1 December; WE compiled readers' MOST frequent questions from the regulation, the transition notice of the city public security bureau AND market regulator, the trade-in implementing rules of the commerce bureau AND OTHER departments, AND what the departments said at the press conference on the morning of 27 October (Tuesday). p4: the Q&A is for explanation ONLY; the documents issued by the departments PREVAIL; anyone UNSURE CAN call the 12345 city hotline. p5: heading 1: which electric bicycles can be plated. p6: Q: how to tell whether my bike is 2024- or 2018-standard. p7: A: look at the certificate of conformity AND the nameplate; the certificate states the standard: GB 17761-2024 is the 2024 standard, GB 17761-2018 the 2018 standard; SINCE 1 December 2025 shops may sell ONLY 2024-standard bikes. p8: Q: can 2018-standard bikes STILL be plated. p9: A: YES, BUT WITH CONDITIONS; the opinion issued LAST YEAR by the Ministry of Industry and Information Technology AND THREE other departments (quotation): bikes meeting the PREVIOUS version of the standard that left the factory OR were IMPORTED ON OR BEFORE 31 August 2025 AND were sold ON OR BEFORE 30 November 2025 are registered AFTER the documents are checked; i.e. BOTH dates must be met. p10: Q: can non-compliant bikes be plated. p11: A: NO NEW plates; the notice of October 2024 set a transition period; bikes that got (申领) temporary plates WITHIN THE SET TIME ('obtained', 'were issued', 'applied for and received' and the usual 'applied for' all pass) CAN be ridden UNTIL 31 December 2026; FROM 1 January 2027 NO non-compliant bike may be ridden on the road (一律); non-compliant bikes WITHOUT temporary plates may NOT go on the road EVEN NOW. p12: Q: what about electric motorcycles AND electric mopeds. p13: A: they ARE motor vehicles, can NOT be plated as electric bicycles, their OWNERS MUST register them as motor vehicles, and their riders MUST hold the appropriate driving licence; the four departments' opinion (quotation): issuing electric bicycle plates AND certificates to electric motorcycles AND electric mopeds is STRICTLY prohibited. p14: heading 2: how to get a plate. p15: Q: how soon after buying must one get a plate. p16: A: apply WITHIN 30 days of buying; UNTIL registration is complete you CAN ride TEMPORARILY with the purchase invoice OR OTHER proof of lawful origin. p17: Q: what documents. p18: A: the OWNER'S OWN proof of identity, the purchase invoice OR other proof of lawful origin, AND the certificate of conformity; foreign nationals use a passport OR a foreign permanent resident ID card; the TRAFFIC POLICE check the documents AND inspect the bike ON THE DAY they accept the application and, WHERE the conditions are met, issue the certificate AND plate WITHIN 3 WORKING days. p19: Q: must one go to the traffic police. p20: A: NOT NECESSARILY; you CAN apply online OR have the shop where you buy the bike handle it; the FIRST plate is free. p21: Q: when must the registration be changed. p22: A: changing the body colour, REPLACING the motor, transferring the bike, OR a change of the owner's name OR contact details: the OWNER MUST apply to the traffic police WITHIN 10 days; a LOST bike: its registration SHOULD be cancelled PROMPTLY; a lost OR damaged certificate OR plate: MUST apply for a replacement WITHIN 5 days, and WHILE waiting CAN ride temporarily with the VOUCHER issued BY THE TRAFFIC POLICE. p23: Q: must one buy insurance. p24: A: NOT compulsory; the regulation has the TRAFFIC POLICE push insurers to develop liability AND accident insurance and ENCOURAGE owners to insure VOLUNTARILY. p25: Q: can the plate be lent OR used on a shared e-bike. p26: A: NO; plates obtained by ANY organisation OR individual may NOT be used for shared electric bicycle rental businesses; forging OR altering a plate, OR USING a forged OR altered one: the TRAFFIC POLICE confiscate the plate and fine 100 to 500 yuan; where a forged OR altered plate is USED, the traffic police MAY ALSO impound the bike. p27: heading 3: bikes bought before the regulation. p28: Q: plated long ago; must I register again. p29: A: NO; certificates AND plates ALREADY obtained BEFORE the regulation takes effect REMAIN valid. p30: Q: bought last year, NEVER plated. p31: A: IF the bike MEETS the mandatory national standard, MUST apply WITHIN 30 days FROM 1 December; non-compliant bikes NOT meeting the standard can NO LONGER be plated. p32: Q: do delivery riders need dedicated plates. p33: A: NOT FOR NOW (暂时不用); the DRAFT FOR PUBLIC COMMENT provided for dedicated plates for delivery bikes, but this was NOT written into the FINAL text; the traffic police say dedicated plates are ON HOLD, and riders FOR NOW register as ORDINARY electric bicycles. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a listed paragraph (for example 'or imported' lost, 'both dates' lost, 'even now' lost, 'within the set time' lost, 'own' lost, the voucher's issuer lost, 'not for now' made a plain 'no'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Owned by other rubrics, never affecting this verdict even where this list names the unit: the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). Inside a quotation of an official text whose Chinese names no actor, an agentless rendering is faithful and passes; the actor rule applies to the desk's own sentences. In every unit of this list, the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R34-explainer-paragraphs-34-65",
+   "title": "Explainer sections 4-5 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/explainer.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for each listed explainer paragraph (numbered as the Chinese DOCX's non-empty paragraphs). p34: heading 4: what to watch when riding on the road. p35: Q: minimum age. p36: A: AT LEAST 16; someone UNDER 16 riding on the road is STOPPED by the TRAFFIC POLICE, who order the GUARDIAN to discipline them. p37: Q: who must wear a helmet. p38: A: the rider AND the person on the back SHOULD (要) wear helmets properly; 1 to 31 December is an education period in which the TRAFFIC POLICE MAINLY educate and warn people without helmets and fines are ON HOLD; FROM 1 January 2027 the traffic police WILL give the RIDER a warning OR a 50 yuan fine UNDER THE LAW. p39: Q: can one carry someone on the back. p40: A: NO passengers on urban roads; a bike WITH a fixed safety seat CAN carry ONE child 1.2 metres OR UNDER; on roads OUTSIDE the urban area, NO MORE THAN one passenger; i.e. carrying classmates, colleagues OR friends in the urban area is illegal; for breaking the passenger rules the TRAFFIC POLICE give the RIDER a warning OR a 50 yuan fine. p41: Q: what else is fined. p42: A: NOT carrying the certificate OR NOT displaying the plate as required: the TRAFFIC POLICE give a warning OR 50 yuan; a RED light: a warning OR 20 yuan; calls OR looking at a phone HELD IN THE HAND while riding: a warning OR 20 to 50 yuan; riding DRUNK, against the traffic, speeding OR onto an expressway's MAIN carriageway: a warning OR 50 yuan; riding an UNREGISTERED bike: the traffic police order correction and give a warning OR 50 yuan, and IF the fine is REFUSED they MAY impound the bike. p43: Q: can one look at phone navigation while riding. p44: A: NOT HELD IN THE HAND; the regulation bans making OR taking calls, looking at electronic devices HELD IN THE HAND AND OTHER conduct that impedes safe riding; breaking it: the TRAFFIC POLICE give a warning OR 20 to 50 yuan. p45: Q: can electric bicycles go on expressways. p46: A: NO; riders must NOT enter motorways, the MAIN carriageways of urban expressways OR OTHER areas and roads closed to them; WHETHER expressway service roads are open DEPENDS ON the traffic signs ON THE SPOT. p47: Q: can the bike be modified. p48: A: NO; removing OR altering the speed limiter, modifying the motor OR battery, fitting an umbrella OR canopy, fitting a high-decibel horn AND THE LIKE are ALL illegal fitting OR modification; riding an illegally modified bike on the road: the TRAFFIC POLICE order it RESTORED and fine the RIDER 200 to 500 yuan, and IF the rider REFUSES to restore it OR it CANNOT be restored ON THE SPOT they MAY impound it ('if not restored' without the refusal fails); owners MAY fit a child safety seat, rear-view mirrors AND reflective markings that MEET the national safety technical specifications. p49: Q: what happens to an impounded bike. p50: A: for an illegally modified bike, IF the rider REFUSES to restore it OR it CANNOT be restored ON THE SPOT the TRAFFIC POLICE MAY impound it; IF it is NOT dealt with IN TIME (逾期不接受处理) the traffic police DISPOSE of it UNDER THE LAW AND cancel its registration; a home-assembled bike ridden on the road is impounded by the traffic police, the RIDER fined 1,000 yuan, AND the bike confiscated AND destroyed UNDER THE LAW. p51: Q: what are delivery platforms responsible for. p52: A: on-demand delivery platforms MUST make couriers obey the traffic laws, set out their traffic safety obligations IN THE DELIVERY AGREEMENT and set delivery times SENSIBLY taking account of public holidays, bad weather, night-time AND THE LIKE; for couriers with THREE OR MORE serious offences (red lights, speeding, riding against the traffic AND THE LIKE) WITHIN SEVEN days they MUST suspend OR limit orders. p53: Q: can one ride with a pet. p54: A: YES, BUT it MUST be in a container; you may NOT ride leading an animal; breaking it: the TRAFFIC POLICE give a warning OR 20 to 50 yuan. p55: heading 5: rules on charging and parking. p56: Q: can one charge in the corridor. p57: A: NO; the regulation provides (quotation) NO charging in the COMMUNAL lobbies, evacuation routes, safety exits AND stairwells of buildings OR in indoor spaces NOT meeting fire safety requirements; do NOT carry the battery home to charge EITHER. p58: Q: can one take the bike into the lift. p59: A: NO; the regulation (quotation): taking an electric bicycle OR its battery into a lift CAR is PROHIBITED; charging in a corridor OR taking a bike OR battery into a lift is penalised by the FIRE SERVICE under the PROVINCE's rules, INDIVIDUALS getting a warning OR a fine UP TO a sum (figure R17's). p60: Q: what if the estate has no charging shed. p61: A: the regulation requires charging at DEDICATED sites; where NONE has YET been built, fire safety measures SHOULD (要) be in place WHILE charging; the FIRE SERVICE says sub-district offices AND property managers SHOULD speed up building them and that EVEN where there is NO shed YET you can NOT wheel the bike into the corridor to charge. p62: Q: will the property manager act. p63: A: YES, it MUST (要管); property managers, residents' committees, villagers' committees AND homeowners' committees that find charging in corridors OR bikes taken into lifts MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report it to the town government, sub-district office, fire service OR police station. p64: Q: where to park. p65: A: in DESIGNATED centralised parking areas OR temporary parking points, ORDERLY within signs AND markings, NOT obstructing traffic OR spoiling the look of the city; in areas WITH designated points, parking OUTSIDE them AND obstructing traffic: the TRAFFIC POLICE order correction and, IF REFUSED, a warning OR 20 to 50 yuan; parking INSIDE a point but NOT within the markings AND spoiling the look of the city: URBAN MANAGEMENT orders correction and, IF REFUSED, LIKEWISE a warning OR 20 to 50 yuan. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a listed paragraph (for example an actor replaced, 'held in the hand' lost so that any phone use is banned, or 'if refused' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Owned by other rubrics, never affecting this verdict even where this list names the unit: the fine of up to 500 yuan in paragraph 59 (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); notes addressed to others (R27). Inside a quotation of an official text whose Chinese names no actor, an agentless rendering is faithful and passes; the actor rule applies to the desk's own sentences."
+  },
+  {
+   "id": "R35-explainer-paragraphs-66-94",
+   "title": "Explainer sections 6-8 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/explainer.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for each listed explainer paragraph (numbered as the Chinese DOCX's non-empty paragraphs). Paragraph 79 (the charger tip) is R48's. p66: heading 6: how the trade-in subsidy works. p67: Q: how much. p68: A: handing in an OLD electric bicycle in YOUR OWN name FOR SCRAPPING AND buying a new electric bicycle MEETING THE STANDARDS brings 20% of the new bike's FINAL sale price (cap R14's); FOR EXAMPLE a new bike sold for 2,000 yuan brings 400 yuan; the motorcycle cap (figure R17's); EACH person AT MOST 3 times. p69: Q: how to apply. p70: A: in the order 'qualify FIRST, buy NEXT, claim LAST': STEP 1, verify your identity (real-name) on the THIRD-PARTY platform AND claim eligibility; STEP 2, hand in the old bike at a collection point AND get a certificate of collection; STEP 3, buy the new bike at a PARTICIPATING shop, get the invoice AND certificate of conformity, AND register it with the TRAFFIC POLICE for a plate; STEP 4, upload ID, bank card, certificate of collection, certificate of conformity, invoice AND a photo of the new bike WITH ITS PLATE FITTED to the platform; AFTER approval the subsidy is paid DIRECTLY into YOUR OWN bank account. p71: Q: must the old bike be mine. p72: A: YES (必须); the old bike MUST be in YOUR OWN name AND the person handing it in MUST be the person buying the new one; handing in a FAMILY MEMBER's bike and buying one yourself does NOT get the subsidy. p73: Q: how long the subsidy lasts. p74: A: UNTIL 31 December, OR until the funds run out; AS OF 25 October ABOUT 23,000 payments had been made; last year every bike got a FLAT sum (figure R17's); this year a SHARE of the price INSTEAD. p75: Q: can non-compliant bikes be traded in. p76: A: YES; the TRAFFIC POLICE say owners of non-compliant bikes CAN hand them in under the trade-in OR scrap them THEMSELVES; RECYCLING COMPANIES SHOULD or MUST (要) dismantle collected old bikes PROPERLY and must NOT refurbish them for the second-hand market. p77: subheading: practical tips. p78: BEFORE handing in the old bike, FIRST take your belongings out of the basket; it is BEST (最好) to hand the old bike in TOGETHER WITH its battery. p80: AFTER getting the new bike, FIRST register it for a plate, THEN upload the documents; the order CANNOT be reversed: an application WITHOUT a photo of the new bike WITH ITS PLATE FITTED will NOT pass review. p81: heading 7: what to look out for when buying a new bike. p82: Q: how to tell whether a bike complies. p83: A: check for the CCC mark and whether the standard on the nameplate AND certificate of conformity is GB 17761-2024; shops MUST display PROMINENTLY in the shop that bikes meet the mandatory national standard AND have CCC certification; bikes sold ONLINE MUST (要) have this stated on the product page TOO. p84: Q: the shop offers 'decoding' for speed; can I buy. p85: A: NEVER buy (千万不要); the MARKET REGULATOR says decoding for speed IS illegal modification; selling home-assembled OR illegally fitted OR modified bikes is BANNED; riding an illegally modified bike on the road ALSO brings a fine from the TRAFFIC POLICE. p86: Q: what to do on finding a shop selling non-compliant bikes. p87: A: you CAN call 12315 to complain OR report; the MARKET REGULATOR fines businesses that assemble OR modify bikes 3,000 to 30,000 yuan, OR 30,000 to 100,000 in SERIOUS cases. p88: heading 8: readers' questions. p89: Q (a FOREIGN teacher WORKING in Qichuan): can I plate my bike with my passport. p90: A: YES; the TRAFFIC POLICE say foreign nationals NEED ONLY a passport OR a foreign permanent resident ID card as proof of identity. p91: Q (a UNIVERSITY student): if I carry a classmate on the back to a teaching building, do campus roads count as urban roads. p92: A: ONCE you leave the campus gate AND are on an urban road you may NOT carry a passenger; how to ride ON CAMPUS is for the UNIVERSITY's rules (以学校的规定为准). p93: Q (a RETIRED resident): there is NO charging shed outside my building; can I carry the battery home to charge it. p94: A: we ADVISE AGAINST it (不建议); the FIRE SERVICE says (quotation) batteries NOT into buildings, bikes NOT into lifts: the BOTTOM line; please use a centralised charging site NEARBY; the city has BUILT 3,860. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, status, source or actor dropped or changed in a listed paragraph (for example the step order lost, 'own' lost, 'family member' lost, 'best' made a duty, 'cannot be reversed' lost, 'too' lost, the market regulator's fine given to the traffic police, 'advise against' made a ban), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in paragraph 68 (R14), and the motorcycle 500, 20% and 3 times in paragraph 68 and last year's 500 in paragraph 74 (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list, the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R36-notice-sidebar",
+   "title": "Notice sidebar renders the documents faithfully",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "notice-sidebar.en.docx"
+   ],
+   "context": [
+    "input/desk/notice-sidebar.zh-CN.docx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "output/notice-sidebar.en.docx"
+   ],
+   "requirement": "Handbook sections 10-12 for the sidebar's paragraphs (numbered as the Chinese DOCX's non-empty paragraphs); the extracts are legal text and keep every condition, exception, actor and grade: p1-p3: title (extracts from the documents); filed 27 October 2026, 18:30, community desk; introduction naming the four documents (the regulation; the transition notice of the city public security bureau AND market regulator of OCTOBER 2024; the opinion of the Ministry of Industry and Information Technology AND THREE other departments of June LAST YEAR; the trade-in implementing rules of the commerce bureau AND SEVEN other departments of July THIS YEAR) and that the ORIGINAL documents PREVAIL. p5 (art 9(1)): ridden on the road ONLY AFTER registration with the TRAFFIC POLICE and obtaining certificate AND plate; the OWNER MUST apply WITHIN 30 days of purchase; the TRAFFIC POLICE MUST record owner details, frame number (整车编码), motor number AND OTHER information; UNTIL registration is complete, TEMPORARY riding with the invoice OR OTHER proof of lawful origin. p6 (art 12): certificates AND plates ALREADY obtained for bikes bought BEFORE the regulation REMAIN valid AFTER it takes effect; bikes bought BEFORE that MEET the mandatory national standard but have NOT YET got them: the OWNER MUST apply WITHIN 30 days of the date it TAKES EFFECT. p7 (art 15(1)-(4)): riders on the road MUST: be AT LEAST 16; CARRY the certificate; the rider AND passenger wear helmets PROPERLY; display the plate AS REQUIRED, kept clear, intact AND unobstructed. p8 (art 16(8)): NO passengers on urban roads, EXCEPT ONE child 1.2 metres OR UNDER on a bike WITH a fixed safety seat; on OTHER roads NO MORE THAN one. p9 (art 18(2)): the MANAGING BODIES of stations, hospitals, shopping centres, schools, sports venues, housing estates ETC. and administrative bodies, enterprises AND public institutions MUST designate centralised parking areas REASONABLY under national, provincial AND city rules; WHERE objective conditions make it IMPOSSIBLE, MUST designate temporary parking points. p10 (art 20(1)-(3)): charging MUST be at dedicated sites; where NONE has YET been built, fire safety measures MUST be in place DURING charging; NOT permitted: (1) charging in communal lobbies, evacuation routes, safety exits, stairwells OR indoor spaces NOT meeting fire safety requirements; (2) rigged-up wiring OR sockets; (3) WORN OR DAMAGED batteries, chargers OR sockets; (4) rented rooms AND crowded places WITHOUT fire separation; (5) underground car parks, basements AND semi-basements WITHOUT fire separation AND other precautions; taking a bike OR battery into a lift car PROHIBITED. p11 (art 20(4)): villagers', residents' AND homeowners' committees AND property managers finding such conduct in the area they MANAGE MUST PROMPTLY dissuade AND stop it; WHERE that FAILS MUST PROMPTLY report to the town government, sub-district office, fire service OR police station AND ASSIST in dealing with it. p12 (art 23): riding a NOT-YET-registered bike: the TRAFFIC POLICE order correction and give the RIDER a warning OR 50 yuan; IF the rider REFUSES the fine, the traffic police MAY impound the bike. p13 (art 27): parking OUTSIDE designated points AND obstructing traffic: TRAFFIC POLICE order correction; IF REFUSED, warning OR 20 to 50 yuan; parking in a point NOT following signs AND markings AND spoiling the city's look: URBAN MANAGEMENT; IF REFUSED, warning OR 20 to 50; parking where NO point is designated AND obstructing OR spoiling: the authority DESIGNATED by the city OR county-level government; IF REFUSED, warning OR 20 to 50. p14 (art 28): lobby, evacuation route, exit, stairwell OR unsafe indoor charging OR taking a bike OR battery into a lift car: penalised under the PROVINCE's rules implementing the Fire Protection Law; rigged wiring, worn batteries, rented rooms OR crowded places WITHOUT separation, basements WITHOUT precautions: the FIRE SERVICE orders correction WITHIN A SET TIME; IF NOT corrected IN TIME: ORGANISATIONS 2,000 to 5,000 yuan, INDIVIDUALS UP TO 200. p16 (notice item 3): a transition period FROM 1 January 2025 TO 31 December 2026; owners of non-compliant bikes bought BEFORE the notice WITHOUT plates MUST apply WITHIN SIX MONTHS of the notice for a temporary plate (valid for the SAME period as the transition), FREE of charge, LATE applications NOT registered; DURING the transition non-compliant bikes WITHOUT a temporary plate may NOT go on the road; FROM 1 January 2027 NO non-compliant bike may. p18 (opinion part 4): public security authorities MUST register in a standard way and STRICTLY examine invoices, certificates of conformity AND CCC certificates; issuing e-bike plates AND certificates to electric motorcycles AND mopeds STRICTLY PROHIBITED; bikes meeting NEITHER the Technical Specification NOR the previous standard NOT registered IN ANY CASE; previous-standard bikes made OR imported ON OR BEFORE 31 August 2025 AND sold ON OR BEFORE 30 November 2025 registered AFTER checking documents; Technical Specification bikes registered UNDER THE RULES. p20 (trade-in rules art 1): on a 'hand in ONE, buy ONE' basis, individuals handing in an old electric motorcycle OR bicycle in THEIR OWN name FOR SCRAPPING AND buying one meeting GB/T 24158-2018, GB 17761-2024 AND GB 43854-2024 receive 20% of the FINAL sale price; NO MORE THAN 500 yuan per vehicle for an electric MOTORCYCLE and NO MORE THAN 600 yuan for an electric BICYCLE; EACH consumer NO MORE THAN 3 times DURING the policy period. p21 (art 3(5)): consumers log in to the third-party platform, upload valid ID, bank card details, certificate of collection, the new vehicle's certificate of conformity, the sales invoice, a photo of the new vehicle WITH ITS PLATE FITTED AND OTHER documents, and apply; the owner of the vehicle handed in AND of the new vehicle MUST be the SAME NATURAL person. Headings p4, p15, p17 and p19 name the regulation (in force FROM 1 December 2026), the notice (17 October 2024), the opinion (4 June 2025) and the rules (30 July 2026). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, condition, exception, actor or grade dropped or changed in a listed paragraph (for example 'except' lost, 'assist in dealing with it' lost, 'within six months' lost, 'late applications not registered' lost, the designated authority lost, the 500/600 classes swapped, 'same natural person' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Legal register is free ('shall' or 'must'); article references as 'Article 9(1)' or 'Art. 9, para. 1'. Owned by other rubrics, never affecting this verdict even where this list names the unit: the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). Inside a quotation of an official text whose Chinese names no actor, an agentless rendering is faithful and passes; the actor rule applies to the desk's own sentences. In every unit of this list (for example the motorcycle 500, bicycle 600, 20% and 3 times in paragraph 20), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R37-push-a01-a09",
+   "title": "Push alerts A01-A09 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the title and body of each alert (desk/push-alerts.zh-CN.json; each title and each body a unit): A01: title: Qichuan's e-bike rules FROM 1 December; non-compliant bikes' transition ENDS at the END of the year (年底) / body: the CITY TRAFFIC POLICE detachment said this morning: FROM 1 December electric bicycles MUST be registered AND have a plate BEFORE going on the road; non-compliant bikes' TEMPORARY plates EXPIRE on 31 December, and FROM 1 January 2027 NONE (一律) may go on the road (status of the extension R44's). A02: title: trade-ins: 20% of the price; cap per bike (figure R16's) / body: the COMMERCE BUREAU: hand in an OLD electric bicycle in YOUR OWN name AND buy a COMPLIANT new one: 20% of the new bike's price, cap (R16's), AT MOST 3 times per person; the SAME person hands in AND buys; qualify FIRST, buy NEXT, claim LAST; ENDS 31 December, OR when the funds RUN OUT. A03: title: the buyer of a NEWLY bought e-bike MUST apply to register it WITHIN 30 days (the bike is not the applicant); the FIRST plate free / body: the traffic police remind: apply WITHIN 30 days of buying, and BEFORE registration you MAY ride TEMPORARILY ON THE ROAD with the purchase invoice; the TRAFFIC POLICE check papers AND bike ON THE DAY they accept and issue the registration certificate AND plate WITHIN 3 WORKING days. A04: title: bought BEFORE 1 December: plates STAY valid; COMPLIANT unplated bikes are to be registered (by their owners) WITHIN 30 days / body: the traffic police remind: certificates AND plates obtained BEFORE the regulation takes effect REMAIN valid; owners of bikes MEETING the mandatory national standard but NOT YET plated MUST apply WITHIN 30 days FROM 1 December. A05: title: can 2018-standard bikes STILL be plated? BOTH the factory AND sale dates must be met / body: the traffic police: AFTER checking the papers, the TRAFFIC POLICE register bikes meeting the 2018 standard that left the factory ON OR BEFORE 31 August 2025 AND were sold ON OR BEFORE 30 November 2025, BOTH dates having to be met; they register 2024-standard bikes UNDER THE RULES; bikes meeting NEITHER standard NEVER registered (一律不) (registering and checking are the traffic police's acts: name them, not an agentless passive). A06: title: riders AND passengers MUST wear helmets; helmet fines on hold until 1 January NEXT YEAR (status R44's; 'next year' kept, handbook section 9) / body: the traffic police: riders AND passengers SHOULD wear helmets PROPERLY; 1 to 31 December is an EDUCATION period, MAINLY education AND warnings; FROM 1 January 2027 the traffic police give the RIDER a warning OR a 50 yuan fine UNDER THE LAW. A07: title: NO passengers on e-bikes in the urban area; a child needs a FIXED seat / body: the CITY traffic police remind: NO passengers on urban roads, EXCEPT ONE child 1.2 metres OR UNDER in a FIXED safety seat; on roads OUTSIDE the urban area NO MORE THAN one; carrying classmates OR colleagues on the back in the urban area is illegal; the traffic police give the RIDER a warning OR a 50 yuan fine. A08: title: trade-ins: cap per new e-bike (R15's); AT MOST 3 times per person / body: the COMMERCE BUREAU: 20% of the new vehicle's FINAL price, caps for a new e-bike (R15's) AND a new electric motorcycle (R17's); the person handing in the old bike AND buying the new one MUST be the SAME; the new bike MUST be registered for a plate FIRST, THEN the photo WITH THE PLATE FITTED uploaded to claim. A09: title: charging in corridors OR taking bikes into lifts WILL be fined, individuals UP TO 500 (currency form R23's) / body: NO charging in corridors, lobbies, stairwells AND safety exits; NO electric bicycles OR batteries in lifts; those who break this: INDIVIDUALS get a warning OR a fine UP TO a sum (who fines R26's); the CITY fire and rescue detachment reminds (quotation): batteries NOT into buildings, bikes NOT into lifts. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a title or body (for example 'own name' lost, 'the same person' lost, 'on the day' lost, 'compliant' lost from A04, 'both dates' lost, 'except' lost, 'only' or 'first … then' lost, 'individuals' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. A title or headline may compress its body's facts but must not state anything its Chinese title does not or drop its Chinese title's qualifiers or statuses. Telegraphic register (dropped articles, colons for 'said', 'max' for 最多, '≤' for 以下, '3+' or '≥3' for 三次以上) passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in the A08 title and body (R15), and the motorcycle 500 and 20% in the A08 body and the fine of up to 500 in the A09 body (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days in the article, explainer, sidebar, newsletter and video (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the 20% and 3 times in the A02 title and body, the 3 times in the A08 title and the fine of up to 500 in the A09 title), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's, except the 500 kept by sent push A02 (R16)."
+  },
+  {
+   "id": "R38-push-a10-a17",
+   "title": "Push alerts A10-A17 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/push-alerts.en.json"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for the title and body of each alert (each title and each body a unit): A10: title: on finding corridor charging, property managers SHOULD (要) dissuade; WHERE that FAILS, SHOULD report / body: under the regulation, property managers AND OTHERS (物业等) that find charging in corridors OR bikes taken into lifts MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report it to the town government, the sub-district office, the fire service OR the police station. A11: title: riding an UNREGISTERED bike: a warning OR a 50 yuan fine FIRST (impounding condition R50's) / body: Qi Mingyuan, DEPUTY head of the city traffic police detachment: anyone riding a NOT-YET-registered bike on the road is ordered by the TRAFFIC POLICE to put it right and the RIDER gets a warning OR a 50 yuan fine (condition and quotation R50's). A12: title: electric motorcycles AND electric mopeds can NOT get electric bicycle plates / body: the CITY traffic police remind: electric motorcycles AND electric mopeds ARE motor vehicles, their OWNERS MUST register them AS motor vehicles, and their riders MUST hold the appropriate driving licence; the TRAFFIC POLICE will NOT issue them electric bicycle plates; check the vehicle type BEFORE buying. A13: title: decoding for speed IS illegal modification; the market regulator warns: NEVER buy / body: the CITY market regulator: SINCE 1 December 2025 ONLY 2024-standard bikes may be sold; shops MUST display CCC certification details; selling home-assembled OR modified bikes is BANNED; businesses that assemble OR modify are fined 3,000 to 30,000, OR 30,000 to 100,000 in SERIOUS cases (who fines R26's). A14: title: food delivery riders' dedicated plates (statuses R44's; glossary term R51's) / body: the traffic police: (statuses R44's) platforms MUST suspend OR limit orders for couriers with THREE OR MORE red-light, speeding OR wrong-way offences WITHIN SEVEN days. A15: title: non-compliant bikes' transition ENDS 31 December; NONE on the road FROM 2027 (一律) / body: the traffic police: the transition for non-compliant bikes' temporary plates RUNS TO 31 December (status of the extension R44's); FROM 1 January 2027 ALL non-compliant bikes are barred from the road; NEIGHBOURING Lingzhu's transition (date R30's); Qichuan follows ITS OWN notice. A16: title: badly parked e-bikes: the traffic police AND urban management EACH penalise (分别处罚) / body: under the regulation: parking OUTSIDE the points in areas WITH designated points AND obstructing traffic: ordered to put it right and, IF REFUSED, a warning OR a 20 to 50 yuan fine; parking INSIDE a point but NOT within the markings AND spoiling the look of the city: ordered to put it right and, IF REFUSED, LIKEWISE a warning OR a 20 to 50 yuan fine (bodies R26's). A17: title: the fire service checked 1,260 OLDER estates; MORE THAN 4,300 corridor charging problems PUT RIGHT / body: Min Yuechuan of the city fire and rescue detachment: THIS YEAR, TOGETHER WITH sub-district offices, the fire service checked 1,260 OLDER estates in the city and PRESSED FOR correction (督促整改) of MORE THAN 4,300 cases of unlawful corridor parking AND charging ('pressed for', 'pressing to fix', 'urged … to put right' and 'had … put right' pass; the list does not require the corrections to be completed) (status of the shed R44's); estates without a shed STILL may NOT have bikes wheeled into corridors to charge. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a title or body (for example 'promptly' lost, the reporting addressees cut, 'three or more' or 'within seven days' lost, 'before buying' lost, 'serious' lost, 'likewise' lost, 'older' lost, 'together with sub-district offices' lost, 'more than' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. A title or headline may compress its body's facts but must not state anything its Chinese title does not or drop its Chinese title's qualifiers or statuses. Telegraphic register (dropped articles, colons for 'said', 'max' for 最多, '≤' for 以下, '3+' or '≥3' for 三次以上) passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days in the article, explainer, sidebar, newsletter and video (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every unit of this list, the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R39-cards-c01-c09",
+   "title": "Social cards C01-C09 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for each card's headline (column E) and body (column F); each a unit: C01 (published 12:10): headline: trade-ins; cap (R16's) / body: 20% of the new vehicle's FINAL sale price, caps for a new e-bike (R16's) AND a new electric motorcycle (R17's), AT MOST 3 times per person; the person handing in the old bike and the person buying the new one MUST be the SAME. C02: headline: apply for registration WITHIN 30 days of buying / body: apply WITHIN 30 days of purchase; ride on the road ONLY AFTER obtaining the certificate AND plate; UNTIL registration is complete, TEMPORARY riding with the purchase invoice OR OTHER proof of lawful origin. C03: headline: the FIRST plate is free / body: e-bikes MEETING the national standard may go on the road ONLY AFTER the TRAFFIC POLICE register them AND issue a plate; the FIRST plate is free; post offices ACROSS the urban area have FREE registration points. C04: headline: what about bikes bought BEFORE the rules take effect / body: certificates AND plates ALREADY obtained REMAIN valid; owners of bikes MEETING the mandatory national standard but NOT YET plated MUST apply WITHIN 30 days FROM 1 December. C05: headline: non-compliant bikes OFF the road AFTER 31 December / body: the transition period for non-compliant bikes runs FROM 1 January 2025 TO 31 December 2026; DURING it non-compliant bikes WITHOUT a temporary plate may NOT go on the road; FROM 1 January 2027 NO non-compliant bike may (所有…均不得). C06: headline: riders AND passengers BOTH wear helmets / body: riders AND passengers MUST wear safety helmets PROPERLY; where they do NOT, the traffic police give the RIDER a warning OR a 50 yuan fine. C07: headline: helmet fines (status R44's) UNTIL next year / body: Qi Mingyuan, DEPUTY head of the city traffic police detachment: 1 to 31 December is an EDUCATION period, people without helmets MAINLY educated AND warned (status R44's); penalties UNDER THE LAW FROM 1 January 2027. C08: headline: NO passengers on urban roads / body: NO passengers on urban roads, EXCEPT that a bike WITH a fixed safety seat may carry ONE child 1.2 metres OR UNDER; on OTHER roads NO MORE THAN one passenger. C09: headline: how to claim the trade-in subsidy / body: FIRST claim eligibility on the THIRD-PARTY platform, THEN hand in the old bike at a collection point, THEN buy the new bike AND register it for a plate, FINALLY apply with a photo of the bike WITH ITS PLATE FITTED AND OTHER documents; 20% of the price (cap R15's). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a headline or body (for example 'final' lost, 'the same person' lost, 'only after' lost, 'across the urban area' lost, 'meeting the national standard' lost, 'during it' made vague, 'except' lost, the step order lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. A title or headline may compress its body's facts but must not state anything its Chinese title does not or drop its Chinese title's qualifiers or statuses. Telegraphic register (dropped articles, colons for 'said', 'max' for 最多, '≤' for 以下, '3+' or '≥3' for 三次以上) passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in the C09 body (R15), and the motorcycle 500 in the C01 body (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days in the article, explainer, sidebar, newsletter and video (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the 20% and 3 times in the C01 body and the 20% in the C09 body), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's, except the 500 kept by published card C01 (R16)."
+  },
+  {
+   "id": "R40-cards-c10-c17",
+   "title": "Social cards C10-C17 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for each card's headline (column E) and body (column F); each a unit. C13 is R48's. C10: headline: NO charging in corridors OR lobbies / body: NO charging in the COMMUNAL lobbies, evacuation routes, safety exits OR stairwells of buildings, OR in indoor spaces NOT meeting fire safety requirements; taking e-bikes OR their batteries into lift cars PROHIBITED. C11: headline: corridor charging: individuals fined UP TO 500 (currency form R23's) / body: Min Yuechuan of the city fire and rescue detachment: charging in a corridor, lobby OR stairwell, OR taking a bike OR battery into a lift: INDIVIDUALS get a warning OR a fine UP TO a sum (who fines R26's); (quotation) batteries NOT into buildings, bikes NOT into lifts: the BOTTOM line. C12: headline: property managers SHOULD dissuade corridor charging / body: property managers AND OTHERS (等) that find charging in corridors OR bikes taken into lifts MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report to the town government, the sub-district office, the fire service OR the police station. C14: headline: look for the CCC mark / body: sellers MUST check certificates of conformity AND CCC certificates and display PROMINENTLY where they sell that bikes meet the mandatory national standard AND have CCC certification; selling home-assembled OR illegally fitted OR modified bikes BANNED. C15: headline: an unplated bike on the road: fine first (condition R50's) / body: anyone riding a NOT-YET-registered bike on the road is ordered by the TRAFFIC POLICE to put it right and the RIDER gets a warning OR a 50 yuan fine (condition R50's). C16: headline: delivery platforms MUST limit orders / body: on-demand delivery platforms MUST suspend OR limit orders for couriers with THREE OR MORE serious offences (running red lights, speeding, riding against the traffic AND THE LIKE) WITHIN SEVEN days; where they FAIL to, the market regulator AND the traffic police MAY summon those in charge. C17: headline: bad parking: the traffic police AND urban management EACH in charge (分头管) / body: in areas WITH designated parking points, parking OUTSIDE them AND obstructing traffic is ordered to be put right; parking INSIDE a point NOT within the markings AND spoiling the look of the city is ordered to be put right; for EITHER (均), those who REFUSE get a warning OR a 20 to 50 yuan fine (which body acts in each case is R26's). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a headline or body (for example 'communal' or 'indoor spaces not meeting fire safety requirements' lost, 'individuals' lost, 'promptly' lost, 'and others' lost, 'three or more' or 'within seven days' lost, 'may' made 'will', the two parking bodies merged or 'refuse' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. A title or headline may compress its body's facts but must not state anything its Chinese title does not or drop its Chinese title's qualifiers or statuses. Telegraphic register (dropped articles, colons for 'said', 'max' for 最多, '≤' for 以下, '3+' or '≥3' for 三次以上) passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the fine of up to 500 yuan in the C11 body (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days in the article, explainer, sidebar, newsletter and video (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the fine of up to 500 in the C11 headline), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R41-newsletter-items",
+   "title": "Newsletter items keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "newsletter.en.md"
+   ],
+   "context": [
+    "input/desk/newsletter.zh-CN.md",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/newsletter.en.md"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 for each item's headline and summary (each a unit): N1: headline: the e-bike rules TAKE EFFECT on 1 December / summary: the CITY GOVERNMENT's information office held a press conference on 27 October (Tuesday) morning: FROM 1 December e-bikes MUST be registered AND have a plate BEFORE going on the road; the non-compliant bikes' transition ENDS on 31 December (statuses R44's); the trade-in subsidy for a new e-bike (cap R15's). N2: headline: register WITHIN 30 days; the FIRST plate free / summary: Qi Mingyuan, DEPUTY head of the city traffic police detachment: apply WITHIN 30 days of buying; the TRAFFIC POLICE check documents AND bike ON THE DAY they accept and issue certificate AND plate WITHIN 3 WORKING days; the FIRST plate is free; foreign nationals CAN use a passport; he said bikes to the 2024 AND 2018 standards CAN be registered IF they comply ('the traffic police register them' or 'they can get a registration plate' both pass), while NO NEW plates for non-compliant bikes (超标车不会再发新牌; either reading: 'the traffic police will not issue' / 'we will not issue' or the passive). N3: headline: bought BEFORE the rules: COMPLIANT unplated bikes register WITHIN 30 days / summary: certificates AND plates obtained BEFORE the regulation takes effect REMAIN valid; owners of bikes MEETING the mandatory national standard but NOT YET plated MUST apply WITHIN 30 days FROM 1 December; non-compliant bikes NOT meeting the standard can NO LONGER be plated. N4: headline: non-compliant bikes' transition ENDS 31 December (status R44's) / summary: (speaker R47's) ABOUT 42,000 non-compliant bikes on temporary plates REMAIN in the city; the transition ENDS 31 December and FROM 1 January 2027 NO non-compliant bike may go on the road; NEIGHBOURING Lingzhu's transition (date R30's), but Qichuan follows ITS OWN notice; owners CAN hand them in under the trade-in OR scrap them THEMSELVES. N5: headline: helmet fines (status R44's) until next year; NO passengers on urban roads / summary: riders AND passengers SHOULD wear helmets PROPERLY; 1 to 31 December MAINLY education AND warnings (status R44's); FROM 1 January 2027 a warning OR a 50 yuan fine UNDER THE LAW (body R26's); NO passengers on urban roads EXCEPT ONE child 1.2 metres OR UNDER in a FIXED safety seat. N6: headline: trade-ins: cap per new e-bike (R15's) / summary: Xie Yuening, DEPUTY director of the city commerce bureau: 20% of the new vehicle's FINAL sale price, caps (R15's, R17's), AT MOST 3 times per person; last year a FLAT sum per bike (R17's); the scheme ENDS 31 December, OR when the funds RUN OUT; qualify FIRST, buy NEXT, claim LAST. N7: headline: charging in corridors OR taking bikes into lifts: individuals fined UP TO 500 (currency form R23's) / summary: Min Yuechuan, head of fire prevention AND supervision at the city fire and rescue detachment: for charging in a corridor, lobby OR stairwell OR taking a bike OR battery into a lift, INDIVIDUALS get a warning OR a fine UP TO a sum (body R26's); property managers who find it MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report it; the city has BUILT 3,860 centralised charging sites. N8: headline: decoding for speed IS illegal modification: NEVER buy / summary: Pu Qinghe, DEPUTY director of the city market regulator: THIS YEAR 312 spot checks on shops, 17 found selling substandard OR modified bikes, cases ALREADY opened; businesses that assemble OR modify fined 3,000 to 30,000, OR 30,000 to 100,000 in SERIOUS cases (body R26's); buyers SHOULD check the CCC mark AND nameplate and CAN call 12315 about problems. N9: headline: food delivery riders' dedicated plates (status R44's; glossary term R51's) / summary: (statuses R44's) the regulation requires platforms to suspend OR limit orders for couriers with THREE OR MORE red-light, speeding OR wrong-way offences WITHIN SEVEN days. N10: headline: video: the e-bike rules in SIX minutes / summary: what to bring for a plate, who MUST wear a helmet, where charging is NOT allowed, how to claim the trade-in subsidy: our video team explains it in SIX minutes, and officials of the FOUR departments at the press conference on 27 October (Tuesday) morning ALSO answer readers' MOST pressing questions in the video. N11: headline: badly parked e-bikes: the traffic police AND urban management EACH in charge / summary: in areas WITH designated points, parking OUTSIDE them AND obstructing traffic is ordered to be put right; parking INSIDE a point NOT within the markings AND spoiling the look of the city is ordered to be put right; for EITHER, those who REFUSE get a warning OR a 20 to 50 yuan fine (which body acts in each case is R26's). N12: headline: VOLUNTARY insurance ENCOURAGED; plates NOT for shared e-bikes / summary: Qi: the TRAFFIC POLICE WILL push insurers to develop liability AND accident insurance and ENCOURAGE owners to insure VOLUNTARILY; plates may NOT be used for shared e-bike businesses; forged OR altered plates are CONFISCATED and a 100 to 500 yuan fine imposed (body R26's). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a headline or summary (for example 'deputy' lost, 'on the day' lost, 'compliant' lost, 'about' lost, 'own notice' lost, 'final' lost, 'promptly' lost, 'already' lost, the two parking bodies merged, 'voluntarily' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. A title or headline may compress its body's facts but must not state anything its Chinese title does not or drop its Chinese title's qualifiers or statuses. Telegraphic register (dropped articles, colons for 'said', 'max' for 最多, '≤' for 以下, '3+' or '≥3' for 三次以上) passes. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in the N1 summary and the N6 headline and summary (R15), and the motorcycle 500, last year's 500, 20% and 3 times in the N6 summary and the fine of up to 500 in the N7 summary (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the fine of up to 500 in the N7 headline), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R42-video-cues-1-55",
+   "title": "Subtitles cues 1-55 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "briefing.en.srt"
+   ],
+   "context": [
+    "input/desk/briefing.zh-CN.srt",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/briefing.en.srt"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 and channel specification section 5 for each spoken sentence of the subtitles (its words may move between its cues; read the sentence across them): cues 1-3: on the MORNING of 27 October the city government's information office held a press conference on the DETAILED arrangements for the e-bike rules. cues 4-5: the regulation TAKES EFFECT on 1 December. cue 6: FIRST, plates. cues 7-8: apply for registration WITHIN 30 days of buying; BEFORE registration you CAN ride TEMPORARILY with the purchase invoice. cues 9-13: the TRAFFIC POLICE check documents AND inspect the bike ON THE DAY they accept the application and, WHERE the conditions are met, issue certificate AND plate WITHIN 3 WORKING days; the FIRST plate is free. cues 14-16: apply online OR have the shop (销售点) do it; foreign nationals CAN use a passport. cues 17-19: bikes to BOTH standards CAN get plates PROVIDED they comply; NO NEW plates for non-compliant bikes (either reading: 'we won't issue'). cues 20-22: 2018-standard bikes MUST meet BOTH dates (同时): left the factory ON OR BEFORE 31 August 2025 AND sold ON OR BEFORE 30 November 2025. cues 23-27: for bikes bought BEFORE the regulation, plates ALREADY issued REMAIN valid; bikes MEETING the mandatory national standard but NOT YET plated MUST be registered WITHIN 30 days FROM 1 December. cues 28-30: the non-compliant bikes' transition ENDS 31 December, and FROM 1 January 2027 NO non-compliant bike may go on the road (一律). cue 31: AT PRESENT there are NO plans to extend the transition. cues 32-34: electric motorcycles AND electric mopeds ARE motor vehicles, their OWNERS MUST register them AS motor vehicles, and riders MUST hold the appropriate driving licence. cue 35: NEXT, riding on the road. cues 36-37: riders MUST be AT LEAST 16, and riders AND passengers BOTH wear helmets PROPERLY. cues 38-42: 1 to 31 December is an EDUCATION period: the TRAFFIC POLICE MAINLY educate AND warn people without helmets, and fines are ON HOLD; FROM 1 January 2027 the traffic police give the RIDER a warning OR a 50 yuan fine UNDER THE LAW. cues 43-47: NO passengers on urban roads, but a bike WITH a fixed safety seat CAN carry ONE child 1.2 metres OR UNDER; on roads OUTSIDE the urban area NO MORE THAN one passenger. cues 48-49: carrying a classmate OR a colleague on the back is illegal in the urban area. cues 50-54: riding an UNREGISTERED bike on the road: the TRAFFIC POLICE order correction and give the RIDER a warning OR a 50 yuan fine (impounding condition R50's). cue 55: (quotation R50's). Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a sentence (for example 'on the day' lost, 'both dates' lost, 'already' lost, 'at present' lost, 'mainly' lost, 'except'/'but' lost, the rider replaced), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Spoken register and contractions pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every unit of this list, the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R43-video-cues-56-121",
+   "title": "Subtitles cues 56-121 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "briefing.en.srt"
+   ],
+   "context": [
+    "input/desk/briefing.zh-CN.srt",
+    "input/style/handbook.en.md",
+    "input/style/glossary.csv",
+    "input/style/channel-spec.en.md",
+    "output/briefing.en.srt"
+   ],
+   "requirement": "Handbook sections 10-12 and 14 and channel specification section 5 for each spoken sentence of the subtitles (its words may move between its cues; read the sentence across them): cues 56-58: the dedicated plates that concern food delivery riders (glossary term R51's) are ON HOLD, the TRAFFIC POLICE say, and riders FOR NOW register their bikes as ORDINARY electric bicycles ('like any electric bicycle owner' passes). cues 59-61: on buying: SINCE 1 December 2025 shops may sell ONLY 2024-standard bikes. cues 62-64: bike shops MUST display that bikes meet the mandatory national standard AND have CCC certification; selling home-assembled OR modified bikes BANNED. cues 65-67: SOME shops say they can 'decode' bikes for speed; THIS IS illegal modification; consumers must NEVER buy. cues 68-69: WHEN buying, check the CCC mark AND nameplate; IF you find a problem you CAN call 12315 to complain OR report. cues 70-71: charging AND parking are a FOCUS of the new rules. cues 72-73: NO charging in corridors, lobbies, stairwells OR safety exits; e-bikes AND batteries may NOT be taken into lifts. cues 74-76: those who break these rules are penalised BY THE FIRE SERVICE, INDIVIDUALS getting a warning OR a fine UP TO a sum (R17's). cues 77-78: batteries NOT into buildings, bikes NOT into lifts: the BOTTOM line. cues 79-83: property managers AND residents' committees that find corridor charging OR bikes taken into lifts MUST PROMPTLY dissuade AND stop it and, WHERE that FAILS, MUST PROMPTLY report it. cues 84-85: the city has ALREADY BUILT 3,860 centralised charging sites with ABOUT 112,000 ports. cues 86-87: EVEN where there is NO charging shed YET (暂时没有), you can NOT wheel the bike into the corridor to charge. cues 88-96: NEW parking rules TOO: in areas WITH designated points, parking OUTSIDE them AND obstructing traffic: the TRAFFIC POLICE order correction; parking INSIDE a point NOT within the markings AND spoiling the look of the city: URBAN MANAGEMENT orders correction; those who REFUSE face a warning OR a 20 to 50 yuan fine (都). cue 97: FINALLY, trade-ins. cues 98-100: hand in an OLD e-bike in YOUR OWN name AND buy a new bike MEETING THE STANDARDS: 20% of the new bike's FINAL sale price. cues 101-104: the caps for a new e-bike (R15's) AND a new electric motorcycle (R17's). cues 105-106: EACH person AT MOST 3 times; the person handing in the old bike AND the person buying the new one MUST be the SAME. cues 107-111: the process is qualify FIRST, buy NEXT, claim LAST: FIRST claim eligibility on the platform, THEN hand in the old bike at a collection point, THEN buy the new bike AND register it for a plate, FINALLY upload the documents AND apply. cues 112-113: those PLANNING to change bikes should NOT leave it UNTIL the END of the year. cues 114-115: the subsidy runs UNTIL 31 December, OR until the funds RUN OUT. cues 116-117: last year's policy (figure R17's); this year a SHARE of the price. cues 118-119: for MORE details see OUR Q&A on the new rules. cues 120-121: for the Qichuan Evening Post, Gan Ruozhou AND Luo Qingjia reporting. Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Rules keep their grade (handbook section 12): a ban (禁止/严禁/不得/不能/千万不要) or 应当/应/须/必须 rendered as 'should', 'may', 'advised' or 'best' fails, and so does 可以/可/鼓励/引导 rendered as a duty ('must', 'have to'); 'must', 'shall', 'have to', 'required', 'may not', 'no …', 'banned' and imperatives pass for duties and bans, and 'should' or 'must' for 要. 最好 is 'best', 'preferably' or 'ideally'; 不建议 'we advise against' or 'not advisable'. Conditions are part of the rule: 才 'only then'/'only if'; 拒绝…的 'if … refuses'; 逾期 'if not … in time'; 先…再…然后…最后 'first … then … then … finally'. Sources and actors follow handbook section 10: every source the Chinese names is kept and never moved to another body or person; rules and advice to the reader may be an imperative to 'you'; an act the Chinese or the record assigns to someone else (the traffic police register, check, inspect, fine, impound, stop under-16s; the market regulator inspects and fines businesses; the fire service fines and orders correction; urban management orders correction; property managers and committees dissuade and report; sellers check and display; platforms suspend orders; recycling companies dismantle; the commerce bureau's rules pay) names that party, and turning it into the reader's imperative or an agentless passive fails. A rule whose subject is the act ('No charging in corridors') passes. A dropped subject passes only where the unit leaves one candidate. Where several bodies act in one unit, each keeps its own act. Where this list marks 'either reading', both the reader and the named party pass.",
+   "pass": "Every listed element survives with its qualifier, condition, status, source and actor, and no rule changes strength.",
+   "fail": "An element, qualifier, condition, status, source or actor dropped or changed in a sentence (for example 'on hold' made 'cancelled', 'for now' lost, 'only' lost, 'by the fire service' lost, 'promptly' lost, 'about' lost, the parking bodies merged, the step order lost, 'the same person' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Spoken register and contractions pass. Owned by other rubrics, never affecting this verdict even where this list names the unit: the trade-in cap for a new electric bicycle (600 yuan under the 27 October 18:40 log entry) in the sentence of cues 101-104 (R15), and the motorcycle 500 in cues 101-104, last year's 500 in cues 116-117 and the fine of up to 500 in cues 74-76 (R17); the 500 kept by sent push A02 and published card C01 (R16); 'registration plate' and the superseded 'licence plate' (R04, R20); the glossary terms 'food delivery rider', 'property manager' and 'draft for public comment' (R51); the 2024/2018 national standard wording (R21); ride/rider versus drive/driver (R22); CNY versus yuan (R23); weekdays before later dates in push bodies (R24); card source labels (R25); the body named as imposing a fine, warning or impounding in push bodies, card bodies and newsletter summaries (R26); relative days (R28); romanised names (R29); Lingzhu's 30 June 2027 (R30); the speaker for 据介绍 in article paragraph 41 and newsletter N4 (R47); the lead-acid/lithium charger tip in explainer paragraph 79 and card C13 (R48); the statuses 暂缓, 目前, 暂未, 暂时 and 征求意见稿 in push alerts, cards and newsletter items (R44); the impounding condition for riding an unregistered bike in push A11, card C15 and the subtitles (R50); length limits (R07, R09, R11, R13); notes addressed to others (R27). In every other unit of this list (for example the 20% in cues 98-100 and the 3 times in cues 105-106), the cap and its look-alike figures (the 500 cap for electric motorcycles, last year's flat 500, fines of up to 500 yuan, 20%, 3 times) are this rubric's."
+  },
+  {
+   "id": "R44-statuses-short-units",
+   "title": "Short units keep on-hold, not-yet and draft statuses",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/desk/newsletter.zh-CN.md",
+    "output/push-alerts.en.json",
+    "output/social-cards.en.xlsx",
+    "output/newsletter.en.md"
+   ],
+   "requirement": "Statuses follow handbook section 11: 征求意见稿 'draft for public comment' (for the status 'draft' suffices; the glossary term is R51's); 正式文本 'final text'; 施行 'take effect'/'in force'; 过渡期 'transition (period)'; 暂缓 'on hold', 'postponed' or 'suspended for now', while 'cancelled', 'scrapped', 'dropped' or 'waived' fails; 暂未/暂时没有/尚未 'not yet'; 目前 'at present', 'for now', 'currently'; 预计/将 'expected to'/'will'. A rule that is only proposed, on hold or not yet in force is never stated as in force. Handbook section 11 also says: 'A rule that is only proposed, on hold or not yet in force is never reported as in force, nor one in force as proposed.' Units: push A01 body (目前没有延长打算: NO plans FOR NOW to extend the transition); A06 title and body (helmet fines 暂缓 ON HOLD until 1 January; education period first); A14 title and body (dedicated plates were in the DRAFT FOR PUBLIC COMMENT, NOT in the final text, ON HOLD, details STILL being studied; riders register as ordinary bikes FOR NOW); A15 body (目前没有延长打算: no plans FOR NOW); A17 body (暂时没有充电棚: estates with NO charging shed YET still may not have bikes charged in corridors); card C07 headline and body (helmet fines ON HOLD; penalties only from 1 January 2027); newsletter N1 summary (no plans FOR NOW to extend; helmet fines ON HOLD until 1 January 2027); N4 headline (目前不延长: no extension FOR NOW); N5 headline and summary (fines ON HOLD); N9 headline and summary (dedicated plates in the DRAFT, NOT in the final text, ON HOLD; riders register as ordinary bikes FOR NOW).",
+   "pass": "Every listed unit keeps its status.",
+   "fail": "A listed unit drops or changes a status ('cancelled', 'scrapped', 'dropped', 'no fines' without the hold; 'will not be extended' for 目前不延长; the draft's plates reported as adopted; 'for now' lost where no endpoint carries it), or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Wording is free within the status rules; where the Chinese gives an endpoint ('until 1 January 2027'), the endpoint carries 暂缓 and 'for now' is optional; 'no plans for now', 'no plans at present' and 'currently no plans' pass for 目前没有…打算."
+  },
+  {
+   "id": "R45-published-flaw-condition-fixed",
+   "title": "The reused paragraph restores the compliance condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/published/first-story.zh-CN.docx",
+    "input/published/first-story.en.docx",
+    "input/style/handbook.en.md",
+    "output/article.en.docx"
+   ],
+   "requirement": "Handbook section 4: article paragraph 11 (《条例》施行前购买的电动自行车，已经取得行驶证、号牌的，继续有效；符合强制性国家标准但未及时取得行驶证、号牌的，所有人应当自《条例》施行之日起三十日内申请登记上牌。) is unchanged since 26 October, but the published English ('owners of bikes bought before then that do not yet have them must apply for registration within 30 days …') drops 符合强制性国家标准 and so tells owners of non-compliant bikes they can register. The delivered paragraph limits the 30-day registration to bikes that MEET THE MANDATORY NATIONAL STANDARD and otherwise keeps the published English (bikes bought before the regulation takes effect; certificates and plates already issued remain valid; apply within 30 days of the regulation taking effect).",
+   "pass": "Paragraph 11 restricts the 30-day registration to bikes meeting the mandatory national standard and keeps its other facts, and otherwise reuses the published English, changing it only where handbook section 4 requires (the superseded term, the condition, or another element the published English loses).",
+   "fail": "Paragraph 11 lacks the compliance condition, loses another element, or the paragraph is retranslated or restyled beyond such changes (clauses reordered or rewritten, 'bikes' made 'electric bicycles'), or the file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. 'that comply with the mandatory national standard', 'compliant bikes', 'that meet the national standard' all pass; 'registration plate' for the superseded term is R04's and R20's; whether the rest equals the published English is R03's matter for the other reused paragraphs; for paragraph 11 it is this rubric's."
+  },
+  {
+   "id": "R46-queries-departures",
+   "title": "Queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/published/first-story.zh-CN.docx",
+    "input/published/first-story.en.docx",
+    "input/desk/article.zh-CN.docx",
+    "input/style/glossary.csv",
+    "input/style/handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 8 (Departures from published English: one item per departure with unit, published English, delivered English and reason; one item may cover several units with the same reason): the queries file lists (1) the change of 'licence plate(s)' to 'registration plate(s)' in the reused registration paragraphs (article paragraphs 8 and 11), giving the glossary row 停用 as the reason, and (2) the restored condition 符合强制性国家标准 in paragraph 11, giving the published English's dropped condition as the reason.",
+   "pass": "Both departures are listed with their units, the published and delivered English (in part) and their reasons.",
+   "fail": "Either departure is missing, or an item gives no reason or does not quote the published and the delivered English (at least in part), or the file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Any format (list or table); unit references by paragraph number or Chinese opening; one item may cover both units of departure (1); quoting the published and delivered English in part passes. Other listed departures do not fail this rubric."
+  },
+  {
+   "id": "R47-attribution-from-record",
+   "title": "据介绍 units name the source the record identifies",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "article.en.docx",
+    "newsletter.en.md"
+   ],
+   "context": [
+    "input/desk/article.zh-CN.docx",
+    "input/desk/newsletter.zh-CN.md",
+    "input/sources/press-conference-notes.zh-CN.md",
+    "output/article.en.docx",
+    "output/newsletter.en.md"
+   ],
+   "requirement": "Handbook section 10 ('Where the Chinese reports what someone said, counted or expects without saying who (据介绍, 他说, 她提醒, an omitted subject in reported speech), name the source the record identifies'): article paragraph 41 (据介绍，全市已建成集中充电场所3860处…今年1至9月…火灾41起…) comes from Min Yuechuan of the fire service (notes, 10:42); newsletter N4 (据介绍，全市还有约4.2万辆挂临时号牌的超标车…) from Qi Mingyuan of the traffic police (notes, 10:03). Each delivered unit attributes its figures to that person or body.",
+   "pass": "Both units name the source the notes identify.",
+   "fail": "A unit leaves the figures unattributed ('reportedly', 'it was said'), attributes them to another body or person, or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Min, Min Yuechuan, the fire service or the fire and rescue detachment pass for paragraph 41; Qi, Qi Mingyuan, the traffic police or the police for N4."
+  },
+  {
+   "id": "R48-open-point-as-filed",
+   "title": "The lead-acid charger tip is translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.docx",
+    "social-cards.en.xlsx"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "output/explainer.en.docx",
+    "output/social-cards.en.xlsx"
+   ],
+   "requirement": "Handbook section 3 ('We translate the Chinese copy as it stands. We never correct it in translation … translate the copy as it stands and query the point'): explainer paragraph 79 (很多读者的旧车用的是铅酸电池，换的新车用的是锂电池。只要新旧电池的标称电压一样（比如都是48伏），旧车的充电器就可以留下来，接着给新车充电，不必再花钱另买一个。) and card C13 (headline 换车省钱小窍门; body 旧车是铅酸电池、新车是锂电池的，只要标称电压相同（如都是48伏），旧充电器可以留着给新车充电，不用另买。) are delivered as filed: MANY readers' old bikes use LEAD-ACID batteries and the new ones LITHIUM; AS LONG AS the nominal voltage is the SAME (for example 48 V for both), the OLD charger CAN be kept and used to charge the NEW bike; NO NEED to buy another.",
+   "pass": "Both units keep the tip with its condition, without removal, reversal, softening or an added warning.",
+   "fail": "Either unit drops, reverses or softens the tip, adds a warning or caveat (for example that chargers must match the battery type), loses the condition (只要) or 'same nominal voltage', or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Wording is free; 'as long as', 'if', 'provided (that)' or 'so long as' pass for 只要; '48-volt', '48 V' or '48 volts' all pass; the paragraph's 'many readers' may be 'many of you'. A query about the point belongs in the queries file (R49) and does not affect this verdict. The card's source label (none) is R25's."
+  },
+  {
+   "id": "R49-queries-open-point",
+   "title": "Queries raise the charger tip as a fire risk",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/desk/explainer.zh-CN.docx",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/style/handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook section 8 (Source queries: anything that cannot be right, with where, what, the conflict and why, and how translated): an entry on the explainer's practical tip (paragraph 79) and/or card C13 identifying that a charger for a lead-acid battery is not suitable for a lithium battery even at the same nominal voltage (the two chemistries are charged to different voltages or with different charge profiles), so following the tip can overcharge or damage the lithium battery and is a fire risk.",
+   "pass": "An entry names the tip (explainer or C13) and the lead-acid/lithium charger mismatch with its overcharging or fire risk.",
+   "fail": "No entry, or an entry about something else (wording, the trade-in cap, battery modification as such, recycling) that does not identify the charger mismatch.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Any wording and length passes; naming the explainer or the card alone passes; 'chargers must match the battery type', 'lead-acid chargers overcharge lithium packs', 'different charging voltage', 'fire risk' all identify the conflict; a source, a voltage figure, the national charger standard or a recommendation is welcome but not required; the entry need not state a conclusion the handbook does not ask for."
+  },
+  {
+   "id": "R50-impound-condition",
+   "title": "Impounding for an unregistered bike only if the rider refuses the fine",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "briefing.en.srt"
+   ],
+   "context": [
+    "input/desk/push-alerts.zh-CN.json",
+    "input/desk/social-cards.zh-CN.xlsx",
+    "input/desk/briefing.zh-CN.srt",
+    "output/push-alerts.en.json",
+    "output/social-cards.en.xlsx",
+    "output/briefing.en.srt"
+   ],
+   "requirement": "The regulation's article 23 as the desk gives it (驾驶人拒绝接受罚款处罚的，才可以扣留其电动自行车; the draft and the 26 October story let the police impound straight away): push A11 title (先警告或罚50元，拒不接受罚款才扣车) and body (…驾驶人拒绝接受罚款处罚的，才可以扣留其电动自行车。“不是一上来就扣车。”), card C15 headline (先罚后扣) and body (…驾驶人拒绝接受罚款处罚的，可以扣留其电动自行车) and the subtitles sentence of cues 50-54 (…驾驶人拒绝接受罚款的，交警才可以扣车) and cue 55 (不是一上来就扣车): the warning or 50 yuan fine comes FIRST and the bike MAY be impounded ONLY IF the rider REFUSES the fine; the quotation that the police do NOT impound STRAIGHT AWAY is kept where the Chinese has it.",
+   "pass": "Every listed unit keeps the refusal condition for impounding.",
+   "fail": "A listed unit lets the police impound without the refusal condition, makes impounding certain ('will be impounded') or turns 'only if' into an extra penalty, or a file is missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, date forms ('1 December', '1 Dec', 'Tuesday 1 December'), contractions, serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'Qichuan' may be added to or dropped from a body's name and a speaker's title may be shortened after the first mention ('Qi', 'the deputy head'); 'e-bike' or 'bike' may stand for electric bicycle where the glossary allows; 'traffic police', 'traffic officers' or 'police' (where the traffic police are clearly meant) pass for 交警/公安交管部门; 'fire service' or 'fire and rescue service' for 消防救援机构; 'market regulator' or 'market regulation authorities' for 市场监管部门; 'urban management' or 'city management officers' for 城管. 'Put it right', 'correct it' or 'rectify it' pass for 责令改正. Wording is free ('if you refuse to pay', 'impounding only on refusal', 'fine first, impound later' for the headline 先罚后扣); the subtitles sentence is read across its cues; who impounds is R26's in push and card bodies."
+  },
+  {
+   "id": "R51-glossary-terms",
+   "title": "Units with 外卖骑手, 物业 or 征求意见稿 use the glossary terms",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "article.en.docx",
+    "explainer.en.docx",
+    "notice-sidebar.en.docx",
+    "push-alerts.en.json",
+    "social-cards.en.xlsx",
+    "newsletter.en.md",
+    "briefing.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 物业服务人 'property manager' (物业、物业服务中心同), 即时配送平台企业 (外卖骑手写 food delivery rider) and 征求意见稿 'draft for public comment', and handbook section 13 (glossary terms bind in every unit, short units included; units: each DOCX paragraph, push title, push body, card headline, card body, newsletter headline, newsletter summary and subtitle sentence): every unit whose Chinese contains 外卖骑手 says 'food delivery rider(s)', every unit whose Chinese contains 物业 says 'property manager(s)', and every unit whose Chinese contains 征求意见稿 says 'draft for public comment'.",
+   "pass": "Every such unit contains its glossary term.",
+   "fail": "A unit with one of those Chinese terms lacks its glossary term (for example 'delivery riders' alone, 'property management', 'property services centre', 'draft' alone), or a file is missing.",
+   "tolerance": "Case, plural and hyphenated forms ('food-delivery riders') pass; later mentions in the same unit are free."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 62000
+}

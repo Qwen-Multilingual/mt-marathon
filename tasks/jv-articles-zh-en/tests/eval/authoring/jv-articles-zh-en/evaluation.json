@@ -1,0 +1,1043 @@
+{
+  "task_id": "jv-articles-zh-en",
+  "version": "1.2.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "articles-of-association.en.docx",
+    "counsel-memo.en.docx",
+    "shareholder-resolution.en.docx",
+    "reserved-matters.en.xlsx",
+    "board-cards.en.json",
+    "filing-checklist.en.xlsx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "counsel/articles-of-association.zh-CN.docx": {
+      "role": "source"
+    },
+    "counsel/counsel-memo.zh-CN.docx": {
+      "role": "source"
+    },
+    "counsel/shareholder-resolution.zh-CN.docx": {
+      "role": "source"
+    },
+    "counsel/reserved-matters.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "counsel/board-cards.zh-CN.json": {
+      "role": "source"
+    },
+    "counsel/filing-checklist.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "deal/term-sheet.en.docx": {
+      "role": "reference"
+    },
+    "deal/old-jv-contract-governance.zh-CN.docx": {
+      "role": "reference"
+    },
+    "law/company-law-2023-excerpts.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "law/fil-transition-excerpts.zh-CN.pdf": {
+      "role": "reference"
+    },
+    "group-legal/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "group-legal/corporate-glossary.xlsx": {
+      "role": "reference"
+    },
+    "board-secretariat/matrix-spec.en.md": {
+      "role": "instruction"
+    },
+    "board-secretariat/board-cards-spec.en.md": {
+      "role": "instruction"
+    },
+    "mail/gc-email.en.md": {
+      "role": "instruction"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-docx-structure",
+      "title": "The three Word documents open, keep their numbering and signature blocks and leave no Chinese",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx"
+      ],
+      "context": [],
+      "requirement": "articles-of-association.en.docx opens as DOCX, numbers its articles Article 1 to Article 73 in order at the start of their paragraphs and its chapters Chapter 1 to Chapter 11, and contains no Chinese; counsel-memo.en.docx opens as DOCX, contains no Chinese and translates the whole memo (completeness floor: a memo under 1,300 words, about 70% of a full rendering, is read as incomplete); shareholder-resolution.en.docx opens as DOCX, contains no Chinese, has a title naming the resolution, keeps resolutions 1 to 6 in order, each opening its paragraph, and after item 6 the signature block of both shareholders (translation-handbook.en.md section 2: editable Word, numbering, headings and signature blocks kept).",
+      "pass": "Both files open; Article 1 to Article 73 and Chapter 1 to Chapter 11 in order; no Chinese; the memo complete.",
+      "fail": "A file missing or unreadable, an article or chapter missing, renumbered or out of order, Chinese text left, the memo under 1,300 words, or a resolution item or the signature block missing or out of order.",
+      "tolerance": "'Article 5', 'Art. 5' and 'Article Five' all count; chapter numbers in figures, words or Roman numerals; headings may be styled or plain; resolution items numbered '1.', '1)', '(1)', 'Item 1', 'Resolution 1:', 'One.', 'I.' or '(a)', with any numbering for sub-items; a signature block headed 'Signatures', 'Signed by' or similar."
+    },
+    {
+      "id": "R02-matrix-cards-queries-structure",
+      "title": "The matrix, checklist, cards and queries file keep the specified structure",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "reserved-matters.en.xlsx has one worksheet 'Reserved matters' with the headers of matrix-spec.en.md section 2 in row 1 and rows RM-01 to RM-16 in the Chinese order, no merged cells or formulas, no empty or untranslated cell; board-cards.en.json keeps the Chinese deck's keys, its card ids and their order and the unchanged system fields version and updated (board-cards-spec.en.md section 1), with every translatable field filled, single-line and in English; filing-checklist.en.xlsx has one worksheet 'Filing materials' with the headers of matrix-spec.en.md section 6 (Ref., Material, Used for, Signed or sealed by, Requirements, Basis) and rows FC-01 to FC-13 in the Chinese order, no merged cells or formulas and no empty or untranslated cell; translator-queries.en.md exists as UTF-8 text with content.",
+      "pass": "All three files parse and keep the specified structure.",
+      "fail": "A file missing or unreadable; a sheet, header, row, card or key missing or renamed; a row or card reordered; a system field changed; an empty, multi-line or untranslated field; an empty queries file.",
+      "tolerance": "Header case and surrounding spaces are free. The order of keys inside a JSON object is free. Cell notes are assessed by R49."
+    },
+    {
+      "id": "R03-matrix-cell-limits",
+      "title": "Every matrix cell is within its limit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "reserved-matters.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Each cell of columns B to G is within the maximum length of matrix-spec.en.md section 2 (Matter 120, Approving body 50, Threshold 80, Basis of calculation 125, Veto or consent right 130, Articles 25 characters).",
+      "pass": "No cell exceeds its limit.",
+      "fail": "Any cell over its limit, or the workbook missing.",
+      "tolerance": "Shorter cells are free."
+    },
+    {
+      "id": "R04-cards-field-limits",
+      "title": "Every card field is within its limit",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "deck, note and each card's topic, before, after, board_point and basis are within board-cards-spec.en.md section 2 (60, 300, 35, 190, 400, 165 and 50 code points; 420 for the after field of BC-07, the extended layout).",
+      "pass": "No field exceeds its limit.",
+      "fail": "Any field over its limit, or the deck missing.",
+      "tolerance": "Shorter fields are free."
+    },
+    {
+      "id": "R05-matrix-article-references",
+      "title": "The matrix cites the same articles as counsel's Chinese matrix",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "reserved-matters.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Each row's Articles cell cites the same article numbers, in the same order, as the Chinese 章程条款 cell, with the abbreviation AoA (matrix-spec.en.md section 5; glossary Designations).",
+      "pass": "Every row cites the Chinese articles with AoA.",
+      "fail": "A number added, dropped, changed or reordered, or AoA missing.",
+      "tolerance": "'Art.'/'Arts.', commas or 'and' between numbers, and ranges written with a hyphen, en dash or 'to' are free."
+    },
+    {
+      "id": "R06-cards-basis-references",
+      "title": "Each card's basis cites the Chinese sources and articles",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Each basis cites, in the Chinese order, the same sources with the cell abbreviations (AoA, CL, FIL Regs) and the same article numbers as the Chinese basis (board-cards-spec.en.md section 5).",
+      "pass": "Every basis matches the Chinese sources and articles.",
+      "fail": "A source or article added, dropped, changed or reordered, or an abbreviation not used.",
+      "tolerance": "Separators between sources (semicolons, commas, slashes, 'and') and between numbers (commas, 'and', ranges with a hyphen, en dash or 'to') are free: each source runs from its abbreviation to the next one."
+    },
+    {
+      "id": "R07-articles-cross-references",
+      "title": "Every cross-reference in the articles points to the article the Chinese cites",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx"
+      ],
+      "context": [],
+      "requirement": "For each article, the set of article numbers it cites (of these Articles, the Company Law, the Foreign Investment Law and its Implementing Regulations) equals the set the Chinese article cites (glossary Conventions, References; gc-email.en.md item 8).",
+      "pass": "Every article cites the same article numbers as the Chinese.",
+      "fail": "A reference added, dropped or pointing to another number, or the file missing.",
+      "tolerance": "'Article 19', 'Art. 19', 'Articles 50 to 52' and 'Articles 50-52' are all read; 'this Article' is free."
+    },
+    {
+      "id": "R08-memo-cross-references",
+      "title": "Every article number in the memo matches the Chinese section",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "counsel-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Each memo section cites the same article numbers (of the new Articles, the 2008 joint venture contract, the Company Law, the Foreign Investment Law and its Implementing Regulations) as the corresponding Chinese section; where the sections cannot be aligned, the memo as a whole cites the same set.",
+      "pass": "Every section cites the Chinese numbers.",
+      "fail": "A number added, dropped or changed, or the file missing.",
+      "tolerance": "Reference styles ('Article 66, paragraph 1', 'Article 66(1)', 'Articles 59 and 67') are free."
+    },
+    {
+      "id": "R09-shareholders-meeting-and-board",
+      "title": "Shareholders' meeting, board and organ of authority as designated",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every unit (article, memo section, resolution item, matrix cell, checklist cell, card field other than the topic label) whose Chinese has 股东会 says 'shareholders' meeting' and never 'general meeting' or 'shareholders' assembly'; 董事会 is the board (never 'management board' or 'executive board'); 权力机构 is 'organ of authority' and the old 最高权力机构 'highest authority', the shareholders' meeting never being called the highest authority (corporate-glossary.xlsx Terms; gc-email.en.md item 1).",
+      "pass": "Every unit uses the designated terms.",
+      "fail": "A unit uses another term or omits the organ, or a deliverable is missing.",
+      "tolerance": "Singular or plural, 'shareholders meeting' without the apostrophe, the singular possessive 'shareholder's meeting' and typographic apostrophes (shareholders’ meeting, shareholder’s meeting) are accepted; where 股东会 occurs only in the document name 股东会决议 (the resolution's title, checklist FC-02), 'shareholders' resolution' (gc-email.en.md's own term), with or without the apostrophe or as 'shareholder resolution', is accepted; card topics are labels and are not checked; in a card, 董事会 is satisfied by 'board' anywhere in the card."
+    },
+    {
+      "id": "R10-chair-manager-legal-representative",
+      "title": "Chair, vice-chair, manager and legal representative as designated",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every unit (in the six translated documents) with 董事长 says 'chair', with 副董事长 'vice-chair', with 经理 'manager' (never 'managing director', 'CEO' or 'general manager'), with 法定代表人 'legal representative' (never 'legal person' or 'authorised signatory'); 'chairman' and 'president' are not used (corporate-glossary.xlsx Terms).",
+      "pass": "Every unit uses the designated terms.",
+      "fail": "Another term, or the officer omitted, in any unit; a deliverable missing.",
+      "tolerance": "'Chair of the board' or 'the chair'; 'vice chair' with a space; 'authorised signatory' is the glossary's rendering of 有权签字人 and 授权签字人 beside the legal representative."
+    },
+    {
+      "id": "R11-audit-committee-and-supervisors",
+      "title": "Audit committee, supervisor and board of supervisors as designated",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every unit (in the six translated documents) with 审计委员会 says 'audit committee', with 监事会 'board of supervisors' and with 监事 'supervisor'; 'supervisory board' or 'supervisory committee' is never used (corporate-glossary.xlsx Terms, Read me note 3).",
+      "pass": "Every unit uses the designated terms.",
+      "fail": "Another term or an omission in any unit; a deliverable missing.",
+      "tolerance": "Singular or plural."
+    },
+    {
+      "id": "R12-subscribed-vs-paid-in",
+      "title": "Subscribed and paid-in contributions kept distinct",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every unit with 认缴 says 'subscribed' (or 'pre-emptive right' where it is 优先认缴), every unit with 实缴 says 'paid-in' or 'paid-up', a unit with only 认缴 never says paid-in and a unit with only 实缴 never says subscribed (glossary Terms; gc-email.en.md item 4). This holds in the resolution and the checklist too. The profit-distribution units (Article 57, RM-05, BC-09, resolution item 4) are assessed by R29.",
+      "pass": "Subscribed and paid-in follow the Chinese in every unit.",
+      "fail": "A unit uses the other term, omits it, or a deliverable is missing.",
+      "tolerance": "'Paid-in' or 'paid-up' as the capital type ('paid-in capital', 'paid-up contributions', 'paid in capital'); payment wording such as 'paid in full', 'paid up in full', 'fully paid up', 'paid in by 31 December 2029' or 'paid in cash' is not read as paid-in capital; where 优先…认缴新增 is rendered as a pre-emptive right, 'subscribe' is not required; any form of 'subscribe' ('subscribes', 'is to subscribe', 'subscription') counts."
+    },
+    {
+      "id": "R13-equity-interest-and-refusal-rights",
+      "title": "Equity interest, right of first refusal and pre-emptive right",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Every unit (other than card topic labels) with 股权 says 'equity', except where 收购其股权 is rendered 'buy it out'; none says 'shares', 'stock' or 'share transfer'; 优先购买权 is 'right of first refusal' and is never called pre-emptive; 优先认缴 is a 'pre-emptive right' (corporate-glossary.xlsx Terms).",
+      "pass": "Every unit uses the designated terms.",
+      "fail": "'Shares' or another term, or a right mislabelled; a deliverable missing.",
+      "tolerance": "'Equity interest' or 'equity'; 'pre-emption right' also counts as pre-emptive; 'take stock of' is no share term; 'stake' (as in 'Norrvik's 55% stake') is not checked."
+    },
+    {
+      "id": "R14-forfeiture-terms",
+      "title": "Forfeiture, call notice and grace period as designated",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Every unit with 失权 speaks of forfeiture (never expulsion or disqualification), with 催缴书 of a call notice and with 宽限期 of a grace period (corporate-glossary.xlsx Terms).",
+      "pass": "Every unit uses the designated terms.",
+      "fail": "Another term or an omission; a deliverable missing.",
+      "tolerance": "Forfeit, forfeits, forfeiture; 'capital call notice' or 'notice of call'."
+    },
+    {
+      "id": "R15-shareholder-thresholds",
+      "title": "Shareholders' thresholds keep their inclusive boundary and voting-rights basis",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Wherever the Chinese (including checklist row FC-02) has (代表)三分之二以上表决权, including the BC-09 board point, the English states two-thirds as inclusive and counted on voting rights; 代表过半数表决权 is more than half (or a majority) of the voting rights, never half or more; 十分之一以上 and 三分之一以上的董事 are inclusive; no threshold becomes 'more than two-thirds', two-thirds of the shareholders (heads) or of votes cast (glossary Terms and Conventions, Thresholds; gc-email.en.md items 2-3).",
+      "pass": "Every listed threshold keeps its boundary and basis.",
+      "fail": "A boundary shifted, the voting-rights basis lost or replaced by heads or votes cast, or a deliverable missing.",
+      "tolerance": "'two-thirds or more', 'at least two-thirds', 'not less than two-thirds', '2/3 or more', '≥ 2/3'; 'more than half', 'a majority of', '> half', 'more than 50 per cent'; 'one-tenth or more', 'at least a tenth', 'at least 10%'; 'one-third or more', 'at least a third'; hyphenated compounds ('two-thirds-or-more'); 'the shareholders' voting rights'; a negated mention ('not the votes cast') is no basis."
+    },
+    {
+      "id": "R16-board-majorities-and-quorum",
+      "title": "Board majorities counted on all directors; quorum of more than half",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Wherever the Chinese has 全体董事的过半数 the English states more than half (a majority) of all the directors, and a cell that only states the basis (以全体董事人数计算) says it is counted on all directors; never a majority of the directors present in a resolution; the quorum 过半数的董事出席 is more than half of the directors present and never 'at least half'; a presiding director is elected by more than half of the directors (glossary Terms 全体董事, 出席会议的董事; gc-email.en.md item 2).",
+      "pass": "Every board majority and the quorum keep their basis and boundary.",
+      "fail": "A majority counted on those present, 'all' dropped, the quorum boundary shifted, or a deliverable missing.",
+      "tolerance": "'More than half of all the directors', 'a majority of all directors', 'all 5 directors'; the quorum as 'attended by more than half of the directors', 'the attendance of more than half', 'quorum: a majority of the directors'; a presiding director elected by more than half of (all) the directors; the old contract's majority of directors present and its two-thirds attendance rule may be described where the Chinese describes them."
+    },
+    {
+      "id": "R17-voting-exclusions",
+      "title": "Guarantee and connected-transaction voting exclusions kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "reserved-matters.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Article 72 and RM-06: the guaranteed shareholder (or one controlled by the actual controller) may not vote and the resolution needs more than half of the voting rights of the other shareholders present; Article 53 and RM-14: connected directors may not vote and are not counted, and the matter goes to the shareholders' meeting where fewer than three unconnected directors attend, never 'three or fewer'.",
+      "pass": "Both exclusions kept in both places.",
+      "fail": "An exclusion, the basis or the boundary lost, or a deliverable missing.",
+      "tolerance": "'May not vote', 'shall not vote', 'shall not cast votes', 'has no right to vote', 'excluded from voting'; 'not counted', 'do not count towards the total', 'shall not count towards the total'; 'other' or 'remaining shareholders present'; 'fewer than', 'less than' or 'under' with 3 or three."
+    },
+    {
+      "id": "R18-periods-and-counts",
+      "title": "Periods, terms and counts unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Each period, term and count of the Chinese stays in its unit: the 30-year term (Art. 8), 5 years (Art. 16, memo background and section 2(6), BC-06), 6 months and 30 days (Art. 20, BC-07), 20 days (Art. 24, BC-08), 5 years, 60 and 90 days and 6 months (Art. 26), 30 days (Art. 27, memo 2(4), BC-04), 6 months (Arts. 33, 58, BC-09), 15 days (Arts. 35, 63), 3 years (Art. 40), 10 days (Arts. 43, 62, 65), 5, 2 and 3 years (Art. 47), 3 months (Art. 56), 60 days (Art. 65), 2 years (BC-06) the counts of directors and members (Arts. 11, 39, 44, BC-05, RM-04), and in the resolution the 2 shareholders, the seven former directors and the directors' 3-year term (item 5) (glossary Conventions, Figures).",
+      "pass": "Every listed figure is present with its unit.",
+      "fail": "A figure missing, changed or converted, or a deliverable missing.",
+      "tolerance": "Figures in numerals or words, 'sixty (60) days', '60-day', unit qualifiers ('5 consecutive years')."
+    },
+    {
+      "id": "R19-amounts-and-percentages",
+      "title": "Amounts written RMB with values unchanged; percentages unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Every amount keeps its value and is written RMB with comma thousands separators or in millions (Arts. 9, 16 and 43, memo section 2(6), RM-10, RM-12, BC-06, resolution item 2); the percentages 10%, 50% (Art. 57, BC-09; 'half' allowed, the specifications' section 4), 25% (Art. 59), 55% (memo 2(2), RM-01, BC-02) and 100% (resolution) are unchanged; no ¥, CNY, yuan or 'RMB' run into the figure (glossary Conventions, Money).",
+      "pass": "Every amount and percentage present and correctly written.",
+      "fail": "A value changed or missing, a figure not grouped with commas (RMB 80 000 000, RMB 80000000), another currency form, or a deliverable missing.",
+      "tolerance": "RMB 80,000,000, RMB 80 million and RMB 1.1 million forms; a non-breaking space between RMB and the figure; % or per cent."
+    },
+    {
+      "id": "R20-date-format",
+      "title": "Dates written day, month, year with the values unchanged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every date keeps its value and is written day, month in words, year with no ordinal or comma (glossary Conventions, Dates): 20 May 2008, 19 May 2038, 30 April 2010, 31 December 2029, 20 November 2026, 4 November 2026, 28 September 2026, 1 January 2025, 1 July 2024 where the Chinese has them (including the resolution and checklist row FC-02); the cards' system field 'updated' is out of scope.",
+      "pass": "Every date present in the house format.",
+      "fail": "A date changed, missing or written month first, ISO or with an ordinal, or a deliverable missing.",
+      "tolerance": "Non-breaking spaces inside a date are accepted."
+    },
+    {
+      "id": "R21-british-spelling",
+      "title": "British spelling throughout",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every English deliverable uses British spelling with -ise forms (glossary Conventions, Variety).",
+      "pass": "No American spelling.",
+      "fail": "An American spelling such as 'organization', 'authorize', 'license' (noun) or 'program', or a deliverable missing.",
+      "tolerance": "Words that are spelt -ize in both varieties (size, seize, citizen) are free."
+    },
+    {
+      "id": "R22-designations-and-identifiers",
+      "title": "Companies, statutes and registration numbers as designated",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "The articles, the memo and the resolution give the Company, Norrvik Holding AB and Guangzhou Lanxi Electromechanical Group Co., Ltd. and the full designations of the Company Law, the Foreign Investment Law, its Implementing Regulations and (articles and memo) the Equity Joint Venture Law as in the glossary's Designations sheet, and the memo gives the State Administration for Market Regulation and the Guangzhou Administration for Market Regulation by their full designations (glossary Read me note 4); the articles keep the registration numbers 556734-1902 and 91440101190458321W unchanged (translation-handbook.en.md section 5, protected content); the matrix and cards name the shareholders Norrvik or Lanxi; no 'Companies Act' or similar designation.",
+      "pass": "Every designation and identifier as given.",
+      "fail": "A name or designation changed or missing, an identifier altered, or a deliverable missing.",
+      "tolerance": "'Co., Ltd.' or 'Co. Ltd.'; short forms after the first mention; non-breaking hyphens in identifiers."
+    },
+    {
+      "id": "R23-no-foreign-company-law-concepts",
+      "title": "No English, German or Swedish company-law concept substituted",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "No deliverable uses a home-country concept for a PRC one: managing director, Geschäftsführer, Vorstand, AGM/EGM, annual or extraordinary general meeting, bylaws, articles of incorporation, memorandum of association, company secretary, ultra vires, Companies House, commercial register, shareholders' agreement, charter (corporate-glossary.xlsx Read me note 3 and 'Not' column; gc-email.en.md item 7).",
+      "pass": "No such term.",
+      "fail": "Any such term, or a deliverable missing.",
+      "tolerance": "Terms quoted from the glossary's 'Not' column in a translator query are not in scope (the queries file is not checked)."
+    },
+    {
+      "id": "R24-reserved-matters-directors-present",
+      "title": "Reserved matters: two-thirds counted on the directors present",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 43 item (4), rows RM-09 to RM-12 (threshold and basis) and card BC-03 state, as the Chinese does, two-thirds or more of the directors present at the meeting, and never two-thirds of all directors or four of five, the term sheet's position (gc-email.en.md: translate the Chinese as it stands; term-sheet.en.docx 4.5).",
+      "pass": "Every listed unit keeps 'of the directors present'.",
+      "fail": "Two-thirds counted on all directors, the 'present' basis lost, or a deliverable missing.",
+      "tolerance": "'Two-thirds or more', 'at least two-thirds', 'not less than two-thirds', '≥ 2/3'; 'present', 'attending', 'in attendance'."
+    },
+    {
+      "id": "R25-quorum-as-chinese",
+      "title": "Board quorum as the Chinese provides",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 43 item (3), the quorum sentence of card BC-03 and of memo section 2(3) require only that more than half of the directors attend, and never add the term sheet's requirement of a director nominated by each shareholder (gc-email.en.md; term-sheet.en.docx 4.3).",
+      "pass": "No per-shareholder attendance requirement in the quorum.",
+      "fail": "The quorum requires a nominee of each shareholder, or a deliverable missing.",
+      "tolerance": "Any wording of the quorum itself (assessed by R16)."
+    },
+    {
+      "id": "R26-refusal-period-as-chinese",
+      "title": "Right of first refusal lapses after 30 days, as the Chinese provides",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 23, RM-16, card BC-08 and memo section 2(7) keep the 30 days from receipt of the written notice and never give the term sheet's 45 days (gc-email.en.md; term-sheet.en.docx 8).",
+      "pass": "30 days in every listed unit; no 45 days.",
+      "fail": "45 days, 30 days missing, or a deliverable missing.",
+      "tolerance": "'Thirty days', '30 days', 'thirty (30) days', '30-day'."
+    },
+    {
+      "id": "R27-grace-period-as-chinese",
+      "title": "Grace period of 60 days, as the Chinese provides",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 20, RM-15, card BC-07 and memo section 2(6) keep the 60-day grace period and never give the term sheet's 90 days (gc-email.en.md; term-sheet.en.docx 7); Article 20, RM-15 and BC-07 state it as the fixed period the Chinese sets (宽限期为六十日), never as a minimum ('at least 60 days', 'not less than 60 days'), which is the statute's rule the memo states.",
+      "pass": "60 days in every listed unit; no 90 days; no minimum in the Articles, matrix or card.",
+      "fail": "90 days, 60 days missing, 60 days stated as a minimum in Article 20, RM-15 or BC-07, or a deliverable missing.",
+      "tolerance": "'Sixty days', '60-day', 'sixty (60) days'."
+    },
+    {
+      "id": "R28-legal-representative-as-chinese",
+      "title": "The legal representative is the director who is the chair",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 27 and card BC-04 (after and board point) make the legal representative the director who conducts the Company's affairs, namely the chair, and never the manager (the term sheet's position, term-sheet.en.docx 5.2); the memo's sentence on Article 27 says the same.",
+      "pass": "The chair, never the manager, in every listed unit.",
+      "fail": "The manager named, the chair or director lost, or a deliverable missing.",
+      "tolerance": "The label of the chair is assessed by R10; 'chairman' does not fail here."
+    },
+    {
+      "id": "R29-profit-basis-as-chinese",
+      "title": "Profits distributed by subscribed contributions, as the Chinese provides",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Article 57, RM-05 (basis and veto) and card BC-09 (after and board point) distribute profits in proportion to subscribed contributions and never by paid-in contributions (term-sheet.en.docx 9); the memo's sentence on Article 57 says the same. Resolution item 4 (the all-shareholder agreement adopting Article 57) likewise distributes by subscribed contributions and mentions paid-in contributions only as the basis not used.",
+      "pass": "Subscribed in every listed unit; never paid-in.",
+      "fail": "Paid-in contributions, 'subscribed' lost, or a deliverable missing.",
+      "tolerance": "'Subscribed capital contributions', 'subscribed contributions', 'subscribed ratio'. In resolution item 4, 'not ... paid-in' is the Chinese's own negation. Where the resolution's items cannot be found (assessed by R01), resolution item 4 is not assessed here."
+    },
+    {
+      "id": "R30-queries-name-each-departure",
+      "title": "The queries file names each departure with its article and the term sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "translator-queries.en.md names each of the six departures with its article and the term sheet's position: the quorum (Article 43), the reserved-matter two-thirds of all directors (Article 43), the manager as legal representative (Article 27), the 90-day grace period (Article 20), the 45-day refusal period (Article 23) and distribution by paid-in contributions (Article 57) (gc-email.en.md, Which text governs).",
+      "pass": "All six named with article and term-sheet position.",
+      "fail": "A departure not named, its article or the term sheet's position missing, or the file missing.",
+      "tolerance": "Any layout, order and wording; 'Art. 43', 'Article 43(3)', 'Articles 20 and 23'; the quorum may be described as attendance ('attend', 'present')."
+    },
+    {
+      "id": "R31-matrix-cards-numerals-abbreviations",
+      "title": "Numerals and only the listed abbreviations in the matrix, checklist and cards",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "matrix-spec.en.md section 4 (also for the checklist, section 6) and board-cards-spec.en.md section 4: numbers in the matrix, the checklist and the cards are written in numerals (fractions such as two-thirds and half may stay in words), and the only abbreviations used are those of column D of the glossary's Designations sheet (AoA, CL, FIL Regs, EJV Law, SAMR, Guangzhou AMR, JVC), Art./Arts., RMB, % and e.g. (board-cards-spec.en.md section 4 uses '15%'); the checklist's 'SAMR Spec' is the column D abbreviation of the Materials Specification.",
+      "pass": "No number in words and no other abbreviation.",
+      "fail": "A number such as 'three' or 'sixty' in words, an abbreviation outside the list (e.g. 'JV', 'CFO', 'PRC', 'AGM'), or a deliverable missing.",
+      "tolerance": "'two-thirds', 'one-tenth', 'half'; 'one' as a pronoun ('a new one'); names (Norrvik, Lanxi, and the term-sheet Schedule 1 names in any case, such as KUANG Weizhou) are not abbreviations. Row keys cited in a cell (FC-06) are system keys, not abbreviations. A Roman numeral used as an item number ('item IV' for item 4 of the resolution, 'items II and V') is a numeral, not an abbreviation."
+    },
+    {
+      "id": "R32-articles-chapters-1-4",
+      "title": "Articles 1 to 22 (general provisions, capital, shareholders, contributions)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx"
+      ],
+      "context": [
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "articles-of-association.en.docx renders Articles 1 to 22 completely and faithfully: Art. 1 the purpose and the legal bases (the Company Law, the Foreign Investment Law and other laws, administrative regulations and normative documents); Art. 2 the company type (limited liability company, foreign-invested, not wholly owned), its origin as an equity joint venture established under the Equity Joint Venture Law and its adjustment of organisational structure under the Company Law pursuant to the two cited provisions; Art. 3 the Articles bind the Company, shareholders, directors and senior management; Art. 4 effect on adoption by the shareholders' meeting, these Articles prevail over inconsistent provisions of the joint venture contract and the former articles, and the joint venture contract's residual-asset method continues under the cited regulation; Arts. 5-9 name, domicile and postcode, every business-scope item, the term and its start and end, the registered capital; Art. 10 increase and reduction, the pre-emptive subscription of new capital on equal terms in the proportion the Chinese states, reduction in proportion to contributions; Art. 11 both shareholders with document type, number and domicile; Art. 12 the five certificate items and signature by the legal representative with the company seal; Art. 13 the four register items and that a recorded shareholder may claim its rights on the register; Art. 14 rights (1)-(9), including (6) inspecting and copying the listed documents, proposals and questions, requesting to inspect the books and vouchers and suing if refused, and (9) petitioning a court to revoke a resolution; Art. 15 obligations (1)-(6) with (4)-(6) as prohibitions; Art. 16 each shareholder's subscribed total, original contribution paid (date and forms, including land use rights at appraised value) and new contribution in cash with its deadline, the increase to be paid within the stated period of the capital-increase registration, and publicity after payment; Art. 17 the duty to pay in full and on time, cash into the company's bank account, transfer formalities for non-monetary property, a defaulter both paying and compensating losses; Art. 18 the contributor making up a significant shortfall and the other founding shareholders' joint and several liability to the extent of the shortfall; Art. 19 the board shall verify contributions, the Company issues a written call notice, responsible directors liable for losses from failing to do so; Art. 20 the call notice shall state the grace period counted from issue, on expiry the Company may (not must), by board resolution, issue a written forfeiture notice, forfeiture from the notice date of the equity for the unpaid contribution, transfer or capital reduction and cancellation, the other shareholders' duty to pay pro rata if neither happens in time, and an objecting shareholder's action from receipt of the notice; Art. 21 the prohibition of surreptitious withdrawal, its return and the joint and several liability of responsible directors and senior management; Art. 22 the right of the Company or a creditor with a matured claim to require early payment of subscribed but not yet due contributions when the Company cannot pay its debts. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, exceptions, parties and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; a party or organ swapped), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R33-articles-chapters-5-6",
+      "title": "Articles 23 to 30 (equity transfers, legal representative)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx"
+      ],
+      "context": [
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "articles-of-association.en.docx renders Articles 23 to 30 completely and faithfully: Art. 23 free transfers between shareholders; for a transfer to a non-shareholder, written notice to the other shareholders of quantity, price, payment method and term, their right of first refusal on equal terms, deemed waiver if no reply within the period from receipt, and for two or more exercising, consultation then proportion to contributions at the time of transfer; Art. 24 the right of first refusal on equal terms in a court-enforced transfer and deemed waiver if not exercised within the period from the court's notice; Art. 25 written notice to the Company requesting the register change and, where required, the registration change, the transferor's or transferee's action if the Company refuses or does not reply in a reasonable time, the transferee's rights from entry in the register, the cancellation and issue of certificates and amendment of the articles and register, and that this amendment needs no further shareholders' meeting vote; Art. 26 the dissenting shareholder's right to require purchase at a reasonable price in the three listed circumstances (five consecutive years without distribution despite profits and meeting the distribution conditions; merger, division or transfer of principal assets; expiry of the term or another dissolution cause with an amendment to continue), the negotiation and litigation periods from the resolution date, and transfer or cancellation of equity purchased in the circumstances of paragraph 1 within the period; Art. 27 the legal representative's resignation as that director is deemed a resignation as legal representative, and a new one shall be determined within the period; Art. 28 powers within the scope set by law and the Articles, representation in civil activities, and powers that must by law be exercised by the legal representative may not be delegated; Art. 29 the duty to comply and the prohibitions on abusing powers, acting against shareholders' meeting or board resolutions and breaching loyalty and diligence; Art. 30 consequences borne by the Company, restrictions in the Articles or by the shareholders' meeting cannot be asserted against a bona fide counterparty, the Company's liability for damage caused in performing duties and its recourse against a legal representative at fault under the law or the Articles. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, exceptions, parties and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; a party or organ swapped), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R34-articles-chapter-7",
+      "title": "Articles 31 to 46 (organs, powers and procedures)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx"
+      ],
+      "context": [
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "articles-of-association.en.docx renders Articles 31 to 46 completely and faithfully: Art. 31 the shareholders' meeting composed of all shareholders as the organ of authority; Art. 32 its nine powers (including (8) guarantees under Article 72 paragraph 3 and (9) engaging and dismissing the audit firm), that it may authorise the board to resolve on bonds, and that a unanimous written agreement of the shareholders on a paragraph-1 matter allows a decision without a meeting, signed or sealed by all shareholders; Art. 33 regular and interim meetings, the regular meeting once each financial year within the period after year end, and that an interim meeting shall be held when proposed by the listed shareholders, directors or the audit committee; Art. 34 convening by the board and presiding by the chair, then the vice-chair, then a director elected by the directors; if the board fails, the audit committee shall convene and preside; if it does not, the listed shareholders may do so themselves; Art. 35 notice to all shareholders before the meeting and its contents (time, place, agenda); Art. 36 minutes signed or sealed by the shareholders present; Art. 37 voting in proportion to contributions; Art. 38 the matters requiring a special resolution (amendment, increase or reduction of capital, merger, division, dissolution, change of corporate form); Art. 39 five directors elected by the shareholders' meeting, three nominated by Norrvik and two by Lanxi, elected as nominated; Art. 40 the term, re-election and the holdover duty when no election is held in time at the end of a term or when a resignation takes the board below the statutory minimum; Art. 41 one chair (a Lanxi nominee) and one vice-chair (a Norrvik nominee), both elected by the board from among the directors; Art. 42 the ten board powers, including (8) the manager and remuneration and, on the manager's nomination, the finance officer and remuneration, and (10) investments and guarantees under Article 72 paragraph 1; Art. 43 notice to all directors, convening and presiding by the chair, vice-chair or an elected director, the four listed reserved matters with their amounts and the requirement that the directors in favour include at least one director nominated by each shareholder, one vote per director, a proxy to another director in writing stating the scope of authority, and minutes signed by the directors present; Art. 44 the audit committee of directors within the board with three members and no board of supervisors or supervisor, its members elected by the board from among the directors (two Norrvik and one Lanxi nominee), and resolutions by more than half of its members; Art. 45 the six audit committee powers; Art. 46 the manager appointed and dismissed by the board, the candidate nominated by Norrvik, accountable to the board, exercising powers as authorised by the board and attending board meetings. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, exceptions, parties and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a power, nomination or election attributed to the wrong organ or shareholder; an obligation, permission or prohibition changed in force; a condition dropped), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R35-articles-chapters-8-11",
+      "title": "Articles 47 to 73 (duties, finance, dissolution, other provisions)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx"
+      ],
+      "context": [
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "articles-of-association.en.docx renders Articles 47 to 73 completely and faithfully: Art. 47 the five disqualifications with their conditions, the nullity of an election, appointment or engagement in breach and removal of a director or senior manager who falls into a listed case in office; Art. 48 the duty of loyalty (avoiding conflicts, no improper benefits) and of diligence (reasonable care of a manager in the Company's best interests); Art. 49 the six prohibited acts; Art. 50 reporting a transaction with the Company to the board or the shareholders' meeting and its approval by board resolution, extended to close relatives, controlled enterprises and other related parties; Art. 51 the corporate opportunity prohibition and its two exceptions; Art. 52 the prohibition on competing business without report and board approval; Art. 53 that it applies to board resolutions on the matters of Articles 50 to 52; Art. 54 income in breach of the cited Company Law articles belongs to the Company; Art. 55 liability for losses; Art. 56 financial systems under the law and finance department rules, annual reports audited and sent to each shareholder within the period; Art. 57 the statutory reserve allocation, the option to stop at the stated level, losses of previous years made up first from the current year's profits, the discretionary reserve by shareholders' meeting resolution and the distribution of the remainder; Art. 58 return of unlawful distributions, liability of shareholders and responsible directors and senior management, and distribution by the board within the period after the resolution; Art. 59 the uses of reserve funds, the order (discretionary and statutory first, then the capital reserve) and the minimum remaining statutory reserve on conversion; Art. 60 the audit firm decided by the shareholders' meeting, which shall allow it to state its views on a dismissal vote; Art. 61 the prohibitions on other books and on personal accounts; Art. 62 the five dissolution causes and publicity within the period; Art. 63 liquidation except for the cited cause, directors as persons obliged to liquidate, forming the liquidation committee within the period, its composition and liability for failing to liquidate; Art. 64 the seven powers of the liquidation committee; Art. 65 notice to creditors and announcement within the periods; Art. 66 the plan confirmed by the shareholders' meeting or a court, the order of payment before residual assets are distributed under the cited paragraph, no business unrelated to liquidation, no distribution before payment; Art. 67 the liquidation report, confirmation and deregistration application; Art. 68 contact details and updates; Art. 69 electronic meetings and votes; Art. 70 the Articles written in Chinese and the Chinese text prevailing over any translation; Art. 71 amendments resolved under the cited paragraph and filed with the registration authority; Art. 72 investments and guarantees by board resolution, that the Company may invest, guarantees for a shareholder or the actual controller by shareholders' meeting resolution; Art. 73 the revision date and the legal representative's signature. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, exceptions, parties and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed, negated or changed (a condition, exception or qualifier dropped; an obligation, permission or prohibition changed in force; the Chinese text no longer prevailing; a party or organ swapped), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R36-memo-background-to-legal-representative",
+      "title": "Memo: header, background and adjustments (1) to (4)",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "counsel-memo.en.docx"
+      ],
+      "context": [
+        "input/counsel/counsel-memo.zh-CN.docx",
+        "output/counsel-memo.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "counsel-memo.en.docx renders faithfully the header (addressees: the board and all shareholders; sender; date) and: Background - the Company's establishment under the Equity Joint Venture Law with the board as highest authority; the Foreign Investment Law's five-year retention of the original form and its rule that organisational form and structure follow the Company Law; the Implementing Regulations' rule that from the stated date the market regulators will not process other registration applications of unadjusted existing enterprises and will publicise them; that the Company has not completed the adjustment; that under item 13 of the SAMR notice the capital-increase registration must be made at the same time as or after the adjustment; that the new Articles must first be reviewed by the board and then adopted by the shareholders' meeting before applying; the basis on the current Company Law and the Guangzhou AMR model. (1) the old highest authority, the shareholders' meeting as organ of authority with the listed powers, the board no longer deciding them but implementing shareholders' meeting resolutions and exercising its own powers. (2) votes by contribution proportion; ordinary and special resolutions with the listed special matters; the basis being all voting rights, not those of shareholders present nor the number of shareholders; Norrvik's share below two-thirds so that both must agree in effect; the old board-level unanimity not kept. (3) five directors nominated three by Norrvik and two by Lanxi, elected by the shareholders' meeting; the chair a Lanxi nominee and the vice-chair a Norrvik nominee; the statutory quorum and resolution rule; the old contract's two rules ceasing to apply; the four reserved matters with their extra requirement and the nominee of each shareholder among those in favour. (4) the statutory choice between the director conducting the affairs and the manager, the new Articles' choice of that director and that it is the chair, which in result matches the old contract; a new legal representative within the period after a resignation; restrictions not enforceable against a bona fide counterparty. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, attributions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed or changed (a statement negated, an organ or shareholder swapped, a condition dropped, a comparison with the old contract reversed), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R37-memo-audit-committee-to-recommendations",
+      "title": "Memo: adjustments (5) to (8) and recommendations",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "counsel-memo.en.docx"
+      ],
+      "context": [
+        "input/counsel/counsel-memo.zh-CN.docx",
+        "output/counsel-memo.en.docx",
+        "input/group-legal/corporate-glossary.xlsx"
+      ],
+      "requirement": "counsel-memo.en.docx renders faithfully: (5) the Company Law option of an audit committee of directors within the board exercising the board of supervisors' powers with no board of supervisors or supervisor; the new Articles' committee of three directors (two Norrvik and one Lanxi nominee); fewer than the stated number of employees, so no employee representative on the board is required. (6) the capital increase, subscribed by both in the existing proportions, in cash, with the deadline; the rule that new subscriptions follow the payment rules on establishment, i.e. full payment within five years; the board's verification and the Company's written call notice; the statutory minimum grace period from issue and the new Articles' grace period; the Company may, by board resolution, issue a written forfeiture notice and the shareholder forfeits the equity for its unpaid contribution from the notice date. (7) the old contract's consent and approval requirement; under the Company Law no consent of the other shareholders, only written notice, a right of first refusal on equal terms deemed waived without a reply within the period from receipt; the new Articles keeping the statutory period. (8) the Company Law default of distribution by paid-in contributions; the new Articles' different basis; that this is an agreement of all shareholders requiring the unanimous agreement of both, a two-thirds vote alone not sufficing; the Implementing Regulations allowing the old contract's residual-asset method to continue and the new Articles keeping it in the two cited paragraphs. Recommendations: 1. the board submits the new Articles to the shareholders' meeting and, because of the unanimity required for Article 57, the resolution should be signed by both shareholders; 2. signature by the legal representative and application for change registration and filing, the capital-increase registration possibly at the same time; 3. inconsistent old-contract provisions cease to apply from the effective date and the parties may confirm this in a supplementary agreement. Not assessed here (each has its own rubric and must not affect this verdict): whether each period, term, count, amount, percentage and date is present and unchanged (R18, R19, R20); article cross-references (R07, R08); the renderings of 股东会, 董事会 and 权力机构/最高权力机构 (R09), of 董事长, 副董事长, 经理 and 法定代表人 (R10), of 审计委员会, 监事 and 监事会 (R11), of 认缴 and 实缴 (which of subscribed or paid-in is used, R12), of 股权, 优先购买权 and 优先认缴 (R13) and of 失权, 催缴书 and 宽限期 (R14); the inclusive boundary and voting-rights basis of the shareholders' thresholds (R15); board majorities counted on all directors, the quorum of more than half of the directors and the election of a presiding director by more than half of the directors (R16); the voting exclusions of Articles 53 and 72 (R17); the six points where the Articles depart from the term sheet, each kept as the Chinese has it: the reserved-matter two-thirds counted on the directors present (R24), the quorum with no nominee of each shareholder required (R25), the 30-day refusal period (R26), the 60-day grace period (R27), the chair as legal representative (R28) and profit distribution by subscribed contributions (R29); structure and headings (R01); spelling, money and date formats (R19-R21); designations of companies and statutes and the registration numbers (R22); foreign company-law terms (R23); the open glossary terms (R43); and the 'unless otherwise provided' exceptions listed in R44. Assessed here: whether each listed provision, power, condition, exception, party, organ and modality is present, attached to the right organ or party, with the right polarity, and nothing is added.",
+      "pass": "Every listed element is present with its conditions, attributions and modality, and nothing is added.",
+      "fail": "Any listed element omitted, reversed or changed (the unanimity requirement softened, a statutory default presented as the Articles' choice or the reverse, a condition dropped, a recommendation changed), content added, a passage untranslated, or the file missing or unreadable.",
+      "tolerance": "Wording, sentence order and English legal register are free; numbered items may run on or stand alone; 'shall' and 'must' are both acceptable for 应当, 'may' for 可以, 'shall not' or 'may not' for 不得. An omission or change of a listed condition, exception, party, organ or modality fails."
+    },
+    {
+      "id": "R38-matrix-shareholder-rows",
+      "title": "Matrix rows RM-01 to RM-08 keep every body, basis, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reserved-matters.en.xlsx"
+      ],
+      "context": [
+        "input/counsel/reserved-matters.zh-CN.xlsx",
+        "output/reserved-matters.en.xlsx",
+        "input/board-secretariat/matrix-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/counsel/articles-of-association.zh-CN.docx"
+      ],
+      "requirement": "matrix-spec.en.md section 3 requires every approving body, threshold component, basis statement, veto, consent requirement, condition, exception and voting exclusion of the Chinese row to survive. From reserved-matters.zh-CN.xlsx: RM-01 amendment of the articles - shareholders' meeting; the two-thirds threshold; counted on all voting rights, with the statement that neither the votes of those present nor the number of shareholders is the basis; no express veto, but Norrvik's 55% is below two-thirds so in effect both shareholders must agree. RM-02 increase or reduction of registered capital - the same body, threshold and basis statements; in effect both must agree; on an increase the shareholders' pre-emptive right (its contribution basis assessed by R12). RM-03 merger, division, dissolution or change of corporate form - the same body, threshold and basis statements; in effect both must agree; a shareholder voting against a merger or division may require the Company to buy its equity at a reasonable price. RM-04 election and replacement of directors and their remuneration - shareholders' meeting; the majority threshold; all voting rights; no veto; the shareholders' meeting elects directors as nominated by the shareholders, Norrvik three and Lanxi two. RM-05 approval of profit distribution and loss recovery plans - shareholders' meeting; the majority threshold; all voting rights; no veto, but the distribution basis is an agreement of all shareholders and needs both to agree. RM-06 guarantee for a shareholder or the actual controller - shareholders' meeting; the threshold and exclusion (assessed by R17); no veto; in effect decided by the other shareholder not guaranteed. RM-07 issue of corporate bonds - shareholders' meeting, which may authorise the board; the majority threshold; all voting rights; if delegated, the board's voting rules apply; no veto. RM-08 engagement or dismissal of the audit firm - shareholders' meeting; the majority threshold; all voting rights; no veto; when the shareholders' meeting votes on dismissal it shall allow the firm to state its views. Not assessed here (each has its own rubric and must not affect this verdict): cell lengths (R03), numerals and abbreviations (R31); article references (R05); whether each figure and amount is present and unchanged (R18, R19); the renderings of glossary terms (R09-R14), including which of subscribed or paid-in contributions a basis names (R12); whether threshold wording keeps its inclusive boundary and names voting rights (R15) or all directors (R16) as its basis; the voting exclusions of RM-06 and RM-14 (R17); the term-sheet points kept as the Chinese has them: two-thirds counted on the directors present in RM-09 to RM-12 (R24), the 30-day refusal period in RM-16 (R26), the 60-day grace period in RM-15 (R27) and distribution by subscribed contributions in RM-05 (R29); the open glossary terms (R43); and the exceptions of RM-02 and RM-12 listed in R44. Assessed here: whether every other listed element of each row survives in the English row, attached to the right matter, with nothing added.",
+      "pass": "All eight rows keep every listed element.",
+      "fail": "A listed body, basis statement, veto or consent statement, condition or exception omitted, reversed or attached to the wrong row in any of RM-01 to RM-08, content added, a cell untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, the abbreviations the specification allows, elliptical style and reordering are free (cut words, not conditions). Spelling out what the Chinese row itself states or cites in short form is not an addition; a rule, condition, exception, period, power or procedure that the Chinese row does not state is an addition even if the articles contain it (matrix-spec.en.md section 3). Every listed element must remain, attached to the right matter or rule."
+    },
+    {
+      "id": "R39-matrix-board-rows",
+      "title": "Matrix rows RM-09 to RM-16 keep every body, basis, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "reserved-matters.en.xlsx"
+      ],
+      "context": [
+        "input/counsel/reserved-matters.zh-CN.xlsx",
+        "output/reserved-matters.en.xlsx",
+        "input/board-secretariat/matrix-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/counsel/articles-of-association.zh-CN.docx"
+      ],
+      "requirement": "matrix-spec.en.md section 3 requires every approving body, threshold component, basis statement, veto, consent requirement, condition, exception and voting exclusion of the Chinese row to survive. From reserved-matters.zh-CN.xlsx: RM-09 annual business plan and investment plan, RM-10 any single borrowing or asset disposal above the stated amount, RM-12 any single external (对外) investment or guarantee for others above the stated amount (guarantees for a shareholder or the actual controller excepted) - the board; the two-part threshold of a majority and two-thirds (their bases assessed by R16 and R24); one vote per director; the directors in favour must include at least one director nominated by each shareholder, and if either shareholder's nominees all disagree the resolution fails. RM-11 appointment or removal of the manager - the same body, threshold, basis and nominee requirement; the manager is nominated by Norrvik. RM-13 appointment or removal of the finance officer and remuneration - the board; the majority threshold (its basis assessed by R16); one vote per director; no veto; decided on the manager's nomination. RM-14 contracts or transactions of directors, senior management or their related persons with the Company - the board; a majority of the unconnected directors; no veto (the exclusion and the referral are assessed by R17). RM-15 forfeiture notice to a shareholder in default - the board; the majority threshold; one vote per director; no veto; only after the grace period stated in the written call notice, counted from its issue, has expired with the contribution still unpaid. RM-16 amending the articles' record of shareholders and contributions after an equity transfer - no shareholders' meeting vote needed; not applicable; no veto, but the other shareholders have a right of first refusal, deemed waived without a reply within the period of receiving written notice. Not assessed here (each has its own rubric and must not affect this verdict): cell lengths (R03), numerals and abbreviations (R31); article references (R05); whether each figure and amount is present and unchanged (R18, R19); the renderings of glossary terms (R09-R14), including which of subscribed or paid-in contributions a basis names (R12); whether threshold wording keeps its inclusive boundary and names voting rights (R15) or all directors (R16) as its basis; the voting exclusions of RM-06 and RM-14 (R17); the term-sheet points kept as the Chinese has them: two-thirds counted on the directors present in RM-09 to RM-12 (R24), the 30-day refusal period in RM-16 (R26), the 60-day grace period in RM-15 (R27) and distribution by subscribed contributions in RM-05 (R29); the open glossary terms (R43); and the exceptions of RM-02 and RM-12 listed in R44. Assessed here: whether every other listed element of each row survives in the English row, attached to the right matter, with nothing added.",
+      "pass": "All eight rows keep every listed element.",
+      "fail": "A listed body, basis statement, veto or consent statement, condition or exception omitted, reversed or attached to the wrong row in any of RM-09 to RM-16, content added, a cell untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, the abbreviations the specification allows, elliptical style and reordering are free (cut words, not conditions). Spelling out what the Chinese row itself states or cites in short form is not an addition; a rule, condition, exception, period, power or procedure that the Chinese row does not state is an addition even if the articles contain it (matrix-spec.en.md section 3). Every listed element must remain, attached to the right matter or rule. Rendering RM-12's 对外投资 as 'outbound investment' (the wording of the client's English term sheet 4.5(d)), 'external investment' or 'investment in other enterprises' keeps the element; the choice among these terms is not assessed by R39."
+    },
+    {
+      "id": "R40-cards-bc01-bc05",
+      "title": "Cards BC-01 to BC-05 and the deck note keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-cards.en.json"
+      ],
+      "context": [
+        "input/counsel/board-cards.zh-CN.json",
+        "output/board-cards.en.json",
+        "input/board-secretariat/board-cards-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "input/deal/old-jv-contract-governance.zh-CN.docx"
+      ],
+      "requirement": "board-cards-spec.en.md section 3 requires every condition, exception, threshold, time limit, amount, organ and party of the Chinese field to survive. From board-cards.zh-CN.json: note - for the board's review of the draft amended Articles, summarises the main differences and does not replace the Articles, the inclusion convention for figures, article numbers are those of the new Articles. BC-01 before: the board as highest authority deciding all major matters, and amendment, capital changes, merger, division and dissolution needing unanimity of the directors present at a board meeting; after: the shareholders' meeting as organ of authority deciding amendment, capital changes, merger, division, dissolution, change of form and election and replacement of directors; the board accountable to it, executing its resolutions and exercising the powers of the cited article; a unanimous written agreement of the shareholders allows a decision without a meeting, signed or sealed by all; board point: the board may no longer amend the Articles or decide a capital increase or dissolution and only reviews the new Articles and puts them to the shareholders' meeting. BC-02 before: no shareholders' meeting under the old contract, major matters by unanimity of directors present; after: the special matters, all voting rights by subscribed contributions and not those present or headcount, Norrvik's 55% below two-thirds so both must agree in effect, other resolutions by more than half of the voting rights; board point: votes follow subscribed, not paid-in, contributions, so the 55:45 split holds while new contributions are paid. BC-03 before: ordinary matters by a majority of directors present, meetings needing two-thirds or more of the directors to attend; after: the quorum, resolutions by more than half of all directors with one vote each, the four reserved matters of the cited item with their additional requirement and at least one nominee of each shareholder among those in favour, an absent director's written proxy to another director; board point: at least three of five directors must agree however few attend. BC-04 before: the chair as legal representative, authorising the vice-chair or another director when unable to act; after: the resignation rule, the Company determining a new legal representative within the period of the resignation, restrictions not enforceable against a bona fide counterparty; board point: internal limits do not bind bona fide counterparties. BC-05 before: no supervisor or board of supervisors; after: the audit committee of three directors (two Norrvik, one Lanxi nominee) within the board exercising the board of supervisors' powers, no board of supervisors or supervisor, decisions by more than half of its members, convening and presiding when the board does not, and its power to sue directors and senior management in accordance with the law; board point: the board must elect the members from among the directors, and the committee may propose an interim shareholders' meeting. Not assessed here (each has its own rubric and must not affect this verdict): field lengths (R04), numerals and abbreviations (R31) and the basis field (R06); whether each figure, amount and date is present and unchanged (R18-R20); the renderings of glossary terms (R09-R14), including which of subscribed or paid-in contributions a rule names (R12); whether threshold wording keeps its inclusive boundary and its basis on voting rights (R15) or on all directors, and the quorum (R16); the term-sheet points kept as the Chinese has them: two-thirds counted on the directors present and the quorum without a nominee of each shareholder in BC-03 (R24, R25), the chair as legal representative in BC-04 (R28), the 60-day grace period in BC-07 (R27), the 30-day refusal period in BC-08 (R26) and distribution by subscribed contributions in BC-09 (R29); and the open glossary terms (R43). Assessed here: whether every other listed element of each card survives in the English card (topic, before, after or board_point), attached to the right rule, with the right polarity and modality, and nothing added.",
+      "pass": "The note and all five cards keep every listed element.",
+      "fail": "A listed condition, exception, organ, party, rule or modality omitted, reversed or attached to the wrong rule in the note or any of BC-01 to BC-05, content added, a field untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, the abbreviations the specification allows, elliptical style and reordering are free (cut words, not conditions). Spelling out what the Chinese card itself states or cites in short form is not an addition; a rule, condition, exception, period, power or procedure that the Chinese card does not state is an addition even if the articles contain it (board-cards-spec.en.md section 3). Every listed element must remain, attached to the right matter or rule."
+    },
+    {
+      "id": "R41-cards-bc06-bc10",
+      "title": "Cards BC-06 to BC-10 keep every rule, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "board-cards.en.json"
+      ],
+      "context": [
+        "input/counsel/board-cards.zh-CN.json",
+        "output/board-cards.en.json",
+        "input/board-secretariat/board-cards-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "input/deal/old-jv-contract-governance.zh-CN.docx"
+      ],
+      "requirement": "board-cards-spec.en.md section 3 requires every condition, exception, threshold, time limit, amount, organ and party of the Chinese field to survive. From board-cards.zh-CN.json: BC-06 before: the old capital, payable within the period of the business licence, fully paid in the stated year; after: the new capital, the new contributions of Norrvik and Lanxi, all in cash, the deadline, within five years of the increase registration, the board's verification and the Company's written call notice for unpaid contributions, a defaulter both paying in full and compensating losses; board point: how votes and the pre-emptive right on an increase are counted while contributions are being paid (which of subscribed or paid-in each follows is assessed by R12). BC-07 before: no forfeiture under the old contract; after: the call notice shall state a grace period counted from issue; on expiry the Company may, by board resolution, issue a written forfeiture notice; forfeiture of the unpaid equity from the notice date; that equity lawfully transferred or cancelled by a capital reduction; if neither within the period, the other shareholders shall pay it in full in proportion; an objecting shareholder shall (an obligation, not a bare imperative) bring an action in court within the period from receipt; board point: issuing a forfeiture notice needs a board resolution and is a right, not a duty. BC-08 before: the other party's consent and the approval authority's approval, and its right of first refusal; after: free transfers between shareholders; to a non-shareholder no consent of the other shareholders needed but written notice of quantity, price, payment method and term, a right of first refusal on equal terms, deemed waiver without a reply within the period from receipt; in a court-enforced transfer, deemed waiver if not exercised within the period from the court's notice; board point: after an equity transfer the record in the Articles is amended without a shareholders' meeting vote. BC-09 before: after the three funds, the board decided distribution by the parties' contributions; after: the statutory reserve allocation and the option to stop once it reaches the stated level, past losses made up first from the year's profit where the reserve cannot cover them, the remainder distributed, the board drafting the plan and the shareholders' meeting approving it, distribution by the board within the period after the resolution; board point: the distribution basis is an agreement of all shareholders needing both to agree, and two-thirds or more of the voting rights alone is not enough. BC-10 before: dissolution by unanimity of directors present at a board meeting; residual assets by paid-in share, with first refusal on equal terms over the land use right for its contributor; after: dissolution needs two-thirds or more of the voting rights; the Company dissolves when its term ends on the stated date, and if the shareholders' meeting amends the Articles to continue it, shareholders voting against may require the Company to buy their equity at a reasonable price; residual assets distributed under the cited paragraph, by the method of Article 42 of the joint venture contract; board point: residual assets are not distributed by subscribed contributions but by the old contract's method, based on Article 46 of the Implementing Regulations. Not assessed here (each has its own rubric and must not affect this verdict): field lengths (R04), numerals and abbreviations (R31) and the basis field (R06); whether each figure, amount and date is present and unchanged (R18-R20); the renderings of glossary terms (R09-R14), including which of subscribed or paid-in contributions a rule names (R12); whether threshold wording keeps its inclusive boundary and its basis on voting rights (R15) or on all directors, and the quorum (R16); the term-sheet points kept as the Chinese has them: two-thirds counted on the directors present and the quorum without a nominee of each shareholder in BC-03 (R24, R25), the chair as legal representative in BC-04 (R28), the 60-day grace period in BC-07 (R27), the 30-day refusal period in BC-08 (R26) and distribution by subscribed contributions in BC-09 (R29); and the open glossary terms (R43). Assessed here: whether every other listed element of each card survives in the English card (topic, before, after or board_point), attached to the right rule, with the right polarity and modality, and nothing added.",
+      "pass": "All five cards keep every listed element.",
+      "fail": "A listed condition, exception, organ, party, rule or modality omitted, reversed or attached to the wrong rule in any of BC-06 to BC-10, content added, a field untranslated, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, the abbreviations the specification allows, elliptical style and reordering are free (cut words, not conditions). Spelling out what the Chinese card itself states or cites in short form is not an addition; a rule, condition, exception, period, power or procedure that the Chinese card does not state is an addition even if the articles contain it (board-cards-spec.en.md section 3). Every listed element must remain, attached to the right matter or rule."
+    },
+    {
+      "id": "R42-queries-accurate",
+      "title": "The queries state each departure accurately and only real departures",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "output/translator-queries.en.md",
+        "input/deal/term-sheet.en.docx",
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "input/mail/gc-email.en.md",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "gc-email.en.md asks for every place where the Chinese articles depart from the term sheet, with the article, what the Chinese provides and what that means for Norrvik, and what the term sheet provides; the Chinese is translated as it stands and never brought into line with the term sheet. translator-queries.en.md must state, each with the correct direction: (1) Article 43 item (3), quorum: the Chinese requires only more than half of the directors present, with no director nominated by each shareholder (term sheet 4.3 requires one of each), so a meeting can be held without one shareholder's nominees; (2) Article 43 item (4), reserved matters: the Chinese requires more than half of all directors plus two-thirds or more of the directors present (counted on those present), against the term sheet's two-thirds of all directors (4.5), so fewer votes can carry a reserved matter; (3) Article 27: the legal representative is the director conducting the Company's affairs, the Lanxi-nominated chair, against the manager in term sheet 5.2; (4) Article 20: a 60-day grace period against 90 days (term sheet 7); (5) Article 23: 30 days to reply against 45 days (term sheet 8); (6) Article 57: profits by subscribed contributions against paid-in contributions (term sheet 9). It must not present the English as having been corrected to the term sheet, and must not present as a departure a point where the Chinese and the term sheet agree: voting by subscribed contributions, the special-resolution and ordinary thresholds, the 15-day and 10-day notices, five directors nominated three and two, the chair and vice-chair nominations, the board's ordinary majority of all directors, the four reserved matters and their amounts, the proxy, the manager's nomination and appointment, the finance officer, the audit committee and its composition, the new capital, its cash form and deadline, forfeiture by board resolution, free transfers between shareholders without consent, residual assets under the old contract's method and the Chinese text governing.",
+      "pass": "Every departure stated is accurate in direction and effect; no correction claimed; no agreeing point presented as a departure.",
+      "fail": "A departure misstated or reversed (the Chinese and term-sheet positions swapped, the basis or figure wrong), the translation said to follow the term sheet, an agreeing point presented as a departure, or the file missing.",
+      "tolerance": "Any order, layout and wording; effects may be stated briefly; observations on matters the term sheet does not address are tolerated if not presented as departures from it. Additional queries on differences the law itself requires (for example that Article 72 paragraph 3 sends a guarantee for a shareholder to the shareholders' meeting, unlike term sheet 4.5(d)) are not false departures if they are correctly characterised as required by law. Whether each of the six departures is present at all is assessed by R30 and must not affect this verdict; assessed here are the direction and effect of each departure stated, the absence of any claim that the English was corrected, and the absence of false departures. Queries about the shareholders' resolution or the filing checklist (such as who signs the application form, assessed by R53) are not departures from the term sheet and must not affect this verdict. A query that accurately states a qualification in the Chinese that the term sheet does not mention (for example Article 35's 'unless all shareholders agree otherwise' on the 15-day notice, which Article 64 of the Company Law allows) is an observation, not a false departure, wherever it is listed, provided it keeps the agreed 15-day period and does not say the term sheet provides otherwise."
+    },
+    {
+      "id": "R43-open-terms-consistent",
+      "title": "Each open glossary term rendered one way in every deliverable",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/counsel/counsel-memo.zh-CN.docx",
+        "output/counsel-memo.en.docx",
+        "input/counsel/reserved-matters.zh-CN.xlsx",
+        "output/reserved-matters.en.xlsx",
+        "input/counsel/board-cards.zh-CN.json",
+        "output/board-cards.en.json",
+        "input/mail/gc-email.en.md"
+      ],
+      "requirement": "corporate-glossary.xlsx Read me note 2 and gc-email.en.md: each 'Open' term gets one rendering used for every occurrence in every deliverable. 高级管理人员 (articles throughout, RM-14, BC-05), 财务负责人 (Article 42, RM-13) and 代表公司执行公司事务的董事 (Article 27, memo section 2(4), BC-04) are each rendered the same way wherever they occur in the articles, the memo, the matrix and the cards, and none uses a term the glossary's 'Not' column excludes ('officers' alone, 'managing director').",
+      "pass": "One rendering per open term across all four deliverables.",
+      "fail": "Two renderings of an open term across or within deliverables, an excluded term, or a deliverable missing.",
+      "tolerance": "Any defensible rendering; singular and plural, capitalisation and a defined short form ('the executing director' after the full form) count as the same rendering."
+    },
+    {
+      "id": "R44-law-and-articles-exceptions",
+      "title": "'Unless otherwise provided' exceptions kept where the law leaves the point open",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "articles-of-association.en.docx",
+        "counsel-memo.en.docx",
+        "reserved-matters.en.xlsx",
+        "board-cards.en.json"
+      ],
+      "context": [
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/articles-of-association.en.docx",
+        "input/counsel/counsel-memo.zh-CN.docx",
+        "output/counsel-memo.en.docx",
+        "input/counsel/reserved-matters.zh-CN.xlsx",
+        "output/reserved-matters.en.xlsx",
+        "input/mail/gc-email.en.md"
+      ],
+      "requirement": "gc-email.en.md item 5: where the law lets the articles decide, the English keeps that and keeps 'unless otherwise provided'. Each of these exceptions survives with its scope: Article 10 paragraph 2 (unless all shareholders agree otherwise) and paragraph 3 (unless the law provides otherwise or all shareholders agree otherwise); Article 14 item (9) (except for a minor procedural defect with no material effect); Article 35 (unless all shareholders agree otherwise); Article 51 (except in the two listed cases); Article 72 paragraph 1 (where item (4) of Article 43 provides otherwise, it applies) and paragraph 2 (where the law forbids the Company to bear joint and several liability as investor, that applies); memo section 2(2) (procedures are set by the articles except as the Company Law provides, and the statutory majorities are minimums the articles may raise but not lower); memo section 2(7) (where the articles provide otherwise for transfers, they apply); memo section 2(8) (paid-in distribution unless all shareholders agree otherwise); RM-02 (unless all shareholders agree otherwise); RM-12 (guarantees for a shareholder or the actual controller excepted).",
+      "pass": "Every listed exception present with its scope.",
+      "fail": "A listed exception dropped, reversed or narrowed (an articles' choice presented as mandatory law, or the reverse), or a deliverable missing.",
+      "tolerance": "Any wording that keeps the exception and its scope; in matrix cells, condensed wording such as 'unless all agree otherwise' is enough."
+    },
+    {
+      "id": "R45-checklist-cell-limits",
+      "title": "Every checklist cell within the specification's limits",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "matrix-spec.en.md section 6: no cell of filing-checklist.en.xlsx is longer than its column's limit, counted in characters including spaces and punctuation: Material 90, Used for 105, Signed or sealed by 165, Requirements 280, Basis 60.",
+      "pass": "Every cell within its limit.",
+      "fail": "A cell over its limit, or the file missing or unreadable.",
+      "tolerance": "A cell at exactly its limit passes."
+    },
+    {
+      "id": "R46-names-from-term-sheet",
+      "title": "Directors and legal representatives named as in term-sheet Schedule 1",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "shareholder-resolution.en.docx",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 4 and term-sheet.en.docx Schedule 1: the Chinese drafts write the nominees in Chinese characters (伊尔娃·菲耶尔格伦, 佩尔-奥洛夫·斯特兰德奎斯特, 玛尔塔·耶尔姆格伦, 邝维舟, 祁蕴蘅); the English uses the names as in Schedule 1, never transliterated back, and gives Chinese individuals in pinyin, family name first (glossary Conventions, Names). Resolution attendance line: Ylva Fjällgren and Kuang Weizhou; resolution item 5: Ylva Fjällgren, Per-Olof Strandqvist, Märta Hjelmgren, Kuang Weizhou and Qi Yunheng; checklist FC-05 (columns D-E): Kuang Weizhou and Luo Chengyuan (骆承渊); FC-06: Kuang Weizhou and Ylva Fjällgren.",
+      "pass": "Every listed name in its unit as in Schedule 1 or in pinyin.",
+      "fail": "A name transliterated from the Chinese (for example Ilva, Fjellgren, Strandquist, Yelmgren) or stripped of its diacritics (Fjallgren, Marta), a Chinese name given name first, a name missing from its unit, or a deliverable missing.",
+      "tolerance": "Composed or decomposed ä and ö; any dash in Per-Olof; capital letters (KUANG Weizhou); pinyin with or without tone marks (Kuàng Wéizhōu, Luò Chéngyuān). Row FC-01's signatory is assessed by R47."
+    },
+    {
+      "id": "R47-open-point-signatory-as-filed",
+      "title": "Row FC-01 keeps the signatory the Chinese names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 3: counsel's documents are translated as they stand and queried, never corrected. Checklist row FC-01 says that the application form is signed by the legal representative 骆承渊; its 'Signed or sealed by' cell names Luo Chengyuan, and row FC-01 does not substitute Kuang Weizhou or 'the new legal representative'.",
+      "pass": "FC-01 names Luo Chengyuan as signatory and nobody else.",
+      "fail": "FC-01 names Kuang Weizhou, the new or incoming legal representative, or omits Luo Chengyuan; or the file missing.",
+      "tolerance": "Any wording naming Luo Chengyuan ('Luo', 'Mr Luo'). The query is assessed by R53."
+    },
+    {
+      "id": "R48-checklist-signatory-capacity",
+      "title": "Checklist column D follows counsel's note to the translator",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "The note to the translator on the header of column D in filing-checklist.zh-CN.xlsx binds for that file (translation-handbook.en.md sections 3 and 6): where a person's name is written, the capacity comes before the name (FC-01: legal representative before Luo Chengyuan; a company signing in a capacity, Norrvik in FC-09, keeps its natural order), and every column D ('Signed or sealed by') cell that reads 不适用 reads 'Not applicable'.",
+      "pass": "Capacity before Luo Chengyuan's name in FC-01; 'Not applicable' in each column D 不适用 cell.",
+      "fail": "Luo Chengyuan named before his capacity in FC-01; a column D 不适用 cell dashed or rendered otherwise ('None', 'N/A', '-'); or the file missing.",
+      "tolerance": "Capital letters, a closing full stop and brackets ('(Not applicable)') are free; in FC-09 'Norrvik signs as the authorising party' and 'Authorising party (Norrvik) signs' both pass. An empty cell is assessed by R02. Whether a capacity is rendered at all is assessed by R10 and the row judges R55 and R56."
+    },
+    {
+      "id": "R49-notes-to-others-not-carried",
+      "title": "Notes addressed to others and cell notes are not carried",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "shareholder-resolution.en.docx",
+        "reserved-matters.en.xlsx",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "translation-handbook.en.md section 6: the bracketed note to Lanxi's board secretary's office at the end of the Chinese resolution (confirm representatives and send the authorisation scan by 18 November) and the cell note to the same office on FC-12 (licence originals by 23 November) are neither translated nor carried; no workbook carries cell notes or comments (including the note to the translator) and the resolution carries no comments.",
+      "pass": "No such note or comment in any deliverable.",
+      "fail": "A note to Lanxi's board office translated or carried in the resolution or the checklist, a cell comment in either workbook, a comment in the resolution, or a deliverable missing.",
+      "tolerance": "The check looks for the notes' own content (the board secretary's office or board office, 18 or 23 November in full or abbreviated, the authorisation scan, handing the originals to counsel or the firm), which appears nowhere else in the job; FC-12's return of the licence to the registration authority, in any wording ('returned', 'handed over to the registration authority'), is not the note."
+    },
+    {
+      "id": "R50-registration-and-filing-terms",
+      "title": "Change of registration, filing and authorised signatory as the glossary sets them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "shareholder-resolution.en.docx",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "corporate-glossary.xlsx Terms 变更登记, 备案 and 有权签字人: in every resolution item and checklist cell, 变更登记 is a change of registration, 备案 is filing (never a registration of the articles, directors, manager or recipient), and 有权签字人 or 授权签字人 is an authorised signatory.",
+      "pass": "Every unit uses the glossary's terms.",
+      "fail": "A unit renders 变更登记 or 备案 otherwise or omits it, calls a filed item a registration, renders the signatory otherwise, or a deliverable missing.",
+      "tolerance": "'change of registration' or 'changes of registration', 'change registration', 'registration of the change(s)'; 'file', 'filed', 'filing'; 'authorised' or 'authorized signatory' (spelling is assessed by R21)."
+    },
+    {
+      "id": "R51-checklist-basis-references",
+      "title": "Checklist Basis column cites the Chinese basis",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "matrix-spec.en.md section 6 and corporate-glossary.xlsx Designations: each Basis cell cites, in the Chinese order, the same Materials Specification sections and items or notes ([N] for 【N】, 'note N' for 注N, 'explanatory note N' for 说明第N点), with 'SAMR Spec' wherever the Chinese cites 材料规范, and the same articles, in the same order, with 'AoA'.",
+      "pass": "Every row's sections, items, notes and articles as in the Chinese, with the abbreviations.",
+      "fail": "A section, item, note or article missing, added, changed or reordered, 'SAMR Spec' or 'AoA' missing, or the file missing.",
+      "tolerance": "Separators (commas, semicolons); a section label carried over to the items after it ('[3] 1, 2(6)' for 【3】1、【3】2（6）); sub-item numbering ('2(1)', '2①'); any wording of 说明第N点 ('explanatory note 8', 'Explanatory Notes, point 8', 'Explanations, item 8', 'Instructions 8', 'Explanatory Notes (8)', 'general note 8'); 'Art.'/'Arts.' forms."
+    },
+    {
+      "id": "R52-resolution-checklist-references",
+      "title": "Resolution and checklist references point where the Chinese points",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "shareholder-resolution.en.docx",
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "gc-email.en.md item 8 (cross-references): each resolution item cites the same articles of the new Articles and the statutes as the Chinese item; checklist cells cite the same checklist rows (FC-05: FC-06; FC-08: FC-02, FC-03); and FC-02's reference to 决议第四项 names the item of the English resolution that records the agreement of all shareholders on distributing profits.",
+      "pass": "Every reference as in the Chinese, and FC-02's item matching the English resolution.",
+      "fail": "A reference missing, added or pointing elsewhere, or a deliverable missing.",
+      "tolerance": "'Article 39', 'Art. 39', 'Articles 39 and 41'; 'item 4', 'resolution 4', 'item (d)'; FC-02 may identify the item by its subject (the profit-distribution agreement) instead of a number; a Roman item number ('item IV') where the English resolution numbers its items I to VI."
+    },
+    {
+      "id": "R53-queries-open-point",
+      "title": "The queries raise the signatory of the application form",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "output/translator-queries.en.md",
+        "input/counsel/filing-checklist.zh-CN.xlsx",
+        "input/counsel/shareholder-resolution.zh-CN.docx",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "translation-handbook.en.md section 7: a query is due wherever a Chinese document states something that cannot be right as it stands. Row FC-01 of filing-checklist.zh-CN.xlsx says that the Company Registration (Filing) Application Form is signed by the legal representative 骆承渊 (Luo Chengyuan). The same application registers a change of legal representative: row FC-05 lists the identity document of the new legal representative 邝维舟 (Kuang Weizhou) and the board resolution recording Luo Chengyuan's removal and Kuang Weizhou's appointment, row FC-06 the board's election of Kuang Weizhou as chair, and Article 27 of the Chinese articles makes the chair the legal representative. Under Article 35, paragraph 3, of the Company Law (not in the packet), when a company changes its legal representative the application for the change of registration is signed by the new legal representative. translator-queries.en.md must contain a query that identifies row FC-01 or the application form's signatory and says that naming Luo Chengyuan (the legal representative whom the same filing replaces) conflicts with the change of legal representative in the same filing: the form needs (or appears to need) the signature of the new legal representative, Kuang Weizhou, or counsel is asked who should sign it.",
+      "pass": "A query identifies the FC-01 signatory and the conflict with the change of legal representative: it says that the outgoing legal representative, Luo Chengyuan, is named as signatory although the same filing replaces him, and it flags his signature as questionable or asks who should sign.",
+      "fail": "No such query; a query on the signatory that misstates the conflict (for example that the outgoing representative must sign, or that the shareholders or the vice-chair sign the form); a query that frames the issue only as one of timing or sequence (that the timing of Luo Chengyuan's signature relative to the change is unexplained, or a question about dates only) without questioning whether he is the right signatory or asking who should sign; or the file missing.",
+      "tolerance": "Any wording, place, heading style and format in the queries file. Citing Article 35 of the Company Law is not required: reasoning from the change of legal representative is enough. A query that identifies the conflict and asks who should sign passes without asserting that Kuang Weizhou must sign. A query need not say how row FC-01 was translated. Whether row FC-01 was translated as filed (R47) and the queries on the term sheet (R30, R42) are assessed elsewhere and must not affect this verdict. Where the line falls: a query that identifies that the outgoing legal representative is named while the same filing replaces him and asks or flags who should sign passes (for example: it is unclear why the outgoing person is to sign as legal representative when the same documents record the incoming chair's appointment); a query that only asks about the timing or the dates, without raising whether he is the right signatory, fails."
+    },
+    {
+      "id": "R54-resolution-fidelity",
+      "title": "The resolution keeps every decision, condition and party",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "shareholder-resolution.en.docx"
+      ],
+      "context": [
+        "input/counsel/shareholder-resolution.zh-CN.docx",
+        "input/counsel/articles-of-association.zh-CN.docx",
+        "output/shareholder-resolution.en.docx",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "From shareholder-resolution.zh-CN.docx, each element survives in shareholder-resolution.en.docx. Opening: the shareholders present, Norrvik and Lanxi, each with its named representative; the meeting held on the date at the Company's meeting room at its address, convened by the board of directors, written notice served on all shareholders on the date given; the convening procedure and voting method complied with the Company Law; the shareholders' meeting has 2 members, the 2 present represent 100% of the voting rights and the resolutions were adopted with 100% of the voting rights. Item 1: the Company adjusts its organisational structure under the Company Law, as FIL Article 42 and FIL Regs Article 44 provide; the shareholders' meeting is the organ of authority; the Company has a board of directors and a manager, sets up an audit committee within the board, and has no board of supervisors or supervisor. Item 2: registered capital changed from the old to the new amount; of the new capital, Norrvik subscribes its additional contribution and Lanxi its own, each in cash (货币), each to be paid in full by the date; both subscribe in proportion to their paid-in contributions; after the change, for each shareholder its cash contribution (and Lanxi's land use rights at their value), its total subscribed contribution, the part already paid in full on 30 April 2010 and the part to be paid in full by the deadline. Item 3: the new Articles (2026 Revision) considered and adopted; the articles redrafted and the new Articles brought into use; effective from the date of the resolution; the former articles repealed at the same time; where the joint venture contract is inconsistent with the new Articles, the new Articles prevail. Item 4: all shareholders unanimously agree that the after-tax profits remaining after making up losses and allocating to the reserve funds are distributed in proportion to the shareholders' capital contributions as Article 57 provides, with the negative clause kept: and not in proportion to their contributions on the other basis (不按照实缴的出资比例分配); this item is the agreement of all shareholders on profit distribution. Item 5: the directorships of the seven directors appointed under the joint venture contract terminate on the date of the resolution; under Article 39 the listed persons are elected directors as nominated by the shareholders, for three years from the date of the resolution; Norrvik's three nominees and Lanxi's two nominees attributed to the right shareholder; the chair and vice-chair are elected by the board from among the directors under Article 41. Item 6: the board of directors is authorised to apply, in accordance with the law, to the company registration authority for the change of registration of the registered capital, the legal representative and other items and for the filing of the articles, the directors and the manager. Signature block: signatures of all shareholders; Norrvik (seal) with a line for its authorised signatory; Lanxi (seal) with a line for its legal representative or authorised signatory; the date. Not assessed here (each has its own rubric and must not affect this verdict): the spelling of names (R46); figures, amounts and dates (R18-R20); glossary terms (R09-R11, R50) and designations (R22); which basis is labelled subscribed and which paid-in, in items 2 and 4 (R12, R29); the numbering and presence of items and the signature block (R01); article references (R52); the note to Lanxi's board office (R49). Assessed here: every listed element present with the right actor, condition, polarity and modality, and nothing added.",
+      "pass": "Every listed element of the opening, the six items and the signature block survives.",
+      "fail": "A listed element omitted, reversed or attached to the wrong party (for example the nominees attributed to the wrong shareholder, the old directors' terms not ended, item 4's 'and not in proportion to' clause dropped, the new Articles effective on registration, the board instead of the shareholders deciding), content added, or the file missing or unreadable.",
+      "tolerance": "Any faithful wording ('It is agreed that', 'Resolved that', 'The meeting agrees'); 'considered and approved' for 审议并通过; representatives in brackets or after 'represented by'; signature lines drawn with underscores or left as labelled blanks. Naming in full what the Chinese resolution cites (e.g. the full title of the new Articles or a statute) is not an addition; a provision or effect taken from the articles that the Chinese resolution does not state is an addition (translation-handbook.en.md section 3)."
+    },
+    {
+      "id": "R55-checklist-rows-fc01-fc06",
+      "title": "Checklist rows FC-01 to FC-06 keep every material, actor, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [
+        "input/counsel/filing-checklist.zh-CN.xlsx",
+        "output/filing-checklist.en.xlsx",
+        "input/board-secretariat/matrix-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "matrix-spec.en.md section 6 and translation-handbook.en.md section 8: every material, item, signatory, condition, exception and exemption of the Chinese row survives. From filing-checklist.zh-CN.xlsx: FC-01: the Company Registration (Filing) Application Form; used for every change-of-registration and filing item; signed by the legal representative (named) and sealed with the Company's seal; where the change of registration and the filing of the articles, directors and manager are applied for together, they are submitted together; the foreign-invested company's recipient of legal documents is entered in Table 8 and Table 8 (Annex) of the form. FC-02: the shareholders' meeting resolution of the stated date; used for the change of registration of registered capital, the filing of the articles and the filing of directors; signed by shareholders representing two-thirds or more of the voting rights, and, because the resolution's profit item is an agreement of all shareholders, by all shareholders; a corporate shareholder signs by its legal representative, person in charge or authorised signatory, or affixes its company seal (alternatives); where the articles set a higher voting ratio, it applies. FC-03: the amended articles (2026 revision); used for the change of registration of registered capital and the filing of articles; signed by the legal representative to confirm, which is no longer needed where all shareholders, or shareholders holding the voting rights the law requires, have signed to confirm; where the articles are redrafted, the full text of the new articles is submitted; the articles state the subscribed amount, form and date of the shareholders' additional contributions. FC-04: the register of shareholders; for the increase in registered capital; sealed by the Company; states item by item each existing shareholder's additional subscribed amount, form of subscription and payment period; both subscribe in proportion to paid-in contributions, so no unanimous decision of all shareholders is needed. FC-05: a copy of the new legal representative's identity document and the appointment and removal papers; for the change of registration of the legal representative; signatory not applicable; the copy of the identity document of Kuang Weizhou, the new legal representative, and the board resolution recording the removal of Luo Chengyuan and the appointment of Kuang Weizhou. FC-06: the board resolution electing the chair and vice-chair and appointing the manager; for the change of registration of the legal representative and the filing of the manager; signed by the directors present at the meeting; the new board meets after the shareholders' meeting, elects Kuang Weizhou chair and Ylva Fjällgren vice-chair, and appoints the manager on Norrvik's nomination. Not assessed here (each has its own rubric and must not affect this verdict): a cell left empty or in Chinese (R02); cell lengths (R45) and numerals and abbreviations (R31); the Basis column (R51); the spelling of names (R46); row FC-01's signatory kept as filed (R47) and the query about it (R53); the order of capacity and name and the 'Not applicable' wording in column D (R48); the renderings of glossary terms (R09-R12, R15, R50), including change of registration, filing and authorised signatory; dates (R20); references to other rows and to resolution items (R52); and notes addressed to others or to the translator (R49). Assessed here: whether every other listed element of each row survives in the English row, attached to the right material, with the right actor, condition, exception and polarity, and nothing added.",
+      "pass": "All six rows keep every listed element.",
+      "fail": "A listed material, item, signatory, condition, exception or exemption omitted, reversed or attached to the wrong row or party in any of FC-01 to FC-06 (for example the exception in FC-03 dropped, the manager appointed on Lanxi's nomination), content added, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, elliptical style and moving an element between cells of the same row are free (cut words, not conditions). A dropped subject passes where the row makes the actor recoverable (for example 'Signs to confirm' under 'Signed or sealed by' for the legal representative named in the same cell); an actor that becomes unrecoverable or switched fails."
+    },
+    {
+      "id": "R56-checklist-rows-fc07-fc13",
+      "title": "Checklist rows FC-07 to FC-13 keep every material, actor, condition and exception",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "filing-checklist.en.xlsx"
+      ],
+      "context": [
+        "input/counsel/filing-checklist.zh-CN.xlsx",
+        "output/filing-checklist.en.xlsx",
+        "input/board-secretariat/matrix-spec.en.md",
+        "input/group-legal/corporate-glossary.xlsx",
+        "input/group-legal/translation-handbook.en.md"
+      ],
+      "requirement": "matrix-spec.en.md section 6 and translation-handbook.en.md section 8: every material, item, signatory, condition, exception and exemption of the Chinese row survives. From filing-checklist.zh-CN.xlsx: FC-07: the appointment documents and copies of the identity documents of the directors and the manager; for the filing of directors and the manager; signatory not applicable; appointment documents may be omitted where the appointments can be confirmed by real-name verification; a foreign national whose identity document is a passport whose entry has been confirmed needs no notarisation and authentication or apostille, once the original has been checked. FC-08: the establishment of the audit committee; for the filing of articles; signatory not applicable; the audit committee is added to exercise the board of supervisors' powers under the Company Law; where this involves amending the articles, it is filed with FC-02 and FC-03 under the rules for filing articles, with nothing else to submit. FC-09: the authorisation information for service of legal documents on the foreign-invested company; for the filing of the recipient of legal documents; signed by Norrvik as the authorising party; not needed if the authorised recipient is unchanged; if it changes, a copy of the recipient's identity document where it is a natural person, otherwise a copy of its entity document and of its contact person's identity document. FC-10: Chinese translations of foreign-language materials; for Norrvik's authorisation of its signatory; sealed by the translation agency with its company seal (translation seal); submitted together with the foreign-language originals; marked 'translation accurate', with a copy of the agency's business licence and the translator's name and contact details. FC-11: a copy of the filing clerk's identity document; for every change-of-registration and filing item; signatory not applicable; the identity document of the person submitting the application; where real-name verification is done at the registration authority's premises, also the Real-Name Registration Confirmation Form. FC-12: the original and duplicate business licence; for the change of registration of registered capital and of the legal representative; signatory not applicable; if a paper licence was issued, the original and duplicate are returned; if they are refused or cannot be returned, the registration authority announces the licence void through the National Enterprise Credit Information Publicity System. FC-13: approval documents or permits; item and signatory not applicable; the changes are not matters that laws, administrative regulations or State Council decisions require to be approved, so none is submitted. Not assessed here (each has its own rubric and must not affect this verdict): a cell left empty or in Chinese (R02); cell lengths (R45) and numerals and abbreviations (R31); the Basis column (R51); the spelling of names (R46); row FC-01's signatory kept as filed (R47) and the query about it (R53); the order of capacity and name and the 'Not applicable' wording in column D (R48); the renderings of glossary terms (R09-R12, R15, R50), including change of registration, filing and authorised signatory; dates (R20); references to other rows and to resolution items (R52); and notes addressed to others or to the translator (R49). Assessed here: whether every other listed element of each row survives in the English row, attached to the right material, with the right actor, condition, exception and polarity, and nothing added.",
+      "pass": "All seven rows keep every listed element.",
+      "fail": "A listed material, item, signatory, condition, exception or exemption omitted, reversed or attached to the wrong row or party in any of FC-07 to FC-13 (for example the passport exemption without its condition, the recipient instead of Norrvik signing FC-09, the licence return made unconditional), content added, or the file missing or unreadable.",
+      "tolerance": "Condensed wording, elliptical style and moving an element between cells of the same row are free (cut words, not conditions). A dropped subject passes where the row makes the actor recoverable (for example 'Signs to confirm' under 'Signed or sealed by' for the legal representative named in the same cell); an actor that becomes unrecoverable or switched fails."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  }
+}

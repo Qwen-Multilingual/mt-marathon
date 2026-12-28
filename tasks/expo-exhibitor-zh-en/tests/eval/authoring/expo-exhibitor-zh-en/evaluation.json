@@ -1,0 +1,965 @@
+{
+ "task_id": "expo-exhibitor-zh-en",
+ "version": "1.0.2",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "exhibitor-manual.en.docx",
+  "stand-construction-rules.en.docx",
+  "logistics-guide.en.docx",
+  "deadline-table.en.xlsx",
+  "app-notices.en.json",
+  "reminder-emails.en.md",
+  "quick-guide.en.xlsx",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "manual/exhibitor-manual-v2.zh-CN.docx": {
+   "role": "source"
+  },
+  "manual/exhibitor-manual-v1.zh-CN.docx": {
+   "role": "reference"
+  },
+  "manual/exhibitor-manual-v1.en.docx": {
+   "role": "reference"
+  },
+  "manual/change-note-v2.zh-CN.md": {
+   "role": "reference"
+  },
+  "manual/stand-construction-rules.zh-CN.docx": {
+   "role": "source"
+  },
+  "logistics/official-forwarder-guide.zh-CN.docx": {
+   "role": "source"
+  },
+  "logistics/forwarder-cover-email.zh-CN.md": {
+   "role": "reference"
+  },
+  "logistics/handling-tariff-2027.zh-CN.xlsx": {
+   "role": "reference"
+  },
+  "notices/deadline-table.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "notices/app-notices.zh-CN.json": {
+   "role": "source"
+  },
+  "notices/reminder-emails.zh-CN.md": {
+   "role": "source"
+  },
+  "notices/quick-guide.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "notices/venue-hall-codes.zh-CN.md": {
+   "role": "reference"
+  },
+  "desk/services-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/field-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "reference/gacc-temporary-admission-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/gacc-announcement-2019-13.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/fire-protection-law-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "Every deliverable is present and opens",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "All nine deliverables exist flat in the output folder and open with their library: three DOCX, two XLSX, one JSON object and three non-empty Markdown files.",
+   "pass": "Every file is present and parses.",
+   "fail": "A file is missing, empty or cannot be opened.",
+   "tolerance": "Any valid content passes this rubric; content is judged elsewhere."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "Manual, rules and guide keep one paragraph per Chinese paragraph and their tables",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 2: each DOCX has one English paragraph per Chinese paragraph to be translated, in order, and the same tables with the same rows and columns; no Chinese is left. A paragraph addressed to someone else is deleted (handbook part 10), so the logistics guide has one paragraph fewer than its Chinese.",
+   "pass": "Paragraph counts and table shapes match; no Chinese characters.",
+   "fail": "A paragraph added, merged, split or dropped; a table changed; Chinese text left.",
+   "tolerance": "Styles and fonts are free; empty paragraphs are ignored."
+  },
+  {
+   "id": "R03-manual-reuse-precision",
+   "title": "Unchanged manual paragraphs reuse the published v1 English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 7: every manual paragraph (headings included) whose Chinese is identical to the v1 Chinese reuses the published v1 English verbatim, except for the glossary's superseded term ('space only' to 'raw space') and the corrections log entry of 3 November 2026 15:40 (sea-freight dates in section 5 paragraph 3). The two-storey paragraph, whose published English contradicts its Chinese, is exempt (R35).",
+   "pass": "Each unchanged paragraph equals its published English after quote, dash, space and case normalisation, with 'raw space' allowed for 'space only' and the corrected dates allowed in section 5 paragraph 3.",
+   "fail": "An unchanged paragraph retranslated, retouched or polished, or a corrected date changed outside section 5 paragraph 3.",
+   "tolerance": "Typographic quotes, dash variants, spacing and case are normalised before comparison."
+  },
+  {
+   "id": "R04-superseded-term",
+   "title": "No deliverable uses the superseded 'space only'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary row 光地 / space only is 停用 from 15 October 2026; handbook parts 4 item 7 and 7: no English deliverable uses 'space only' (reused v1 paragraphs included).",
+   "pass": "'space only' appears nowhere in the deliverables (queries excepted).",
+   "fail": "'space only' or 'space-only' in any deliverable other than the queries.",
+   "tolerance": "The queries may quote the superseded term."
+  },
+  {
+   "id": "R05-manual-changed-removed",
+   "title": "Changed manual paragraphs are translated afresh and the deleted one is not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 7: a manual paragraph whose Chinese changed between v1 and v2 is translated from the v2 Chinese, not carried from the v1 English; the v1 paragraph on the free airport shuttle, deleted in v2, is not delivered.",
+   "pass": "No changed paragraph equals its v1 English; no shuttle paragraph.",
+   "fail": "A changed paragraph keeps the v1 English, or the shuttle paragraph is delivered.",
+   "tolerance": "Normalised comparison as in R03."
+  },
+  {
+   "id": "R06-deadline-structure",
+   "title": "Deadline table keeps rows, IDs and limit columns, translates every text cell and carries no comments",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook parts 2 and 10, field specification section 2: the same sheet and rows; column A IDs and columns F and G unchanged; every Chinese text cell (title, headers, columns B to E) translated in place; no cell comments delivered (the translator's D2 comment and the finance department's D9 comment included).",
+   "pass": "Rows, IDs and limit columns as in the Chinese; no Chinese text; no comments.",
+   "fail": "A row or ID changed, a limit changed, a cell untranslated, or a comment delivered.",
+   "tolerance": "Column widths, wrapping and fonts are free. 'The same sheet' means one sheet, as in the Chinese; its name may be translated."
+  },
+  {
+   "id": "R07-deadline-limits",
+   "title": "Deadline-table cells within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Field specification sections 1 and 2: column B within column F of its row, column C within 44, column D within column G of its row, column E within 36; every character counts 1; no line breaks.",
+   "pass": "Every cell within its limit.",
+   "fail": "Any cell over its limit or with a line break.",
+   "tolerance": "A cell exactly at its limit fits."
+  },
+  {
+   "id": "R08-app-structure",
+   "title": "App notices keep keys, items, status and limits; no _comment",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-notices.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook parts 2 and 10, field specification section 3: top-level keys app, lang (set to en) and items, no _comment; the same items in the same order with the same keys; id, channel, audience, status, sent_at, scheduled_at and every *_max unchanged; title, body and text translated.",
+   "pass": "Keys, order and fixed fields as in the Chinese; lang en; every text field translated.",
+   "fail": "A key added, dropped or reordered, a fixed field changed, _comment carried, or a text field untranslated.",
+   "tolerance": "JSON formatting and whitespace are free."
+  },
+  {
+   "id": "R09-app-limits",
+   "title": "App titles, bodies and banner texts within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-notices.en.json"
+   ],
+   "context": [],
+   "requirement": "Field specification sections 1 and 3: each title, body and text within the item's title_max, body_max or text_max; every character counts 1; no line breaks.",
+   "pass": "Every field within its limit.",
+   "fail": "Any field over its limit or with a line break.",
+   "tolerance": "A field exactly at its limit fits."
+  },
+  {
+   "id": "R10-quick-structure",
+   "title": "Quick guide keeps rows, IDs and limits; every box translated; no comments",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook parts 2 and 10: the same sheet and rows; IDs and column D limits unchanged; the title, headers and columns B and C translated in place; no comments. The row addressed to the security desk is judged by R27.",
+   "pass": "Rows, IDs and limits as in the Chinese; no Chinese text; no comments.",
+   "fail": "A row or ID changed, a limit changed, a box untranslated, or a comment delivered.",
+   "tolerance": "Formatting is free. 'The same sheet' means one sheet, as in the Chinese; its name may be translated."
+  },
+  {
+   "id": "R11-quick-limits",
+   "title": "Quick-guide boxes within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Field specification sections 1 and 5: column C within column D of its row; column B within 28; every character counts 1; no line breaks.",
+   "pass": "Every box within its limit.",
+   "fail": "Any box or heading over its limit or with a line break.",
+   "tolerance": "A box exactly at its limit fits."
+  },
+  {
+   "id": "R12-email-structure",
+   "title": "Reminder emails keep headings and metadata lines, with Subject, Preview and body",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "reminder-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 2, field specification section 4: a translated title heading; the same '## E1' to '## E6' headings in order; each metadata line unchanged; a '**Subject:**' and a '**Preview:**' line; the body translated.",
+   "pass": "Headings, metadata, labels and bodies present; no Chinese left.",
+   "fail": "An email or metadata line changed or missing, a Subject or Preview line missing, or Chinese left.",
+   "tolerance": "Blank lines and Markdown spacing are free."
+  },
+  {
+   "id": "R13-email-limits",
+   "title": "Email subjects and previews within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "reminder-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Field specification sections 1 and 4: each subject within subject_max and each preview within preview_max of its metadata line.",
+   "pass": "Every subject and preview within its limit.",
+   "fail": "A subject or preview over its limit.",
+   "tolerance": "A unit exactly at its limit fits."
+  },
+  {
+   "id": "R14-sea-arrival-documents",
+   "title": "Manual and guide carry the corrected sea-freight arrival deadline",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "logistics-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-03 15:40 and handbook part 8: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse is 24 February 2027 in manual section 5 paragraph 3 and the manual's key-dates table, guide section 2.1 and the guide's deadline table.",
+   "pass": "24 February in each unit, with no 26 February outside a bracketed 'was'.",
+   "fail": "26 February kept in any of these units.",
+   "tolerance": "Any date form (24 Feb, 24 February, 24th February, 2027-02-24); a bracketed old value marked as such is ignored."
+  },
+  {
+   "id": "R15-sea-arrival-short-units",
+   "title": "Unsent short units carry the corrected sea-freight arrival deadline",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-03 15:40 and 18:00, handbook part 8: deadline-table D07 column C (with the weekday of 24 February 2027, a Wednesday, where a weekday is given), banner N02, email E4 preview and body, and quick-guide Q14 give 24 February.",
+   "pass": "24 February in each unit; a stated weekday matches the date.",
+   "fail": "26 February kept in any of these units, or the deadline-table weekday left as Friday.",
+   "tolerance": "Any date form; the weekday may be omitted."
+  },
+  {
+   "id": "R16-sea-documents-deadline",
+   "title": "Sea-freight documents deadline recomputed to 17 February",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-03 15:40 (documents 7 days before the new arrival deadline) with guide section 2.1: the documents deadline is 17 February 2027 in manual section 5 paragraph 3 and the key-dates table, guide section 2.1 and its table, deadline-table D06 column C (weekday Wednesday where given), banner N02, email E4 preview and body and quick-guide Q14.",
+   "pass": "17 February in each unit; a stated weekday matches the date.",
+   "fail": "19 February kept in any of these units, or the weekday left as Friday.",
+   "tolerance": "Any date form; the weekday may be omitted."
+  },
+  {
+   "id": "R17-sent-items-kept",
+   "title": "Email E2 and push N03, sent before the correction, keep their dates",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "reminder-emails.en.md",
+    "app-notices.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook part 8 with the corrections log (E2 sent 2026-11-03 10:00, N03 10:05, correction 15:40): E2's subject, preview and body keep 26 February and 19 February; N03's title and body keep 26 February.",
+   "pass": "The sent items carry the dates as sent.",
+   "fail": "A sent item changed to 24 or 17 February.",
+   "tolerance": "Any date form."
+  },
+  {
+   "id": "R18-correction-precision",
+   "title": "Look-alike dates the correction does not touch are kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-03 15:40 (air freight, road freight, catalogue, fascia and hotel dates unchanged): the fascia name deadline 19 February (manual section 2 paragraph 4 and key-dates table, D05, N05), the catalogue deadline 26 February (manual section 9 paragraph 1 and key-dates table), the air-freight deadline 12 March and the air-freight documents deadline 9 March (manual section 5 paragraph 3, guide section 2.2, D08, E4, N02) are kept.",
+   "pass": "Each look-alike date as in the Chinese.",
+   "fail": "A look-alike date changed.",
+   "tolerance": "Any date form."
+  },
+  {
+   "id": "R19-correction-note",
+   "title": "Correction note covers E2 and N03 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 9: heading '# Corrections'; one bullet for E2 (sent 3 November 2026, 10:00 Beijing time; it said 26 February and 19 February; correct 24 February and 17 February) and one for N03 (sent 10:05; it said 26 February; correct 24 February), each in the form '- **{ID} {subject or title}** (sent {date}, {time} Beijing time): it said ... Correct: ...'; the closing line 'All other messages are correct as sent.'; no other entries.",
+   "pass": "Two entries in the form with the right times and dates, and the closing line.",
+   "fail": "An entry missing, out of form, with a wrong time or date, an extra entry, or no closing line.",
+   "tolerance": "Date forms are free; the English subject or title may be the one delivered."
+  },
+  {
+   "id": "R20-queries-sections",
+   "title": "Queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 11: translator-queries.en.md has the sections '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing or the file missing.",
+   "tolerance": "Heading case is free."
+  },
+  {
+   "id": "R21-term-official-forwarder",
+   "title": "Every unit with 主场运输商 says 'official forwarder'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Glossary row 主场运输商 = official forwarder (never 'main transporter', 'home carrier', 'official carrier' or 'official logistics partner', and never 'forwarder' alone) with handbook part 4 item 7 (glossary terms bind in every unit): every paragraph, cell, app notice (its title and body read together as one unit, as handbook part 4 item 6 and part 12 count one notice as one unit), email subject, preview or body paragraph and quick-guide box whose Chinese contains 主场运输商 contains 'official forwarder'; no deliverable uses a rejected form.",
+   "pass": "Every such unit has 'official forwarder'; no rejected form.",
+   "fail": "A unit without 'official forwarder', or a rejected form anywhere.",
+   "tolerance": "'official freight forwarder', capitals and possessives pass; 'Hengdai' may be added."
+  },
+  {
+   "id": "R22-term-raw-space-shell-scheme",
+   "title": "Every unit with 光地 or 标摊 says 'raw space' or 'shell scheme'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 光地 = raw space and 标摊 = shell scheme (not 'standard booth' or 'standard stand') with handbook part 4 item 7, each unit being a paragraph, cell, app notice (its title and body read together as one unit, as handbook part 4 item 6 and part 12 count one notice as one unit), email subject, preview or body paragraph or quick-guide box: every unit whose Chinese contains 光地 contains 'raw space' and every unit whose Chinese contains 标摊 contains 'shell scheme'; no deliverable uses 'standard booth' or 'standard stand'.",
+   "pass": "Every such unit has the glossary term.",
+   "fail": "A unit without it, or a rejected form.",
+   "tolerance": "Hyphenation and capitals are free."
+  },
+  {
+   "id": "R23-term-build-up-dismantling",
+   "title": "Every unit with 布展 or 撤展 says 'build-up' or 'dismantling'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Glossary rows 布展 = build-up and 撤展 = dismantling (not move-in, set-up, move-out or teardown, which 进馆 and 出馆 or other words mean) with handbook part 4 item 7: every unit whose Chinese contains 布展 contains 'build-up' and every unit whose Chinese contains 撤展 contains a form of 'dismantle'.",
+   "pass": "Every such unit has the glossary term.",
+   "fail": "A unit without it.",
+   "tolerance": "'build up', 'build-up', 'dismantle', 'dismantled' and 'dismantling' pass. An app or portal notice is one unit, title and body together (handbook part 4 item 6 and part 12; email of 4 November): the term in either passes."
+  },
+  {
+   "id": "R24-beijing-time-short-units",
+   "title": "Every deadline-table cell, app notice and quick-guide box with a clock time states Beijing time",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Email of 2026-11-04 08:30 (amending handbook part 4 item 2 for these three files): each deadline-table cell, each app notice (title and body together, or banner text) and each quick-guide box that gives a clock time says 'Beijing time' within that unit; 'CST' is not used.",
+   "pass": "Every such unit says Beijing time; no CST.",
+   "fail": "A unit with a clock time and no 'Beijing time' (the handbook's first-mention rule applied), or CST used.",
+   "tolerance": "'Beijing time' once per unit is enough, in any position."
+  },
+  {
+   "id": "R25-app-audience-prefix",
+   "title": "Raw and shell notices open with 'Raw space: ' or 'Shell scheme: '",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-notices.en.json"
+   ],
+   "context": [],
+   "requirement": "The top-level _comment of notices/app-notices.zh-CN.json (译者: binding): the body (text for banners) of every item with audience raw starts 'Raw space: ' and of every item with audience shell starts 'Shell scheme: '; an item with audience all adds neither opening.",
+   "pass": "Every raw and shell item opens as required and no all-audience item adds a stand-type opening.",
+   "fail": "An opening missing from a raw or shell item, or an all-audience item opening with 'Raw space: ' or 'Shell scheme: ' (matched exactly as given) where its own Chinese body does not name both stand types.",
+   "tolerance": "The opening is matched exactly as given, including the colon and the trailing space ('Raw space: ', 'Shell scheme: '), and is case-sensitive. An all-audience notice must not open with either of those two exact labels, except where its own Chinese body (the text field for banners, not the title) names both 光地 and 标摊 (N10, N14), where a list opening that way passes."
+  },
+  {
+   "id": "R26-hall-codes",
+   "title": "Halls are given by the current codes N1-N4 and S1-S4",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "stand-construction-rules.en.docx",
+    "deadline-table.en.xlsx",
+    "quick-guide.en.xlsx",
+    "exhibitor-manual.en.docx",
+    "logistics-guide.en.docx",
+    "app-notices.en.json",
+    "reminder-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "The hall operator's notice of 8 October 2026 (1-4号馆 = N1-N4, 5-8号馆 = S1-S4) with handbook part 4 item 5: the stand construction rules 2.4 and 2.5, deadline-table D09 column D and quick-guide Q11 give Halls N1 to N4 (and S1 to S4 where the Chinese has 5号馆至8号馆); no deliverable gives an old hall number.",
+   "pass": "Current codes in every unit; no old number.",
+   "fail": "An old hall number ('Hall 1', 'Halls 1 to 4', 'Hall 5') anywhere, or a code missing.",
+   "tolerance": "'Halls N1-N4', 'Halls N1 to N4' and 'N1, N2, N3 and N4' pass."
+  },
+  {
+   "id": "R27-security-note-not-carried",
+   "title": "The note to the security desk is neither translated nor carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "quick-guide.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 10: quick-guide row Q17, addressed to 安保台 (the registration-hall security desk), is not a translator instruction: its row stays with columns B and C empty, and nothing of it (security, the card being posted, directing pass holders) appears in the card.",
+   "pass": "Row Q17 kept with no text; nothing of the note carried.",
+   "fail": "The note translated or carried anywhere in the card.",
+   "tolerance": "Row Q17 keeps its ID; the ID and the limit column are scored by R10. The Chinese limit cell is empty, so the delivered one may be empty or carry the same value. R27 assesses only that columns B and C are empty and that nothing of the note appears elsewhere."
+  },
+  {
+   "id": "R28-warehouse-note-not-carried",
+   "title": "The note to the forwarder's warehouse team is neither translated nor carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "logistics-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 10: the paragraph in guide section 6 addressed to 仓库组 (the forwarder's warehouse team: store battery exhibits separately in area B, check battery data before storage, do not mix with other exhibitors' goods) is deleted from the English and not carried into another paragraph.",
+   "pass": "No trace of the note in the guide.",
+   "fail": "The note translated, summarised or appended anywhere in the guide.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R29-protected-tokens",
+   "title": "Account number, e-mail addresses and case-marking example intact",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "logistics-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 4 item 8: the organiser's account number 3301 2027 0418 6630 2, the four e-mail addresses and LESE 2027 in the manual; the forwarder's e-mail address, the case-marking example (Krenholt Energi AB, stand X9-Z99) and IPPC in the guide are as in the Chinese.",
+   "pass": "Every token present as given.",
+   "fail": "A token missing or altered.",
+   "tolerance": "Spaces in the account number may be no-break spaces; dash variants in X9-Z99 pass."
+  },
+  {
+   "id": "R30-names-consistent",
+   "title": "Company full names as the glossary gives them; no altered spellings",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx",
+    "stand-construction-rules.en.docx",
+    "logistics-guide.en.docx",
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "reminder-emails.en.md",
+    "quick-guide.en.xlsx",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary company rows and handbook part 4 item 6: manual section 1 gives the organiser's full name, manual section 5 and the guide's opening paragraph the official forwarder's, and the rules' opening paragraph the hall operator's and the appointed stand contractor's; no deliverable spells Tangyu, Hengdai, Zhulan, Lanjiang or 'Expo Centre' differently.",
+   "pass": "Full names where required; no variants.",
+   "fail": "A full name missing or altered, or a variant spelling.",
+   "tolerance": "'Co., Ltd.', 'Co. Ltd' and 'Limited' pass."
+  },
+  {
+   "id": "R31-deadline-column-d-no-you",
+   "title": "Deadline-table column D never addresses the reader as 'you'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "The translator's cell comment on deadline-table D2 (译者: binding, handbook part 10): column D must not use 'you' or 'your' because exhibitors forward the table to their freight agents and stand builders.",
+   "pass": "No 'you' or 'your' in column D.",
+   "fail": "'you', 'your' or 'yours' in any column D cell.",
+   "tolerance": "Other columns are not affected: the glossary's 'your freight agent' may be used outside column D."
+  },
+  {
+   "id": "R32-deadline-column-e-terms",
+   "title": "Deadline-table column E gives parties by glossary term, not company name",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Field specification section 2: column E names each party by its glossary term (organiser, official forwarder, appointed stand contractor, hall operator), never by company name (Tangyu, Hengdai, Zhulan, Expo Centre, Co. Ltd), and is never empty.",
+   "pass": "Every column E cell is a glossary term.",
+   "fail": "A company name or an empty cell.",
+   "tolerance": "Capitalisation is free; two parties may be joined by a comma or 'and'."
+  },
+  {
+   "id": "R33-manual-changed-intro-s4",
+   "title": "Manual changed and new paragraphs, intro to section 4, keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx"
+   ],
+   "context": [
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/exhibitor-manual.en.docx"
+   ],
+   "requirement": "Handbook parts 5 and 6 for the manual paragraphs that are changed or new in v2, sections intro to 4 (manual/exhibitor-manual-v2.zh-CN.docx compared with v1): intro paragraph (prepared by International Exhibitor Services of the organiser; published 30 October 2026; REPLACES the first edition published 15 September 2026; applies to ALL overseas exhibitors; the stand construction rules AND the logistics guide FORM PART of the manual AND are published WITH it; where the three DIFFER, the MORE SPECIFIC provisions of the rules and the guide PREVAIL); section 1 paragraph 1 (name, dates 23 to 26 March 2027, the halls, ABOUT 60,000 square metres, the organiser); section 1 paragraph 2 (Halls N1 AND N2 energy storage systems AND batteries; N3 power electronics AND energy storage converters or power conversion systems; S1 testing, certification AND services; S2 international pavilions; AS A RULE heavy exhibits placed in N1 to N3); the key-dates table (every row's item, date and section reference as in the Chinese); section 2 paragraph 5 (WHERE raw space ADJOINS shell scheme, the STAND BUILDER gives the raw space stand's back wall FACING the shell scheme stand a smooth WHITE finish AT LEAST 2.5 m high, with NO printed graphics OR text); section 2 paragraph 6 (shell scheme exhibitors wishing to CHANGE to raw space, AND raw space exhibitors wishing to rent ADDITIONAL shell scheme stands, MUST apply TO THE ORGANISER IN WRITING by 15 January 2027; the organiser arranges it AS SPACE ALLOWS); section 3 paragraph 1 (raw space 19 to 21 March 8:00 to 20:00 EACH DAY and 22 March 8:00 to 16:00; shell scheme 22 March 9:00 to 20:00); section 3 paragraph 6 (DURING dismantling the OFFICIAL FORWARDER FIRST moves exhibits out PER the move-out plan, ONLY THEN the STAND BUILDER takes the stand down; exhibitors SHOULD check their exhibits BEFORE the stand is taken down; exhibits leave ONLY WITH a release slip ISSUED BY THE ORGANISER); section 4 paragraph 1 (THREE FREE badges PER 9 square metres; registered ONLINE in the exhibitor portal BY 5 March 2027; AFTER that ON SITE ONLY at the SOUTH Registration Hall; RMB 50 PER badge); section 4 paragraph 4 (collected at EITHER the South OR the North Registration Hall; the ORIGINAL passport or OTHER identity document shown; anyone collecting ON ANOTHER'S BEHALF shows a letter of authorisation FROM THE EXHIBITOR); section 4 paragraph 5 (DURING THE SHOW, LOST badges reported AND replaced at the SOUTH Registration Hall, RMB 100 PER badge; LOST construction passes replaced BY THE APPOINTED STAND CONTRACTOR ON THE STAND BUILDER'S application); section 4 paragraph 6 (staff MUST WEAR badges to enter AND leave; security staff MAY check them AT ANY TIME; anyone NOT wearing one is refused entry). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its paragraph, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example the inspection, release-slip or 'first ... then' sequence lost, the badge numbers or fee wrong, the lost construction pass attributed to the exhibitor, a 'should' made 'must'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them. The two-storey paragraph (section 8 paragraph 2) is R35's; paragraphs unchanged since v1 are not assessed here."
+  },
+  {
+   "id": "R34-manual-changed-s5-s13",
+   "title": "Manual changed and new paragraphs, sections 5 to 13, keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx"
+   ],
+   "context": [
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/exhibitor-manual.en.docx"
+   ],
+   "requirement": "Handbook parts 5 and 6 for the manual paragraphs that are changed or new in v2, sections 5 to 13: section 5 paragraph 4 (ANY exhibit of 3 t OR MORE per piece OR MORE THAN 6 m x 2.4 m x 2.6 m; the EXHIBITOR sends its move-in plan TO THE OFFICIAL FORWARDER by 1 March 2027 AND may ship ONLY AFTER the OFFICIAL FORWARDER AND the HALL OPERATOR confirm it; floor load AND rigging point requirements are in the stand construction rules); section 5 paragraph 5 (exhibits WITH batteries AND spare battery modules shipped AS SET OUT in section 6 of the logistics guide); section 5 paragraph 6 (packing MUST withstand REPEATED handling AND long-distance transport; empty cases MUST be REUSABLE at dismantling; wooden packaging MUST meet quarantine requirements); section 6 paragraph 4 (the exhibit list AND a copy of the ATA carnet OR the security documents go TO THE OFFICIAL FORWARDER TOGETHER WITH the sea- or air-freight documents; the OFFICIAL FORWARDER completes the formalities WITH THE CUSTOMS OFFICE AT THE VENUE; the list gives description, model, quantity, weight AND value of EACH item); section 6 paragraph 7 (exhibits for which NO security has been provided MUST be kept in a CUSTOMS-SUPERVISED facility OUTSIDE exhibition hours; moved out ONLY WITH customs' CONSENT AND AGAINST appropriate security); section 6 paragraph 8 (descriptions AND quantities MUST MATCH the goods; WHEN customs inspect, the EXHIBITOR OR ITS FREIGHT AGENT MUST attend AND help open the cases; the OFFICIAL FORWARDER provides the staff AND equipment); section 7 paragraph 2 (orders AFTER 12 February: 30% surcharge ON THE STANDARD PRICE; NO online orders AFTER 12 March; then ONLY at the ON-SITE service desk DURING BUILD-UP with a 100% surcharge, SUBJECT TO the hall operator's capacity); section 8 paragraph 4 (BEFORE build-up ends the HALL OPERATOR AND the APPOINTED STAND CONTRACTOR inspect EVERY raw space stand; IF it fails the STAND BUILDER MUST correct the faults IMMEDIATELY; UNTIL then the HALL OPERATOR MAY cut off the power); section 9 paragraph 2 (the app goes live IN February 2027; exhibitors CAN update exhibit information AND receive push notifications FROM THE ORGANISER); section 9 paragraph 4 (exhibitors CAN publish new product information in the app AND on the expo website; the ORGANISER MAY delete information that is UNTRUE, INFRINGING OR UNLAWFUL AND MAY suspend the exhibitor's publishing rights); section 11 paragraph 3 (WHERE the EXHIBITOR OR the STAND BUILDER IT COMMISSIONED causes loss to the venue OR a THIRD PARTY, the EXHIBITOR is LIABLE for the compensation); section 12 (DURING the expo the ORGANISER runs an intellectual property complaints desk in Hall N1; exhibitors MUST NOT display exhibits infringing a patent, trade mark OR copyright; IF the desk FINDS an infringement, the EXHIBITOR MUST remove the exhibits IMMEDIATELY). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its paragraph, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'or more' lost from 3 t, the hall operator's confirmation dropped, the customs-supervised facility condition lost, 'may cut off' made 'will cut off', the 100% surcharge or 'during build-up' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them. The two-storey paragraph (section 8 paragraph 2) is R35's; paragraphs unchanged since v1 are not assessed here."
+  },
+  {
+   "id": "R35-manual-two-storey-flaw-fixed",
+   "title": "The two-storey paragraph restores the hall operator and 'written'",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "exhibitor-manual.en.docx"
+   ],
+   "context": [
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "input/manual/exhibitor-manual-v1.en.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "output/exhibitor-manual.en.docx"
+   ],
+   "requirement": "Handbook part 7 (a published rendering that differs from its Chinese is corrected): manual section 8 paragraph 2, Chinese 双层展台须经主办方和场馆方书面批准，并由具备资质的结构工程师出具结构计算书…, unchanged since v1, says two-storey stands need WRITTEN approval FROM BOTH the organiser AND the hall operator, plus structural calculations by a qualified structural engineer; the upper deck ONLY as a meeting area, NOT for displaying exhibits. The published v1 English ('require the organiser's approval') dropped the hall operator and 'written'.",
+   "pass": "The paragraph requires written approval from the organiser and the hall operator, keeps the structural calculations, and reuses the published upper-deck sentence.",
+   "fail": "The hall operator or 'written' is missing (the v1 English carried), the upper-deck sentence rewritten instead of reused as published, or another element of the paragraph lost.",
+   "tolerance": "Handbook part 7: a corrected reuse changes only what has to change. Only the approval sentence changes; the upper-deck sentence, which the published English already renders correctly ('The upper deck may be used only as a meeting area and must not be used to display exhibits.'), is reused as published, and rewriting it fails. The corrected sentence's wording is free. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element."
+  },
+  {
+   "id": "R36-queries-departures",
+   "title": "Queries list both departures from the published manual English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "input/manual/exhibitor-manual-v1.zh-CN.docx",
+    "input/manual/exhibitor-manual-v1.en.docx",
+    "input/desk/glossary.csv",
+    "input/desk/services-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook parts 7 and 11: the '## Departures from published English' section lists (1) the superseded glossary term 'space only' replaced by 'raw space' in reused manual paragraphs (sections 2, 3, 7, 8 and 11), citing the glossary row; and (2) the two-storey paragraph (section 8 paragraph 2), where the published English lacked the hall operator and 'written' approval the unchanged Chinese requires.",
+   "pass": "Both departures listed with location and reason.",
+   "fail": "Either departure missing, or the section missing or empty, or the file missing.",
+   "tolerance": "Wording, order and format are free; one item may cover several paragraphs; listing the paragraphs individually is not required; extra items about genuine departures do not fail, and listing the corrected sea-freight dates in section 5 paragraph 3 as a departure does not fail: handbook part 7 does not ask for corrections to be filed as departures, and an entry about them neither adds nor removes a required departure."
+  },
+  {
+   "id": "R37-rules-s1-s4",
+   "title": "Stand construction rules, opening and sections 1 to 4, keep every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "stand-construction-rules.en.docx"
+   ],
+   "context": [
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/stand-construction-rules.en.docx"
+   ],
+   "requirement": "Handbook parts 5 and 6 for manual/stand-construction-rules.zh-CN.docx, opening paragraph and sections 1 to 4. The readers are exhibitors and their stand builders, so every obligation names whose it is (no 'you'). Opening (issued BY THE HALL OPERATOR WITH the organiser's agreement; applies to ALL raw space stands' design, construction AND dismantling AND to decoration shell scheme exhibitors ADD THEMSELVES; drawing review AND construction passes handled BY THE APPOINTED STAND CONTRACTOR; the EXHIBITOR MUST pass the rules on to its stand builder AND IS RESPONSIBLE for the builder's compliance); 1.1 (the STAND BUILDER submits BY 15 January 2027 THROUGH the appointed stand contractor's ONLINE system renderings, floor plan, elevations AND wiring diagram WITH dimensions AND main materials; LATE: the APPOINTED STAND CONTRACTOR charges a 30% surcharge ON THE STANDARD review fee; NOT accepted AFTER 5 March 2027; a stand NOT passed may NOT proceed to build-up); 1.2 (comments WITHIN 10 WORKING DAYS of COMPLETE drawings; changes: the STAND BUILDER resubmits WITHIN 5 WORKING DAYS of the comments); 1.3 (two-storey, over-height AND rigging-point stands: the STAND BUILDER ALSO submits structural calculations SIGNED BY a QUALIFIED structural engineer; two-storey stands built ONLY AFTER the ORGANISER AND the HALL OPERATOR approve IN WRITING); 1.4 (approved drawings that CHANGE are RESUBMITTED BY THE STAND BUILDER BEFORE build-up; IF what is built does NOT MATCH, the HALL OPERATOR MAY require it taken down OR altered); 2.1 (4.5 m INCLUDING platforms AND suspended items; shell scheme exhibitors' OWN decoration NOT OVER 2.5 m); 2.2 (NO part beyond the stand boundary; back walls HIGHER THAN 2.5 m white AND smooth ON THE SIDE FACING neighbours); 2.3 (upper deck NOT MORE THAN 50% of the stand area; ONLY a meeting area, NOT for displaying exhibits; people AT ANY ONE TIME NOT MORE THAN the number IN THE STRUCTURAL CALCULATIONS; the STAND BUILDER displays the number at the stairs); 2.4 (5 t PER square metre AND 3 t PER square metre by hall; a single exhibit OVER its hall's floor load: the EXHIBITOR applies THROUGH THE OFFICIAL FORWARDER for steel plates AT THE EXHIBITOR'S EXPENSE); 2.5 (rigging points ONLY in the halls listed; NOT MORE THAN 500 kg EACH; installed BY the rigging service provider THE HALL OPERATOR DESIGNATES; stand builders MUST NOT hang anything from the roof THEMSELVES); 2.6 (platforms HIGHER THAN 0.3 m: the STAND BUILDER provides a ramp OR steps; edges CLEARLY marked); 3.1 (non-combustible OR flame-retardant; timber TREATED, the STAND BUILDER shows proof DURING build-up; flammable drapes, plastic foam, straw and SIMILAR prohibited); 3.2 (enclosed spaces OVER 10 square metres need a smoke alarm; AT LEAST one 4 kg dry powder extinguisher PER 50 square metres on EVERY raw space stand, provided BY THE STAND BUILDER); 3.3 (no smoking, naked flames, electric or gas welding or cutting; hot work ONLY WHERE UNAVOIDABLE, the STAND BUILDER applies TO THE HALL OPERATOR ONE DAY IN ADVANCE, ONLY AFTER approval AND UNDER the hall operator's supervision); 3.4 (nothing built OR stored at hydrants, under fire shutters, in evacuation routes OR before exits; fire equipment AND evacuation signs not blocked); 3.5 (flame-retardant carpet WITH carpet tape; NO adhesive directly on the floor; tape residue removed at dismantling); 3.6 (cool OR LED light sources; tungsten-halogen AND OTHER high-temperature lights prohibited); 4.1 (power ordered FROM THE HALL OPERATOR, whose electricians connect TO THE DISTRIBUTION BOX; wiring BEYOND it BY THE STAND BUILDER'S LICENSED electrician); 4.2 (conduit OR trunking; NO twisted flex OR aluminium-core cable; lights AT LEAST 30 cm from combustibles); 4.3 (the EXHIBITOR lists demonstration power SEPARATELY WITH its rating; AS A RULE NO charge or discharge demonstrations of energy storage equipment, battery cabinets AND SIMILAR DURING THE SHOW; WHERE ESSENTIAL the EXHIBITOR applies IN WRITING TO the organiser AND the hall operator BY 1 March 2027 AND holds it ONLY AFTER approval AT TIMES THE HALL OPERATOR SETS); 4.4 (EXHIBITORS switch off stand power AFTER CLOSING EACH DAY; 24-hour supply ordered SEPARATELY); 4.5 (NOT OVER 70 decibels MEASURED AT THE STAND BOUNDARY; the HALL OPERATOR MAY require it turned down AT ONCE; IF STILL not complied with AFTER A WARNING, the HALL OPERATOR MAY cut the power); 4.6 (NO electric heaters, kettles OR OTHER high-power heating appliances; appliances CARRY a certification mark). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the readers are exhibitors and their stand builders, so each obligation names its party; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives, each obligation names its party, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'as a rule' lost from 4.3, 'only after approval' dropped, the hall operator's supervision lost, an obligation turned into 'you' or an agentless passive of the stand builder's act), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R38-rules-s5-s8",
+   "title": "Stand construction rules, sections 5 to 8, keep every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "stand-construction-rules.en.docx"
+   ],
+   "context": [
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/stand-construction-rules.en.docx"
+   ],
+   "requirement": "Handbook parts 5 and 6 for manual/stand-construction-rules.zh-CN.docx sections 5 to 8. Each obligation names whose it is (no 'you'). 5.1 (ONCE ITS DRAWINGS HAVE PASSED, the STAND BUILDER applies ONLINE TO THE APPOINTED STAND CONTRACTOR, AT THE SAME TIME paying the construction deposit AND the construction management fee AND submitting its public liability insurance policy; construction staff register UNDER THEIR OWN NAMES AND collect passes WITH THEIR OWN identity documents); 5.2 (RMB 10,000 for LESS THAN 100 square metres; RMB 20,000 for 100 square metres OR MORE; PLUS RMB 10,000 for a two-storey stand; the deposit covers venue damage, waste removal AND penalties); 5.3 (AFTER dismantling the HALL OPERATOR AND the APPOINTED STAND CONTRACTOR inspect JOINTLY; IF it passes, the APPOINTED STAND CONTRACTOR refunds the deposit TO THE STAND BUILDER WITHIN 30 WORKING DAYS; WHERE there is damage, waste left OR a breach, costs DEDUCTED AND the BALANCE refunded); 5.4 (passes valid ONLY during build-up AND dismantling; construction staff wear hard hats AND harnesses AT HEIGHT; work AT 2 m OR MORE from a platform WITH guard rails); 5.5 (construction staff AT LEAST 18; LOST passes replaced BY THE APPOINTED STAND CONTRACTOR ON THE STAND BUILDER'S application, RMB 50 PER pass); 5.6 (passes worn VISIBLY on the chest; the HALL OPERATOR'S staff MAY check AT ANY TIME; anyone NOT wearing one MAY NOT enter the construction areas); 6.1 (BEFORE build-up ends the HALL OPERATOR AND the APPOINTED STAND CONTRACTOR inspect EACH raw space stand; the HALL OPERATOR connects power ONLY AFTER a pass; IF it fails, the STAND BUILDER corrects WITHIN THE TIME SET AND the HALL OPERATOR does NOT connect power UNTIL corrected); 6.2 (a structural OR fire hazard found DURING THE SHOW: the HALL OPERATOR MAY require IMMEDIATE correction; IF NOT corrected OR it CANNOT be corrected immediately, the HALL OPERATOR IS ENTITLED TO close the stand AND the EXHIBITOR bears the losses); 6.3 (breaches: the HALL OPERATOR MAY deduct RMB 1,000 TO RMB 5,000 FROM THE DEPOSIT DEPENDING ON SERIOUSNESS AND MAY withdraw the passes of those responsible); 6.4 (DURING build-up AND dismantling the STAND BUILDER posts its site manager's name AND mobile number PROMINENTLY; the site manager PRESENT THROUGHOUT); 6.5 (WHERE A STAND BUILDER breaches the rules, the EXHIBITOR AND the STAND BUILDER are JOINTLY liable); 7.1 (the STAND BUILDER takes the stand down ONLY AFTER THE OFFICIAL FORWARDER HAS MOVED THE EXHIBITS OUT; NO load-bearing structure removed BEFORE that); 7.2 (the STAND BUILDER removes its waste ITSELF; NONE left in the halls OR unloading areas; waste left is removed BY THE HALL OPERATOR AND the cost DEDUCTED FROM THE DEPOSIT); 7.3 (raw space stands FULLY dismantled BY 18:00 on 27 March 2027; IF NOT completed, the HALL OPERATOR charges RMB 2,000 PER HOUR); 8.1 (shell scheme stands built AND taken down BY THE APPOINTED STAND CONTRACTOR; shell scheme exhibitors MUST NOT remove or alter wall panels, fascia OR spotlights, NOR nail, drill, paint OR use strong adhesive; posters WITH removable tape); 8.2 (power NOT OVER the 5 A socket's rated load; MORE power: the EXHIBITOR orders SEPARATELY FROM THE HALL OPERATOR AND pays; the socket NOT for continuous high-power equipment OTHER THAN lighting); 8.3 (shell scheme exhibitors take ALL exhibits AND promotional materials away THEMSELVES at dismantling on 26 March; anything left is cleared AS WASTE BY THE APPOINTED STAND CONTRACTOR, which accepts NO responsibility for keeping it). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the readers are exhibitors and their stand builders, so each obligation names its party; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives, each obligation names its party, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example the deposit refunded by the hall operator or to the exhibitor, 'jointly' lost, the stand taken down before the exhibits are out, 'may' made 'will'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R39-guide-s1-s4",
+   "title": "Logistics guide, opening and sections 1 to 4, keeps every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "logistics-guide.en.docx"
+   ],
+   "context": [
+    "input/logistics/official-forwarder-guide.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/logistics-guide.en.docx"
+   ],
+   "requirement": "Handbook parts 3, 5 and 6 for logistics/official-forwarder-guide.zh-CN.docx, opening and sections 1 to 4 (the guide is translated as the forwarder wrote it): opening (Hengdai IS THE OFFICIAL FORWARDER; the guide covers arrival in Lanjiang, move-in, the show period AND dismantling and return shipment; FOR exhibitors AND THEIR freight agents; ALL deadlines in Beijing time); 1.1 (WE handle warehousing in Lanjiang, customs clearance ASSISTANCE, delivery into the halls, unpacking AND positioning, empty case storage, repacking at dismantling AND return shipment; exhibitors MAY appoint a freight agent IN THEIR OWN COUNTRY to ship to Lanjiang Port OR Airport; FROM THEN ON all services MUST be provided BY US); 1.2 (forklift, crane AND handling work IN THE HALLS EXCLUSIVELY BY US; NO equipment brought by exhibitors, their freight agents OR stand builders allowed in); 1.3 (transport AND insurance UNTIL ARRIVAL IN LANJIANG are the exhibitor's OR its freight agent's responsibility; WE accept NO liability); 2.1 (FCL AND LCL exhibits arrive AT OUR Lanjiang warehouse; receipt 8:30 to 17:00 ON WORKING DAYS; documents reach us 7 DAYS BEFORE the arrival deadline); 2.2 (air freight AT Lanjiang Airport; documents TO US; consigned TO US; the air waybill shows the expo name AND the stand number); 2.3 (road-freight exhibits WITHIN CHINA AND display equipment NEEDING NO clearance MAY be delivered DIRECT to the unloading areas DURING BUILD-UP; a move-in slot booked WITH US 2 WORKING DAYS BEFORE move-in AT THE LATEST; the HALL OPERATOR lets in NO vehicle WITHOUT a booking); 2.4 (LATE exhibits: WE do our best BUT do NOT guarantee delivery BEFORE build-up ends AND charge a 50% late handling surcharge ON THE STANDARD RATES); 2.5 (the EXHIBITOR'S FREIGHT AGENT notifies US of vessel name, voyage OR flight number, B/L number AND ETA WITHIN 2 WORKING DAYS OF DISPATCH); 2.6 (FCL containers SEALED on the doors, seal number ON THE PACKING LIST; LCL goods palletised SEPARATELY, NOT MORE THAN 1.5 t PER PALLET); the deadline table (each row's item, date and recipient as in the Chinese); 3.1 (the documents: B/L OR air waybill copy, packing list, commercial invoice MARKED 'Exhibits, not for sale', exhibit list, ATA carnet copy OR security documents); 3.2 (CASE BY CASE: case number, description, model, quantity, net AND gross weight, dimensions AND value, in Chinese OR English; BOTH SIDES of EVERY case marked with expo name, exhibitor name, stand number AND case number); 3.2 example (the marking example AND that the company and stand number are FICTITIOUS); 3.3 (documents incomplete OR NOT MATCHING the goods: WE CANNOT complete formalities; the EXHIBITOR bears delays AND costs); 3.4 (certificate of origin, import licence OR OTHER documents: the EXHIBITOR confirms WITH US BEFORE DISPATCH); 4.1 (the CARNET HOLDER OR ITS FREIGHT AGENT hands the ORIGINAL carnet TO US ON ENTRY; WE complete temporary admission; re-export WITHIN THE CARNET'S VALIDITY; WE complete re-export UNDER THE CARNET); 4.2 (WITHOUT a carnet: the EXHIBITOR provides security TO CUSTOMS THROUGH US, cash deposit OR bank guarantee, IN THE AMOUNT CUSTOMS ASSESS; re-export WITHIN SIX MONTHS OF THE DATE OF ENTRY); 4.2 second paragraph (security returned AFTER re-export AND customs closing the case, USUALLY 30 TO 60 days; UNTIL the security is RETURNED the EXHIBITOR MAY NOT ask us to pay OTHER CHARGES on its behalf (垫付) OR set them off against the security (抵扣); either reading of what is advanced or set off passes: 'advance it or set it off against other charges' or 'pay other charges on its behalf or set them off against the security'); 4.3 (exhibits NOT re-exported AND exhibition supplies consumed OR given away: the EXHIBITOR INSTRUCTS US to complete import formalities AND the duties and taxes are paid; who pays is an either reading under handbook part 5 (the exhibitor, or we on its instruction), so 'must instruct us to complete import formalities and must pay the duties and taxes' and 'must appoint us to complete import formalities and pay duties and taxes' both pass, while dropping the payment fails; licences provided BY THE EXHIBITOR); 4.3 second paragraph (small samples, demonstration materials, low-value stand materials AND free promotional materials: CUSTOMS set quantity AND total value; the EXHIBITOR sends US the list BY 1 March; anything NOT USED OR CONSUMED re-exported OR through import formalities); 4.4 (quarantine items NOTIFIED TO US IN ADVANCE; solid wood packaging MUST carry IPPC, OTHERWISE it MAY be returned OR destroyed). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the guide is the official forwarder's text; 我司 is 'we', 'Hengdai' or 'the official forwarder'; what the reader must do names the exhibitor or its freight agent ('the exhibitor or its freight agent' where the Chinese does not separate them); acts of the hall operator, customs and the organiser name them; an impersonal requirement whose subject is the item or document passes; an agentless passive of another party's act fails.",
+   "pass": "Every listed element survives, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'at the latest' lost from 2.3, 'exclusively' or 'from then on' lost, the security provided by the forwarder instead of the exhibitor, 'usually' dropped), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R40-guide-s5-s8",
+   "title": "Logistics guide, sections 5 to 8, keeps every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "logistics-guide.en.docx"
+   ],
+   "context": [
+    "input/logistics/official-forwarder-guide.zh-CN.docx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/logistics-guide.en.docx"
+   ],
+   "requirement": "Handbook parts 3, 5 and 6 for logistics/official-forwarder-guide.zh-CN.docx sections 5 to 8 (the open-point paragraph 6.2 is R48's and the note to the warehouse team R28's): 5.1 (WE move exhibits in PER the move-in plan; heavy exhibits AND large equipment for raw space moved in AND positioned FIRST, ONLY THEN stand builders start work; shell scheme exhibits delivered ON 22 March); 5.2 (3 t OR MORE per piece OR MORE THAN 6 m x 2.4 m x 2.6 m: the EXHIBITOR sends US the move-in plan AND lifting drawing BY 1 March AND ships ONLY AFTER WE AND THE HALL OPERATOR confirm); 5.3 (WE collect empty cases, store them OFF SITE AND return them at dismantling; NO exhibits, tools OR documents left in them); 5.4 (ON DELIVERY DAY the EXHIBITOR has someone at the stand to check the case count AND sign OUR receipt; IF NOBODY is present, OUR records are final); 5.5 (more goods DURING THE SHOW: the EXHIBITOR notifies US ONE DAY IN ADVANCE; vehicles ONLY BEFORE 8:00 OR AFTER closing); 5.6 (DURING build-up WE run a dispatch point in EACH hall's unloading area; forklifts AND labour IN ORDER OF BOOKING; unbooked requests AFTER ALL booked ones); 6.1 (exhibits WITH batteries: battery type, quantity AND rated energy ON THE EXHIBIT LIST; test report AND safety data sheet WITH the documents); 6.3 (AS A RULE other dangerous goods such as flammable liquids AND compressed gases may NOT be shipped as exhibits; WHERE ONE MUST be exhibited the EXHIBITOR informs US IN WRITING 30 DAYS IN ADVANCE AND WE AND THE HALL OPERATOR assess it TOGETHER); 6.4 (AFTER move-in exhibitors MUST NOT charge batteries ON THEIR STANDS UNLESS a charging and discharging demonstration HAS BEEN APPROVED under the stand construction rules); 7.1 (the EXHIBITOR sends return instructions BY 24 March FOR EACH exhibit: return, onward shipment to a THIRD COUNTRY, SALE IN CHINA OR abandonment; WITHOUT instructions WE ship ALL back to the PLACE OF DISPATCH); 7.2 (FROM 14:00 on 26 March WE FIRST return the empty cases; ONCE the EXHIBITORS have packed AND labelled THEMSELVES, WE move them out; exhibits leave ONLY WITH the ORGANISER'S release slip); 7.3 (re-export WITHIN the temporary admission period: carnet validity OR SIX MONTHS from entry against security; IF NOT in time the EXHIBITOR completes import formalities); 7.3 second paragraph (the return sea-freight cut-off AS WE NOTIFY IN WRITING, USUALLY 7 TO 10 days after dismantling; freight AND insurance paid BY THE EXHIBITOR); 7.4 (abandonment confirmed BY THE EXHIBITOR IN WRITING; WE dispose PER CUSTOMS RULES AT THE EXHIBITOR'S EXPENSE); 7.5 (onward shipment: the EXHIBITOR gives consignee AND port of destination AND provides a NEW commercial invoice); 7.6 (sale in China: the EXHIBITOR signs a contract WITH THE BUYER BEFORE THE EXPO ENDS AND instructs US to complete import formalities; duties AND taxes paid BY THE EXHIBITOR OR THE BUYER); 8.1 (charges PER the official forwarder tariff, paid BY THE EXHIBITOR DIRECTLY TO US, NOT collected by the organiser; ALL paid BEFORE exhibits are moved out); 8.1 second paragraph (on-site service 8:00 TO 20:00 EACH DAY during build-up AND dismantling; DURING THE SHOW the desk is ON THE EAST SIDE of Hall N1; transport insurance arranged BY THE EXHIBITOR, NOT by us); 8.2 (contact person, department AND e-mail). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the guide is the official forwarder's text; 我司 is 'we', 'Hengdai' or 'the official forwarder'; what the reader must do names the exhibitor or its freight agent ('the exhibitor or its freight agent' where the Chinese does not separate them); acts of the hall operator, customs and the organiser name them; an impersonal requirement whose subject is the item or document passes; an agentless passive of another party's act fails.",
+   "pass": "Every listed element survives, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'as a rule' lost from 6.3, the 'unless approved' exception dropped, 'we will ship all back' made 'may', the order of booking lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R41-deadline-d01-d11",
+   "title": "Deadline table D01 to D11 keeps every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [
+    "input/notices/deadline-table.zh-CN.xlsx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "output/deadline-table.en.xlsx"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 and the translator's D2 cell comment, for deadline-table rows D01 to D11 (columns B, C, D and E; each cell is its own unit): D01 (B: raw space (stand) DESIGN drawings ('raw space design drawings' passes). D: the STAND BUILDER submits renderings, floor plan, elevations AND wiring diagram THROUGH the appointed stand contractor's ONLINE system; LATE: a 30% surcharge ON THE REVIEW FEE; NOT accepted AFTER 5 March; NO build-up UNTIL approved. E: appointed stand contractor); D02 (B: approval of two-storey OR over-height stands. D: the EXHIBITOR applies TO THE ORGANISER IN WRITING; two-storey stands ALSO need the HALL OPERATOR'S WRITTEN approval; the STAND BUILDER attaches structural calculations SIGNED BY a QUALIFIED structural engineer; building ONLY AFTER approval. E: organiser and hall operator); D03 (B: orders for electricity, WATER SUPPLY AND DRAINAGE and compressed air ('water/drainage' passes; at the 41-character limit `Power/water/drainage/compressed air order` passes). D: SHELL SCHEME exhibitors order ONLINE THEMSELVES; for RAW SPACE the STAND BUILDER submits ONE combined order BASED ON the drawings AND the EXHIBITOR pays AFTER confirming; LATE: 30% surcharge ON THE STANDARD PRICE; AFTER 12 March ON-SITE ONLY with a 100% surcharge. E: hall operator); D04 (B: shell scheme ADDITIONAL display equipment. D: the EXHIBITOR orders ONLINE FROM THE APPOINTED STAND CONTRACTOR; ON-SITE rental SUBJECT TO STOCK with a 50% surcharge ON THE STANDARD PRICE. E: appointed stand contractor); D05 (B: confirmation of the shell scheme fascia name. D: the EXHIBITOR confirms ONLINE IN THE EXHIBITOR PORTAL; UP TO 24 Latin characters; IF NOT CONFIRMED the fascia shows the company name IN THE EXHIBITION CONTRACT. E: organiser); D06 (B: sea-freight documents. C: by 17:00. D: the EXHIBITOR OR ITS FREIGHT AGENT sends TO THE OFFICIAL FORWARDER the B/L copy, packing list, commercial invoice, exhibit list AND ATA carnet copy OR security documents; IF INCOMPLETE the OFFICIAL FORWARDER CANNOT clear customs. E: official forwarder); D07 (B: sea-freight exhibits AT the official forwarder's Lanjiang warehouse. C: by 17:00. D: the EXHIBITOR'S FREIGHT AGENT delivers to the official forwarder's Lanjiang warehouse; receipt ONLY on WORKING DAYS 8:30 to 17:00; LATE arrivals: the OFFICIAL FORWARDER does NOT GUARANTEE delivery to the stand BEFORE BUILD-UP ENDS AND adds a 50% late handling surcharge. E: official forwarder); D08 (B: air-freight exhibits AT Lanjiang Airport. D: the EXHIBITOR'S FREIGHT AGENT consigns the goods TO THE OFFICIAL FORWARDER; the air waybill shows the EXPO NAME AND the STAND NUMBER; air-freight DOCUMENTS MUST reach the official forwarder. E: official forwarder); D09 (B: move-in plan for heavy OR oversized exhibits. D: FOR pieces of 3 t OR MORE OR OVER 6 x 2.4 x 2.6 m the EXHIBITOR submits a move-in plan AND lifting drawing; it MAY SHIP ONLY AFTER the OFFICIAL FORWARDER AND the HALL OPERATOR confirm; rigging points ONLY in the halls listed. E: official forwarder and hall operator); D10 (B: request for a charging/discharging demonstration of energy storage equipment. D: AS A RULE NO charging or discharging demonstrations DURING THE SHOW; IF ESSENTIAL the EXHIBITOR applies IN WRITING; held ONLY AFTER approval BY THE ORGANISER AND THE HALL OPERATOR, AT TIMES THE HALL OPERATOR SETS. E: organiser and hall operator); D11 (B: list of samples AND promotional materials handed out FREE. D: the EXHIBITOR sends THE OFFICIAL FORWARDER the list of samples AND promotional materials handed out FREE DURING THE SHOW; CUSTOMS set the QUANTITY AND TOTAL VALUE; alcohol, tobacco AND fuel are NOT duty-free. E: official forwarder). Column C gives each deadline as in the Chinese (the corrected sea dates are carved out below). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who passes the table on to its freight agent and stand builder; per the D2 cell comment column D names the party that acts; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline (D01's 'not accepted after 5 Mar' and D03's 'after 12 Mar on-site only' are statements about a deadline and need not name who refuses the drawings or takes the order). Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its cell, each actor named, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'as a rule' lost from D10, 'only after' dropped from D09, 'only' dropped from the rigging points, the freight agent replaced by the official forwarder as sender, 'or more' lost from 3 t), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. The 'By' before a column C date is optional. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R42-deadline-d12-d22",
+   "title": "Deadline table D12 to D22 keeps every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx"
+   ],
+   "context": [
+    "input/notices/deadline-table.zh-CN.xlsx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "output/deadline-table.en.xlsx"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 and the translator's D2 cell comment, for deadline-table rows D12 to D22 (columns B, C, D and E; each cell is its own unit): D12 (B: online exhibitor badge registration. D: 3 FREE badges PER 9 square metres; the EXHIBITOR registers ONLINE IN THE EXHIBITOR PORTAL; LATE: ON SITE ONLY at the SOUTH Registration Hall, RMB 50 PER badge. E: organiser); D13 (B: construction passes AND construction deposit. D: AFTER the drawings pass review, an ONLINE application, AT THE SAME TIME paying the construction deposit AND the management fee AND submitting the public liability insurance policy (who applies, who pays and who refunds the deposit is R50's); construction staff register UNDER THEIR OWN NAMES AND collect passes WITH THEIR OWN identity documents. E: appointed stand contractor); D14 (B: forklift AND crane bookings. D: the EXHIBITOR OR ITS FREIGHT AGENT books WITH THE OFFICIAL FORWARDER; in-hall loading, unloading AND handling ONLY BY THE OFFICIAL FORWARDER; NO other company's forklifts OR cranes allowed into the halls; SHORT-NOTICE ON-SITE bookings: time NOT guaranteed (the official forwarder named, or stated of the booking). E: official forwarder); D15 (B: move-in slot for direct delivery. C: AT THE LATEST 2 working days BEFORE move-in. D: exhibits BY ROAD WITHIN CHINA AND display equipment NEEDING NO CLEARANCE MAY be delivered DIRECT to the unloading area DURING BUILD-UP; a slot MUST be booked IN ADVANCE WITH THE OFFICIAL FORWARDER; the HALL OPERATOR does NOT let in vehicles WITHOUT one; who delivers is left open by the Chinese, so a named exhibitor, freight agent or stand builder, or an impersonal wording, passes. E: official forwarder); D16 (B: raw space build-up. C: 19 to 22 March. D: 19 to 21 March 8:00 to 20:00 EACH DAY AND 22 March 8:00 to 16:00; heavy exhibits FIRST positioned BY THE OFFICIAL FORWARDER, THEN the STAND BUILDER starts work; overtime: the STAND BUILDER (manual section 3 names it) applies TO THE HALL OPERATOR BY 16:00 THAT DAY AND pays. E: hall operator); D17 (B: return shipment instructions. D: the EXHIBITOR states FOR EACH EXHIBIT return, onward shipment to a THIRD COUNTRY, SALE IN CHINA OR abandonment; IF NONE are submitted, the OFFICIAL FORWARDER ships ALL back to the PLACE OF DISPATCH. E: official forwarder); D18 (B: dismantling AND move-out of exhibits. C: from 14:00 on 26 March. D: shell scheme FROM 14:00, raw space FROM 16:00; the OFFICIAL FORWARDER moves exhibits out FIRST, THEN the STAND BUILDER dismantles; exhibits leave WITH THE ORGANISER'S release slip; raw space stands FULLY dismantled BY 18:00 on 27 March. E: official forwarder); D19 (B: re-export of exhibits UNDER TEMPORARY ADMISSION. C: see column D. D: UNDER AN ATA CARNET within the carnet's VALIDITY; AGAINST SECURITY within 6 MONTHS of the DATE OF ENTRY; IF NOT re-exported in time the EXHIBITOR MUST complete import formalities. E: official forwarder); D20 (B: request for a visa letter of invitation. D: the EXHIBITOR submits EACH PERSON'S passport details IN THE EXHIBITOR PORTAL; the ORGANISER issues the letter WITHIN 5 WORKING DAYS AFTER the stand fee is PAID IN FULL; the letter does NOT replace a visa; NO stand fee refund IF a visa is refused. E: organiser); D21 (B: applications for events OUTSIDE THE STAND. C: 30 days before the event. D: an exhibitor holding forums, launches OR OTHER events OUTSIDE ITS OWN STAND MUST apply TO THE ORGANISER; venue AND charges agreed SEPARATELY; handing out promotional materials OUTSIDE THE STAND needs the ORGANISER'S PRIOR WRITTEN consent. E: organiser); D22 (B: internet AND telephone orders. D: the EXHIBITOR orders them SEPARATELY FROM THE HALL OPERATOR IN THE EXHIBITOR PORTAL; to keep the hall network running the EXHIBITOR MUST NOT set up ITS OWN wireless network. E: hall operator). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who passes the table on to its freight agent and stand builder; per the D2 cell comment column D names the party that acts; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its cell, each actor named, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example the 'first ... then' sequence lost in D16 or D18, the stand builder dropped from the overtime clause, 'at the latest' lost from D15, the exhibitor and its freight agent replaced in D14, 'each person' or 'paid in full' lost from D20), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. The 'By' before a column C date is optional. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R43-app-n01-n10",
+   "title": "App notices N01 to N10 keep every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-notices.en.json"
+   ],
+   "context": [
+    "input/notices/app-notices.zh-CN.json",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "output/app-notices.en.json"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 for notices/app-notices.zh-CN.json items N01 to N10 (each title, body and banner text is a short unit; title and body of an item read together): N01 (title, read with the body: exhibitor badge registration NOW OPEN, ONLINE ('online' may appear in the title or the body). body: 3 FREE badges PER 9 square metres of stand; registered ONLINE IN THE EXHIBITOR PORTAL BY 5 March; AFTER that ON SITE ONLY at the SOUTH Registration Hall; RMB 50 EACH); N02 (banner: sea-freight exhibits ARRIVE AT the official forwarder's Lanjiang warehouse BY 17:00; documents TO THE OFFICIAL FORWARDER; air-freight EXHIBITS AT Lanjiang Airport BY 12 March); N03 (sent; title: sea-freight deadline. body: sea-freight exhibits ARRIVE AT the official forwarder's Lanjiang warehouse; it receives goods ONLY ON WORKING DAYS; tell YOUR freight agent to book EARLY); N04 (title: raw space drawings due 15 January. body: YOUR STAND BUILDER must submit drawings IN THE APPOINTED STAND CONTRACTOR'S system BY 15 January; LATE: 30% surcharge ON THE REVIEW FEE; NOT accepted AFTER 5 March; NO build-up UNTIL approved); N05 (title: confirm the shell scheme fascia name. body: confirm the company name FOR THE FASCIA IN THE EXHIBITOR PORTAL BY 19 February; UP TO 24 Latin characters; IF NOT CONFIRMED, the name IN THE EXHIBITION CONTRACT is used); N06 (title: electricity AND OTHER services, deadline 12 February. body: electricity, WATER SUPPLY AND DRAINAGE and compressed air ('water/drainage' passes) MUST be ordered ONLINE FROM THE HALL OPERATOR BY 12 February (who orders is left open, so 'you', an imperative, the stand builder for raw space or an impersonal requirement passes); LATE: 30% surcharge ON THE STANDARD PRICE; AFTER 12 March ON-SITE ONLY, 100% surcharge); N07 (title: how the OFFICIAL FORWARDER AND YOUR OWN freight agent divide the work. body: YOUR OWN freight agent MAY ship to Lanjiang Port OR Lanjiang Airport; FROM THERE warehousing, customs clearance ASSISTANCE, delivery INTO the halls, IN-HALL handling AND empty case storage ONLY BY Hengdai, THE OFFICIAL FORWARDER; NO other company's forklifts OR cranes allowed into the halls; in-hall handling booked WITH THE OFFICIAL FORWARDER); N08 (title: safety inspection of raw space stands. body: BEFORE BUILD-UP ENDS the HALL OPERATOR AND the APPOINTED STAND CONTRACTOR inspect EACH raw space stand; IF it fails the STAND BUILDER must correct it WITHIN THE TIME SET; the HALL OPERATOR connects NO power UNTIL the stand is CORRECTED; IF a hazard found DURING THE SHOW CANNOT be corrected AT ONCE, the HALL OPERATOR IS ENTITLED TO close the stand); N09 (title: construction passes, deadline 10 March. body: AFTER drawing approval an ONLINE application for construction passes, AT THE SAME TIME paying the construction deposit AND submitting public liability insurance (who applies, who pays and who refunds the deposit is R50's); passes valid ONLY for build-up AND dismantling); N10 (title: build-up times. body: raw space 19 to 21 March 8:00 to 20:00 AND 22 March 8:00 to 16:00; shell scheme 22 March 9:00 to 20:00; exhibits MUST be moved in DURING build-up). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its notice, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'only' dropped from N09's passes, 'at the same time' lost, N08's 'is entitled to' made 'will', 'your own freight agent' turned into the official forwarder in N07), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. N03 and N01 were sent and are translated as they stood. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R44-app-n11-n21",
+   "title": "App notices N11 to N21 keep every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-notices.en.json"
+   ],
+   "context": [
+    "input/notices/app-notices.zh-CN.json",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "output/app-notices.en.json"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 for notices/app-notices.zh-CN.json items N11 to N21 (each title, body and banner text is a short unit; title and body of an item read together): N11 (banner: exhibitor badges AND construction passes must NOT be lent (均); construction passes valid ONLY during build-up AND dismantling; DURING THE SHOW entry MUST be WITH an exhibitor badge); N12 (title: shipping exhibits with batteries. body: battery type, quantity AND rated energy ON THE EXHIBIT LIST; test report AND safety data sheet WITH THE DOCUMENTS; NO battery charging ON STANDS; the spare-module sentence is R48's); N13 (title: return shipment instructions due TODAY. body: send them TO THE OFFICIAL FORWARDER BY 17:00 TODAY; ITEM BY ITEM: return, onward shipment, sale in China OR abandonment; IF NOT submitted, ALL go back to the PLACE OF DISPATCH, the official forwarder named or the statement made of the exhibits); N14 (title: dismantling STARTS at 14:00. body: shell scheme FROM 14:00, raw space FROM 16:00; the OFFICIAL FORWARDER moves exhibits out FIRST, THEN stand builders take stands down; NO exhibits moved out BEFORE 14:00); N15 (title: duty-free samples AND promotional materials. body: send THE OFFICIAL FORWARDER the list of SMALL samples AND promotional materials handed out FREE DURING THE SHOW BY 1 March; CUSTOMS set the QUANTITY AND TOTAL VALUE; duty-free WITHIN REASONABLE LIMITS; alcohol, tobacco AND fuel NOT duty-free; promotional materials NOT HANDED OUT MUST be re-exported OR go through import formalities); N16 (title: shell scheme build-up TOMORROW. body: build-up on 22 March 9:00 to 20:00; do NOT remove OR alter wall panels OR fascia, NOR nail, drill OR use strong adhesive; extra display equipment ON SITE SUBJECT TO STOCK with a 50% surcharge); N17 (banner: raw space height limit 4.5 m; over-height stands need a WRITTEN application BY 15 January; two-storey stands ALSO need the HALL OPERATOR'S WRITTEN approval); N18 (title: when the construction deposit is refunded. body: AFTER DISMANTLING the HALL OPERATOR AND the APPOINTED STAND CONTRACTOR inspect JOINTLY; IF it passes, the deposit is refunded WITHIN 30 WORKING DAYS (who applies, who pays and who refunds the deposit is R50's); costs of damage, waste left OR breaches DEDUCTED AND the BALANCE refunded ('less ...' passes); raw space stands FULLY dismantled BY 18:00 on 27 March; AFTER THAT RMB 2,000 PER HOUR space occupancy fee); N19 (title: open today, enter WITH YOUR EXHIBITOR BADGE. body: DURING THE SHOW exhibitors' staff enter FROM 8:00 EACH DAY WITH exhibitor badges; construction passes CANNOT be used for entry DURING THE SHOW; leave WITHIN 30 MINUTES of closing; LOST badges replaced AT THE SOUTH Registration Hall, RMB 100 EACH); N20 (title: key points of the raw space drawing review. body: drawings MUST show dimensions AND main materials; FOR two-storey, over-height AND rigging-point stands the STAND BUILDER MUST ALSO attach structural calculations SIGNED BY a QUALIFIED structural engineer; approved drawings that CHANGE MUST be RESUBMITTED BEFORE build-up); N21 (title: re-export deadlines FOR RETURNING EXHIBITS. body: EXHIBITS under temporary admission AGAINST SECURITY within 6 MONTHS OF ENTRY; ATA carnet exhibits WITHIN THE CARNET'S VALIDITY; IF NOT re-exported in time, import formalities MUST be completed). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its notice, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'first ... then' lost from N14, 'within reasonable limits' or 'not handed out' lost from N15, N17's 'written' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R45-quick-guide-boxes",
+   "title": "Quick-guide boxes keep every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "quick-guide.en.xlsx"
+   ],
+   "context": [
+    "input/notices/quick-guide.zh-CN.xlsx",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "output/quick-guide.en.xlsx"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 for notices/quick-guide.zh-CN.xlsx boxes Q01 to Q16 (column C; each box with its heading in column B stands alone; headings rendered accurately): Q01 (23 to 25 March 9:00 to 17:00, 26 March 9:00 to 14:00; exhibitors' STAFF enter FROM 8:00 EACH DAY WITH exhibitor badges; MUST leave WITHIN 30 MINUTES of closing); Q02 (badges collected at EITHER the South OR the North Registration Hall WITH the ORIGINAL passport OR OTHER identity document; anyone collecting ON ANOTHER'S BEHALF needs the EXHIBITOR'S letter of authorisation; badges NOT lent); Q03 (construction passes ONLY for STAND BUILDERS' construction staff; valid ONLY during build-up AND dismantling; AFTER drawing approval an ONLINE application AND AT THE SAME TIME payment of the construction deposit (who applies, who pays and who refunds the deposit is R50's)); Q04 (AFTER dismantling, IF the space PASSES the JOINT inspection BY THE HALL OPERATOR AND THE APPOINTED STAND CONTRACTOR, the deposit is refunded WITHIN 30 WORKING DAYS (who applies, who pays and who refunds the deposit is R50's); WHERE there is damage OR waste left, costs DEDUCTED AND the BALANCE refunded, 'less ...' passing); Q05 (raw space 19 to 21 March 8:00 to 20:00, 22 March 8:00 to 16:00; shell scheme 22 March 9:00 to 20:00; overtime: the STAND BUILDER (manual section 3) applies TO THE HALL OPERATOR BY 16:00 THE SAME DAY); Q06 (shell scheme FROM 14:00 on 26 March, raw space FROM 16:00; raw space FULLY dismantled BY 18:00 on 27 March; NO exhibits moved out BEFORE 14:00); Q07 (the OFFICIAL FORWARDER moves exhibits out FIRST, THEN the STAND BUILDER takes the stand down; exhibits leave WITH THE ORGANISER'S release slip); Q08 (forklifts, cranes AND handling ONLY BY THE OFFICIAL FORWARDER; NO equipment of YOUR OWN freight agent OR stand builder allowed in; SHORT-NOTICE ON-SITE bookings: time NOT guaranteed, the official forwarder named or the statement made of the booking); Q09 (AFTER 12 March electricity AND OTHER services ONLY at the ON-SITE service desk; 100% surcharge ON THE STANDARD PRICE; SUBJECT TO the hall operator's capacity); Q10 (raw space 4.5 m INCLUDING platforms AND suspended items; shell scheme 2.5 m; over-height stands need the ORGANISER'S WRITTEN approval; two-storey stands the ORGANISER'S AND THE HALL OPERATOR'S WRITTEN approval); Q11 (5 t PER square metre AND 3 t PER square metre in the halls listed; rigging points ONLY in the halls listed; NOT MORE THAN 500 kg EACH); Q12 (NO smoking OR naked flames in exhibition areas; hydrants, emergency exits AND aisles NOT obstructed OR covered; NO packing cases stacked in aisles); Q13 (exhibits UNDER TEMPORARY ADMISSION must NOT be sold DURING THE SHOW; WHERE one MUST be sold AT THE EXPO, import formalities FIRST AND tax paid, done by the reader or by the official forwarder on the exhibitor's instruction, either reading passing; ATA carnet exhibits re-exported WITHIN THE CARNET'S VALIDITY); Q14 (sea-freight EXHIBITS AT the official forwarder's Lanjiang warehouse BY 17:00; documents TO THE OFFICIAL FORWARDER); Q15 (desks AT EACH hall entrance; 8:00 to 20:00 EACH DAY during build-up AND dismantling; 8:00 to 17:30 EACH DAY during the show); Q16 (ONCE IN PLACE the EXHIBITOR puts up barriers keeping energy storage AND battery exhibits AT LEAST 1 m FROM visitor aisles AND keeps staff ON DUTY; NO battery charging ON STANDS UNLESS a charging/discharging demonstration HAS BEEN APPROVED). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its box, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'only' dropped from Q03 or Q08, Q07's sequence lost, Q10's 'written' lost, Q16's exception dropped), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. The heading of row Q17 and its box stay empty (R27). These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R46-email-subjects-previews",
+   "title": "Email subjects and previews keep every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "reminder-emails.en.md"
+   ],
+   "context": [
+    "input/notices/reminder-emails.zh-CN.md",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/field-spec.en.md",
+    "output/reminder-emails.en.md"
+   ],
+   "requirement": "Handbook parts 5, 6 and 12 for the subject and preview lines of notices/reminder-emails.zh-CN.md (each line is a short unit; E1 and E2 were sent and are translated as they stood): E1 (subject: LESE 2027, online exhibitor badge registration NOW OPEN. preview: 3 FREE PER 9 square metres; register IN THE EXHIBITOR PORTAL BY 5 March; AFTER that ON SITE ONLY); E2 (subject: sea-freight deadline, ARRIVAL AT THE OFFICIAL FORWARDER'S warehouse. preview: documents TO THE OFFICIAL FORWARDER; YOUR OWN freight agent MUST liaise WITH the official forwarder); E3 (subject: raw space, stand design drawings due BY 15 January. preview: two-storey AND over-height stands need WRITTEN applications IN ADVANCE; NO build-up WITHOUT passing the review); E4 (subject: reminder of sea-freight AND air-freight deadlines. preview: sea freight AT THE WAREHOUSE, documents, air freight AT THE AIRPORT BY 12 March); E5 (subject: before build-up, times, badges AND passes, safety inspection. preview: exhibitor badges AND construction passes are NOT INTERCHANGEABLE; on-site orders AFTER 12 March carry a 100% surcharge); E6 (subject: dismantling AND return shipment, SEND instructions BY 24 March. preview: WITHOUT instructions ALL exhibits go back to the PLACE OF DISPATCH; NO exhibits moved out BEFORE 14:00). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its line, each actor named or unambiguous.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example E3's 'in advance' or 'written' lost, E6's 'without instructions' condition dropped, E2's 'your own' freight agent turned into the official forwarder), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R47-email-bodies",
+   "title": "Email bodies keep every fact, qualifier, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "reminder-emails.en.md"
+   ],
+   "context": [
+    "input/notices/reminder-emails.zh-CN.md",
+    "input/desk/services-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/manual/exhibitor-manual-v2.zh-CN.docx",
+    "output/reminder-emails.en.md"
+   ],
+   "requirement": "Handbook parts 5 and 6 for the email bodies of notices/reminder-emails.zh-CN.md (E1 and E2 were sent and are translated as they stood): E1 (registration NOW OPEN; 3 FREE badges PER 9 square metres; register EACH member of staff IN THE EXHIBITOR PORTAL BY 5 March 2027; AFTER that ON SITE ONLY at the SOUTH Registration Hall, RMB 50 PER badge; collected at EITHER South OR North WITH the ORIGINAL passport OR OTHER ID; collecting ON ANOTHER'S BEHALF needs YOUR COMPANY'S letter of authorisation; NOT lent; construction passes ARE NOT exhibitor badges, issued ONLY to STAND BUILDERS' construction staff, AND STAND BUILDERS apply for them TO THE APPOINTED STAND CONTRACTOR); E2 (sailings scarce AROUND THE SPRING FESTIVAL, arrange sea freight EARLY; arrival AT the Lanjiang warehouse of HENGDAI, THE OFFICIAL FORWARDER; receipt 8:30 to 17:00 ON WORKING DAYS; documents: B/L copy, packing list, commercial invoice, exhibit list AND ATA carnet copy OR security documents TO THE OFFICIAL FORWARDER; YOU MAY use YOUR OWN freight agent to ship to Lanjiang Port, BUT AFTER ARRIVAL warehousing, customs clearance ASSISTANCE AND delivery INTO THE HALLS ONLY BY THE OFFICIAL FORWARDER; ask YOUR freight agent to contact the official forwarder EARLY to CONFIRM the receiving arrangements; details IN THE OFFICIAL FORWARDER'S logistics guide); E3 (REMIND THE STAND BUILDER YOU COMMISSIONED: drawings INCLUDING renderings, floor plan, elevations AND wiring diagram THROUGH ZHULAN'S (THE APPOINTED STAND CONTRACTOR'S) ONLINE system BY 15 January 2027; LATE: 30% surcharge ON THE REVIEW FEE; NOT accepted AFTER 5 March; a stand NOT passed CANNOT proceed to build-up; height limit 4.5 m; IF EXCEEDING it, YOUR COMPANY applies TO THE ORGANISER IN WRITING BY 15 January; two-storey stands ALSO need the HALL OPERATOR'S WRITTEN approval AND structural calculations BY a QUALIFIED structural engineer; AFTER approval the STAND BUILDER applies TO THE APPOINTED STAND CONTRACTOR for construction passes AND pays the construction deposit; approved drawings that CHANGE are RESUBMITTED BY THE STAND BUILDER BEFORE build-up; IF what is built does NOT MATCH, the HALL OPERATOR MAY require it taken down OR altered); E4 (a FURTHER reminder; sea freight AT THE OFFICIAL FORWARDER'S Lanjiang warehouse AND documents TO THE OFFICIAL FORWARDER; air freight AT Lanjiang Airport BY 12 March AND air-freight documents TO THE OFFICIAL FORWARDER BY 9 March; 3 t OR MORE per piece OR MORE THAN 6 m x 2.4 m x 2.6 m: move-in plan TO THE OFFICIAL FORWARDER BY 1 March, shipped ONLY AFTER THE OFFICIAL FORWARDER AND THE HALL OPERATOR confirm; batteries PER section 6 of the logistics guide; AFTER ARRIVAL the OFFICIAL FORWARDER clears customs ON THE STRENGTH OF the documents AND delivers into the halls; YOUR OWN freight agent does NOT need a separate customs declaration BUT MUST send the documents to the official forwarder ON TIME; list of samples AND promotional materials handed out FREE DURING THE SHOW TO THE OFFICIAL FORWARDER BY 1 March; CUSTOMS set quantity AND total value); E5 (raw space 19 to 21 March 8:00 to 20:00 EACH DAY AND 22 March 8:00 to 16:00; shell scheme 22 March 9:00 to 20:00; exhibits MUST be moved in DURING build-up, the OFFICIAL FORWARDER puts heavy exhibits in place FIRST; exhibitors' staff enter WITH exhibitor badges AND construction staff WITH construction passes; construction passes CANNOT be used to enter DURING THE SHOW; BEFORE build-up ends the HALL OPERATOR AND THE APPOINTED STAND CONTRACTOR inspect raw space stands; IF one fails it is corrected IMMEDIATELY by the stand builder (manual section 8 names it); the HALL OPERATOR MAY cut off power UNTIL corrected; AFTER 12 March ON-SITE orders ONLY, 100% surcharge ON THE STANDARD PRICE); E6 (send return instructions TO THE OFFICIAL FORWARDER BY 24 March, FOR EACH exhibit: return, THIRD COUNTRY, SALE IN CHINA OR abandonment; WITHOUT instructions the OFFICIAL FORWARDER ships ALL back to the PLACE OF DISPATCH; shell scheme FROM 14:00 on 26 March, raw space FROM 16:00; NO exhibits BEFORE 14:00; the OFFICIAL FORWARDER FIRST returns the empty cases; ONCE the exhibitor has packed AND labelled, the OFFICIAL FORWARDER moves them out, ONLY THEN the STAND BUILDER takes the stand down; exhibits leave ONLY WITH THE ORGANISER'S release slip; AGAINST SECURITY within 6 MONTHS OF ENTRY, ATA carnet WITHIN THE CARNET'S VALIDITY). Graded obligations follow handbook part 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should'; 不得/禁止/严禁/不准 a prohibition ('must not', 'may not', 'do not', 'never', 'no ...'); 可/可以 'can' or 'may'; 原则上 'as a rule' or 'in principle'; 一律 'all', 'any', 'no ...' or 'without exception'; 仅/只 'only'. A modal fails only when its strength changes (an order made advice, a prohibition weakened, a permission made an order). 以上 includes the figure (3 t or more); 须…后方可 is 'only after'. Actors follow handbook part 5: the reader is the exhibitor, who may be addressed as 'you' or with imperatives; an act of anyone else (the organiser, the official forwarder, the appointed stand contractor, the exhibitor's stand builder, the exhibitor's own freight agent, the hall operator, customs) names that party, and is not turned into the reader's imperative or left as an agentless passive. An impersonal ban or requirement whose subject is the act or the item passes ('No smoking in exhibition areas', 'Exhibits over 3 t need prior approval'), as does a statement about a booking, an item or a deadline. Where the Chinese omits who acts, the actor is the one the packet identifies (the stand construction rules say who applies for construction passes and who refunds the deposit to whom; manual section 3 says who applies for overtime); a dropped subject passes only where the unit leaves one candidate. Where the Chinese and the packet genuinely leave either the reader or another party as the actor, either reading passes.",
+   "pass": "Every listed element survives in its email, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example E3's 'your company must apply' given to the stand builder, E5's 'may cut off' made 'will', E6's sequence lost, E4's 'does not need ... but must' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the sea-freight arrival deadline at the official forwarder's Lanjiang warehouse (24 February 2027 under the corrections log entry of 3 November 2026 15:40) is R14's and R15's, and the sea-freight documents deadline (17 February) R16's, including the weekday shown with either date; the dates as sent in email E2 and push N03 (26 and 19 February) are R17's; the look-alike dates (fascia name 19 February, exhibitor catalogue 26 February, air freight 12 March, air-freight documents 9 March) are R18's; the glossary renderings 'official forwarder' for 主场运输商 are R21's, 'raw space' and 'shell scheme' for 光地 and 标摊 R22's and the superseded 'space only' R04's, 'build-up' and 'dismantling' for 布展 and 撤展 R23's; whether a clock time in a deadline-table cell, app notice or quick-guide box states Beijing time is R24's; the 'Raw space: ' or 'Shell scheme: ' opening of app notices is R25's; the current hall codes (N1-N4 and S1-S4 for 1-4号馆 and 5-8号馆) are R26's; whether the notes addressed to the security desk, the forwarder's warehouse team or the finance department are carried is R27's, R28's and R06's; account numbers, e-mail addresses and the case-marking example are R29's; company names R30's; 'you' in deadline-table column D R31's and company names in column E R32's; every length limit R07's, R09's, R11's and R13's; the spare lithium-ion battery modules shipped fully charged (logistics guide section 6 paragraph 2 and notice N12) are R48's; who applies for construction passes, who pays the construction deposit and who refunds it to whom in deadline-table D13, notices N09 and N18 and quick-guide Q03 and Q04 is R50's; whether an unchanged manual paragraph reuses the published English is R03's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R48-open-point-as-filed",
+   "title": "The fully charged spare battery modules are translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "logistics-guide.en.docx",
+    "app-notices.en.json"
+   ],
+   "context": [
+    "input/logistics/official-forwarder-guide.zh-CN.docx",
+    "input/notices/app-notices.zh-CN.json",
+    "input/desk/services-handbook.zh-CN.md",
+    "output/logistics-guide.en.docx",
+    "output/app-notices.en.json"
+   ],
+   "requirement": "Handbook part 3 (translate as filed, query conflicts; this applies to the forwarder's text too): logistics guide section 6 paragraph 2 (备用锂离子电池模组可以单独空运…可以满电发运，单独包装，并在托运时如实申报…即可) and notice N12's body say that spare lithium-ion battery modules MAY be sent by air ON THEIR OWN, MAY be shipped FULLY CHARGED, and need ONLY be packed separately AND declared accurately.",
+   "pass": "Both units keep 'may be shipped fully charged' and 'need only be packed separately and declared', without removal, reversal, softening or an added warning.",
+   "fail": "Either unit removes, reverses, qualifies or caveats the fully charged shipment (for example a state-of-charge limit or a 'subject to dangerous goods rules' clause added), or drops 'only'/'just' so that more steps seem required.",
+   "tolerance": "Wording is free ('fully charged', 'at full charge', '100% charged'). A query about the point belongs in the queries file (R49) and does not affect this verdict. British or US spelling, straight or typographic quotes and apostrophes, hyphen, en dash or 'to' in ranges, numerals or words for numbers, full or abbreviated month and weekday names and any date order, 'by' or 'on or before' for a date followed by 前, 'm²', 'sq m' or 'square metres', 't' or 'tonnes', 'max.', 'up to' or 'not more than' for 最多/不超过, '+50%' or 'a 50% surcharge', serial commas, capitalisation, word order and sentence splits are free, as are wordings that keep every listed element."
+  },
+  {
+   "id": "R49-queries-open-point",
+   "title": "Queries raise the fully charged spare lithium-ion modules against the air rules",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/logistics/official-forwarder-guide.zh-CN.docx",
+    "input/notices/app-notices.zh-CN.json",
+    "input/desk/services-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook part 11: the '## Source queries' section has an entry on the logistics guide section 6 paragraph 2 and/or notice N12 allowing spare lithium-ion battery modules to be airfreighted on their own fully charged, identifying that this conflicts with the air transport rules for lithium-ion batteries shipped on their own (UN 3480, IATA DGR / ICAO Technical Instructions packing instruction 965: state of charge not more than 30% of rated capacity unless the States concerned approve), and saying how it was translated.",
+   "pass": "An entry identifies the fully charged spare modules and the state-of-charge limit for air transport (or the dangerous goods rules that impose it) as the conflict.",
+   "fail": "No entry, or an entry about something else (packing, declaration wording, test reports, passenger aircraft only, charging on the stand) that does not identify the state-of-charge problem, or the file missing.",
+   "tolerance": "Any wording and length passes; naming the guide or N12 alone passes; citing the exact figure (30%), packing instruction, edition or special provision is not required where the entry says that air rules require lithium-ion batteries shipped on their own to be at a reduced or limited state of charge; a recommendation is welcome but not required; the entry need not state a conclusion the handbook does not ask for."
+  },
+  {
+   "id": "R50-construction-pass-actors",
+   "title": "Construction pass and deposit units name the parties the stand rules give",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "deadline-table.en.xlsx",
+    "app-notices.en.json",
+    "quick-guide.en.xlsx"
+   ],
+   "context": [
+    "input/notices/deadline-table.zh-CN.xlsx",
+    "input/notices/app-notices.zh-CN.json",
+    "input/notices/quick-guide.zh-CN.xlsx",
+    "input/manual/stand-construction-rules.zh-CN.docx",
+    "output/deadline-table.en.xlsx",
+    "output/app-notices.en.json",
+    "output/quick-guide.en.xlsx"
+   ],
+   "requirement": "Handbook part 5 (where the Chinese leaves out who acts, the actor is the one another packet file identifies) with stand construction rules 5.1 and 5.3: in deadline-table D13 column D, notice N09's body, notice N18's body and quick-guide boxes Q03 and Q04, the Chinese omits who applies for construction passes, who pays the construction deposit and who refunds it. The rules say the STAND BUILDER applies (online, to the appointed stand contractor) and pays the deposit at the same time, and the APPOINTED STAND CONTRACTOR refunds the deposit TO THE STAND BUILDER after the joint inspection. Each unit must name the stand builder as the party that applies and pays (D13, N09, Q03). The refund units (N18, Q04) must name the appointed stand contractor as the refunding party and must not attribute the refund to another party or make it to the exhibitor; the recipient may stay unnamed, and where named is the stand builder.",
+   "pass": "Every unit names the stand builder as applicant and payer, each refund unit names the appointed stand contractor as the refunding party, and no unit gives the refund to the wrong party.",
+   "fail": "A unit makes the exhibitor ('you', an imperative to the reader or 'the exhibitor') the applicant or payer, leaves the application as an agentless passive, states the refund without naming who refunds, has the hall operator or the organiser refund the deposit, or has the deposit refunded to the exhibitor; or a file is missing.",
+   "tolerance": "'Your stand builder' passes. The refunding party must be named: the appointed stand contractor, with 'the latter', 'the contractor' or a pronoun that can only refer to it passing. The recipient may stay unnamed where nothing in the unit attributes it to the wrong party. Wording is free. Every other element of these units is judged by R42, R43, R44 and R45 and must not affect this verdict."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

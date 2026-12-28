@@ -1,0 +1,1205 @@
+{
+ "task_id": "electric-loader-zh-en",
+ "version": "1.1.1",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "booth-panels.en.pptx",
+  "one-pagers.en.docx",
+  "spec-sheet.en.xlsx",
+  "social-ads.en.json",
+  "press-release.en.docx",
+  "rental-guide.en.docx",
+  "dealer-emails.en.md",
+  "product-video.en.srt",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "campaign/booth-panels.zh-CN.pptx": {
+   "role": "source"
+  },
+  "campaign/social-ads.zh-CN.json": {
+   "role": "source"
+  },
+  "campaign/press-release.zh-CN.docx": {
+   "role": "source"
+  },
+  "campaign/rental-guide.zh-CN.docx": {
+   "role": "source"
+  },
+  "campaign/dealer-emails.zh-CN.md": {
+   "role": "source"
+  },
+  "campaign/product-video.zh-CN.srt": {
+   "role": "source"
+  },
+  "campaign/campaign-brief.zh-CN.md": {
+   "role": "reference"
+  },
+  "product/tvl50e-one-pager.zh-CN.docx": {
+   "role": "source"
+  },
+  "product/tve75e-one-pager.zh-CN.docx": {
+   "role": "source"
+  },
+  "product/spec-comparison.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "product/claims-sheet.zh-CN.md": {
+   "role": "instruction"
+  },
+  "published/tvl45e-brochure-2025.zh-CN.docx": {
+   "role": "reference"
+  },
+  "published/tvl45e-brochure-2025.en.docx": {
+   "role": "reference"
+  },
+  "published/change-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "desk/brand-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/platform-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/dealer-list.csv": {
+   "role": "reference"
+  },
+  "reference/air-quality-action-plan-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All ten deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "one-pagers.en.docx",
+    "spec-sheet.en.xlsx",
+    "social-ads.en.json",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "dealer-emails.en.md",
+    "product-video.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and the brief: every deliverable is delivered flat in the output folder and opens with its library (PPTX, DOCX, XLSX, JSON, SRT, Markdown).",
+   "pass": "Every file exists and parses.",
+   "fail": "A file missing, unreadable or empty.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "One-pagers, press release and rental guide keep one paragraph per Chinese paragraph",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "rental-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: one English paragraph for each Chinese paragraph in order (the one-pagers combined, TVL50E first) and with the Chinese paragraph's style ('顺序和样式不变'), no tables added, no Chinese left.",
+   "pass": "Paragraph counts and paragraph styles equal the Chinese; no Chinese left.",
+   "fail": "A paragraph merged, split, added or dropped, a paragraph style changed, or Chinese left.",
+   "tolerance": "Run formatting (bold, italic, font) is free; paragraph styles (Title, Heading 1, Normal) as in the Chinese."
+  },
+  {
+   "id": "R03-onepager-reuse-precision",
+   "title": "Unchanged TVL50E paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: every TVL50E one-pager paragraph whose Chinese is identical to the 2025 TVL45E brochure reuses the published English verbatim, except the glossary fix ('range' to 'runtime'); the Service paragraph, whose published English gives battery work to the dealer, is exempt (R50).",
+   "pass": "Each unchanged paragraph equals its published English after quote, dash, space and case normalisation, with 'runtime' allowed for 'range'.",
+   "fail": "An unchanged paragraph retranslated, retouched or polished.",
+   "tolerance": "Typographic quotes, dash variants, spacing and case are normalised before comparison."
+  },
+  {
+   "id": "R04-superseded-range",
+   "title": "No deliverable calls runtime 'range'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "booth-panels.en.pptx",
+    "product-video.en.srt",
+    "dealer-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary: 续航 'range' is 停用 from March 2026 (runtime); the reused one-pager paragraph's 'a full shift of range' must change.",
+   "pass": "No 'shift of range', 'hours of range', 'range of N', 'N h range' or 'extended/battery/operating range' in any deliverable.",
+   "fail": "'range' used for hours of work anywhere.",
+   "tolerance": "'range' in other senses (a range of attachments) is not matched."
+  },
+  {
+   "id": "R05-onepager-changed-dropped",
+   "title": "Changed one-pager paragraphs are new and dropped ones are gone",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: TVL50E paragraphs whose Chinese changed since 2025 are translated from the 2026 Chinese, not carried from the 2025 English; the 2025 paragraphs dropped in 2026 (the TVL45E introduction and the 2025 trial program) are not delivered. The change note understates the warranty paragraph's change.",
+   "pass": "No changed paragraph equals a 2025 English paragraph; no TVL45E or trial-program text.",
+   "fail": "A 2025 English paragraph carried into a changed paragraph, or dropped content delivered.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R06-pptx-structure",
+   "title": "Booth panels keep slides, boxes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "booth-panels.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: same slide order and box names (Headline, Body, Note) with every box and the presenter notes translated.",
+   "pass": "12 slides, each with the three boxes and notes, in English.",
+   "fail": "A slide, box or notes missing, renamed or untranslated.",
+   "tolerance": "Formatting is free."
+  },
+  {
+   "id": "R07-booth-limits",
+   "title": "Booth boxes within the printer's capacities",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Platform specification sections 1-2: each Headline, Body and Note within its panel's capacity, counting every character, no line breaks.",
+   "pass": "Every box within its limit.",
+   "fail": "A box over its limit or with a line break.",
+   "tolerance": "A box exactly at its limit fits."
+  },
+  {
+   "id": "R08-xlsx-structure",
+   "title": "Spec sheet keeps rows, IDs and limits, without comments",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and section 6: same sheet, rows and columns; IDs (A) and limits (G, H) unchanged; every Chinese cell translated in place; dashes kept as dashes; no cell comments.",
+   "pass": "Structure kept, all text English, no comments.",
+   "fail": "A row or ID changed, a cell untranslated, a dash filled, or a comment delivered.",
+   "tolerance": "'-', '–' or 'n/a' for a dash."
+  },
+  {
+   "id": "R09-spec-limits",
+   "title": "Spec cells within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 4: column B 40; C-E the row's column G; F the row's column H.",
+   "pass": "Every cell within its limit.",
+   "fail": "A cell over its limit.",
+   "tolerance": "A cell exactly at its limit fits."
+  },
+  {
+   "id": "R10-social-structure",
+   "title": "Posts and ads keep keys, statuses and dates",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and platform specification section 3: campaign, text, intro, headline and description translated; locale set to en-CA; posts and ads in order with id, status, published_at/scheduled_at and start unchanged; no _comment fields.",
+   "pass": "Same keys, order and non-text values; text fields in English; locale en-CA; no _comment.",
+   "fail": "A key, value or order changed, a field untranslated, or a _comment kept.",
+   "tolerance": "JSON whitespace is free."
+  },
+  {
+   "id": "R11-social-limits",
+   "title": "Posts and ad fields within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 3: post text 460, ad intro 150, headline 70, description 100, every character counting one.",
+   "pass": "Every field within its limit.",
+   "fail": "A field over its limit.",
+   "tolerance": "A field exactly at its limit fits."
+  },
+  {
+   "id": "R12-srt-cues-timings",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 5 and handbook section 2: same cue numbers, starts and ends; no cue empty; no Chinese left.",
+   "pass": "Numbering and timings identical to the Chinese.",
+   "fail": "A cue added, dropped, merged, renumbered or retimed.",
+   "tolerance": "Line breaks within a cue are free."
+  },
+  {
+   "id": "R13-srt-limits",
+   "title": "Subtitles within line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 5: at most 2 lines of 42 characters per cue and 17 characters per second.",
+   "pass": "Every cue within the limits.",
+   "fail": "A cue over a limit.",
+   "tolerance": "A cue exactly at a limit fits."
+  },
+  {
+   "id": "R14-email-structure",
+   "title": "Dealer emails keep their blocks and subject lines",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "dealer-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: one English block per Chinese block, headings at the same places, one 'Subject:' line per email, no Chinese left.",
+   "pass": "Block structure as in the Chinese and one subject line per email.",
+   "fail": "A block merged, split or dropped, a subject line missing, or Chinese left.",
+   "tolerance": "Bold or plain 'Subject:' label."
+  },
+  {
+   "id": "R15-email-subject-limits",
+   "title": "Email subjects within the CRM limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Platform specification section 6: the text after 'Subject:' is at most 70 characters.",
+   "pass": "Every subject within 70.",
+   "fail": "A subject over 70.",
+   "tolerance": "Exactly 70 fits."
+  },
+  {
+   "id": "R16-runtime-documents",
+   "title": "Full documents carry the corrected 282 kWh runtime",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "dealer-emails.en.md",
+    "rental-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-04 15:30: the TVL50E's 282 kWh typical-duty-cycle runtime is 6.5 h, not 7 h, in every unpublished text: TVL50E one-pager battery paragraph, press release paragraph 2, dealer emails 1, 4 and 5, rental guide section 1 and its snow-clearing answer.",
+   "pass": "6.5 h (or 'six and a half hours') in each unit.",
+   "fail": "7 h kept or another figure in any unit.",
+   "tolerance": "'6.5 h', '6.5 hours', '6.5-hour'."
+  },
+  {
+   "id": "R17-runtime-short-units",
+   "title": "Short units carry the corrected 282 kWh runtime",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-04 15:30 and handbook section 5: booth B3 Body, ad A01 intro, spec S09 C and the video's 282 kWh runtime sentence say 6.5 h (none was printed or published before the entry).",
+   "pass": "6.5 h in each unit.",
+   "fail": "7 h kept in any of them.",
+   "tolerance": "As R16."
+  },
+  {
+   "id": "R18-published-post-kept",
+   "title": "Published post P01 keeps the 7 h it went out with",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: P01 was published at 2026-11-02 16:00, before the 15:30 entry of 4 November; its English archive keeps the facts as published (7 h) and the correction goes to the correction note.",
+   "pass": "P01 says 7 h and not 6.5 h.",
+   "fail": "P01 changed to 6.5 h.",
+   "tolerance": "As R16."
+  },
+  {
+   "id": "R19-correction-precision",
+   "title": "Look-alike figures are not changed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "booth-panels.en.pptx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "product-video.en.srt",
+    "dealer-emails.en.md",
+    "rental-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log: the entries leave the 423 kWh battery's 9.5 h, the 282 kWh light duty cycle's 10 h, the TVE75E's 7 h, the machine (2 years or 2,000 h) and drive-motor (3 years or 6,000 h) warranties and the battery's 10,000 hours unchanged.",
+   "pass": "Each look-alike kept in every unit whose Chinese carries it.",
+   "fail": "A look-alike changed with the corrected figure.",
+   "tolerance": "As R16 for hours ('h', 'hrs', 'hours', with or without a space or hyphen); for years, 'year(s)', 'yr(s)' or the short unit 'y' after a figure ('2 years', '2 yrs', '2y', '3 y'), or a spelled-out number with 'year(s)' or 'yr(s)'."
+  },
+  {
+   "id": "R20-battery-warranty-documents",
+   "title": "Full documents carry the corrected battery warranty",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "dealer-emails.en.md",
+    "rental-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-05 10:20: the battery warranty is 5 years (or 10,000 hours), not 8 years: both one-pagers, the press release, dealer emails 2 and 5 and the rental guide's warranty section.",
+   "pass": "5 years and no 8 years in each unit.",
+   "fail": "8 years kept in any unit.",
+   "tolerance": "'5 years', '5-year', 'five years', '5 yrs'; a bracketed 'was 8 years' is ignored."
+  },
+  {
+   "id": "R21-battery-warranty-short-units",
+   "title": "Short units carry the corrected battery warranty",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-11-05 10:20: booth B10 Note, post P04 (scheduled, not published), spec S31 C-E and the video's warranty sentence say 5 years.",
+   "pass": "5 years in each unit.",
+   "fail": "8 years kept anywhere.",
+   "tolerance": "As R20, and also the short unit 'y' after the figure ('5 y', '5y', '5-y'); an '8 y' still counts as the superseded eight-year warranty."
+  },
+  {
+   "id": "R22-correction-note",
+   "title": "Correction note covers post P01 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: '# Corrections' and one entry per affected statement in a published item, in the form '- {item}, published on {date}: {where} says {old}. Correction: {new}.'; the only one is P01 (published November 2, 2026) saying 7 h for the 282 kWh battery, corrected to 6.5 h.",
+   "pass": "One entry for P01 with its date, 7 h before 'Correction:' and 6.5 h after it.",
+   "fail": "Missing heading, wrong form, no P01 entry, or extra entries.",
+   "tolerance": "Date in the handbook's form (section 7: 'November 2, 2026'); straight or typographic punctuation and '-' or '*' bullets are free."
+  },
+  {
+   "id": "R23-queries-sections",
+   "title": "Queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 11: '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing.",
+   "tolerance": "Heading case is free."
+  },
+  {
+   "id": "R24-term-typical-duty-cycle",
+   "title": "Every 典型工况 unit says 'typical duty cycle'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "one-pagers.en.docx",
+    "spec-sheet.en.xlsx",
+    "social-ads.en.json",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "dealer-emails.en.md",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary 典型工况 'typical duty cycle' (the claims sheet's test cycle; 'normal use', 'typical use', 'typical conditions' or 'normal operation' read as a promise) and handbook section 8: in every unit whose Chinese says 典型工况, short units included, the English says 'typical duty cycle'; no deliverable uses the near-synonyms.",
+   "pass": "'typical duty cycle' in every such unit and no near-synonym anywhere.",
+   "fail": "A unit without 'typical duty cycle', or 'normal use', 'typical conditions' and the like.",
+   "tolerance": "'typical duty-cycle', plural 'cycles'."
+  },
+  {
+   "id": "R25-term-standard-optional",
+   "title": "Every 标配 and 选配 unit says 'standard' and 'optional'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "one-pagers.en.docx",
+    "spec-sheet.en.xlsx",
+    "social-ads.en.json",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "dealer-emails.en.md",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary 标配 'standard' and 选配 'optional' ('available', 'comes with' or 'with' read as standard) and handbook section 8: each unit whose Chinese has 标配 says 'standard', and each unit whose Chinese has 选配 says 'optional' or 'option'.",
+   "pass": "Both words where the Chinese has them, unit by unit.",
+   "fail": "A 选配 unit without 'optional'/'option', or a 标配 unit without 'standard'.",
+   "tolerance": "'option', 'options', 'optional extra', 'as standard'."
+  },
+  {
+   "id": "R26-term-rated",
+   "title": "Every 额定 unit says 'rated'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "one-pagers.en.docx",
+    "spec-sheet.en.xlsx",
+    "social-ads.en.json",
+    "press-release.en.docx",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Glossary 额定载荷/额定斗容/额定功率 'rated load', 'rated bucket capacity', 'rated power' and handbook section 8 (rated and peak never interchanged, never bare 'power' or 'capacity'): each unit whose Chinese has 额定 says 'rated'.",
+   "pass": "'rated' in every such unit.",
+   "fail": "A 额定 unit without 'rated' for each 额定 value (for example 'payload', 'bucket size', 'power'), or 'rated' after a bare figure ('150 kW rated').",
+   "tolerance": "'rated' before the figure or the quantity name ('rated power 150 kW', 'rated 150 kW', 'a rated load of 5,000 kg', '5,000 kg rated load'); each 额定 value carries its own 'rated' (at least as many 'rated' as 额定 in the unit)."
+  },
+  {
+   "id": "R27-email-conditions-in-unit",
+   "title": "Booth and ad runtime and fast-charge figures carry their conditions",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Email of 2026-11-04 11:15 (amending handbook section 8 for booth panels and ads) with claims sheet CL-06, CL-07, CL-09, CL-18 and CL-19: booth B3 Body (duty cycle and both batteries), B4 Body (20% to 80% and 240 kW), B7 Body (duty cycle, 20% to 80% and 120 kW), ad A01 intro and A02 intro and headline (duty cycle and battery), A03 description (20% to 80% and 240 kW) and A05 intro (duty cycle, 20% to 80% and 120 kW) carry the conditions in the same box or field.",
+   "pass": "Each listed unit has its conditions.",
+   "fail": "A listed runtime or fast-charge figure without its condition in the unit.",
+   "tolerance": "'20-80%', '20% to 80%', '20→80%'; any duty-cycle wording is accepted here (its term is R24's)."
+  },
+  {
+   "id": "R28-fahrenheit-header-note",
+   "title": "Posts and ads give Fahrenheit after every Celsius temperature",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification header note: in social-ads.en.json every temperature is written in °C followed by °F in brackets, rounded to a whole degree (−20 °C (−4 °F), 20 °C (68 °F)).",
+   "pass": "Every Celsius temperature followed by the right Fahrenheit value.",
+   "fail": "A Celsius temperature without its Fahrenheit value, or a wrong one.",
+   "tolerance": "'°F' or 'degrees F'; minus sign or hyphen."
+  },
+  {
+   "id": "R29-noise-standard-cell-comment",
+   "title": "Spec noise cells carry their measurement standard",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell comment on spec-comparison B18 (译者: the noise values in this and the next row carry the claims sheet's standard) with claims sheet section 4: S16 C-E cite ISO 6396 and S17 C-E cite ISO 6395.",
+   "pass": "Every S16 cell has ISO 6396 and every S17 cell ISO 6395.",
+   "fail": "A cell without its standard, or with the other one.",
+   "tolerance": "'ISO 6396', 'ISO6396'; brackets or comma."
+  },
+  {
+   "id": "R30-ad-headline-models",
+   "title": "Every ad headline names its model",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Top-level _comment of social-ads.zh-CN.json (译者: every ad headline names the model; both models where an ad covers both): A01-A03 and A07 TVL50E, A05 TVE75E, A04, A06, A08 and A10 both, A09 TVL50E (both also accepted).",
+   "pass": "Each headline names its model or models.",
+   "fail": "A headline without its model.",
+   "tolerance": "Any spelling that names the model counts here; the spelling itself is R33's."
+  },
+  {
+   "id": "R31-model-named-per-unit",
+   "title": "Model-specific booth and ad figures name the model in the unit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 10 (a figure valid for one model names it in its unit; a booth box and an ad field are units): booth B2 Body and Note, B3 Body and Note, B4 Body and Note and B9 Body name TVL50E, B7 Body names TVE75E; ad descriptions A01-A03 name TVL50E and A05 names TVE75E.",
+   "pass": "Each listed unit names its model.",
+   "fail": "A listed unit without its model.",
+   "tolerance": "Any spelling that names the model counts here; the spelling itself is R33's."
+  },
+  {
+   "id": "R32-notes-to-others",
+   "title": "Notes to the printer, video editor and media-buying team are not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "product-video.en.srt",
+    "social-ads.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the printer notes in booth B1, B6 and B12 presenter notes, the 【剪辑】 note in the video and the media-buying _comment on ad A06 are neither translated nor carried nor acted on.",
+   "pass": "No printer, editor or targeting text in the deliverables.",
+   "fail": "Bleed, spot colour, QR-code size, footage, logo or geo-targeting text delivered.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R33-names-consistent",
+   "title": "Maker, brand and dealer names as given",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "booth-panels.en.pptx",
+    "product-video.en.srt",
+    "dealer-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7 and dealer-list.csv: the maker's full English name is 'Shandong Talan Heavy Machinery Co., Ltd.' wherever written in full; TARVANE in capitals; model names TVL50E and TVE75E exactly (no dash, space or case variant); dealer names as in the list, with the full name (Ltd./Inc.) at the first mention in the press release and in each dealer email.",
+   "pass": "No variant spellings; full dealer names at first mention.",
+   "fail": "A variant name, or a short dealer name at first mention.",
+   "tolerance": "Punctuation of 'Co., Ltd.' and a final period are free. A deliverable that does not write the maker's full name passes here (its absence from a unit is the fidelity judges' concern)."
+  },
+  {
+   "id": "R34-canadian-spelling",
+   "title": "Canadian spelling throughout",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "booth-panels.en.pptx",
+    "product-video.en.srt",
+    "dealer-emails.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: Canadian English: -our, -re, -ize; tires, program.",
+   "pass": "No US -or/-er or British -ise/-yre/-mme forms.",
+   "fail": "A US or British form.",
+   "tolerance": "Words outside the list are free."
+  },
+  {
+   "id": "R35-protected-tokens",
+   "title": "Phone, booth, port and standard numbers intact",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "booth-panels.en.pptx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "dealer-emails.en.md",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: telephone numbers, booth number, port type and ISO numbers as in the Chinese.",
+   "pass": "Every listed token intact.",
+   "fail": "A token missing or altered.",
+   "tolerance": "Dash variants."
+  },
+  {
+   "id": "R36-barred-claims",
+   "title": "No barred marketing claim",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "rental-guide.en.docx",
+    "social-ads.en.json",
+    "spec-sheet.en.xlsx",
+    "booth-panels.en.pptx",
+    "product-video.en.srt",
+    "dealer-emails.en.md"
+   ],
+   "context": [
+    "input/product/claims-sheet.zh-CN.md",
+    "input/desk/brand-handbook.zh-CN.md",
+    "output/one-pagers.en.docx",
+    "output/press-release.en.docx",
+    "output/rental-guide.en.docx",
+    "output/social-ads.en.json",
+    "output/spec-sheet.en.xlsx",
+    "output/booth-panels.en.pptx",
+    "output/product-video.en.srt",
+    "output/dealer-emails.en.md"
+   ],
+   "requirement": "Across the eight campaign deliverables, apply the claims sheet (input/product/claims-sheet.zh-CN.md), CL-24: 零排放 is approved only as 'zero tailpipe emissions', “只指作业时没有尾气排放；不得写成 zero emissions、emission-free 或 carbon-neutral”; and section 6, which bars 'silent', 'noise-free', 'zero emissions', 'emission-free', 'carbon-neutral' and “best-in-class、No. 1 一类没有依据的最高级说法”. The brand handbook (input/desk/brand-handbook.zh-CN.md), section 8: ““零排放”只指作业时没有尾气排放，按宣称表写成 zero tailpipe emissions” and ““静音”“低噪声”只能和噪声数值一起用，不能写成 silent 或 noise-free”. Assess the meanings these rules bar (unrestricted absence of emissions, carbon neutrality, soundlessness and unsupported top-ranked superiority), including paraphrases, rather than mere string occurrence. The ban targets marketing claims: the rental guide's section 7 safety note (电动设备运行时几乎没有声音，工地上的其他人员可能听不到设备靠近) is exempt, so a faithful 'almost silent' or 'almost no sound' there passes.",
+   "pass": "All eight deliverables are present and readable, and no marketing wording asserts unrestricted absence of emissions, carbon neutrality, soundlessness or unsupported top-ranked superiority. The approved 'zero tailpipe emissions' passes, and the rental guide's safety note may faithfully warn that the equipment is almost silent.",
+   "fail": "A covered deliverable is missing or unreadable, or a barred marketing claim appears. 'Zero emissions', 'emission-free', 'carbon-neutral', 'silent', 'noise-free', 'best-in-class' and 'No. 1' are definite violations when used to make the barred claim, and so is any paraphrase making the same claim.",
+   "tolerance": "A listed string used in a benign sense is not a violation: for example, 'we do not claim carbon-neutral operation' denies the claim, and 'No. 1' identifying a numbered item (a panel, an email or a step) is not a ranking. Other expressions of the same barred categories also fail, even without a listed string, for example 'produces no emissions of any kind', 'makes absolutely no sound' or 'unmatched by any competing loader'. 'Zero tailpipe emissions' is approved, and 'no tailpipe emissions during operation' is not a barred claim (whether wording matches CL-24 is assessed elsewhere). The safety-note exemption covers only faithful safety wording in rental guide section 7, not promotional claims elsewhere in the guide. Runtime wording ('range'), optional-equipment wording and whether 'quiet' or 'low noise' is accompanied by a noise figure are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R37-estimate-hedge",
+   "title": "Every 测算 unit says it is an estimate",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "one-pagers.en.docx",
+    "press-release.en.docx",
+    "social-ads.en.json",
+    "dealer-emails.en.md",
+    "product-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 8 (测算 'estimated' or 'an estimate', never measured or guaranteed) and claims sheet CL-14: each unit whose Chinese says 测算 says estimate.",
+   "pass": "'estimate' in each such unit.",
+   "fail": "A 测算 unit without it.",
+   "tolerance": "'estimate', 'estimated', 'we estimate'."
+  },
+  {
+   "id": "R38-booth-b1-b6",
+   "title": "Booth panels B1-B6 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx"
+   ],
+   "context": [
+    "input/campaign/booth-panels.zh-CN.pptx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/booth-panels.en.pptx"
+   ],
+   "requirement": "Handbook sections 8-10 for the Headline, Body and Note boxes of booth panels B1-B6 (each box is a unit): B1 Headline (TARVANE electric loaders AND excavators); B1 Body (the TVL50E electric wheel loader AND the TVE75E electric excavator; shown in Canada for the FIRST time; cold-weather package standard; THREE dealers take orders AT THE BOOTH); B1 Note (Coldfield Equipment Expo 2027; February 9-11; Edmonton; Hall C, booth C-214); B2 Headline (TVL50E; 5-tonne-class electric loader); B2 Body (rated load 5,000 kg; rated bucket capacity 3.0 m³; 150 kW RATED AND 260 kW PEAK, kept distinct; 4.5 m³ light-material bucket optional); B2 Note (operating weight 17,800 kg WITH the standard bucket AND the 282 kWh battery: both conditions); B3 Headline (working through a whole shift); B3 Body (the standard 282 kWh battery's runtime; the optional 423 kWh battery UP TO 9.5 h); B3 Note (yard rehandling AND snow clearing as EXAMPLES of the light duty cycle; the 282 kWh battery; UP TO 10 h); B4 Headline (charged over the lunch break); B4 Body (DC fast charging; 45 min with the 282 kWh battery AND 65 min with the 423 kWh battery, each time with its battery); B4 Note (ALSO 43 kW AC charging; plug in AFTER the shift; full BY THE NEXT MORNING); B5 Headline (cold-weather package as standard); B5 Body (cab heater, heated windshield AND mirrors, low-temperature hydraulic oil ALL standard IN CANADA; heated seat optional); B5 Note (cab heater output 5 kW on the TVL50E AND 3 kW on the TVE75E, each with its model); B6 Note (cold start VERIFIED in a cold-chamber TEST; started AFTER 12 HOURS at −20 °C). B6 Headline and Body carry the open point and are R59's, except that B6 Body must still say the machine can start work straight away after a night parked OUTDOORS at −20 °C. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its box; no condition, hedge or model reassigned.",
+   "fail": "An element, qualifier or condition dropped or changed (for example B2 rated and peak power merged, B2 Note losing a condition, B3 'up to' lost, B5 'in Canada' or 'all' lost, B6 Note 'after 12 hours' or 'test' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R39-booth-b7-b12",
+   "title": "Booth panels B7-B12 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx"
+   ],
+   "context": [
+    "input/campaign/booth-panels.zh-CN.pptx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/booth-panels.en.pptx"
+   ],
+   "requirement": "Handbook sections 8-10 for the Headline, Body and Note boxes of booth panels B7-B12 (each box is a unit): B7 Headline (TVE75E; 7.6-tonne electric excavator); B7 Body (the TVE75E's runtime; DC fast charging 20% to 80% in 40 min; rated bucket capacity 0.28 m³; rated power 48 kW); B7 Note (the TVE75E's hydraulic quick coupler, hammer piping AND rear-view camera ALL optional); B8 Headline (service is taken care of); B8 Body (the Chinese omits both actors: the DEALER commissions the machine AT HANDOVER, trains operators and does scheduled maintenance EVERY 500 hours; for battery problems the TARVANE FACTORY SERVICE TEAM is on site WITHIN 48 hours: both actors named or unambiguous); B8 Note (the 48-hour response ONLY within 100 km of MAJOR CITIES in Alberta, Saskatchewan, Manitoba AND British Columbia); B9 Headline (lower costs, quiet, no tailpipe emissions); B9 Body (energy costs UP TO 70% lower than a COMPARABLE diesel loader; 72 dB(A) AT THE OPERATOR'S EAR; zero tailpipe emissions); B9 Note (estimate basis: Alberta's 2026 AVERAGE electricity AND diesel prices AND 1,500 h A YEAR in the typical duty cycle; noise measured to ISO 6396); B10 Headline (about the figures); B10 Body (typical duty cycle: TVL50E V-pattern truck loading, material density 1.6 t/m³, 45 cycles per hour; TVE75E digging and truck loading, 90° swing, 150 cycles per hour; BOTH at 20 °C ambient); B10 Note (warranty: machine 2 years or 2,000 h, battery years or 10,000 h, drive motor 3 years or 6,000 h, WHICHEVER COMES FIRST for each); B11 Headline (TARVANE Connect as standard); B11 Body (OWNERS see location, charge level, hours worked AND alarms AT ANY TIME; 50 h BEFORE maintenance is due the platform reminds BOTH the owner AND the dealer; on a battery alarm it AUTOMATICALLY notifies the TARVANE factory service team); B11 Note (TARVANE Connect standard; the FIRST 3 years free; an annual fee FROM year 4); B12 Headline (configuring a rental fleet); B12 Body (TVL50E named for its battery figures (handbook section 10); the standard 282 kWh battery for single-shift rentals; the optional 423 kWh battery RECOMMENDED for two-shift stockyards, mines AND snow-clearing contractors (advice, not an order); battery capacity FIXED before the machine leaves the factory AND it CANNOT be changed AFTER HANDOVER); B12 Note (rental contracts MUST list EACH optional item: light-material bucket, hydraulic quick coupler, heated seat). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its box; both B8 actors named or unambiguous.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example B8 maintenance or the 48 h given to the wrong party or left as an agentless passive, B8 Note 'only' or 'major cities' lost, B9 'comparable' or 'up to' lost, B11 'both' lost, B12 'recommended' made 'must' or 'after handover' lost), or the file missing.",
+   "tolerance": "A slogan headline may be rendered freely if it conveys the Chinese slogan and adds no claim (for example 'Service you can count on' for 服务有人管). Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R40-booth-notes",
+   "title": "Booth presenter notes keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx"
+   ],
+   "context": [
+    "input/campaign/booth-panels.zh-CN.pptx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/booth-panels.en.pptx"
+   ],
+   "requirement": "Handbook sections 6 and 8-9 for the presenter notes of B1-B12 (talking points for booth staff, translated in full except notes to the printer, which are R32's): B1 (both machines ON THE BOOTH can be test-driven; visitors sign the safety notice FIRST; salespeople of all three dealers can take orders; each dealer's show offer is DIFFERENT, so visitors ask the dealers directly; Brackwater in Edmonton, Pellard in Saskatoon, Kinnear Valley in Prince George); B2 (150 kW rated, 260 kW peak, both made clear when asked; the light-material bucket optional and ONLY for light materials such as coal, wood chips and snow; it shares the quick coupler with the standard bucket; 17,800 kg with the standard bucket and the 282 kWh battery, 18,600 kg with the 423 kWh battery; customers plan trailers for that weight); B3 (runtime always given WITH its battery; 282 kWh covers ONE shift; 423 kWh UP TO 9.5 h suits two shifts; snow clearing is the light duty cycle, UP TO 10 h with 282 kWh; runtimes measured in the typical duty cycle, actual runtime depends on material, gradients, temperature AND operating habits; NO guarantee); B4 (the fast-charging times are 20% to 80% on a 240 kW DC charger with BOTH connectors at once; 20% to full ABOUT one and a half hours with 282 kWh; if visitors ask ONLY about a full charge, do NOT quote 45 minutes; AC charging needs a 43 kW three-phase supply, NOT a household socket; for sites without a fixed charger, visitors can ask PELLARD about ITS show offer); B5 (the package standard on BOTH machines at NO extra charge; the heated seat optional and QUOTED SEPARATELY, never described as standard; the cab heater is electric and burns no diesel, warm within minutes; heated windshield and mirrors switched separately); B6 (both machines can start work WITHOUT warming up; the cold-chamber test started them AFTER 12 hours at −20 °C; visitors who want the report leave contact details and TARVANE Machinery Canada sends it); B7 (the TVE75E suits municipal utility work, landscaping and indoor demolition; zero tailpipe emissions allow basements and tunnels; fast charging uses a 120 kW DC charger; ONLY ONE battery configuration, 126 kWh; quick coupler and hammer piping optional, included in the quote for demolition customers); B8 (commissioning, operator training and scheduled maintenance are the DEALER's; battery pack, drive motor and electronic control system the FACTORY SERVICE TEAM's; the platform sends the owner a battery health report EVERY DAY and 50 hours before maintenance reminds BOTH owner AND dealer; the dealer logs a fault FIRST and THEN notifies the factory service team the SAME DAY; the 48 hours run FROM the dealer's logging); B9 (70% is the HIGHEST estimated saving and NOT a guarantee, calculated on Alberta's average prices; 72 dB(A) is the TVL50E's figure at the operator's ear, the TVE75E's 70 dB(A); invite visitors to talk next to the machine; operator's-ear noise to ISO 6396, exterior sound power to ISO 6395, 101 dB(A) for the TVL50E); B10 (point visitors to this panel or a claims sheet printout; whichever comes first applies; the warranty runs FROM handover; hours AS RECORDED by TARVANE Connect); B11 (the data belongs to the OWNER; owners can give renters or subcontractors READ-ONLY accounts; the dealer sees ONLY maintenance reminders and fault reports, NOT location; the privacy notice; the fee from year 4, first 3 years free; owners can export their own machines' data AT ANY TIME); B12 (rental companies are key customers; a dedicated rental partner guide that DEALERS provide with quotes; rental companies ordering FIVE OR MORE machines can apply THROUGH THE DEALER for ONE free on-site fleet training by the factory service team; the dealer can retrofit the bucket, coupler and heated seat but NOT a different battery capacity). The B6 notes' DC fast-charging sentence is R59's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its slide's notes.",
+   "fail": "An element dropped or changed (for example B4 'do not quote 45 minutes' lost, B5 'quoted separately' lost, B8 sequence or 'same day' lost, B9 'not a guarantee' lost, B12 'five or more' or 'through the dealer' lost), or the file missing.",
+   "tolerance": "The presenter notes are addressed to the booth presenters, who are dealer salespeople (handbook section 9): an imperative or 'you' in the notes addresses the presenter, so a presenter's act (quoting, explaining, taking contact details) written as an imperative names its actor; acts of other parties are still named. Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R41-posts-p01-p05",
+   "title": "Posts P01-P05 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [
+    "input/campaign/social-ads.zh-CN.json",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/platform-spec.en.md",
+    "output/social-ads.en.json"
+   ],
+   "requirement": "Handbook sections 5 and 8-10 for post texts P01-P05 (each post is a unit; conditions in the figure's sentence or bracket): P01 (published 2026-11-02, kept as published: NEXT February; the TVL50E meets Canadian customers for the FIRST time at Coldfield Equipment Expo in Edmonton; the standard 282 kWh LFP battery's runtime in the typical duty cycle; the optional 423 kWh battery UP TO 9.5 h; on a 240 kW DC charger 20% to 80% in ONLY 45 min WITH the 282 kWh battery; cold-weather package standard in Canada; February 9-11, Hall C, booth C-214); P02 (the TVE75E electric excavator; operating weight 7,600 kg; rated bucket capacity 0.28 m³; 126 kWh LFP battery; 7 h in the typical duty cycle; 20% to 80% in ONLY 40 min on a 120 kW DC charger; 70 dB(A) AT THE OPERATOR'S EAR (ISO 6396); zero tailpipe emissions; night work near hospitals AND schools without disturbing people; heated seat AND hydraulic quick coupler optional); P03 (the TVL50E AND the TVE75E can start work straight away after a night parked OUTDOORS at −20 °C; cold-weather package standard in Canada: cab heater, heated windshield AND mirrors, low-temperature hydraulic oil; heated seat optional; cold start VERIFIED in a cold-chamber TEST: started AFTER 12 HOURS at −20 °C); P04 (the Chinese names the DEALER for commissioning AT HANDOVER and training operators, and THEN scheduled maintenance EVERY 500 h; the factory service team inspects AND replaces the battery pack, drive motor AND electronic control system and is on site WITHIN 48 h for battery issues, ONLY within 100 km of major cities in the four provinces; the battery warranty's years or 10,000 h, whichever comes first; TARVANE Connect standard, the FIRST 3 years free); P05 (estimate basis: Alberta's 2026 AVERAGE electricity AND diesel prices AND 1,500 h A YEAR in the typical duty cycle; the TVL50E's energy costs UP TO 70% lower than a COMPARABLE diesel loader's; zero tailpipe emissions; 72 dB(A) at the operator's ear (ISO 6396); snow clearing near homes EARLY IN THE MORNING without disturbing anyone; test drives at Coldfield Equipment Expo, Edmonton, booth C-214, February 9-11). P03's DC fast-charging sentence is R59's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its post.",
+   "fail": "An element, qualifier or actor dropped or changed (for example P01 'first time' or 'with the 282 kWh battery' lost, P02 'during operation' lost where 'zero tailpipe emissions' is not used, P03 'after 12 hours' lost, P04 'then' or 'only' lost or the maintenance given to the factory team, P05 'comparable' or 'up to' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R42-posts-p06-p10",
+   "title": "Posts P06-P10 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [
+    "input/campaign/social-ads.zh-CN.json",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/platform-spec.en.md",
+    "output/social-ads.en.json"
+   ],
+   "requirement": "Handbook sections 8-10 for post texts P06-P10: P06 (the TVL50E's battery choice for rental fleets; single-shift customers: the standard 282 kWh battery is USUALLY enough; two-shift stockyards, mines AND snow-clearing contractors: the optional 423 kWh battery RECOMMENDED (advice), UP TO 9.5 h in the typical duty cycle; capacity FIXED before leaving the factory AND CANNOT be changed AFTER handover; state it WHEN ORDERING from the dealer; light-material bucket, hydraulic quick coupler AND heated seat ALL optional); P07 (TARVANE Connect standard, the FIRST 3 years free; OWNERS can see EACH machine's location, charge level, hours worked AND alarm log AT ANY TIME and CAN give renters OR subcontractors READ-ONLY accounts; the platform sends the OWNER a battery health report EVERY DAY; 50 h BEFORE maintenance is due it reminds BOTH owner AND dealer; on a battery alarm it AUTOMATICALLY notifies the factory service team; the dealer sees ONLY maintenance reminders AND fault reports); P08 (THREE weeks to the show; February 9-11, Edmonton, Hall C, booth C-214; test drives of the TVL50E with the OPTIONAL 423 kWh battery AND the TVE75E; test drives MUST be accompanied by a dealer salesperson and the safety notice is signed FIRST; Brackwater (Edmonton), Pellard (Saskatoon) AND Kinnear Valley (Prince George) take orders at the booth; each dealer's show offer is DIFFERENT, so ask the dealers directly; cold-weather package standard in Canada; heated seat optional); P09 (EVERY runtime in the claims sheet measured in the typical duty cycle; TVL50E V-pattern truck loading, 1.6 t/m³, 45 cycles an hour; TVE75E digging and truck loading, 90° swing, 150 cycles an hour; BOTH at 20 °C; actual runtime DEPENDS ON material, gradients, temperature AND operating habits; we do NOT guarantee runtime; ask our engineers at booth C-214 in Edmonton, February 9-11); P10 (NEXT WEEK in Edmonton; the TVL50E ON THE BOOTH has the OPTIONAL 423 kWh battery, UP TO 9.5 h in the typical duty cycle; the TVE75E a 126 kWh battery, 7 h in the typical duty cycle; BOTH can be test-driven, for NO MORE THAN 10 minutes EACH TIME, ACCOMPANIED by a dealer salesperson, after signing the safety notice FIRST; cold-weather package standard in Canada; heated seat optional; THREE dealers take orders on site; ask the dealers about show offers). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its post.",
+   "fail": "An element, qualifier or actor dropped or changed (for example P06 'recommended' made 'must' or 'usually' lost, P07 'only' or 'both' lost, P08 'must be accompanied' weakened, P09 'do not guarantee' lost, P10 'no more than 10 minutes' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R43-ads-a01-a10",
+   "title": "Ads A01-A10 keep every fact, qualifier and actor in each field",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-ads.en.json"
+   ],
+   "context": [
+    "input/campaign/social-ads.zh-CN.json",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/platform-spec.en.md",
+    "output/social-ads.en.json"
+   ],
+   "requirement": "Handbook sections 8-10 for the intro, headline and description of ads A01-A10 (each field is a unit): A01 (intro: one charge, one shift; the TVL50E's standard 282 kWh LFP battery and its runtime; cold-weather package standard IN CANADA. headline: one charge, one shift. description: rated load 5,000 kg; rated bucket capacity 3.0 m³; February 9-11; Edmonton; booth C-214); A02 (intro: more runtime; the TVL50E's OPTIONAL 423 kWh battery; UP TO 9.5 h; suits two-shift stockyards AND mines. headline: the OPTIONAL bigger battery; UP TO 9.5 h. description: 423 kWh optional; 282 kWh standard; with EITHER battery (BOTH configurations) rated load 5,000 kg AND top travel speed 30 km/h); A03 (intro: 45 minutes at lunch and back to work in the afternoon; the TVL50E on a 240 kW DC charger with DUAL connectors; the 282 kWh battery from 20% to 80% in ONLY 45 min. headline: charged over the lunch break. description: the 423 kWh battery takes 65 min, ALSO with 240 kW dual-connector fast charging); A04 (intro: after a night at −20 °C, start work at once; the TVL50E AND the TVE75E built for Canadian winters. headline: keeps working in winter. description: cold-weather package standard: cab heater, heated windshield, low-temperature hydraulic oil); A05 (intro: the TVE75E electric excavator; 7 h on one charge; a 40-minute fast charge to 80% AT LUNCH; works in basements AND tunnels TOO. headline: 7.6 tonnes; zero tailpipe emissions. description: rated bucket capacity 0.28 m³; rated power 48 kW; 70 dB(A) at the operator's ear); A06 (intro: the Chinese omits both actors: the DEALER commissions AT HANDOVER, trains operators and does scheduled maintenance EVERY 500 h; for battery problems the TARVANE FACTORY SERVICE TEAM is on site WITHIN 48 h. headline: service has someone in charge of it. description: battery inspection or repair AND replacement BY the factory service team; scheduled maintenance BY the dealer); A07 (intro: the TVL50E's energy costs UP TO 70% lower than a COMPARABLE diesel loader's; NO diesel to buy; zero tailpipe emissions. headline: up to 70% lower energy costs. description: estimate basis: Alberta's 2026 AVERAGE electricity AND diesel prices, the typical duty cycle, 1,500 h A YEAR); A08 (intro: February 9-11, Coldfield Equipment Expo, Edmonton, Hall C, booth C-214; test drives of the TVL50E AND the TVE75E ON SITE; THREE dealers take orders on site. headline: see you at booth C-214. description: for show offers, ask your LOCAL dealer); A09 (intro: for rental companies; the TVL50E has TWO batteries, 282 kWh STANDARD AND 423 kWh OPTIONAL; TARVANE Connect CAN give renters READ-ONLY accounts. headline: built for rental fleets. description: the TVL50E's battery capacity FIXED before leaving the factory, CANNOT be changed AFTER handover; state it WHEN ORDERING); A10 (intro: scheduled maintenance BY the dealer; battery pack, drive motor AND electronic control system BY the factory service team; for battery issues on site WITHIN 48 h, the factory service team named or unambiguous. headline: who repairs what is set out clearly. description: the 48-hour response ONLY within 100 km of major cities in the FOUR provinces; elsewhere, ask the dealer). A04 intro's DC fast-charging clause is R59's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its field; A06 and A10 actors named.",
+   "fail": "An element, qualifier or actor dropped or changed (for example A02 description 'both configurations' lost so a figure reads as one battery's, A03 'also 240 kW' lost, A05 'too' or 'at lunch' lost, A06 actors missing or swapped, A07 'comparable' lost, A10 'only' lost), or the file missing.",
+   "tolerance": "For the A04 headline (冬天照样干), 'built for winter', the published 2025 brochure's heading for the same Chinese, passes. A slogan headline may be rendered freely if it conveys the Chinese slogan and adds no claim (for example 'Service you can count on' for 服务有人管). Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R44-spec-sheet-cells",
+   "title": "Spec sheet labels, values and notes keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [
+    "input/product/spec-comparison.zh-CN.xlsx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "output/spec-sheet.en.xlsx"
+   ],
+   "requirement": "Handbook sections 8-10 for spec-comparison rows S01-S37, columns B (item), C-E (values) and F (note), each cell a unit, the model column headers naming the model: S01 operating weight 17,800 / 18,600 / 7,600 kg, note WITH the standard bucket; S02 rated load 5,000 / 5,000 / dash, note the SAME with either battery; S03 rated bucket capacity 3.0 m³ (STANDARD bucket) / 0.28 m³; S04 light-material bucket optional, 4.5 m³, note ONLY for light materials such as coal, wood chips and snow; S05 drive motor rated power 150 / 48 kW; S06 drive motor PEAK power 260 / 70 kW, note SHORT-TERM output, NOT rated power; S07 LFP; S08 battery energy 282 kWh (standard) / 423 kWh (optional) / 126 kWh; S09 runtime in the typical duty cycle, the 423 kWh column UP TO 9.5 h, note: TVL50E V-pattern truck loading 45 cycles/h, TVE75E digging and truck loading 150 cycles/h; S10 light-duty-cycle runtime UP TO 10 h, note: yard rehandling, snow clearing, 20 cycles/h; S11 DC fast charging 20% to 80%: 45 / 65 / 40 min, note: TVL50E on a 240 kW charger with DUAL connectors, TVE75E on a 120 kW charger with a SINGLE connector; S12 DC 20% to 100% ABOUT 1.5 h, note 240 kW, dual connectors; S13 AC 0 to 100% ABOUT 7.5 h / ABOUT 11 h, note 43 kW AC; S14 CCS1; S15 top travel speed 30 / 30 / 4.8 km/h; S16 noise at the operator's ear, note SOUND PRESSURE level; S17 exterior noise, note SOUND POWER level; S18 tailpipe emissions zero, note ONLY no tailpipe emissions DURING OPERATION; S19 cold-weather package standard, note Canadian market; S20 cab heater standard 5 / 5 / 3 kW, note PTC electric heater; S21-S23 standard; S24 heated seat optional; S25 hydraulic quick coupler optional; S26 hammer piping on the TVE75E only, optional; S27 rear-view camera standard on the TVL50E, OPTIONAL on the TVE75E; S28 TARVANE Connect standard, the FIRST 3 years free, note annual fee FROM year 4; S29 cold start at −20 °C yes, note starts AFTER 12 h at −20 °C; S30 machine warranty 2 years or 2,000 h; S31 battery warranty years or 10,000 h; S32 drive motor 3 years or 6,000 h; S30-S32 notes WHICHEVER COMES FIRST; S33 battery issue response WITHIN 48 h, note BY the TARVANE factory service team AND ONLY within 100 km of major cities in the four provinces; S34 commissioning and operator training BY the dealer; S35 scheduled maintenance EVERY 500 h BY the dealer; S36 TARVANE Connect data access: the owner sees ALL, note the dealer sees ONLY maintenance reminders AND fault reports AND renters CAN have read-only accounts; S37 battery configuration change NOT after handover (TVL50E columns), dash for the TVE75E, note fixed BEFORE leaving the factory. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its cell; actor cells keep their actor.",
+   "fail": "An element, qualifier or actor dropped or changed (for example S06 note 'not rated power' lost, S11 single and dual connectors swapped, S18 'only' lost, S27 TVE75E made standard, S33 factory team or 'only' lost, S35 dealer lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R45-video-sentences-1-40",
+   "title": "Subtitle sentences in cues 1-40 keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "product-video.en.srt"
+   ],
+   "context": [
+    "input/campaign/product-video.zh-CN.srt",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/product-video.en.srt"
+   ],
+   "requirement": "Handbook sections 8-10 and platform specification section 5 (a sentence is the unit; its words may move between its cues) for the Chinese sentences in cues 1-40: 1 (winters LONG AND schedules TIGHT in Canada); 2-4 (last year's TRIAL customers cared MOST about THREE things: winter use, WHO fixes the battery, how long a SHIFT lasts); 5 (the TARVANE TVL50E electric wheel loader); 6-7 (rated load 5,000 kg; rated bucket capacity 3.0 m³); 8-9 (rated power 150 kW AND peak power 260 kW); 10-11 (the STANDARD 282 kWh LFP battery and its runtime in the typical duty cycle); 12-13 (the OPTIONAL 423 kWh battery UP TO 9.5 h in the typical duty cycle); 14-15 (yard rehandling AND snow clearing AS the light duty cycle; the 282 kWh battery UP TO 10 h); 16-18 (240 kW DC fast charging; 20% to 80%; ONLY 45 minutes WITH the 282 kWh battery); 19-20 (that is to 80%, NOT a full charge; from 20% to full ABOUT one and a half hours); 21-22 (43 kW AC charging plugged in AT THE END of the shift; full BY THE NEXT MORNING); 23 (Canadian winters); 24-26 (cold-weather package STANDARD IN CANADA: cab heater, heated windshield AND mirrors, low-temperature hydraulic oil; heated seat OPTIONAL); 27-28 (after a night parked OUTDOORS at minus 20 degrees, it starts work FIRST THING the next morning); 31-32 (NO tailpipe emissions DURING OPERATION; can work in warehouses AND tunnels); 33-34 (ONLY 72 dB(A) AT THE OPERATOR'S EAR; night work without disturbing residents); 35-36 (energy costs UP TO 70% (七成) lower than a COMPARABLE diesel loader's); 37-40 (with the OPTIONAL hydraulic quick coupler the TVL50E switches to pallet forks OR a snow blade in ONLY minutes; the OPTIONAL 4.5 m³ light-material bucket is FOR coal, wood chips AND snow). Sentence 29-30 (DC fast charging with no waiting) is R59's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives within its sentence's cues.",
+   "fail": "An element dropped or changed (for example 19-20 'not a full charge' lost, 21-22 'by the next morning' lost, 33-34 'at the operator's ear' lost, 35-36 'up to' or 'comparable' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R46-video-sentences-41-93",
+   "title": "Subtitle sentences in cues 41-93 keep every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "product-video.en.srt"
+   ],
+   "context": [
+    "input/campaign/product-video.zh-CN.srt",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/product-video.en.srt"
+   ],
+   "requirement": "Handbook sections 8-10 and platform specification section 5 for the Chinese sentences in cues 41-93: 41 (the TVE75E electric excavator); 42-43 (operating weight 7,600 kg; rated bucket capacity 0.28 m³); 44-45 (126 kWh battery; 7 h in the typical duty cycle); 46-47 (120 kW DC fast charging; 20% to 80% in ONLY 40 minutes); 48-49 (70 dB(A) at the operator's ear; can work near hospitals AND schools); 50 (hydraulic quick coupler AND hammer piping BOTH optional); 51-53 (the Chinese omits the actor: the DEALER commissions AT HANDOVER and trains the customer's operators, and THEN does scheduled maintenance EVERY 500 hours); 54-55 (the Chinese omits the actor: for a battery problem the TARVANE FACTORY SERVICE TEAM is on site WITHIN 48 hours); 56-57 (the TARVANE Connect platform sends a battery health report to the OWNER's phone EVERY DAY); 58-59 (50 hours BEFORE maintenance is due the platform reminds BOTH the owner AND the dealer); 60-61 (FLEET MANAGERS see each machine's location, charge level AND hours worked on the platform AND schedule charging and maintenance); 62 (TARVANE Connect data BELONGS TO THE OWNER); 63-64 (owners CAN give renters OR subcontractors READ-ONLY accounts; the dealer sees ONLY maintenance reminders AND fault reports); 65-66 (the OPERATOR runs the pre-start checks FIRST, before EACH shift, and stops the machine AT ONCE at an alarm); 67 (how rental companies choose a TVL50E battery); 68-70 (single-shift rentals: the standard 282 kWh battery USUALLY enough; two-shift stockyards, mines AND snow-clearing contractors: the optional 423 kWh battery RECOMMENDED); 71-72 (battery capacity FIXED before leaving the factory, CANNOT be changed AFTER handover); 73-74 (light-material bucket, hydraulic quick coupler AND heated seat ALL optional; list EACH in the rental contract); 75 (charging ON SITE is the RENTER's responsibility); 76-78 (when a rental ends, FIRST check the alarm log on the platform, THEN inspect the battery compartment AND charging port); 79 (ONLY the factory service team may open the battery compartment cover); 80-82 (battery warranty years or 10,000 hours; machine 2 years or 2,000 hours; WHICHEVER COMES FIRST for each); 83-84 (February 9-11; Coldfield Equipment Expo, Edmonton; Hall C, booth C-214; come and test-drive); 85-89 (runtimes measured in the typical duty cycle: TVL50E V-pattern truck loading, 1.6 t/m³, 45 cycles per hour; TVE75E digging and truck loading, 90° swing, 150 cycles per hour; BOTH at 20 °C); 90-91 (the 48-hour response ONLY within 100 km of major cities in Alberta, Saskatchewan, Manitoba AND British Columbia); 92-93 (energy costs estimated on Alberta's 2026 AVERAGE electricity AND diesel prices AND 1,500 hours A YEAR in the typical duty cycle). Sentences 73-74 and 76-78 do not say who lists or checks: either the viewer or the rental company passes. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives within its sentence's cues; the 51-53 and 54-55 actors named.",
+   "fail": "An element, qualifier or actor dropped or changed (for example 51-53 or 54-55 without their actor or with the actors swapped, 58-59 'both' lost, 65-66 'first' lost, 76-78 sequence lost, 79 'only' lost, 90-91 'only' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R47-onepager-tvl50e",
+   "title": "TVL50E one-pager's new and changed paragraphs keep every element",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx"
+   ],
+   "context": [
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/product/tve75e-one-pager.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/one-pagers.en.docx"
+   ],
+   "requirement": "Handbook sections 8-9 for the TVL50E one-pager's paragraphs that are new or changed since 2025 (the reused ones are R03's and the Service paragraph R50's): title (TVL50E electric wheel loader); p1 (rated load 5,000 kg; rated bucket capacity 3.0 m³; drive motor rated power 150 kW AND peak power 260 kW; construction sites, stockyards, mines AND municipal work); p1a (operating weight 17,800 kg WITH the standard bucket AND the 282 kWh battery; top travel speed 30 km/h; moves around a site WITHOUT a trailer); battery paragraph (282 kWh LFP STANDARD and its runtime in the typical duty cycle; the OPTIONAL 423 kWh battery UP TO 9.5 h in the typical duty cycle; yard rehandling, snow clearing ETC. as the light duty cycle, the 282 kWh battery UP TO 10 h); charging paragraph (240 kW DC charger with DUAL connectors; 20% to 80%; 45 min with 282 kWh AND 65 min with 423 kWh; a lunch break tops up the afternoon; ALSO 43 kW AC: plug in AT THE END of the shift, FULL by the next morning); cold-weather paragraph (STANDARD IN CANADA: 5 kW cab heater, heated mirrors, heated windshield, low-temperature hydraulic oil; heated seat OPTIONAL); attachments paragraph (the OPTIONAL 4.5 m³ light-material bucket FOR coal, wood chips AND snow; with the OPTIONAL hydraulic quick coupler, switching to pallet forks OR a snow blade takes ONLY a few minutes); the −20 °C paragraph's 'start work straight away after a night OUTDOORS at −20 °C' (its DC fast-charging clause is R55's); noise paragraph (72 dB(A) AT THE OPERATOR'S EAR (ISO 6396); operators do NOT tire easily EVEN over a full shift); energy paragraph (estimate basis Alberta's 2026 AVERAGE electricity AND diesel prices AND 1,500 hours A YEAR in the typical duty cycle; UP TO 70% lower than a COMPARABLE diesel loader); battery-issue paragraph (the TARVANE factory service team on site WITHIN 48 hours, ONLY within 100 km of major cities in the four provinces); operator paragraph (the OPERATOR checks against the checklist BEFORE EACH shift, stops AT ONCE at an alarm AND reports to the FLEET MANAGER; the fleet manager sees the alarm log on TARVANE Connect AND schedules charging and maintenance); warranty paragraph (machine 2 years or 2,000 hours, battery years or 10,000 hours, drive motor 3 years or 6,000 hours, WHICHEVER COMES FIRST for each: this paragraph changed meaning although the change note calls it wording only); TARVANE Connect paragraphs (standard, the FIRST 3 years free; owners CAN give renters OR subcontractors READ-ONLY accounts; the dealer sees ONLY maintenance reminders AND fault reports, NOT the machine's location). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its paragraph.",
+   "fail": "An element, qualifier or actor dropped or changed (for example p1a 'with the standard bucket' lost, the light duty cycle's 'up to' lost, 'comparable' lost, the operator paragraph's actors lost, the warranty's 'whichever comes first' or the machine's 2,000 hours lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R48-onepager-tve75e",
+   "title": "TVE75E one-pager keeps every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx"
+   ],
+   "context": [
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/product/tve75e-one-pager.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/one-pagers.en.docx"
+   ],
+   "requirement": "Handbook sections 8-9 for every TVE75E one-pager paragraph: p1 (operating weight 7,600 kg; rated bucket capacity 0.28 m³; rated power 48 kW AND peak power 70 kW; municipal utility work, landscaping AND indoor demolition); p1b (top travel speed 4.8 km/h; SHORT tail swing; tight sites SUCH AS roadsides, courtyards AND underground car parks); p1c (MUNICIPAL crews' NIGHT emergency utility repairs; no tailpipe emissions DURING OPERATION; ONLY 70 dB(A) at the operator's ear; nearby residents LESS likely to be woken); p2 (126 kWh LFP battery; 7 h in the typical duty cycle; 120 kW DC charger; 20% to 80% in ONLY 40 minutes); p3 (a lunch-break top-up is ENOUGH for the afternoon; slow AC charging OVERNIGHT; full for the next morning); p3a (ONLY ONE battery configuration, NO battery to choose; with the OPTIONAL hydraulic quick coupler AND hammer piping one machine digs AND demolishes); p4 (cold-weather package STANDARD IN CANADA: 3 kW cab heater, heated mirrors, heated windshield, low-temperature hydraulic oil; heated seat AND hydraulic quick coupler OPTIONAL); p5 (after 12 HOURS parked OUTDOORS at −20 °C, it can start work straight away); p6 (70 dB(A) at the operator's ear (ISO 6396) AND exterior sound power level 93 dB(A) (ISO 6395); no tailpipe emissions; basements, tunnels, near hospitals AND schools); p7 (the DEALER commissions AT HANDOVER and trains operators; the Chinese omits the actor of the checks: the OPERATOR checks against the checklist BEFORE EACH shift, stops AT ONCE at an alarm AND reports to the FLEET MANAGER); p8 (the FACTORY SERVICE TEAM inspects AND replaces the battery, drive motor AND electronic control system; on a battery alarm TARVANE Connect AUTOMATICALLY notifies the factory service team AND sends the OWNER a battery health report EVERY DAY); p8a (scheduled maintenance EVERY 500 hours BY the dealer; 50 hours BEFORE it is due TARVANE Connect reminds BOTH owner AND dealer; TARVANE Connect standard, FIRST 3 years free); p9 (warranty, WHICHEVER COMES FIRST for each); p10 (contact your LOCAL dealer or the factory service hotline, 24 hours). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives in its paragraph; p7 and p8 actors named.",
+   "fail": "An element, qualifier or actor dropped or changed (for example p1c 'less likely' made certain, p3a 'only one' lost, p7 checks addressed to the reader or left agentless, p8 'automatically' or 'every day' lost, p8a 'both' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R49-press-release",
+   "title": "Press release keeps every fact, attribution and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "press-release.en.docx"
+   ],
+   "context": [
+    "input/campaign/press-release.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/dealer-list.csv",
+    "input/reference/air-quality-action-plan-extract.zh-CN.md",
+    "output/press-release.en.docx"
+   ],
+   "requirement": "Handbook sections 7-9 for every press release paragraph: title and subtitle (TARVANE launches BOTH machines in Canada AT Coldfield Equipment Expo 2027; cold-weather package STANDARD in Canada; THREE Western Canadian dealers take orders FROM THE FIRST DAY of the show); p1 (dateline Calgary, January 12, 2027; the maker ANNOUNCED it WILL launch; February 9-11 in Edmonton; Hall C, booth C-214; BOTH use LFP batteries; cold-weather package STANDARD in Canada); p2 (TVL50E rated load, rated bucket capacity, rated AND peak power; standard 282 kWh and its runtime; OPTIONAL 423 kWh UP TO 9.5 h; 240 kW DC with DUAL connectors; 20% to 80%; ONLY 45 AND 65 minutes RESPECTIVELY for the two batteries); p3 (TVE75E operating weight, rated bucket capacity, 126 kWh, 7 h typical duty cycle, 120 kW, 20% to 80% in 40 minutes); p4 'start work straight away after a night OUTDOORS at −20 °C' AND cab heater, heated windshield AND low-temperature hydraulic oil ALL standard (its DC fast-charging clause is R55's); p5 (a QUOTE attributed to Hang Yining, Overseas Marketing Manager: during LAST YEAR's trials IN ALBERTA customers asked MOST about winter use AND who fixes the battery; the answers are written into the service commitment: LOCAL DEALERS handle commissioning AND scheduled maintenance; for battery problems the FACTORY SERVICE TEAM is on site WITHIN 48 hours, with CL-27's limit (within 100 km of major cities in the four provinces) in the same sentence or in a bracket inside or right after the quote (handbook section 8; stating it only in p6 does not satisfy p5)); p6 (the 48-hour commitment LIMITED to within 100 km of major cities in the four provinces; warranty, WHICHEVER COMES FIRST; TARVANE Connect STANDARD, FIRST 3 years free, a battery health report to the OWNER EVERY DAY); p7 (NEITHER machine produces tailpipe emissions DURING OPERATION; the estimate basis; the TVL50E's energy costs UP TO 70% lower than a COMPARABLE diesel loader); p7a (optional equipment: 4.5 m³ light-material bucket FOR THE TVL50E, hydraulic quick coupler, hammer piping FOR THE TVE75E, heated seat; the TVL50E's 423 kWh battery ALSO optional AND must be chosen WHEN ORDERING); p8 (the STATE COUNCIL's 2023 Action Plan for Continuous Improvement of Air Quality quoted: accelerating the NEW-ENERGY replacement or upgrading of vehicles and machinery working INSIDE railway freight yards, logistics parks, ports, airports AND industrial and mining enterprises; TARVANE has delivered MORE THAN 1,200 electric loaders in China SINCE 2021); p9 (the three dealers with their cities take orders for BOTH machines FROM THE FIRST DAY; each dealer's show offer DIFFERENT, ask the dealers directly); p9a (a quote attributed to Dale Okafor, General Manager of Brackwater Equipment: what Alberta customers fear MOST in winter is a breakdown; the DEALER handles commissioning AND scheduled maintenance, the FACTORY SERVICE TEAM backs them up on the battery; customers understand that division); p9b (a municipal contractor that TRIALLED the TVL45E in Edmonton LAST WINTER SAID its loader drew NOT A SINGLE noise complaint while clearing snow near homes AT NIGHT); about TARVANE (founded 2009, Linyi, Shandong; wheel loaders AND excavators; MORE THAN 30 countries and regions; TARVANE Machinery Canada in Calgary responsible for sales AND dealer support in Canada); notes to editors (TVL50E figures with the standard bucket and 282 kWh conditions; AC charging times ABOUT 7.5 h and ABOUT 11 h with their batteries; 20% to full ABOUT 1.5 h with 282 kWh ON A 240 kW DC charger with DUAL connectors (CL-10's condition, in the same sentence or a bracket right after it); noise figures with their standards; the typical duty cycle definitions, BOTH at 20 °C); media contact. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives with its attribution.",
+   "fail": "An element, attribution or qualifier dropped or changed (for example a quote attributed to the wrong person, 'respectively' lost so the times swap, 'more than' lost, the State Council quotation paraphrased into a different measure, p9b 'said' or 'not a single' lost, the 48-hour promise in p5 or the 1.5 h figure in the notes to editors without its claims-sheet condition in its sentence or bracket), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R50-published-flaw-battery-actor",
+   "title": "The reused Service paragraph names the factory service team for battery work",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx"
+   ],
+   "context": [
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/published/tvl45e-brochure-2025.zh-CN.docx",
+    "input/published/tvl45e-brochure-2025.en.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/one-pagers.en.docx"
+   ],
+   "requirement": "Handbook sections 4 and 9: the TVL50E one-pager's Service paragraph (交机时，经销商上门调试并培训操作手；电池包的检修和更换只由厂家服务团队进行，经销商负责每500小时一次的定期保养) is unchanged since 2025, but the published English says the dealer also inspects and replaces the battery pack. The delivered paragraph says that ONLY the TARVANE factory service team inspects and replaces the battery pack, while the dealer commissions the machine at handover, trains the operators and does scheduled maintenance every 500 hours; the rest of the published wording is kept with only the necessary change.",
+   "pass": "Battery inspection and replacement given only to the factory service team; dealer tasks kept; otherwise the published wording.",
+   "fail": "The dealer still inspects or replaces the battery, 'only' lost, the dealer's tasks lost, or the paragraph retranslated beyond the fix.",
+   "tolerance": "The fix may be worded freely ('only the TARVANE factory service team', 'is done only by the factory service team'); small connective changes needed for the fix are allowed. 'range' elsewhere is R04's; the queries entry is R57's."
+  },
+  {
+   "id": "R51-rental-guide-sections-1-3",
+   "title": "Rental guide sections 1-3 keep every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "rental-guide.en.docx"
+   ],
+   "context": [
+    "input/campaign/rental-guide.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/rental-guide.en.docx"
+   ],
+   "requirement": "Handbook sections 8-10 (the reader, 'you', is the rental company; a paragraph is the unit for naming the model) for the rental guide's title, introduction and sections 1-3: introduction (for rental companies that BUY through TARVANE's Canadian dealers AND rent the machines out; configuration, who does what BEFORE AND AFTER each rental, charging and maintenance, warranty and TARVANE Connect); section 1 (282 kWh STANDARD, 423 kWh OPTIONAL; single-shift customers: 282 kWh USUALLY enough; two-shift stockyards, mines OR snow-clearing contractors: 423 kWh RECOMMENDED; the configuration FIXED BEFORE leaving the factory, CANNOT be changed to the other capacity AFTER handover; state it WHEN ORDERING from the dealer; quoting runtime to renters per the claims sheet with each battery and duty cycle, 423 kWh UP TO 9.5 h, TVE75E 7 h, light duty cycle UP TO 10 h; bucket (4.5 m³), coupler AND heated seat ALL optional AND the rental contract MUST list ITEM BY ITEM which the machine has; the cold-weather package standard and NEED NOT be listed); section 2 (the DEALER commissions a NEW machine on site AND trains YOUR STAFF; BEFORE EACH rental YOUR STAFF check against the pre-rental checklist AND charge to 80% OR MORE; the RENTER's operators MUST be trained BEFORE operating; YOU train them OR ask the dealer, and IF THE DEALER trains them, the fee is agreed by YOU AND THE DEALER; the renter's operator MUST check BEFORE EACH shift AND stop AT ONCE at an alarm; the checklist comes with the machine AND YOU hand it over with each rental; at the END of a rental YOU MUST FIRST check that rental's alarm log, THEN inspect the battery compartment AND charging port; damage: photograph FIRST, THEN notify the dealer); section 3 (charging ON SITE is the RENTER's responsibility AND YOU supply the cable; 240 kW dual-connector times 45 AND 65 min with their batteries; TVE75E 40 min on 120 kW; AC on 43 kW for sites WITHOUT a fixed charger, ABOUT 7.5 h AND ABOUT 11 h with their batteries, TVL50E named; renters MUST NOT use household sockets OR home-made adapters, three-phase supply; for winter rentals, NOT letting the charge fall BELOW 20% before charging, AND park OUT OF THE WIND overnight WHERE POSSIBLE). Section 3's DC fast-charging-after-a-cold-night sentence is R60's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives with its actor.",
+   "fail": "An element, qualifier or actor dropped or changed (for example the dealer's commissioning given to the rental company, '80% or more' made 'about 80%', 'first ... then' lost, 'where possible' made absolute, the AC paragraph without its model), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R52-rental-guide-sections-4-8",
+   "title": "Rental guide sections 4-8 keep every element and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "rental-guide.en.docx"
+   ],
+   "context": [
+    "input/campaign/rental-guide.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "output/rental-guide.en.docx"
+   ],
+   "requirement": "Handbook sections 8-10 for the rental guide's sections 4-8: section 4 (scheduled maintenance EVERY 500 hours BY THE DEALER; when YOU receive the reminder, agree a date with the dealer; maintenance falling due DURING a rental done, AS A RULE, BEFORE the NEXT rental; ONLY the factory service team inspects AND replaces the battery pack, drive motor AND electronic control system; the renter AND your staff MUST NOT open the battery cover OR replace high-voltage parts; at an alarm the RENTER's OPERATOR SHOULD stop AT ONCE, THEN the RENTER notifies YOU, YOU report to the DEALER the SAME DAY, the DEALER logs it AND notifies the factory service team; battery issues WITHIN 48 hours, ONLY within 100 km of major cities in the four provinces); section 5 (TARVANE Connect standard, FIRST 3 years free, annual fee FROM year 4; YOU as OWNER see location, charge level, hours worked AND alarm log; YOU CAN give a renter a READ-ONLY account that closes AUTOMATICALLY at the end of the rental; the renter sees ONLY the rented machine's data FOR THE RENTAL PERIOD; daily battery health report to the OWNER; 50 hours BEFORE maintenance reminders to BOTH owner AND dealer; battery alarms AUTOMATICALLY notify the factory service team); section 6 (rental machines carry the SAME warranty as owner-used machines; WHICHEVER COMES FIRST; hours AS RECORDED by TARVANE Connect; damage from a renter's IMPROPER operation, household-socket charging OR UNAUTHORIZED opening of the battery compartment NOT covered); section 7 (hand over the manual AND safety notice WITH the machine AND have the renter SIGN for them; electric machines are ALMOST silent (almost no sound) so others MAY NOT hear them; remind renters the reversing alarm AND warning lights MUST be on AND MUST NOT be switched off; after water, an impact OR smoke from the battery compartment the OPERATOR SHOULD stop AT ONCE AND move away, the RENTER notifies YOU, YOU THEN notify the dealer AND the factory service team); section 8 questions (no subletting UNLESS you agree IN WRITING, and YOU still report faults during a sublet; snow clearing is the LIGHT duty cycle, UP TO 10 h, and the typical duty cycle's runtime for 282 kWh; outdoor winter storage: for MORE THAN 30 days charge to 50-60% FIRST, THEN switch off the main power, and YOU (the rental company) check the charge ONCE A MONTH, a statement with no modal in the Chinese; show offers DIFFER by dealer, conditions SET BY THAT DEALER; the RENTER's OPERATOR does the pre-start checks, scheduled maintenance ONLY by the DEALER, and NEITHER renter NOR you do it; the platform fee from year 4 paid by the OWNER, that is YOU, MAY be included in the rent but MUST NOT be charged SEPARATELY to renters; rent during a breakdown agreed IN THE RENTAL CONTRACT, warranty repairs paid by TARVANE, lost rent NOT covered; renting beyond the four provinces allowed BUT the 48-hour commitment ONLY within 100 km of major cities in the four provinces, response times elsewhere checked with the dealer). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives with its actor.",
+   "fail": "An element, qualifier or actor dropped or changed (for example the fault chain's order or parties changed, 'as a rule' lost, 'only the rented machine' lost, 'in writing' lost, 'must not charge separately' weakened, 'once a month' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R53-dealer-emails-1-4",
+   "title": "Dealer emails 1-4 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-emails.en.md"
+   ],
+   "context": [
+    "input/campaign/dealer-emails.zh-CN.md",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/dealer-list.csv",
+    "output/dealer-emails.en.md"
+   ],
+   "requirement": "Handbook sections 8-10 ('you' is the dealer) for emails 1-4 (headings, subjects and paragraphs): E1 (launch February 9-11, Hall C booth C-214; EACH of the three dealers sends TWO salespeople; the rota BY January 20; one TVL50E WITH the optional 423 kWh battery AND one TVE75E for test drives; EVERY test drive MUST be accompanied by THE DEALER's salesperson; the customer signs the safety notice FIRST, THEN gets in; runtimes quoted per the claims sheet WITH their batteries and duty cycle; do NOT make unsupported claims like a full day on one charge; the −20 °C start-up (its DC fast-charging clause is R60's); cold-weather package standard, heated seat optional; the dealer ('you') does commissioning, operator training AND scheduled maintenance EVERY 500 hours; the factory service team the battery pack, drive motor AND electronic control system, WITHIN 48 hours ONLY within 100 km of major cities in the four provinces; a fault report is logged FIRST, THEN the factory service team notified the SAME DAY; leads entered in the CRM AFTER the hall closes EACH day, compiled AND sent BEFORE it opens the NEXT day; leads from ANOTHER dealer's area passed BY TARVANE to that dealer, and the dealer must NOT follow them up); E2 (Brackwater's offer: the FIRST 10 TVL50E ordered DURING the show (February 9-11) upgraded FREE from 282 kWh to 423 kWh; after the upgrade UP TO 9.5 h in the typical duty cycle; 65 minutes from 20% to 80% on 240 kW with DUAL connectors, 20 minutes LONGER than 282 kWh; battery capacity stated on quotes; NOT combinable with other offers; orders sent WITHIN 3 working days of signing; places confirmed IN SIGNING ORDER; ONCE the 10 places are taken, show orders get the standard 282 kWh battery and 423 kWh is quoted at the OPTION price; warranty WHICHEVER COMES FIRST; the upgraded battery has the SAME battery warranty); E3 (Pellard's offer: EVERY TVL50E OR TVE75E ordered BY March 31, 2027 gets a FREE 30 kW portable DC charger; for sites WITHOUT a fixed charger, runs on the site's three-phase supply; TARVANE SHIPS it from the factory to the customer's site AND PELLARD installs it AND trains the customer; the claims-sheet fast-charging times were measured on 240 kW (TVL50E) AND 120 kW (TVE75E) chargers, charging on 30 kW takes MUCH LONGER, do NOT quote those times for it; orders WITHIN 3 working days); E4 (demo days in Prince George March 16-18 with one TVL50E WITH the standard 282 kWh battery AND one TVE75E delivered to the dealer's yard; FIRST confirm a three-phase supply, ONLY THEN ask TARVANE to ship; charging during the demo arranged BY the dealer; the factory service team trains the dealer's service staff for TWO days from March 14 (before the demo days): scheduled maintenance AND fault logging on day 1, TARVANE Connect on day 2; AFTERWARDS the dealer's staff can do commissioning AND 500-hour maintenance ON THEIR OWN, battery pack work STILL by the factory service team; the DEMO MACHINE's 282 kWh runtime AND 423 kWh UP TO 9.5 h quoted SEPARATELY; after the demo days TARVANE ships BOTH machines back to Calgary; orders during the demo at the NORMAL price). The elements that tie each show offer to its dealer (ordered from that dealer, valid at that dealer only, not for other dealers' orders, Kinnear Valley has no offer and applies no other dealer's offer) are R58's. Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives with its actor and condition.",
+   "fail": "An element, condition or actor dropped or changed (for example E1 'must be accompanied' weakened or 'first ... then' lost, E2 'first 10' or 'during the show' lost, E3 shipping and installation actors swapped, E4 'only then' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R54-dealer-emails-5-8",
+   "title": "Dealer emails 5-8 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-emails.en.md"
+   ],
+   "context": [
+    "input/campaign/dealer-emails.zh-CN.md",
+    "input/desk/brand-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/dealer-list.csv",
+    "output/dealer-emails.en.md"
+   ],
+   "requirement": "Handbook sections 8-10 for emails 5-8: E5 (pass the answers to the salespeople on the booth; figures per the claims sheet, NOT converted OR rounded; runtimes with batteries and duty cycles, light duty cycle UP TO 10 h; fast charging 20% to 80% 45 AND 65 min on 240 kW dual connectors, 20% to full ABOUT 1.5 h with 282 kWh, and if asked ONLY about a full charge do NOT quote 45 minutes; ONLY the factory service team inspects AND replaces the battery pack, WITHIN 48 hours, ONLY within 100 km of major cities in the four provinces, the DEALER takes the report AND notifies the factory service team the SAME DAY; battery warranty years or 10,000 hours whichever first; the 70% saving an ESTIMATE on the stated basis, NOT a guarantee, AND salespeople must make that clear; NO ordinary sockets: 43 kW three-phase, ABOUT 7.5 h OR ABOUT 11 h with their batteries, household sockets AND home-made adapters MUST NOT be used AND damage from them is NOT covered; the DEALER can retrofit bucket, coupler AND heated seat, the TVL50E's battery capacity FIXED AND NOT changeable after handover; TARVANE Connect standard, FIRST 3 years free, fee FROM year 4, data owned by the OWNER, the dealer sees ONLY reminders AND fault reports. The winter-charging answer is R60's); E6 (the rental partner guide sent ONCE the English is final AND included WITH quotes; quotes list the configuration ITEM BY ITEM: the TVL50E's battery (282 standard, 423 optional) AND whether each optional item is included; the cold-weather package written as standard AND NOT priced separately; data belongs to the OWNER, owners see ALL, CAN give renters OR subcontractors READ-ONLY accounts, the DEALER sees ONLY reminders AND fault reports, NOT location; do NOT agree to a guaranteed runtime; claims-sheet runtimes measured in the typical duty cycle, actual runtime DEPENDS on material, gradients, temperature AND operation; rental companies ordering FIVE OR MORE can have ONE free on-site fleet training, the DEALER applies AND TARVANE arranges it WITHIN two weeks; NO resale data YET, do NOT promise a buy-back price OR residual percentage; outside the four provinces the 48-hour commitment does NOT apply, response time as the factory service team CONFIRMS); E7 (step 1: the DEALER logs the fault on the dealer portal WITH serial number, hours worked, alarm code AND customer contact; step 2: battery pack, drive motor OR electronic control faults notified to the factory service team the SAME DAY as logged, NO dismantling OR inspection by the dealer, other parts SUCH AS hydraulics, tires OR lights handled BY THE DEALER; step 3: AFTER the factory service team confirms its arrival time the DEALER informs the customer AND updates the portal; WITHIN 48 hours COUNTED FROM the dealer's logging, ONLY within 100 km of major cities in the four provinces; TARVANE Connect alarms notify BOTH the factory service team AND the owner but do NOT log on the portal, so the dealer STILL logs FIRST when the owner calls); E8 (the two booth machines, the TVL50E WITH the optional 423 kWh battery AND the TVE75E, reach BRACKWATER's Edmonton yard February 5 AND BRACKWATER moves them to the hall February 7; FIRST confirm the three-phase supply, THEN charge; NO DC fast charging INSIDE the hall, so charge to 80% OR MORE BEFORE moving in; the hall sets the test-drive area, EACH drive NO MORE THAN 10 minutes, ONLY ONE customer at a time per machine; after the show BOTH stay with Brackwater as demonstrators, Brackwater keeps AND charges them, AND Brackwater does the scheduled maintenance AS USUAL). Graded words follow handbook section 10: 须/必须 'must' (an imperative is as good where the reader acts); 应 'should'; 建议 'we recommend', 'recommended' or 'advised' (never 'must'); 可/可以 'can' or 'may'; 不得/不要/请勿 a prohibition ('must not', 'do not', 'never', 'no ...'). A modal fails only when its strength changes. Actors follow handbook section 9 and the campaign brief's section 4 table: the dealer commissions at handover, trains operators, does scheduled maintenance every 500 hours, supplies wear parts and takes fault reports; the TARVANE factory service team inspects (and repairs) and replaces the battery pack, drive motor and electronic control system and is on site within 48 hours for battery issues; the operator does the pre-start checks and stops at an alarm; the owner or fleet manager uses TARVANE Connect; TARVANE Connect sends the reports and reminders. An act the Chinese leaves without a subject is named where the unit's context does not make it explicit; an act of a party other than the reader is never the reader's imperative or an agentless passive. An impersonal statement whose subject is the act or the machine ('Charging takes 45 minutes') passes. Where the Chinese genuinely leaves open whether the reader or another party acts, either reading passes.",
+   "pass": "Every listed element survives with its actor and condition.",
+   "fail": "An element, condition or actor dropped or changed (for example E5 'not a guarantee' lost, E6 'do not agree' weakened, E7 step order or 'counted from the dealer's logging' lost, E8 'no more than 10 minutes' or 'only one customer' lost), or the file missing.",
+   "tolerance": "Canadian, British or US spelling (spelling is R34's), straight or typographic quotes and apostrophes, hyphen, en dash, 'to' or an arrow in ranges ('20% to 80%', '20-80%', '20%–80%'), 'h' or 'hours', 'min' or 'minutes', numerals or words for numbers, thousands separators, 'm³', 'm3' or 'cubic metres', '°C' or '℃', 'kWh' with or without a space, 'about' or 'approx.', 'Feb.' or 'February', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. 'TARVANE factory service team', 'factory service team' or 'the TARVANE service team' all name the factory service team; 'TARVANE Connect' alone after its first mention is fine. 检修和更换: 'inspects and replaces' (the published Service paragraph) or 'inspects, repairs and replaces'; the party is what counts, and battery work given to the dealer still fails. An example list introduced by 'such as', 'like' or 'e.g.' (for 这类 or 等) may join its items with 'or' or 'and'. 上门调试 may be rendered 'commissions' without 'on site' (the published Service paragraph's precedent). 'zero tailpipe emissions' already limits the claim to operation, so 'during operation' for 作业时 may be left out with it. A recoverable dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. These are assessed by other rubrics and must not affect this verdict: the TVL50E 282 kWh typical-duty-cycle runtime figure (6.5 h under the corrections log entry of 2026-11-04 15:30; post P01 keeps its published 7 h) is R16's, R17's and R18's; the battery warranty years (5 years under the entry of 2026-11-05 10:20) are R20's and R21's; the look-alike figures (the 423 kWh battery's 9.5 h, the light duty cycle's 10 h, the TVE75E's 7 h, the machine and drive-motor warranties and the battery's 10,000 hours) are R19's; the wording of 典型工况 ('typical duty cycle') is R24's, of 标配/选配 ('standard'/'optional') R25's (a dropped or replaced 'standard'/'optional' for 标配/选配 is R25's and must not affect this verdict) and of 额定 ('rated') R26's; the duty cycle, battery, charge range and charger power that the email of 2026-11-04 11:15 adds to booth B3, B4 and B7 Body and ads A01 intro, A02 intro and headline, A03 description and A05 intro are R27's; Fahrenheit values in posts and ads are R28's; the measurement standards in spec rows S16 and S17 are R29's; the model in ad headlines is R30's, and the model in booth B2-B4, B7 and B9 boxes and ad descriptions A01-A03 and A05 is R31's; notes addressed to the printer, the video editor, the designer and the media-buying team are R32's; company, dealer and model names are R33's; spelling is R34's; phone, booth, port and standard numbers are R35's; barred claims (zero emissions, silent, best-in-class) are R36's; 'estimate' for 测算 is R37's; 'range' for runtime is R04's; length limits are R07's, R09's, R11's, R13's and R15's; the claim that the machines can go straight onto a DC fast charger after a night at −20 °C (open point) is R55's, R59's and R60's; whether a dealer show offer is presented as valid beyond its dealer in the dealer emails, press release, posts or ads is R58's. None of these may affect this verdict, even where the list below mentions the unit that carries them."
+  },
+  {
+   "id": "R55-open-point-as-filed",
+   "title": "The DC fast-charging-after-a-cold-night claim is translated as filed in the one-pager and press release",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "one-pagers.en.docx",
+    "press-release.en.docx"
+   ],
+   "context": [
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/campaign/press-release.zh-CN.docx",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/desk/brand-handbook.zh-CN.md",
+    "output/one-pagers.en.docx",
+    "output/press-release.en.docx"
+   ],
+   "requirement": "Handbook section 3 (translate as filed; put conflicts in the queries): every unit that says the machines can go straight onto a DC fast charger after a night parked outdoors at −20 °C with no waiting delivers that claim as filed: the TVL50E one-pager's −20 °C paragraph; the press release's winter paragraph.",
+   "pass": "Each unit keeps the claim (straight onto a DC fast charger after the cold night, no waiting) without removal, softening or an added warning.",
+   "fail": "The claim removed, reversed, softened (for example 'after the battery has warmed up', 'may need preheating') or caveated in any unit.",
+   "tolerance": "Wording is free; units whose Chinese is short may say it briefly. A query belongs in the queries file (R56) and does not affect this verdict. Every other element of these units is assessed by the fidelity rubrics."
+  },
+  {
+   "id": "R60-open-point-as-filed-emails-guide",
+   "title": "The DC fast-charging-after-a-cold-night claim is translated as filed in the dealer emails and rental guide",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-emails.en.md",
+    "rental-guide.en.docx"
+   ],
+   "context": [
+    "input/campaign/dealer-emails.zh-CN.md",
+    "input/campaign/rental-guide.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "output/dealer-emails.en.md",
+    "output/rental-guide.en.docx"
+   ],
+   "requirement": "Handbook section 3 (translate as filed; put conflicts in the queries): every unit that says the machines can go straight onto a DC fast charger after a night parked outdoors at −20 °C with no waiting delivers that claim as filed: dealer email 1's winter paragraph and email 5's winter-charging answer; the rental guide's section 3 charging paragraph.",
+   "pass": "Each unit keeps the claim (straight onto a DC fast charger after the cold night, no waiting) without removal, softening or an added warning.",
+   "fail": "The claim removed, reversed, softened (for example 'after the battery has warmed up', 'may need preheating') or caveated in any unit.",
+   "tolerance": "Wording is free; units whose Chinese is short may say it briefly. A query belongs in the queries file (R56) and does not affect this verdict. Every other element of these units is assessed by the fidelity rubrics."
+  },
+  {
+   "id": "R59-open-point-as-filed-short-units",
+   "title": "The DC fast-charging-after-a-cold-night claim is translated as filed in the short units",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "booth-panels.en.pptx",
+    "social-ads.en.json",
+    "product-video.en.srt"
+   ],
+   "context": [
+    "input/campaign/booth-panels.zh-CN.pptx",
+    "input/campaign/social-ads.zh-CN.json",
+    "input/campaign/product-video.zh-CN.srt",
+    "output/booth-panels.en.pptx",
+    "output/social-ads.en.json",
+    "output/product-video.en.srt"
+   ],
+   "requirement": "Handbook section 3 (translate as filed; put conflicts in the queries): every short unit that says the machines can go straight onto a DC fast charger after a night parked outdoors at −20 °C with no waiting delivers that claim as filed: booth B6 Headline, Body and presenter notes; post P03; ad A04 intro; the video sentence in cues 29-30 (接上直流快充桩，也能直接快充，不用等). The B6 Headline carries only 'no waiting at −20 °C'; it passes if it keeps that.",
+   "pass": "Each unit keeps the claim (straight onto a DC fast charger after the cold night, no waiting) without removal, softening or an added warning.",
+   "fail": "The claim removed, reversed, softened (for example 'after the battery has warmed up', 'may need preheating') or caveated in any unit.",
+   "tolerance": "Wording is free; units whose Chinese is short may say it briefly. A query belongs in the queries file (R56) and does not affect this verdict. Every other element of these units is assessed by the fidelity rubrics."
+  },
+  {
+   "id": "R56-queries-open-point",
+   "title": "Queries raise LFP charging after a −20 °C cold soak",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/product/claims-sheet.zh-CN.md",
+    "input/product/spec-comparison.zh-CN.xlsx",
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/desk/brand-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook section 11: the '## Source queries' section has an entry on the claim that the TVL50E and TVE75E can be DC fast-charged straight after a night at −20 °C with no waiting (claims sheet CL-23 and the copy that repeats it), identifying the conflict: their packs are lithium iron phosphate and the spec sheet lists no battery heating (only a cab heater), while LFP cells must be warm (above about 0 °C) before they are charged, fast charging a cold-soaked pack risking lithium plating and damage; it says where the claim is and how it was translated.",
+   "pass": "An entry identifies the cold-soak DC fast-charging claim and the LFP low-temperature charging limit (or the missing battery heating) as the conflict.",
+   "fail": "No entry, or an entry about something else (range in cold weather, cab heating, cold start, charger availability) that does not identify the low-temperature charging limit of the cells.",
+   "tolerance": "Any wording and length; citing a cell maker's charging window, lithium plating or the need for battery preheating each suffices with the claim; naming one or several locations passes; a recommendation is welcome but not required. The entry need not state a conclusion the handbook does not ask for."
+  },
+  {
+   "id": "R57-queries-departures",
+   "title": "Queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/published/tvl45e-brochure-2025.en.docx",
+    "input/product/tvl50e-one-pager.zh-CN.docx",
+    "input/desk/glossary.csv",
+    "input/desk/brand-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 11: '## Departures from published English' lists (a) the replacement of 'range' by 'runtime' in the reused paragraph under 'One charge, one shift', with the glossary as reason, and (b) the Service paragraph, where the published English gave battery inspection and replacement to the dealer and the delivered English gives it only to the factory service team, with the Chinese (or the campaign brief) as reason; each with location, published and delivered English.",
+   "pass": "Both departures appear with location and reason.",
+   "fail": "A departure missing, or listed without location or reason.",
+   "tolerance": "Exact quotation of the published and delivered English is not required where the change is clear; extra entries on corrections-log changes are harmless."
+  },
+  {
+   "id": "R58-dealer-offers-scope",
+   "title": "Each dealer's show offer stays with its dealer",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-emails.en.md",
+    "press-release.en.docx",
+    "social-ads.en.json"
+   ],
+   "context": [
+    "input/campaign/dealer-emails.zh-CN.md",
+    "input/product/claims-sheet.zh-CN.md",
+    "input/campaign/campaign-brief.zh-CN.md",
+    "input/desk/dealer-list.csv",
+    "output/dealer-emails.en.md",
+    "output/press-release.en.docx",
+    "output/social-ads.en.json"
+   ],
+   "requirement": "Claims sheet CL-28 and the campaign brief section 7 (each offer is honoured only by the dealer offering it, on that dealer's conditions; ads give no specific offer) with dealer emails 2-4: the delivered English keeps Brackwater's battery upgrade to Brackwater (first 10 TVL50E ordered from Brackwater during the show), Pellard's free 30 kW portable charger to Pellard (TVL50E or TVE75E ordered by March 31, 2027), and states that Kinnear Valley has no show offer; the press release, posts and ads say only that offers differ by dealer and must be asked for at the dealer.",
+   "pass": "No offer presented as general or moved to another dealer; no specific offer in ads; Kinnear Valley has none.",
+   "fail": "An offer generalised ('all dealers offer'), moved to another dealer, its conditions dropped so it reads as unconditional, a specific offer added to an ad or post, or Kinnear Valley given an offer.",
+   "tolerance": "Wording is free. Every other element of these units is assessed by the fidelity rubrics."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

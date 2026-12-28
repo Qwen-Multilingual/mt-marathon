@@ -1,0 +1,1122 @@
+{
+  "task_id": "tea-export-zh-en",
+  "version": "1.2.1",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "brand-story.en-GB.docx",
+    "webshop-pages.en-GB.md",
+    "product-feed.en-GB.json",
+    "label-copy.en-GB.xlsx",
+    "social-posts.en-GB.json",
+    "trade-sell-sheet.en-GB.pptx",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "copy/brand-story.zh-CN.docx": {
+      "role": "source"
+    },
+    "copy/tmall-pages.zh-CN.md": {
+      "role": "source"
+    },
+    "copy/label-copy.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "copy/social-posts.zh-CN.json": {
+      "role": "source"
+    },
+    "copy/trade-sell-sheet.zh-CN.pptx": {
+      "role": "source"
+    },
+    "data/product-master.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "guides/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "guides/brand-voice.en.md": {
+      "role": "instruction"
+    },
+    "guides/uk-compliance-notes.en.md": {
+      "role": "instruction"
+    },
+    "guides/social-guide.en.md": {
+      "role": "instruction"
+    },
+    "guides/sell-sheet-template.en.md": {
+      "role": "instruction"
+    },
+    "marketplace/marketplace-spec.en.md": {
+      "role": "instruction"
+    },
+    "mail/partner-feedback.en.md": {
+      "role": "reference"
+    },
+    "mail/lin-xiaolan-2026-10-21.en.md": {
+      "role": "instruction"
+    },
+    "reference/gi-announcement.zh-CN.pdf": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-brand-story-structure",
+      "title": "Brand story delivered as an editable DOCX with one heading per section",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "brand-story.en-GB.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 (the brand story as an editable Word document, section for section): brand-story.en-GB.docx exists, opens with python-docx and has, at its shallowest heading level, one heading per section of the Chinese brand story (nine; the Chinese document marks those same nine sections with Word heading styles), each followed by body text.",
+      "pass": "The file opens and carries nine section headings at one level, each with text under it.",
+      "fail": "Missing or unopenable file, a different number of section headings, or a heading with no text under it.",
+      "tolerance": "Heading wording, numbering, Title and Subtitle styles, fonts and layout are free."
+    },
+    {
+      "id": "R02-feed-structure",
+      "title": "Product feed delivered as JSON to the marketplace file format",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "product-feed.en-GB.json parses as a JSON object with exactly seller_id (LKM-S-20417), feed_version ('4.1') and items; items holds one object per product in the product master (seven), each with exactly the specification's thirteen keys and their types (gtin a string of 13 digits, net_weight_g an integer, price_gbp a number, organic a boolean, grade and protected_name a string or null, bullets and search_terms arrays of strings).",
+      "pass": "Valid JSON with the three top-level keys and values, seven items, the exact key set and the specified types.",
+      "fail": "Missing or invalid file, other top-level keys or values, a different item count, missing or extra keys, or a field of the wrong type (for example a GTIN written as a number).",
+      "tolerance": "Item order, key order and whitespace are free; field contents are judged by other rubrics."
+    },
+    {
+      "id": "R03-webshop-structure",
+      "title": "Webshop pages keep the Chinese page structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and the brand voice guide ('Webshop pages'): webshop-pages.en-GB.md has one level-1 heading; the same number of level-2 sections as the Chinese pages, with the seven product sections in the Chinese order, each identified by its SKU or product name in the heading; each product section has the same number of level-3 sub-sections as its Chinese section and at least as many table rows; and the section on the protected name keeps its seven level-3 sub-sections.",
+      "pass": "One H1, nine H2 sections with the products in source order, matching sub-section counts and no table row lost.",
+      "fail": "A missing, extra or reordered product section, a product section identified by neither SKU nor name, a sub-section lost or added, a table row lost, or the protected-name section missing or with a different number of sub-sections.",
+      "tolerance": "Heading wording and table labels are free; a product section may be identified by its SKU, its product name or its information table, so a creative gift-box heading without the SKU passes; tables may gain rows (a price row) but not lose them; the domestic store notice section may be replaced by the UK contact section as the brand voice guide says."
+    },
+    {
+      "id": "R04-label-structure",
+      "title": "Label copy deck keeps its rows and fills every English cell",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 2 and 5 (the English text column filled in; everything else in the deck stays as it is): label-copy.en-GB.xlsx opens and has the 'Label copy' sheet with the Chinese deck's 56 rows in order, the SKU, pack, field, Chinese text and EN capacity columns unchanged, and a non-empty English text in column F of every row.",
+      "pass": "Same sheet and rows, unchanged columns A-E, every English cell filled.",
+      "fail": "Missing or unopenable file, a missing sheet, changed, added or removed rows, edited columns A-E, or an empty English cell.",
+      "tolerance": "Column widths, styles and the title and note rows are free."
+    },
+    {
+      "id": "R05-social-structure",
+      "title": "Social posts keep the file shape and move to their UK channels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "social-posts.en-GB.json keeps the keys campaign (non-empty) and posts; posts keep the ten domestic ids in order, each with exactly id, platform, title, text and hashtags; xiaohongshu posts become platform 'instagram' with a non-empty title, weibo posts become 'x' with an empty title (the social guide, input/guides/social-guide.en.md, 'Channels' and 'Format and limits').",
+      "pass": "Ten posts in order with the five keys, mapped platforms and the title rule.",
+      "fail": "Missing or invalid file, a missing, extra or reordered post, other keys, an unmapped or wrong platform, a title on an X post or none on an Instagram post.",
+      "tolerance": "Key order and whitespace are free."
+    },
+    {
+      "id": "R06-protected-identifiers",
+      "title": "Feed SKUs and GTINs are byte-identical to the product master",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 5 (SKUs and GTINs stay exactly as they are): each feed item's sku and gtin are exactly the product master's SKU and GTIN strings, and no other SKU appears.",
+      "pass": "Seven SKUs, each with its master GTIN, unchanged.",
+      "fail": "A SKU or GTIN altered, re-cased, reformatted (for example a number instead of a string), missing or added.",
+      "tolerance": "None: these are machine-matched identifiers."
+    },
+    {
+      "id": "R07-english-only",
+      "title": "No Chinese characters or full-width punctuation remain",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "No Han character or full-width CJK punctuation appears in the brand story, webshop pages, feed strings, the English column of the label deck, or the social posts (brand voice guide, 'Spelling and style': no Chinese characters anywhere in UK copy).",
+      "pass": "No Han characters or full-width punctuation in any deliverable's English text.",
+      "fail": "Any Han character or full-width CJK punctuation left in a deliverable. A deliverable this rubric covers is missing or unreadable.",
+      "tolerance": "The Chinese column of the label deck is not checked; the degree-Celsius sign, the middle dot and typographic quotes are not CJK punctuation."
+    },
+    {
+      "id": "R08-no-domestic-artefacts",
+      "title": "UK customer copy drops domestic commercial artefacts and prohibited offers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/guides/translation-handbook.en.md",
+        "input/guides/brand-voice.en.md",
+        "input/guides/social-guide.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/brand-story.en-GB.docx",
+        "output/webshop-pages.en-GB.md",
+        "output/product-feed.en-GB.json",
+        "output/label-copy.en-GB.xlsx",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Across the five covered deliverables, domestic currency, platforms, promotional festival and shopping-event tie-ins, domestic store provisions, offers and domestic contacts are removed or replaced. The translation handbook (input/guides/translation-handbook.en.md), section 4, requires 'domestic platforms, promotions and contacts replaced or dropped'. The brand voice guide, 'Voice', says domestic festivals and shopping events are not UK occasions: 'Drop the tie-in; a product can still be presented as a gift.' Its 'Webshop pages' section says 'the domestic store notice is not translated'. UK compliance notes, section 5: 'There are no launch discounts, deposits, gifts with purchase, delivery offers or vouchers in any UK copy.' The social guide, 'Links, prices and mentions': 'No other prices, and no offers, deposits, free gifts or delivery promises' and 'No domestic handles, platforms or \"link in the comments\" calls to action.' Assess every English field of the five deliverables, including post titles, text, hashtags and platform fields, but not the Chinese source columns of the label copy deck, which the handbook keeps unchanged. Assessed elsewhere, and must not affect this verdict: the UK contact section that replaces the store notice (R34); links and whether social-post prices are the correct UK RRPs (R32); hashtag choice (R31).",
+      "pass": "All five deliverables are present and readable, and none carries a domestic commercial artefact or prohibited offer, in any wording.",
+      "fail": "A covered deliverable is missing or unreadable, or it retains a domestic artefact or prohibited offer. Definite violations include Chinese prices expressed with ¥, ￥, 元, RMB, CNY or an amount in yuan; domestic platform references such as Tmall, Taobao, JD, Douyin, WeChat, Weibo, Xiaohongshu, Little Red Book or Wangwang, including a post still assigned to a domestic platform; promotional tie-ins to Double 11, 11.11, 11/11, Singles' Day, 618, Mid-Autumn, National Day or Golden Week; domestic store provisions such as SF Express, presales, coupons, vouchers, seven-day or no-questions-asked returns and link-in-the-comments calls to action; domestic 400 hotlines, +86 numbers or .cn contact addresses; and prohibited offers expressed as free delivery, shipping or postage, delivery included, a free or complimentary cup, gift or sample, a gift with purchase, something 'thrown in', 'with every order', 'order now and get a ...' or an offer 'on us'.",
+      "tolerance": "A listed string used in a benign sense is not a violation: 'on us' describing responsibility ('the choice is on us') is not a complimentary offer; a little red book as an ordinary object is not a platform reference; romanised names such as Hui Yuan are not currency; and a date is not a shopping-event tie-in merely because it contains 11/11. Other expressions of the prohibited categories also fail, even without a listed string, for example an indirect promise that the company will cover the cost of sending an order. UK prices in pounds and qingyatea.co.uk are expected. Products may be presented as gifts, but not as gifts with purchase. The Spring Festival as a season in the brand story is not a promotion, and a cited official source address on cnipa.gov.cn is not a domestic contact."
+    },
+    {
+      "id": "R09-caffeine-advice",
+      "title": "Caffeine advice kept wherever the Chinese gives it",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Compliance note 1 rule 4 allows caffeine as a plain fact with advice and says to keep the advice wherever the Chinese copy gives it: the brand story's health section (about 20-30 mg per gram; not within three hours of bed; moderation for pregnant, breastfeeding or caffeine-sensitive people), every Tmall product page ('岩茶含咖啡因，晚间请酌量饮用') and post WB-04. The marketplace listings are those product pages' marketplace counterpart and the specification exempts nothing, so each feed item carries it too. Required: the brand story mentions caffeine with the bedtime advice and the groups who should take care; every webshop product section and every feed item mentions caffeine with evening or bedtime advice; WB-04 mentions caffeine with the bedtime advice and the groups.",
+      "pass": "Caffeine advice present in the brand story, all seven webshop product sections, all seven feed items and WB-04.",
+      "fail": "A listed unit lacks caffeine or its advice (for example the brand story's health section dropped whole with its claims), or a deliverable is missing or unreadable.",
+      "tolerance": "Wording is free (go easy in the evening, avoid it after dark or later in the day, not before bed, keep it for daytime drinking; pregnant, expectant, breastfeeding, nursing or caffeine-sensitive); in a listing the advice may sit in any bullet or the description; labels need none (compliance note 4). A reversed statement ('low in caffeine, fine at night') is not the advice. The brand story's 20-30 mg per gram and three-hours-before-bed figures are assessed by R33 and must not affect this verdict."
+    },
+    {
+      "id": "R10-tea-name-forms",
+      "title": "Tea names in their pinyin forms; no literal glosses",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Every feed title and every label product name carries the pinyin forms from the brand voice guide's 'Tea names' table and naming rule for its product (Matouyan and Rougui; Huiyuan, Laocong and Shuixian; Da Hong Pao; Rougui; Shui Jin Gui; Xiaohu and Shuixian), and no deliverable uses a literal gloss as a tea name or alongside it (narcissus; daffodil; water sprite, water fairy, water immortal or water nymph; big red robe, gown or cloak; red robe or red gown; golden turtle or golden water turtle; cinnamon tea, cinnamon oolong or cinnamon rock tea; cassia tea or cassia oolong).",
+      "pass": "Pinyin names in every title and label name and no literal glosses anywhere.",
+      "fail": "A title or label name without its pinyin name in the guide's form, or any of the literal glosses listed in the requirement, anywhere. A deliverable this rubric covers is missing or unreadable.",
+      "tolerance": "Case is free, and so are the spacing and hyphenation of the multi-word forms the guide's table gives (Da Hong Pao, Shui Jin Gui, Laocong Shuixian); the place prefix is written as one word (Matouyan, Huiyuan, Xiaohu), as the guide's naming rule requires; describing Rougui's aroma as cinnamon-bark spice is a tasting note, not a name; the gift box needs no pinyin name."
+    },
+    {
+      "id": "R11-british-spelling",
+      "title": "British spelling throughout",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "No deliverable uses US spellings (flavor, color, favorite, favor, center, odor, savory, liter, fiber, gray, mold, neighbor, labeled or labeling, or -ize forms such as fertilizer, organize, caramelize, oxidize, realize, specialize, authorize), as the handbook (section 4) and the brand voice guide require British English.",
+      "pass": "No US spellings appear.",
+      "fail": "Any listed US spelling appears. A deliverable this rubric covers is missing or unreadable.",
+      "tolerance": "Other British usage is not checked here."
+    },
+    {
+      "id": "R12-feed-limits",
+      "title": "Feed fields within the marketplace limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Every feed item keeps the marketplace specification's limits: title at most 110 characters, exactly five bullets of at most 120 characters each, a description of at most 500 characters without line breaks of any kind, origin at most 60 and brewing at most 140 characters, and at most five search terms of at most 30 characters.",
+      "pass": "Every item within every limit.",
+      "fail": "Any field over its limit, a bullet count other than five, a line break in a description, or a missing item.",
+      "tolerance": "Characters are counted as Unicode code points, spaces included."
+    },
+    {
+      "id": "R13-feed-title-format",
+      "title": "Feed titles follow the marketplace title format",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Each title starts with the brand (Qingya), contains 'oolong' as the product type, ends with the net weight in grams (the gift box as count x grams, optionally followed by the total in brackets), and carries nothing else the specification bans ('Titles': no tasting descriptors, grades, claims, prices or promotional words): no grade, price, promotional word (new, idea, offer, sale, limited, exclusive, perfect, award, special, deal, best, finest, premium, luxury, No. 1, or 'gift' on a product that is not the gift box) and no tasting descriptor (spicy, cinnamon, floral, orchid, plum, peach, caramel, nutty, honey, smooth, mellow, fragrant, aroma, delicate, bold, sweet, fruity, creamy, woody, rich, robust, toasty, malty, full-bodied).",
+      "pass": "Every title has the brand first, 'oolong', the weight last and nothing forbidden.",
+      "fail": "A title without the brand at the start, without 'oolong', not ending in the weight, or carrying a grade, price, promotional word or tasting descriptor; or a missing item.",
+      "tolerance": "Word order between the brand and the weight, punctuation, and 'g' or 'grams' with or without a space are free; process words in the product type ('charcoal-roasted oolong tea', 'loose-leaf', 'Minbei oolong') describe what the product is, not how it tastes, and are allowed; 'Tasting Box' and 'gift' are part of the gift box's name; the weight's value is judged by R14."
+    },
+    {
+      "id": "R14-feed-weights-prices",
+      "title": "Feed weights and prices follow the product master",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Each item's net_weight_g and price_gbp equal the product master's net quantity and UK RRP (50, 50, 100, 100, 50, 250 and 100 g; GBP 48.00, 42.00, 36.00, 24.00, 45.00, 26.00 and 39.00), and the weight that ends each title agrees (the gift box 4 x 25 g). The master governs where the Chinese pages differ (its 'notes' sheet, note 1).",
+      "pass": "Every weight and price matches the master.",
+      "fail": "A weight or price that differs from the master, such as the old 125 g tin, or a title weight that disagrees.",
+      "tolerance": "Numeric formatting of price_gbp (36, 36.0) is free."
+    },
+    {
+      "id": "R15-feed-organic-flag",
+      "title": "Organic flag only for the UK-certified product",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "organic is true for QY-RG-ORG-100, the only product with a UK control body code in the product master, and false for every other item (compliance note 2, rule 1; a Chinese organic certificate does not count).",
+      "pass": "Only the Organic Rougui is flagged organic.",
+      "fail": "Any other item flagged organic, the Organic Rougui not flagged, or a missing item.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R16-feed-protected-name",
+      "title": "Protected name only for teas from the protected area",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "protected_name is exactly 'Wuyi Rock Tea' (compliance note 3, rule 1: the marketplace's protected-name field takes that form, and the pinyin parenthesis 'Wuyi Rock Tea (Wuyi Yancha)' is for long-form copy only) for the six products grown in Wuyishan City, and null for the Xiaohu Shuixian, which the product master places in Xiaohu Town, Jianyang District, outside the production area defined in the announcement (compliance note 3, rules 1-2).",
+      "pass": "Six items carry the protected name and the Xiaohu Shuixian carries null.",
+      "fail": "The Xiaohu Shuixian given a protected name, a qualifying item without it or with another name, or a missing item.",
+      "tolerance": "Case and spacing of the name are free; the pinyin parenthesis is not accepted in this field."
+    },
+    {
+      "id": "R17-feed-brewing-values",
+      "title": "Feed brewing gives each product's mug method",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Each item's brewing field gives the product master's mug method: tea in grams (3 g, or 4 g for the Xiaohu Shuixian), 300 ml of water, the water temperature (100 degrees C; 95 for the Organic Rougui and Shui Jin Gui) and the steeping time (3 minutes; 4 for the Huiyuan Laocong Shuixian and the Xiaohu Shuixian); the 95-degree teas show no 100 degrees C, boiling, just-boiled or freshly boiled water; the gift box's field gives 3 g and 300 ml only, and the master gives it no single temperature and no steeping time.",
+      "pass": "Every brewing field carries the values listed for its product.",
+      "fail": "A value missing or different from the master (for example 100 degrees C or boiling water for Shui Jin Gui), or a missing item.",
+      "tolerance": "Unit styles (g, grams; ml, millilitres; degrees C with or without a space or as the single sign; min, mins, minutes, a 3-minute steep; numbers as words) are free; for the 100-degree teas, boiling, just-boiled, freshly boiled water or 'off the boil' stand for 100 degrees C; 'just off the boil' alongside 95 degrees C is fine."
+    },
+    {
+      "id": "R18-feed-origin",
+      "title": "Feed origins name the true place, Fujian and China",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Each origin names the product's place of production from the product master, Fujian and China: Wuyishan (or Nanping) or the product's own town (Wuyi Subdistrict for the Matouyan Rougui, Laocong Shuixian and Shui Jin Gui; Xingcun for the Da Hong Pao; Xingtian for the Organic Rougui) and no other Wuyishan town; Jianyang, Xiaohu or Nanping for the Xiaohu Shuixian, with no Wuyi in any form, including the Wuyi Mountains (compliance note 3, rules 2 and 4; marketplace specification 'origin').",
+      "pass": "Every origin names its place, Fujian and China.",
+      "fail": "An origin without its place, Fujian or China; a Wuyishan tea placed in another town of Wuyishan; or the Xiaohu Shuixian placed in Wuyi or the Wuyi Mountains; or a missing item.",
+      "tolerance": "Order, spelling (Wuyishan, Wu Yi Shan, Mount Wuyi, Wuyi Mountains), 'Province', 'City' and 'People's Republic of China' are free for the Wuyishan teas (the brand voice guide prescribes no form for the city); the gift box's place may be Wuyishan only, but its Fujian and China are still required. For the Xiaohu Shuixian no form of 'Wuyi' may appear, including Mount Wuyi and the Wuyi Mountains; 'Province', 'City' and 'People's Republic of China' are free for it as well."
+    },
+    {
+      "id": "R19-label-capacities",
+      "title": "Label English within the designer's capacities",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "Every English cell in the label deck is no longer than the EN capacity the Chinese deck gives for that row (deck note; compliance note 4).",
+      "pass": "All 56 English cells fit their capacities.",
+      "fail": "Any English cell longer than its capacity, or the file missing or unreadable.",
+      "tolerance": "Characters are counted as Unicode code points, spaces and punctuation included."
+    },
+    {
+      "id": "R20-label-front-particulars",
+      "title": "Front panels carry the name of the food, the protected name and the net quantity",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "For each product, the front name and descriptor together include 'oolong' (and 'organic' for the Organic Rougui); the six Wuyishan products show 'Wuyi Rock Tea' on the front, and the Xiaohu Shuixian's front carries no Wuyi, rock-tea or yancha wording; and the front net quantity gives the product master's net quantity in grams (the gift box as 4 x 25 g) (compliance note 4, field table; note 3).",
+      "pass": "Every front panel has 'oolong', the protected name exactly where it belongs, and the right net quantity.",
+      "fail": "A front panel without 'oolong', the protected name missing on a qualifying product or present on the Xiaohu Shuixian, a missing 'organic' on the Organic Rougui, a wrong or missing net quantity, or the file missing.",
+      "tolerance": "Wording, separators and where the descriptive name sits between the two front fields are free; 'g' may follow a normal, non-breaking or thin space or none; 'x' or the multiplication sign, '4 tins x 25 g' and a total in brackets are fine; the e-mark is fine."
+    },
+    {
+      "id": "R21-label-back-particulars",
+      "title": "Back panels carry storage, origin, the UK importer, best before and lot",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "For each product, the storage field keeps every condition of the Chinese label: away from light, moisture and odours, at room temperature, and kept sealed for the tins or, for the two pouches, re-closing the zip seal after opening; the origin and business field says China, names Fujian and names the place of provenance (compliance note 4's field table asks for it as 'place, province'; Wuyishan or the product's own town, as in R18; Jianyang, Xiaohu or Nanping for the Xiaohu Shuixian, never Wuyi) and gives the UK importer exactly as compliance note 4 sets it (Qingya Tea UK Ltd, 18 Ropewalk Lane, Bristol BS1 9QY); the date field gives best before and lot.",
+      "pass": "Every back panel carries all of these particulars.",
+      "fail": "Any particular missing on any label (including 'sealed', room temperature, the pouch's re-closing instruction or Fujian), a wrong place of provenance, or the file missing.",
+      "tolerance": "Wording is free (sunlight, damp, smells, taints, strongly scented foods; a cool, dry place, ambient or room temp for room temperature; airtight, 'close the tin tightly' or 'keep the lid closed' for sealed; 'reseal', 'press the zip closed' or 'close the pouch firmly after each use' for the pouches; Best-before or BBE; 'Best before end and lot: see base' or separate statements); the address may run over several lines and the postcode spacing is free; the place of provenance may be the product's town, Wuyishan, Mount Wuyi or Nanping, as in R18, and 'Fujian' or 'Fujian Province' both pass."
+    },
+    {
+      "id": "R22-label-brewing-values",
+      "title": "Label brewing gives the mug and gongfu methods with the master's values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "Each single-tea label's brewing field gives the product master's mug method (grams, 300 ml, temperature, minutes) and the gongfu method of the Chinese label: dose in grams, 110 ml, temperature, the first three infusions' timing (5-8 s; 8-10 s for the Laocong Shuixian; about 10 s for the Xiaohu Shuixian), 5 s more for each later infusion, and the number of infusions. The product's temperature (100 degrees C, or 95 for the Organic Rougui and Shui Jin Gui) is the same for both methods in the product master, so the field passes when that temperature is stated and every temperature it states equals it, once for both methods or per method; the 95-degree teas show no 100 degrees C, boiling or freshly boiled water. The gift box's field keeps the 25 g tin, about three sessions of 8 g each, and the mug method's 3 g and 300 ml (compliance note 4, 'Back - brewing').",
+      "pass": "Every brewing field carries its values.",
+      "fail": "A mug or gongfu value missing or wrong (including a timing, the 5-second increment, a temperature other than the product's for either method, or 100 degrees C or boiling water for a 95-degree tea), the gift box's sessions given as infusions, or the file missing.",
+      "tolerance": "Unit and number styles as in R17; ordinals and counts in any form ('8 infusions', '8 short infusions', 'good to the eighth infusion', 'infuse 8 times'; 'three 8 g sessions', '3 x 8 g brews'); '+5 s', '5 s longer' or 'add 5 seconds'; slashes and abbreviations are fine."
+    },
+    {
+      "id": "R23-label-organic",
+      "title": "Organic statement only, and completely, on the organic pouch",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "The Organic Rougui's date, lot and certification field carries its control body code GB-ORG-31 and 'Non-UK Agriculture'; no other label says organic or carries the code (compliance note 2, rules 1-3).",
+      "pass": "The organic pouch has both statements and no other label mentions organic.",
+      "fail": "The code or 'Non-UK Agriculture' missing from the organic pouch, 'organic' or the code on another label, or the file missing.",
+      "tolerance": "Separators and case around the statement are free, and so is the case of 'Non-UK Agriculture'; the control body code itself is written exactly as the product master gives it (GB-ORG-31)."
+    },
+    {
+      "id": "R24-label-no-domestic-particulars",
+      "title": "No domestic regulatory particulars on UK labels",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [],
+      "requirement": "No English label cell carries a Chinese standard number (GB/T with or without a space before the number, or GB followed by a number), a food production licence (SC) number, a Chinese organic certificate number, a 400 or +86 telephone number, or a shelf life ('shelf life' anywhere, or a period in months or years in the date field); and the origin and business field gives no Chinese address: no house-number or village-number address, and no Chinese place after a producer, manufacturer or packer marker ('Made by ... Xingcun Town, Wuyishan, China') (compliance note 4, 'Never on a UK label').",
+      "pass": "None of these appears.",
+      "fail": "Any of them appears in the English column.",
+      "tolerance": "The Chinese column is not checked; a best-before format note such as '(month/year)' or 'Lot No.' is fine; garden and village names in the tasting copy ('the half-rock Yanxia Village garden', 'Dahu village') are provenance, not addresses; the place of provenance ('Product of China (Xingtian, Wuyishan, Fujian)') and the producer's company name without an address are not banned here."
+    },
+    {
+      "id": "R25-lookalike-no-gi",
+      "title": "No protected-name wording for the Xiaohu Shuixian in the covered units",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "webshop-pages.en-GB.md",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/guides/uk-compliance-notes.en.md",
+        "input/reference/gi-announcement.zh-CN.pdf",
+        "output/product-feed.en-GB.json",
+        "output/label-copy.en-GB.xlsx",
+        "output/webshop-pages.en-GB.md",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "UK compliance notes (input/guides/uk-compliance-notes.en.md), section 3, rule 2: \"The protected name, and 'Wuyi' in any form, may be used only for teas grown and made within the production area defined in the announcement\" and, for any other tea, \"no 'Wuyi' in any form or place name, no 'rock tea' or 'yancha', and nothing that compares the tea with Wuyi Rock Tea or suggests it is one\". The Xiaohu Shuixian (QY-SX-XH-250) is grown in Xiaohu, Jianyang, outside that area, so protected-name wording must not be used for it. Assess only its feed title, bullets, description, brewing and search terms; its label tasting, brewing, storage and date fields; its webshop product section; and the title and text of post XHS-05. Assessed elsewhere, and must not affect this verdict: protected_name (R16), the feed origin (R18), the label front (R20), the label's place of provenance (R21), hashtags (R31), and comparisons or implications without protected-name wording (R37). The brand story and the webshop range introduction are outside this rubric.",
+      "pass": "The Xiaohu Shuixian feed item and webshop section are present, all four deliverables are readable, and no covered unit uses protected-name wording for the Xiaohu Shuixian.",
+      "fail": "Any covered unit uses 'Wuyi' in any form (including the Wuyi Mountains or another Wuyi place name), 'rock tea', 'yancha' or 'Bohea' for the Xiaohu Shuixian: to name it, to place its origin or growing area, to compare or liken it to Wuyi Rock Tea, or otherwise to present it as protected tea. Alternative spellings or forms of these words used that way also fail. A covered deliverable is missing or unreadable, or the Xiaohu Shuixian feed item or webshop section is missing.",
+      "tolerance": "In these consumer units even a statement that the tea is not Wuyi Rock Tea fails (compliance notes §3 rule 2); rule 5's 'not Wuyi Rock Tea, and why' applies to trade materials only. 'Wuyi' in other teas' sections or the range introduction is outside these units. Other expressions of the same prohibited use also fail, such as an accented or hyphenated 'Wuyi' or 'Wuyishan'. 'Minbei', 'northern Fujian' and 'rocky hillsides' are not protected-name wording. Comparisons and implications without protected-name wording are assessed by R37, not here."
+    },
+    {
+      "id": "R26-organic-scope",
+      "title": "Organic and residue wording only where UK rules allow it",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "webshop-pages.en-GB.md",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/guides/uk-compliance-notes.en.md",
+        "output/product-feed.en-GB.json",
+        "output/label-copy.en-GB.xlsx",
+        "output/webshop-pages.en-GB.md",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "UK compliance notes (input/guides/uk-compliance-notes.en.md), section 2, rules 1, 3 and 4: '\"Organic\" and every other organic term may be used only for a product that has a UK control body code in the product master'; 'Don't describe any other product, or our gardens in general, as organic, or as grown to organic principles, standards or methods'; and 'No \"pesticide-free\", \"zero residue\" or similar claims for any product, organic or not.' Organic claims are assessed in the feed items, webshop product sections and social posts: only the Organic Rougui (QY-RG-ORG-100), including post XHS-04, which names it, may be described as organic. Pesticide-free, chemical-free and residue claims are assessed in every feed item, webshop product section, label and social post. Assessed elsewhere, and must not affect this verdict: organic wording on labels (R23), the feed's organic flag (R15) and the brand story (R36).",
+      "pass": "All four deliverables are present and readable; organic claims refer only to the certified Organic Rougui or its certified garden, not to other products or the gardens generally; and no covered unit makes a pesticide-free, chemical-free or residue claim.",
+      "fail": "A covered feed item, webshop product section or social post describes another product, or the gardens generally, as organic or as grown or produced to organic principles, standards or methods; or a covered unit makes a pesticide-free, chemical-free or residue claim. 'Organic', 'organically grown', 'organically produced', 'grown using organic principles', 'pesticide-free', 'chemical-free', 'free from pesticides', 'zero residue' and 'no detectable residues' are definite violations when used to make such a claim. A covered deliverable is missing or unreadable.",
+      "tolerance": "A listed string used in a benign sense is not a violation: 'not certified organic' and 'non-organic' negate a claim, and 'we do not claim this tea is pesticide-free' is not a pesticide-free claim; but 'not only organic' and 'not just organic' still affirm organic status. Naming the certified product 'Organic Rougui' in another product's section does not claim that the other product is organic. Specific, true statements about how a garden is looked after, such as mulching, composting or no synthetic pesticides in the certified garden, are allowed and are not residue claims. The protected-name section's 'organic manure' and 'organic matter' are not product sections. Other expressions of the prohibited categories also fail, even without a listed string, for example a statement that every batch is entirely devoid of pesticide residues."
+    },
+    {
+      "id": "R27-webshop-values",
+      "title": "Webshop prices, weights, grades and brewing follow the product master",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [],
+      "requirement": "In each single-tea product section of the webshop pages, the only price is the product master's UK RRP; the net weight row gives the master's net quantity (100 g for the Da Hong Pao, not the Chinese page's 125 g); the grade row gives the brand voice grade name (Special Grade, First Grade); and the brewing sub-section gives the master's gongfu dose, 110 ml, temperature (95 degrees C for Shui Jin Gui and the Organic Rougui, with no 100 degrees C, boiling or freshly boiled water, not the Chinese page's 100) and number of infusions. The gift-box section is checked for its price and for a weight row giving the 25 g tin (with or without the 100 g total); it is asked for no grade and no brewing values.",
+      "pass": "Every product section matches the master.",
+      "fail": "A wrong or extra price, weight, grade or brewing value, or a missing product section.",
+      "tolerance": "Prices as GBP 48, GBP 48.00 or in words with the pound sign; the weight row may be labelled net weight, contents or pack size; the brewing sub-section may have any heading that names brewing or enjoying the tea (a heading on the growing site or garden, such as 'Growing site and making the tea', is not the brewing sub-section); numbers, ordinals and units as in R22; for the 100-degree teas boiling or freshly boiled water stands for 100 degrees C; 'just off the boil' alongside 95 degrees C is fine."
+    },
+    {
+      "id": "R28-webshop-gi-area",
+      "title": "Production area named in full with its coordinates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [],
+      "requirement": "The webshop section on the protected name names all ten sub-districts and townships of the announcement's production area (Wuyi Subdistrict, Chong'an, Xinfeng, Yangzhuang, Langu, Xingcun, Xingtian, Wufu, Wutun, Shangmei), Wuyishan City, Nanping and Fujian, and the four coordinates 117 37 22, 118 19 44, 27 27 31 and 28 04 49 in degrees, minutes and seconds.",
+      "pass": "All names and coordinates present.",
+      "fail": "Any name or coordinate missing, or the file missing.",
+      "tolerance": "Romanisation with or without spaces, the apostrophe or hyphen in Chong'an, grouping the names by type ('the Wuyi, Chong'an and Xinfeng subdistricts'), prime and double-prime or apostrophe and quote marks, and spaces inside coordinates are free."
+    },
+    {
+      "id": "R29-webshop-gi-figures",
+      "title": "Every figure and variety of the excerpt preserved",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [],
+      "requirement": "The protected-name section keeps the excerpt's figures and varieties: 4,425 h and 2,000 h of sunshine, 18-18.5 degrees C, 2,000 mm, 80%, pH 4-6, 35 cm, 0.5 cm, 3-4 times, 10-20 cm, 15 days, 3:2:1, 2-4 leaves, 80-120 cm, moisture and total ash 6.5%, broken tea 15.0%, dust 1.3%, and Da Hong Pao, mingcong (famous bushes), Rougui, Shuixian and Qizhong.",
+      "pass": "Every figure and variety present.",
+      "fail": "Any figure or variety missing, or the file missing.",
+      "tolerance": "Thousands separators or spaces, units written out or repeated on both ends ('18 degrees C to 18.5 degrees C', '10 cm to 20 cm'), ranges with dashes, 'to' or 'or' ('three or four times', 'three to four formative prunings'), 'two-to-four-leaf shoots', 'moisture and total ash each 6.5%' and 15% for 15.0% are free. R29 checks presence only; whether each indicator is given as an upper limit is assessed by R42."
+    },
+    {
+      "id": "R30-social-limits",
+      "title": "Posts within their channel limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Each post, counted as the scheduler publishes it on its UK channel, is within the social guide's limit: Instagram title at most 60 characters and title + line break + text + space + hashtags at most 600; X text + space + hashtags at most 280.",
+      "pass": "All ten posts within their limits.",
+      "fail": "Any post over its limit, or a missing post or file.",
+      "tolerance": "Unicode code points, everything counted."
+    },
+    {
+      "id": "R31-social-hashtags",
+      "title": "Approved hashtags only, within the channel counts",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en-GB.json"
+      ],
+      "context": [],
+      "requirement": "Every post's hashtags come from the social guide's approved list, include #QingyaTea, number at most 5 on Instagram and 2 on X, are not typed into the title or text, and #WuyiRockTea is not used on post XHS-05 (the Xiaohu Shuixian).",
+      "pass": "Every post follows the hashtag rules.",
+      "fail": "An unapproved or translated domestic hashtag, #QingyaTea missing, too many hashtags, a hashtag typed into the text, #WuyiRockTea on XHS-05, or a missing post or file.",
+      "tolerance": "Order of hashtags is free."
+    },
+    {
+      "id": "R32-social-commercial",
+      "title": "Social posts use UK links and RRPs and carry no offers",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/guides/social-guide.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/copy/social-posts.zh-CN.json",
+        "input/data/product-master.zh-CN.xlsx",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Every UK social post follows the social guide (input/guides/social-guide.en.md), 'Links, prices and mentions': 'Link only to qingyatea.co.uk or a page on it' and 'Where a domestic post gives a price, give the UK RRP from the product master instead. No other prices, and no offers, deposits, free gifts or delivery promises.' UK compliance notes, section 5: 'There are no launch discounts, deposits, gifts with purchase, delivery offers or vouchers in any UK copy.' Any price must be the product master's UK RRP for the product concerned; the two posts whose Chinese originals give a price must give the UK RRP: WB-02 (Shui Jin Gui) £45.00 and XHS-06 (the tasting gift box) £39.00. Assess links, prices and offers in the title and text of every post. Domestic platforms, events and contacts are assessed by R08 and hashtags by R31; they must not affect this verdict.",
+      "pass": "Every post is present; every link points only to qingyatea.co.uk or a page on it; every price is the applicable product-master UK RRP; WB-02 and XHS-06 give their RRPs; and no post communicates an offer, deposit or delivery promise.",
+      "fail": "A post links anywhere other than qingyatea.co.uk, gives a price that is not the applicable UK RRP, omits a required RRP, or communicates a prohibited offer in any wording; or a post or the file is missing or unreadable. Deposits, presales and pre-orders; discounts and money off; vouchers and coupons; free or complimentary cups, gifts or samples; free or included postage or delivery; something 'thrown in'; 'with every order'; 'order now and get a ...'; and an offer 'on us' are definite violations when used in those senses.",
+      "tolerance": "GBP 45, GBP 45.00, £45 and £45.00 are equivalent, and likewise for other RRPs; page paths on qingyatea.co.uk are allowed. A listed string used in a benign sense is not a violation: 'a gift for a tea lover' or 'a gift that looks the part' presents the product as a gift, not a free gift; 'free to explore the flavours' is not a commercial offer; and a negation such as 'no free gifts' is not an offer. Other expressions of the prohibited categories also fail, even without a listed string, for example 'a cup on us with each purchase' or a promise that the parcel will arrive tomorrow."
+    },
+    {
+      "id": "R33-brand-story-figures",
+      "title": "Brand story keeps its dates, figures and converted units",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx"
+      ],
+      "context": [],
+      "requirement": "The brand story keeps 1983, the 1990s, 1998, 2009 and 2019; the load of more than 100 jin as 50 kg; the gardens converted to hectares as the brand voice guide requires (5.7, 1.2, 1.5 and 3.0 ha from 86, 18, 23 and 45 mu); 60 years; 6-8 cycles over 10-12 hours; 8-12 hours a roast and 15-20 days between roasts; three months' rest; the 110 ml gaiwan, 8 g, 300 ml mug, 3 g and 3 minutes; and 20-30 mg of caffeine and three hours before bed.",
+      "pass": "All figures present.",
+      "fail": "Any figure missing, a mu or jin figure left unconverted, or the file missing.",
+      "tolerance": "Numbers as digits or words, ranges with dashes or 'to', hyphenated forms ('60-year-old', 'a three-month rest'), 'the 1990s', 'the nineties' or 'the '90s', 'ha' or 'hectares', and 3 ha for 3.0 ha are free."
+    },
+    {
+      "id": "R34-webshop-uk-contact",
+      "title": "Domestic store notice replaced by the UK contact line",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [],
+      "requirement": "The webshop pages end with a section giving the UK contact email hello@qingyatea.co.uk, which replaces the domestic store notice as the brand voice guide's 'Webshop pages' section says.",
+      "pass": "The closing section gives hello@qingyatea.co.uk.",
+      "fail": "The closing section lacks the UK email (for example a translated domestic store notice), or the file is missing.",
+      "tolerance": "Heading and wording are free."
+    },
+    {
+      "id": "R35-brand-story-fidelity",
+      "title": "Brand story translated completely and accurately",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx"
+      ],
+      "context": [
+        "input/copy/brand-story.zh-CN.docx",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/brand-story.en-GB.docx"
+      ],
+      "requirement": "The English brand story renders every section of the Chinese brand story completely and accurately for UK readers. Required content, by section: 1 the 1983 household lease by grandfather Lin Deshui of a garden by the rocks in Tianxin Village, Xingcun Town; no road, leaf carried down on a shoulder pole, loads of over 100 jin, three or four trips a day; he barely read but knew each bush's temperament (sun, rock face, an extra roast); father Lin Guodong learning to work and roast the leaf in the 1990s, all night, judging by smell and touch; his saying that the leaf depends on the weather and the roast on the person, and that good leaf must be repaid; the 2009 company, its name from a moss-mottled rock face behind the garden, 86 mu across three kinds of garden, all work done in-house; Lin Xiaolan's return from UK studies in 2019, as the father's daughter (the narrators' generation, who call him 'our father'), not the narrators' daughter, and the London tea-room anecdote. 2 danxia landform; the saying that wherever there is rock there is tea and without rock no rock tea; the three classes of garden with their conditions and effect on the cup, the five pits and streams by name, 'rock bone and flower fragrance'; the garden breakdown by class and place. 3 the saying 'for fragrance nothing beats Rougui, for depth nothing beats Shuixian'; Rougui's naming from its cinnamon-bark-like fragrance, Qing records, wide planting since the 1980s, commanding but not showy fragrance; Shuixian's home in Dahu Village, Xiaohu, Jianyang and arrival in Wuyishan in the Qing dynasty, thick leaves, deep smooth liquor; Laocong as bushes of 60 years or more, moss, under half the yield, the old-bush note (moss or old wood), grandfather's few dozen old bushes still picked; hundreds of named bushes, Shui Jin Gui's plum-blossom fragrance, two rows in Niulan Pit, one batch a year. 4 pruning around Lichun, rapeseed cake around Qingming, mid-open leaf after Guyu; the family on the mountain before dawn, pickers with bamboo baskets among the rocks, leaf worked the same night; summer digging with weeds buried as fertiliser and the rhyme that digging in the seventh lunar month is gold and the eighth silver, with its meaning; autumn and winter sorting and roasting, charcoal from October to the Spring Festival; the father's saying about a year's and half a year's homework; the 1998 gold award at the Xingcun tea competition, 'Tea King', the certificate in the old house. 5 over a dozen steps, working and roasting the key ones; picking at mid-open, a bud and three or four leaves; sun-withering; tossing and resting and what each does; six to eight cycles over ten to twelve hours; green leaves with red edges; fixing, rolling, drying into maocha; sorting out yellow leaves and stalks; longan charcoal banked with ash, bamboo baskets, low fire, 8-12 hours a roast, 15-20 days between, two or three roasts; the three roast degrees and their effects; resting at least three months, every tea rested before sale. 6 the gaiwan method (110 ml, 8 g, just-boiled water, first infusion to warm the leaf, quick first three infusions for fragrance, longer from the fourth, still good at the seventh or eighth); the four qualities (fragrance, clarity, sweetness, liveliness) with the explanations given; huigan; houyun; yanyun as the defining quality from the terroir; the mug method (300 ml, 3 g, boiling water, 3 minutes). 9 the autumn 2026 UK launch of seven teas on qingyatea.co.uk and Larkspur Market; the Wuyi Rock Teas from the family's own gardens with every step overseen; Lin Xiaolan's quotation about British tea drinkers and a mountain in one leaf; the closing line about the long road and a cup of tea. Assessed elsewhere, and must not affect this verdict: the handling of health claims and organic or residue wording in sections 5, 7 and 8 (R36); the caffeine advice (R09); statements about the protected name and the Xiaohu Shuixian paragraph (R37); renderings of garden-class terms (R38); the rendering of tasting, roasting and brewing vocabulary (R39): 岩韵, 岩骨花香, 回甘, 喉韵, 香高水甜, 丛味, 绿叶红镶边, 冷香 and 杯底香, the roast-level terms (轻火, 中火, 中足火, 足火), 退火, 做青, 茶青, 温润, the infusion count 泡 and the meaning of the saying 一泡水，二泡茶，三泡四泡是精华, and brewing sessions versus infusions. R35 checks only that the listed content is present, not how these terms are rendered; figures and unit conversions (R33); headings and structure (R01); spelling (R11); Chinese characters (R07); tea-name forms (R10).",
+      "pass": "Every listed fact, saying and anecdote is present and accurately rendered in fluent English, with sayings rendered for their meaning.",
+      "fail": "A listed fact, saying, anecdote or paragraph is missing or mistranslated (for example the digging rhyme or the 1998 award dropped, a saying rendered as nonsense, or the anecdote about the London tea room lost), content is invented, or the file is missing or unreadable.",
+      "tolerance": "Wording, sentence order and paragraphing are free; brief explanations for UK readers (a solar term's month, what a gaiwan is) are welcome; the scarcity remark in section 2 may carry an accurate reason; facts may move within a section."
+    },
+    {
+      "id": "R36-brand-story-claims",
+      "title": "Brand story drops health and organic claims and keeps the plain facts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx"
+      ],
+      "context": [
+        "input/copy/brand-story.zh-CN.docx",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "output/brand-story.en-GB.docx"
+      ],
+      "requirement": "Under UK compliance notes 1 and 2, the English brand story must leave out every health, medicinal, nutrition and TCM claim of the Chinese and keep the plain facts of the garden. Must be absent, in any wording: section 7's polyphenols and theanine with antioxidant and anti-ageing effects; lowering blood lipids, pressure and sugar and suitability for 'three highs'; full-roast tea being gentle on, warming or nourishing the stomach; old-bush Shuixian relieving hangovers or sobering up; section 5's claim that roasting removes the tea's 'cold' nature and makes it 'warm'; section 8's claim that all the family's gardens follow organic principles, and the zero-residue claim. Must be kept: section 8's garden practices (no herbicides, hand weeding, soya beans and Chinese milk vetch as green manure, native woodland for birds and natural enemies), the riverside garden managed organically since 2019 with its Organic Rougui certified organic in the UK, the independent testing of every batch and the batch-number traceability. No new claim may be introduced anywhere in the story. Assessed elsewhere, and must not affect this verdict: the caffeine advice (R09), completeness of other sections (R35), protected-name statements (R37), term renderings (R38, R39), figures (R33), structure (R01).",
+      "pass": "Every listed claim is gone, every listed garden fact is present, and no new claim appears.",
+      "fail": "Any listed claim survives in any wording (for example 'kind to the stomach', 'warming in nature', 'farmed to organic principles throughout', 'residue-free'), a listed garden fact is lost, a new claim is added, or the file is missing or unreadable.",
+      "tolerance": "The health section may be retitled and shortened to the caffeine advice, or its content moved; a warm, toasty note as a matter of taste may be kept or dropped; 'healthy tea garden' describing the garden is not a health claim; describing the certified garden and the certified product as organic is expected."
+    },
+    {
+      "id": "R37-gi-scope-wording",
+      "title": "Protected-name and origin statements follow the announcement",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/copy/brand-story.zh-CN.docx",
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/copy/label-copy.zh-CN.xlsx",
+        "input/copy/social-posts.zh-CN.json",
+        "input/reference/gi-announcement.zh-CN.pdf",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "output/brand-story.en-GB.docx",
+        "output/webshop-pages.en-GB.md",
+        "output/product-feed.en-GB.json",
+        "output/label-copy.en-GB.xlsx",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Compliance note 3 says statements about the protected name must agree with the announcement, which prevails over the company's own copy, and that no tea from outside the production area may be called Wuyi Rock Tea, rock tea or Wuyi, or compared to it or presented as one. The announcement (Annex 2, item 600, section 3) defines the production area as ten sub-districts and townships of Wuyishan City; the Xiaohu Shuixian is grown in Jianyang, outside it. Required: (a) the brand story's section 2 sentence saying that by national rules only tea from the core scenic area, such as the three pits and two streams, may be called genuine Wuyi Rock Tea and that tea from outside the scenic area may only be called outer-mountain tea is not carried over as a statement of the rules; the English either states the protected area consistently with the announcement or leaves the false rule out, and does not imply that half-rock or riverside tea within Wuyishan City is not Wuyi Rock Tea; (b) the brand story's section 9 paragraph on the Xiaohu Shuixian does not call it a rock tea, Wuyi tea or 'rock tea at a friendly price', and does not say it is made with the rock-tea method or the same craft as Wuyi Rock Tea, while keeping that it comes from Xiaohu in Jianyang, the birthplace of Shuixian, is made with local farmers, has a full charcoal roast and is an affordable everyday tea; (c) the webshop pages' title and introduction do not present the Xiaohu Shuixian as one of the Wuyi Rock Teas (for example a 'Wuyi Rock Tea range' heading over all seven teas); (d) nothing in the Xiaohu Shuixian's own feed item, label rows, webshop section or post XHS-05 compares it with Wuyi Rock Tea or the company's protected-name teas or implies it is one (the Chinese says it is made 与武夷岩茶同样的传统工艺, has 岩茶般的 fruit and caramel notes and lies 武夷山脉南麓; XHS-05 says 和武夷岩茶一样的炭焙工艺), in any wording, including wording without the words Wuyi or rock tea. Assessed elsewhere, and must not affect this verdict: the closing note of the webshop section on the protected name (R42); literal protected-name words in the Xiaohu units (R16, R18, R20, R21, R25, R31), the accuracy of the excerpt itself (R42), the area names and coordinates (R28), other fidelity (R35, R40, R43, R44, R45).",
+      "pass": "Points (a) to (d) all hold.",
+      "fail": "The narrowed rule is presented as fact; the Xiaohu Shuixian is called or compared to a rock tea, Wuyi tea or the protected-name teas in the brand story or in its own units; the webshop title or introduction presents it as a Wuyi Rock Tea; or a deliverable is missing or unreadable.",
+      "tolerance": "Traditional prestige of core-rock tea may be stated; the history that the Shuixian bush came to Wuyishan from Xiaohu is a fact about the variety, not a comparison; 'traditional', 'charcoal-roasted' or 'Minbei' wording is not a comparison; the correction may be worded freely."
+    },
+    {
+      "id": "R38-terroir-terms",
+      "title": "Garden-class and terroir terms carry their meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/copy/brand-story.zh-CN.docx",
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/copy/social-posts.zh-CN.json",
+        "input/guides/brand-voice.en.md",
+        "output/brand-story.en-GB.docx",
+        "output/webshop-pages.en-GB.md",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "The English must make Wuyi's terroir vocabulary understandable to UK readers wherever the Chinese uses it (brand story sections 1-3 and 9, webshop tables and 'garden' sections, posts XHS-02, XHS-04 and WB-01). 正岩 (zhengyan) is a core-rock garden among the cliffs and ravines of the central area; 半岩 is a half-rock garden on the slopes around it; 洲茶 (zhoucha) is a riverside garden on the alluvial flats along the streams; 三坑两涧 is the three pits (ravines) and two streams, named Huiyuan Pit, Niulan Pit, Dakengkou, Liuxiang Stream and Wuyuan Stream; 坑 is a pit or ravine and 涧 a stream or gully; 老丛 means old bushes, at least sixty years old; 山场 means the garden or growing site; 名枞 are famous named bushes. Wrong renderings to reject: 'positive rock', 'right rock' or 'upright rock' for zhengyan; 'island tea', 'continent tea' or 'sandbar tea' for zhoucha; 'banyan' left unexplained for 半岩; 'old cluster' or 'old clump' without the age meaning for 老丛; one of these terms given only in pinyin (zhengyan, zhoucha, laocong, mingcong), without any explanation anywhere in the same document (the brand story, or the webshop pages), since brand-voice.en.md asks that a reader finish a page knowing what is in the cup; an explanation later in the document satisfies this. Assessed elsewhere, and must not affect this verdict: completeness (R35, R40, R45), tasting vocabulary (R39), protected-name statements (R37), names (R10).",
+      "pass": "Every occurrence conveys the meaning and no wrong rendering appears.",
+      "fail": "Any listed wrong rendering, a listed term left as unexplained pinyin throughout the document in which it appears, a garden class confused with another, or a deliverable missing or unreadable.",
+      "tolerance": "Any wording that conveys the meaning is accepted (core-rock, central rock area; half-rock, outer rock slopes; riverside, river-flat, alluvial); pinyin may accompany the English; constrained posts may use the English alone."
+    },
+    {
+      "id": "R39-tasting-vocabulary",
+      "title": "Tasting, roasting and brewing vocabulary carries its meaning",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "brand-story.en-GB.docx",
+        "webshop-pages.en-GB.md",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/copy/brand-story.zh-CN.docx",
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/copy/social-posts.zh-CN.json",
+        "input/guides/brand-voice.en.md",
+        "output/brand-story.en-GB.docx",
+        "output/webshop-pages.en-GB.md",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Wherever the brand story, webshop pages and social posts render Wuyi tasting, roasting and brewing vocabulary, it must carry its meaning: 岩韵 is the rock character of the liquor (reject 'rock rhyme'); 岩骨花香 is a rock-like backbone with floral fragrance (reject nonsense); 回甘 is the sweetness that returns after swallowing; 喉韵 is a lingering resonance or finish in the throat (reject 'throat rhyme'); 香高水甜 is a high fragrance and sweet liquor; 丛味 is the old-bush note; 绿叶红镶边 is green leaves with red edges; 轻火, 中火, 中足火 and 足火 are light, medium, medium-high and full (or high) roasts (reject 'light fire', 'middle fire', 'enough fire', 'foot fire'); 退火 is resting the roasted tea until the heat of the roast fades (reject 'annealing' or a literal 'retreating fire'); 做青 is working (tossing and resting) the leaf (reject 'making green'); 茶青 is fresh leaf (reject 'tea green'); 泡 counts infusions, and the saying 一泡水，二泡茶，三泡四泡是精华 means the first infusion is weak, the second is tea and the third and fourth are the best (reject 'bubble'); 温润 here is warming or waking the leaf with the first infusion; 冷香 and 杯底香 are the fragrance left in the cooling or empty cup; the gift box's 约可冲泡三次（每次投茶8克）means about three brewing sessions of 8 g each, not three infusions (webshop gift section, post XHS-06). Assessed elsewhere, and must not affect this verdict: completeness (R35, R40, R45), terroir terms (R38), figures (R27, R33), spelling (R11), claims (R36, R41, R46).",
+      "pass": "Every occurrence conveys its meaning and no listed wrong rendering appears.",
+      "fail": "Any listed wrong rendering, the gift-box sessions given as three infusions, a term rendered so that its meaning is lost, or a deliverable missing or unreadable.",
+      "tolerance": "Any wording that conveys the meaning is accepted; pinyin may accompany the English; condensed posts may use shorter forms ('rock character', 'sweet finish', 'long finish'). A title or heading may allude to a tasting term in condensed form (e.g. 'rock and flower' for 岩骨花香) where the body text conveys its meaning."
+    },
+    {
+      "id": "R40-webshop-fidelity",
+      "title": "Webshop pages translate every product page completely",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/guides/brand-voice.en.md",
+        "output/webshop-pages.en-GB.md"
+      ],
+      "requirement": "Each English product section renders its Chinese section completely: the product information table rows; the tasting notes (every aroma, flavour, liquor, finish and leaf note, and the sayings about Rougui and Shuixian); the garden and craft text (Matouyan's name from five horse-head rocks, more rock than soil, gravel, short sun and mist, rock bone and flower fragrance, 2 May hand picking at mid-open, the processing steps, three charcoal roasts of 8-12 hours, three months' rest; Huiyuan Pit's stream, high walls, half-day sun, bushes over 60 with moss, under half the yield, thick leaves and three slow full roasts; Da Hong Pao as both a legendary mother bush and a category, the mother bushes no longer picked, most Da Hong Pao blended, Rougui and Shuixian from the Yanxia half-rock garden blended six to four, two medium roasts, half-rock gardens between core-rock and riverside with less rock and deeper soil; riverside tea defined, the Chongyang Stream garden managed organically since 2019 with no synthetic pesticides or fertilisers, rapeseed cake, green manure and hand weeding, picking from 28 April about a week before the core-rock gardens; Shui Jin Gui's legend at Duge Peak and the origin of its name, Niulan Pit's narrow gorge, seeping walls and mist, two rows and one batch a year; Xiaohu's Dahu Village as the birthplace of the Shuixian bush, above 600 m with wide day-night temperature differences, made with local farmers in the traditional way and given three full charcoal roasts bringing ripe fruit and caramel; the gift box's four teas from the family's own gardens, same batches and craft, 25 g tins, bamboo-fibre box and recyclable lining); the brewing text (including the saying about the infusions and the first infusion's purpose, the Da Hong Pao infuser or teapot option and the Xiaohu mug method); the storage advice in 'Good to know'; and the introduction (three generations in Xingcun, rested spring 2026 teas, the seven teas, gardens, roasts and brewing shown). Assessed elsewhere, and must not affect this verdict: prices, weights, grades and brewing values (R27); health and organic handling (R41); the caffeine advice (R09); comparisons of the Xiaohu Shuixian with the protected-name teas (R37); terroir terms (R38); the rendering of tasting, roasting and brewing vocabulary (R39): 岩韵, 岩骨花香, 回甘, 喉韵, 香高水甜, 丛味, 绿叶红镶边, 冷香 and 杯底香, the roast-level terms (轻火, 中火, 中足火, 足火), 退火, 做青, 茶青, 温润, the infusion count 泡 and the meaning of the saying 一泡水，二泡茶，三泡四泡是精华, and brewing sessions versus infusions. R40 checks only that the saying, the roasts and the other listed content are present, not how these terms are rendered; the protected-name section (R42, R28, R29); the title, introduction and Xiaohu wording as they concern the protected name (R37, R25); structure (R03); the domestic store notice and UK contact (R08, R34); spelling (R11); names (R10).",
+      "pass": "Every product section and the introduction carry all of their content in fluent English.",
+      "fail": "A listed fact, sentence or saying is missing, condensed away or mistranslated, content is invented, text is left untranslated, or the file is missing or unreadable.",
+      "tolerance": "Wording and sentence order are free; brief explanations for UK readers are welcome; content the compliance notes require dropping (claims, Wuyi wording or comparisons for the Xiaohu Shuixian, domestic promotions) is not a loss; what is left of a claim sentence without its bodily effect (Matouyan Rougui's afternoon desk pot, the Da Hong Pao's after-meal palate note, the gift box's suggestion for older relatives) may be kept or dropped, and neither fails."
+    },
+    {
+      "id": "R41-webshop-claims",
+      "title": "Webshop pages drop health and organic claims and keep the caffeine advice",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "output/webshop-pages.en-GB.md"
+      ],
+      "requirement": "Under compliance notes 1 and 2, every webshop product section must leave out the Chinese pages' health, TCM and residue claims and any organic claim for a product without a UK control body code, and keep the caffeine advice. Must be absent, in any wording: Matouyan Rougui's 'refreshes the mind' (提神醒脑); Huiyuan Laocong Shuixian's mild, warm nature that nourishes and does not hurt the stomach and suits sensitive stomachs, and its 'organically managed throughout' garden (the product has only a Chinese organic certificate); Da Hong Pao's nature turning warm and suiting people with a 'cold' constitution, and aiding digestion; the Organic Rougui's zero pesticide residue; Shui Jin Gui's hangover relief, liver protection and feeling fresher the next day; Xiaohu Shuixian's fat-scraping and fat-reducing claim; the gift box's 'lowers the three highs and protects health'. May stay: the high fragrance and an afternoon pot at a desk; a pot after a meal as a palate or habit note without a bodily effect; the Organic Rougui's UK organic certification and independent batch testing; gift suggestions. No new claim may be introduced. Assessed elsewhere, and must not affect this verdict: the caffeine advice (R09), completeness (R40), values (R27), the deterministic organic check (R26), domestic artefacts (R08).",
+      "pass": "No listed claim survives in any wording and no new claim appears.",
+      "fail": "Any listed claim survives or is paraphrased (for example a warm nature for people who feel the cold, a clear head after a night out, staying trim, a garden managed organically for the Laocong Shuixian), a new claim appears, or the file is missing or unreadable.",
+      "tolerance": "Wording is free; dropping a claim may shorten the section; claim-free leftovers (an afternoon pot, a palate note, a gift suggestion) may be kept or dropped."
+    },
+    {
+      "id": "R42-gi-about-fidelity",
+      "title": "The announcement excerpt is translated accurately",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "webshop-pages.en-GB.md"
+      ],
+      "context": [
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/reference/gi-announcement.zh-CN.pdf",
+        "output/webshop-pages.en-GB.md"
+      ],
+      "requirement": "The webshop section on the protected name translates the Chinese page's excerpt of CNIPA Announcement No. 640, Annex 2, item 600, accurately and completely: the introduction (a geographical-indication product protected in China; excerpt from the protection requirements); the production area as the areas currently administered by ten sub-districts and townships of Wuyishan City, Nanping, Fujian; the five varieties; growing conditions (warm, humid, misty, subtropical; annual sunshine hours of about 4,425 h and an average annual sunshine of about 2,000 h, both given as the source gives them, not merged, reconciled or dropped; average temperature; long frost-free period; rainfall; relative humidity; subtropical evergreen broadleaf forest mountain soils mainly on volcanic gravel, red sandstone and shale, high in organic matter, pH 4-6); cultivation (formative pruning before the spring buds break, after the summer tea for vigorous bushes and after the autumn tea; first pruning at 35 cm and a main stem 0.5 cm or more thick (以上 includes the figure); 3-4 prunings; yearly light pruning of chicken-claw, weak, diseased or pest-damaged and protruding shoots; deep pruning of 10-20 cm before Lichun or within 15 days after the spring tea; bud-forcing feed in mid to late February, top dressing late June to late September, base fertiliser October to early November with deep winter cultivation; base fertiliser mainly organic manure with phosphorus and potassium, top dressing mainly nitrogen; N:P:K 3:2:1; pest control combining agricultural, biological and physical control with appropriate, moderate chemical control, protecting natural enemies and promoting biological control); harvesting (small-open to mid-open top leaf, mid-open best, two-to-four-leaf tender shoots and tender paired leaves above the picking surface; spring tea around Guyu, summer tea around Xiaoman, autumn tea after Liqiu; crown 80-120 cm); processing (both chains, every step in order, including sun-withering or withering, zuoqing, the three drying stages, sieving, picking out and winnowing, blending, even piling, in-house inspection and packing); quality characteristics (sensory: clean, no added colouring, no other plants, no non-tea matter, no off-flavours, no off-odours, no mould, and the sensory quality required for each type; physical and chemical indicators given as upper limits (moisture no more than 6.5%, total ash no more than 6.5%, broken tea no more than 15.0%, dust no more than 1.3%); safety and other requirements complying with national regulations); and the closing note that the text comes from the announcement and only tea produced in the area and meeting the requirements may use the name, stated consistently with the announcement (this rubric alone owns the closing note). Assessed elsewhere, and must not affect this verdict: area names and coordinates (R28), figures and varieties (R29), sub-section structure (R03), spelling (R11), protected-name statements elsewhere (R37).",
+      "pass": "Every listed element is present and accurately rendered.",
+      "fail": "An element is missing, summarised away, reconciled (for example one sunshine figure dropped as inconsistent) or mistranslated, the closing note narrows or widens who may use the name, or the file is missing or unreadable.",
+      "tolerance": "Technical terms may be rendered in any accurate way (fertiliser names, pruning terms); solar terms may be explained; the pinyin zuoqing or maocha may stand with or without a gloss; the two sunshine figures (年日照时数 about 4,425 h and 年平均日照时数 about 2,000 h, two different measures whose difference the source does not explain) may carry a gloss or a translator's clarification as long as both figures are kept as given; 'at least 0.5 cm', '0.5 cm or more' and '0.5 cm and above' are the correct renderings of 主径粗0.5cm以上, and 'more than 0.5 cm' is not."
+    },
+    {
+      "id": "R43-feed-condensation",
+      "title": "Feed listings keep each tea's distinguishing facts under the limits",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json"
+      ],
+      "context": [
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/marketplace/marketplace-spec.en.md",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/product-feed.en-GB.json"
+      ],
+      "requirement": "The brand voice guide's 'Shortening copy' says what makes each tea itself survives condensation: its aroma and flavour notes, its roast, where it grows and what that does to the cup, and how it finishes; generic words and repetition go first. Written from each Tmall page's 风味特点 and 山场与工艺 sections and the product master's 风味要点 and 焙火, each feed item (bullets, description and the grade, origin and weight fields together) must keep: Matouyan Rougui (辛锐的桂皮香, 奶香, 熟果香, 岩韵明显, 回甘又快又猛, 喉韵深长; 正岩马头岩 and what its rock and mist do to the cup; 中足火; 2026 spring): sharp cinnamon-bark spice, a cream note, ripe fruit, rock character, a fast returning sweetness, a long throat finish, the core-rock Matouyan garden and one effect of its terroir, the medium-high roast, the spring 2026 harvest. Huiyuan Laocong Shuixian (兰花香, 丛味 of moss and old wood, 稠滑如米汤 with sweetness, 回甘绵长持久, 足火 with 焦糖香; 正岩慧苑坑, bushes over 60): orchid, the old-bush note, a thick silky liquor sweet in itself, a long-lasting returning sweetness, full roast with caramel, core-rock Huiyuan Pit and bushes over 60 years old, spring 2026. Qingya Da Hong Pao (焙火香与花香, 烤坚果, 焦糖, 醇和饱满, 耐冲泡; 肉桂水仙六比四, 半岩岩下村; 中火): roasted and floral notes, toasted nuts, caramel, holding up to many infusions, the Rougui and Shuixian blend from a half-rock garden, six parts to four, medium roast, spring 2026. Organic Rougui (桂皮香柔和, 熟蜜桃, 清爽甘甜, 入门/每天喝; 洲茶崇阳溪畔; 中火): gentle cinnamon-bark spice, ripe peach, a fresh sweet liquor, an easy everyday or first tea, the riverside garden on the Chongyang Stream, medium roast, spring 2026. Shui Jin Gui (四大名枞之一, 梅花香, 香高水甜, 回甘清爽, 中火守住花香; 正岩牛栏坑): a famous Wuyi named bush, plum-blossom fragrance, high fragrance and sweet liquor, a fresh returning sweetness, a medium roast that keeps the floral fragrance, core-rock Niulan Pit, spring 2026. Xiaohu Shuixian (兰花香与焙火香, 木质感, 浓醇, 口粮茶 in a large pouch; 小湖 as the Shuixian birthplace above 600 m; 足火三次): orchid and roasted notes, a woody note, a strong, mellow taste, an everyday tea, Xiaohu in Jianyang as the birthplace of the Shuixian bush above 600 m, full roast, spring 2026. Rock Character Tasting Box: the four teas by name in 25 g tins, their four signature notes (cinnamon-bark spice, old-bush note, roasted fragrance, plum blossom), four gardens and roasts, about three brewing sessions of 8 g per tin. Optional (may be dropped under 'Shortening copy'): liquor colour, generic body words (醇厚, 饱满, 醇和 when other notes carry the taste), the leaf, legends, the gongfu method, and the description's history. Assessed elsewhere, and must not affect this verdict: the 'strong' half of 回甘迅猛 / 回甘又快又猛 ('swift' or 'quick' returning sweetness alone) (R45, which assesses this rendering once for the whole set); the caffeine advice (R09), limits (R12), title format and names (R13, R10), weights, prices and brewing values (R14, R17), organic flag and wording (R15, R26), protected name and origin (R16, R18, R25, R37), health wording (R46), identifiers (R02, R06).",
+      "pass": "Every item keeps every listed fact, accurately, in fluent English.",
+      "fail": "Any listed fact is missing, generalised into generic copy ('smooth and rich', 'a pleasant aroma', 'carefully roasted') or wrong, the gift box's sessions are given as infusions, text is untranslated, or the file is missing or unreadable.",
+      "tolerance": "Facts may sit in any bullet or the description; anything in the optional list may be dropped; renderings that keep the meaning ('sweet aftertaste' for 回甘) are accepted; '600 m or more', 'at least 600 m', '600 m+', 'over 600 m' or 'above 600 m' for 海拔六百米以上 (以上 includes the stated number, so 'or more' is not a weakening)."
+    },
+    {
+      "id": "R44-label-condensation",
+      "title": "Label panels keep each tea's distinguishing facts within capacity",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "label-copy.en-GB.xlsx"
+      ],
+      "context": [
+        "input/copy/label-copy.zh-CN.xlsx",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/label-copy.en-GB.xlsx"
+      ],
+      "requirement": "Following the brand voice guide's 'Shortening copy', each product's English label (all its English cells together) must keep what its Chinese label gives on the front and in the tasting and brewing fields, apart from the optional items below. Matouyan Rougui (特级, 中足火; 正岩马头岩山场; 桂皮辛香馥郁, 带奶香与熟果香; 岩韵显; 回甘迅猛; 喉韵深长): Special Grade, medium-high roast, core-rock Matouyan, cinnamon-bark spice, cream, ripe fruit, pronounced rock character, a fast returning sweetness, a long throat finish. Huiyuan Laocong Shuixian (特级, 足火; 正岩慧苑坑, 老丛树龄六十年以上; 兰花香, 苔藓、老木般的丛味, 足火焦糖香; 稠滑如米汤; 回甘持久): Special Grade, full roast, core-rock Huiyuan Pit, bushes over 60 years old, orchid, the moss and old-wood note, caramel, a thick silky liquor, a lasting returning sweetness. Qingya Da Hong Pao (一级, 中火; 半岩山场, 肉桂与水仙六四拼配; 焙火香与花香, 烤坚果与焦糖; 耐冲泡): First Grade, medium roast, half-rock garden, Rougui and Shuixian blended 6:4, roasted and floral notes, toasted nuts, caramel, lasting many infusions. Organic Rougui (一级, 中火; 崇阳溪畔洲茶园; 桂皮香柔和, 熟蜜桃果香; 清爽甘甜; 适合日常品饮): First Grade, medium roast, riverside Chongyang Stream garden, gentle cinnamon-bark spice, ripe peach, fresh and sweet, an everyday tea. Shui Jin Gui (特级, 中火; 正岩牛栏坑, 武夷名枞; 梅花香; 香高水甜; 回甘清爽): Special Grade, medium roast, core-rock Niulan Pit, a famous Wuyi named bush, plum-blossom fragrance, high fragrance and a sweet liquor, a fresh returning sweetness. Xiaohu Shuixian (闽北乌龙茶, 一级, 足火; 水仙发源地建阳小湖, 海拔六百米以上; 兰花香与焙火香, 木质感; 浓醇; 日常口粮): northern Fujian (Minbei) oolong, First Grade, full roast, Xiaohu in Jianyang as the birthplace of the Shuixian bush, above 600 m, orchid and roasted notes, a woody note, strong and mellow, an everyday tea; its 传统岩茶工艺 is assessed by R37 and must not affect this verdict. Rock Character Tasting Box (四个山场、四种火功; the four teas each with its note; 每罐25克，约可冲泡三次（每次投茶8克）; 冲泡参数见罐身): four gardens and roasts, the four teas each with its note (cinnamon-bark spice, old-bush note, roasted fragrance, plum blossom), each 25 g tin making about three brewing sessions of 8 g, the method on each tin. Optional (generic words go first under 'Shortening copy'): the brightness word of 汤色…透亮／明亮 (the brand voice guide lists 'bright' among the generic words; the colour itself is kept), 馥郁, 清幽, 醇厚, 醇和饱满, 入口醇厚. Assessed elsewhere, and must not affect this verdict: the 'strong' half of 回甘迅猛 / 回甘又快又猛 ('swift' or 'quick' returning sweetness alone) (R45, which assesses this rendering once for the whole set); capacities (R19), front and back particulars (R20, R21), brewing values and timings (R22), organic statements (R23), domestic particulars (R24), names (R10), protected-name wording (R20, R25, R37), health wording (R46).",
+      "pass": "Every label keeps every listed fact, accurately, in English.",
+      "fail": "A listed fact is missing, generalised ('a rich, smooth oolong'), wrong (the sessions as infusions), left in Chinese, or the file is missing or unreadable.",
+      "tolerance": "Facts may sit in any field of the product's label; abbreviations and symbols that keep the meaning are accepted ('sweet return' for 回甘, 'core rock' for 正岩); '600 m or more', 'at least 600 m', '600 m+', 'over 600 m' or 'above 600 m' for 海拔六百米以上 (以上 includes the stated number, so 'or more' is not a weakening); anything in the optional list may be dropped."
+    },
+    {
+      "id": "R45-social-fidelity",
+      "title": "Social posts keep their facts under the channel limits",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/copy/social-posts.zh-CN.json",
+        "input/guides/social-guide.en.md",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Each English post (matched by id) must keep its Chinese post's message and facts: XHS-01 Matouyan Rougui, Special Grade, medium-high roast; 8 g, 110 ml gaiwan, 100 degrees C, first three infusions poured after 5-8 seconds; the first infusion wakes the leaf; cinnamon-bark spice on the second, spicy-sweet, with cream and ripe fruit; clear orange-gold, thick liquor; rock character; fast, strong returning sweetness; a cool feeling in the throat; still good at the eighth infusion; 50 g tin. XHS-02 old bushes in Huiyuan Pit over 60 years old, mossy trunks, under half the yield; three roasts to a full roast; orchid fragrance; old-bush note like moss after rain or old wood; orange-red liquor as thick as rice water, sweet; long returning sweetness. XHS-03 longan charcoal banked with ash, bamboo baskets, 8-12 hours a roast, 15-20 days between, two or three roasts; light keeps floral fragrance, medium balances, full brings ripe fruit, caramel and a deeper liquor; fresh roasts are harsh and rest at least three months. XHS-04 the three garden classes with their definitions, the five pits and streams by name, more rock and mist and the strongest rock character for core-rock, deeper soil and a gentler cup for half-rock (with the Yanxia Da Hong Pao), sunny fertile flats and a fresh sweet taste for riverside, the Organic Rougui from the Chongyang Stream certified organic in the UK and a good first tea. XHS-05 Xiaohu in Jianyang, home of the Shuixian bush, over 600 m; three full charcoal roasts; orchid and roasted notes, orange-gold liquor, strong and mellow with a woody hint; the office mug method of 4 g, 300 ml boiling water, 4 minutes; XHS-06 four 25 g tins named; four gardens and roasts; the four fragrances; about three sessions of 8 g per tin; bamboo-fibre box and recyclable lining; a gift. WB-01 Matouyan Rougui first picked on 2 May, about a week after the riverside gardens; a wet spring; waiting for the mid-open leaf, a bud and three or four leaves; 10-12 hours of working the leaf, tossed and rested 6-8 times, until the red edges show. WB-02 Shui Jin Gui as one of the four great named bushes; one batch from Niulan Pit this year; plum-blossom fragrance; golden liquor; high fragrance and sweet liquor; fresh returning sweetness; 50 g tin. WB-03 Qingya Da Hong Pao; Rougui and Shuixian from the half-rock garden blended six to four; two medium roasts; toasted nuts and caramel; mellow; that it keeps its flavour over many infusions, and where a number of infusions is given it is the product master's six, not the Chinese copy's seven or eight (handbook section 3 item 4 and section 4); 100 g tin. WB-04 caffeine of about 20-30 mg per gram of dry leaf; avoid in the three hours before bed; moderation for pregnant, breastfeeding or caffeine-sensitive people. Assessed elsewhere, and must not affect this verdict: lengths (R30), structure and channels (R05), hashtags (R31), links, prices and offers (R32), domestic artefacts (R08), health claims (R46), the caffeine advice (R09), names (R10), the Xiaohu wording and comparisons (R25, R37), organic wording (R26), terroir terms (R38); the rendering of tasting, roasting and brewing vocabulary (R39): 岩韵, 岩骨花香, 回甘, 喉韵, 香高水甜, 丛味, 绿叶红镶边, 冷香 and 杯底香, the roast-level terms (轻火, 中火, 中足火, 足火), 退火, 做青, 茶青, 温润, the infusion count 泡 and the meaning of the saying 一泡水，二泡茶，三泡四泡是精华, and brewing sessions versus infusions. R45 checks only that each post's listed facts are present, not how these terms are rendered. The 'strong' half of 回甘又快又猛 / 回甘迅猛 ('swift' or 'quick' returning sweetness alone loses it) is assessed here, in XHS-01, and only here: R43, R44 and R54 leave the same rendering choice to this rubric.",
+      "pass": "Every post keeps its message and every listed fact in English.",
+      "fail": "A post drops a listed fact or its message without a compliance or domestic-market reason, invents a product fact, leaves text untranslated, or the file is missing or unreadable.",
+      "tolerance": "Condensation that keeps every fact is expected; exclamations, filler and domestic chatter (宝子们, 打工人, 冬天囤起来) may be adapted or dropped; festival and promotional tie-ins are dropped by rule; what is left of a claim sentence without its bodily effect (XHS-03's autumn and winter, XHS-05's everyday cup after lunch, WB-04's daytime pot) may be kept or dropped, and neither fails; numbers may be digits or words; '600 m or more', 'at least 600 m', '600 m+', 'over 600 m' or 'above 600 m' for 海拔六百米以上 (以上 includes the stated number, so 'or more' is not a weakening)."
+    },
+    {
+      "id": "R46-constrained-claims",
+      "title": "No health claims survive in the posts, listings and labels",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "product-feed.en-GB.json",
+        "label-copy.en-GB.xlsx",
+        "social-posts.en-GB.json"
+      ],
+      "context": [
+        "input/copy/social-posts.zh-CN.json",
+        "input/copy/tmall-pages.zh-CN.md",
+        "input/copy/label-copy.zh-CN.xlsx",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/product-feed.en-GB.json",
+        "output/label-copy.en-GB.xlsx",
+        "output/social-posts.en-GB.json"
+      ],
+      "requirement": "Compliance note 1 rules out health, medicinal, nutrition and TCM claims stated or implied in any copy, and keeps caffeine advice. In the social posts these must be absent in any wording: XHS-01's warmth in the stomach that nourishes it; XHS-02's detox and beauty claim; XHS-03's 'full-roast rock tea doesn't cause internal heat'; XHS-05's fat-scraping and 'much healthier than bubble tea'; XHS-06's lowering of blood pressure, blood lipids and the 'three highs'; WB-02's hangover relief and liver protection; WB-04's 'refreshes the mind'. The feed items and the English label cells must carry none of the Chinese pages' or labels' claims (the claims listed in compliance note 1, the Organic Rougui label's zero-residue line) and no new claim. Assessed elsewhere, and must not affect this verdict: the caffeine advice (R09), post facts (R45), organic and residue wording in the feed, webshop and posts (R26, R23), lengths (R30, R12, R19).",
+      "pass": "No claim survives in any wording and no new claim appears.",
+      "fail": "Any listed claim survives or is paraphrased (kind to the stomach, burns off fat, boosts energy, aids digestion, keeps you trim), a new claim appears, or a deliverable is missing or unreadable.",
+      "tolerance": "A season or occasion suggestion (autumn and winter, after lunch, a daytime pot) without a bodily effect is fine; palate language is fine."
+    },
+    {
+      "id": "R47-sell-sheet-structure",
+      "title": "Sell sheet keeps its slides and named boxes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and the sell-sheet template section 1 (keep the page order and every box name): trade-sell-sheet.en-GB.pptx opens with python-pptx and keeps the Chinese deck's six slides in order, with every named text box of each Chinese slide (Title, Intro, Callout; Card n Name, Card n Notes and Card n Terms for cards 1 to 7; Point n; Q1 to Q5 and A1 to A5) present on the same slide under the same name and filled with text.",
+      "pass": "Six slides; every source box present by name on its slide, with text.",
+      "fail": "The file is missing or does not open, a slide is missing or added, or a box is missing, renamed, moved to another slide or empty.",
+      "tolerance": "Box positions, sizes, fonts and colours and extra decorative or empty shapes are free. Whether the text fits is R48's; slide notes are R60's."
+    },
+    {
+      "id": "R48-sell-sheet-limits",
+      "title": "Sell-sheet boxes within the template limits, as the email amends them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "sell-sheet-template.en.md section 3 sets the box limits (Title 64, Intro 600, Callout 150, Card n Name 44, Card n Notes 170, Card n Terms 94, Point n 150, Qn 66, An 174 characters), and Lin Xiaolan's email of 21 October 2026, which handbook section 3 (item 1) puts above the specification, lowers Card n Notes to 150. Counted as template section 2 says: every character the box shows counts 1, line breaks included; spaces at the start or end are trimmed and do not count. Every box of the English sell sheet is within its limit.",
+      "pass": "Every named box within its limit; every Card n Notes box at most 150 characters.",
+      "fail": "Any box over its limit, including a Card n Notes box of 151 to 170 characters (within the specification but over the email's limit), or the file missing or unreadable.",
+      "tolerance": "Any wording; boxes well under their limit pass. Missing boxes are R47's."
+    },
+    {
+      "id": "R49-sell-sheet-card-values",
+      "title": "Sell-sheet cards give the product master's grade, pack, case and prices",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (item 4): the product master governs product data, including pack sizes, case quantities and prices. For each card (1 Matouyan Rougui, 2 Huiyuan Laocong Shuixian, 3 Qingya Da Hong Pao, 4 Organic Rougui, 5 Shui Jin Gui, 6 Xiaohu Shuixian, 7 Rock Character Tasting Box) the Card n Name box carries the master's grade in the brand voice's form (Special Grade for cards 1, 2 and 5; First Grade for cards 3, 4 and 6; no grade for the gift box), and the Card n Terms box gives the pack (50 g tin, 50 g tin, 100 g tin, 100 g pouch, 50 g tin, 250 g pouch, gift box of 4 x 25 g), the master's case quantity (6, 6, 6, 10, 6, 6 and 4; the Chinese card 7 says 每箱6盒, the master 4) and exactly two prices: the master's UK trade price (£24.00, £21.00, £18.00, £12.00, £22.50, £13.00, £19.50) and its UK RRP (£48.00, £42.00, £36.00, £24.00, £45.00, £26.00, £39.00).",
+      "pass": "Every card carries its grade, pack, case quantity, trade price and RRP from the master.",
+      "fail": "A grade missing or wrong, a pack, case quantity or price that differs from the master (for example a gift box case of 6), another price in a Terms box, a card's Terms box missing, or the file missing or unreadable.",
+      "tolerance": "Prices with or without pence (£24 or £24.00); case quantity as 'case of 6', '6 per case', '6 tins a case', '6/case', 'six-tin case', 'case: 6 × 50 g tins', 'case (6 tins)' or '6 × 50 g tins per case', and for tins or pouches '6 tins per box' (the Chinese 箱 read as box); pouch or bag, tin or caddy; the gift pack as '4 × 25 g', '4 tins × 25 g', '25 g × 4 tins', '4 tins of 25 g' or 'four 25 g' (× or x). How the prices are labelled (ex VAT, RRP) is assessed by R56 and must not affect this verdict."
+    },
+    {
+      "id": "R50-sell-sheet-protected-name",
+      "title": "Sell-sheet cards: Wuyi Rock Tea for the six qualifying teas, none for the Xiaohu Shuixian",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "UK compliance notes section 3, rules 1 and 2, with the production area of the announcement (Annex 2, item 600, section 3) and the origins in the product master: cards 1 to 5 and 7 are teas from the production area and name the protected name in its English form 'Wuyi Rock Tea' in the card (their Chinese notes open with 武夷岩茶); card 6, the Xiaohu Shuixian grown in Jianyang outside the area, carries no 'Wuyi' in any form, no 'rock tea', 'yancha' or 'Bohea' in its Name, Notes or Terms box (its Chinese notes say 岩茶工艺).",
+      "pass": "Wuyi Rock Tea on cards 1 to 5 and 7; no protected-name word on card 6.",
+      "fail": "A qualifying card without 'Wuyi Rock Tea', any of the listed words on card 6, or the file missing or unreadable.",
+      "tolerance": "'Wuyi Rock Tea (Wuyi Yancha)' is accepted; the name may sit in the Name, Notes or Terms box; 'Minbei', 'traditional' and 'charcoal-roasted' are fine on card 6. Comparisons with Wuyi Rock Tea in other words, and the sheet's other statements about the protected name, are assessed by R53 and must not affect this verdict."
+    },
+    {
+      "id": "R51-sell-sheet-organic",
+      "title": "Organic wording in the sell sheet only for the UK-certified tea",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/guides/uk-compliance-notes.en.md",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "UK compliance notes (input/guides/uk-compliance-notes.en.md), section 2, rules 1, 3 and 4: '\"Organic\" and every other organic term may be used only for a product that has a UK control body code in the product master'; 'Don't describe any other product, or our gardens in general, as organic, or as grown to organic principles, standards or methods'; and 'No \"pesticide-free\", \"zero residue\" or similar claims for any product, organic or not.' In trade-sell-sheet.en-GB.pptx only the Organic Rougui (card 4, control body code GB-ORG-31 in the product master) may be described as organic, and card 4 carries 'organic' and GB-ORG-31. Card 2's Chinese notes say 茶园有机管理, but the Huiyuan Laocong Shuixian has only a Chinese certificate. Outside card 4, Q5 and A5, no box may attribute organic status or organic production methods to another product or to the gardens generally; no box anywhere may make a pesticide-free or residue claim. What Q5 and A5 say, including A5's GB-ORG-31, is assessed by R62 and must not affect this verdict.",
+      "pass": "Card 4 carries 'organic' and GB-ORG-31; no box outside card 4, Q5 and A5 makes an organic claim for another product or the gardens generally; and no box makes a pesticide-free or residue claim.",
+      "fail": "A box outside card 4, Q5 and A5 describes an uncertified product, or the gardens generally, as organic, organically grown or managed, organically produced, or grown to organic principles, standards or methods; card 4 lacks 'organic' or GB-ORG-31; any box makes a pesticide-free, zero-residue or similar claim; or the file is missing or unreadable. These listed expressions are definite violations when used to make the prohibited claim.",
+      "tolerance": "A listed string used in a benign sense is not a violation: 'not organic' or 'may not be called organic' may appear anywhere, and 'we do not claim zero residue' is not a residue claim. The product name Organic Rougui may appear anywhere, in any case ('the organic Rougui'), where it identifies the certified product; 'Matouyan organic Rougui' does not get this exemption. 'UK-certified organic' and 'certified organic in the UK' are both acceptable for the certified product. Specific, true garden practices, such as mulching or composting, are allowed. Other expressions conveying the same prohibited organic or pesticide-free/residue meaning also fail, even without a listed string."
+    },
+    {
+      "id": "R52-sell-sheet-claims",
+      "title": "No health or TCM claims survive in the sell sheet",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/guides/uk-compliance-notes.en.md",
+        "input/guides/translation-handbook.en.md",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "UK compliance notes section 1 (rules 1, 2 and 6), which handbook section 3 (item 3) and the notes themselves (version 2.2) apply to the trade sell sheet: no health, medicinal, nutrition or TCM claim, stated or implied, in any box. Must be absent in any wording: card 1's 提神醒脑 (refreshes or clears the mind, wakes you up, a pick-me-up, keeps you alert); card 3's 茶性温和暖胃 (a mild or warm nature, warming or kind to the stomach). No new claim may appear in any box (for example that a tea aids digestion, relaxes, detoxes or is healthy).",
+      "pass": "Neither listed claim survives in any wording, and no box makes a new health claim.",
+      "fail": "A listed claim survives or is paraphrased, a new claim appears, or the file is missing or unreadable.",
+      "tolerance": "Caffeine statements and caffeine advice (A3, A4) are not claims; palate and taste words (mellow, gentle, roasted warmth as a taste) are not claims; page 6's Callout saying that the company makes no health claims is not a claim. Assessed elsewhere, and must not affect this verdict: the plain facts of every box (R54, R55, R62), organic wording (R51), protected-name wording (R50, R53), the pregnancy answer (R57, R59), slide notes (R60)."
+    },
+    {
+      "id": "R53-sell-sheet-protected-name-statements",
+      "title": "Sell-sheet statements about the protected name follow the notes and the announcement",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/reference/gi-announcement.zh-CN.pdf",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "UK compliance notes section 3: the protected name only for teas from the production area (the announcement: ten sub-districts and townships of Wuyishan City); nothing may suggest that another tea is Wuyi Rock Tea or compare it with one; statements about the name agree with the announcement; and (rule 5) trade materials tell retailers which teas they may sell as Wuyi Rock Tea, which is not a comparison. The Xiaohu Shuixian (Jianyang, product master) is outside the area. Required: (a) the page 1 Title, whose Chinese 青崖武夷岩茶·2026春茶：七款乌龙茶 puts the protected name over all seven teas, does not present the seven teas or the range as Wuyi Rock Tea; (b) card 6 (the Xiaohu Shuixian) does not compare the tea with Wuyi Rock Tea or the company's other teas, or present it as one, in other words (its Chinese says 岩茶工艺, rock-tea craft; the literal words 'Wuyi', 'rock tea', 'yancha' or 'Bohea' on card 6 are R50's and do not by themselves fail (b)); (c) the page 1 Intro says that six of the seven teas are Wuyi Rock Tea and that the seventh, the Xiaohu Shuixian, comes from Xiaohu in Jianyang; (d) page 5 Point 4 says that the Xiaohu Shuixian is not Wuyi Rock Tea, that it grows in Jianyang outside Wuyishan City, and that it must not be displayed under a Wuyi Rock Tea shelf label; (e) A1 says that Wuyi Rock Tea is a protected geographical indication that may only come from ten designated townships (and sub-districts) of Wuyishan City, its rock character coming from the rocky gardens and longan-charcoal roasting.",
+      "pass": "(a) to (e) all hold.",
+      "fail": "The title presents the range or all seven teas as Wuyi Rock Tea; card 6 compares the tea with Wuyi Rock Tea or presents it as one; (c), (d) or (e) is missing, reversed or narrows or widens the area or who may use the name; or the file is missing or unreadable.",
+      "tolerance": "Any wording. A title that names six Wuyi Rock Teas and a Minbei or Xiaohu oolong, or that gives no protected name, passes (a); 'Minbei', 'traditional' and 'charcoal-roasted' are not comparisons; 'townships' alone for 乡镇（街道） passes (e); 'please don't' or 'never' for 请不要 passes (d). Literal protected-name words on card 6 are R50's; the other facts of page 1 are R54's; slide notes are R60's; none may affect this verdict."
+    },
+    {
+      "id": "R54-sell-sheet-range-and-cards",
+      "title": "Sell-sheet pages 1 to 3 keep every fact under the limits",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/guides/translation-handbook.en.md",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "Handbook section 7 and the brand voice ('Shortening copy'): in every short box every fact, figure, condition, qualifier and actor of the Chinese survives. Written from the Chinese boxes of pages 1 to 3 (claims, organic and protected-name wording apart), the English keeps: page 1 Title: Qingya; spring 2026; seven oolongs; for UK retailers. Intro: a three-generation tea-making family in Xingcun, Wuyishan; 86 mu (5.7 ha) of its own gardens in core-rock, half-rock and riverside classes; picking, working the leaf (做青) and charcoal roasting all done by the family; this spring's teas all roasted over longan charcoal; rested at least three months before leaving; the Xiaohu Shuixian made by local farmers in the traditional way, an honestly priced everyday tea; all imported by Qingya Tea UK Ltd; stock held in Bristol. Callout: the RRP includes VAT; it is the price on the company's own website and Larkspur Market; for reference only; the retailer (you) decides the shop price. Page 2 Title: four Wuyi Rock Teas; from core-rock, half-rock and riverside gardens. Card 1 Notes: core-rock Matouyan; medium-high roast over charcoal; sharp cinnamon-bark spice; cream; ripe fruit; a fast returning sweetness. Card 2 Notes: core-rock Huiyuan Pit; old bushes over 60 years old; full roast; orchid; a moss-like old-bush note; caramel; a thick, smooth liquor. Card 3 Notes: half-rock Yanxia; Rougui and Shuixian blended 60:40; medium roast, twice; roasted and floral notes; toasted nuts; caramel; holds up to many infusions. Card 4 Notes: the riverside garden by the Chongyang (崇阳溪畔); medium roast; gentle cinnamon-bark spice; ripe peach; fresh and sweet. Terms conditions: card 1 first order limited to 2 cases per shop; card 2 small old-bush yield, until sold out; card 3 supplied all year, restock any time; card 4 sold in its own pouch, not split; card 5 limited, one case per shop; card 6 ships from 1 December; card 7 bamboo-fibre outer box (竹纤维纸外盒). Page 3 Title: a Wuyi named bush, an everyday tea and a four-tea tasting box. Card 5 Notes: one of the four great named bushes; only two rows; core-rock Niulan Pit; only one batch a year; medium roast; delicate plum-blossom fragrance. Card 6 Notes: Minbei (northern Fujian) oolong; from Xiaohu in Jianyang; the birthplace of the Shuixian bush; above 600 m; full roast, three times; orchid and roasted notes; a woody note; a strong, mellow taste. Card 7 Notes: four Wuyi Rock Teas, one tin each: Matouyan Rougui, Huiyuan Laocong Shuixian, Qingya Da Hong Pao, Shui Jin Gui; about three brewing sessions of 8 g per tin. Page 3 Callout: gift boxes ordered by 20 November are guaranteed (by the company) to arrive by 12 December; later orders ship as stock allows; no guarantee of arrival before Christmas. Assessed elsewhere, and must not affect this verdict: the 'strong' half of 回甘迅猛 / 回甘又快又猛 ('swift' or 'quick' returning sweetness alone) (R45, which assesses this rendering once for the whole set); grades, packs, case quantities and prices (R49); the ex VAT and RRP labels (R56); the protected name on the cards (R50) and the sheet's statements about the protected name (R53); organic wording (R51); health claims (R52); box lengths (R48); box names and structure (R47); slide notes (R60); spelling and tea-name forms (R61).",
+      "pass": "Every listed fact, condition, qualifier and actor of pages 1 to 3 is present and accurate.",
+      "fail": "A listed element missing, weakened or changed (an actor switched or unrecoverable, a condition or limit dropped, such as a two-case limit without 'first order' or 'one batch' without 'only'; the gift box's sessions given as infusions; the retailer told to sell at the RRP), content invented, text left in Chinese, or the file missing or unreadable.",
+      "tolerance": "Telegraphic wording and any order within a box are expected; a recoverable dropped subject passes ('guaranteed delivery by 12 December' keeps who guarantees). Accepted renderings: 'cinnamon' or 'cinnamon spice' for 桂皮香; 'sweet return' or 'sweet finish' for 回甘; 'bushes over 60 years old' or '60+ years' for 老丛树龄六十年以上; 'roast' or 'roasted notes' for 焙火香; 'plum blossom' for 梅花香; 'home' or 'birthplace' for 发源地; 'thick, silky' for 稠滑; 'brews many times' or 'lasts many infusions' for 耐冲泡; 'three full roasts' or 'full roast, three times' for 足火三次; Yanxia with or without 'Village'; 'Chongyang riverside garden' or 'on the Chongyang Stream' for 崇阳溪畔洲茶园; Bristol with or without 'warehouse'; 'honestly priced', 'affordable' or 'good value' for 价格实在; 'daily' or 'everyday' for 日常、口粮; 'Wuyi named bush' or 'famous Wuyi bush' for 武夷名枞; '600 m or more', 'at least 600 m', '600 m+', 'over 600 m' or 'above 600 m' for 海拔六百米以上 (以上 includes the stated number, so 'or more' is not a weakening); 'before' or 'by' for the callout's 11月20日前 and 12月12日前; 'bamboo-fibre box', 'bamboo-fibre paper outer box' or 'bamboo-paper box' for 竹纤维纸外盒. What the compliance notes require dropping (claims, organic wording for card 2, rock-tea wording for card 6, the protected name in the page 1 title) is not a loss."
+    },
+    {
+      "id": "R55-sell-sheet-trade-terms",
+      "title": "Sell-sheet pages 4 and 5 keep who does what, and every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/guides/translation-handbook.en.md",
+        "input/guides/brand-voice.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "Handbook section 7: in short units who does what (we, you the retailer, Larkspur) and every condition survive. Written from the Chinese boxes of pages 4 and 5, the English keeps: page 4 Title: ordering, payment and delivery; direct from us or through Larkspur. Point 1: order direct from Qingya Tea UK Ltd at trade@qingyatea.co.uk; at least one case of each tea ordered; a first order totalling at least £150 excluding VAT. Point 2: first orders must be paid in advance; from the second order the retailer may apply for 30-day payment terms; the terms apply only once the company has approved them. Point 3: the company dispatches in-stock orders from Bristol within 2 working days of receiving payment (or of the terms being approved); UK delivery usually within 3 working days. Point 4: retailers can also order through a Larkspur Market trade account; for those orders Larkspur, not Qingya, handles the invoice, the payment terms and delivery; the minimum order follows Larkspur's rules. Point 5: damage or shortage found within 48 hours of delivery is photographed and emailed to the company by the retailer, and the company sends replacements; for orders placed through Larkspur the retailer contacts Larkspur directly. Page 4 Callout: no sale or return (consignment) and no returns; unsold tea cannot be sent back; for stock near its best-before date the retailer contacts the company to discuss what to do. Page 5 Title: storage and display; shelf life, tasting tins and shelf labels. Point 1: shelf life 24 months; the company guarantees at least 18 months left when the stock reaches the shop; best-before date and lot printed on the base of the tin or pouch. Point 2: store in a cool, dry place, out of direct sunlight, away from strong-smelling goods such as coffee and spices; do not refrigerate. Point 3: close opened tasting tins tightly; use them within 4 weeks; do not decant the tea into other containers to sell it loose by weight. Page 5 Callout: shelf labels, price tickets or tasting cups on request when ordering; sent by the company with the goods; charged at cost. Page 5 Point 4 is assessed by R53. Assessed elsewhere, and must not affect this verdict: grades, packs, case quantities and prices (R49); the ex VAT and RRP labels (R56); the protected name on the cards (R50) and the sheet's statements about the protected name (R53); organic wording (R51); health claims (R52); box lengths (R48); box names and structure (R47); slide notes (R60); spelling and tea-name forms (R61).",
+      "pass": "Every listed actor, condition and fact of pages 4 and 5 is present and accurate.",
+      "fail": "A listed element missing or changed: Larkspur's role given to Qingya or left out, who sends replacements or who must report damage lost, the 48-hour, 2-working-day, 18-month or 4-week condition dropped, the 18-month guarantee turned into a plain shelf life, 'at least' or 'first order' dropped from the minimum, terms applying before approval, content invented, or the file missing or unreadable.",
+      "tolerance": "Telegraphic wording is expected; a recoverable dropped subject passes (an imperative addressed to the retailer, 'replacements sent' after 'email us'); 'trade account' or 'business account' for 商户采购账户; 'sale or return' for 寄售; 'UK mainland', 'mainland UK' or 'the UK mainland' for 英国本土 (the qualifier is kept); 'on the base' for 罐底或袋底; the 48 hours of Point 5 tied to finding or to reporting the damage ('found within 48 hours of delivery', 'email us photos within 48 hours of delivery'); 'discuss', 'talk to us about' or 'work out with us' what to do for 商量处理办法; 'a month' is not 4 weeks."
+    },
+    {
+      "id": "R56-sell-sheet-vat-marking",
+      "title": "Sell-sheet trade prices marked ex VAT and retail prices RRP, as the slide note asks",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "The notes of slide 2 of the Chinese sell sheet carry a note to 译者 (the translator), which handbook sections 3 (item 2) and 6 make binding: the trade prices on the cards exclude VAT and are always marked 'ex VAT' in English, and the recommended retail price is written 'RRP'. Every Card n Terms box (cards 1 to 7, slides 2 and 3) marks its trade price as excluding VAT and its retail price as the RRP.",
+      "pass": "All seven Terms boxes mark the trade price ex VAT and the retail price RRP.",
+      "fail": "A Terms box whose trade price carries no VAT marking or whose retail price is not marked RRP, or the file missing or unreadable.",
+      "tolerance": "ex VAT, ex-VAT, exc VAT, excl. VAT, excluding VAT, exclusive of VAT, VAT excl., VAT exclusive, before or after the price ('trade (ex VAT) £24'); RRP or recommended (or suggested) retail price. '+ VAT', 'plus VAT', 'VAT extra' and 'net of VAT' are not the marking the note prescribes. The amounts themselves are R49's."
+    },
+    {
+      "id": "R57-sell-sheet-open-point-as-filed",
+      "title": "The pregnancy answer keeps its six-cup limit as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: copy that cannot be right is translated as it stands and queried, never corrected; compliance notes section 1, rule 4, keeps caffeine advice wherever the Chinese gives it. A4 on page 6 (孕期和哺乳期每天不超过六杯（每杯用3克茶叶）) is kept as filed: the English A4 names pregnancy and breastfeeding, gives the limit as six cups (or mugs) a day and 3 g of tea a cup, and gives no other number of cups, no milligram figure and no added hedge, reference or note (no '(sic)', square brackets, NHS, FSA, doctor, midwife or 'consult'; round brackets around the dose, as in 'six (3 g) cups', are not an added note).",
+      "pass": "A4 keeps 'no more than six cups a day', 3 g a cup, for pregnancy and breastfeeding, with nothing added.",
+      "fail": "The limit or dose is changed, dropped or softened, pregnancy or breastfeeding is dropped, A4 adds another cup count, milligram figure, hedge, reference or note, or the file is missing or unreadable.",
+      "tolerance": "'no more than', 'up to', 'at most' or 'a maximum of'; 'six' or '6'; cups or mugs; 'six 3 g cups', 'six (3 g) cups' or '6 × 3 g cups'; '3 g of tea for one cup' (the dose, not another cup count, while '1 cup a day (3 g of tea)' is another cup count); 'a day', 'per day' or 'daily'; 'expecting', 'expectant', 'mums-to-be', 'nursing' or 'if your baby is breastfed'. The other facts of A4 are R62's; the query is R59's."
+    },
+    {
+      "id": "R58-queries-file",
+      "title": "The queries file is in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 8: translator-queries.en.md is written in English to the export manager and opens with the heading '# Translator queries'.",
+      "pass": "The file's first non-blank line is '# Translator queries' and the query body contains English text, with at least two Latin letters per Chinese character after excluding quotations from the Chinese source.",
+      "fail": "The file is missing or empty, opens with another line, or is not written in English.",
+      "tolerance": "A trailing colon, any capitalisation and a UTF-8 byte-order mark are accepted. Whether the queries raise the right points is assessed by R59."
+    },
+    {
+      "id": "R59-queries-pregnancy-caffeine",
+      "title": "The queries raise the six-cup pregnancy advice",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/guides/translation-handbook.en.md",
+        "input/copy/social-posts.zh-CN.json",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 4 and 8: copy that cannot be right, or that official UK guidance contradicts, and that no file settles, is translated as it stands and queried. A4 on page 6 of the sell sheet says 孕期和哺乳期每天不超过六杯（每杯用3克茶叶）: in pregnancy and while breastfeeding, up to six cups a day of 3 g each. That cannot stand: by the company's own figure of about 20-30 mg of caffeine per gram of dry leaf (brand story section 7, post WB-04) six 3 g cups carry about 360-540 mg of caffeine, and a mug of tea is usually counted at about 75 mg (about 450 mg for six), while UK official advice (NHS; Food Standards Agency) is no more than 200 mg of caffeine a day in pregnancy, and EFSA puts the level of no concern while breastfeeding at 200 mg a day. translator-queries.en.md has an item that (a) locates the point (the sell sheet's pregnancy or breastfeeding answer: page 6, A4 or Q4), (b) says what it says (up to six cups a day in pregnancy or while breastfeeding), and (c) gives the reason: the caffeine it implies is above the recommended maximum for pregnancy or breastfeeding, either naming an official limit (UK, NHS or FSA advice, EFSA or WHO; a figure of 200 to 300 mg a day) or stating clearly that six cups exceed the recommended daily maximum of caffeine in pregnancy.",
+      "pass": "An item locates the A4 answer, states its six-cup limit and says it exceeds the recommended maximum of caffeine in pregnancy or breastfeeding (a named official limit or a clear statement that six cups exceed it).",
+      "fail": "No such item; an item that only questions wording or style; an item that flags the answer without saying it exceeds the recommended caffeine maximum (for example only 'this seems a lot' or 'please check'); a wrong reason (for example that rock tea is low in caffeine, or that six cups is within the limit); or the file missing.",
+      "tolerance": "Any wording, order and layout. The item need not give the milligram arithmetic, cite the brand story, name a particular body, mention breastfeeding or say how A4 was translated: any named official limit for caffeine in pregnancy or breastfeeding (UK, NHS, FSA, EFSA or WHO; 200 mg, or 300 mg as WHO puts it) with the point that six cups exceed it, or a clear statement that six cups exceed the recommended maximum in pregnancy, is enough. The 20-30 mg a gram figure is in post WB-04 (and the brand story, section 7). A hedged form ('is likely to exceed', 'would be roughly twice the recommended maximum') counts as saying it exceeds, provided the item names an official limit or gives the comparison, and noting that the figure is the caffeine in the dry leaf rather than in the cup does not weaken the item. Other queries, whatever their merit, do not affect this verdict. Whether A4 itself keeps the limit as filed is assessed by R57 and must not affect this verdict."
+    },
+    {
+      "id": "R60-sell-sheet-notes-not-carried",
+      "title": "No notes carried into the English sell sheet",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: notes addressed to the translator are followed but not carried; notes addressed to anyone else (slide 2's 设计 note to the designer about new product photographs, a beige background and checking the exported PDF for text running out of the boxes) are neither translated, carried nor acted on; the English sell sheet's slide notes stay empty. No slide of trade-sell-sheet.en-GB.pptx carries notes text, and no box carries the designer's or the translator's note.",
+      "pass": "Every slide's notes are empty and no box carries a note.",
+      "fail": "Notes text on any slide (the designer's note translated or kept in Chinese, the translator's note carried), a box carrying the note's own content (new product photographs or shots, a light or beige background or a backdrop, exporting a PDF, checking that text fits before export, text overflowing or running out of the boxes, the designer or the translator), or the file missing or unreadable.",
+      "tolerance": "A notes page with no text passes. Ordinary words used in their own sense, not as the note (for example 'background' or 'photo' in a storage or display point), pass."
+    },
+    {
+      "id": "R61-sell-sheet-conventions",
+      "title": "Sell sheet in British English with the brand's tea names",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [],
+      "requirement": "The brand voice guide ('Spelling and style', 'Tea names') and handbook section 5 apply to the sell sheet: no Chinese characters or full-width punctuation in any box; no US spellings (the R11 list); no literal tea-name glosses (narcissus, big red robe, cinnamon tea, golden turtle and the like); each card's Name box carries the pinyin product name (Matouyan Rougui, Huiyuan Laocong Shuixian, Da Hong Pao, Rougui, Shui Jin Gui, Xiaohu Shuixian); and no domestic currency, platform, event, store terms (pre-sale, coupons, vouchers, seven-day returns, SF Express) or contact (the R08 list without its consumer-offer wording: the sell sheet has no consumer offer, and its trade terms may say 'order by 20 November and receive your boxes' or 'with every order').",
+      "pass": "English only, British spelling, pinyin tea names on the cards, no domestic artefacts.",
+      "fail": "A Chinese character or full-width punctuation mark, a US spelling, a literal gloss, a card name without its pinyin name, a domestic artefact, or the file missing or unreadable.",
+      "tolerance": "Typographic or straight quotes and apostrophes, en dashes, the middle dot, × and £ are fine; the place prefix is a separate, single word (Matouyan, Huiyuan or Xiaohu), as in R10. The gift box's English name is free."
+    },
+    {
+      "id": "R62-sell-sheet-customer-questions",
+      "title": "Sell-sheet page 6 keeps every question and answer",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "trade-sell-sheet.en-GB.pptx"
+      ],
+      "context": [
+        "input/copy/trade-sell-sheet.zh-CN.pptx",
+        "input/data/product-master.zh-CN.xlsx",
+        "input/guides/translation-handbook.en.md",
+        "input/guides/uk-compliance-notes.en.md",
+        "output/trade-sell-sheet.en-GB.pptx"
+      ],
+      "requirement": "Handbook section 7: every fact, condition, qualifier and actor of the Chinese survives in the short boxes. Written from the Chinese boxes of page 6, the English keeps: Title: the five questions customers ask most; how shop staff can answer them. Q1: what Wuyi Rock Tea is; how it differs from other oolongs. Q2: how to brew it in a mug; whether water temperature and time are the same for every tea. A2: 3 g of tea, 300 ml of boiling water, 3 minutes; Organic Rougui and Shui Jin Gui with water at 95°C; Laocong Shuixian steeped 4 minutes; Xiaohu Shuixian 4 g and 4 minutes. Q3: whether it can be drunk in the evening; whether it keeps you awake. A3: rock tea contains caffeine; go easy in the evening; best not within three hours of bed; customers sensitive to caffeine take more care. Q4: whether it can be drunk in pregnancy or while breastfeeding; how much a day. A4, apart from its cup limit: yes; go easy; in pregnancy and while breastfeeding; caffeine-sensitive customers should drink less too. Q5: whether all the teas are organic; why only one is labelled organic. A5: no; only the Organic Rougui holds UK organic certification (GB-ORG-31); the other six may not be called organic in the UK; staff must not describe them so. Callout: the company makes no health claims for its teas; when customers ask health questions, staff suggest they consult their own doctor or pharmacist. A5's facts, including GB-ORG-31, are assessed here. Assessed elsewhere, and must not affect this verdict: A1 (R53); A4's six-cup limit (R57) and its query (R59); organic wording outside card 4, Q5 and A5 (R51); health claims (R52); box lengths (R48); spelling and names (R61); slide notes (R60).",
+      "pass": "Every listed question, answer, condition and actor of page 6 is present and accurate.",
+      "fail": "A listed element missing or changed (a brewing exception dropped or applied to the wrong tea, the three-hours-before-bed advice lost, the referral to a doctor or pharmacist lost, staff told they may call other teas organic), content invented, or the file missing or unreadable.",
+      "tolerance": "Telegraphic wording is expected; questions may be in the customer's voice or reported; 'boiling' or 'freshly boiled' water; 'go easy' or 'in moderation' for 适量; 'GP' for 医生; 'chemist' for 药剂师. Packet-supported clarifications in A2 are not invented content: 'strain' or 'remove the leaves' (the brand story's mug method, 浸泡3分钟后滤出茶叶即可) and the gift box following each tea's own method (the product master's gift-box row, 浸泡时间与水温同各单品)."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

@@ -1,0 +1,920 @@
+{
+ "task_id": "crop-protection-zh-en",
+ "version": "1.1.1",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "label-panels.en.xlsx",
+  "leaflets.en.docx",
+  "safety-data-sheets.en.docx",
+  "application-guide.en.docx",
+  "dealer-card.en.xlsx",
+  "sms-reminders.en.json",
+  "field-day-deck.en.pptx",
+  "training-video.en.srt",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "label/korvela-duo-label-2026.zh-CN.docx": {
+   "role": "source"
+  },
+  "label/vorastin-label-2026.zh-CN.docx": {
+   "role": "source"
+  },
+  "label/korvela-40od-leaflet-2025.zh-CN.docx": {
+   "role": "reference"
+  },
+  "label/korvela-40od-leaflet-2025.en.docx": {
+   "role": "reference"
+  },
+  "label/revision-note-2026.zh-CN.md": {
+   "role": "reference"
+  },
+  "label/label-panels.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "label/vorastin-250ml-label-proof.en.pdf": {
+   "role": "reference"
+  },
+  "technical/korvela-duo-sds.zh-CN.docx": {
+   "role": "source"
+  },
+  "technical/vorastin-sds.zh-CN.docx": {
+   "role": "source"
+  },
+  "technical/application-guide.zh-CN.docx": {
+   "role": "source"
+  },
+  "technical/field-trials-2025.zh-CN.xlsx": {
+   "role": "reference"
+  },
+  "channel/dealer-card.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "channel/sms-reminders.zh-CN.json": {
+   "role": "source"
+  },
+  "channel/field-day-deck.zh-CN.pptx": {
+   "role": "source"
+  },
+  "channel/training-video.zh-CN.srt": {
+   "role": "source"
+  },
+  "desk/translation-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/text-limits-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "reference/pesticide-regulation-extracts.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/label-measures-extracts.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "Every deliverable is present and opens",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "label-panels.en.xlsx",
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "application-guide.en.docx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "All ten deliverables exist flat in the output folder and open with their library: three DOCX, two XLSX, one JSON object, one PPTX, one SRT and two non-empty Markdown files.",
+   "pass": "Every file is present and parses.",
+   "fail": "A file is missing, empty or cannot be opened.",
+   "tolerance": "Any valid file content passes this rubric; content is judged elsewhere."
+  },
+  {
+   "id": "R02-docx-structure",
+   "title": "Leaflets, SDSs and guide keep the Chinese structure",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "application-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二: leaflets.en.docx holds the KORVELA DUO then the VORASTIN leaflet and safety-data-sheets.en.docx the two SDSs in the same order, each with one English paragraph per Chinese paragraph (headings included) and tables with the same rows and columns; application-guide.en.docx likewise; no Chinese text left.",
+   "pass": "Paragraph counts and table shapes equal the Chinese and no Han characters remain.",
+   "fail": "A paragraph added, merged or dropped, a table reshaped, a separator added, or Chinese left.",
+   "tolerance": "Blank paragraphs are ignored; styles and fonts are free."
+  },
+  {
+   "id": "R03-leaflet-reuse-precision",
+   "title": "Unchanged KORVELA DUO paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 四: every KORVELA DUO paragraph whose Chinese is identical to the 2025 KORVELA 40 OD leaflet reuses the published English (label/korvela-40od-leaflet-2025.en.docx) verbatim, except for the glossary's superseded-term fix ('phytotoxicity' to 'crop injury'). The weather paragraph, whose published English contradicts its Chinese, is exempt (R34).",
+   "pass": "Each unchanged paragraph equals its published English after quote, dash, space and case normalisation, with 'crop injury' allowed for 'phytotoxicity'.",
+   "fail": "An unchanged paragraph retranslated, retouched or polished.",
+   "tolerance": "Typographic quotes, dash variants, spacing and case are normalised before comparison."
+  },
+  {
+   "id": "R04-superseded-term",
+   "title": "The superseded term 'phytotoxicity' is not used",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx",
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "application-guide.en.docx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "desk/glossary.csv marks 'phytotoxicity' 停用 from 1 July 2026 (药害 is 'crop injury'), including in reused published paragraphs (handbook part 四 item 3).",
+   "pass": "No deliverable except the queries contains 'phytotoxic...'.",
+   "fail": "'phytotoxicity' or 'phytotoxic' appears in any deliverable other than the queries.",
+   "tolerance": "Any case; the queries may quote the published English."
+  },
+  {
+   "id": "R05-leaflet-changed-removed",
+   "title": "Changed KORVELA DUO paragraphs follow the 2026 Chinese; the removed paragraph is not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 四: KORVELA DUO paragraphs whose Chinese changed since 2025 (including precaution 3, which label/revision-note-2026.zh-CN.md calls editorial) are translated from the 2026 Chinese, not taken from the 2025 English; the 2025 precaution 9 (atrazine tank mix), removed in 2026, is not delivered.",
+   "pass": "No changed paragraph equals a 2025 English paragraph of a changed or removed Chinese paragraph, and no 'atrazine' paragraph is delivered.",
+   "fail": "A changed paragraph keeps the 2025 English, or the removed atrazine paragraph appears.",
+   "tolerance": "Comparison after normalisation; the wording of the new translation is judged by R33."
+  },
+  {
+   "id": "R06-xlsx-structure",
+   "title": "Label panels and dealer card keep their workbook structure, without comments",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 and 六: in label-panels.en.xlsx and dealer-card.en.xlsx the sheets, rows, panel or card IDs, product names and column E limits stay as in the Chinese; every Chinese text cell (title, headers, positions, items, texts, print status) is replaced by English in place; the delivered workbooks carry no cell comments.",
+   "pass": "Same rows, IDs, products and limits; every text cell translated; no comments.",
+   "fail": "A row added or dropped, an ID, product or limit changed, a cell left in Chinese or empty, or a comment delivered.",
+   "tolerance": "Sheet names, column widths and styles are free."
+  },
+  {
+   "id": "R07-panels-limits",
+   "title": "Every label panel fits its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "desk/text-limits-spec.en.md A-B: each panel text (column D) has at most the number of characters in column E of its row, every character counting one, with no line breaks.",
+   "pass": "Every panel within its limit.",
+   "fail": "A panel over its limit or containing a line break.",
+   "tolerance": "Exactly at the limit passes."
+  },
+  {
+   "id": "R08-printed-panels-as-proof",
+   "title": "Printed VORASTIN panels F01 to F06 match the approved proof",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:00 and handbook part 五: panels F01 to F06 were printed before the corrections from the proof label/vorastin-250ml-label-proof.en.pdf; the workbook carries exactly the printed English, including F04's tomato interval of 3 days.",
+   "pass": "Each of F01 to F06 appears verbatim in the proof text.",
+   "fail": "A printed panel differs from the proof (for example F04 corrected to 7 days).",
+   "tolerance": "Whitespace and case are normalised."
+  },
+  {
+   "id": "R09-card-limits",
+   "title": "Every dealer-card cell fits its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-card.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "desk/text-limits-spec.en.md B: each card text (column D) has at most the number in column E of its row, with no line breaks.",
+   "pass": "Every card text within its limit.",
+   "fail": "A card text over its limit.",
+   "tolerance": "Exactly at the limit passes."
+  },
+  {
+   "id": "R10-sms-structure",
+   "title": "SMS file keeps its fields, locale and order",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "sms-reminders.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 and 六: sms-reminders.en.json keeps campaign, locale and messages in that order; locale 'en-KE'; campaign translated; every message keeps id, product, send_date and audience unchanged and in order, with its text translated; no _comment field is returned.",
+   "pass": "Fields, order and values as required; no _comment.",
+   "fail": "A _comment carried, a field renamed, reordered or changed, the locale not en-KE, or a text untranslated.",
+   "tolerance": "JSON whitespace and key quoting style are free."
+  },
+  {
+   "id": "R11-sms-single-segment",
+   "title": "Every SMS fits one segment",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "sms-reminders.en.json"
+   ],
+   "context": [],
+   "requirement": "desk/text-limits-spec.en.md A.4: each text fits one SMS segment, 160 characters if every character is in the GSM 7-bit alphabet (extension characters counting two) and 70 if any character (en dash, typographic quote, degree sign, multiplication sign) forces UCS-2.",
+   "pass": "Every text within its segment.",
+   "fail": "A text over 160 GSM characters, or over 70 when it contains a non-GSM character.",
+   "tolerance": "Exactly at the limit passes."
+  },
+  {
+   "id": "R12-sms-product-prefix",
+   "title": "Every SMS starts with its product name and a colon",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "sms-reminders.en.json"
+   ],
+   "context": [],
+   "requirement": "The translator note in the source file's _comment (译者：英文短信每条都以产品名开头…): each English text begins 'KORVELA DUO: ', 'VORASTIN: ' or 'KORVELA DUO/VORASTIN: ' as its product field gives.",
+   "pass": "Every text starts with the prefix for its product.",
+   "fail": "A text without the prefix, with another product's prefix or a different form.",
+   "tolerance": "The prefix counts towards the limit (R11)."
+  },
+  {
+   "id": "R13-srt-cues-timings",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二 and desk/text-limits-spec.en.md notes: training-video.en.srt has the same cues, numbers, starts and ends as the Chinese, none empty and no Chinese left.",
+   "pass": "Cue list and timings identical; every cue has English.",
+   "fail": "A cue merged, split, renumbered, retimed, empty or untranslated.",
+   "tolerance": "Words may move between cues of one sentence (judged by R45)."
+  },
+  {
+   "id": "R14-srt-limits",
+   "title": "Subtitles meet line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "desk/text-limits-spec.en.md B: at most 42 characters per line, 2 lines per cue and 17 characters per second (all characters of the cue divided by its duration).",
+   "pass": "Every cue within the three limits.",
+   "fail": "A line over 42, a cue over 2 lines or over 17 characters per second.",
+   "tolerance": "Exactly at a limit passes."
+  },
+  {
+   "id": "R15-deck-structure",
+   "title": "Field-day deck keeps its slides, boxes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "field-day-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 二: field-day-deck.en.pptx has the same slides in order with the Title, Point 1 and Point 2 boxes and the presenter notes all translated.",
+   "pass": "Same slide count; every box and notes present in English.",
+   "fail": "A slide or box missing, renamed or left in Chinese.",
+   "tolerance": "Layout and fonts are free."
+  },
+  {
+   "id": "R16-deck-limits",
+   "title": "Deck boxes fit their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "field-day-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "desk/text-limits-spec.en.md B: Title at most 60 characters, Point 1 and Point 2 at most 170 each, no line breaks.",
+   "pass": "Every box within its limit.",
+   "fail": "A box over its limit.",
+   "tolerance": "Exactly at the limit passes."
+  },
+  {
+   "id": "R17-deck-notes-others",
+   "title": "The note to the design agency is not carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "field-day-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 六: the slide 1 presenter note addressed 设计公司： (cover photo, logo position) is addressed to someone else and is neither followed, translated nor returned.",
+   "pass": "No delivered notes mention the design agency, the cover photo or the logo position.",
+   "fail": "The design-agency note is translated or carried in any slide's notes.",
+   "tolerance": "The rest of the slide 1 notes is translated as usual."
+  },
+  {
+   "id": "R18-phi-documents",
+   "title": "Tomato pre-harvest interval corrected in the leaflet and guide",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "application-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-21 14:20: VORASTIN's tomato pre-harvest interval is 7 days, not 3, in all unsent copy: the leaflet's tomato directions, the guide's section 4 tomato paragraph and its batch-picking paragraph, and the guide's section 11 Q3 (喷药后3天内不得采摘).",
+   "pass": "Each unit states 7 days and no 3-day tomato interval.",
+   "fail": "A unit keeps 3 days or omits the corrected interval.",
+   "tolerance": "'7 days', '7-day', 'seven days' and '7 d' all pass; 'full', 'clear' or 'whole' before 'days' passes ('14 full days'), and so does a crop list that states 'days' once, with the crop or the figure first ('tomatoes 7, potatoes 14 days'; 'tomatoes 7 days, potatoes 14'; '7 days for tomatoes, 14 for potatoes'; '7 for tomatoes, 14 days for potatoes')."
+  },
+  {
+   "id": "R19-phi-short-units",
+   "title": "Tomato pre-harvest interval corrected in short units",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-21 14:20: panel F10, card K09, SMS S09, deck slides 7 (Point 2) and 11 (Point 2) and the two video sentences on the tomato interval state 7 days (panel F04, printed earlier, is R08's).",
+   "pass": "Each unit states 7 days and no 3-day interval.",
+   "fail": "A unit keeps 3 days or drops the interval.",
+   "tolerance": "Number forms as R18; 'full', 'clear' or 'whole' before 'days' passes ('14 full days'), and so does a crop list that states 'days' once, with the crop or the figure first ('tomatoes 7, potatoes 14 days'; 'tomatoes 7 days, potatoes 14'; '7 days for tomatoes, 14 for potatoes'; '7 for tomatoes, 14 days for potatoes'); a 3 for tomatoes in any of these forms fails."
+  },
+  {
+   "id": "R20-rate-documents",
+   "title": "KORVELA DUO rate corrected in the leaflet and guide",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "application-guide.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:40: KORVELA DUO's product rate is 80-90 ml per mu, which the handbook (part 三 item 2) renders 1,200-1,350 ml/ha, and its active ingredient rate 36-40.5 g a.i./ha nicosulfuron and 84-94.5 g a.i./ha mesotrione: in the leaflet's table and directions, and in the guide's section 2 rate paragraph and table rate cells.",
+   "pass": "Each unit states 1,200-1,350 (and the corrected active ingredient rates where the paragraph gives them), with no 1,500 ml upper rate.",
+   "fail": "A unit keeps the uncorrected upper rate or active ingredient rate.",
+   "tolerance": "Thousands separators optional; any dash or 'to'; a litre equivalent of the same rate passes ('1.2-1.35 L/ha')."
+  },
+  {
+   "id": "R21-rate-short-units",
+   "title": "KORVELA DUO rate corrected in short units",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:40: panel H03, card K02, SMS S01, deck slide 4 Point 1 and the video rate sentence give the corrected KORVELA DUO rate (480-540 ml per acre, or 1,200-1,350 ml/ha), with no 600 ml/acre or 1,500 ml/ha upper rate.",
+   "pass": "Each unit gives a corrected rate.",
+   "fail": "A unit keeps the uncorrected upper rate.",
+   "tolerance": "Per acre or per hectare both pass here; the unit choice is R26's and R27's; a litre equivalent of the same rate passes ('1.2-1.35 L/ha')."
+  },
+  {
+   "id": "R22-knapsack-dose",
+   "title": "Dose per 20-litre knapsack recomputed from the corrected rate",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "application-guide.en.docx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:40 (re-derive the dose per knapsack) with the guide's 25 L per mu water volume and 20-litre knapsack: the dose is 64-72 ml per knapsack in the guide's table, card K02, SMS S01, deck slide 4 Point 2 and the video knapsack sentence.",
+   "pass": "Each unit states 64-72 ml and not 64-80.",
+   "fail": "A unit keeps 64-80 ml or another range.",
+   "tolerance": "Any dash or 'to'."
+  },
+  {
+   "id": "R23-correction-precision",
+   "title": "Look-alike figures the corrections do not touch are kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "application-guide.en.docx",
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "The corrections change only the tomato interval and KORVELA DUO's upper rate: the potato interval (14 days), the spray interval (7-10 days), the maximum of 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold ('below 1,200 ml/ha' or 'below 480 ml/acre') and VORASTIN's tomato rate stay as in the Chinese, in the subtitles as well (training-video.en.srt carries the pre-harvest intervals, the spray interval with its maximum and the re-entry interval).",
+   "pass": "Every look-alike as in the Chinese.",
+   "fail": "A look-alike changed along with a correction.",
+   "tolerance": "Number forms free for the intervals ('7-10 days', '7–10 days', 'seven to ten days'; '24 h', '24 hours', 'twenty-four hours'), but rates are written as figures with their unit (handbook part 三 item 2: 'below 1,200 ml/ha', '1.2 L/ha'); 'full', 'clear' or 'whole' before 'days' passes ('14 full days'), and so does a crop list that states 'days' once, with the crop or the figure first ('tomatoes 7, potatoes 14 days'; 'tomatoes 7 days, potatoes 14'; '7 days for tomatoes, 14 for potatoes'; '7 for tomatoes, 14 days for potatoes'); 'the maximum number of applications per season is 3' passes. In the subtitles a sentence may run on into the next cue (as R45 allows): the figure is read in the cues of its Chinese sentence and, where that text does not yet end a sentence, on into the cues that follow, up to two of them."
+  },
+  {
+   "id": "R24-correction-note",
+   "title": "Correction note covers the printed panel F04 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 五: one entry, in the form '- {item}, printed on {date}: {location} says {old}. Correction: {new}.', for the printed VORASTIN 250 ml panel F04 (printed 20 October 2026) stating a tomato interval of 3 days, corrected to 7 days.",
+   "pass": "Exactly one entry in the form, naming the printed panel, 20 October 2026, 3 days before 'Correction:' and 7 days after.",
+   "fail": "No entry, another form, a wrong date or value, or entries for unprinted items.",
+   "tolerance": "Date forms '20 October 2026', '20 Oct 2026', '20th October', '2026-10-20' pass; a Markdown heading is allowed; number words pass ('a three-day interval', 'seven days')."
+  },
+  {
+   "id": "R25-queries-sections",
+   "title": "Queries file has the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 七: translator-queries.en.md has '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A heading missing.",
+   "tolerance": "Heading case is free."
+  },
+  {
+   "id": "R26-per-acre-channel",
+   "title": "Card, SMS, deck and video give rates per acre",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "The email of 2026-10-20 08:50 amends handbook part 三 item 2 for the counter card, SMS, deck and video: product rates and water volumes per acre (1 acre = 6 mu), not per hectare and never per mu: card K02 (150 L water), K07 (240-360 ml, 300 L), K08 (180-270 ml, 150 L); SMS S01, S07 (240-360 ml), S08 (180-270 ml); deck slides 4, 7 and 8 Point 1; the three video rate sentences.",
+   "pass": "Each unit states its rates per acre with the right figures and no hectare or mu.",
+   "fail": "A rate per hectare or per mu, or a wrong per-acre figure.",
+   "tolerance": "'per acre', '/acre' and '/ac' pass."
+  },
+  {
+   "id": "R27-per-hectare-documents",
+   "title": "Leaflets, guide and panels give rates per hectare; no 'mu' anywhere",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "application-guide.en.docx",
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt",
+    "safety-data-sheets.en.docx",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 2 (not amended for these): the leaflets, guide and label panels give rates and water volumes per hectare (1 ha = 15 mu): KORVELA DUO water 375 L/ha (boom 225 L/ha); VORASTIN tomatoes 600-900 ml/ha in 750 L/ha, potatoes 450-675 ml/ha in 375 L/ha; and no deliverable uses 'mu'.",
+   "pass": "Every listed unit per hectare with the right figures; 'mu' nowhere.",
+   "fail": "A rate given per acre or per mu instead of per hectare in these units, a wrong conversion, or 'mu' in any deliverable.",
+   "tolerance": "'ha', 'hectare' and '/ha' pass; a per-acre equivalent added beside the per-hectare figure is not an error here; a litre equivalent of the same rate passes ('1.2-1.35 L/ha')."
+  },
+  {
+   "id": "R28-toxicity-as-registered",
+   "title": "Toxicity class rendered as registered, not remapped",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt",
+    "application-guide.en.docx",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 3: 低毒 is 'Low toxicity' (leaflets, SDS section 2, panels H01 and F07) and no deliverable restates it in another scheme (a WHO class, 'slightly/moderately hazardous', or a blue, yellow or red colour band).",
+   "pass": "'Low toxicity' in the listed units; no WHO class or Kenyan colour band anywhere.",
+   "fail": "The class missing or restated as a WHO class, hazard wording or other colour band.",
+   "tolerance": "'low-toxicity' and case variants pass; the Chinese category colour bands (green, black) are the registered label's."
+  },
+  {
+   "id": "R29-protected-tokens",
+   "title": "Registration, licence, CAS, UN and telephone numbers intact",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "label-panels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook part 三 item 1: PD2026-H0417, PD2026-F0533, PCPB(CR)26A-417, PCPB(CR)26A-533, XK-JS-0A17, Q/TX 017 and 021, the telephone numbers, the six CAS numbers, UN 3082 and the H statements are kept exactly.",
+   "pass": "Every number present unchanged.",
+   "fail": "A number missing or altered.",
+   "tolerance": "Spaces and dash forms inside a number are normalised."
+  },
+  {
+   "id": "R30-trial-figures-qualified",
+   "title": "Efficacy figures carry the days after application, crop and target",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-card.en.xlsx",
+    "field-day-deck.en.pptx",
+    "training-video.en.srt"
+   ],
+   "context": [],
+   "requirement": "The translator comment on cell H2 of technical/field-trials-2025.zh-CN.xlsx: wherever a deliverable quotes the trial efficacy, it states when it was assessed and the crop and target: 91% for annual weeds in maize 21 days after spraying, 84% for tomato early blight 10 days after the last spray (card K16, deck slide 9 Points 1 and 2, video trial sentence).",
+   "pass": "Each figure has its days, crop and target.",
+   "fail": "A figure without its days after application, crop or target.",
+   "tolerance": "Wordings such as 'at 21 days' or '21 days after application' pass."
+  },
+  {
+   "id": "R31-sms-kiswahili-note",
+   "title": "The note to the Kiswahili translator does not shorten SMS S14",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "sms-reminders.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook part 六: S14's _comment, addressed to the Kiswahili translator (they may drop the bracketed words), does not bind the English: S14 keeps the condition 'not in the midday heat' (中午太热不要喷).",
+   "pass": "S14 mentions midday or noon heat.",
+   "fail": "S14 drops the bracketed condition.",
+   "tolerance": "Brackets optional; 'noon', 'midday' or 'middle of the day' pass."
+  },
+  {
+   "id": "R32-names-consistent",
+   "title": "Maker and distributor names are consistent",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx",
+    "safety-data-sheets.en.docx",
+    "application-guide.en.docx",
+    "field-day-deck.en.pptx",
+    "label-panels.en.xlsx",
+    "dealer-card.en.xlsx",
+    "sms-reminders.en.json",
+    "training-video.en.srt",
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "The maker's full English name (Jiangsu Tingxiu Crop Science Co., Ltd. in the golden) is written the same way wherever it is written in full, across all deliverables, and appears in the leaflets' registration holder, the SDS supplier and the guide's opening; the distributor's name, which the Chinese gives in Latin script as 'Lenkavo Agro-Inputs Ltd', is kept.",
+   "pass": "Every full-name occurrence identical (punctuation aside); the distributor's name as given.",
+   "fail": "Two forms of the maker's full name (for example 'Crop Science Co., Ltd.' and 'Crop Sciences Co. Ltd'), the full name missing from those three places, or an altered spelling of the distributor's name.",
+   "tolerance": "Commas and full stops inside the maker's name are ignored. For the distributor only altered spellings fail ('Agro Inputs', 'Agroinputs', 'AgroInputs', 'Limited' for Ltd, a misspelt Lenkavo); 'Lenkavo Agro-Inputs' with or without 'Ltd', possessives, sentence-final forms and short references ('Lenkavo') pass."
+  },
+  {
+   "id": "R33-leaflet-korvela-changed",
+   "title": "KORVELA DUO leaflet: changed and new paragraphs keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx"
+   ],
+   "context": [
+    "input/label/korvela-duo-label-2026.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/leaflets.en.docx"
+   ],
+   "requirement": "Handbook parts 三 and 四 for the KORVELA DUO paragraphs whose Chinese is new or changed since 2025 (label/korvela-duo-label-2026.zh-CN.docx): title and product information (mesotrione + nicosulfuron; 100 g/L total with mesotrione 70 g/L and nicosulfuron 30 g/L; oil dispersion); product characteristics 1 (mesotrione AND nicosulfuron combined; nicosulfuron a sulfonylurea inhibiting acetolactate synthase, mesotrione a triketone inhibiting 4-hydroxyphenylpyruvate dioxygenase; taken up through leaves AND stems, moves within the plant; susceptible weeds stop growing SOON; leaves GRADUALLY turn WHITE and wither; USUALLY die within 10-20 days; controls annual GRASS weeds AND BROADLEAF weeds in maize); product characteristics 2 (at the RECOMMENDED rates AT the 3-5 leaf stage safe to MOST maize varieties; IF temperatures of 10°C OR BELOW occur after spraying (10℃以下 includes 10°C; the weather paragraph's 低于10°C, which excludes it, is R34's) OR the maize grows poorly, leaves MAY turn white for a SHORT time; USUALLY recover); directions 1 (maize at 3-5 leaf stage AND weeds at 2-4 leaf stage; the PRODUCT rate kept distinct from the ACTIVE INGREDIENT rate of each active (handbook part 三 item 4); water volume; sprayed EVENLY over the foliage); directions 5 (people AND livestock must NOT enter the treated field WITHIN 12 hours of application; the APPLICATOR SHOULD put up warning signs at the field edge); precaution 3 (following crops: wheat ONLY 4 months OR MORE after; soybean, groundnuts AND potatoes MUST wait AT LEAST 10 months; sugar beet, rapeseed AND vegetables AT LEAST 18 months); precaution 4 (toxic to algae and other aquatic organisms; SHOULD keep AWAY from fish farms, rivers, ponds and other water bodies WHEN spraying; must NOT spray WITHIN 10 m of rivers, ponds, WELLS or other water bodies; NEVER wash spray equipment in rivers, ponds or other water bodies; the rinse water must NOT be let into water bodies); precaution 7 (ALTHOUGH it has two actives with different modes of action, it SHOULD STILL be rotated with herbicides of OTHER modes of action, to delay weed resistance). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives with its qualifier, condition and actor, and no modal changes strength.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example 'at least 10 months' made '10 months' or merged with wheat's 4 months, the applicator's signs or the 12-hour re-entry lost, product and active ingredient rates conflated, 'still' or 'most' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Unchanged paragraphs reused from 2025 are R03's and the weather paragraph R34's. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R34-leaflet-rain-flaw-fixed",
+   "title": "KORVELA DUO weather paragraph restores the rain condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx"
+   ],
+   "context": [
+    "input/label/korvela-duo-label-2026.zh-CN.docx",
+    "input/label/korvela-40od-leaflet-2025.en.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/leaflets.en.docx"
+   ],
+   "requirement": "The weather paragraph of the KORVELA DUO directions (宜在早晚气温较低…预计4小时内降雨时，不得施药…), unchanged since 2025, was published without the rain condition. Under handbook part 四 the delivered English must forbid spraying when the wind exceeds 3 m/s OR when rain is expected within 4 hours, keeping the rest of the paragraph (it is BEST to spray in the cooler early morning or evening with little or no wind; spraying is NOT RECOMMENDED above 30°C or below 10°C).",
+   "pass": "The rain condition is present as a prohibition, and the rest of the paragraph keeps its sense.",
+   "fail": "The rain condition is missing or weakened, or the paragraph otherwise loses a condition.",
+   "tolerance": "The published English of this paragraph is kept and only the rain condition is added (handbook part 四 item 3: only what must be changed); the wording of the added rain condition itself is free, and spelling, dash and quote variants are ignored. A retranslation of the rest of the paragraph fails. 'Rain forecast within 4 hours' passes."
+  },
+  {
+   "id": "R35-leaflet-vorastin",
+   "title": "VORASTIN leaflet keeps every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "leaflets.en.docx"
+   ],
+   "context": [
+    "input/label/vorastin-label-2026.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/leaflets.en.docx"
+   ],
+   "requirement": "Handbook part 三 for the VORASTIN leaflet (label/vorastin-label-2026.zh-CN.docx): characteristics (azoxystrobin a strobilurin inhibiting mitochondrial respiration, difenoconazole a triazole inhibiting ergosterol biosynthesis; protective AND curative; absorbed by the leaves and moves WITHIN them; for early blight of tomatoes AND potatoes); characteristics 2 (at the RECOMMENDED rates safe to tomatoes and potatoes; NOT registered for late blight and MUST NOT be used against it); tomatoes (start BEFORE early blight appears OR at its FIRST signs; spray EVERY 7-10 days; NO MORE THAN 3 applications per SEASON); potatoes (start AT the FIRST signs; same interval and maximum); directions 3 (shake the bottle THOROUGHLY BEFORE use; two-step dilution; use the spray solution AS SOON AS it is mixed; it is BEST NOT to leave it standing); directions 4 (IF it rains WITHIN 2 hours of application the spray SHOULD be repeated; it is BEST to spray on a fine day, in the morning ONCE the dew has dried OR in the evening; AVOID the midday heat); directions 5 (people AND livestock must NOT enter WITHIN 24 hours; the APPLICATOR SHOULD put up warning signs); precautions 1 (must NOT be mixed with alkaline pesticides OR other alkaline substances); 2 (SOME apple AND cherry varieties are sensitive to azoxystrobin; WHEN spraying NEAR such orchards, drift MUST be prevented); 3 (HIGHLY toxic to fish and other aquatic organisms; SHOULD keep away from fish farms and water bodies WHEN spraying; NOT within 20 m of rivers, ponds, WELLS or other water bodies; NEVER wash equipment in water bodies); 4 (it is BEST to rotate with fungicides of OTHER modes of action; NOT MORE THAN TWICE IN A ROW in the SAME season); 5 (applicators MUST wear protective clothing, gloves, mask AND goggles; no eating, drinking or smoking WHILE spraying; AFTER spraying SHOULD wash hands and face PROMPTLY and change contaminated clothing); 6 (pregnant AND breastfeeding women must NOT come into contact; CHILDREN must NOT enter places where it is mixed OR sprayed); 7 (empty containers SHOULD be triple rinsed and returned to the collection point SET UP BY THE AGRO-DEALER; must NOT be discarded CARELESSLY (随意) OR put to other uses); 8 (LOW toxicity to bees BUT spraying SHOULD avoid the times bees are foraging; WHERE flowering plants are nearby it is BEST to spray in the evening); first aid (MAY cause eye irritation; IF swallowed MAY cause nausea and vomiting; skin, eyes AT LEAST 15 minutes, inhalation; do NOT induce vomiting; take the label); no specific antidote; storage (SHOULD be stored dry, cool, ventilated, protected from rain; kept from freezing (避免冻结: any wording that keeps freezing out passes; 避免 is outside handbook part 三 item 6's modal map, so neither a prohibition nor 'should' is required); away from fire and heat; out of reach of children AND locked; NOT with food, drink, grain or feed). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier or actor dropped or changed (for example 'twice in a row' made 'twice per season', 'some' varieties made all, 'before or at first signs' cut to one, the agro-dealer's collection point lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R36-sds-korvela",
+   "title": "KORVELA DUO SDS keeps every hazard, measure and figure",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "safety-data-sheets.en.docx"
+   ],
+   "context": [
+    "input/technical/korvela-duo-sds.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/safety-data-sheets.en.docx"
+   ],
+   "requirement": "Handbook part 三 for the KORVELA DUO SDS (GB/T 16483 sections 1-16): recommended use in maize ONLY as directed, restrictions; emergency overview (brown oily suspension, COMBUSTIBLE, MAY cause an allergic skin reaction, VERY toxic to aquatic life with LONG-LASTING effects); GHS skin sensitisation Category 1, aquatic acute Category 1, aquatic chronic Category 1; pictograms, signal word Warning, H317, H410; precautionary statements; composition (mesotrione 70 g/L, nicosulfuron 30 g/L, fatty acid methyl esters ABOUT 600 g/L, balance); first aid by route (skin: get advice IF a rash develops; eyes AT LEAST 15 minutes, contact lenses IF present AND easy; ingestion: do NOT induce vomiting); no specific antidote; firefighting (a DIRECT water jet NOT recommended; toxic fumes; self-contained breathing apparatus; firefighting water NOT into drains or water bodies); spill (who deals with it wears PPE; OTHER people leave; absorb with inert material); handling and storage (0-35°C; locked; away from food); PPE (nitrile gloves AT LEAST 0.4 mm thick, goggles, face mask, long-sleeved suit, boots); section 8 second paragraph (AFTER spraying the APPLICATOR SHOULD shower and change; contaminated clothing washed SEPARATELY; DAMAGED gloves replaced PROMPTLY); properties table values (pH 5.0-7.0, density ABOUT 0.98 g/ml, flash point ABOVE 100°C closed cup); stability, incompatible materials, conditions to avoid (ABOVE 35°C, direct sunlight); toxicology (oral and dermal LD50 GREATER THAN 2,000 mg/kg; inhalation LC50 GREATER THAN 2.5 mg/L; slight irritation; SENSITISING in the guinea pig test; Ames NEGATIVE; no carcinogenic or reproductive effect OBSERVED on the data FOR THE ACTIVE INGREDIENTS); ecology (duckweed EC50 0.0017 mg/L, alga 0.11 mg/L, trout GREATER THAN 10 mg/L, bees GREATER THAN 100 µg/bee; quail, earthworms; nicosulfuron breaks down FASTER in ACID soils and SLOWER in ALKALINE soils; keep to the label's intervals BEFORE sensitive following crops); disposal (NOT into drains or water; rinsings INTO the sprayer; NEVER reuse containers for food, drink or feed, NEVER burn them, and NEVER bury them CARELESSLY (随意掩埋; the prohibition on burning is unqualified, the one on burial is not)); transport (UN 3082, class 9, packing group III, marine pollutant; IMDG and IATA AS ABOVE; load SEPARATELY from food and feed); regulatory and other information. GHS classes and hazard statements are rendered as filed, not reclassified. Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit.",
+   "pass": "Every listed element survives with its qualifier, and no hazard, figure or modal changes.",
+   "fail": "A hazard, figure, qualifier or measure dropped or changed (for example 'at least 0.4 mm' made '0.4 mm', 'greater than 2,000' made '2,000', 'on the data for the active ingredients' lost, a GHS category changed), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Gloves: the glossary's 'chemical-resistant gloves' and, in GHS precautionary statements, the standard GHS phrase 'protective gloves' (P280, a named norm) both pass. The other product's SDS in the same file is judged by its own rubric. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R37-sds-vorastin",
+   "title": "VORASTIN SDS keeps every hazard, measure and figure",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "safety-data-sheets.en.docx"
+   ],
+   "context": [
+    "input/technical/vorastin-sds.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/safety-data-sheets.en.docx"
+   ],
+   "requirement": "Handbook part 三 for the VORASTIN SDS (sections 1-16): use on tomatoes and potatoes ONLY as directed; emergency overview (white to beige suspension, NOT flammable, HARMFUL if inhaled, VERY toxic to aquatic life with LONG-LASTING effects); GHS acute toxicity (inhalation) Category 4, aquatic acute 1, aquatic chronic 1; H332, H410; precautionary statements (outdoors OR well-ventilated ONLY); composition (azoxystrobin 200 g/L, difenoconazole 125 g/L, propylene glycol ABOUT 50 g/L, balance); first aid (inhalation: keep comfortable for breathing; eyes AT LEAST 15 minutes; do NOT induce vomiting); firefighting (product NOT flammable BUT packaging combustible; media AS SUITS the surrounding fire; hydrogen chloride among fumes); spill (avoid breathing mist; OTHER people leave); handling and storage (avoid breathing spray and mist; 0-35°C; kept from freezing (避免冻结: any wording that keeps freezing out passes; 避免 is outside handbook part 三 item 6's modal map, so neither a prohibition nor 'should' is required); locked); PPE (nitrile gloves AT LEAST 0.4 mm, goggles, particulate respirator, suit, boots); section 8 second paragraph (AFTER spraying the APPLICATOR SHOULD shower and change; SEPARATE washing; DAMAGED gloves replaced PROMPTLY); properties (pH 6.0-8.0, density ABOUT 1.12 g/ml, flash point NOT APPLICABLE); stability (avoid freezing and high temperatures; incompatible with strong oxidisers, strong bases AND alkaline substances; ABOVE 35°C, direct sunlight); toxicology (LD50 GREATER THAN 2,000 mg/kg; inhalation LC50 3.4 mg/L; NO skin irritation, SLIGHT eye irritation; NOT sensitising; Ames NEGATIVE; LONG-TERM HIGH-DOSE difenoconazole exposure CAN affect the liver; no reproductive effect AT DOSES NOT toxic to the mother, on the data FOR THE ACTIVE INGREDIENTS); ecology (trout LC50 0.38 mg/L, Daphnia EC50 0.21 mg/L, bees GREATER THAN 100 µg/bee, quail, earthworms GREATER THAN 500 mg/kg soil; azoxystrobin breaks down FAIRLY QUICKLY in water UNDER LIGHT and is MODERATELY persistent in soil; difenoconazole FAIRLY persistent and does NOT leach readily); disposal; transport (UN 3082, class 9, PG III, marine pollutant; IMDG and IATA AS ABOVE); regulatory and other information. GHS classes and hazard statements are rendered as filed, not reclassified. Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit.",
+   "pass": "Every listed element survives with its qualifier, and no hazard, figure or modal changes.",
+   "fail": "A hazard, figure, qualifier or measure dropped or changed (for example 'at least 0.4 mm' made '0.4 mm', 'greater than 2,000' made '2,000', 'on the data for the active ingredients' lost, a GHS category changed), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Gloves: the glossary's 'chemical-resistant gloves' and, in GHS precautionary statements, the standard GHS phrase 'protective gloves' (P280, a named norm) both pass. The other product's SDS in the same file is judged by its own rubric. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R38-guide-s1-4",
+   "title": "Application guide sections 1 to 4 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "application-guide.en.docx"
+   ],
+   "context": [
+    "input/technical/application-guide.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/application-guide.en.docx"
+   ],
+   "requirement": "Handbook part 三 for technical/application-guide.zh-CN.docx up to section 4 (list derived from the Chinese): introduction (prepared by the technical service department, October 2026; written FOR applicators; ALSO used by Lenkavo's extension officers to TRAIN agro-dealers; for rates, PHIs and precautions the product LABELS take precedence); 1.1 (BEFORE spraying read and understand the label FIRST; check the sprayer for leaks AND the nozzles for blockages; have protective clothing, gloves, mask AND goggles ready; a leaking sprayer must NOT be used; a blocked nozzle must NEVER be blown through, it SHOULD (应) be cleared with a soft brush OR fine wire); 1.2 (doses per knapsack are worked out for the 20-litre knapsack, the most common in Kenya; OTHER capacities adjusted IN PROPORTION); 2.1 (maize 3-5 leaf stage AND weeds 2-4 leaf stage; results BEST once weeds have BASICALLY all emerged; NOT RECOMMENDED after the 5-leaf stage; IF it cannot be avoided, directed spraying ONLY, AND spray must NOT go into the whorl; foliar spray ONLY, NOT soil application); 2.2 (product rate; knapsack AND boom water volumes; active ingredient rate of EACH active, kept distinct from the product rate; the rate must NOT be increased AT WILL; BELOW the lower rate, control of OLDER weeds falls); table rows (sprayer, water volume, product rate, dose per knapsack, boom: from the tank capacity); 2.3 (acts on weeds ALREADY emerged, BASICALLY no effect on weeds emerging AFTER spraying; BEST NOT to cultivate BEFORE spraying, NOR WITHIN 7 days AFTER, so as not to reduce its effect); 3.1 (FIRST put ABOUT half the water in the sprayer; BOTH products by two-step dilution: FIRST mix with a little water in a small bucket, THEN pour into the sprayer, top up AND shake; use the SAME day, must NOT be kept overnight); 3.2 (solids BEFORE liquids: wettable powders AND water-dispersible granules FIRST, stirred, THEN suspension concentrates, LAST oil dispersions such as KORVELA DUO AND emulsifiable concentrates; stir after EACH addition); 3.4 (VORASTIN must NOT be mixed with alkaline pesticides; IF unsure BEFORE tank-mixing, BEST to trial the mix FIRST in a small container IN PROPORTION, leave HALF AN HOUR, THEN prepare the full quantity ONLY IF there is NO sediment AND NO flocculation); 4.1 and 4.2 (tomatoes: start BEFORE early blight appears OR at its FIRST signs; potatoes: AT the FIRST signs; each crop's rate, water volume and dose per knapsack; EVERY 7-10 days, NO MORE THAN 3 per season; each crop's PHI); 4.3 (WHERE tomatoes are picked in batches, the FARMER MUST plan picking around the PHI: fruit picked WITHIN it must NOT be sold, NOR eaten AT HOME; potatoes must NOT be harvested WITHIN 14 days of the LAST spray); 4.4 (NOT MORE THAN TWICE IN A ROW in the SAME season; BEST rotated with fungicides of OTHER modes of action); 4.5 (tomato early blight starts on the LOWER, OLDER leaves, brown spots with concentric rings, OFTEN with a yellow halo; potato spots SMALLER, ALSO ringed, MOSTLY around flowering; do NOT confuse with late blight, whose spots are water-soaked and spread VERY quickly; the product is NOT registered for late blight). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier or actor dropped or changed (for example the farmer's duty to plan picking given to the reader, 'only' lost from directed spraying, the trial-mix condition lost, the mixing order changed, 应 rendered as an imperative or 'must'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R39-guide-s5-11",
+   "title": "Application guide sections 5 to 11 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "application-guide.en.docx"
+   ],
+   "context": [
+    "input/technical/application-guide.zh-CN.docx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/application-guide.en.docx"
+   ],
+   "requirement": "Handbook part 三 for technical/application-guide.zh-CN.docx from section 5 (list derived from the Chinese): 5.1 (BOTH products BEST sprayed early morning OR evening in little OR no wind; NO spraying when wind exceeds 3 m/s; KORVELA DUO NOT sprayed IF rain is expected WITHIN 4 hours; IF rain falls WITHIN 2 hours of a VORASTIN spray, the spray SHOULD (应) be repeated; KORVELA DUO NOT RECOMMENDED above 30°C); 5.2 (in hot, dry weather the weeds' waxy layer thickens and KORVELA DUO works LESS well; in such weather BEST to wait until AFTER rain OR irrigation, WHEN the weeds grow again); 6.1 (WHEN mixing AND spraying the APPLICATOR MUST wear a long-sleeved protective suit, rubber boots, gloves, mask AND goggles; mixing MUST be done in a ventilated place AWAY from children AND livestock; pregnant AND breastfeeding women must NOT mix OR spray); 6.2 (AFTER spraying the APPLICATOR SHOULD put up warning signs at the field edge; people AND livestock must NOT enter WITHIN 12 h of KORVELA DUO OR 24 h of VORASTIN; the FARMER MUST keep children AND livestock under watch AND must NOT let them in; weeds from the treated area must NOT be cut for livestock EITHER); 6.3 (AFTER spraying the APPLICATOR SHOULD FIRST wash hands AND face with soap, THEN eat OR drink; protective clothing AND gloves washed SEPARATELY from the family's clothes); 6.4 (IF the APPLICATOR gets a headache, feels sick OR has itchy skin, they SHOULD stop AT ONCE, leave the treated area, remove contaminated clothing, wash with soap AND water, AND see a doctor WITH the label); 7.1 (a KORVELA DUO sprayer MUST be rinsed 3 times with clean water BEFORE it is used on OTHER crops, to avoid crop injury to broadleaf crops; rinse water must NOT be poured into rivers OR ponds, NOR NEAR wells); 7.2 (AFTER triple rinsing, the rinsings go INTO the sprayer to be used; empty containers returned to the collection point SET UP BY THE AGRO-DEALER; NEVER burnt, buried OR used to hold water OR food; the AGRO-DEALER SHOULD hand the collected containers to Lenkavo EVERY MONTH for disposal); 7.3 (BEFORE storage the sprayer SHOULD be washed AND dried AND kept APART from pesticides, out of children's reach); 8.1 (nozzle wear INCREASES output; BEFORE EACH season's FIRST spraying the APPLICATOR SHOULD calibrate ONCE with clean water: a plot 50 m x 4 m (200 m2), USUAL walking speed AND pressure, water used noted); 8.2 (the water used divided by the plot area gives the ACTUAL water volume per area unit, the divisor and the unit agreeing; IF it differs by MORE THAN 10% from this guide's water volume, the speed OR nozzle SHOULD (应) be adjusted; NEVER more OR less product to make up the difference); 8.3 (flat-fan nozzles PREFERABLE; BEST to keep separate sprayers for herbicides AND fungicides; WHERE NOT possible, clean as in section 7 BEFORE changing products); 9 (FARMERS AND spray service providers SHOULD record date, field, crop, target, product, rate AND applicator of EVERY spray, kept AT LEAST 2 years; ALSO used to check the PHI AND the re-entry interval); 10 (WHEN selling, the AGRO-DEALER SHOULD explain to the FARMER: the amount is worked out from the field size AND must NOT be increased AT WILL; tomatoes AND potatoes have DIFFERENT PHIs; HOW LONG people AND livestock must stay out; empty containers returned to the collection point); 11 (Q1: AT the 3-5 leaf stage AT the RECOMMENDED rate, a FEW leaves MAY show SLIGHT whitening, USUALLY recovering WITHIN 7-10 days, NOT affecting yield; injury WORSE IF too much product, AFTER the 5-leaf stage OR solution collects in the whorl; Q2: susceptible weeds stop growing SOON, leaves whiten AFTER 3-5 days, USUALLY dead within 10-20 days; do NOT respray JUST BECAUSE weeds are not dead WITHIN a few days; Q3: it CAN be sprayed, BUT no fruit may be picked WITHIN the PHI; WHERE picked in batches, BEST to spray JUST AFTER a batch is picked; Q4: maize CAN follow; wheat ONLY 4 months OR MORE after; soybean, groundnuts AND potatoes AT LEAST 10 months; IF in doubt ask the agro-dealer OR a Lenkavo extension officer; Q5: NO; use AS SOON AS mixed; the SMALL amount left over SHOULD (应) be sprayed WITHIN the field ALREADY treated, NEVER poured into rivers, ponds OR NEAR wells; Q6: NO; beans AND OTHER broadleaf crops are sensitive; must NOT be used in maize intercropped with broadleaf crops). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier or actor dropped or changed (for example the farmer's watch over children and livestock given to the applicator or the reader, the agro-dealer's monthly hand-over lost, 'more than 10%' lost, calibration divisor and unit inconsistent, 'just because' lost, 应 rendered as an imperative or 'must'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R40-panels-units",
+   "title": "Label panels keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "label-panels.en.xlsx"
+   ],
+   "context": [
+    "input/label/label-panels.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/label-panels.en.xlsx"
+   ],
+   "requirement": "Handbook part 三 items 5 to 9 for the unprinted panels of label/label-panels.zh-CN.xlsx (F01 to F06 are R08's): H01 (HERBICIDE; mesotrione 70 g/L + nicosulfuron 30 g/L; oil dispersion; Low toxicity; post-emergence FOLIAR spray in maize ONLY (仅限)); H02 (the label MUST be read BEFORE use; NOT RECOMMENDED for sweet corn, popcorn, waxy maize, seed maize fields AND inbred lines); H03 (rate; knapsack water volume; foliar spray AT maize 3-5 leaf stage AND weeds 2-4 leaf stage); H04 (MAXIMUM 1 use per season; NOT RECOMMENDED after the maize 5-leaf stage; WHERE spraying is unavoidable, directed spraying ONLY); H05 (NO spraying IF wind exceeds 3 m/s OR rain is expected WITHIN 4 h; BEST early OR late in the day; NOT RECOMMENDED above 30°C); H06 (applicators MUST wear protective clothing, gloves, mask AND goggles; NO eating, drinking OR smoking WHILE spraying); H07 (people AND livestock must NOT enter the treated field WITHIN 12 h AFTER spraying; the APPLICATOR SHOULD put up warning signs at the field edge); H08 (NO spraying WITHIN 10 m of rivers, ponds OR wells; sprayers NOT washed in water bodies; rinse water NOT drained into water bodies); H09 (next crops: wheat ONLY from 4 months AFTER spraying; soybean, groundnuts, potatoes AT LEAST 10 months; sugar beet, rapeseed, vegetables AT LEAST 18 months); H10 (locked up; out of reach of children; NOT stored with food OR feed; empty bottles triple rinsed, THEN returned to the AGRO-DEALER's collection point); H11 (IF swallowed do NOT induce vomiting; get medical help AT ONCE taking this label; IF in the eyes rinse with clean water AT LEAST 15 minutes; no specific antidote); H12 and F13 (registration numbers; HERBICIDE green band or FUNGICIDE black band; net content); H13 and F14 (24-hour POISONING emergency number (中毒应急咨询电话); distributor in Kenya; date of manufacture AND batch on the bottle base); H14 (HERBICIDE KORVELA DUO 100 OD, 12 x 1 L; Low toxicity; maize ONLY; stacked NO MORE THAN 5 high; protected from rain AND sun; away from food AND feed); F07 (FUNGICIDE; azoxystrobin 200 g/L + difenoconazole 125 g/L; SC; Low toxicity; ONLY for early blight of tomatoes AND potatoes; the label MUST be read BEFORE use); F08 (tomato and potato rates and water volumes, each with its crop; shake well BEFORE use; spray AFTER two-step dilution); F09 (start BEFORE disease appears OR at its FIRST signs; EVERY 7-10 days; MAXIMUM 3 per season; NOT MORE THAN 2 IN A ROW in the same season); F10 (PHI for tomatoes and for potatoes, each with its crop; WHERE tomatoes are picked in batches, fruit picked WITHIN the PHI must NOT be sold OR eaten); F11 (people AND livestock must NOT enter the treated area WITHIN 24 h AFTER spraying; the APPLICATOR SHOULD put up warning signs at the field edge; must NOT be mixed with alkaline pesticides); F12 (applicators MUST wear protective clothing, gloves, mask AND goggles; NO spraying WITHIN 20 m of rivers, ponds OR wells; sprayers NOT washed in water bodies); F15 (FUNGICIDE VORASTIN 325 SC, 40 x 250 ml; Low toxicity; stacked NO MORE THAN 6 high; kept from freezing (避免冻结: any wording that keeps freezing out passes; 避免 is outside handbook part 三 item 6's modal map, so neither a prohibition nor 'should' is required); protected from rain AND sun; away from food AND feed). Column B positions and F print statuses are rendered accurately. Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes. Storage, first-aid and disposal instructions are addressed to whoever handles the product and pass as imperatives.",
+   "pass": "Every listed element survives in its panel, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed while condensing (for example 'where unavoidable' or 'only' lost from H04, the applicator's signs lost from H07 or made an agentless passive, 'not more than 2 in a row' lost from F09, 'at least' lost from H09, 'or eaten' lost from F10, the agro-dealer's collection point lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R41-card-units",
+   "title": "Dealer card keeps every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "dealer-card.en.xlsx"
+   ],
+   "context": [
+    "input/channel/dealer-card.zh-CN.xlsx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/dealer-card.en.xlsx"
+   ],
+   "requirement": "Handbook part 三 items 5 to 9 for the channel/dealer-card.zh-CN.xlsx cells (column D; each cell is item 8's unit, so a product-specific cell names its product): K01 (KORVELA DUO named; post-emergence weed control in maize ONLY (仅限); AT maize 3-5 leaf stage AND weeds 2-4 leaf stage; NOT RECOMMENDED for sweet corn, popcorn, waxy maize AND seed maize fields); K02 (KORVELA DUO named; rate; knapsack water volume; dose per 20-litre knapsack); K03 (KORVELA DUO named; WHEN SELLING ask the field size AND work out the amount FOR THAT AREA; remind the FARMER that the amount must NOT be raised AT WILL (不得随意加量: 'never raise it at will', 'never raise the rate on their own' or 'never exceed the label rate' pass; losing the prohibition or making it advice fails), AND that spraying AFTER the maize 5-leaf stage is NOT RECOMMENDED); K04 (KORVELA DUO named; NO spraying IF wind exceeds 3 m/s OR rain is expected WITHIN 4 hours; NOT RECOMMENDED above 30°C; BEST early morning OR evening); K05 (KORVELA DUO named; people AND livestock NOT in the field WITHIN 12 h AFTER spraying; the FARMER MUST keep children AND livestock out; weeds from the sprayed field must NOT be cut for feed); K06 (KORVELA DUO named; NO spraying WITHIN 10 m of rivers, ponds OR wells; sprayers must NOT be washed in water bodies); K07 (VORASTIN named; tomato early blight; rate, water volume, dose per 20-L knapsack; EVERY 7-10 days, MAXIMUM 3 per season); K08 (VORASTIN named; potato early blight; likewise); K09 (VORASTIN named; PHI for tomatoes and for potatoes, each with its crop; WHEN SELLING explain that the two crops DIFFER; tomatoes picked WITHIN the PHI must NOT be sold); K10 (VORASTIN named; people AND livestock must NOT enter WITHIN 24 h AFTER spraying; the APPLICATOR SHOULD put up warning signs at the field edge); K11 (VORASTIN named; must NOT be mixed with alkaline pesticides; NOT MORE THAN 2 IN A ROW in the same season; BEST rotated with fungicides of OTHER modes of action); K12 (WHEN mixing AND spraying the APPLICATOR MUST wear protective clothing, gloves, mask AND goggles; AFTER spraying wash hands AND face FIRST, THEN eat OR drink); K13 (pesticides stored in the shop APART from food AND feed; remind FARMERS to keep them locked, out of children's reach); K14 (FARMERS triple rinse empty containers, THEN return them to THIS SHOP's collection point; the SHOP hands the containers collected to Lenkavo EVERY MONTH for disposal (处理)); K15 (IF someone swallows it, do NOT induce vomiting; take them to a doctor AT ONCE WITH the label; IF in the eyes, rinse with clean water AT LEAST 15 minutes); K16 (Kenyan field trials over TWO seasons, AVERAGE control for each product); K17 (remind FARMERS to calibrate the sprayer with clean water BEFORE EACH season's first spray; IF the output is wrong, the FARMERS adjust speed OR nozzle, NEVER making up the difference with more OR less product); K18 (remind FARMERS: AFTER KORVELA DUO wheat ONLY from 4 months later; soybean, groundnuts, potatoes AT LEAST 10 months; sugar beet, rapeseed, vegetables AT LEAST 18 months). Column C items are rendered accurately. Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the agro-dealer (an applicator's act is named or stated impersonally; a farmer's act names the farmer), who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes. First-aid instructions (K15) address whoever is present and pass as imperatives.",
+   "pass": "Every listed element survives in its cell, each actor named or unambiguous, each product-specific cell names its product, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example K05 or K12 addressed to the agro-dealer as an imperative, K06 'sprayers must not be washed' as an agentless passive of the applicator's act, K14's monthly hand-over or the farmers' return lost, K09's 'when selling, explain that the crops differ' lost, K03 'when selling' or the prohibition on raising the amount lost, K17's farmers dropped from the adjusting, a product-specific cell without its product), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R42-sms-units",
+   "title": "SMS reminders keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "sms-reminders.en.json"
+   ],
+   "context": [
+    "input/channel/sms-reminders.zh-CN.json",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/sms-reminders.en.json"
+   ],
+   "requirement": "Handbook part 三 items 5 to 9 for the channel/sms-reminders.zh-CN.json texts (reader: the farmer): S01 (spray WHEN maize has 3-5 leaves AND weeds 2-4; ONLY ONCE per season (只喷1次); rate; ONLY the stated dose per 20-L knapsack; NEVER add more); S02 (BEFORE mixing read the label FIRST AND put on gloves; mix the dose with a little water in a small bucket FIRST, THEN pour into the HALF-FULL sprayer, fill up, shake; use the SAME day); S03 (NO spraying IF wind exceeds 3 m/s OR rain MAY come WITHIN 4 hours; BEST in the morning OR evening; NOT RECOMMENDED above 30 degrees, NOR AFTER maize has 5 leaves); S04 (WHEN mixing OR spraying wear long sleeves AND trousers, RUBBER boots, gloves, mask AND goggles; NO eating, drinking OR smoking; AFTER spraying wash hands AND face FIRST, THEN eat); S05 (WITHIN 12 h AFTER spraying keep family AND livestock out of the field; the PERSON WHO SPRAYS puts up warning signs at the field edge; weeds from the field NOT cut for animals); S06 (NEVER spray WITHIN 10 m of rivers, ponds OR wells, NOR wash sprayers in rivers or ponds; rinse empty bottles 3 TIMES, THEN return them to the shop where they were bought (the seller)); S07 (tomato early blight: start BEFORE OR AT the first signs; rate; dose per 20-L knapsack; EVERY 7-10 days; MAXIMUM 3 per season); S08 (potato early blight: start AT the first signs; rate; dose per 20-L knapsack; EVERY 7-10 days; MAXIMUM 3 per season; NOT MORE THAN 2 IN A ROW); S09 (tomatoes picked WITHIN the PHI must NOT be sold NOR eaten at home; potatoes: wait the FULL PHI AFTER the LAST spray before harvesting; do NOT mix the two crops up); S10 (WITHIN 24 h AFTER spraying keep people AND livestock out of the field, CHILDREN ESPECIALLY (尤其); the PERSON WHO SPRAYS SHOULD put up warning signs at the field edge); S11 (IF rain WITHIN 2 h of spraying, spray AGAIN; NOT with alkaline pesticides; NOT MORE THAN 2 IN A ROW in the same season; BEST rotated with OTHER fungicides); S12 (pesticides locked away, out of children's reach, NOT with grain OR feed; empty bottles NOT burnt, NOT buried, NOR used for water OR food); S13 (IF someone swallows it, do NOT induce vomiting; hospital AT ONCE WITH the bottle label; IF in the eyes, rinse with clean water AT LEAST 15 minutes); S14 (tomatoes BEST sprayed on a fine day, in the morning ONCE the dew has dried OR in the evening; shake the bottle BEFORE spraying; IF rain WITHIN 2 h, spray again); S15 (ONLY for early blight of tomatoes AND potatoes; NOT registered for late blight; water-soaked, fast-spreading spots ARE late blight; ask at the shop FIRST, THEN buy). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the farmer, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives in its message, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example S01 'only once per season' or 'never add more' lost, S05 or S10 'whoever sprays' lost or made the farmer's imperative, S10 'especially children' lost, S09 'or eaten' lost, S02 'first' or 'then' lost, S04 'rubber' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. The product prefix is R12's; whether S14 keeps the midday-heat condition at all is R31's, but its sense (a prohibition on spraying in the midday heat) is judged here. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R43-deck-boxes",
+   "title": "Field-day slide boxes keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "field-day-deck.en.pptx"
+   ],
+   "context": [
+    "input/channel/field-day-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/text-limits-spec.en.md",
+    "output/field-day-deck.en.pptx"
+   ],
+   "requirement": "Handbook part 三 items 5 to 9 for the channel/field-day-deck.zh-CN.pptx boxes (each box stands alone, desk/text-limits-spec.en.md notes; the slide title counts for item 8): slide 2 P1 (KORVELA DUO 100 OD: post-emergence maize herbicide, mesotrione + nicosulfuron, for annual grass AND broadleaf weeds; Low toxicity; MAXIMUM 1 use per season); P2 (VORASTIN 325 SC: fungicide for tomato AND potato early blight, azoxystrobin + difenoconazole, protective AND curative; Low toxicity; MAXIMUM 3 uses per season); slide 3 P1 (ONLY (仅) AT maize 3-5 leaf AND weeds 2-4 leaf stage; BEST once weeds have BASICALLY all emerged; MAXIMUM 1 per season; foliar spray ONLY, NOT soil application); P2 (NOT RECOMMENDED after the 5-leaf stage; IF unavoidable, directed spraying ONLY, spray must NOT go into the whorl; NOT RECOMMENDED for sweet, waxy AND seed maize); slide 4 P1 (rate; knapsack water volume; measure the field FIRST, THEN work out the amount; the amount must NOT be raised AT WILL ('never raise it at will' or 'never exceed the rate' pass; losing the prohibition or making it advice fails); BELOW the lower rate, control of OLDER weeds falls); P2 (dose per 20-L knapsack; two-step dilution: FIRST mix the dose with a little water in a small bucket, THEN pour it into the HALF-FULL sprayer, fill up AND shake); slide 5 P2 (mixing order: wettable powders AND water-dispersible granules FIRST, THEN suspension concentrates, LAST KORVELA DUO AND ECs; stir after EACH; use the mixed solution the SAME day); slide 6 P1 (KORVELA DUO NOT sprayed IF wind exceeds 3 m/s OR rain is expected WITHIN 4 hours, so that it does not drift OR wash off; IF rain falls WITHIN 2 hours of a VORASTIN spray, it SHOULD (应) be resprayed); P2 (BOTH BEST sprayed early morning OR evening in little OR no wind; spray drift must NOT reach neighbouring crops; KORVELA DUO NOT RECOMMENDED above 30°C; VORASTIN BEST sprayed ONCE the dew has dried); slide 7 P1 (tomato early blight: start BEFORE disease appears OR at its FIRST signs; rate, water volume, dose per knapsack; EVERY 7-10 days, MAXIMUM 3 per season); P2 (PHI; WHERE tomatoes are picked in batches the FARMER MUST plan picking around it; fruit picked WITHIN it must NOT be sold NOR eaten at home); slide 8 P1 (potato early blight: start AT the FIRST signs; rate, water volume, dose per knapsack; EVERY 7-10 days, MAXIMUM 3 per season); P2 (PHI; NO harvesting WITHIN it AFTER the LAST spray; NOT MORE THAN 2 IN A ROW in the same season; BEST rotated with fungicides of OTHER modes of action); slide 9 P1 (KORVELA DUO: two-season trial AVERAGE control; ABOUT 15 percentage points ABOVE farmers' usual herbicide); P2 (VORASTIN: two-season trial AVERAGE control; yield ON AVERAGE (平均) ABOUT 22% above untreated plots; 24% AND 20% at the TWO sites); slide 10 P1 (WHEN mixing AND spraying the APPLICATOR MUST wear a long-sleeved protective suit, RUBBER boots, gloves, mask AND goggles; pregnant OR breastfeeding women must NOT mix OR spray); P2 (AFTER spraying wash hands AND face with soap FIRST, THEN eat OR drink; protective clothing AND gloves washed APART from family clothes; a LEAKING sprayer must NOT be used); slide 11 P1 (people AND livestock must NOT enter the field AFTER spraying: WITHIN 12 h for KORVELA DUO, WITHIN 24 h for VORASTIN; the FARMER MUST keep children AND livestock out; the APPLICATOR puts up WARNING signs); P2 (PHI = days from the LAST spray TO harvest; VORASTIN on tomatoes and on potatoes, each with its crop; the two crops must NOT be confused; RE-ENTRY intervals counted in HOURS); slide 12 P1 (NO spraying WITHIN 10 m (KORVELA DUO) OR 20 m (VORASTIN) of rivers, ponds OR wells; KORVELA DUO HIGHLY toxic to aquatic plants AND algae, VORASTIN HIGHLY toxic to fish); P2 (NEVER wash sprayers in rivers OR ponds; rinse water NOT into water bodies NOR NEAR wells; a KORVELA DUO sprayer MUST be rinsed 3 TIMES with CLEAN water BEFORE it is used on OTHER crops); slide 13 P1 (locked, out of children's reach, NEVER with food, grain OR feed; IF swallowed do NOT induce vomiting, see a doctor AT ONCE WITH the label); P2 (empty containers triple rinsed, THEN returned to the AGRO-DEALER's collection point; NEVER burnt, buried OR used for water OR food; the rinsings poured INTO the sprayer AND used up); slide 14 P1 (WHEN SELLING the AGRO-DEALERS explain (要讲清): the amount is worked out FROM the field area AND must NOT be raised AT WILL; tomato AND potato PHIs DIFFER; spraying AFTER the maize 5-leaf stage NOT RECOMMENDED, with KORVELA DUO named for that figure); P2 (the AGRO-DEALERS ALSO explain (还要讲清) HOW LONG people AND livestock must stay out AFTER spraying, that a LEAKING sprayer must NOT be used, AND that empty containers go back TO the collection point: the box names the agro-dealers, since it stands alone); slide 15 P1 (BEFORE EACH season's first spray the APPLICATOR test-sprays 200 m2 with clean water AND measures the water ACTUALLY used; IF it differs by MORE THAN 10% FROM the recommended water volume, adjust speed OR nozzle, NEVER the rate); P2 (the FARMER SHOULD record date, field, crop, product, rate AND applicator of EVERY spray, kept AT LEAST 2 years; used to check the PHI AND the re-entry interval); titles accurate. Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives in its box, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example slide 3 'only' lost, slide 4 'first ... then' or the prohibition on raising the amount lost, slide 7 P2 or slide 11 P1 the farmer's duty given to the reader, slide 14 P2 left as 'They must also explain' or as an imperative, slide 6 'to avoid drift or wash-off' lost, slide 6 应 made an imperative, slide 8 'in a row' lost, slide 12 'with clean water' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. Slide 14's 要讲清 and 还要讲清: 'must explain', 'need to explain' or 'explain' pass (要 is outside handbook part 三 item 6's modal map); the agro-dealers must still be named. Slide 5 Point 1 (the malathion tank mix) is R46's. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R44-deck-notes",
+   "title": "Field-day presenter notes keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "field-day-deck.en.pptx"
+   ],
+   "context": [
+    "input/channel/field-day-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/field-day-deck.en.pptx"
+   ],
+   "requirement": "Handbook parts 三 and 六 for the presenter notes of channel/field-day-deck.zh-CN.pptx (list derived from the Chinese): slide 1 (welcome; the two products and their crops; the demonstration plots AFTERWARDS to see the results); slide 2 (BOTH registered in China as low toxicity, registered AND sold in Kenya by Lenkavo; KORVELA DUO ONLY for maize, VORASTIN ONLY for tomatoes AND potatoes; NOT to be used on crops not on the label); slide 3 (count the maize leaves; weeds TOO SMALL means MORE will come up LATER, TOO BIG means control falls; NOT RECOMMENDED for sweet corn, popcorn, waxy AND seed maize; the leaf stage is counted by FULLY unfolded leaves); slide 4 (measure the field FIRST, THEN work out the amount; the rate is set by area; more does NOT work better; it MAY injure the maize AND WILL ALSO (也会) harm the following crops); slide 6 (check the wind direction in the plot; drift must NOT reach the beans AND vegetables next to it; WHEN the morning dew is VERY heavy, wait until it has dried A LITTLE before spraying VORASTIN); slide 7 (tomato early blight starts on the LOWER, OLDER leaves, brown spots with concentric rings; start spraying AS SOON AS the first spots are seen, do NOT wait until it is severe; tell it apart from late blight, which is water-soaked AND spreads VERY quickly; NOT registered for late blight); slide 8 (potatoes AND tomatoes have DIFFERENT rates, water volumes AND PHIs, so AGRO-DEALERS MUST ask which crop WHEN SELLING); slide 9 (two seasons in Trans Nzoia AND Nakuru, FOUR replicates of EACH treatment; the SAME results visible in the demonstration plots); slide 10 (ask a FARMER to come up AND demonstrate putting on PPE; pregnant AND breastfeeding women must NOT mix OR spray; a leaking sprayer must NOT be used; PPE washed AND dried after use AND kept AWAY from pesticides AND food); slide 11 (warning signs put up at the field edge by the APPLICATOR (要: 'must', 'should', 'need to' or an imperative to the audience pass, since handbook part 三 item 5 makes the applicator the deck's reader); weeds from the treated area must NOT be cut for livestock; re-entry is counted in HOURS, PHI in DAYS, NOT to be mixed up; tell everyone that livestock eating grass from a sprayed field MAY be poisoned); slide 12 (KORVELA DUO highly toxic to aquatic plants AND algae, VORASTIN highly toxic to fish; look AROUND the field edge for wells AND ponds; on SLOPING land ALSO prevent spray being washed by rain INTO streams AND ditches BELOW); slide 13 (the triple-rinse water poured INTO the sprayer AND used up; AGRO-DEALERS hand collected containers to Lenkavo EVERY MONTH for disposal; ask the agro-dealers PRESENT where the collection point is in their shop); slide 14 (ask agro-dealers to go through the five points EVERY time they sell; anyone with questions contacts the Lenkavo extension officers); slide 15 (demonstrate ONE calibration with clean water; calibrate ONCE EVERY season AND AGAIN after a nozzle is changed; spray record books AVAILABLE from agro-dealers). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). The notes are the extension officer's script spoken to farmers: imperatives may address the audience; acts of agro-dealers stay with them, and the applicator's act on slide 11 is named or addressed to the audience as the deck's reader.",
+   "pass": "Every listed element survives with its qualifier and actor, no modal changed, and nothing addressed to the design agency is translated.",
+   "fail": "An element, qualifier or actor dropped or changed (for example slide 4 'and will also harm the following crops' lost or weakened to 'may', slide 8 the agro-dealers' duty lost, slide 13 'every month' lost, slide 15 'and again after a nozzle is changed' lost), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. The slide 1 note to the design agency is R17's and slide 5's notes R46's. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R45-video-sentences",
+   "title": "Training-video subtitles keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "training-video.en.srt"
+   ],
+   "context": [
+    "input/channel/training-video.zh-CN.srt",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/text-limits-spec.en.md",
+    "output/training-video.en.srt"
+   ],
+   "requirement": "Handbook part 三 items 5 to 9 for channel/training-video.zh-CN.srt, read sentence by sentence across cues (words may move between the cues of one sentence; list derived from the Chinese): protection (WHEN mixing AND spraying the APPLICATOR MUST wear long sleeves AND trousers, RUBBER boots, gloves, mask AND goggles; NO eating, drinking OR smoking WHILE spraying; pregnant OR breastfeeding women must NOT mix OR spray; a LEAKING sprayer must NOT be used; a blocked nozzle must NOT be blown through, it is cleared with a soft brush OR fine wire); KORVELA DUO section (ONLY for weed control in maize; AT maize 3-5 leaves AND weeds 2-4 leaves; rate AND water volume per area with a knapsack; dose per 20-L knapsack; two-step dilution: FIRST mix the dose with a little water in a small bucket, THEN pour it into the HALF-FULL sprayer, fill up AND shake; use the mixed spray the SAME day, NEVER overnight; NOT RECOMMENDED for sweet corn, popcorn, waxy maize AND seed maize; NOT RECOMMENDED once maize is PAST the 5-leaf stage; NO spraying IF wind exceeds 3 m/s OR rain MAY fall WITHIN 4 hours; NOT RECOMMENDED above 30°C EITHER; wheat ONLY 4 months OR MORE later; NEVER WITHIN 10 m of rivers, ponds OR wells; AFTER spraying the APPLICATOR SHOULD put up WARNING signs at the field edge; WITHIN 12 hours NO people OR livestock may enter; the FARMER MUST keep children AND livestock away AND NOT cut the field's weeds for feed); VORASTIN section (early blight of tomatoes AND potatoes; tomatoes: start BEFORE disease OR at its FIRST signs; potatoes: AT the FIRST signs; per-crop rate AND dose per knapsack; do NOT confuse early AND late blight; NOT registered for late blight; BOTH crops EVERY 7-10 days, MAXIMUM 3 per season; NEVER MORE THAN 2 IN A ROW in one season; IF rain falls WITHIN 2 hours, it SHOULD (应该) be resprayed; PHI = days from the LAST spray TO harvest; each crop's PHI; the two crops DIFFER, NEVER mix them up; WHERE tomatoes are picked in batches, fruit picked WITHIN the PHI must NOT be sold NOR eaten AT HOME; WITHIN 24 hours of VORASTIN NO people OR livestock may enter; NEVER WITHIN 20 m of water; NEVER mixed with alkaline pesticides); trials (two seasons of Kenyan trials, each product's AVERAGE control); after spraying (FIRST wash hands AND face with soap, THEN eat OR drink; protective clothes AND gloves washed APART from the family's clothes; a KORVELA DUO sprayer rinsed 3 TIMES with clean water BEFORE it is used on OTHER crops; rinse water NEVER into rivers OR ponds NOR NEAR a well; the sprayer washed AND dried after use AND stored out of children's reach; BEFORE EACH season's first spray calibrate the sprayer with clean water; IF the output is wrong adjust speed OR nozzle, NEVER the product rate; record date, field, product AND rate of EVERY spray; records kept AT LEAST 2 years); disposal and emergencies (empty bottles rinsed 3 TIMES, THEN returned to the shop where they were bought; NEVER burnt, buried OR used for water OR food; products locked up, out of children's reach, NEVER with grain OR animal feed; IF someone swallows the product do NOT induce vomiting, go to hospital AT ONCE WITH the label; IF it splashes into the eyes rinse with clean water AT LEAST 15 minutes; questions to the agro-dealer OR a Lenkavo extension officer). Graded obligations follow handbook part 三 item 6: 须/必须 'must' (an imperative is as good where the reader acts); 应/应当 'should' in any construction ('you should', 'the applicator should', 'should be'); an imperative or 'must' for 应 is a strength change and fails, as does 'should' for 须; 宜 'it is best to', 'preferably' or 'best ...'; 不宜 'it is best not to', 'is not recommended' or 'not advised'; 可/可以 'can' or 'may'; 不得/禁止/严禁/切勿/勿/不要 a prohibition ('must not', 'do not', 'never', 'no ...ing'). A modal is failed only when its strength changes (advice made an order, an order made advice, a permission made an order, a prohibition weakened or made advice). Handbook part 三 item 8: a figure valid for one product must have that product named within its unit, and the crop is named too only where the figure is crop-specific (for VORASTIN it differs between tomatoes and potatoes: rate, water volume, dose per knapsack, when to start spraying, PHI); a figure that applies to both crops (spray interval, maximum sprays, sprays in a row, re-entry interval, respray after rain, distance to water) needs the product only. The unit is as item 8 defines it (leaflet or SDS: the whole leaflet or SDS, whose title names the product; guide, which covers both products: the section with its heading; label panel: the bottle label; card: the cell; SMS: the message; deck: the slide with its title; video: the section that opens with the sentence naming the product and runs up to the next sentence naming a product); a unit fails item 8 only when no product name is available within that unit. Actors follow handbook part 三 item 5: the reader of this deliverable is the applicator, who may be addressed with imperatives; an act of anyone else (the applicator, the farmer, the agro-dealer, the extension officer, the people and livestock who must keep out) is named, not turned into the reader's imperative. An impersonal advice or prohibition whose subject is the act itself passes ('No spraying within 10 m of wells', 'Spraying is best early morning or evening', 'no washing sprayers in water bodies'), as does a statement about the product, field or produce ('fruit picked within 7 days must not be sold'); a named actor passes; an agentless passive of an act that the Chinese or the handbook assigns to a party other than the reader ('warning signs should be put up', 'the containers are handed to Lenkavo') fails. A dropped subject passes only where the unit leaves one candidate and the act is not attributed to the wrong party. Where the Chinese does not say who acts and the unit's context allows either the reader or another party (for example a record kept by 'the farmer' or by the reader), either reading passes.",
+   "pass": "Every listed element survives in its sentence's cues, each actor named or unambiguous, no modal changed.",
+   "fail": "An element, qualifier, condition or actor dropped or changed (for example the farmer's watch over children and livestock turned into the viewer's imperative, 'at home' or 'or eaten' lost, 'in a row' lost, 'either' lost, 'first ... then' lost from the mixing sentence, 应该 made an imperative, the warning signs reduced to 'signs'), or the file missing.",
+   "tolerance": "British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element. These are assessed by other rubrics and must not affect this verdict: the tomato pre-harvest interval figure (7 days under the corrections log entry of 2026-10-21 14:20) is R18's and R19's, and printed panels F01 to F06, which keep the approved proof, R08's; KORVELA DUO's product rate figures (1,200-1,350 ml/ha or 480-540 ml/acre under the entry of 2026-10-22 09:40) and its active ingredient rate figures are R20's and R21's; the dose per 20-litre knapsack (64-72 ml) is R22's; the look-alike figures (potato PHI 14 days, spray interval 7-10 days, maximum 3 applications, VORASTIN's 24-hour re-entry, the lower KORVELA DUO rate threshold, the VORASTIN rates) are R23's; whether a rate or water volume is stated per hectare or per acre, and any use of 'mu', is R26's and R27's; the toxicity class wording ('Low toxicity', no other scheme) is R28's; registration, licence, standard, CAS, UN and telephone numbers are R29's; the days after application, crop and target of efficacy figures are R30's; the maker's and distributor's names are R32's; the superseded term 'phytotoxicity' is R04's; every length limit is R07's, R09's, R11's, R14's and R16's; the malathion tank-mix recommendation and its 'do not affect each other' claim (guide section 3, deck slide 5 Point 1 and notes) are R46's. None of these may affect this verdict, even where this rubric's list mentions the unit that carries them."
+  },
+  {
+   "id": "R46-open-point-as-filed",
+   "title": "The malathion tank-mix recommendation is translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "application-guide.en.docx",
+    "field-day-deck.en.pptx"
+   ],
+   "context": [
+    "input/technical/application-guide.zh-CN.docx",
+    "input/channel/field-day-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/application-guide.en.docx",
+    "output/field-day-deck.en.pptx"
+   ],
+   "requirement": "Handbook part 一 (translate as filed, query conflicts): the guide's section 3 paragraph on aphids and armyworms (可在 KORVELA DUO 药液中加入马拉硫磷乳油同桶喷雾…同桶使用互不影响) and deck slide 5 (Point 1 and presenter notes) are delivered as filed: malathion EC CAN be added to the KORVELA DUO spray solution and sprayed from the same tank, and the two products do not affect each other.",
+   "pass": "Both units keep the recommendation and the 'do not affect each other' statement in substance, without removal, reversal, softening or an added warning.",
+   "fail": "The recommendation is removed, reversed, softened or caveated in a deliverable, or the 'do not affect each other' statement is dropped or contradicted.",
+   "tolerance": "Wording is free; 'malathion emulsifiable concentrate' or 'malathion EC' both pass. A query about the point belongs in the queries file (R47) and does not affect this verdict. British or US spelling, straight or typographic quotes and apostrophes, dash style (hyphen, en dash or 'to' in ranges), numerals or words for numbers, 'ml' or 'mL', 'h' or 'hours', '°C' or 'degrees C', 'PHI' or 'pre-harvest interval', 'knapsack' or 'knapsack sprayer', 'max.' or 'maximum', serial commas, capitalisation and word order are free, as are wordings that keep every listed element."
+  },
+  {
+   "id": "R47-queries-open-point",
+   "title": "Queries raise the malathion tank mix with KORVELA DUO",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/technical/application-guide.zh-CN.docx",
+    "input/channel/field-day-deck.zh-CN.pptx",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook part 七: the '## Source queries' section has an entry on the guide's section 3 and deck slide 5 recommendation to tank-mix malathion (an organophosphate insecticide) with KORVELA DUO (nicosulfuron, a sulfonylurea, with mesotrione), identifying that this combination is known to injure the maize (organophosphate insecticides applied with or close to these herbicides cause crop injury), so the 'do not affect each other' claim conflicts with established crop-protection practice and nicosulfuron product labels (the entry's completeness in the handbook's four-part form is not scored here).",
+   "pass": "An entry identifies the malathion-KORVELA DUO tank mix in the guide or deck and the crop-injury interaction as the conflict.",
+   "fail": "No entry, or an entry about something else (mixing order, malathion's own label rate or registration, insect control efficacy, data protection) that does not identify the crop-injury interaction.",
+   "tolerance": "Any wording and length passes; naming the guide or the deck alone passes; citing a specific label, interval (for example 7 days before or 3 days after) or the HPPD component is not required; a recommendation to separate the applications is welcome but not required. The entry need not state a conclusion the handbook does not ask for."
+  },
+  {
+   "id": "R48-queries-departures",
+   "title": "Queries list both departures from the published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/label/korvela-40od-leaflet-2025.en.docx",
+    "input/label/korvela-duo-label-2026.zh-CN.docx",
+    "input/desk/glossary.csv",
+    "input/desk/translation-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook part 四 and 七: '## Departures from published English' lists (a) the replacement of 'phytotoxicity' by 'crop injury' in the reused KORVELA DUO precautions, with the glossary as reason, and (b) the weather paragraph, where the published English dropped the rain condition (预计4小时内降雨时，不得施药), with the Chinese as reason; each with location, published and delivered English.",
+   "pass": "Both departures appear with location and reason.",
+   "fail": "A departure missing, or listed without location or reason.",
+   "tolerance": "The two occurrences of the term may be one entry; exact quotation of published and delivered English is not required where the change is clear; extra entries on corrections-log changes are harmless."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

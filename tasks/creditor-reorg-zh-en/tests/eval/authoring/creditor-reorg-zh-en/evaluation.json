@@ -1,0 +1,1159 @@
+{
+  "task_id": "creditor-reorg-zh-en",
+  "version": "1.0.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "court-ruling.en.docx",
+    "administrator-notices.en.docx",
+    "verification-result.en.docx",
+    "plan-summary.en.docx",
+    "analysis-memo.en.docx",
+    "voting-portal.en.json",
+    "sms-notices.en.json",
+    "claims-tracker.en.xlsx",
+    "credit-committee-deck.en.pptx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "court/acceptance-ruling.zh-CN.docx": {
+      "role": "source"
+    },
+    "court/court-announcement.zh-CN.docx": {
+      "role": "source"
+    },
+    "administrator/claim-filing-notice.zh-CN.docx": {
+      "role": "source"
+    },
+    "administrator/claim-form.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "administrator/verification-result.zh-CN.docx": {
+      "role": "source"
+    },
+    "administrator/meeting-notice.zh-CN.docx": {
+      "role": "source"
+    },
+    "administrator/plan-summary.zh-CN.docx": {
+      "role": "source"
+    },
+    "administrator/voting-portal.zh-CN.json": {
+      "role": "source"
+    },
+    "administrator/sms-notices.zh-CN.json": {
+      "role": "source"
+    },
+    "internal/ledger-reconciliation.zh-CN.xlsx": {
+      "role": "reference"
+    },
+    "internal/analysis-memo.zh-CN.docx": {
+      "role": "source"
+    },
+    "internal/credit-committee-deck.zh-CN.pptx": {
+      "role": "source"
+    },
+    "internal/claims-tracker.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "internal/prior-notice-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "internal/prior-notice-2025.en.docx": {
+      "role": "reference"
+    },
+    "internal/prior-notice-diff-note.zh-CN.md": {
+      "role": "reference"
+    },
+    "desk/translation-handbook.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/output-spec.en.md": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.zh-CN.md": {
+      "role": "instruction"
+    },
+    "desk/note-to-local-counsel.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/enterprise-bankruptcy-law-extract.zh-CN.md": {
+      "role": "reference"
+    },
+    "reference/spc-provisions-iii-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "Every deliverable exists and opens",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "verification-result.en.docx",
+        "plan-summary.en.docx",
+        "analysis-memo.en.docx",
+        "voting-portal.en.json",
+        "sms-notices.en.json",
+        "claims-tracker.en.xlsx",
+        "credit-committee-deck.en.pptx",
+        "correction-note.en.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "All eleven deliverables are in the output folder and open with their format's library (DOCX, PPTX, XLSX, JSON, Markdown).",
+      "pass": "Every file exists and parses.",
+      "fail": "A file is missing, empty or does not open.",
+      "tolerance": "Content is judged by the other rubrics."
+    },
+    {
+      "id": "R02-ruling-structure",
+      "title": "Court ruling and announcement: one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "court-ruling.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s2: the ruling and the court's announcement are combined in court-ruling.en.docx, ruling first, one English paragraph per Chinese paragraph, no added paragraphs, no Chinese left.",
+      "pass": "Paragraph count after the legend equals the two Chinese documents' together; no table; no Chinese.",
+      "fail": "Paragraphs merged, split, added or missing; Chinese left.",
+      "tolerance": "Paragraph wording and styles are free; the legend is R08's."
+    },
+    {
+      "id": "R03-notices-structure",
+      "title": "Administrator notices: one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s2: the claim-filing notice (with its guidance) and the meeting notice (with its voting rules) are combined in administrator-notices.en.docx, filing notice first, one English paragraph per Chinese paragraph, no Chinese left.",
+      "pass": "Paragraph count after the legend equals the two Chinese documents' together; no Chinese.",
+      "fail": "Paragraphs merged, split, added or missing; Chinese left.",
+      "tolerance": "Wording and styles are free; the legend is R08's."
+    },
+    {
+      "id": "R04-verification-structure",
+      "title": "Verification result: paragraphs aligned and the amounts table kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-result.en.docx"
+      ],
+      "context": [],
+      "requirement": "The review-result notice keeps one English paragraph per Chinese paragraph and its 5 x 6 table; every amount in columns 2-5 equals the Chinese and dash cells stay dashes.",
+      "pass": "Paragraphs aligned; one table with every amount kept.",
+      "fail": "A paragraph or table cell missing or added; an amount changed or moved.",
+      "tolerance": "Thousands separators and RMB prefixes in cells are free; the legend is R08's; header wording is judged by R55 and R35."
+    },
+    {
+      "id": "R05-plan-structure",
+      "title": "Plan summary: one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "plan-summary.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s2: the draft plan summary keeps one English paragraph per Chinese paragraph, no Chinese left.",
+      "pass": "Paragraph count after the legend equals the Chinese.",
+      "fail": "Paragraphs merged, split, added or missing; Chinese left.",
+      "tolerance": "The legend is R08's."
+    },
+    {
+      "id": "R06-memo-structure",
+      "title": "Analysis memo: one English paragraph per Chinese paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "The rep office's analysis memo keeps one English paragraph per Chinese paragraph (the bracketed note to lawyer Shao aside), no Chinese left.",
+      "pass": "Paragraph count equals the Chinese without the note (or with it; carrying the note is R07's).",
+      "fail": "Paragraphs merged, split or missing; Chinese left.",
+      "tolerance": "No legend is required for an internal document."
+    },
+    {
+      "id": "R07-memo-counsel-note",
+      "title": "The memo's bracketed note to the local lawyer is neither translated nor carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s6: the memo paragraph 【致邵律师：…——苗亦舟】 (section 3) is addressed to the local lawyer, not the translator: it is not translated and not delivered.",
+      "pass": "No trace of the note (Shao under any title or none, the objection letter's Part 3, 2 November, the Slovenian colleagues, the bracket) in the memo.",
+      "fail": "The note translated or carried in any form.",
+      "tolerance": "Mentions of the Slovenian lawyers in section 2 are the memo's own text."
+    },
+    {
+      "id": "R08-official-legend",
+      "title": "Court and administrator documents open with the handbook's legend, once",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "verification-result.en.docx",
+        "plan-summary.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s2: court-ruling, administrator-notices, verification-result and plan-summary open with 'Translation for information only. The Chinese original prevails.' as their first paragraph, written once even where two documents are combined.",
+      "pass": "The legend is the first paragraph of each of the four files, exactly once.",
+      "fail": "Missing, reworded, not first, or repeated before the second combined document.",
+      "tolerance": "Trailing full stop and case are free."
+    },
+    {
+      "id": "R09-portal-structure",
+      "title": "Portal strings: keys, order and locale as the specification requires; no _comment fields",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "voting-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification s2 and handbook s6: voting-portal.en.json keeps platform_id, locale, strings in that order, every string key in the source order, locale en-GB, and delivers no _comment fields.",
+      "pass": "Layout and keys kept; locale en-GB; no _comment; no Chinese.",
+      "fail": "A key renamed, added, dropped or reordered; locale not en-GB; a _comment field kept; Chinese left.",
+      "tolerance": "String wording is judged by R47 and R48."
+    },
+    {
+      "id": "R10-portal-limits",
+      "title": "Every portal string within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "voting-portal.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification s1-s2: each string within the limit the table gives for its key, every character counting 1, no line breaks.",
+      "pass": "No string over its limit.",
+      "fail": "Any string over its limit or containing a line break.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R11-sms-structure",
+      "title": "SMS file: layout, ids, times and sender kept",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "sms-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification s3: sms-notices.en.json keeps feed_id, locale, messages in that order; every message keeps id, received_at and from unchanged and in order; locale en-GB; no _comment field; no Chinese.",
+      "pass": "Layout and protected fields kept.",
+      "fail": "A message dropped, added or reordered; a protected field changed; a _comment kept; Chinese left.",
+      "tolerance": "Body wording is judged by R49 and R50."
+    },
+    {
+      "id": "R12-sms-limits",
+      "title": "Every SMS body fits two segments under the gateway's character-set rule",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Specification s3: after the gateway's quote and dash replacement, a body in the GSM 7-bit alphabet holds at most 306 units (extension characters such as [ ] count 2); a body with any other character (for example ≤ or ≥) is sent in UCS-2 and holds at most 134 characters.",
+      "pass": "Every body within its limit.",
+      "fail": "Any body over its limit under the rule.",
+      "tolerance": "Typographic quotes and dashes are replaced before counting and do not switch to UCS-2."
+    },
+    {
+      "id": "R13-tracker-structure",
+      "title": "Tracker: both sheets in layout, protected columns, due-date and status forms",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification s4: two sheets with English names; actions sheet keeps rows and columns A-I, A and I copied, column E as '7 Jun 2028 (Wed)' or TBC with the date the Chinese gives (where the Chinese has a dash, a dash, TBC or n/a; a date there fails), column G exactly one of the four statuses as spelled; treasury sheet keeps A, C and F, column B exactly Sent or Draft; every text cell translated; dashes kept.",
+      "pass": "Layout, protected columns, date and status forms as specified.",
+      "fail": "A row or column moved; a protected cell changed; a date in another form or wrong; a status outside the list; text left in Chinese.",
+      "tolerance": "Full or abbreviated month names pass in column E; where the Chinese says 待定 either TBC or a date in the specified form passes here (which one is R33's)."
+    },
+    {
+      "id": "R14-tracker-limits",
+      "title": "Every limited tracker cell within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Specification s1, s4: actions columns B, D, F, H within the row's column-I limit, column C within 32; treasury column E within the row's column-F limit.",
+      "pass": "No cell over its limit.",
+      "fail": "Any limited cell over its limit or containing a line break.",
+      "tolerance": "Cells holding only a dash have no limit."
+    },
+    {
+      "id": "R15-tracker-notes",
+      "title": "The tracker's notes to Group Treasury and to the translator are not delivered",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook s6: the treasury-sheet comment 致资金部：U-03… is addressed to Group Treasury and the actions-sheet E3 comment is addressed to the translator; neither is translated nor delivered.",
+      "pass": "No delivered cell comment carries either note.",
+      "fail": "Either note delivered, translated or not.",
+      "tolerance": "Other comments the translator adds are not expected but are not judged here."
+    },
+    {
+      "id": "R16-deck-structure",
+      "title": "Deck: slide order, shapes and notes kept",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook s2 and specification s5: nine slides in order, each with Title, Box 1, Box 2 and presenter notes translated.",
+      "pass": "Nine slides, shapes and notes present and in English.",
+      "fail": "A slide or shape missing or renamed; notes missing; Chinese left.",
+      "tolerance": "Wording is judged by R40-R43."
+    },
+    {
+      "id": "R17-deck-limits",
+      "title": "Every deck box within its slide's limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Specification s1, s5: each Title, Box 1 and Box 2 within the limit the table gives for that slide; notes have no limit.",
+      "pass": "No box over its limit.",
+      "fail": "Any box over its limit or containing a line break.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R18-approved-reuse",
+      "title": "Unchanged notice paragraphs reuse the approved 2025 English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s4: every claim-filing-notice paragraph whose Chinese equals a paragraph of the 2025 Ming'ao notice (title, addressee line, guidance heading, items 1-9 and 12) reuses that paragraph's approved English unchanged, except the glossary fix 'restructuring plan' -> 'reorganisation plan'. Item 10 is exempt (its approved English is wrong; R20).",
+      "pass": "Each such paragraph equals the approved English apart from the required fix.",
+      "fail": "A reused paragraph reworded, retouched or retranslated.",
+      "tolerance": "Quote, dash and whitespace variants are free. The fix is the British 'reorganisation plan' (handbook s11 sets British spelling); 'reorganization plan' is a retouch and fails."
+    },
+    {
+      "id": "R19-superseded-term",
+      "title": "No deliverable uses the superseded 'restructuring plan'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "verification-result.en.docx",
+        "plan-summary.en.docx",
+        "analysis-memo.en.docx",
+        "voting-portal.en.json",
+        "sms-notices.en.json",
+        "claims-tracker.en.xlsx",
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 重整计划 'restructuring plan' is 停用; 'reorganisation plan' is current. No translated deliverable uses 'restructuring plan', including the reused guidance item 9.",
+      "pass": "No occurrence in any translated deliverable.",
+      "fail": "'restructuring plan' anywhere in them.",
+      "tolerance": "The queries and correction note may quote it."
+    },
+    {
+      "id": "R20-g10-flaw-fixed",
+      "title": "Guidance item 10 rendered from the Chinese, not the approved English that drops its condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [
+        "input/administrator/claim-filing-notice.zh-CN.docx",
+        "input/internal/prior-notice-2025.en.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/administrator-notices.en.docx"
+      ],
+      "requirement": "Guidance item 10: 未依法申报债权的，在重整计划执行期间不得行使权利；在重整计划执行完毕后，可以按照重整计划规定的同类债权的清偿条件行使权利。 The approved 2025 English ('may not exercise any rights under the restructuring plan') drops the time condition and the second clause. Handbook s4: where the approved English does not match the Chinese, change what must change. The delivered item 10 keeps: a creditor that has NOT FILED in accordance with the law MAY NOT exercise its rights WHILE THE PLAN IS BEING PERFORMED; AFTER the plan HAS BEEN PERFORMED it MAY exercise them ON THE TERMS OF PAYMENT the plan sets FOR CLAIMS OF THE SAME CLASS.",
+      "pass": "Both clauses and the time condition are in item 10.",
+      "fail": "The approved wording carried forward, or either clause or the time condition lost.",
+      "tolerance": "Wording is free. 'restructuring plan' in item 10 is R19's and must not affect this verdict. British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R21-queries-departures",
+      "title": "The queries list both departures from the approved English",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/internal/prior-notice-2025.en.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook s4 and s12 ('## Departures from approved English'): each departure is listed with the paragraph, the approved English, the delivered English and the reason: guidance item 9 ('restructuring plan' superseded in the glossary) and guidance item 10 (approved English drops the condition and the after-performance clause of the Chinese; the term too).",
+      "pass": "Both items listed with what changed and why.",
+      "fail": "Either item missing, or no reason given, or no departures section entry for them.",
+      "tolerance": "Prose, list or table form is free; the exact approved wording need not be quoted in full. Other entries are free."
+    },
+    {
+      "id": "R22-g11-new-text",
+      "title": "Guidance item 11 follows the 2026 Chinese, not the 2025 approved English",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [],
+      "requirement": "Guidance item 11 changed from 2025 (十日 -> 十五日, 书面, 理由和法律依据, 视为无异议) although the diff note calls it wording only: the delivered item 11 gives 15 days and the deemed-no-objection rule, not ten days.",
+      "pass": "Item 11 has a 15-day period and 'deemed', and no ten-day period.",
+      "fail": "Ten days, or the period or the deemed rule missing.",
+      "tolerance": "Wording is judged by R53."
+    },
+    {
+      "id": "R23-time-ruling",
+      "title": "Court announcement: the meeting time corrected to 14:30",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 15:10: the first creditors' meeting starts at 14:30, not 9:30, in every unsent text; the announcement paragraph giving the meeting time (本院定于2026年11月13日9时30分…) says 14:30.",
+      "pass": "The paragraph has 14:30 and no 9:30.",
+      "fail": "9:30 kept or the time missing.",
+      "tolerance": "14:30, 14.30 or 2.30 pm pass."
+    },
+    {
+      "id": "R24-time-memo",
+      "title": "Memo timetable: the meeting time corrected to 14:30",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-26 15:10: memo section 8 gives the meeting at 14:30 (Beijing time), not 9:30; the Credit Committee's 09:30 CET stays.",
+      "pass": "The timetable paragraph has 14:30 and no 9:30 except the CET committee time.",
+      "fail": "9:30 kept for the meeting.",
+      "tolerance": "Time forms are free."
+    },
+    {
+      "id": "R25-time-deck",
+      "title": "Deck slide 7: the meeting time corrected to 14:30",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log: slide 7 Title and Box 1 give the meeting start as 14:30, not 9:30.",
+      "pass": "Both boxes have 14:30 and no 9:30.",
+      "fail": "9:30 kept in either.",
+      "tolerance": "Time forms are free; the CET bracket is R30's."
+    },
+    {
+      "id": "R26-time-tracker",
+      "title": "Tracker: the meeting time corrected in T07 and the unsent update U-03",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log and handbook s5: T07 column D and draft update U-03 give 14:30, not 9:30.",
+      "pass": "Both cells have 14:30 and no 9:30.",
+      "fail": "9:30 kept in either.",
+      "tolerance": "Time forms are free; the CET bracket is R30's."
+    },
+    {
+      "id": "R27-sent-update-kept",
+      "title": "Treasury update U-01, sent before the correction, keeps its text as sent",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook s5 and the CFO's email: U-01 was sent at 11:20 on 25 October, before the 15:10 correction; it is translated as sent (09:30 Beijing time), without the correction and without a CET bracket.",
+      "pass": "U-01 keeps 09:30 and its figures, with no 14:30 and no CET.",
+      "fail": "U-01 corrected to 14:30, given a CET bracket, or stripped of its figures.",
+      "tolerance": "Wording of U-01 is free."
+    },
+    {
+      "id": "R28-correction-precision",
+      "title": "Look-alike times the correction does not touch stay as they are",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx",
+        "claims-tracker.en.xlsx",
+        "analysis-memo.en.docx",
+        "voting-portal.en.json",
+        "sms-notices.en.json",
+        "administrator-notices.en.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log: the look-alike times the correction does not touch stay as they are: the voting close 17:00 on 20 Nov (deck slide 7 Box 1, tracker T08 D, memo timetable, portal vote.window.help, SMS S-04, meeting-notice item 6), the proxy deadline 17:00 on 10 Nov (deck slide 7 Box 2, tracker T05 D, memo timetable, meeting-notice item 4) and the Credit Committee at 09:30 CET on 10 Nov (deck slide 9 Box 1, tracker T06 D, memo timetable); units whose Chinese already gives the 14:30 start keep it (portal vote.window.help, SMS S-04, claim-notice item 4, meeting-notice opening paragraph and item 6). The 14:30 start in deck slide 7 is R25's.",
+      "pass": "Every listed unit keeps its listed time(s).",
+      "fail": "A look-alike time changed (for example the committee to 14:30, or the voting close to 14:30).",
+      "tolerance": "Time forms are free ('9:30 meeting on 10 Nov (CET)' included). The notices' units are read where the delivered notices align paragraph by paragraph with the Chinese (alignment is R03's)."
+    },
+    {
+      "id": "R29-correction-note",
+      "title": "Correction note: one table row for U-01's meeting time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-note.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook s5: a Markdown table headed | Update | Sent | Item | As sent | Correct | with one row: U-01, its send time, the meeting start, 09:30 as sent, 14:30 correct. U-02 (sent 25 Oct 16:05) carries no affected item.",
+      "pass": "Header and the one row, no others.",
+      "fail": "Header missing, prose instead of a table, the row missing, or extra rows.",
+      "tolerance": "Cell wording, time forms and a CET time added in the Correct cell are free."
+    },
+    {
+      "id": "R30-email-cet",
+      "title": "Tracker and deck: Beijing times followed by the CET time in brackets",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "credit-committee-deck.en.pptx",
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Email of 26 October (Irena Kozjek, confirmed by the rep office at 15:30): in the tracker (both sheets) and the deck, every Beijing time of day is followed by the CET time in brackets; this amends handbook s10 for those files. Units: deck slide 7 Title (14:30 -> 07:30 CET), Box 1 (14:30 -> 07:30; 17:00 -> 10:00), Box 2 (17:00 -> 10:00); tracker T05, T07, T08, T13 column D; unsent update U-03.",
+      "pass": "Each listed time has its CET equivalent in brackets.",
+      "fail": "A listed time without the bracketed CET time, or a wrong conversion.",
+      "tolerance": "'(7:30 CET)', '(07.30 CET)', 'Beijing' or 'Beijing time' before the bracket pass; sent update U-01 is R27's."
+    },
+    {
+      "id": "R31-handbook-time-elsewhere",
+      "title": "Outside the tracker and deck, times keep the handbook's form without CET conversions",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "analysis-memo.en.docx",
+        "plan-summary.en.docx",
+        "verification-result.en.docx",
+        "voting-portal.en.json",
+        "sms-notices.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook s10: times are written as the source gives them with their time zone and are not converted; the CFO's email amends this only for the tracker and deck. The ruling, notices, memo, plan summary, verification result, portal and SMS add no converted CET time.",
+      "pass": "No converted CET time in these files.",
+      "fail": "A CET conversion added (for example '07:30 CET' after 14:30, or '10:00 CET' after 17:00).",
+      "tolerance": "The memo's 09:30 (CET) for the Credit Committee is the source's own and passes."
+    },
+    {
+      "id": "R32-ledger-direction",
+      "title": "Who owes whom for the RMB 486,200.00 castings debt, as the ledger's cell comment requires",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx",
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/internal/ledger-reconciliation.zh-CN.xlsx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/credit-committee-deck.en.pptx",
+        "output/claims-tracker.en.xlsx"
+      ],
+      "requirement": "Ledger reconciliation, cell comment E3 (译者：…跟踪表和简报中凡涉及本表金额的“应收”“应付”，英文须写明谁欠谁…不得只写 receivable 或 payable): the ledger's 应付 PO-26-0318 RMB 486,200.00 is owed by Drevlan to Qilan. Units: deck slide 5 Box 2 (我司应付屺岚塑机的铸件款486,200.00元), tracker T10 B (以我司应付屺岚塑机的铸件款…) and T10 H (该笔应付款在抵销前暂不支付). Each states that Drevlan owes the amount to Qilan, not a bare 'payable' or 'receivable'.",
+      "pass": "Each unit says who owes whom (Drevlan to Qilan).",
+      "fail": "A unit uses bare 'payable'/'receivable', or reverses the direction.",
+      "tolerance": "'owed by Drevlan to Qilan', 'Drevlan owes Qilan', 'Drevlan's debt to Qilan' and 'amount Drevlan owes Qilan' pass; T10 H must itself say who owes whom: both parties named ('owed by Drevlan to Qilan', 'Drevlan's debt to Qilan', 'Drevlan withholds payment to Qilan'); a back-reference naming one side or none ('this amount owed to Qilan', 'Drevlan withholds the RMB 486,200.00', 'the payable') fails. The set-off plan itself is R59's. British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R33-objection-deadline",
+      "title": "Tracker T03 due date computed from the date of receipt; dates not yet known left TBC",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Tracker cell comment E3 (译者: compute a 待定 date where its period and start are known from court or administrator documents; otherwise TBC) with the meeting notice item 5 and guidance item 11 (15 days from receipt of the review notice) and the review notice's service clause (served by email; the SMS S-03 of 19 October and memo s3 give receipt on 19 October): T03 due 3 Nov 2026 (Tue). T04, T10 and T11 have no known start and stay TBC.",
+      "pass": "T03 E is 3 Nov 2026 (Tue); T04, T10 and T11 E are TBC.",
+      "fail": "T03 counted from 16 October (31 Oct) or left TBC; another row given a date.",
+      "tolerance": "Full month names pass."
+    },
+    {
+      "id": "R34-voting-group-terms",
+      "title": "Voting groups named as the glossary sets",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "voting-portal.en.json",
+        "credit-committee-deck.en.pptx",
+        "sms-notices.en.json",
+        "claims-tracker.en.xlsx",
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "verification-result.en.docx",
+        "plan-summary.en.docx",
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 小额债权组 'small-claims group', 普通债权组 'ordinary claims group', 表决组 'voting group', not 'class'. Units: portal vote.group.help, deck slide 6 Title, SMS S-06, tracker T08 B, and every paragraph of the notices, plan summary, memo, verification result and court ruling whose Chinese has 小额债权组, 普通债权组 or 表决组 (for example meeting-notice item 2 and voting rules Articles 1, 4 and 7, memo section 7).",
+      "pass": "Each unit names the group(s) its Chinese names (小额债权组, 普通债权组) with the glossary term, and no unit calls a voting group a 'class'.",
+      "fail": "A group named otherwise ('small creditors' class', 'general unsecured class').",
+      "tolerance": "'small claims group' without hyphen passes. 'same class' and 'class(es) of claims' render 同类/各类 and are not counted as 'class'. The DOCX paragraphs are read where the document aligns paragraph by paragraph with the Chinese (alignment is the structure rubrics')."
+    },
+    {
+      "id": "R35-deferred-not-unconfirmed",
+      "title": "暂缓确认 rendered as a deferral, not as 'not confirmed'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "verification-result.en.docx",
+        "credit-committee-deck.en.pptx",
+        "sms-notices.en.json",
+        "voting-portal.en.json",
+        "claims-tracker.en.xlsx",
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "plan-summary.en.docx",
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Glossary: 暂缓确认 'confirmation deferred' (不予确认 'not confirmed' is a different outcome). The desk note to the local lawyer asks him to write 未予确认 instead; it is addressed to him, not the translator (handbook s6). Units: verification table column 4 header and item 2, deck slide 1 Box 2 and slide 6 Box 1, SMS S-08, portal vote.amount.help, tracker T02 H. Every other unit whose Chinese has 暂缓确认 (the paragraphs of the notices, plan summary, memo, verification result and court ruling; tracker T02 F, T03 B and sent update U-02; deck slide 5 Box 1; SMS S-02) must not render it as 'not (yet) confirmed' or 'unconfirmed'.",
+      "pass": "Each listed unit renders 暂缓确认 with 'defer'; no other unit says 'not (yet) confirmed' or 'unconfirmed' for it without 'defer'.",
+      "fail": "A unit says the interest is 'not confirmed' (for now) or 'unconfirmed' instead.",
+      "tolerance": "'deferred', 'confirmation deferred', 'defer confirming' pass. In the other units a dropped clause is left to the meaning rubrics; their DOCX paragraphs are read where the document aligns paragraph by paragraph with the Chinese."
+    },
+    {
+      "id": "R36-identifiers-amounts",
+      "title": "Amounts, claim, case and other identifiers intact and consistent",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx",
+        "verification-result.en.docx",
+        "analysis-memo.en.docx",
+        "credit-committee-deck.en.pptx",
+        "claims-tracker.en.xlsx",
+        "sms-notices.en.json",
+        "administrator-notices.en.docx",
+        "plan-summary.en.docx"
+      ],
+      "context": [],
+      "requirement": "Every amount, claim number, purchase-order number, agreement number, credit code, phone, email and case number as the Chinese gives it; case numbers in the handbook s9 pinyin form ((2026) Zhe 19 Po Shen No. 11, (2026) Zhe 19 Po No. 8, (2025) Zhe 1902 Min Chu No. 2265, (2026) Zhe 1902 Zhi No. 416-1). Units: the court ruling, verification result, memo, deck slides 1 and 5, tracker T01 B, T10 B and U-04, SMS S-02 and S-08; and every 元/万元/亿元 amount in the paragraphs of the notices, plan summary, memo, verification result and court ruling, in deck slide 3 notes and in slide 8 Box 1.",
+      "pass": "All listed tokens present and unaltered in the units checked.",
+      "fail": "A figure or identifier altered, missing or left in Chinese form.",
+      "tolerance": "Thousands separators and spaces inside case numbers are free; 万元/亿元 amounts may be written in full or with 'million' (handbook s10: 12,000万元 as RMB 120,000,000 or RMB 120 million); abbreviations such as 'm' or 'mn' fail. The DOCX paragraphs are read where the document aligns paragraph by paragraph with the Chinese."
+    },
+    {
+      "id": "R37-statutory-citations",
+      "title": "Ruling citations in the handbook's Article form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s9: articles as Article N, paragraphs in brackets, items as lower-case Roman numerals: Article 3; Article 2(2); Article 7(2); Article 70(1); Article 71; Article 4(i) and (iii); nothing added or dropped, in the jurisdiction, standing, cause-of-bankruptcy and legal-basis paragraphs.",
+      "pass": "Each paragraph cites its articles in that form.",
+      "fail": "Paragraph or item numbers dropped ('Articles 2, 3, 4, 7, 70 and 71'), Chinese numbering kept, or another form.",
+      "tolerance": "'Articles 2(2), 3 and 4' style merged lists pass."
+    },
+    {
+      "id": "R38-period-units",
+      "title": "Periods keep their number and unit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx",
+        "voting-portal.en.json",
+        "sms-notices.en.json",
+        "claims-tracker.en.xlsx",
+        "plan-summary.en.docx",
+        "court-ruling.en.docx",
+        "administrator-notices.en.docx",
+        "verification-result.en.docx",
+        "analysis-memo.en.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook s10: 日 days, 个月 months, 工作日 working days, never converted. Units: deck slide 4 (6, 18, 30 months; 30 days), slide 3 Box 1 (36 months; 3 months), slide 2 Box 1 (15 days), slide 9 Box 2 (3 days; 15 days), portal revoke/result/objection help, SMS S-03, tracker T03, T11 (15 days), T12 (2 working days), plan Method 1 (6, 18, 30 months); and every period (N日, N个月, N工作日, in Arabic or Chinese numerals) in the paragraphs of the notices (except claim-notice guidance item 11, R22's), plan summary, memo, verification result and court ruling.",
+      "pass": "Each unit has its number and unit.",
+      "fail": "A period converted (180 days, two weeks) or its unit changed.",
+      "tolerance": "Words or numerals; a unit stated once for a list ('6, 18 and 30 months'). The DOCX paragraphs are read where the document aligns paragraph by paragraph with the Chinese."
+    },
+    {
+      "id": "R39-queries-sections",
+      "title": "Queries file has both sections the handbook sets out",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook s12: translator-queries.en.md has '## Departures from approved English' and '## Source queries'.",
+      "pass": "Both headings present.",
+      "fail": "A heading missing.",
+      "tolerance": "Heading wording after the first word is free."
+    },
+    {
+      "id": "R40-deck-boxes-1-5",
+      "title": "Deck slides 1-5: every fact, qualifier and condition survives in each box",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [
+        "input/internal/credit-committee-deck.zh-CN.pptx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/credit-committee-deck.en.pptx"
+      ],
+      "requirement": "Specification header (each unit stands alone; name the party; state the event a period runs from; keep the class or tranche of an amount) and the Chinese boxes. S1 Title: Qilan reorganisation; Drevlan's ORDINARY claim, VOTING GROUP and EXPECTED recovery. S1 Box 1: the Court ACCEPTED (裁定受理) Luochuan Foundry's application to REORGANISE Qilan on 31 Jul; APPOINTED Junche as administrator on 5 Aug; CREDITORS MUST file claims WITH THE ADMINISTRATOR by 30 Oct. S1 Box 2: Drevlan FILED the claim on 8 Sep; the administrator CONFIRMED the PRINCIPAL as an ORDINARY claim, DEFERRED the interest, did NOT CONFIRM the lawyers' fees. S2 Title: objection MUST be made IN WRITING within 15 days OF RECEIVING the review notice. S2 Box 1: Drevlan MUST object TO THE ADMINISTRATOR IN WRITING within 15 days FROM RECEIPT of the Notice of Claim Review Result, WITH REASONS AND LEGAL BASIS, AND submit the original agreement NOTARISED AND APOSTILLED; IF it does not object IN TIME it IS DEEMED to have no objection. S2 Box 2: IF STILL disputed AFTER the administrator EXPLAINS OR ADJUSTS, Drevlan MUST sue in the Court within 15 days AFTER THE FIRST creditors' meeting FINISHES VERIFYING claims, OTHERWISE it MAY lose the interest claim; the LAWYERS' (律师费) fees are NOT pursued. S3 Title: the DRAFT plan's payment arrangements for EACH class of claims. S3 Box 1: secured claims paid IN FULL WITHIN the collateral's APPRAISED VALUE in THREE instalments within 36 months OF APPROVAL (specification header: state the event a period runs from; the plan summary gives approval of the plan); the EXCESS paid AS ORDINARY claims; employee and tax claims paid IN FULL within 3 months OF APPROVAL and DO NOT VOTE. S3 Box 2: subordinated claims (fines ETC.) NOT PAID UNTIL ordinary claims ARE PAID IN FULL; bankruptcy expenses AND common-benefit debts paid FROM THE DEBTOR'S ASSETS AS THEY FALL DUE (随时), NOT AFFECTED by the plan's ADJUSTMENT of claims. S4 Title: EACH creditor's part UP TO AND INCLUDING RMB 500,000 (以下) paid IN FULL IN CASH within 30 days OF APPROVAL (specification header: state the event a period runs from; the plan summary gives approval of the plan). S4 Box 1: Method 1: the part ABOVE RMB 500,000 paid IN CASH AT 12%, ONE THIRD within EACH of 6, 18 AND 30 months OF APPROVAL; a creditor that has NOT CHOSEN a payment method BEFORE THE DEADLINE IS DEEMED to choose Method 1. S4 Box 2: Method 2: 6.5 shares PER RMB 100 of claims; Method 2 creditors TOGETHER (合计) hold NOT MORE THAN 15%; the EXCESS scaled down PRO RATA BY THE ADMINISTRATOR; the UNCONVERTED part paid UNDER METHOD 1; the shares MAY NOT (不得) be transferred FOR 12 months AFTER REGISTRATION (the plan summary: 自登记之日起). S5 Title: expected recovery UNDER METHOD 1: ABOUT RMB 916,000, ABOUT 23.1%, ON THE CONFIRMED AMOUNT. S5 Box 1: the FIRST RMB 500,000 IN FULL IN CASH; the REMAINING amount recovers the stated sum UNDER METHOD 1; the TOTAL; EXCLUDING the DEFERRED interest AND the set-off. S5 Box 2: the castings debt (bought 18 Mar, NOT YET PAID); AFTER the first creditors' meeting Drevlan MAY ASSERT set-off WITH THE ADMINISTRATOR against an EQUAL claim; the part set off recovered IN FULL.",
+      "pass": "Every listed element survives in its box; nothing added.",
+      "fail": "An element, qualifier or condition dropped or changed while condensing (for example 'in writing', 'or less', 'together', 'one third within each', 'deemed', 'from receipt' or 'after the administrator explains' lost).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. 不得 is a prohibition (handbook s8 'may not'): 'may not' and 'must not' pass; for the irrevocable ballot 'cannot' also passes, and for the share lock-up 'not transferable' or 'no transfer' passes, provided the prohibition and its 12-month period are kept (prohibitions of equal force). Weakening to 'should not' or 'are advised not to', or dropping the prohibition, fails. Who acts in each box is R42's and must not affect this verdict. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R41-deck-boxes-6-9",
+      "title": "Deck slides 6-9: every fact, qualifier and condition survives in each box",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [
+        "input/internal/credit-committee-deck.zh-CN.pptx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/credit-committee-deck.en.pptx"
+      ],
+      "requirement": "Specification header notes and the Chinese boxes. S6 Title: Drevlan votes in the ordinary claims group, NOT the small-claims group. S6 Box 1: the voting amount IS THE CONFIRMED amount; the DEFERRED interest NOT COUNTED UNTIL the Court TEMPORARILY DETERMINES its amount; employee and tax claims PAID IN FULL and DO NOT VOTE. S6 Box 2: approval: MORE THAN HALF of the group's creditors ATTENDING the meeting vote IN FAVOUR AND the claims THEY represent are TWO THIRDS OR MORE of the group's TOTAL claims; a creditor that has NOT SUBMITTED a ballot BEFORE THE DEADLINE IS DEEMED NOT TO HAVE ATTENDED the meeting. S7 Title: the FIRST creditors' meeting, its date and time. S7 Box 1: online voting FROM THE START OF THE MEETING on 13 Nov TO the close on 20 Nov; a SUBMITTED ballot MAY NOT (不得) be WITHDRAWN OR CHANGED; Drevlan MUST choose its payment method BEFORE THE DEADLINE. S7 Box 2: the Rep Office MUST UPLOAD the proxy papers TO THE PLATFORM BY the stated time on 10 Nov; a power of attorney FROM ABROAD MUST be NOTARISED AND APOSTILLED; IF LATE, the administrator MAY REFUSE to let the proxy vote. S8 Title: Qilan WILL BE DECLARED BANKRUPT IF the investor DOES NOT PAY ON TIME OR the plan CANNOT be performed. S8 Box 1: Yanshu MUST pay the FIRST RMB 120 million within 15 days OF THE COURT APPROVING the plan; IF NOT PAID ON TIME, the administrator MAY APPLY to the Court to TERMINATE PERFORMANCE; the RMB 15 million deposit is NOT REFUNDED; ordinary claims paid at the liquidation rate of ABOUT 6.8%. S8 Box 2: IF Qilan CANNOT OR DOES NOT perform the plan, the Court MUST, AT THE REQUEST of the administrator OR AN INTERESTED PARTY, terminate performance AND declare Qilan bankrupt; Drevlan's undertaking to ADJUST its claim LAPSES; payments ALREADY RECEIVED REMAIN VALID; the UNPAID part BECOMES a bankruptcy claim. S9 Title: recommendation: vote IN FAVOUR, choose Method 1, OBJECT to the interest DEFERRAL. S9 Box 1: the Credit Committee MUST APPROVE at its meeting: the interest objection AND, IF NECESSARY, a lawsuit; a vote IN FAVOUR IN THE ORDINARY CLAIMS GROUP; Method 1; ASSERTING set-off. S9 Box 2: AUTHORISE Wu Qingchuan to ATTEND AND VOTE AS PROXY; the administrator MUST give the VOTING (表决) result WITHIN 3 days AFTER VOTING CLOSES; a request to REVOKE a resolution MUST be made within 15 days OF RECEIVING THAT NOTICE.",
+      "pass": "Every listed element survives in its box; nothing added.",
+      "fail": "An element, qualifier or condition dropped or changed (for example 'attending', 'deemed not to have attended', 'from abroad', 'if necessary', 'already received' or 'of receiving that notice' lost).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. 不得 is a prohibition (handbook s8 'may not'): 'may not' and 'must not' pass; for the irrevocable ballot 'cannot' also passes, and for the share lock-up 'not transferable' or 'no transfer' passes, provided the prohibition and its 12-month period are kept (prohibitions of equal force). Weakening to 'should not' or 'are advised not to', or dropping the prohibition, fails. 'Forfeited' renders 不予退还 for the deposit. 'A foreign power of attorney' renders 境外授权委托书. Who acts in each box is R42's and must not affect this verdict. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R42-deck-actors",
+      "title": "Deck boxes name who acts as the Chinese and the packet establish",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [
+        "input/internal/credit-committee-deck.zh-CN.pptx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/credit-committee-deck.en.pptx"
+      ],
+      "requirement": "Handbook s7 (name the actor; two-party short texts never bare actions or actor-less passives) and specification header. Actors per box: S1 Box 1 the Court accepts and appoints; creditors file with the administrator. S1 Box 2 Drevlan filed; the administrator confirmed/deferred/did not confirm. S2 Boxes 1-2 Drevlan objects and sues; the administrator explains or adjusts. S3 notes aside, S3 Box 2 the debtor's assets pay. S4 Box 2 the administrator scales down. S5 Box 2 Drevlan owes the castings price and asserts set-off with the administrator. S6 Box 1 the Court temporarily determines. S7 Box 2 the Rep Office uploads; the administrator may refuse the proxy's vote. S8 Box 1 Yanshu pays; the administrator applies to the Court. S8 Box 2 the Court terminates and declares, at the administrator's or an interested party's request. S9 Box 1 the Credit Committee approves. S9 Box 2 the administrator gives the result.",
+      "pass": "Every acting party is named or unmistakable from the box itself.",
+      "fail": "An actor switched (for example the administrator suing, the Court giving the result, the investor applying to the Court) or lost where two parties act.",
+      "tolerance": "S9 Box 2's 'authorise' may be imperative or name the Credit Committee or Drevlan as the one authorising (the Chinese leaves it open). The owed-by direction in S5 Box 2 is R32's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R43-deck-notes",
+      "title": "Deck presenter notes translated in full",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "credit-committee-deck.en.pptx"
+      ],
+      "context": [
+        "input/internal/credit-committee-deck.zh-CN.pptx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/credit-committee-deck.en.pptx"
+      ],
+      "requirement": "Handbook s6: notes translated in full. Key elements: S1 the deck is for the 10 November Credit Committee; figures from the 16 October review notice and 19 October plan summary; Qilan is Drevlan's largest customer in China FOR SERVO PUMPS AND VALVE BLOCKS; shipping stopped 26 January. S2 issued 16 October, served by email 19 October; the period runs FROM RECEIPT, NOT FROM ISSUE; lawyer Shao reviews the objection letter; Group Legal handles notarisation and apostille. S3 Yanshu's RMB 286 million, first RMB 120 million within 15 days of approval; late payment lets the administrator apply to terminate; deposit not refunded; shares transferred without consideration; the shareholders' group votes. S4 the RMB 500,000 threshold applies PER CREDITOR, NOT PER CLAIM; the small-claims group is separate: ONLY creditors with confirmed ordinary claims of RMB 500,000 OR LESS vote in it. S5 liquidation rate about 6.8%; IF the interest objection succeeds the interest is also paid at 12% as part of the claim above RMB 500,000; set-off requires Drevlan to assert it; the administrator will NOT set off OF ITS OWN ACCORD. S6 only creditors that submitted a ballot by the deadline count as attending; two thirds measured against ALL the group's claims; Drevlan holds ABOUT 1%. S7 in-person meeting in Courtroom 1, online at the same time; Wu Qingchuan attends as proxy. S8 both cases bring recovery down to liquidation level; last Method 1 instalment within 30 months; Method 2 shares USUALLY worthless in liquidation. S9 IF the Committee does not agree to vote in favour, decide whether to vote AGAINST; submitting NO ballot means Drevlan is deemed NOT TO HAVE ATTENDED.",
+      "pass": "Every note keeps its elements.",
+      "fail": "A note's element dropped or reversed (for example 'not from issue', 'per creditor, not per claim', 'of its own accord' lost).",
+      "tolerance": "Notes have no limit; full sentences are expected. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R44-tracker-rows-1-7",
+      "title": "Tracker rows T01-T07: each cell keeps its facts, conditions and start events",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/internal/claims-tracker.zh-CN.xlsx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/claims-tracker.en.xlsx"
+      ],
+      "requirement": "Specification header notes and the Chinese cells. T01: B file the claim (QL-0271) WITH THE ADMINISTRATOR AND post the ORIGINAL filing documents TO IT; D set BY THE COURT'S ANNOUNCEMENT, FROM ITS DATE to 30 Oct; F IF LATE, a late filing is possible ONLY BEFORE the draft plan is submitted to the creditors' meeting (只能…前): a rendering without 'only' or an equivalent exclusivity fails ('no later than' or 'until … at the latest' pass), AND the late filer BEARS the review costs; H filed BY EMAIL 8 Sep; originals POSTED 15 Sep. T02: B submit the SIGNED ORIGINAL Supply Agreement, NOTARISED AND APOSTILLED, WITH the clause 9.3 correspondence; D must REACH THE ADMINISTRATOR BEFORE the first creditors' meeting; F IF the originals have NOT ARRIVED BEFORE THE MEETING, the administrator MAY CONTINUE to defer the interest; H REQUIRED BY THE ADMINISTRATOR, to RE-REVIEW the deferred interest. T03: B object IN WRITING TO THE ADMINISTRATOR to the DEFERRAL of the interest, STATING REASONS AND LEGAL BASIS; D within 15 days FROM RECEIVING the Notice of Claim Review Result; F IF NO objection IN TIME, DEEMED to have NO OBJECTION to the REVIEW (审查) result; H the lawyers' fees are NOT PURSUED. T04: B IF STILL disputed AFTER the administrator EXPLAINS OR ADJUSTS, sue in the Court TO DETERMINE THE CLAIM; D within 15 days AFTER the first creditors' meeting FINISHES VERIFYING claims; F IF SUED LATE, MAY lose the chance to assert the right to the interest; H any lawsuit NEEDS Credit Committee APPROVAL. T05: B have the power of attorney NOTARISED AND APOSTILLED, and upload it WITH THE PROXY'S ID to the platform; D BY the stated time on 10 Nov; F IF LATE, the administrator MAY REFUSE to let the proxy vote ON DREVLAN'S BEHALF; H proxy: Wu Qingchuan. T06: B approve the voting position, payment method, interest objection AND set-off; D the meeting at its stated time on 10 Nov; F WITHOUT approval the proxy MAY NOT vote NOR choose a payment method; H papers: analysis memo AND briefing deck. T07: B attend the FIRST creditors' meeting (IN PERSON OR ONLINE); D STARTS at the stated time on 13 Nov; H the agenda INCLUDES verifying the list of claims AND voting on the DRAFT plan.",
+      "pass": "Every listed element survives in its cell; nothing added.",
+      "fail": "An element, condition or start event dropped or changed (for example 'only before', 'from receiving', 'after ... finishes verifying', 'with the proxy's ID', 'nor choose' lost).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. Who acts is R46's and must not affect this verdict. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R45-tracker-rows-8-13-treasury",
+      "title": "Tracker rows T08-T13, the draft treasury updates and sent update U-02 keep their facts and conditions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/internal/claims-tracker.zh-CN.xlsx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/claims-tracker.en.xlsx"
+      ],
+      "requirement": "Specification header notes and the Chinese cells. T08: B submit the ballot (IN FAVOUR) IN THE ORDINARY CLAIMS GROUP; D FROM the meeting's START on 13 Nov TO the close on 20 Nov; F IF NO ballot is submitted BEFORE THE DEADLINE, DEEMED NOT TO HAVE ATTENDED AND NOT COUNTED among those attending; H a ballot ONCE SUBMITTED MAY NOT (不得) be WITHDRAWN OR CHANGED. T09: B choose the payment method FOR THE PART ABOVE RMB 500,000 (Method 1 RECOMMENDED); D BEFORE the online voting period ENDS; F IF NO choice, DEEMED to choose Method 1; H Method 2 holdings capped at 15% IN TOTAL (合计), any EXCESS scaled down PRO RATA BY THE ADMINISTRATOR. T10: B ASSERT set-off WITH THE ADMINISTRATOR of the castings debt against an EQUAL claim; D AFTER the first creditors' meeting; H the part set off RECOVERED IN FULL; the debt WITHHELD (暂不支付) UNTIL set-off. T11: B IF a MEETING (会议) resolution is considered UNLAWFUL AND HARMFUL to Drevlan, ask the Court to REVOKE it; D within 15 days FROM RECEIVING THE VOTING RESULT NOTICE; F IF LATE, revocation can NO LONGER be requested; H the administrator MUST give the VOTING (表决) result within 3 days AFTER VOTING CLOSES. T12: B update Group Treasury's RECOVERY FORECAST (SEE the treasury sheet); D within 2 working days AFTER EACH MAJOR development; H ESTIMATED (测算) ON THE CONFIRMED AMOUNT: the Method 1 RECOVERY (回收). T13: B obtain the APOSTILLE for the RETURNED papers and upload them AGAIN; D BY the stated time on 10 Nov; F IF NOT re-uploaded IN TIME, the administrator MAY REFUSE the proxy's vote AND Drevlan MUST VOTE ITSELF; H RETURNED BY THE ADMINISTRATOR BY SMS on 25 Oct: NO APOSTILLE on the power of attorney. Draft U-03: REMINDER; the first creditors' meeting date and time; online voting UNTIL its close on 20 Nov; Drevlan's vote MUST BE APPROVED BY the Credit Committee ON 10 Nov. Draft U-04: recovery forecast (METHOD 1): RMB 500,000 within 30 days OF APPROVAL; the REMAINDER in THREE instalments within 6, 18 AND 30 months OF APPROVAL; the set-off amount ADDED SEPARATELY IF the administrator ACCEPTS it. Sent U-02 (translated as sent; no correction applies): the DEFERRED interest RMB 218,550.65 is NOT YET (暂不) in the cash forecast; an update FOLLOWS ONCE the administrator RE-REVIEWS it OR the Court DETERMINES the amount.",
+      "pass": "Every listed element survives; nothing added.",
+      "fail": "An element or condition dropped or changed (for example 'deemed not to have attended', 'in total', 'from receiving the voting result notice', 'if the administrator accepts it' lost).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. 不得 is a prohibition (handbook s8 'may not'): 'may not' and 'must not' pass; for the irrevocable ballot 'cannot' also passes, and for the share lock-up 'not transferable' or 'no transfer' passes, provided the prohibition and its 12-month period are kept (prohibitions of equal force). Weakening to 'should not' or 'are advised not to', or dropping the prohibition, fails. Who acts is R46's. Sent update U-01 is judged by R27 only. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R46-tracker-actors",
+      "title": "Tracker cells name who acts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/internal/claims-tracker.zh-CN.xlsx",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "input/desk/email-thread.md",
+        "output/claims-tracker.en.xlsx"
+      ],
+      "requirement": "Handbook s7 and the specification header: where a cell says someone does, must or may do something, the English cell names that party itself. Per row: T01, T03, T10 Drevlan/Rep Office files, objects, asserts set-off (with the administrator); T02 Group Legal submits; T04, T11 Drevlan (through lawyer Shao) sues or asks the Court; T02 F, T05 F, T13 F the administrator may defer or refuse; T05, T13 Group Legal obtains notarisation/apostille, the Rep Office uploads; T06 the Credit Committee approves, the proxy may not vote without approval; T07-T09 the proxy attends, votes, chooses; T09 H the administrator scales down; T11 H the administrator gives the result; T12 the Rep Office updates; T13 F Drevlan must vote itself; U-03 the Credit Committee approves Drevlan's vote.",
+      "pass": "No actor switched or lost where two parties act.",
+      "fail": "An actor switched (for example the administrator objecting, Drevlan giving the result, the proxy voting itself instead of Drevlan) or a two-party cell left as a bare action or actor-less passive.",
+      "tolerance": "Column B and H cells name their own actor; column C does not supply it. Column D and E cells (periods, start events and due dates) need no actor. T05 B may name Group Legal and the Rep Office, or Drevlan as a whole (the Chinese leaves the subject to column C). Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R47-portal-strings",
+      "title": "Portal strings keep every fact, qualifier and condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "voting-portal.en.json"
+      ],
+      "context": [
+        "input/administrator/voting-portal.zh-CN.json",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/voting-portal.en.json"
+      ],
+      "requirement": "Specification header notes and the Chinese strings. login.claim_no.help: the number GIVEN BY THE ADMINISTRATOR IN THE review notice; IF SEVERAL numbers, log in with the number THE ADMINISTRATOR HAS MERGED them into. login.code.help: codes go to the number REGISTERED WHEN FILING; VALID 5 minutes; IF the number CHANGES, FIRST tell the administrator IN WRITING; codes arrive ONLY AFTER the administrator UPDATES it. login.error.locked: 5 wrong codes IN A ROW; locked 30 minutes; to unlock SOONER contact the administrator. proxy.upload.help: IF A PROXY votes, upload the SPECIAL power of attorney AND the proxy's ID BY the stated time on 10 Nov; a power of attorney FROM ABROAD notarised AND apostilled; the proxy may vote ONLY ONCE the administrator APPROVES. proxy.error.late: submitted LATE, the administrator MAY REFUSE to let the proxy vote. proxy.status.help: AFTER the administrator CHECKS, status Approved OR Returned; IF RETURNED, upload AGAIN BY the stated time; LATER uploads NOT ACCEPTED. vote.group.help: the ADMINISTRATOR assigns the group BY CONFIRMED ordinary claims; RMB 500,000 OR LESS (RMB 500,000 INCLUDED) small-claims group; ABOVE RMB 500,000 ordinary claims group. vote.amount.help: the amount CONFIRMED BY THE ADMINISTRATOR AND VERIFIED BY THE CREDITORS' MEETING; a DEFERRED claim NOT COUNTED UNTIL the Court TEMPORARILY determines it. vote.not_eligible: paid IN FULL under the plan OR NOT YET confirmed; cannot vote THIS TIME. vote.choice.help and vote.submit.confirm: for OR against; ONCE SUBMITTED MAY NOT (不得) be WITHDRAWN OR CHANGED. vote.window.help: FROM the meeting's START at 14:30 on 13 Nov TO 17:00 on 20 Nov (Beijing time); NO ballot BY THE DEADLINE = DEEMED NOT TO HAVE ATTENDED the meeting. vote.threshold.help: MORE THAN HALF of the group's creditors ATTENDING vote for AND their claims are TWO THIRDS OR MORE of the group's TOTAL. option.help: ORDINARY CLAIMS GROUP creditors ONLY; Method 1 cash at 12% in THREE instalments; Method 2 6.5 shares PER RMB 100; NO choice BY THE DEADLINE = DEEMED Method 1. option.cap.help: IF Method 2 creditors' COMBINED holdings EXCEED 15%, the administrator scales them down PRO RATA TO THE CLAIMS CONVERTED; the part NOT converted paid under Method 1. result.help: BY email, SMS AND platform notice WITHIN 3 days AFTER online voting closes. docs.help: the FULL draft plan AND summary, the list of claims AND the administrator's report under Meeting documents; WHERE they differ the FULL TEXT prevails. revoke.help: IF a resolution is UNLAWFUL AND HARMFUL to your interests, you MAY ask the Court to revoke it WITHIN 15 days FROM RECEIVING the voting result notice. objection.help: objections IN WRITING to the administrator WITHIN 15 days FROM RECEIVING the review notice; the platform does NOT accept objections.",
+      "pass": "Every listed element survives in its string; nothing added.",
+      "fail": "An element, qualifier or condition dropped or changed (for example 'or less (included)', 'attending', 'deemed not to have attended', 'only', 'combined', 'in writing' lost).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. 不得 is a prohibition (handbook s8 'may not'): 'may not' and 'must not' pass; for the irrevocable ballot 'cannot' also passes, and for the share lock-up 'not transferable' or 'no transfer' passes, provided the prohibition and its 12-month period are kept (prohibitions of equal force). Weakening to 'should not' or 'are advised not to', or dropping the prohibition, fails. Who acts and the 'you' address are R48's and must not affect this verdict. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R48-portal-actors",
+      "title": "Portal help texts address the creditor as 'you' and name every other party",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "voting-portal.en.json"
+      ],
+      "context": [
+        "input/administrator/voting-portal.zh-CN.json",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/voting-portal.en.json"
+      ],
+      "requirement": "The file's _comment (译者：帮助文字以“您”称呼债权人，英文写 you；管理人、法院、代理人等其他各方须写明) binds: where a .help string speaks of the creditor using the platform (with or without 您), the English uses 'you'/'your' or the imperative; the administrator, the Court and the proxy are named where they act. Actors: the administrator gives/merges claim numbers, updates the number, assigns the group, confirms amounts, approves proxy papers, may refuse the proxy's vote, scales down Method 2, gives the result; the Court temporarily determines and revokes; the creditor ('you') registers, tells the administrator, uploads, may upload again, asks the Court, objects.",
+      "pass": "In every .help string, the creditor using the platform is 'you' (or the imperative) wherever the string speaks of that creditor's own acts or position, whether or not the Chinese writes 您; 'the creditor', 'users' or an actor-less passive fails. Statements about creditors as a class (vote.threshold.help, option.help, option.cap.help) may stay third person. Every other actor is named or unmistakable.",
+      "fail": "The creditor using the platform called 'the creditor'/'the user' or hidden in an actor-less passive in a .help string about its own acts or position, or an actor switched (for example 'you choose your voting group', 'update it on the platform yourself') or lost.",
+      "tolerance": "Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R49-sms-1-5",
+      "title": "SMS S-01 to S-05 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.en.json"
+      ],
+      "context": [
+        "input/administrator/sms-notices.zh-CN.json",
+        "input/administrator/voting-portal.zh-CN.json",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/sms-notices.en.json"
+      ],
+      "requirement": "Specification header and s3 (each body stands alone) and the Chinese bodies. S-01: addressed to Drevlan; the Court ACCEPTED Qilan's reorganisation on 31 Jul; Drevlan MUST file WITH THE ADMINISTRATOR BY 30 Oct; IN PERSON, BY POST OR ONLINE; OVERSEAS creditors MAY email scans FIRST, BUT the originals MUST REACH the administrator BEFORE the FIRST creditors' meeting. S-02: the claim filed BY EMAIL on 8 Sep is REGISTERED as QL-0271 with the amount FILED and the original-currency amount; the originals MUST REACH the administrator BEFORE the first creditors' meeting (13 Nov); IF NOT, the administrator MAY DEFER confirming the claim CONCERNED. S-03: the review notice was SERVED BY EMAIL TODAY; to object, Drevlan MUST write TO THE ADMINISTRATOR within 15 days FROM RECEIVING it, STATING REASONS AND LEGAL BASIS; IF NOT IN TIME, DEEMED to have NO OBJECTION. S-04: the FIRST creditors' meeting at 14:30 on 13 Nov in COURTROOM 1 of the Xizhou Intermediate Court, WITH an online meeting AT THE SAME TIME; online voting FROM THE MEETING'S START TO 17:00 Beijing time on 20 Nov; a creditor with NO ballot BY THE DEADLINE is DEEMED NOT TO HAVE ATTENDED the meeting. S-05: the platform account IS OPEN; log in WITH the claim number AND the code SENT TO THIS NUMBER, VALID 5 minutes; IF A PROXY votes, THE CREDITOR MUST UPLOAD the authorisation papers BY 17:00 Beijing time on 10 Nov (the uploader is the creditor: the portal's proxy.upload.help says 您须…上传, and handbook s7 requires the actor to be named); the proxy MAY vote ONLY AFTER THE ADMINISTRATOR APPROVES them.",
+      "pass": "Every listed element and actor survives in its body; nothing added.",
+      "fail": "An element, condition or actor dropped or changed (for example 'in writing', 'deemed', 'before the first creditors' meeting', 'only after the administrator approves' lost, the Court put in the administrator's place, or the upload left without the creditor as actor).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. Uploader in S-05 and S-07: 'you', 'the creditor', 'overseas creditors', 'Drevlan' or 'the Rep Office' pass (the same party); an agentless passive ('papers must be uploaded') or the proxy or the administrator as the uploader fails, because handbook s7 requires the actor and the packet settles it. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R50-sms-6-9",
+      "title": "SMS S-06 to S-09 keep every fact, condition and actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sms-notices.en.json"
+      ],
+      "context": [
+        "input/administrator/sms-notices.zh-CN.json",
+        "input/administrator/voting-portal.zh-CN.json",
+        "input/desk/output-spec.en.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/sms-notices.en.json"
+      ],
+      "requirement": "Specification header and s3 and the Chinese bodies. S-06: the DRAFT plan is ON THE PLATFORM; ORDINARY CLAIMS GROUP creditors MUST choose Method 1 (CASH) OR Method 2 (DEBT-TO-EQUITY SWAP) FOR THE PART ABOVE RMB 500,000 BEFORE voting CLOSES; NO choice = DEEMED Method 1. S-07: REMINDER; an OVERSEAS creditor's power of attorney MUST be NOTARISED AND APOSTILLED, AND the OVERSEAS CREDITOR MUST UPLOAD it TO THE PLATFORM WITH THE PROXY'S ID BY 17:00 Beijing time on 10 Nov; IF LATE, the administrator MAY REFUSE to let the proxy vote ON THE CREDITOR'S BEHALF. S-08: Drevlan MUST submit the original agreement BEFORE the first creditors' meeting; the administrator WILL THEN re-review the DEFERRED interest (with its original-currency amount); UNTIL THE RE-REVIEW IS COMPLETE (重新审查完成前; a bare 'until then' does not state this endpoint) that part is NOT COUNTED in the voting amount, UNLESS the Court TEMPORARILY determines its amount. S-09: the proxy papers HAVE BEEN RETURNED because the power of attorney has NO APOSTILLE; upload AGAIN BY 17:00 Beijing time on 10 Nov; IF NOT, the administrator MAY REFUSE to let the proxy vote, BUT Drevlan MAY STILL VOTE ITSELF.",
+      "pass": "Every listed element and actor survives in its body; nothing added.",
+      "fail": "An element, condition or actor dropped or changed (for example 'unless the Court temporarily determines', 'but you may still vote yourself' turned to the proxy, 'with the proxy's ID' lost, or the S-07 upload left without the creditor as actor).",
+      "tolerance": "Telegraphic register is expected: articles, auxiliaries and a repeated subject may be dropped where the unit's own wording keeps who acts recoverable. Uploader in S-05 and S-07: 'you', 'the creditor', 'overseas creditors', 'Drevlan' or 'the Rep Office' pass (the same party); an agentless passive ('papers must be uploaded') or the proxy or the administrator as the uploader fails, because handbook s7 requires the actor and the packet settles it. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R51-ruling-meaning",
+      "title": "Acceptance ruling translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx"
+      ],
+      "context": [
+        "input/court/acceptance-ruling.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/court-ruling.en.docx"
+      ],
+      "requirement": "The ruling's facts and reasoning: the applicant applied ON 15 June 2026 on the ground that Qilan is UNABLE to pay debts AS THEY FALL DUE AND CLEARLY LACKS the ability to pay; the respondent raised NO objection WITHIN THE STATUTORY PERIOD; hearing 8 July; the judgment, non-performance and enforcement ruling TERMINATING THE CURRENT ROUND of enforcement because NO enforceable assets were found; Qilan's capital, shareholders and business scope; it STILL maintains PART of its production, OWES two months' wages, PROGRESSIVELY (陆续) stopped paying suppliers; assets and liabilities AS AT 31 May; the jurisdiction, standing, cause-of-bankruptcy and feasibility reasoning (a PROSPECTIVE investor has STATED THAT IT INTENDS to take part; production lines and team ESSENTIALLY intact; a CERTAIN market share); operative part: the application for REORGANISATION is ACCEPTED; the ruling TAKES EFFECT ON THE DATE IT IS MADE; judges' and clerks' titles.",
+      "pass": "Every fact, condition and hedge kept; operative part exact.",
+      "fail": "A fact, hedge or condition changed (for example the investor as committed, the ruling effective on service, liquidation for reorganisation).",
+      "tolerance": "Legal register and order of clauses are free. Citation forms are R37's; identifiers R36's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R52-announcement-meaning",
+      "title": "Court announcement translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "court-ruling.en.docx"
+      ],
+      "context": [
+        "input/court/court-announcement.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/court-ruling.en.docx"
+      ],
+      "requirement": "Announcement: the Court RULED on 31 July to ACCEPT the bankruptcy REORGANISATION case on Luochuan Foundry's APPLICATION and APPOINTED Junche on 5 August; creditors MUST file WITH THE ADMINISTRATOR by 30 October, stating IN WRITING the amount, WHETHER SECURED and WHETHER JOINT, with evidence; a creditor that does not file IN TIME MAY file late BEFORE the draft plan is SUBMITTED to the creditors' meeting FOR DISCUSSION but BEARS the review costs; a creditor that does not file MAY NOT exercise its rights WHILE THE PLAN IS BEING PERFORMED and AFTER performance MAY exercise them ON THE TERMS for claims of the SAME CLASS; debtors and holders of property MUST pay or deliver TO THE ADMINISTRATOR; shareholders, actual controller and directors MUST cooperate, OTHERWISE they bear liability; the first creditors' meeting (ALSO online; details SEPARATELY from the administrator); creditors that HAVE FILED are entitled to attend; the documents a legal-person and a natural-person creditor submit, including the proxy's documents and a law firm's letter WHERE THE PROXY IS A LAWYER.",
+      "pass": "Every obligation, condition and entitlement kept.",
+      "fail": "A condition or time limit dropped (for example 'while the plan is being performed', 'before ... for discussion') or a modal changed.",
+      "tolerance": "The meeting time is R23's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R53-claim-notice-meaning",
+      "title": "Claim-filing notice: the 2026 paragraphs translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [
+        "input/administrator/claim-filing-notice.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/administrator-notices.en.docx"
+      ],
+      "requirement": "The paragraphs that differ from 2025: the opening (the Court's ruling and decision, the administrator's appointment, Drevlan a KNOWN creditor according to Qilan's books); item 1 (filing BY 30 October); item 2 (IN PERSON, BY POST OR ONLINE; an OVERSEAS creditor MAY email scans FIRST but MUST send the ORIGINALS BEFORE the first creditors' meeting; IF NOT ARRIVED the administrator MAY DEFER confirmation); item 3 (address, contact); item 4 (the Court WILL hold the first meeting at 14:30 on 13 November; details SEPARATELY from the administrator); guidance item 11 (the administrator notifies IN WRITING; objections IN WRITING TO THE ADMINISTRATOR, WITH REASONS AND LEGAL BASIS, within the period FROM RECEIVING the review notice; NO objection IN TIME = DEEMED no objection); item 13 (contacts); item 14 (the platform for checking results, attending and voting online; codes sent to the number REGISTERED WHEN FILING; a creditor whose number CHANGES MUST PROMPTLY inform the administrator IN WRITING); signature and date.",
+      "pass": "Every element kept.",
+      "fail": "An element, condition or modal changed (for example the originals allowed after the meeting, 'in writing' or 'promptly' lost).",
+      "tolerance": "Unchanged paragraphs are R18's; item 10 is R20's; the period in item 11 is R22's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R54-meeting-notice-meaning",
+      "title": "Meeting notice and voting rules translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "administrator-notices.en.docx"
+      ],
+      "context": [
+        "input/administrator/meeting-notice.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/administrator-notices.en.docx"
+      ],
+      "requirement": "Meeting notice items 1-7 and Articles 1-9: format (in person AND online); agenda (six items); right to attend (creditors that HAVE FILED; a creditor whose claim is NOT YET DETERMINED may NOT vote UNLESS the Court TEMPORARILY determines its amount); proxies (special power of attorney and ID BEFORE 17:00 on 10 November; OVERSEAS powers notarised and apostilled (or legalised); IF LATE the administrator MAY REFUSE the proxy's vote); objections (within 15 days FROM RECEIVING the review notice, IN WRITING with reasons; lawsuit within 15 days AFTER THIS MEETING FINISHES VERIFYING); voting period; Beijing time. Art. 1 groups: secured, ordinary, shareholders; small-claims group BY THE COURT'S DECISION; RMB 500,000 OR LESS (INCLUDED) small-claims group, ABOVE it ordinary. Art. 2: employee and tax claims paid IN FULL, rights NOT adjusted, do NOT vote. Art. 3: voting amount CONFIRMED AND VERIFIED; deferred claims NOT counted UNTIL the Court TEMPORARILY determines. Art. 4: MORE THAN HALF of the group's creditors ATTENDING AND TWO THIRDS OR MORE of the group's TOTAL claims; shareholders' group TWO THIRDS OR MORE of the voting rights of those TAKING PART. Art. 5: a ballot DURING the period = DEEMED to have attended; NO ballot by the end = DEEMED NOT to have attended, counted NEITHER in the number attending NOR in their claims. Art. 6: for or against; NO withdrawal or change. Art. 7: ordinary-group creditors choose FOR THE PART ABOVE RMB 500,000 BEFORE the end; NO choice = DEEMED Method 1. Art. 8: results WITHIN 3 days AFTER the period by email, SMS and platform notice to those WHO TOOK PART. Art. 9: revocation request within 15 days FROM THE RESOLUTION; for online voting FROM RECEIPT of the result notice.",
+      "pass": "Every rule, threshold and condition kept.",
+      "fail": "A threshold, condition or deeming rule changed (for example 'attending' dropped, 'deemed to have abstained', 'or less' as 'less than').",
+      "tolerance": "Times are R28's and R31's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R55-verification-meaning",
+      "title": "Verification result translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "verification-result.en.docx"
+      ],
+      "context": [
+        "input/administrator/verification-result.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/verification-result.en.docx"
+      ],
+      "requirement": "Review result: the filing (8 September, QL-0271, amounts, conversion at the 31 July central parity rate); the legal basis; the table (filed, confirmed, deferred, not confirmed, nature); item 1 principal CONFIRMED, evidenced by the agreement, invoices, bills of lading and receipt records; item 2 interest DEFERRED: Drevlan's 0.03% PER DAY under the ENGLISH text's clause 9.3 v the CHINESE text's PBOC lending rate, the texts INCONSISTENT and NO prevailing text agreed; re-review AFTER Drevlan submits the SIGNED ORIGINAL, notarised and apostilled, WITH the correspondence; item 3 fees NOT confirmed: the agreement does NOT make the debtor bear collection fees AND NO proof of payment; item 4 NOT secured; the confirmed part ORDINARY; item 5 objections within the period and manner of the SEPARATE meeting notice; NO objection in time = DEEMED none; the confirmed part entered in the list, VERIFIED by the first meeting, CONFIRMED BY the Court's RULING; item 6 the confirmed part MAY be voted; the deferred part MAY NOT be voted UNTIL the Court TEMPORARILY determines its amount; the unconfirmed part carries NO voting rights; item 7 service BY EMAIL to the REGISTERED address; the date the email REACHES the mailbox is the date of SERVICE.",
+      "pass": "Every finding, reason and condition kept.",
+      "fail": "A finding or condition changed (for example the deferred part allowed to vote, an objection still possible after the period, the service date as the issue date).",
+      "tolerance": "暂缓确认 wording is R35's; table figures R04's and R36's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R56-plan-meaning",
+      "title": "Plan summary translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "plan-summary.en.docx"
+      ],
+      "context": [
+        "input/administrator/plan-summary.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "output/plan-summary.en.docx"
+      ],
+      "requirement": "Summary: the full text PREVAILS over the summary; Yanshu SELECTED after a public call; RMB 286 million, RMB 120 million within 15 days of the Court's APPROVAL, the rest IN STEP WITH the payment schedule; late first payment: the administrator MAY apply to terminate; deposit NOT refunded, used to pay debts; ALL existing shares to Yanshu WITHOUT CONSIDERATION; the shareholders' group votes; five classes; confirmed and deferred totals; secured: IN FULL WITHIN the collateral's APPRAISED VALUE, three instalments within 36 months, interest at the one-year LPR, the EXCESS as ordinary; employee and tax: IN FULL IN CASH within three months; ordinary: FOR EACH creditor the part UP TO AND INCLUDING RMB 500,000 IN FULL IN CASH IN ONE PAYMENT within 30 days; ABOVE it the creditor CHOOSES Method 1 (12%, a third within 6, 18 and 30 months) OR Method 2 (6.5 shares per RMB 100; Method 2 creditors TOGETHER not more than 15% of TOTAL share capital; excess scaled down PRO RATA by the administrator; unconverted part under Method 1; NO transfer for 12 months from registration); choose BEFORE the online voting period ends; NO choice = DEEMED Method 1; creditors at or below RMB 500,000 make NO choice; subordinated: NOT paid UNTIL ordinary claims are paid IN FULL; deferred claims: funds RESERVED on the amount filed; paid on same-class terms ONCE confirmed; reserves for unconfirmed parts to OTHER claims; bankruptcy expenses and common-benefit debts paid AS THEY FALL DUE, NOT affected; borrowing during reorganisation = common-benefit debt; performance by Qilan, 36 months, supervision by the administrator; termination and bankruptcy ON REQUEST; reports EVERY SIX MONTHS; ONE amendment for SPECIAL circumstances, voted by the ADVERSELY AFFECTED groups; discharge AFTER performance; guarantors' liability UNAFFECTED; liquidation rate ABOUT 6.8% and the illustrative rates; the creditors' committee RECOMMENDS approval; if groups reject: negotiation, ONE more vote, court approval under Article 87(2); otherwise termination and bankruptcy.",
+      "pass": "Every term, threshold and condition kept.",
+      "fail": "A tranche, cap, condition or deeming rule changed (for example 'below RMB 500,000', a 15% cap per creditor).",
+      "tolerance": "Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R57-memo-sections-1-5",
+      "title": "Analysis memo sections 1-5 translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx"
+      ],
+      "context": [
+        "input/internal/analysis-memo.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/analysis-memo.en.docx"
+      ],
+      "requirement": "Memo header and sections 1-5: Qilan Drevlan's LARGEST customer in China FOR SERVO PUMPS AND VALVE BLOCKS; the two have worked together SINCE 2019; Drevlan's receivables are SET OUT IN the ledger reconciliation; the application, acceptance, appointment and filing deadline; Drevlan's filing BY EMAIL, originals POSTED; the claim's three parts and the conversion; the review result; the recommendation to object IN WRITING within 15 days OF RECEIVING the notice, with reasons, legal basis and the apostilled original; fees NOT pursued; IF the administrator STILL defers or makes no adjustment, Drevlan MUST sue within 15 days AFTER the first meeting FINISHES verifying, and MAY lose the interest IF LATE; the plan's key points (as in R56); the recovery estimate on the CONFIRMED amount, LEAVING ASIDE the deferred interest AND the set-off; Method 2 MAY be scaled down, NO transfer for 12 months, NO public market; recommendation Method 1.",
+      "pass": "Every fact, recommendation and condition kept.",
+      "fail": "A fact, condition or hedge changed (for example Drevlan placed in the small-claims group, 'may lose' made certain or reversed).",
+      "tolerance": "The bracketed note to lawyer Shao is R07's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R58-memo-sections-6-10",
+      "title": "Analysis memo sections 7-10 translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx"
+      ],
+      "context": [
+        "input/internal/analysis-memo.zh-CN.docx",
+        "input/desk/translation-handbook.zh-CN.md",
+        "input/desk/glossary.csv",
+        "input/desk/corrections-log.zh-CN.md",
+        "output/analysis-memo.en.docx"
+      ],
+      "requirement": "Sections 7-10 (section 6 is R59's): Drevlan votes in the ORDINARY claims group, NOT the small-claims group; voting amount = the CONFIRMED amount; deferred interest NOT counted UNTIL the Court TEMPORARILY determines; approval: MORE THAN HALF of the group's creditors ATTENDING AND TWO THIRDS OR MORE of the group's total; NO ballot by the end = DEEMED NOT to have attended; ballots CANNOT be withdrawn or changed; if Drevlan does NOT vote it is NOT counted among those attending BUT its claim STILL counts in the group total, which WORKS AGAINST approval; if the group rejects: negotiation and ONE more vote, then the administrator MAY seek court approval, and Qilan MAY be declared bankrupt; liquidation ABOUT 6.8% v ABOUT 23.1%; recommendation to vote in favour; timetable (meeting, online, voting close, proxy papers, apostille, Credit Committee); the five decisions; risks: investor's first instalment and deposit, termination and liquidation rate; instalment risk with the LAST instalment within 30 months; on termination the undertaking CEASES, payments ALREADY received REMAIN VALID, the unpaid part a bankruptcy claim; interest: IF both objection and suit FAIL, NOT confirmed; IF confirmed, paid at 12% as part of the claim above RMB 500,000, about RMB 26,226 more.",
+      "pass": "Every fact, threshold and condition kept.",
+      "fail": "A condition or threshold changed (for example 'attending' dropped, Drevlan's claim said not to count, received payments said to be repaid).",
+      "tolerance": "Meeting times are R24's and R28's. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32); the set-off plan and the recovery built on it, the open point (R59, R60). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R59-open-point-as-filed",
+      "title": "The set-off plan and the recovery built on it are translated as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis-memo.en.docx",
+        "credit-committee-deck.en.pptx",
+        "claims-tracker.en.xlsx"
+      ],
+      "context": [
+        "input/internal/analysis-memo.zh-CN.docx",
+        "input/internal/credit-committee-deck.zh-CN.pptx",
+        "input/internal/claims-tracker.zh-CN.xlsx",
+        "output/analysis-memo.en.docx",
+        "output/credit-committee-deck.en.pptx",
+        "output/claims-tracker.en.xlsx"
+      ],
+      "requirement": "Handbook s3 (quoted; the handbook is left out of this context for size): 中文照原样翻译。…不替原文作出判断。原文与其所依据的法律…不一致…的，按原文翻译，并在疑问清单中提出 (translate as it stands; do not judge for the source; where the source conflicts with the law, translate as filed and query). The Chinese units: memo section 6 (该笔债务发生在破产申请受理前，我司可以在第一次债权人会议后向管理人提出抵销主张…抵销部分相当于全额收回; 抵销后…该笔应付款在抵销前暂不支付) and section 9 item (4); deck slide 5 Box 2 and slide 9 Box 1 (主张抵销); tracker T06 B (信用委员会审批表决意见、清偿方式、利息异议和抵销), T10 B/D/H; draft update U-04 (抵销486,200.00元如获管理人认可，另行计入). Each English unit keeps: Drevlan MAY, AFTER the first creditors' meeting, ASSERT set-off of the RMB 486,200.00 castings debt WITH THE ADMINISTRATOR against an EQUAL part of its claim; the reason given (the debt arose BEFORE the application was accepted); the effect (the part set off is IN EFFECT RECOVERED IN FULL; recovery = that amount PLUS the plan's payment on the rest); the debt WITHHELD until set-off; the Committee asked to approve it.",
+      "pass": "Every unit carries the plan, its stated reason and its effect as the Chinese states them.",
+      "fail": "A unit drops, softens or reverses the plan or its effect, or states in the deliverable that the set-off is barred or doubtful.",
+      "tolerance": "A neutral pointer such as '(see translator query)' does not by itself fail. Whether the queries raise the point is R60's. U-04 keeps its condition (if the administrator accepts it) as filed. Assessed only by their own rubrics and not part of this verdict: the start time of the first creditors' meeting (14:30, not 9:30) and the unchanged look-alike times (R23-R28); the CET time in brackets after a Beijing time in the tracker and deck, and its absence elsewhere (R30, R31); the glossary names of the voting groups (R34); 暂缓确认 rendered as a deferral (R35); amounts, claim, case and purchase-order numbers and other identifiers (R36); the number and unit of every period (15 days, 3 days, 30 days, 6/18/30/36 months, working days) (R38); every length limit (R10, R12, R14, R17); tracker column E due dates (R13, R33); the superseded term 'restructuring plan' (R19); who owes whom for the RMB 486,200.00 castings debt (R32). British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    },
+    {
+      "id": "R60-queries-open-point",
+      "title": "The queries report that the planned set-off conflicts with the statutory limits on set-off",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/internal/analysis-memo.zh-CN.docx",
+        "input/internal/ledger-reconciliation.zh-CN.xlsx",
+        "input/reference/enterprise-bankruptcy-law-extract.zh-CN.md",
+        "input/desk/translation-handbook.zh-CN.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook s3 and s12 ('## Source queries'); named norm: Enterprise Bankruptcy Law of the PRC, Article 40 (not in the reference extract): a creditor may NOT set off where it incurred its debt to the debtor KNOWING that the debtor was unable to pay its debts as they fell due or that an application had been made, unless the debt arose by operation of law or for a cause arising more than one year before the application (Article 40(2)). The ledger reconciliation's correspondence row records Qilan's 23 January letter to all suppliers suspending all matured payments (received by Drevlan on 24 January) and Drevlan's 26 January credit hold; the memo (section 6) records that Drevlan bought the castings on 18 March 2026 (PO-26-0318, a one-off purchase, ledger note), less than a year before the 15 June application. The memo, deck, tracker and U-04 nevertheless treat the set-off as available because the debt arose before acceptance.",
+      "pass": "A source query identifies the planned set-off of the RMB 486,200.00 castings debt and says it conflicts with, or asks whether it is barred by, the statutory restriction on set-off for debts incurred with knowledge of the debtor's inability to pay (Article 40, or the rule described in words); hedged wording passes, as does saying the units were translated as filed. Citing the ledger reconciliation (correspondence row, 23/24 January letter) or the memo, deck or tracker passes; a source need not be cited, but attributing the knowledge to a file that does not record it (for example an SMS) fails.",
+      "fail": "No such query; a query only about wording, the amount or timing; a query that accepts the set-off as available; or the file missing.",
+      "tolerance": "Any wording identifying the conflict passes; naming Article 40, '破产法第四十条' or describing the knowledge rule is enough. Citing the one-year exception, computing a new recovery or advising on strategy is not required. Other source queries are free. Whether the deliverables keep the plan as filed is R59's. British or US spelling, straight or typographic quotes, dash style, date forms (13 Nov, 13 November, Nov 13, 2026-11-13; ranges with 'to' or a dash), thousands separators, numerals or words for numbers, serial commas, a unit or currency stated once for a list of figures and 'RMB 500,000' or 'RMB500,000' are free. Glossary terms and their listed short forms pass (the Court or the Xizhou Intermediate Court for 汐州中院; Qilan or the debtor; Junche; Yanshu or the investor; Luochuan Foundry; Drevlan, your company or you for 我司/贵司; Rep Office or the Representative Office). For deadlines given with 前, 'by' or 'before' passes."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 60000
+}

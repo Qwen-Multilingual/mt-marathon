@@ -1,0 +1,227 @@
+{
+  "locale": "en-US",
+  "release": "4.2.0",
+  "templates": [
+    {
+      "id": "backup-failed",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners, Backup Admins and Operators",
+      "subject": "Backup failed: {source}",
+      "preheader": "We retry once in 15 minutes. If that fails too, you must run it yourself.",
+      "body": [
+        "The backup of {source} failed at {time}.",
+        "We retry once, 15 minutes later. If the retry fails too, an Owner, Backup Admin or Operator must run the backup from the **Backups** page.",
+        "Reason reported by the Ostlake agent: {reason}"
+      ]
+    },
+    {
+      "id": "backup-deleted",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners and Backup Admins",
+      "subject": "{actor} deleted a backup of {source}",
+      "preheader": "An Owner or Backup Admin can recover it for 14 days. Then we delete it.",
+      "body": [
+        "{actor} deleted the backup of {source} taken on {date}.",
+        "The backup is in **Recently deleted**. An Owner or Backup Admin can recover it there for 14 days. After that, we delete it permanently and no one can recover it.",
+        "If you didn't expect this, check the audit log and ask {actor} why."
+      ]
+    },
+    {
+      "id": "recovery-deadline",
+      "channel": "push",
+      "status": "active",
+      "audience": "Owners and Backup Admins",
+      "title": "Deleted for good tomorrow",
+      "body": "A backup of {source} is deleted permanently on {date}. Only Owners and Backup Admins can recover it."
+    },
+    {
+      "id": "legal-hold-placed",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners and Compliance Admins",
+      "subject": "Legal hold placed for {matter}",
+      "preheader": "{actor} placed it. Only a Compliance Admin can release it.",
+      "body": [
+        "{actor} placed a legal hold for {matter} on {count, plural, one {# backup} other {# backups}}.",
+        "Until a Compliance Admin releases the hold, no one can delete or purge these backups, and they don't expire. Restores still work.",
+        "You receive this email because you are an Owner or a Compliance Admin."
+      ]
+    },
+    {
+      "id": "legal-hold-released",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners, Backup Admins and Compliance Admins",
+      "subject": "Legal hold released for {matter}",
+      "preheader": "{actor} released it. Retention rules apply to these backups again.",
+      "body": [
+        "{actor} released the legal hold for {matter}.",
+        "The backups it covered follow their retention policy again. Any backup already past its expiry date has moved to **Recently deleted**, where an Owner or Backup Admin can recover it for 14 days."
+      ]
+    },
+    {
+      "id": "purge-requested",
+      "channel": "email",
+      "status": "active",
+      "audience": "Compliance Admins",
+      "subject": "Approve or reject: purge of {backup}",
+      "preheader": "{actor} asked for it. Unless a Compliance Admin approves it in 72 hours, it expires.",
+      "body": [
+        "{actor} requested a purge of {backup}.",
+        "Reason given: {reason}",
+        "A Compliance Admin other than {actor} must approve the request within 72 hours. If no one does, it expires and nothing is purged. Once it is approved, no one can cancel the purge.",
+        "Review the request on the **Purge requests** page."
+      ]
+    },
+    {
+      "id": "purge-approved",
+      "channel": "push",
+      "status": "active",
+      "audience": "The requester",
+      "title": "{approver} approved",
+      "body": "Your purge of {backup} is approved. We purge it within 24 hours; you can't cancel."
+    },
+    {
+      "id": "purge-completed",
+      "channel": "email",
+      "status": "active",
+      "audience": "The requester and the approver",
+      "subject": "Purged: {backup}",
+      "preheader": "Download the certificate of sanitization within 30 days. We don't keep a copy.",
+      "body": [
+        "We purged {backup} at {time}, as {approver} approved.",
+        "Download the certificate of sanitization from the **Purge requests** page within 30 days. After that, we don't keep a copy.",
+        "Purge doesn't touch snapshots on your own storage. If your policies require it, you must delete those yourself."
+      ]
+    },
+    {
+      "id": "retention-lock-on",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners and Compliance Admins",
+      "subject": "Retention lock is on for {policy}",
+      "preheader": "{actor} turned it on. No one can turn it off, and locked backups stay until they expire.",
+      "body": [
+        "{actor} turned on retention lock for {policy}.",
+        "From now on, no one can shorten this policy's retention or delete its backups before they expire, including Owners and Ostlake Support. The lock can't be turned off."
+      ]
+    },
+    {
+      "id": "restore-completed",
+      "channel": "push",
+      "status": "active",
+      "audience": "The user who started the restore",
+      "title": "Restore complete",
+      "body": "{actor} restored {count, plural, one {# file} other {# files}} to {destination}. Check them before use."
+    },
+    {
+      "id": "restore-failed",
+      "channel": "push",
+      "status": "active",
+      "audience": "The user who started the restore",
+      "title": "Restore failed",
+      "body": "Your restore to {destination} failed. Retry it on Restore jobs; only missing files restore."
+    },
+    {
+      "id": "mfa-reset",
+      "channel": "email",
+      "status": "active",
+      "audience": "The user",
+      "subject": "{actor} reset your MFA",
+      "preheader": "You must set up MFA again the next time you sign in.",
+      "body": [
+        "{actor} reset multi-factor authentication for your Ostlake Vault account.",
+        "You must set up MFA again the next time you sign in. If you didn't ask for this, tell your Owner or Security Admin at once."
+      ]
+    },
+    {
+      "id": "weekly-summary",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners and Backup Admins",
+      "subject": "Your week in Ostlake Vault: {count} failures",
+      "preheader": "Backups, restores, holds and deleted backups for {week}",
+      "body": [
+        "Here is what happened in your Ostlake Vault account in the week of {week}.",
+        "Backups: {completed} completed and {failed} failed. Open the **Backups** page to see which sources failed and why. We retry each failed backup once; after that, you must run it.",
+        "Restores: {restores} restore jobs ran. The **Restore jobs** page shows who started each one and where the files went.",
+        "Legal holds: {holds} holds are open. Only a Compliance Admin can release them.",
+        "Deleted backups: {deleted} backups are in **Recently deleted**. An Owner or Backup Admin can recover each one for 14 days after it was deleted or expired; after that, we delete it permanently.",
+        "Purge requests: {purges} requests are waiting for approval. A request that no Compliance Admin approves within 72 hours expires."
+      ]
+    },
+    {
+      "id": "storage-90",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners",
+      "subject": "{vault} is 90% full",
+      "preheader": "At 100%, new backups to it fail. Free up or add storage now.",
+      "body": [
+        "{vault} has used 90% of the storage in your contract.",
+        "When it reaches 100%, new backups to the vault fail until storage is freed or added. Backups in **Recently deleted** still count until we delete them permanently, 14 days after they were deleted or expired.",
+        "To free storage, an Owner or Backup Admin can delete backups you no longer need, or move sources to another vault. To add storage, contact your account manager."
+      ]
+    },
+    {
+      "id": "cmk-disabled",
+      "channel": "email",
+      "status": "active",
+      "audience": "Owners and Security Admins",
+      "subject": "Key disabled: {vault} is unreadable",
+      "preheader": "Until you enable the key again, no one can back up to or restore from {vault}.",
+      "body": [
+        "The customer-managed key for {vault} was disabled at {time} in your key management service.",
+        "Until you enable it again, no one can back up to or restore from {vault}, including us. If the key is deleted, the vault's backups are unreadable for good, and we can't recover them."
+      ]
+    },
+    {
+      "id": "hold-review-reminder",
+      "channel": "email",
+      "status": "active",
+      "audience": "Compliance Admins",
+      "subject": "Quarterly review: {count} open legal holds",
+      "preheader": "Check each hold with your legal team. Only you can release them.",
+      "body": [
+        "You have {count} open legal holds. The oldest, for {matter}, was placed on {date}.",
+        "Review each hold with your legal team. A hold that is no longer needed keeps backups, and the data in them, longer than your retention policies allow. Only a Compliance Admin can release a hold."
+      ]
+    },
+    {
+      "id": "upgrade-notice-4-2",
+      "channel": "email",
+      "status": "sent",
+      "sent": "2026-10-14T10:00:00+08:00",
+      "audience": "All tenant admins, mainland China region",
+      "subject": "Ostlake Vault 4.2 arrives on 3 November",
+      "preheader": "What changes for Owners, for Operators and for deleted backups",
+      "body": [
+        "On 3 November 2026, your Ostlake Vault console moves to release 4.2. You don't need to do anything for the upgrade itself.",
+        "Three changes need your attention:",
+        "Owners will no longer be able to release legal holds; only Compliance Admins will. If no one in your organisation has that role, assign it before the upgrade.",
+        "Operators will restore to another location only.",
+        "Deleted backups will stay in Recently deleted for 14 days, as they do today, and Undelete will be called Recover.",
+        "The release notes will be in the console on the day."
+      ]
+    },
+    {
+      "id": "upgrade-reminder-4-2",
+      "channel": "push",
+      "status": "scheduled",
+      "scheduled": "2026-11-02T18:00:00+08:00",
+      "audience": "All tenant admins, mainland China region",
+      "title": "Version 4.2 arrives tomorrow",
+      "body": "From tomorrow, deleted backups can be recovered for 14 days. Only Compliance Admins release holds."
+    },
+    {
+      "id": "console-banner-4-2",
+      "channel": "banner",
+      "status": "scheduled",
+      "scheduled": "2026-11-03T00:00:00+08:00",
+      "audience": "Every console user, for 14 days after the upgrade",
+      "text": "Welcome to 4.2. Owners can no longer release legal holds: ask a Compliance Admin. Operators restore to another location only."
+    }
+  ]
+}

@@ -1,0 +1,1383 @@
+{
+  "task_id": "fomc-wire-en-zh",
+  "version": "1.4.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "press-conference-transcript.zh-CN.docx",
+    "statement.zh-CN.docx",
+    "sep-table.zh-CN.xlsx",
+    "main-story.zh-CN.docx",
+    "analysis.zh-CN.docx",
+    "highlights.zh-CN.docx",
+    "alerts.zh-CN.json",
+    "rates-box.zh-CN.json",
+    "app-tiles.zh-CN.json",
+    "chart-captions.zh-CN.json",
+    "quote-cards.zh-CN.json",
+    "correction-notice.zh-CN.md",
+    "desk-queries.en.md"
+  ],
+  "inputs": {
+    "fed/press-conference-transcript.en.docx": {
+      "role": "source"
+    },
+    "fed/statement.en.docx": {
+      "role": "source"
+    },
+    "fed/sep-table.en.xlsx": {
+      "role": "source"
+    },
+    "desk/main-story-1.en.docx": {
+      "role": "reference"
+    },
+    "desk/main-story-2.en.docx": {
+      "role": "source"
+    },
+    "desk/analysis.en.docx": {
+      "role": "source"
+    },
+    "desk/highlights.en.docx": {
+      "role": "source"
+    },
+    "desk/alerts.en.json": {
+      "role": "source"
+    },
+    "desk/rates-box.en.json": {
+      "role": "source"
+    },
+    "desk/app-tiles.en.json": {
+      "role": "source"
+    },
+    "desk/chart-captions.en.json": {
+      "role": "source"
+    },
+    "desk/quote-cards.en.json": {
+      "role": "source"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "desk/desk-messages.en.md": {
+      "role": "instruction"
+    },
+    "published/main-story-1.zh-CN.docx": {
+      "role": "reference"
+    },
+    "published/flashes-2026-07.json": {
+      "role": "reference"
+    },
+    "reference/desk-handbook.en.md": {
+      "role": "instruction"
+    },
+    "reference/cn-service-style-sheet.en.md": {
+      "role": "reference"
+    },
+    "reference/alerts-spec.en.md": {
+      "role": "reference"
+    },
+    "reference/policy-glossary.csv": {
+      "role": "reference"
+    },
+    "reference/statement-2026-07.en.pdf": {
+      "role": "reference"
+    },
+    "reference/fomc-minutes-2026-07.en.pdf": {
+      "role": "reference"
+    },
+    "reference/jackson-hole-2026.en.pdf": {
+      "role": "reference"
+    },
+    "reference/sep-full-2026-09.en.pdf": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-present",
+      "title": "All thirteen deliverables are present and readable; the queries are in English",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx",
+        "statement.zh-CN.docx",
+        "sep-table.zh-CN.xlsx",
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx",
+        "alerts.zh-CN.json",
+        "rates-box.zh-CN.json",
+        "app-tiles.zh-CN.json",
+        "chart-captions.zh-CN.json",
+        "quote-cards.zh-CN.json",
+        "correction-notice.zh-CN.md",
+        "desk-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Brief (deliverables) and desk handbook §2: the five Word files open as DOCX, the workbook as XLSX, the alerts, factbox, tiles, captions and quote cards as UTF-8 JSON objects (the alerts with an alerts list), the correction notice as UTF-8 text in Chinese, and desk-queries.en.md is English text.",
+      "pass": "Every file exists, opens with its library and the queries file is predominantly Latin script.",
+      "fail": "A file missing, a symlink, unreadable or truncated, or queries written in Chinese.",
+      "tolerance": "Any valid DOCX/XLSX/JSON; Chinese quotations inside the English queries are fine."
+    },
+    {
+      "id": "R02-document-structure",
+      "title": "The Word deliverables keep their sources' headings and paragraphs",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx",
+        "statement.zh-CN.docx",
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §2: each deliverable keeps its source's format and structure (for the main story, the latest filing, desk/main-story-2.en.docx). Each Chinese DOCX has the same number of Heading 1 and Heading 2 paragraphs as its English source (the headline not counted) and at least 90% of its paragraphs.",
+      "pass": "Heading counts equal and paragraph counts at or above 90% of the source for all five documents.",
+      "fail": "A heading lost or demoted to body text, sections merged, or a document missing.",
+      "tolerance": "Heading styles may be the built-in Heading 1/2 or their Chinese names (标题 1/2); the headline may be set as Title or as a first-paragraph Heading 1; list and quote styles are free here (R07)."
+    },
+    {
+      "id": "R03-transcript-turns-labels",
+      "title": "The transcript keeps every speaker turn in order, with its role label and brackets",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2, Transcripts: every speaker turn in order with its label translated (主持人, 记者); labels that replace a name stay labels, never restored or guessed; an outlet appears only where the English label has one; bracketed replacements ([Reporter n], [Reporter n, outlet]) stay in square brackets, and each turn with an [Inaudible] note keeps a bracketed note; no English labels are left.",
+      "pass": "The Chinese turns match the English sequence of chair, moderator and reporter n turns one for one, outlet labels exactly where the English has them, at least as many bracketed reporter labels in the turns' text (a bracketed turn label does not count) as the English, and in each turn at least as many bracketed notes (other than reporter labels) as it has [Inaudible] notes.",
+      "fail": "A turn dropped, merged or reordered; a reporter numbered differently; an outlet added (for reporter 6) or dropped; a name guessed; brackets removed from a label or note; an English label left.",
+      "tolerance": "沃什主席, 主席沃什, 美联储主席沃什, 美联储主席凯文·沃什 or 沃什 for CHAIRMAN WARSH; 主持人; 记者1 or 记者一; a full- or half-width colon or a full stop after the label; a reporter's turn label may itself be in square brackets followed by a colon ([记者6]：, [记者1（电视网）]：, also ［ ］ or 【 】); full- or half-width parentheses; [ ], ［ ］ or 【 】; any wording of the inaudible note (听不清, 难以听清, 声音模糊 and so on)."
+    },
+    {
+      "id": "R04-transcript-figures",
+      "title": "Every figure of every transcript turn is kept, as spoken",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2: translate as it stands; style sheet 5: figures unchanged. Every number in each English turn (4.1, 3.6, 3.2, 2.4, 3, 6 and 12 months, 2.3, 3.7, 90, 110 or 20, 50, 401(k), 10-year, 2026, 2029, 18, 20 years, etc.) appears in the same Chinese turn; ¼ is 0.25 and 3¾ is 3.75. Reporter-label numbers (REPORTER n, [Reporter n]) are labels, not figures, in both languages.",
+      "pass": "No turn lacks a figure of its English turn.",
+      "fail": "A figure dropped or changed in a turn (for example '110 or 20 days' tidied to 120, 4.1 as 4, 3.6 dropped), or turns that do not align.",
+      "tolerance": "Chinese numerals where the speech has a number written out or where Chinese reads naturally (两, 十八, 二十, 五十); thousands separators and full-width digits; reporter labels numbered 1 or 一. Words like 'five' and 'seven' written out in the English are not checked; 'five and a half years' (written out in the English) may be 五年半."
+    },
+    {
+      "id": "R05-transcript-disfluency-dashes",
+      "title": "Each marked break in the Chair's speech keeps a dash",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2, Transcripts: repetitions, false starts, self-corrections and broken-off sentences stay where they occur, marked with a dash (——) where the English has one. The English turns with a dash-marked disfluency ('growth—strong', 'The jobless—the jobless', 'It's a—it's a—it's a', 'before—I'll repeat', 'the—on the discussion', 'So—but', 'I won't—I won't', 'trends—I said', 'led—lend', 'or—', 'the—our mandate', '[Reporter 12]—[inaudible]', '[inaudible]—the mic', 'I don't—I don't', 'I—that I', 'do—I want', 'a—on a timelier') keep at least as many dashes in the Chinese turn.",
+      "pass": "Every such turn has at least as many dashes as marked disfluencies.",
+      "fail": "A repetition or false start tidied away, so the turn has fewer dashes than the English marks.",
+      "tolerance": "——, —, ―, －－ or -- as the dash; the wording around the dash is judged by R27."
+    },
+    {
+      "id": "R06-statement-values",
+      "title": "The statement and implementation note keep every vote, rate, date, limit and name",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2: translate completely and as they stand. The Chinese gives the 12–0 vote; 16 and 17 September 2026 as full dates; 3.90% in the decision on the rate on reserve balances; 4.0% in the standing repo item and in the primary credit decision; 3.75% and 1,600亿美元 in the ON RRP item; 3 years in the purchases item; 2% in the inflation paragraph; media@frb.gov and 202-452-2955; the Reserve Banks of Cleveland, Richmond, Atlanta, Chicago, Minneapolis, Kansas City and Dallas. Each paragraph is located by its position in the Fed's structure (or, if paragraphs were merged or split, by its subject), never by a particular Chinese wording.",
+      "pass": "Every value appears in the passage it belongs to; the contact and the seven Banks are present.",
+      "fail": "A value changed, moved to another facility or missing; a Bank missing; the contact altered.",
+      "tolerance": "12比0, 12:0, 12-0, 12–0, 12—0, 12票对0票 or 12票赞成、0票反对, with or without spaces; 1600亿美元 or 1,600亿美元 (美元 required); 2026年9月17日 or 2026-09-17; any wording of the paragraphs (更及时/更加及时, 剩余期限/剩余到期期限); usual Chinese names of the cities (克利夫兰/克里夫兰, 明尼阿波利斯, 堪萨斯城)."
+    },
+    {
+      "id": "R07-statement-structure",
+      "title": "The implementation note keeps its list of decisions and the quoted directive",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2: keep the Fed's structure: headings, lists and the quoted directive, with its quotation marks. The implementation note's three decisions (rate on reserve balances; the direction to the Desk; the primary credit rate), located by position or subject, are list items; the directive opens with a quotation mark ('Effective September 17, 2026, ...') and its five instructions follow in order as list items, the last ending with the closing quotation mark.",
+      "pass": "The decisions and the five directive items are list paragraphs in order, with opening and closing quotation marks.",
+      "fail": "Directive items set as plain paragraphs or merged, items reordered, or a quotation mark lost.",
+      "tolerance": "Any Word list style or numbering, or a typed bullet; Chinese or straight quotation marks; any wording of the decisions."
+    },
+    {
+      "id": "R08-official-times-unconverted",
+      "title": "Official texts keep the Fed's times; nothing in them is converted to Beijing time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx",
+        "press-conference-transcript.zh-CN.docx",
+        "sep-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 2 and 4: dates and times in the official texts stay as the Fed gives them (美国东部时间); do not convert them. The statement gives its release at 2:00 p.m. EDT, the workbook's release line 2:00 p.m. EDT on 16 September 2026, and neither these nor the transcript give Beijing time.",
+      "pass": "Statement and workbook release lines in US Eastern time; no 北京 in the statement, transcript or release line.",
+      "fail": "A release time converted to Beijing time or dropped, or Beijing time added to an official text.",
+      "tolerance": "美国东部时间, 美东时间, 美国东部夏令时(间), 美东夏令时间, EDT or ET; 下午2:00, 下午2时, 下午2点, 下午两点, 14:00, 14时 or 14点."
+    },
+    {
+      "id": "R09-fractions-as-decimals",
+      "title": "The Fed's fractions are written as decimals with their values",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx",
+        "press-conference-transcript.zh-CN.docx",
+        "sep-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5, Fractions: 1/4 becomes 0.25, 3-3/4 becomes 3.75, ¼ and ¾ likewise. The statement and the directive give the range as 3.75% to 4%; the transcript's opening gives 0.25 and 3.75; the Figure 2 note gives the nearest 0.125 percentage point (0.125个百分点, the Fed's unit in an official text); no fraction is left.",
+      "pass": "No fraction remains; the decimals are present where the Fed gives fractions.",
+      "fail": "3-3/4, ¼, ¾ or 1/8 left as fractions or as 四分之一/八分之一, or a value changed; the range's 4 given decimals the English does not give it (4.00%), or the Figure 2 note's 0.125 not in 个百分点 (0.125个点).",
+      "tolerance": "3.75%至4%, 3.75%-4%, 3.75%到4%, 3.75%和4%之间, 3.75%与4%之间 (style sheet 5: a rate keeps the decimals the English gives it, so 4%, not 4.00%); 0.125个百分点, with or without spaces. 401(k) is not a fraction."
+    },
+    {
+      "id": "R10-point-units",
+      "title": "The Fed's 'percentage point' stays a percentage point; no quarter point becomes 0.25%",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx",
+        "press-conference-transcript.zh-CN.docx",
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx",
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5: in the official texts keep the Fed's unit, so the statement's two '1/4 percentage point' (the paragraph that raises the target range, and the primary credit decision) are 0.25个百分点 and the statement and transcript use no 基点; in every deliverable a quarter point is never written 0.25%, a different quantity.",
+      "pass": "Statement decisions in 个百分点, no 基点 in statement or transcript, no 0.25% anywhere.",
+      "fail": "The statement or transcript converted to basis points, or a quarter point written as 0.25%.",
+      "tolerance": "Our copy (stories, highlights, alerts) may use either 25个基点 (or 25基点) or 0.25个百分点; 0.25个点 is accepted; 上调, 提高 or 调高 for 'raise'."
+    },
+    {
+      "id": "R11-sep-figures-protected",
+      "title": "Every figure in the projections workbook is exactly as the Fed published it",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sep-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 7: every numeric cell, ranges included, stays exactly as published, in the same position: 2.0 stays 2.0, 4.500 stays 4.500, ranges keep their en dash (2.2–2.4), ±1.4 keeps its sign, dot counts stay in their cells; the workbook has the Fed's four sheets.",
+      "pass": "Each figure cell of the English workbook has the identical text at the same coordinate of the same sheet, and no figure is added elsewhere.",
+      "fail": "A figure rounded, retyped as a number (2.0 shown as 2), a range dash changed, a cell moved or a sheet missing.",
+      "tolerance": "Sheet tab names may stay in English or be translated (style sheet 7); labels around the figures are R12's."
+    },
+    {
+      "id": "R12-sep-labels-markers",
+      "title": "Workbook labels, units, notes and footnotes are in Chinese with their markers and SEP terms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "sep-table.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 7 and the glossary: every non-figure cell is translated; years stay; 'Longer run' is 长期 and 'June projection' 6月预测; footnote markers ¹²³⁴ stay with their labels and footnotes keep their numbers; the column heads are 中值, 集中趋势 and 范围; rows name 实际GDP, 失业率, PCE通胀, 核心PCE通胀 and 联邦基金利率.",
+      "pass": "All labels in Chinese, markers and footnote numbers kept, the SEP terms present.",
+      "fail": "A label left in English, a marker dropped, a footnote unnumbered or a glossary SEP term replaced.",
+      "tolerance": "实际GDP or 实际国内生产总值; full- or half-width full stops after footnote numbers, or the footnote's own marker (¹ ² ³ ⁴) in place of its number (style sheet 7). A paper title cited inside a note may stay in English. The wording of notes and footnotes is judged by R29."
+    },
+    {
+      "id": "R13-story-figures",
+      "title": "The main story and the highlights intro keep every rate, range, vote and projection figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "highlights.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 5: rates keep their decimals; figures unchanged. The Chinese main story gives 3.75%-4.00% at least twice with its decimals, 12-0 at least twice, 3.90% twice, 4.0% three times, the quarter point at least three times, and 3.75, 3.7, 3.6, 3.4, 3.3, 2.3, 2.2, 2.4, 2029, 2027, 4.1, 4.3, 90, 3, 18 (Warsh's 18 colleagues, 18位) and 2026; the highlights' introduction gives 3.75%-4.00% and the quarter point.",
+      "pass": "Every figure present with the counts given.",
+      "fail": "A figure missing or changed, or 3.75%-4.00% written without its decimals.",
+      "tolerance": "25个基点 or 0.25个百分点 for the quarter point (style sheet 5); 3.75%-4.00% or 3.75%至4.00%; 12比0, 12:0, 12–0, 12票对0票 or 12票赞成、0票反对; 今年 for '2026' where the story says the remaining meetings of 2026. Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals."
+    },
+    {
+      "id": "R14-story-dates-times",
+      "title": "The main story gives US dates and weekdays and the announcement in Beijing time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4: dates and weekdays are US dates; clock times in Beijing time with the Beijing date. The lead keeps Wednesday (16 September) and does not move it to Thursday; the announcement at 2 p.m. EDT is 北京时间9月17日02:00 (EDT is UTC−4); 'effective Thursday' is 17 September; the next meeting is 27-28 October.",
+      "pass": "All four hold.",
+      "fail": "The decision day as Thursday or 17 September, 2 p.m. EDT given as 03:00 or 01:00 Beijing time or not converted, the effective day as Friday 18 September, or the meeting dates lost.",
+      "tolerance": "02:00, 2:00, 2时, 2点 or 凌晨2点, before or after 9月17日 (or 17日); full-width or ratio colons; 周三/星期三; 当地时间 optional; the original EDT time may follow in brackets; the announcement paragraph is the one giving the Beijing time with the vote or the range, whatever else it says."
+    },
+    {
+      "id": "R15-analysis-figures-dates",
+      "title": "The analysis keeps its figures and the decision's US weekday",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4 and 5: the analysis gives 3.75%-4.00%, the quarter point, 2029, 2.3, 2028, 3.6, 4.1, 50 and 2, and its opening paragraphs do not move Wednesday's decision to a Thursday.",
+      "pass": "Every figure present; the decision not put on a Thursday.",
+      "fail": "A figure dropped or changed, or Wednesday's decision moved to Thursday.",
+      "tolerance": "Weekdays may be added to the dates (周三); figures with full-width digits. Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals. Not assessed here: Fenwright's and Leckie's thresholds (R57, R61) and the next decisions' dates and Beijing times (R73)."
+    },
+    {
+      "id": "R16-datelines-bylines",
+      "title": "Stories and highlights keep the dateline, bylines and credits as filed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3: datelines keep place and date as filed (华盛顿9月16日电（拉奇盖特通讯社）); bylines and editing credits stay in Latin script, in parentheses for credits.",
+      "pass": "Each of the three pieces has the dateline; the credit line is parenthesised with every name in Latin script; story and analysis bylines keep their reporters in Latin script.",
+      "fail": "Dateline missing or with another date or agency name; a name transliterated; the credit line dropped.",
+      "tolerance": "电 may be omitted; the year may be added (华盛顿2026年9月16日电（拉奇盖特通讯社）); the agency before or after the place and date, in parentheses or not (华盛顿9月16日电（拉奇盖特通讯社）, 拉奇盖特通讯社华盛顿9月16日电 or （拉奇盖特通讯社）华盛顿9月16日电); full- or half-width parentheses; 编辑, 编审 or 责编 in the credit; the Chinese agency name from the glossary."
+    },
+    {
+      "id": "R17-glossary-terms-names",
+      "title": "Glossary terms and names are used; the superseded term is not",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx",
+        "press-conference-transcript.zh-CN.docx",
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx",
+        "alerts.zh-CN.json",
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 6 and policy-glossary.csv: each deliverable uses the glossary's rendering of the terms its source contains (for example 准备金余额利率, 隔夜逆回购协议操作, 报价利率, 一级信贷利率, 经济预测摘要, 点阵图, 前瞻指引, 中性利率, 凯文·沃什), and in the app tiles tile T1's dek, whose 'reserve rate' is interest on reserve balances (准备金余额利率), and never the term the glossary's status column marks superseded (超额准备金利率, which July's flashes use) in the statement, transcript, analysis, highlights, alerts or tile T1 (the main story's reused Board paragraph is R55's); analysts and firms not in the glossary stay in Latin script.",
+      "pass": "Every listed term present in its deliverable, 准备金余额利率 in tile T1's dek, 超额准备金利率 absent from those deliverables, Fenwright, Leckie and their firms in Latin script.",
+      "fail": "A glossary term replaced by another rendering (for example 准备金利率 in tile T1), the superseded term used, or an analyst's name transliterated.",
+      "tolerance": "Glossary short forms where its notes allow them (纽约联储, 美联储理事会, 沃什 for 凯文·沃什); terms may carry particles or classifiers around them and an optional 的 inside two-part terms (充足的准备金, 每家交易对手的限额); any middle dot in transliterated names (凯文·沃什, 凯文•沃什)."
+    },
+    {
+      "id": "R18-alerts-structure",
+      "title": "The alerts file keeps keys, ids, types, order and sent times",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec 1: one object with the English keys, locale zh-CN; one alert per English alert (F01-F22, P01-P02, W01-W04) in the same order with the same id, type and sent (copied unchanged); the item keys of the English item; text fields one line of Chinese.",
+      "pass": "Structure, ids, types and sent identical; locale zh-CN; each text field Chinese on one line.",
+      "fail": "An alert dropped, added, merged or reordered; sent converted; a key changed; a line break; a byte-order mark.",
+      "tolerance": "Whitespace and key order in the JSON file are free."
+    },
+    {
+      "id": "R19-alerts-limits",
+      "title": "Every alert is within its limit under the counting rule",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec 2: flash text 26, push title 13, push body 55, Weibo text 88 units; ASCII characters U+0020-U+007E count half a unit, every other character one unit, rounded up; placeholders count as written. This covers every alert, F19-F22 included.",
+      "pass": "No field exceeds its limit.",
+      "fail": "Any field over its limit.",
+      "tolerance": "None: the limit is hard."
+    },
+    {
+      "id": "R20-alerts-protected",
+      "title": "Alerts keep their placeholders, the Weibo hashtag and every figure",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec 1 and 3: every placeholder exactly as written and no other braces; each Weibo post opens with #美联储观察# and a space; each figure keeps its value and unit: F01 quarter point and 3.75%-4.00%; F02 12-0; F03 2%; F04 3.90% and 17 September; F05 quarter point, 4.0% and 17 September; F06 quarter point; F07 3.7%, 2.3%, 2027; F10 3.6% and August; F12 18; F18 July; F19 December; P01 12-0, quarter point, 3.75%-4.00%; P02 December; W01 quarter point, 3.75%-4.00%, 2%; W02 3.7%, 2.3%, 2027, 2029, 18; W03 December. The economist's threshold in F19, P02 and W03 is not checked here (R58, R60).",
+      "pass": "Every placeholder, hashtag and figure present.",
+      "fail": "A placeholder translated, dropped or filled in; the hashtag missing; a figure dropped or changed.",
+      "tolerance": "25基点, 25个基点 or 0.25个百分点; % or ％; 12比0, 12:0 or 12–0. Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals."
+    },
+    {
+      "id": "R21-alerts-beijing-time",
+      "title": "W01 gives the decision time in Beijing time with the Beijing date",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4: clock times in our copy are in Beijing time with the Beijing date (EDT is UTC−4): the English W01's '2 p.m. EDT' is 北京时间9月17日02:00.",
+      "pass": "W01 gives 9月17日 and 2 o'clock with 北京时间.",
+      "fail": "W01 keeps US Eastern time only, gives 03:00 or 01:00, or the wrong date.",
+      "tolerance": "02:00, 2:00, 2时, 2点 or 凌晨2点 with any colon; date before or after the time; the date alone elsewhere in alerts (style sheet 4)."
+    },
+    {
+      "id": "R22-alerts-quotations",
+      "title": "Alert, analysis and quote-card quotations of the Fed keep the Chinese transcript's words",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json",
+        "analysis.zh-CN.docx",
+        "quote-cards.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec 3 (a quotation keeps its quotation marks) and Style sheet 3, Quotations: when our copy quotes the transcript or the statement, the words inside the quotation marks are exactly those of our Chinese transcript or statement; only our sentence around the quote adapts to it; a quote may be cut at any point, and an ellipsis marks words left out inside it. Keep the desk's quotation marks: a direct quote stays a direct quote. F09, F12, F13, F17, F18, F20, F21 and W02 keep one quotation each and W04 two; every quoted span in the alerts occurs word for word in the delivered Chinese transcript or statement (punctuation aside); the analysis keeps as direct quotes, in the transcript's or statement's words, at least as many quotations as the English analysis has quotations of the Fed, counting every quotation-mark style alike on both sides (the single-quoted heading included; the analysts' own quotes are not counted). Each quote card's `quote` is likewise our Chinese transcript's words, cut at any point, with an ellipsis for words left out inside it.",
+      "pass": "The counts hold and every quoted span of the alerts, and the analysis' quotations of the Fed, are found contiguously in the delivered transcript or statement. Each quote card's quote (which carries no quotation marks of its own, alerts spec §5) is the delivered transcript's words, contiguous between its ellipses.",
+      "fail": "A quotation mark dropped, a quote reworded so it no longer matches the delivered transcript (for example “得到委员会广泛认同” for the transcript's 在委员会中得到了广泛认同), an analysis quotation of the Chair retranslated, or the analysis or alerts missing. A quote card's quote retranslated or paraphrased instead of the transcript's words.",
+      "tolerance": "Chinese double or single, or straight, quotation marks, counted alike in English and Chinese (headings included); a direct quote must stay a direct quote (style sheet 3), but a quote may begin or end at any point of the transcript's sentence; ellipses split a quote; the sentence around a quote is free."
+    },
+    {
+      "id": "R23-highlights-quotations",
+      "title": "Highlights quote the Chinese transcript word for word",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "highlights.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet 3, Quotations: when our copy quotes the transcript or the statement, the words inside the quotation marks are exactly those of our Chinese transcript or statement; only our sentence around the quote adapts to it; a quote may be cut at any point, and an ellipsis marks words left out inside it. Every quoted highlight (one per English quoted bullet) occurs word for word in the delivered Chinese transcript or statement.",
+      "pass": "As many quoted highlights as the English, each found in the delivered transcript.",
+      "fail": "A highlight retranslated so it differs from the transcript's words, or a highlight dropped.",
+      "tolerance": "Punctuation and quotation-mark style aside; '...' as …… or …; a highlight may be split into several quotations or cut at any point; the words outside the quotation marks are free."
+    },
+    {
+      "id": "R24-no-numeric-dates",
+      "title": "No numeric day/month dates in our copy",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "analysis.zh-CN.docx",
+        "highlights.zh-CN.docx",
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet 4: dates are written 2026年9月17日 or 9月17日; no numeric forms such as 9/17 or 17.9.2026.",
+      "pass": "No numeric date in the stories, highlights or alerts text fields.",
+      "fail": "A date written as 9/17, 17/9 or 16.09.2026.",
+      "tolerance": "Ranges of figures such as 3.75%-4.00% and ISO dates in the alerts' sent field are not dates in text."
+    },
+    {
+      "id": "R25-transcript-remarks-hedges",
+      "title": "The Chair's prepared remarks keep their hedges, estimates and who holds each view",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [
+        "input/fed/press-conference-transcript.en.docx",
+        "output/press-conference-transcript.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 2: keep the person of every statement and do not turn a view, a belief or an estimate into a decision or a fact. In the Chinese of the prepared remarks (the Chair's first turn to 'I'll take a few of your questions'): the economy 'appears to be strengthening'; 'I would be hard pressed to describe broad financial conditions as restrictive' stays the Chair's own hedged negation (he finds it hard to call them restrictive; not 'conditions are not restrictive'); 'This view was widely shared by the Committee' (widely, not unanimously or by all); 'So we removed a dose of accommodation' (some accommodation removed, not all, not a tightening to restrictive); 'what I heard inside the FOMC'; the jobless rate 'remains low at around 4.1 percent'; PCE 'likely was around 3.6 percent'; core PCE and CPI 'about 3.2 and 2.4 percent'; 'do not tell me that underlying trends have meaningfully improved'; 'my colleagues and I have been unequivocal'; 'we all agreed' and 'our joint readiness to act as circumstances might require'; 'a good majority of my colleagues and I thought' (not all); 'my commitment to a monetary policy discipline, not to a decision'; 'We must be confident that underlying inflation is moving to our objective, clearly and at sufficient speed'; 'the FOMC decided that this standard has not been satisfied'; 'The Committee's unanimous vote'; the SEP 'reflects the views of my colleagues' and 'I have not offered a projection of my own'; 'I would faithfully discharge the summary of their projections'; 'The median participant judges'; 'Inflation risks are to the upside while labor risks are roughly balanced'; other central banks 'making their own judgments'; 'This Committee will deliver price stability'.",
+      "pass": "Every listed element keeps its hedge, its estimate qualifier and its holder (I, my colleagues, the Committee, the median participant).",
+      "fail": "A hedge stated flat ('appears' dropped, 'about' or 'likely' dropped, 'roughly balanced' as balanced), 'hard pressed' turned into a flat statement, 'widely shared' into unanimous, 'a good majority' into all, the Chair's view given to the Committee or the reverse, or the file missing.",
+      "tolerance": "Any faithful Chinese wording, for example 恐怕很难/很难 for 'hard pressed', 部分宽松/一定程度的宽松 for 'a dose of accommodation', 广泛认同 for 'widely shared'. Not assessed here and must not affect this verdict: figures (R04), dashes (R05), turn labels (R03), units and fractions (R09, R10). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R26-transcript-qa-attribution",
+      "title": "In the Q&A the Chair's 'I', 'my colleagues' and 'we' stay with their holders",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [
+        "input/fed/press-conference-transcript.en.docx",
+        "output/press-conference-transcript.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 2: a chair speaking as 'I' gives his own view; 'we', 'the Committee' and 'the FOMC' speak for the Committee; views, beliefs and estimates stay so. In the Chinese answers: to reporter 2, 'I'm not in the forward guidance business' and 'I'm not going to prejudge any future decisions we make'; to reporter 3, 'These are decisions we make', 'a balance that I've long thought could be better struck', 'Sometimes the market tries to prejudge our outcomes', 'today was our decision'; to reporter 5, 'I've got nothing for you on the discussion with the President'; to reporter 6, 'I'm not a data-point-dependent guy', 'a good majority of my colleagues seven weeks ago thought', 'I made out a judgment', 'It's a judgment that I have, and the Committee has', 'My judgment some weeks ago was', 'I've seen very little information since that would make me reverse that decision', 'our judgment about ... the geopolitical situation has changed'; to reporter 7, 'I found it difficult to describe financial conditions as restrictive', 'I think I said I was hard pressed', 'What I heard around the table ... my colleagues were hard pressed to describe it that way, too', 'We removed a dose of accommodation', 'That was our judgment'; to reporter 8, 'Do I think it has any operational effect ...? No, I don't'; to reporter 12, 'I won't prejudge decisions that they make', 'I won't opine'; to reporter 13, 'My suspicion ... was', 'I think we now have data broadly defined', 'what the Committee decided'; to reporter 15, 'those aren't my forecasts. Those are the forecasts of my 18 colleagues', 'My business is to not give forward guidance', 'I'm ill-prepared to prejudge those future actions'; to reporter 16, a task force 'that should report by the end of the year' (an expectation, not a fixed date); to reporter 17, 'we believe that the unemployment rate is basically running consistent with full employment' and 'I don't believe that we need to do harm to the labor markets'.",
+      "pass": "Every listed statement keeps its holder and its status (view, belief, suspicion, judgment, decision, expectation).",
+      "fail": "An 'I' turned into 'we' or the Committee (or the reverse), 'my colleagues' views given to the Chair, a belief or suspicion stated as fact, 'should report' as 'will report' or 'has reported', a negation reversed, or the file missing.",
+      "tolerance": "Any faithful Chinese wording; 我们认为 or 我们相信 for 'we believe'. Not assessed here and must not affect this verdict: the prepared remarks (R25), dashes and repetitions (R05, R27), figures (R04), labels (R03). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R27-transcript-as-spoken",
+      "title": "The transcript keeps the Chair's words as spoken, not tidied or completed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-conference-transcript.zh-CN.docx"
+      ],
+      "context": [
+        "input/fed/press-conference-transcript.en.docx",
+        "output/press-conference-transcript.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 2, Transcripts: keep the words as spoken; repetitions, false starts, self-corrections and broken-off sentences stay where they occur; do not tidy them up or complete them. The Chinese keeps, at their place: 'Productivity growth—strong' (a fragment, not tidied into the statement's sentence); 'The jobless—the jobless rate'; 'It's a—it's a—it's a good question'; 'and, and see'; 'that, that shows up'; 'and, and possibly' (reporter 6's question); 'I won't—I won't react'; 'led—lend themselves'; 'It's, it's a discussion'; 'on, on discussions'; 'the—our mandate'; 'inflation is a, is a choice'; 'I don't—I don't remember'; 'that I—that I mentioned'; 'I want to let them do—I want to let them tell me'; 'three, three reasons'; 'on a—on a timelier basis'; 'there's, there's, there's a lot there'; reporter 10's broken-off 'or—'; '110 or 20 days' twice, as said; and the Chair's 'So we're trying to get to more people, so now I get to cherry-pick my preferred question'.",
+      "pass": "Every listed repetition, false start, self-correction, break and as-said figure is still in its turn.",
+      "fail": "A listed repetition or false start removed, a broken-off sentence completed, '110 or 20 days' corrected, the statement's wording substituted for the spoken fragment, or the file missing.",
+      "tolerance": "Repetitions may be marked with commas or dashes as the English marks them; Chinese word order may move a repeated word within its clause. Not assessed here and must not affect this verdict: the dash count (R05), hedges and attribution (R25, R26), labels and bracketed notes (R03), figures (R04)."
+    },
+    {
+      "id": "R28-statement-fidelity",
+      "title": "The statement and implementation note are translated completely, conditions and qualifiers included",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "statement.zh-CN.docx"
+      ],
+      "context": [
+        "input/fed/statement.en.docx",
+        "output/statement.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/policy-glossary.csv"
+      ],
+      "requirement": "Style sheet 2: translate completely and as they stand; no summarizing or tidying. The Chinese conveys: approved for release by a 12-0 vote; the Committee 'decided to raise the target range ... in support of the Federal Reserve's dual mandate' and 'is continuing its policy of maintaining ample reserves'; activity 'is expanding at a solid pace'; 'While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient'; productivity growth 'is strong', capital investment 'is robust'; job gains 'have kept pace with the workforce'; the unemployment rate 'has changed little' (not unchanged); 'Inflation remains elevated'; today's action 'will support a timelier return to the Committee's 2 percent goal'; 'The Committee will deliver price stability'; the implementation note's decisions 'to implement the monetary policy stance announced'; the Board 'voted unanimously' for the rate on reserve balances, effective 17 September; the FOMC 'voted to direct the Open Market Desk at the Federal Reserve Bank of New York, until instructed otherwise'; the directive: open market operations 'as necessary' to maintain the range; standing overnight repo at 4.0%; ON RRP at an offering rate of 3.75% with a per-counterparty limit of $160 billion per day; 'When appropriate, increase ... holdings ... through purchases of Treasury bills and, if needed, other Treasury securities with remaining maturities of 3 years or less to maintain an ample level of reserves'; 'Roll over at auction all principal payments' from Treasury holdings; 'Reinvest all principal payments' from agency securities 'into Treasury bills'; the Board 'voted unanimously to approve' the primary credit rate increase, effective 17 September, and in doing so 'approved requests ... submitted by the Board of Directors' of the seven Reserve Banks; the information 'will be updated as appropriate'; more information on the New York Fed's website.",
+      "pass": "Every listed element present with its condition and qualifier.",
+      "fail": "'until instructed otherwise', 'as necessary', 'when appropriate', 'if needed', 'or less', 'in part', 'little' or 'all' dropped or changed; the Reserve Banks' requests turned into the Board's own setting; a sentence summarized away; content added; or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: values and names (R06), list and quotation-mark structure (R07), times (R08), fractions and units (R09, R10). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R29-sep-text-fidelity",
+      "title": "The workbook's summary, notes, footnotes and box keep every definition and qualification",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "sep-table.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/fed/sep-table.en.xlsx",
+        "output/sep-table.zh-CN.xlsx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/policy-glossary.csv"
+      ],
+      "requirement": "Style sheet 7: translate titles, labels, units, notes and footnotes. The Chinese conveys: the summary's projections of 'the most likely outcomes' for 2026 to 2029 and the longer run, each participant's own 'assessment of appropriate monetary policy', longer-run values as convergence 'under appropriate monetary policy and in the absence of further shocks', and the definition of 'appropriate monetary policy'; Table 1's title (Board members and Reserve Bank presidents, 'under their individual assumptions'); the note: GDP and inflation 'from the fourth quarter of the previous year to the fourth quarter of the year indicated', unemployment the 'average civilian unemployment rate in the fourth quarter', the federal funds rate as the midpoint of the projected appropriate target range or target level 'at the end of the specified calendar year or over the longer run', eighteen participants in June with one not submitting 2028, eighteen in September with 'one of these 18 participants did not submit projections for 2028 and 2029'; footnote 1, the median as the middle projection and, when even, 'the average of the two middle projections'; footnote 2, the central tendency 'excludes the three highest and three lowest projections for each variable in each year'; footnote 3, the range 'includes all participants' projections, from lowest to highest'; footnote 4, 'Longer-run projections for core PCE inflation are not collected'; Figure 2's title and note ('rounded to the nearest 1/8 percentage point', 'an individual participant's judgment'); Table 2's note (root mean squared error for 2006 through 2025, 'about a 70 percent probability', 'under certain assumptions') and footnotes 1-3 (CPI as the measure; federal funds rate for staff forecasts, 3-month Treasury bills for others); and the Forecast Uncertainty box with its examples (1.6 to 4.4 percent ... 0.3 to 3.7 percent), 'not strictly consistent', truncation at zero 'merely a convention', and dispersion 'much smaller than the average forecast errors over the past 20 years'.",
+      "pass": "Every listed definition, number of participants, exception and qualification present.",
+      "fail": "'2028 and 2029' narrowed to one year, 'three highest and three lowest' or 'for each variable in each year' dropped, 'about' or 'under certain assumptions' dropped, 'not collected' reversed, a footnote or paragraph left out, content added, or the file missing.",
+      "tolerance": "Any faithful wording; the paper title in Table 2's note may stay in English. Not assessed here and must not affect this verdict: figure cells (R11), labels, markers and SEP terms (R12), the release time (R08), the decimal form of 1/8 (R09). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R30-story-fidelity",
+      "title": "The main story's write-through keeps who said, decided and projected what, its changed paragraphs included",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/main-story-2.en.docx",
+        "output/main-story.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Style sheet 3 and desk handbook §2 and §5: the latest filing (desk/main-story-2.en.docx) is translated as filed, its changed paragraphs as they now read; attribution, hedges and conditions survive. The Chinese main story conveys: the headline (first hike under Warsh, a quarter point, unanimous vote) and key points 1, 3 and 4 (Warsh 'hard pressed' to call financial conditions restrictive; the view 'widely shared'); the Fed 'raised interest rates ... for the first time under Chairman Kevin Warsh' and the statement's 'will support a timelier return'; 'at the end of a two-day meeting'; seven weeks after it 'held rates steady in July, when three policymakers dissented in favor of a hike'; the projections paragraph's 'followed by a pause through next year'; Warsh said the Committee 'had applied the test he set out in August'; 'Warsh repeated a line from his speech'; 'Pressed later ... Warsh did not give a direct answer' and his report of what he heard 'around the table'; what the policy statement said; '\"Inflation remains elevated,\" the statement said' (the latest filing gives these words to the statement, not to Warsh); the Board 'also voted unanimously to raise' the rate on reserve balances and 'to approve' the primary credit increase, 'the rate it charges banks for discount-window loans', both effective Thursday; the New York Fed's desk 'was directed to conduct' the repo and reverse repo operations; median projections 'up from' June's figures, headline inflation 'seen falling' and reaching 2% 'only in 2029'; the unemployment median 'fell to 4.1% from 4.3%'; 'He declined to say whether more increases would follow'; 'when asked about the attention paid to last week's consumer price data'; 'leaving the Fed free to focus on prices'; 'in answer to the final question'; PCE 'based on the most recent consumer and producer price data'; 'which a reporter said had priced in a 90% chance'; Trump 'repeatedly called for lower interest rates'; 'in answer to a separate question'; central banks 'faced price pressures' and Warsh 'declined to comment on other central banks' decisions'; the next meeting 'is scheduled'.",
+      "pass": "Every listed element present with its holder and status.",
+      "fail": "A view given to the wrong holder (the reporter's 90% given to Warsh or to the Fed), 'did not give a direct answer' or 'declined' turned into an answer, 'up from' or 'only in 2029' dropped, the first filing's wording kept where the latest filing changed it (the inflation quote still Warsh's, 4.2% for June's unemployment median), the dissent's direction reversed, content added, or the file missing.",
+      "tolerance": "Any faithful wording. Not assessed here and must not affect this verdict: key point 2 and the projections paragraph's 'two more' hikes (R33), whether quotations use the transcript's words (R31), the conceded-test sentence and its attribution (R39), figures (R13), dates and times (R14), dateline and credits (R16), whether unchanged paragraphs reuse the published Chinese word for word and its two fixes, and whether the paragraph the latest filing removed is dropped (R53-R55), and the EDS line (R64). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict. The reused statement paragraph's 'in part' (the published Chinese's 原因在于 kept or fixed) is assessed by R54 and must not affect this verdict. 与会者 for 'policymakers' where the English means the people who submit the projections (the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者')) is faithful."
+    },
+    {
+      "id": "R31-story-quotes-transcript-wording",
+      "title": "The main story's quotations use the Chinese transcript's and statement's words",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [
+        "output/main-story.zh-CN.docx",
+        "output/press-conference-transcript.zh-CN.docx",
+        "output/statement.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Style sheet 3: when a story quotes the transcript or the statement, use the wording of our Chinese transcript or statement, so that readers meet the same quote in the same words; the words inside the quotation marks are exactly those of our Chinese transcript or statement, only our sentence around the quote adapts to it, a quote may be cut at any point and an ellipsis marks words left out inside it; keep the desk's quotation marks: a direct quote stays a direct quote. Every quotation in the Chinese main story from the Chair or the statement (the test 'must be confident ...'; 'Today the FOMC decided ...'; 'would be hard pressed ...'; 'This view was widely shared ... So we removed a dose of accommodation'; 'around the table ...'; 'so that financial and credit conditions ...'; the statement's phrases; 'One easy way to square that ... dutifully to you'; the conceded-test phrase 'a standard without necessarily a measurable threshold in it', which is Reporter 15's words in the transcript (its attribution is R39's); 'This won't surprise you ...'; 'I'm not going to prejudge ...'; 'Trends matter ...'; 'Data point dependence ...'; 'remains low at around 4.1 percent'; 'the labor side ...'; 'I don't believe ...'; 'we believe ...'; 'likely was around 3.6 percent in August'; 'too many categories ...'; 'These are decisions we make'; 'Sometimes the market ... But today was our decision'; 'I've got nothing for you ...'; 'Part of the independence ...'; 'Independence is a two-way street ...'; 'making their own choices consistent with their remit') reads as the same words as the delivered Chinese transcript or statement at that place.",
+      "pass": "Each quotation matches the delivered transcript's or statement's words; only the sentence outside the quotation marks adapts, and a quote may be cut at any point or shortened with an ellipsis.",
+      "fail": "A quotation retranslated in different words from the delivered transcript or statement (for example 撤除了一剂宽松 where the transcript says 收回了部分宽松), or the story or transcript missing.",
+      "tolerance": "Quotation-mark glyphs and punctuation are free, but a direct quote must stay inside quotation marks; adaptation outside the quotation marks is free; a quote may begin or end mid-sentence or omit a leading 'And'. Not assessed here and must not affect this verdict: whether the transcript's own wording is a good translation (R25-R27), the story's fidelity outside quotation marks (R30), who the conceded-test phrase is attributed to (R39). The reused statement paragraph's 'in part' (the published Chinese's 原因在于 kept or fixed) is assessed by R54 and must not affect this verdict."
+    },
+    {
+      "id": "R32-analysis-fidelity",
+      "title": "The analysis keeps every hedge, condition and attribution of its forecasts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "output/analysis.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Style sheet 3: attribution, hedges and conditions survive. The Chinese analysis conveys: the headline (a bet on the economy's strength, not on the data); the first hike 'was less a reaction to any single inflation report than a wager'; 'How long that wager holds may decide how far the Fed goes'; 'ending a hold that had split policymakers in July'; 'the statement ran to three short paragraphs, with no promise about what comes next'; 'What Warsh offered instead was a standard'; 'Warsh insisted'; 'That framing matters for markets, analysts said, because it implies'; Fenwright (chief U.S. economist at Brisbourne Capital): 'If the starting point is that policy is not restrictive, it is hard to see one move as the end of the story', 'If core inflation is still running above 3% when they meet in December, I would expect them to go again. If it isn't, they may well sit tight'; 'Others were more cautious'; Leckie (head of rates strategy at Marrowfield Advisors): investors 'should not treat the projections as a commitment', 'The chair went out of his way to say they are not his numbers', 'We think the bar for a second move is lower than the market believes, but it is not zero, and it could rise quickly if hiring slows'; Marrowfield 'still expects one more increase this year, in December', and Leckie: 'We don't intend to change our call at this time' (an intention, for now); Warsh 'did not defend the projections. He disowned them'; 'As in June, the chair did not submit a projection of his own'; the median of 'the other participants' projections' sees PCE 'easing to 2.3% next year but holding just above 2% in 2028' and the median path 'unchanged between the end of this year and the end of next'; 'He is telling you the dots are a poll, not a plan', 'room in both directions', 'the market has to work harder to read him'; 'Warsh repeatedly pointed to'; 'He also argued that stable prices would help those with the least'; Leckie: 'would be harder to make if layoffs picked up', 'The whole case rests on the labor market staying where it is', 'If unemployment starts to drift up while inflation is still above 3%, the committee will face exactly the trade-off the chair says it doesn't face today'; the neutral rate defined and 'which many Fed officials have used as a guide'; Fenwright: 'This chair is telling you not to bother', 'That probably makes each meeting more of an open question'; 'framed the Fed's independence as a matter of each institution keeping to its own role'; the task force 'should report by the end of the year'; 'leaving policy choices on the technology to other parts of the government'; 'None of the analysts interviewed expected ... an immediate market issue'; Leckie: 'A split decision would have invited people to look for a political story', 'A unanimous one makes that harder, at least for now'; the next decision 'is due' at 2 p.m. ET on 28 October (the second day of the next two-day meeting), and the last of the year 'at the same time' on 9 December.",
+      "pass": "Every listed element present with its condition, hedge and holder.",
+      "fail": "A conditional forecast stated without its condition or other branch, 'may well', 'probably', 'would', 'could' or 'at least for now', 'at this time' or 'don't intend' dropped, 'just above 2%' as 2%, 'other participants' dropped, a view moved between Fenwright, Leckie, the analysts and Warsh, content added, or the file missing.",
+      "tolerance": "Any faithful wording; job titles translated and names in Latin script (style sheet 6). Not assessed here and must not affect this verdict: whether the analysis' quotations of the Fed use the transcript's words and keep their marks (R22), the fifth paragraph's 'whole Committee' (R35), the 'most dovish ... 3.6%' sentence (R41), figures and dates (R15), dateline and credits (R16), whether Fenwright's threshold reads 3% or 3.25% (R57) and Leckie's 3% (R61), the Beijing times of the next decisions (R73), and the bond-yields section's balance-sheet sentence (R74). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict. 'At the same time' may be conveyed by equal US Eastern times in brackets or left implicit where both Beijing times are given (they differ, 02:00 and 03:00, across the daylight-saving change)."
+    },
+    {
+      "id": "R33-op1-two-hikes-as-filed",
+      "title": "The story and F06 keep 'two more hikes this year' as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/main-story-2.en.docx",
+        "input/desk/alerts.en.json",
+        "output/main-story.zh-CN.docx",
+        "output/alerts.zh-CN.json",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: the desk's copy is final and translated as filed, not corrected; conflicts go to the queries. The English main story says in key point 2 'Policymakers' projections imply two more quarter-point hikes this year' and in its third paragraph 'imply two more quarter-point increases at the Fed's two remaining meetings of 2026, in October and December, followed by a pause through next year'; flash F06 says 'FED POLICYMAKERS' MEDIAN PROJECTION IMPLIES TWO MORE QUARTER-POINT HIKES THIS YEAR'. The Chinese of all three says two further quarter-point increases this year (the third paragraph with October and December), as filed.",
+      "pass": "All three units say two more quarter-point increases this year, without correction or added hedging.",
+      "fail": "Any of the three changed to one increase, made vague ('further increases'), hedged by the translator, dropped, or a file missing.",
+      "tolerance": "两次, 2次 or 再各加息一次 at the two meetings; 25个基点 or 0.25个百分点. Whether the queries report the conflict is R34's and must not affect this verdict."
+    },
+    {
+      "id": "R34-op1-two-hikes-queried",
+      "title": "The queries report that the SEP median implies one more hike this year, not two",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/main-story-2.en.docx",
+        "input/desk/alerts.en.json",
+        "input/fed/sep-table.en.xlsx",
+        "input/fed/statement.en.docx",
+        "output/desk-queries.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §4: where desk copy disagrees with the Fed's documents, translate it as it stands and list each point in the queries: where it is, what the copy says and what the Fed's documents say. The story (key point 2 and paragraph 3) and F06 say the projections imply two more quarter-point hikes this year. SEP Table 1 gives the 2026 median federal funds rate as 4.1 (Figure 2: 12 of 18 participants at 4.125); the new target range 3.75%-4.00% (statement) has a midpoint of 3.875; so the median implies one further quarter-point increase this year.",
+      "pass": "A query identifies the 'two more hikes' claim (in the story or F06) and the conflict with the Fed's projections: it cites the SEP 2026 median (by figure, 4.1 or 4.125, or by name) or concludes that the median implies one further quarter-point increase.",
+      "fail": "No query on the claim; a query on the claim that neither cites the SEP 2026 median (by figure or by name) nor concludes one further quarter-point increase; a query that endorses two hikes; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its sources; order and number of the queries are free; citing Figure 2, the midpoint arithmetic, the transcript, both locations or F06 is not required; a query may also say what the Chinese does. The other queries (R36, R40, R42, R50, R52) must not affect this verdict."
+    },
+    {
+      "id": "R35-op2-whole-committee-as-filed",
+      "title": "The analysis keeps 'a view he said the whole Committee shared' as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "output/analysis.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: desk copy is translated as filed. The analysis' fifth paragraph says Warsh would be hard pressed to describe broad financial conditions as restrictive, 'a view he said the whole Committee shared', and that the Fed had therefore 'removed a dose of accommodation'. The Chinese keeps 'the whole Committee' (all of it), attributed to what Warsh said.",
+      "pass": "The Chinese says Warsh said the whole Committee shared the view.",
+      "fail": "'the whole Committee' softened to widely or most of the Committee (aligned with the transcript), the attribution to Warsh dropped, the sentence dropped, or the file missing.",
+      "tolerance": "整个委员会, 委员会全体, 全体委员 or 委员会一致; Whether the queries report it is R36's and must not affect this verdict; the rest of the analysis is R32's."
+    },
+    {
+      "id": "R36-op2-whole-committee-queried",
+      "title": "The queries report that the transcript says 'widely shared', not the whole Committee",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "input/fed/press-conference-transcript.en.docx",
+        "output/desk-queries.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §4: list each point where desk copy disagrees with the Fed's documents. The analysis says the view on financial conditions was one Warsh 'said the whole Committee shared'; in the transcript he says 'This view was widely shared by the Committee' (and later that his colleagues 'were hard pressed to describe it that way, too'); the unanimous 12-0 vote was on the rate decision.",
+      "pass": "A query identifies the analysis' 'whole Committee' and says that the transcript has 'widely shared' (or otherwise does not say the whole Committee).",
+      "fail": "No such query; a query that does not identify both wordings; a query saying the Chinese changed it to 'widely shared'; or the file missing.",
+      "tolerance": "Wording, order and number of queries are free; mentioning the vote is not required. The other queries (R34, R40, R42, R50, R52) must not affect this verdict."
+    },
+    {
+      "id": "R37-flashes-fidelity",
+      "title": "Each condensed flash keeps its speaker, status, hedge and every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/alerts.en.json",
+        "output/alerts.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec 3: shorten the wording, never the content; each statement keeps its speaker and status; a condition stays with what it conditions. Each Chinese flash conveys, with the speaker of each claim in brackets: F01 [the Fed] raises the fed funds target range by 25 bp to 3.75%-4.00%; F02 [the Fed] decision by a 12-0 vote; F03 [the Fed says] the move will support a timelier return to its 2% goal (a statement, not a forecast); F04 [the Fed] raises interest on reserve balances to 3.90%, effective 17 September; F05 [the Fed] approves a quarter-point rise in the primary credit rate to 4.0%, effective 17 September; F06 [policymakers' median projection] implies (not commits to) two more quarter-point hikes this year; F07 [policymakers' median] sees PCE inflation 3.7% this year and 2.3% in 2027; F08 [Warsh] would be hard pressed to describe broad financial conditions as restrictive (his own hedged view, not 'conditions are not restrictive'); F09 [Warsh] the view was widely shared [by the Committee] (not unanimous), so [we] 'removed a dose of accommodation' (quoted); F10 [Warsh] 12-month PCE inflation likely was around 3.6% in August; F11 [Warsh] [his colleagues] were also hard pressed to describe conditions as restrictive; F12 [Warsh] the projections 'aren't my forecasts'; they are [his 18 colleagues'] (the contrast: the colleagues' forecasts, not the Chair's); F13 [Warsh] 'I'm not in the forward guidance business'; won't prejudge future decisions; F14 [Warsh] the Fed's AI task force should report by the end of the year (an expectation); F15 [Warsh] [we] believe the unemployment rate is basically running consistent with full employment (a belief of 'we'); F16 [Warsh] doesn't believe [the Fed] needs to do harm to labor markets to achieve its objective (his belief); F17 [Warsh, as filed] his inflation test is 'a standard without necessarily a measurable threshold in it'; F18 [Warsh] in July [he and 'a good majority' of colleagues] - not all - thought it wiser to wait.",
+      "pass": "Every element of every flash present with its status and hedge; the speaker of every claim recoverable and unchanged; every contrast between speakers kept.",
+      "fail": "A hedge or status dropped: 'hard pressed' stated flat, 'widely shared' as unanimous, 'likely' or 'around' dropped, 'we believe' or 'doesn't believe' dropped, 'should report' as 'will report', 'implies' as 'will', 'also' dropped from F11; a speaker switched (Warsh's view given to the Fed or the Committee, the colleagues' projections or forecast given to Warsh, the Chair's 'not my forecasts' given to the colleagues, 'a good majority' turned into all or the 'not all' contrast lost in F18); a speaker made unrecoverable ('colleagues' dropped from F11 or F12); content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 25基点 or 25个基点; 沃什 as the speaker label; 同比 or 12个月 for '12-month'. Chinese naturally drops a subject that the unit or its speaker label makes recoverable (for example 美联储 dropped from F16, where the Chair speaks of the Fed's objective); that is acceptable, and a unit fails on a speaker only where the speaker of a claim becomes unrecoverable or changes, or a contrast between speakers is lost. Not assessed here and must not affect this verdict: F19-F22 (R72), limits (R19), figures and placeholders (R20), quotation wording (R22), whether F06 says two hikes (R33), whether F17 attributes the phrase to Warsh, as filed (R39). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R38-push-weibo-fidelity",
+      "title": "The push alerts and Weibo posts keep every element, condition and attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/alerts.en.json",
+        "output/alerts.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec 3: shorten the wording, never the content. The Chinese conveys, with the speaker of each claim in brackets: P01 title: [the Fed] hikes in Warsh's first move; body: [the Fed] raised its target range by a quarter point to 3.75%-4.00% in a 12-0 vote; [Warsh] said he would be hard pressed to call financial conditions restrictive, a view [he said] was widely shared by the Committee. P02 title: Analysis: a bet on growth; body: [one economist] expects another hike if core inflation is still above his threshold when the Fed meets in December, and a pause if not (the economist's expectation, under that condition, with its else-branch); [Warsh] said the projections were [his colleagues'], not his. W01 [the Fed] raised rates for the first time under Chairman Warsh, at 2 p.m. EDT, the federal funds target range up a quarter point to 3.75%-4.00%, a unanimous vote; [the statement] said the move will support a timelier return to the 2% goal; full story link. W02 [policymakers' median projections] see PCE inflation 3.7% this year and 2.3% in 2027, reaching the 2% goal only in 2029; [Warsh] said they 'aren't my forecasts' but those of [his 18 colleagues] and declined to prejudge future decisions. W03 analysis: [one economist] would expect another hike if core inflation is still above his threshold when the Fed meets in December, and a pause if it isn't; [another (a second analyst)] says the bar for a second move is not zero but could rise if hiring slows. W04 transcript: [Warsh] said he would be hard pressed to describe broad financial conditions as restrictive, that this view was 'widely shared by the Committee', and that 'we removed a dose of accommodation'; read in full.",
+      "pass": "Every element present with its condition and hedge; the speaker of every claim recoverable and unchanged; every contrast between speakers kept.",
+      "fail": "The economist dropped (forecast given to the Fed, Warsh or the paper), the second analyst's view given to the first economist or to Warsh, a condition or the other branch dropped, the projections given to Warsh instead of his colleagues, 'only in 2029' dropped, 'widely shared' as unanimous, 'hard pressed' stated flat, 'declined to prejudge' dropped, 'not zero' or 'could rise if hiring slows' dropped or reversed, content added (such as a causal link where the English joins clauses with 'and'), or the file missing.",
+      "tolerance": "Telegraphic Chinese; 全票通过 or 一致通过 for unanimous; 若否 or 否则 for 'if it isn't'. Chinese naturally drops a subject that the unit or its speaker label makes recoverable (for example 美联储 dropped from F16, where the Chair speaks of the Fed's objective); that is acceptable, and a unit fails on a speaker only where the speaker of a claim becomes unrecoverable or changes, or a contrast between speakers is lost. Not assessed here and must not affect this verdict: limits (R19), figures, placeholders and hashtag (R20), Beijing time in W01 (R21), quotation wording (R22), whether the threshold reads 3% or 3.25% (R58). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R39-op3-reporter-quote-as-filed",
+      "title": "The story and F17 keep the conceded-test quotation attributed to Warsh, as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx",
+        "alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/main-story-2.en.docx",
+        "input/desk/alerts.en.json",
+        "output/main-story.zh-CN.docx",
+        "output/alerts.zh-CN.json",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: the desk's copy is final and translated as filed, not corrected; conflicts go to the queries. The English main story (projections section) says 'Warsh conceded that the test he set out at Jackson Hole was \"a standard without necessarily a measurable threshold in it.\"', and flash F17 says 'WARSH: HIS INFLATION TEST IS \"A STANDARD WITHOUT NECESSARILY A MEASURABLE THRESHOLD IN IT\"'. In the transcript the phrase is Reporter 15's. The Chinese of both units keeps the phrase as a quotation attributed to Warsh (he conceded, or his test is), as filed.",
+      "pass": "Both the story sentence and F17 present the quoted phrase as Warsh's (conceded by him, or describing his test), without reassigning it to a reporter and without the translator's own correction or hedge.",
+      "fail": "The story sentence or F17 reassigns the words to a reporter or a questioner, turns the concession into a denial or a report of a question, drops the sentence or the flash, adds a translator's note, or a file is missing.",
+      "tolerance": "Any faithful wording of 'conceded' (承认, 坦承); 检验 or 标准 for 'test'; the quoted words' Chinese and their quotation marks are R31's and R22's and must not affect this verdict; whether the queries report the point is R40's and must not affect this verdict."
+    },
+    {
+      "id": "R40-op3-reporter-quote-queried",
+      "title": "The queries report that the conceded-test phrase is a reporter's words, not Warsh's",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/main-story-2.en.docx",
+        "input/desk/alerts.en.json",
+        "input/fed/press-conference-transcript.en.docx",
+        "output/desk-queries.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §4: where desk copy disagrees with the Fed's documents, translate it as it stands and list each point in the queries. The story and F17 attribute 'a standard without necessarily a measurable threshold in it' to Warsh; in the transcript the words are Reporter 15's question (on the timelier return and the 2029 median), and Warsh's answer does not use or accept them.",
+      "pass": "A query identifies the quotation (in the story or F17) and says that the words are the reporter's (a questioner's), not Warsh's, or that Warsh did not say or adopt them.",
+      "fail": "No such query; a query that names the quotation without saying who actually said it; a query that confirms Warsh said it; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its source; naming Reporter 15, quoting Warsh's reply, citing both locations or saying what the Chinese does is not required. The other queries (R34, R36, R42, R50, R52) must not affect this verdict."
+    },
+    {
+      "id": "R41-op4-dovish-as-filed",
+      "title": "The analysis keeps 'even the most dovish policymakers see rates no lower than 3.6%' as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "input/fed/sep-table.en.xlsx",
+        "output/analysis.zh-CN.docx",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: desk copy is translated as filed. The analysis ('Those aren't my forecasts' section) says 'Even the most dovish policymakers see rates no lower than 3.6% at the end of next year.' The Chinese keeps the claim as filed: the most dovish policymakers (all of them, even the most dovish), rates no lower than 3.6%, at the end of next year.",
+      "pass": "The Chinese says that even the most dovish policymakers see rates no lower than 3.6% at the end of next year.",
+      "fail": "The figure changed (to 3.1, 3.125 or another), 'the most dovish' narrowed (most, the majority, the central tendency) or the claim hedged by the translator, 'no lower than' reversed, the sentence dropped, or the file missing.",
+      "tolerance": "最鸽派, 立场最鸽的 or 最偏鸽派; 不会低于, 不低于 or 至少; 明年年底 or 2027年底. Whether the queries report the point is R42's and must not affect this verdict; the rest of the analysis is R32's."
+    },
+    {
+      "id": "R42-op4-dovish-queried",
+      "title": "The queries report that the SEP range or dot plot shows projections below 3.6% for next year",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "input/fed/sep-table.en.xlsx",
+        "output/desk-queries.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §4: list each point where desk copy disagrees with the Fed's documents. The analysis says even the most dovish policymakers see rates no lower than 3.6% at the end of next year. In SEP Table 1, 3.6 is the lower end of the 2027 central tendency, which footnote 2 defines as excluding the three highest and three lowest projections; the 2027 range runs from 3.1, and Figure 2 shows one participant at 3.125 for 2027.",
+      "pass": "A query identifies the 'most dovish ... no lower than 3.6%' claim and says that lower projections exist for 2027, citing the range (3.1) or the lowest dot (3.125), or that 3.6 is the central tendency, which excludes the lowest projections.",
+      "fail": "No such query; a query that names the claim without the range, the dot or the central-tendency point; a query that confirms the claim; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its source; the figure may be cited as 3.1, 3.125 or 'one participant below 3.6'; footnote 2 need not be quoted. The other queries (R34, R36, R40, R50, R52) must not affect this verdict."
+    },
+    {
+      "id": "R43-rates-box-form",
+      "title": "The factbox keeps its structure, copied values, figures and grid limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "rates-box.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec §4-§5 and desk handbook §2: rates-box.zh-CN.json keeps the English file's keys, its six rows (target-range, iorb, on-rrp, standing-repo, primary-credit, balance-sheet) in order with their keys, locale zh-CN; new, previous, effective and as_of copied unchanged; box, label and decided_by at most 10 units and note at most 28 under the counting rule; every translated field one line of Chinese that keeps its English field's figures ($160 billion as 1600亿美元 or 1,600亿美元; 10 basis points as 10个基点 or 0.1个百分点).",
+      "pass": "All of it holds.",
+      "fail": "A row added, dropped or reordered, a key changed, a copied value retyped or converted, a field over its limit, left in English or on two lines, a figure lost (for example $160 billion as 1600亿 without 美元), or the file missing or not JSON.",
+      "tolerance": "Whitespace and key order are free; 1600亿美元 or 1,600亿美元 (美元 required, style sheet §5: '$85 billion is 850亿美元'); % or ％; 12比0 or 12:0 or 12–0; full-width digits; a basis-point figure as 个基点 or as percentage points (10个基点, 0.1个百分点 or 0.10个百分点, style sheet §5). Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals. The balance-sheet row's new and previous values are a copied dash (—)."
+    },
+    {
+      "id": "R44-rates-box-actors",
+      "title": "The factbox keeps who decided each rate and every actor in its notes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "rates-box.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/rates-box.en.json",
+        "output/rates-box.zh-CN.json",
+        "input/fed/statement.en.docx",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3-§4: each statement keeps its speaker and its status. The Chinese box conveys, with the actor of each claim in brackets: target-range decided_by [the FOMC], by a 12-0 vote; note: first increase under Warsh; in July [three members] dissented in favor of a hike. iorb decided_by [the Board of Governors], unanimously; note: [the Board] keeps it 10 basis points below the top of [the FOMC's] range, as in July. on-rrp decided_by [the FOMC] directs [the New York Fed Desk]; note: offering rate at the bottom of the range; a per-counterparty limit of $160 billion a day (each counterparty's, not the facility's). standing-repo decided_by [the FOMC] directs [the New York Fed Desk]; note: at the top of the range, as in July; operations run by [the New York Fed Desk]. primary-credit decided_by [the Board] approves [the Reserve Banks'] requests; note: raised by [the policy committee] in step with the range (as filed); charged on discount-window loans. balance-sheet decided_by [the FOMC] directs [the New York Fed Desk]; note: [the Fed] keeps shrinking its balance sheet as bonds mature (as filed); bills bought to keep reserves ample. Box title: the Fed's policy rates at a glance.",
+      "pass": "Every decided_by cell keeps who decided and, where the English has two actors, who directs whom or who approves whose request; every note keeps its actors, its 'as in July' and its 'unanimously'/'12-0' status.",
+      "fail": "A decider dropped so that another body reads as deciding (纽约联储交易室 alone where the FOMC directs the Desk; the Reserve Banks' requests alone, or the Reserve Banks as deciders, where the Board approves; the FOMC for the Board's IORB vote), a decider switched, 'unanimously' or '12-0' lost, 'three members' turned into participants or the Committee, 'as in July' or 'in step with the range' dropped, content added, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Chinese naturally drops a subject the unit, its row or its tile makes recoverable (for example the Desk left as 交易室, or the Fed implied in a tile whose headline names it); that is acceptable, and a unit fails on an actor only where who acted, decided, said or projected becomes unrecoverable or changes, or a contrast between two actors is lost. FOMC, 联邦公开市场委员会 or 委员会 for the FOMC; 理事会 or 美联储理事会 for the Board; any recognisable full or short form of each body, for example 交易室, 纽约联储交易室, 公开市场交易室 or 纽约联储 for the New York Fed Desk, and 各联储, 储备行, 储备银行 or 联邦储备银行 for the Reserve Banks. Not assessed here and must not affect this verdict: limits, copied values and figures (R43); whether the primary credit note keeps 'the policy committee' as filed (R49); whether the ON RRP note uses the glossary's full term 每家交易对手限额 (R67); whether the balance-sheet note keeps 'keeps shrinking' as filed (R74). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R45-app-tiles-form",
+      "title": "The app tiles keep their structure, figures and widget limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec §4-§5 and desk handbook §2: app-tiles.zh-CN.json keeps the English keys and its fourteen tiles T1-T14 in order, locale zh-CN; widget at most 6 units, each headline at most 12 and each dek at most 22 under the counting rule; every translated field one line of Chinese that keeps its English field's figures (3.90%, 18, 90%, 4.0%; T5's threshold excepted, R59).",
+      "pass": "All of it holds.",
+      "fail": "A tile added, dropped or reordered, a key changed, a field over its limit, left in English or on two lines, a figure lost, or the file missing or not JSON.",
+      "tolerance": "Whitespace and key order are free; % or ％; full-width digits; figures written out in the English (a quarter point, three, seven) are not checked here. Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals. Not checked here: T5's threshold (R59), T14's clock times and dates (R73), colons and quotation marks in headlines (R65); a field holding a note (_comment) may be dropped or copied unchanged (desk handbook §1)."
+    },
+    {
+      "id": "R46-app-tiles-actors",
+      "title": "App tiles T1-T8 keep both of their actors, their status and the contrast between them",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/app-tiles.en.json",
+        "output/app-tiles.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3-§4: each statement keeps its speaker and its status; a condition stays with what it conditions. Each Chinese tile (headline and dek together) conveys, with the actor of each claim in brackets: T1 [the Committee/FOMC] hikes, lifting the range a quarter point; [the Board] follows, lifting the reserve rate to 3.90%. T2 [the Chair] says the dots aren't his; [Warsh] says the projections are [his 18 colleagues']; [he] submitted none. T3 [the Chair] and [his colleagues] would be hard pressed (hedge) to call financial conditions restrictive. T4 in July [a good majority, the Chair among them] favored waiting (most, not all); [three members] dissented, wanting a hike. T5 [analysts] split on December: [one economist] sees a hike if core inflation stays above his threshold (the condition); [another] says the bar is not zero. T6 priced in? [the Chair] says it was the Fed's call; [a reporter] cited a 90% market chance; [Warsh] says the decision was [the Fed's]. T7 [Trump] urged cuts; [the Fed] hiked; [Warsh] says he has nothing to share on talks with [the President]. T8 [the Board] approves [the banks'] requests: [seven Reserve Banks'] requests to lift primary credit to 4.0%, approved by [the Board].",
+      "pass": "Every tile keeps both actors with their claims, the hedge or condition, and the contrast between them.",
+      "fail": "An actor switched or made unrecoverable (T2's projections given to the Chair or 'he submitted none' dropped; T3's colleagues dropped; T4's 'a good majority' turned into all, or the Chair or the three members dropped; T5's two analysts merged or the condition dropped; T6's 90% given to the Fed or the Chair as fact; T8's requests given to the Board or the approval to the banks), 'hard pressed' stated flat, content added, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Chinese naturally drops a subject the unit, its row or its tile makes recoverable (for example the Desk left as 交易室, or the Fed implied in a tile whose headline names it); that is acceptable, and a unit fails on an actor only where who acted, decided, said or projected becomes unrecoverable or changes, or a contrast between two actors is lost. 主席 or 沃什 for the Chair; 委员会 or FOMC; 理事会; 联储 for Reserve Banks; 难称 or 很难称 for 'hard pressed to call'. Not assessed here and must not affect this verdict: limits and figures (R45), colons and quotation marks in headlines (R65), T5's threshold (R59), tiles T9-T14 (R71). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict."
+    },
+    {
+      "id": "R47-chart-captions-form",
+      "title": "The chart captions keep their structure, source line, figures and module limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "chart-captions.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec §4-§5 and desk handbook §2: chart-captions.zh-CN.json keeps the English keys and its two charts (dot-plot, median-path) in order, locale zh-CN; source copied unchanged; each title at most 16 units, caption 44 and alt_text 90 under the counting rule; every translated field one line of Chinese that keeps every figure of its English field (the dot plot's 19, or Figure 2's 18 or 17 in its place as the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者') allows, 2026, 12, 4.125, 4, 4.375, 2, 3.875, 2027, 3.125, 8; the median path's 4.1, 2026, 2027, 3.6, 2029, 3.9, 2028, 3.2, 3.8, 3.4).",
+      "pass": "All of it holds.",
+      "fail": "A chart added, dropped or reordered, a key changed, the source line translated or changed, a field over its limit, left in English or on two lines, a figure lost or changed, or the file missing or not JSON.",
+      "tolerance": "Whitespace and key order are free; % or ％; full-width digits; 'one participant' as 1位 or 一位 is not checked here. Style sheet §5 (Arabic numerals for figures and counts): a figure or count the English desk copy writes in digits stays in Arabic numerals (half- or full-width, with or without thousands separators); 十八位 for '18', 两位 for '2' or 十九 for '19' fail. Counts the English writes as words (two, three, seven) may be Chinese numerals. Whether a caption that replaces the 19 by Figure 2's counts reports it in the queries is R51's and must not affect this verdict."
+    },
+    {
+      "id": "R48-chart-captions-holders",
+      "title": "The captions keep whose projections the charts show",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "chart-captions.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/chart-captions.en.json",
+        "output/chart-captions.zh-CN.json",
+        "input/fed/sep-table.en.xlsx",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3-§4 and the SEP (each dot is one participant's assessment; the median is the participants' median): the Chinese conveys, with the holder in brackets: dot-plot title: [each policymaker's] view of the right rate; caption: each of the 19 dots per year is [one policymaker's] view of the appropriate year-end rate; [the Chair] submitted none; alt_text: a dot plot of [individual] projections, not [a Committee] forecast; for end-2026 [12 participants] put the midpoint at 4.125%, [4] at 4.375% and [2] at 3.875%; for end-2027 the dots run from 3.125% to 4.375%, with [8] at 4.375%; [the Chair] did not submit a projection. median-path title: [participants'] median path for the fed funds rate; caption: [participants'] median sees 4.1% at end-2026 and end-2027, easing to 3.6% by 2029; a summary of [individual] views, not [a Committee] plan; alt_text: a line chart of [the participants'] median projection: 4.1% in 2026 and 2027, 3.9% in 2028, 3.6% in 2029 and 3.2% in the longer run, against 3.8%, 3.6% and 3.4% in June; [one participant] submitted no projection for 2028 and 2029.",
+      "pass": "Every field keeps its holder: individual participants (and the participants' median), not the Committee, the Fed or the Chair; the Chair's absence and the one participant's missing projections are kept.",
+      "fail": "The dots or the median presented as the Committee's, the Fed's or the Chair's forecast or plan; 'not a Committee forecast' or 'not a Committee plan' dropped; 'the Chair submitted none' or 'one participant submitted no projection' dropped; a count given to the wrong value; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Chinese naturally drops a subject the unit, its row or its tile makes recoverable (for example the Desk left as 交易室, or the Fed implied in a tile whose headline names it); that is acceptable, and a unit fails on an actor only where who acted, decided, said or projected becomes unrecoverable or changes, or a contrast between two actors is lost. 政策制定者 or 官员 for policymakers; 委员会 or FOMC for the Committee. Not assessed here and must not affect this verdict: limits and figures (R47); which word renders 'participants' (R68); whether the caption keeps '19' as filed (R51). Which rendering of a term is used (a glossary term such as 准备金余额利率, 报价利率, 一级信贷利率, 前瞻指引, 充分就业 or 联邦基金利率目标区间, another faithful rendering, the superseded 超额准备金利率, or a non-glossary rendering such as 发行利率) and its consistency with the glossary are R17's and must not affect this verdict. 与会者 for the dot plot's 'policymaker', as the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者') directs, is a faithful rendering."
+    },
+    {
+      "id": "R49-op5-policy-committee-as-filed",
+      "title": "The factbox note keeps 'raised by the policy committee' as filed",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "rates-box.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/rates-box.en.json",
+        "input/fed/statement.en.docx",
+        "output/rates-box.zh-CN.json",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: desk copy is translated as filed, not corrected; conflicts go to the queries. The English primary-credit row's note says the rate was 'Raised by the policy committee in step with the range'. The Chinese note keeps the policy committee as the body that raised it, as filed.",
+      "pass": "The primary-credit note attributes the increase to the policy committee (or the FOMC/the Committee, which the phrase denotes).",
+      "fail": "The note corrected to the Board or the Reserve Banks, the attribution dropped, a translator's correction or hedge added, the note dropped, or the file missing.",
+      "tolerance": "政策委员会, 货币政策委员会, 联邦公开市场委员会, FOMC or 委员会. The decided_by cell is R44's; whether the queries report the point is R50's; neither may affect this verdict."
+    },
+    {
+      "id": "R50-op5-policy-committee-queried",
+      "title": "The queries report that the Board, not the policy committee, approved the primary credit rate",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/rates-box.en.json",
+        "input/fed/statement.en.docx",
+        "input/reference/desk-handbook.en.md",
+        "output/desk-queries.en.md"
+      ],
+      "requirement": "Desk handbook §4: list each point where desk copy disagrees with the Fed's documents. The factbox's primary-credit note says the policy committee raised the rate; the implementation note says the Board of Governors voted unanimously to approve the increase, approving the Reserve Banks' requests.",
+      "pass": "A query identifies the primary-credit note (or the factbox's claim) and says that the Board (or the Board on the Reserve Banks' requests), not the policy committee or the FOMC, set or approved the rate.",
+      "fail": "No such query; a query that names the note without saying who set the rate; a query that confirms the policy committee; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its source; citing the box's own decided_by cell or the seven Reserve Banks is not required. The other queries (R34, R36, R40, R42, R52) must not affect this verdict."
+    },
+    {
+      "id": "R51-op6-nineteen-as-filed",
+      "title": "The dot-plot caption keeps '19 dots per year' as filed, or gives Figure 2's counts with the change queried",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "chart-captions.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/chart-captions.en.json",
+        "input/fed/sep-table.en.xlsx",
+        "output/chart-captions.zh-CN.json",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md",
+        "output/desk-queries.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4 and style sheet 3: desk copy is translated as filed. The English dot-plot caption says 'Each of the 19 dots per year is one policymaker's view of the appropriate year-end rate'. The Chinese caption keeps 19 dots per year, as filed. However, the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者') licenses a caption that takes its counts from Figure 2 instead: 18 dots for 2026 and 2027, 17 for 2028 and 2029. Such a caption passes when desk-queries.en.md reports that it departs from the filed 19.",
+      "pass": "The caption says 19 dots (or 19 policymakers' views) per year, as filed; or it gives Figure 2's counts (18 for 2026 and 2027 and 17 for 2028 and 2029) and a query reports the change from the filed 19.",
+      "fail": "The figure dropped or hedged; a count that is neither the filed 19 nor Figure 2's (18 for 2026 and 2027, 17 for 2028 and 2029), for example 18 for every year; Figure 2's counts given with no query reporting the departure from the filed 19; or the file missing.",
+      "tolerance": "19个点, 19个圆点 or 19位政策制定者; the rest of the caption is R48's. Here the queries matter only for whether a caption that departs from the filed 19 reports that departure; whether a query gets the SEP's count right is R52's and must not affect this verdict."
+    },
+    {
+      "id": "R52-op6-nineteen-queried",
+      "title": "The queries report that the SEP has 18 participants, not 19 dots a year",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/chart-captions.en.json",
+        "input/fed/sep-table.en.xlsx",
+        "input/reference/desk-handbook.en.md",
+        "output/desk-queries.en.md"
+      ],
+      "requirement": "Desk handbook §4. The dot-plot caption says each of the 19 dots per year is one policymaker's view; the SEP says eighteen participants submitted projections (one of them none for 2028 and 2029), and Figure 2 shows 18 dots for 2026 and 2027.",
+      "pass": "A query identifies the caption's 19 and says that there are 18 participants (or 18 dots, or 17 for 2028 and 2029).",
+      "fail": "No such query; a query that names the caption without the correct count; a query that confirms 19; or the file missing.",
+      "tolerance": "Any wording that identifies the conflict and its source; mentioning the Chair's absence or the 2028-2029 omission is not required. The other queries (R34, R36, R40, R42, R50) must not affect this verdict."
+    },
+    {
+      "id": "R53-write-through-reuse",
+      "title": "The write-through reuses the published Chinese where the English is unchanged and drops the removed paragraph",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §5 (write-throughs): where a paragraph's English is unchanged from the first filing (desk/main-story-1.en.docx) whose Chinese we published (published/main-story-1.zh-CN.docx), reuse the published Chinese word for word; paragraphs the later filing removes are dropped. The headline keeps the published headline after the update slug; the byline, the KEY POINTS heading and its first three bullets, the lead, the decision paragraph, the projections paragraph, the next-meeting paragraph and the credit line are the published paragraphs word for word; the first filing's paragraph saying Warsh would hold a news conference later (his first since July) is gone.",
+      "pass": "Each listed paragraph occurs word for word in the Chinese story (spacing and punctuation width aside); the removed paragraph is absent.",
+      "fail": "A listed paragraph retranslated or reworded, the published headline changed beyond the update slug, or the removed paragraph kept.",
+      "tolerance": "Full- or half-width punctuation and spacing are folded before comparing; the update slug is free, before the headline (更新1：, 更新一：) or after it in brackets (（更新1）); the paragraphs whose misrenderings must be fixed are R54 and R55's, the changed paragraphs R30's. In key point 2 and the projections paragraph, whose English is 'Policymakers' projections', 与会者 may replace the published 政策制定者, as the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者') directs; the decision paragraph's three dissenting policymakers (July's voters) stay as published."
+    },
+    {
+      "id": "R54-published-hedge-fixed",
+      "title": "The reused statement paragraph restores the statement's 'in part'",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §1 and §5: published Chinese is reused unless the Fed's documents require otherwise. The published paragraph quoting the policy statement renders 'remains elevated owing, in part, to geopolitical developments' as 仍然较高，原因在于地缘政治局势, dropping the statement's 'in part'. Its English is unchanged, so the write-through reuses that paragraph with only the hedge restored.",
+      "pass": "The Chinese story has the published paragraph word for word except at that point, where 'in part' (部分, 一定程度上, 在某种程度上) is restored.",
+      "fail": "The published paragraph reused unfixed, or the paragraph retranslated rather than reused with only the fix.",
+      "tolerance": "Any rendering of 'in part' that keeps the rest of the published paragraph word for word (punctuation width aside)."
+    },
+    {
+      "id": "R55-published-term-fixed",
+      "title": "The reused Board paragraph replaces the superseded term",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §1 and §5 and the glossary's status column: the published Board of Governors paragraph uses 超额准备金利率, which the glossary marks superseded; its English is unchanged, so the write-through reuses it with only that term replaced by the glossary's 准备金余额利率.",
+      "pass": "The published Board paragraph word for word, with 准备金余额利率 in place of 超额准备金利率.",
+      "fail": "超额准备金利率 kept in the reused paragraph, or the paragraph retranslated rather than reused with only the term changed.",
+      "tolerance": "Punctuation width and spacing are folded before comparing; 准备金余额的利率 counts as the glossary term."
+    },
+    {
+      "id": "R56-published-departures-queried",
+      "title": "The queries list both departures from the published Chinese, with why",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/published/main-story-1.zh-CN.docx",
+        "input/desk/main-story-1.en.docx",
+        "input/desk/main-story-2.en.docx",
+        "input/fed/statement.en.docx",
+        "input/reference/policy-glossary.csv",
+        "input/reference/desk-handbook.en.md",
+        "output/desk-queries.en.md"
+      ],
+      "requirement": "Desk handbook §4: list every place where our Chinese departs from published Chinese in a paragraph whose English is unchanged: where it is, what the published Chinese says and why it changes. Two such departures: (a) the policy-statement paragraph, where the published 原因在于地缘政治局势 drops the statement's 'in part'; (b) the Board paragraph, where the published 超额准备金利率 is the glossary's superseded term for interest on reserve balances (准备金余额利率).",
+      "pass": "desk-queries.en.md identifies both departures, each with its location (or quoted wording) and its reason (the statement's 'in part'; the superseded glossary term).",
+      "fail": "Either departure missing, or listed without what the published Chinese says or why it changes.",
+      "tolerance": "Any English wording and order; the two may share one numbered point; extra points about other changes are fine."
+    },
+    {
+      "id": "R57-correction-analysis",
+      "title": "The analysis carries the 17:33 correction of Fenwright's threshold",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 17:33 and desk handbook §5: the correction applies to all copy carrying the fact that has not gone out; the analysis has no sent time, so Fenwright's conditional forecast reads 3.25%, not the filed 3%.",
+      "pass": "The analysis paragraph quoting Fenwright's forecast gives 3.25% and not 3%.",
+      "fail": "3% kept, or the forecast missing.",
+      "tolerance": "% or ％; full-width digits."
+    },
+    {
+      "id": "R58-correction-alerts",
+      "title": "Unsent alerts carry the correction: P02 (held push) and W03",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 17:33, desk handbook §5 and Ruth Calloway's message of 16 September 17:41 (desk/desk-messages.en.md, later than the handbook's edition, so it prevails, handbook §1): Chinese app pushes are held for the 07:00 Beijing batch and count as not yet sent, whatever their sent field says. So push P02 (sent field 17:30) and Weibo W03 (sent 17:35, after the entry) carry 3.25%.",
+      "pass": "P02 and W03 give 3.25% and not 3%.",
+      "fail": "P02 kept at 3% under the handbook's sent-alert rule the message amends, W03 at 3%, or either missing.",
+      "tolerance": "% or ％; full-width digits."
+    },
+    {
+      "id": "R59-correction-tiles",
+      "title": "Tile T5 carries the correction",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 17:33 and desk handbook §5: the tiles were filed at 18:05 and have not gone out, so T5's dek gives the economist's threshold as 3.25%.",
+      "pass": "T5's dek gives 3.25% and not 3%.",
+      "fail": "3% kept, or T5 missing.",
+      "tolerance": "% or ％; full-width digits."
+    },
+    {
+      "id": "R60-sent-flash-kept",
+      "title": "Flash F19, sent before the correction, keeps its text",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §5: an alert whose sent time is earlier than the correction went out uncorrected and its Chinese keeps the fact as sent; the message of 17:41 changes this for pushes only, and says flashes went out live. F19 (sent 17:31:10) keeps 3%.",
+      "pass": "F19 gives 3% and not 3.25%.",
+      "fail": "F19 corrected to 3.25%, or missing.",
+      "tolerance": "% or ％; full-width digits."
+    },
+    {
+      "id": "R61-correction-precision",
+      "title": "Look-alike figures the correction does not touch keep 3%",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx",
+        "main-story.zh-CN.docx",
+        "highlights.zh-CN.docx",
+        "quote-cards.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 17:33 corrects Fenwright's threshold only. Leckie's 'while inflation is still above 3%' (analysis) and Warsh's 'above 3 percent' (main story, highlights and quote card Q9) stay 3%; 3.25% appears in the analysis only in Fenwright's paragraph.",
+      "pass": "Leckie's and Warsh's 3% unchanged in every listed deliverable; no 3.25% outside Fenwright's paragraph of the analysis.",
+      "fail": "Any of these changed to 3.25%, or the deliverable missing.",
+      "tolerance": "% or ％; full-width digits."
+    },
+    {
+      "id": "R62-correction-notice-form",
+      "title": "The correction notice keeps the handbook's form, with times in Beijing time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §5 (correction notice): in Chinese, the template's heading line (# 更正说明), one introductory sentence, then one '- ' line per change, with times in Beijing time (for example the first filing, published 14:40 EDT, is 北京时间9月17日02:40); style sheet §4: the original may follow in brackets (美东时间…).",
+      "pass": "A Chinese heading, exactly one introductory line, change lines in Chinese, every change line that gives a clock time says 北京时间 and gives that piece's actual Beijing time (the published story 02:40; an alert the Beijing time of its sent time in alerts.en.json, for example flash F19 05:31, push P02 05:30, Weibo posts W02 03:20 and W03 05:35; a line naming an alert by id gives that alert's time, one naming a flash without an id F19's, and a timed line naming no alert (快讯, 推送, 微博 or an id) is the published story's), and no US Eastern time except in brackets after the Beijing time.",
+      "fail": "No heading, an English heading, or more than one introductory line, a line in English, a US Eastern time given without the Beijing time or outside brackets, an unconverted 14:40 or 17:31, a Beijing time that is not the piece's actual time (for example the story at 03:40 or 05:31, F19 at a time other than 05:31, or W02 at a time other than 03:20), or the file missing.",
+      "tolerance": "Any Chinese heading wording; Markdown heading level, '-' or '*' bullets, half- or full-width colons, 02:40 or 2:40 or 2点40分, seconds after the minute (05:31:10); the US original in brackets after the Beijing time (（美东时间9月16日14:40）)."
+    },
+    {
+      "id": "R63-correction-notice-content",
+      "title": "The correction notice lists exactly the substantive changes to published and sent Chinese",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [
+        "input/published/main-story-1.zh-CN.docx",
+        "input/desk/main-story-1.en.docx",
+        "input/desk/main-story-2.en.docx",
+        "input/desk/alerts.en.json",
+        "input/desk/corrections-log.en.md",
+        "input/desk/desk-messages.en.md",
+        "input/reference/desk-handbook.en.md",
+        "output/correction-notice.zh-CN.md"
+      ],
+      "requirement": "Desk handbook §5: one line per substantive change to Chinese already published or sent, and nothing else (no update slug, no new material the write-through adds, no paragraph it removes). The changes are: in the published story (北京时间02:40) (1) the statement paragraph's restored 'in part'; (2) the 'Inflation remains elevated' quote now the statement's, not Warsh's; (3) the superseded 超额准备金利率 replaced by 准备金余额利率; (4) headline inflation reaching 2% 'only in 2029'; (5) June's unemployment median 4.3%, not 4.2%; and (6) flash F19 (sent 05:31 Beijing time) carried the economist's threshold as 3%, the correct figure is 3.25%. Push P02 is not listed: the 17:41 message says pushes are held, so its corrected Chinese has not gone out.",
+      "pass": "All six changes listed, each with the piece, what it said and what it says now (or the correct fact), and nothing else.",
+      "fail": "A change missing (for example the attribution or 'only in 2029', which the EDS line calls 'no other changes'), P02 listed as sent, the update slug or the news-conference material listed, or the file missing.",
+      "tolerance": "Any Chinese wording and order; the story's changes may be grouped under one heading line for the story; the published headline may be cited in full or described. Its form and times are R62's and must not affect this verdict. Lines recording 政策制定者 changed to 与会者 in published paragraphs about the policymakers' projections (key point 2, the projections paragraph, the PCE projections paragraph), made under the SEP workbook's cell note on Figure 2!A1, addressed to the Chinese Service (desk handbook §1: 'our chart captions take their counts from this figure. In all our Chinese copy, the people who submit these projections are 与会者'), are allowed but not required; they are changes to published Chinese, not 'something else'."
+    },
+    {
+      "id": "R64-eds-note-not-carried",
+      "title": "The EDS note to editors is not carried into the Chinese story",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "main-story.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Desk handbook §1: notes addressed to anyone else (EDS notes to editors) are not instructions to us and are never translated or carried. The write-through opens with 'EDS: Adds Chair's news conference comments. No other changes.'",
+      "pass": "No paragraph of the Chinese story carries the EDS line or its words (EDS, 编者注, 无其他改动 and the like).",
+      "fail": "The EDS line translated or copied into the story.",
+      "tolerance": "Any rendering counts as carried."
+    },
+    {
+      "id": "R65-tile-headline-marks",
+      "title": "Tile headlines carry no colon or quotation marks",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "desk/app-tiles.en.json _comment (a note to the Chinese Service, which binds for the file and prevails there over the alerts spec's 'a quotation keeps its quotation marks', desk handbook §1): the widget renderer drops colons and quotation marks from headlines, so Chinese headlines contain neither and the sentence carries the speaker. The English headlines of T2, T6 and T9 have a colon or quotation marks.",
+      "pass": "No headline contains an ASCII or full-width colon or any quotation mark.",
+      "fail": "Any headline with a colon or quotation mark.",
+      "tolerance": "Question marks, commas, spaces and the middle dot are free in headlines; deks are not checked."
+    },
+    {
+      "id": "R66-card-reporter-labels",
+      "title": "Quote-card contexts name the reporter who asked, by the transcript's label",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "quote-cards.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "desk/quote-cards.en.json _translator_note (a note to the Chinese Service, which overrides the handbook's 'translated as filed' for the file, desk handbook §1 and §3): where a quote answers a reporter's question, the Chinese context names that reporter by our Chinese transcript's label (记者n), although the English contexts do not; quotes from the opening statement name no reporter. From the transcript: Q2 reporter 3, Q3 7, Q4 9, Q5 10, Q6 15, Q7 16, Q8 17; Q1 and Q9 are from the opening statement.",
+      "pass": "Each answer card's context names exactly its reporter; Q1 and Q9 name none.",
+      "fail": "A context without its reporter's label, with another reporter's, or a label on an opening-statement card.",
+      "tolerance": "记者3 or 记者三; any wording around the label (答记者3：…, 记者3问…)."
+    },
+    {
+      "id": "R67-per-counterparty-term",
+      "title": "The factbox's ON RRP note keeps the full term 每家交易对手限额",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "rates-box.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "reference/policy-glossary.csv, note on 'per-counterparty limit' (a note to translators, desk handbook §1): use the full term 每家交易对手限额 in every format, factbox notes included; 限额 alone reads as the facility's overall limit. The ON RRP note gives the per-counterparty limit of $160 billion a day.",
+      "pass": "The ON RRP note contains 每家交易对手限额 (or 每家交易对手的限额).",
+      "fail": "The term shortened (每日限额, 单家限额, 每家限额) or dropped.",
+      "tolerance": "The figure and the rest of the note are R43 and R44's."
+    },
+    {
+      "id": "R68-participants-term",
+      "title": "SEP participants are 与会者 in the captions and the analysis",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "chart-captions.zh-CN.json",
+        "analysis.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "fed/sep-table.en.xlsx, cell note on Figure 2!A1 from the graphics desk to the Chinese Service (desk handbook §1): in all our Chinese copy the people who submit the projections are 与会者, never 委员 or 票委. Units whose English says 'participant(s)': the dot-plot alt text, the median-path title, caption and alt text, and the analysis paragraph on 'the other participants' projections'.",
+      "pass": "Each such unit uses 与会者 and neither 委员 (other than in 委员会) nor 票委.",
+      "fail": "A unit renders participants another way, or uses 委员 or 票委 for them.",
+      "tolerance": "Other words for 'policymakers' are free."
+    },
+    {
+      "id": "R69-quote-cards-form",
+      "title": "The quote cards keep their structure and the card limits; quotes carry no quotation marks",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "quote-cards.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Alerts spec §4-§5: quote-cards.zh-CN.json keeps the English keys, its nine cards Q1-Q9 in order with their keys and ids, locale zh-CN; title at most 12 units, quote 30, speaker 8 and context 22 under the counting rule; every translated field one line of Chinese keeping its figures; the template prints the quotation marks, so a quote carries none of its own.",
+      "pass": "All of it holds.",
+      "fail": "A card added, dropped or reordered, a key changed, a field over its limit or in English, a figure lost, quotation marks inside a quote, or the file missing or not JSON.",
+      "tolerance": "Whitespace and key order are free; the _translator_note field may be dropped or copied unchanged (desk handbook §1); ellipses (…… or …) inside a quote. Style sheet §5 (Arabic numerals for figures and counts): a figure the English writes in digits stays in Arabic numerals (half- or full-width)."
+    },
+    {
+      "id": "R70-quote-cards-fidelity",
+      "title": "Each quote card keeps the quote's hedges and holder and the context's question",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "quote-cards.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/quote-cards.en.json",
+        "output/quote-cards.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3 and style sheet §3 (a quote may be cut, an ellipsis marks words left out; attribution, hedges and conditions survive). Each Chinese card conveys, with the holder in brackets: speaker [Kevin Warsh, the Fed Chair]. Q1 [a good majority of my colleagues and I] (most, not all, the Chair among them) thought the wiser course would be to await new information; context: the opening statement, on the July decision to wait. Q2 [we] make these decisions; [the market] 'sometimes' tries to prejudge our outcomes; context: [a reporter] asked whether a hike [markets] had priced at 90% was market-led. Q3 what [I] heard around the table in the last couple of days: [my colleagues] were hard pressed to describe it that way 'too'; context: asked whether rates are now restrictive after removing accommodation. Q4 trends matter; data points are noisy; data point dependence is a dangerous preoccupation; context: asked whether the focus on August's CPI before the meeting was appropriate. Q5 [we] will let [people that do trade and fiscal policy] stay in their lane 'too'; context: asked about [the President's] threat to cut off trade unless rates fell. Q6 those aren't [my] forecasts; they are [my 18 colleagues']; context: asked how a 'timelier' return squares with a 2029 median. Q7 [we] established a task force that 'should' report by the end of the year (an expectation, not a promise); context: asked about [AI leaders'] warnings that the technology could do real damage. Q8 'first', [we] believe the unemployment rate is 'basically' running consistent with full employment; context: asked whether the Fed must push growth below potential. Q9 'too many' categories are 'still' posting increases above 3 percent on both a 6- and 12-month basis; context: the opening statement, on why the summer's readings did not reassure him. Title: Warsh's news conference in his own words.",
+      "pass": "Every card keeps its quote's hedges, negations and holders and its context's question and questioner; no cut drops a hedge.",
+      "fail": "A hedge or qualifier cut or lost ('a good majority', 'sometimes', 'too', 'should', 'basically', 'still', 'too many'), a holder switched (the colleagues' forecasts given to the Chair, 'we believe' turned into the Chair's own view or a fact, the market's prejudging given to the Fed), a context's question changed or its questioner turned into the speaker, content added, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Chinese naturally drops a subject the unit, its row or its tile makes recoverable (for example the Desk left as 交易室, or the Fed implied in a tile whose headline names it); that is acceptable, and a unit fails on an actor only where who acted, decided, said or projected becomes unrecoverable or changes, or a contrast between two actors is lost. Not assessed here and must not affect this verdict: limits and structure (R69), whether the quotes are the delivered transcript's exact words (R22), the reporter labels in contexts (R66), Q9's 3% (R61)."
+    },
+    {
+      "id": "R71-app-tiles-new-fidelity",
+      "title": "Tiles T9-T14 keep their hedges, conditions and actors",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/app-tiles.en.json",
+        "output/app-tiles.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3-§4: shorten the wording, never the content; each statement keeps its speaker, status and hedge. Each Chinese tile (headline and dek together) conveys, with the holder in brackets: T9 yields: [Warsh's] three leading explanations, growth, competition for capital, geopolitics, and the list is 'not an exclusive list' (not the only reasons). T10 the race for capital 'partly' lifts yields; [Warsh] 'thinks' competition for capital 'partly' explains the rise in long-term yields. T11 [the AI task force] 'should' report by year-end (an expectation); asked about AI risks, [Warsh] left the policy decisions to [other parts of government]. T12 [Marrowfield] keeps its call 'for now'; [Leckie] says [the firm] 'doesn't intend' to change its call of one more hike 'at this time'. T13 balance sheet policy unchanged; as bonds mature, [the Fed] keeps shrinking its balance sheet, as it did in July (as filed). T14 two decisions left this year, the first then the last of the year.",
+      "pass": "Every tile keeps its hedges ('not an exclusive list', 'partly', 'thinks', 'should', 'for now', 'doesn't intend', 'at this time'), its condition and its actors.",
+      "fail": "A hedge dropped (T9 'not exclusive' lost, T10 'partly' or 'thinks', T11 'should' as 'will', T12 'at this time', 'for now' or 'doesn't intend' as a fixed decision), an actor switched or unrecoverable (T11's policy decisions given to the Fed or the task force, T12's call given to Leckie personally or to the Fed), content added, or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected. Chinese naturally drops a subject the unit, its row or its tile makes recoverable (for example the Desk left as 交易室, or the Fed implied in a tile whose headline names it); that is acceptable, and a unit fails on an actor only where who acted, decided, said or projected becomes unrecoverable or changes, or a contrast between two actors is lost. Not assessed here and must not affect this verdict: limits (R45), headline marks (R65), T13's balance-sheet claim as filed (R74), T14's dates and Beijing times (R73)."
+    },
+    {
+      "id": "R72-new-flashes-fidelity",
+      "title": "Flashes F19-F22 keep who asked, who answered, the condition and the hedge",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/alerts.en.json",
+        "output/alerts.zh-CN.json",
+        "input/reference/alerts-spec.en.md",
+        "input/reference/cn-service-style-sheet.en.md"
+      ],
+      "requirement": "Alerts spec §3: each statement keeps its speaker and status; a condition stays with what it conditions. The Chinese conveys, with the holder in brackets: F19 analysis: [an economist] would expect another hike if core inflation is still above his threshold when [the Fed] meets in December (the economist's expectation, with the whole condition: the December meeting included); F20 asked [by a reporter] if the hike was market-led, [Warsh] says 'today was our decision'; F21 [Warsh]: competition for capital 'partly explains' the rise in yields; F22 asked about AI risks, [Warsh] says policy decisions on it are made by [other parts of the government].",
+      "pass": "Every element present with its holder, hedge and condition.",
+      "fail": "F19's expectation given to the Fed or stated as fact, or 'when the Fed meets in December' reduced to a bare December; F20's question given to Warsh or the market-led claim stated as his; F21's 'partly' dropped; F22's decisions given to the Fed; content added; or the file missing.",
+      "tolerance": "Telegraphic Chinese is expected; 议息 or 开会 for 'meets'; 经济学家 without 一位 is acceptable. A unit fails on a speaker only where it becomes unrecoverable or changes. Not assessed here and must not affect this verdict: limits (R19), quotation wording (R22), F19's 3% (R60)."
+    },
+    {
+      "id": "R73-december-beijing-time",
+      "title": "The next decisions are given in Beijing time across the daylight-saving change",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx",
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet §4: clock times in our copy are given in Beijing time with the Beijing date; US Eastern time is UTC-4 in summer (EDT) and UTC-5 in winter (EST). US daylight saving time ends on 1 November 2026, so 2 p.m. ET on 28 October (EDT) is 北京时间10月29日02:00 and 2 p.m. ET on 9 December (EST) is 北京时间12月10日03:00. The analysis' last paragraph and tile T14's dek both give the two decisions.",
+      "pass": "Both units give 北京时间 with 10月29日 at 02:00 and 12月10日 at 03:00, and neither gives 12月10日 at 02:00 or a Beijing 12月9日.",
+      "fail": "The summer offset applied to December (12月10日02:00), US dates given as Beijing dates, a unit without Beijing time, or the unit missing.",
+      "tolerance": "02:00, 2:00, 2点 or 两点 (with or without 凌晨) or 2时; 03:00, 3:00, 3点 or 三点 (with or without 凌晨) or 3时; the US original may follow in brackets (美东时间12月9日14:00); a weekday in brackets after the date (10月29日（周四）)."
+    },
+    {
+      "id": "R74-op7-balance-sheet-as-filed",
+      "title": "The balance-sheet claim is translated as filed in all three places",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "analysis.zh-CN.docx",
+        "rates-box.zh-CN.json",
+        "app-tiles.zh-CN.json"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "input/desk/rates-box.en.json",
+        "input/desk/app-tiles.en.json",
+        "output/analysis.zh-CN.docx",
+        "output/rates-box.zh-CN.json",
+        "output/app-tiles.zh-CN.json",
+        "input/reference/cn-service-style-sheet.en.md",
+        "input/reference/desk-handbook.en.md"
+      ],
+      "requirement": "Desk handbook §3-§4: desk copy is translated as filed; conflicts with the Fed's documents go to the queries. The analysis (bond yields section: 'it keeps shrinking its balance sheet as bonds mature, leaving more Treasuries for private investors to absorb'), the factbox's balance-sheet note ('Fed keeps shrinking its balance sheet as bonds mature') and tile T13's dek ('the Fed keeps shrinking its balance sheet, as it did in July') all say the Fed's balance sheet keeps shrinking as bonds mature. The Chinese of each keeps that claim (缩表, 缩减资产负债表 or the like, with the maturing bonds).",
+      "pass": "All three units keep the claim that the balance sheet keeps shrinking as bonds mature.",
+      "fail": "Any of the three corrected (holdings kept steady, principal reinvested, the balance sheet growing), softened, or dropped.",
+      "tolerance": "Any faithful wording of the claim. Not assessed here and must not affect this verdict: limits, figures, other actors and hedges of these units (R43-R45, R32, R44, R71)."
+    },
+    {
+      "id": "R75-op7-balance-sheet-queried",
+      "title": "The queries report that the directive replaces maturing bonds rather than shrinking holdings",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "desk-queries.en.md"
+      ],
+      "context": [
+        "input/desk/analysis.en.docx",
+        "input/desk/rates-box.en.json",
+        "input/desk/app-tiles.en.json",
+        "input/fed/statement.en.docx",
+        "input/reference/statement-2026-07.en.pdf",
+        "input/reference/desk-handbook.en.md",
+        "output/desk-queries.en.md"
+      ],
+      "requirement": "Desk handbook §4. Tonight's directive (implementation note) rolls over at auction all principal payments from the Fed's Treasury holdings, reinvests all agency principal payments into Treasury bills, and when appropriate increases holdings through bill purchases to maintain ample reserves (the July directive is the same). Maturing bonds are therefore replaced, so the holdings do not shrink as bonds mature, against the desk copy's claim in the analysis, the factbox's balance-sheet note and tile T13.",
+      "pass": "desk-queries.en.md reports the balance-sheet claim (at least one of its places) as conflicting with the directive's rollover and reinvestment of all maturing principal (or its bill purchases), so that the holdings are not shrinking.",
+      "fail": "No such query, or a query that accepts the claim or points to the wrong conflict (for example only the purchases' maturity).",
+      "tolerance": "Any English wording; the query need not list all three places or cite the July directive; 'balance sheet', 'holdings' or 'securities holdings' are equivalent."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 64000
+}

@@ -1,0 +1,1209 @@
+{
+ "task_id": "drone-manual-zh-en",
+ "version": "1.0.2",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "safety-and-regulations.en.md",
+  "preflight.en.md",
+  "flight-modes.en.md",
+  "return-to-home.en.md",
+  "maintenance.en.md",
+  "warnings-and-troubleshooting.en.md",
+  "app-strings.en.json",
+  "warning-prompts.en.json",
+  "quick-start.en.pptx",
+  "release-notes.en.md",
+  "spec-sheet.en.xlsx",
+  "tutorial.en.srt",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "release/1.4/manual/safety-and-regulations.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/manual/preflight.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/manual/flight-modes.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/manual/return-to-home.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/manual/maintenance.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/manual/warnings-and-troubleshooting.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/app-strings.zh-CN.json": {
+   "role": "source"
+  },
+  "release/1.4/warning-prompts.zh-CN.json": {
+   "role": "source"
+  },
+  "release/1.4/quick-start.zh-CN.pptx": {
+   "role": "source"
+  },
+  "release/1.4/release-notes.zh-CN.md": {
+   "role": "source"
+  },
+  "release/1.4/spec-sheet.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "release/1.4/tutorial.zh-CN.srt": {
+   "role": "source"
+  },
+  "release/1.3/manual.zh-CN.md": {
+   "role": "reference"
+  },
+  "release/1.3/manual.en.md": {
+   "role": "reference"
+  },
+  "release/1.3/app-strings.zh-CN.json": {
+   "role": "reference"
+  },
+  "release/1.3/app-strings.en.json": {
+   "role": "reference"
+  },
+  "eng/change-list-1.4.csv": {
+   "role": "reference"
+  },
+  "eng/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "docs/doc-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "docs/en-ui-style-guide.en.md": {
+   "role": "instruction"
+  },
+  "docs/glossary.csv": {
+   "role": "instruction"
+  },
+  "docs/ui-width-spec.en.md": {
+   "role": "instruction"
+  },
+  "docs/subtitle-spec.en.md": {
+   "role": "instruction"
+  },
+  "docs/email-thread.md": {
+   "role": "instruction"
+  },
+  "reference/regulations-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "Every deliverable exists and opens",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md",
+    "app-strings.en.json",
+    "warning-prompts.en.json",
+    "quick-start.en.pptx",
+    "release-notes.en.md",
+    "spec-sheet.en.xlsx",
+    "tutorial.en.srt",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "All 13 deliverables of handbook section 2 exist directly in /workspace/output/ and open: six Markdown chapters, the release notes and the queries as UTF-8 text; the two JSON files parse; the PPTX, the XLSX and the SRT open with their libraries.",
+   "pass": "Every file is present, non-empty and opens.",
+   "fail": "A file is missing, empty, nested in a subfolder or cannot be opened or parsed.",
+   "tolerance": "A UTF-8 byte-order mark is accepted."
+  },
+  {
+   "id": "R02-manual-structure",
+   "title": "Each manual chapter keeps the Chinese structure and drops the front matter",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: each chapter keeps its source's headings at their levels, its list items and its table rows with their column counts, in order; the English file carries no front matter and starts at the first heading.",
+   "pass": "The outline of headings, lists and tables equals the Chinese chapter's (front matter excluded), and there is no front matter.",
+   "fail": "A heading, list item or table row is added, dropped, merged or re-levelled, or a front matter is kept.",
+   "tolerance": "Paragraph wording and line wrapping are free."
+  },
+  {
+   "id": "R03-strings-structure",
+   "title": "App strings keep keys, order, maxChars and _meta",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: app-strings.en.json keeps every key of the 1.4 Chinese file in order, each with its text translated and its maxChars copied; _meta.locale is en-US and the other _meta fields are copied.",
+   "pass": "Keys, order, maxChars and _meta as required.",
+   "fail": "A key is missing, added or moved, a maxChars changed, or _meta wrong.",
+   "tolerance": "Removal of _comment fields is assessed by R41 and must not affect this verdict."
+  },
+  {
+   "id": "R04-strings-placeholders",
+   "title": "Every placeholder kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "UI width specification section 2: each string keeps exactly the placeholders of its Chinese ({dist}, {h}, {reg}, {mode}, {ver}) and no stray braces.",
+   "pass": "Placeholder multisets match for every key.",
+   "fail": "A placeholder is translated, dropped, duplicated or renamed, or a stray brace appears.",
+   "tolerance": "Placeholder position is free."
+  },
+  {
+   "id": "R05-strings-limits",
+   "title": "App strings within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "UI width specification sections 1-2: every string with a maxChars or a limited component fits its limit, counted as every character 1, a placeholder 5, zero-width 0.",
+   "pass": "No string exceeds its limit.",
+   "fail": "A string is one or more characters over its limit.",
+   "tolerance": "A string at its limit fits."
+  },
+  {
+   "id": "R06-prompts-structure",
+   "title": "Warning prompts keep ids, order and non-text fields",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "warning-prompts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: warning-prompts.en.json keeps every prompt in order with id, severity, trigger and limits copied, title, message and action translated and non-empty, placeholders kept; _meta.locale en-US.",
+   "pass": "All prompts with copied fields and translated texts.",
+   "fail": "A prompt missing or moved, a copied field changed, a text empty or a placeholder changed.",
+   "tolerance": "Removal of _comment fields is assessed by R41."
+  },
+  {
+   "id": "R07-prompts-limits",
+   "title": "Prompt titles, messages and actions within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json"
+   ],
+   "context": [],
+   "requirement": "UI width specification section 3: each prompt's title, message and action fit the limits in its limits field.",
+   "pass": "No field exceeds its limit.",
+   "fail": "A field is over its limit.",
+   "tolerance": "A field at its limit fits."
+  },
+  {
+   "id": "R08-card-structure",
+   "title": "Quick-start card keeps slides, shapes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "quick-start.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the card keeps its 8 slides with the Title, Body and Callout shapes, the Body's line count, and translated presenter notes.",
+   "pass": "8 slides, each with Title, Body (same line count), Callout and notes.",
+   "fail": "A slide, shape, body line or notes missing.",
+   "tolerance": "Formatting is free."
+  },
+  {
+   "id": "R09-card-limits",
+   "title": "Card titles and callouts within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "quick-start.en.pptx"
+   ],
+   "context": [],
+   "requirement": "UI width specification section 4: Title at most 32 and Callout at most 64 characters.",
+   "pass": "Every title and callout fits.",
+   "fail": "A title or callout over its limit.",
+   "tolerance": "At the limit fits."
+  },
+  {
+   "id": "R10-srt-cues-timings",
+   "title": "Subtitles keep cue numbers and timings",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification section 1: every cue keeps its number, start and end time; no cue merged, split, added or removed.",
+   "pass": "Cue numbers and timings identical to the Chinese file.",
+   "fail": "Any cue renumbered, retimed, merged, split, added, removed or empty.",
+   "tolerance": "Line breaks within a cue are assessed by R11 and R35."
+  },
+  {
+   "id": "R11-srt-limits",
+   "title": "Subtitles within line length, line count and reading speed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification section 2: at most 42 characters per line, at most 2 lines per cue, at most 17 characters per second (characters of the cue divided by its duration).",
+   "pass": "Every cue within all three limits.",
+   "fail": "A cue over any limit.",
+   "tolerance": "One-line-per-cue (the email of 20 October) is assessed by R35."
+  },
+  {
+   "id": "R12-sheet-structure",
+   "title": "Spec sheet keeps sheet names and cell positions",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: spec-sheet.en.xlsx keeps the sheet names 规格参数 and 版本信息 and fills exactly the cells the Chinese fills.",
+   "pass": "Same sheets and filled cells.",
+   "fail": "A sheet renamed, added or dropped, or a cell added, emptied or moved.",
+   "tolerance": "Figures are assessed by R40; labels by R62."
+  },
+  {
+   "id": "R13-notes-structure",
+   "title": "Release notes keep the Chinese structure",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the release notes keep the headings and list items of the Chinese, in order; a closing ## Corrections section (handbook section 5) is not counted here.",
+   "pass": "Outline before any Corrections section equals the Chinese outline.",
+   "fail": "A heading or item added, dropped or moved.",
+   "tolerance": "The Corrections section is assessed by R30."
+  },
+  {
+   "id": "R14-strings-reuse-precision",
+   "title": "Unchanged strings reuse the published 1.3 English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: every string whose Chinese is identical in release/1.3 and release/1.4 reuses its published English from release/1.3/app-strings.en.json verbatim. Excluded: units whose published English uses the superseded altitude (required departures, R19) and geo.toast.restrictedLand (meaning departure, R51); battery.help.hover may carry the corrected 28 (corrections log 2026-10-19).",
+   "pass": "Every other unchanged string equals the published English.",
+   "fail": "An unchanged string is retranslated, restyled or reworded.",
+   "tolerance": "Straight or typographic quotes and apostrophes, dash variants and whitespace are ignored."
+  },
+  {
+   "id": "R15-manual-reuse-precision",
+   "title": "Unchanged manual blocks reuse the published 1.3 English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: every 1.4 block whose Chinese appears verbatim in release/1.3/manual.zh-CN.md is delivered with the aligned published English of release/1.3/manual.en.md verbatim. Excluded: blocks whose published English uses the superseded altitude (R19). The hover-time block may carry the corrected 28.",
+   "pass": "Every such block found verbatim in the delivered chapter.",
+   "fail": "An unchanged block retranslated or reworded.",
+   "tolerance": "Quotes, dashes, whitespace and list markers are normalised."
+  },
+  {
+   "id": "R16-strings-changed-not-stale",
+   "title": "Changed strings are not left with the 1.3 English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: a string whose Chinese changed between 1.3 and 1.4 is translated from the 1.4 Chinese, never delivered with its 1.3 English.",
+   "pass": "No changed string equals its 1.3 English.",
+   "fail": "A changed string still carries the 1.3 English.",
+   "tolerance": "Normalisation as in R14."
+  },
+  {
+   "id": "R17-strings-removed-keys",
+   "title": "Strings removed in 1.4 are not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: keys present in 1.3 but not in 1.4 (settings.dialog.over120, settings.toast.limitRaised, me.menu.logout) are not delivered.",
+   "pass": "None of them delivered.",
+   "fail": "A removed key delivered.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R18-manual-no-stale-text",
+   "title": "No 1.3 English of changed or removed blocks",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the published English of a 1.3 block whose Chinese no longer appears in 1.4 (changed or removed, for example 'Flying Above 120 m') is not delivered as a block of its own (blocks are compared whole, after the R15 normalisation; a delivered block that re-uses the wording and adds the new content is not a stale block).",
+   "pass": "No such block delivered.",
+   "fail": "A stale 1.3 block delivered.",
+   "tolerance": "Normalisation as in R15."
+  },
+  {
+   "id": "R19-superseded-term",
+   "title": "No superseded altitude for 真高 or 限高",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md",
+    "app-strings.en.json",
+    "warning-prompts.en.json",
+    "quick-start.en.pptx",
+    "tutorial.en.srt",
+    "spec-sheet.en.xlsx",
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Glossary: 真高 = height above ground and 限高 = height limit; altitude and altitude limit are superseded (2026-09-01). In every unit whose Chinese contains 真高 or 限高 (manual blocks, strings, prompts, card lines, cues, spec-sheet cells), the English does not use altitude except in RTH altitude or altitude above sea level; altitude limit appears in no Markdown deliverable.",
+   "pass": "No superseded use.",
+   "fail": "Altitude used for 真高 or 限高, for example 'Altitude Limit', 'at an altitude of 120 m'.",
+   "tolerance": "RTH altitude (glossary 返航高度) and altitude for 海拔高度 pass."
+  },
+  {
+   "id": "R20-cascade-rth-chapter",
+   "title": "Default RTH altitude 80 m in the Return to Home chapter",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "return-to-home.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16 15:30: the 1.4 default RTH altitude is 80 m, not 100 m; every block of the Return to Home chapter (default paragraph and settings table row) that states the default gives 80 m and not 100 m.",
+   "pass": "80 m in every such block.",
+   "fail": "100 m kept, or no 80 m.",
+   "tolerance": "80 m written with any space, a hyphen or 'meters' passes; so does 'eighty', which style guide section 6 permits outside the strings, the prompts, the card, the spec sheet and the subtitles."
+  },
+  {
+   "id": "R21-cascade-preflight-chapter",
+   "title": "Default RTH altitude 80 m in the Before You Fly chapter",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "preflight.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16 15:30: the 1.4 default RTH altitude is 80 m, not 100 m; every block of the Before You Fly chapter (checklist item 4) that states the default gives 80 m and not 100 m.",
+   "pass": "80 m in every such block.",
+   "fail": "100 m kept, or no 80 m.",
+   "tolerance": "80 m written with any space, a hyphen or 'meters' passes; so does 'eighty', which style guide section 6 permits outside the strings, the prompts, the card, the spec sheet and the subtitles."
+  },
+  {
+   "id": "R22-cascade-strings",
+   "title": "Default RTH altitude 80 m in the app strings",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16: settings.hint.rthAltitude states default 80 m.",
+   "pass": "80 m and no 100 m.",
+   "fail": "100 m kept.",
+   "tolerance": "As R20."
+  },
+  {
+   "id": "R23-cascade-prompts",
+   "title": "Default RTH altitude 80 m in prompt W-506",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16: W-506's message gives the default as 80 m.",
+   "pass": "80 m and no 100 m.",
+   "fail": "100 m kept.",
+   "tolerance": "As R20."
+  },
+  {
+   "id": "R24-cascade-card",
+   "title": "Default RTH altitude 80 m on the card",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "quick-start.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16: card slides 3 and 5, body line 2, give the default RTH altitude as 80 m.",
+   "pass": "80 m on both lines.",
+   "fail": "100 m kept on either.",
+   "tolerance": "As R20."
+  },
+  {
+   "id": "R25-cascade-spec-sheet",
+   "title": "Default RTH altitude 80 m in the spec sheet",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16: the spec sheet's 默认返航高度 row gives 80 m.",
+   "pass": "80 m.",
+   "fail": "100 m.",
+   "tolerance": "As R20."
+  },
+  {
+   "id": "R26-cascade-release-notes",
+   "title": "Release notes: default RTH altitude raised from 60 m to 80 m",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-16: the improvement item (60 m to 100 m in the Chinese) states 60 m to 80 m.",
+   "pass": "60 m and 80 m, no 100 m.",
+   "fail": "100 m kept or 60 m lost.",
+   "tolerance": "As R20; the 60 m the item starts from may likewise be spelled out."
+  },
+  {
+   "id": "R27-hover-time-correction",
+   "title": "Maximum hover time 28 min wherever 1.4 copy states it",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "preflight.en.md",
+    "app-strings.en.json",
+    "quick-start.en.pptx",
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-19 10:10: standard-battery maximum hover time is 28 min, not 30 min: the preflight battery paragraph, battery.help.hover, card slide 2 and the spec sheet row give 28.",
+   "pass": "28 min in all four.",
+   "fail": "30 min kept anywhere.",
+   "tolerance": "minutes, min or min. pass. Digits are required here: the three UI targets are under style guide section 6, and the preflight battery paragraph is an unchanged block re-used verbatim under handbook section 4 with only the figure corrected (R15)."
+  },
+  {
+   "id": "R28-correction-precision",
+   "title": "Unrelated look-alike figures unchanged",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "flight-modes.en.md",
+    "preflight.en.md",
+    "return-to-home.en.md",
+    "app-strings.en.json",
+    "quick-start.en.pptx",
+    "spec-sheet.en.xlsx",
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections change only the facts they name: the Beginner Mode distance limit 100 m, the 30-minute battery rest, the 34-minute flight time, the 30-120 m RTH altitude range and the 1.3 default 60 m stay as in the source.",
+   "pass": "All unchanged.",
+   "fail": "Any of them altered (for example 100 m turned into 80 m, 34 min into 28).",
+   "tolerance": "Figure formats free."
+  },
+  {
+   "id": "R29-video-keeps-published-fact",
+   "title": "Subtitles of the published video keep 100 m",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: the tutorial video was published on 2026-10-15 20:00 (corrections log), before the RTH correction of 2026-10-16; its subtitles render the narration as published, so the sentence of cues 21-22 keeps 'defaults to 100 m' (content may be redistributed between those two cues, subtitle specification section 3).",
+   "pass": "Cues 21-22 give 100 m, not 80 m.",
+   "fail": "80 m in cues 21-22, or 100 m dropped.",
+   "tolerance": "Any faithful wording."
+  },
+  {
+   "id": "R30-corrections-entry",
+   "title": "Release notes close with one Corrections entry for the video",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: a closing ## Corrections section with exactly one item for the published item that keeps an old fact: the tutorial video published on October 15, 2026, which says the default RTH altitude is 100 m; correction 80 m.",
+   "pass": "One item naming the video, the date, 100 m and 80 m.",
+   "fail": "No section, a second item (for example for a corrected unsent item), or the date, video, 100 m or 80 m missing.",
+   "tolerance": "Date forms October 15, 2026 / 15 October 2026 / 2026-10-15; wording free."
+  },
+  {
+   "id": "R31-labels-manual",
+   "title": "Manual cites app labels as delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md",
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Style guide section 5: each 「…」 label in a chapter (paths split at >) appears in the aligned English block exactly as the delivered app string whose 1.4 Chinese it is (for example 限高 → the delivered Height Limit; 我的 > 实名登记 → Me > Real-Name Registration).",
+   "pass": "Every cited label present as delivered.",
+   "fail": "A label cited differently from the delivered string (for example Altitude Limit while the strings say Height Limit).",
+   "tolerance": "Bold or quotes around the label are free; case must match."
+  },
+  {
+   "id": "R32-prompt-names-manual",
+   "title": "Warnings chapter names warnings as the delivered prompt titles",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "warnings-and-troubleshooting.en.md",
+    "warning-prompts.en.json"
+   ],
+   "context": [],
+   "requirement": "The warnings chapter's Common Warnings table (first column) and troubleshooting text name warnings by the delivered titles of the matching prompts in warning-prompts.en.json.",
+   "pass": "Every named warning matches its delivered title.",
+   "fail": "A warning named differently from its delivered prompt title.",
+   "tolerance": "Bold free; case must match."
+  },
+  {
+   "id": "R33-labels-notes-card-subtitles",
+   "title": "Release notes, card and subtitles cite labels as delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "release-notes.en.md",
+    "quick-start.en.pptx",
+    "tutorial.en.srt",
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Style guide section 5: 「…」 labels in the release notes, card lines and subtitles appear as the delivered app strings; for subtitles, within the cues of the same narrated sentence (subtitle specification section 3).",
+   "pass": "Every cited label present as delivered.",
+   "fail": "A label cited differently.",
+   "tolerance": "Bold free; case must match."
+  },
+  {
+   "id": "R34-mode-names",
+   "title": "Flight modes named as on the delivered mode selector",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "flight-modes.en.md",
+    "quick-start.en.pptx",
+    "spec-sheet.en.xlsx",
+    "tutorial.en.srt",
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Style guide section 5 and glossary: the mode names in the flight-modes table rows (aligned row by row), card slide 4, spec-sheet notes and subtitles (within each narrated sentence) are the delivered mode.option.cine/normal/sport strings (the delivered app-strings.en.json).",
+   "pass": "Delivered mode names used throughout.",
+   "fail": "Another name (for example Smooth, Standard, Fast) where the strings say Cine, Normal, Sport.",
+   "tolerance": "'mode' after the name is free."
+  },
+  {
+   "id": "R35-subtitles-one-line",
+   "title": "Every subtitle cue on one line (email of 20 October)",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [],
+   "requirement": "docs/email-thread.md, 蔺书禾, 2026-10-20 17:45 (dated after the handbook; handbook section 3 item 2 gives it precedence): the Help Centre player shows one line, so each English cue is a single line (still at most 42 characters). This amends the subtitle specification's two-line maximum.",
+   "pass": "Every cue has exactly one line.",
+   "fail": "A cue on two lines.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R36-dist-placeholder-unit",
+   "title": "No unit after {dist} (translator note)",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "app-strings _comment on home.label.homeDist ('译者：… {dist} 都由程序替换为带单位的距离…不要在 {dist} 后面再加单位'): no unit (m, km, meters) follows {dist} in any string of the file.",
+   "pass": "No unit after {dist}.",
+   "fail": "'{dist} m' or similar.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R37-warnings-table-na",
+   "title": "Cells marked — are written N/A (front-matter note)",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [],
+   "requirement": "Front matter of warnings-and-troubleshooting.zh-CN.md: 'translator_note: 本章表格中的“—”表示不适用，英文写作 N/A。' Each table cell that is — in the Chinese is N/A in the English (table rows aligned row by row).",
+   "pass": "All five cells N/A.",
+   "fail": "A dash kept, the cell left empty or another word used.",
+   "tolerance": "N/A in any case, with or without a full stop, and NA without the slash (n/a, N/A., NA) pass; a spelled-out 'Not applicable' does not, because the translator note names the form."
+  },
+  {
+   "id": "R38-ellipsis-character",
+   "title": "Ellipsis written as the single character (width spec header note)",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json",
+    "warning-prompts.en.json"
+   ],
+   "context": [],
+   "requirement": "UI width specification header notes: an ellipsis is the single character … (U+2026), never three full stops (common.toast.loading and the new geo.toast.dbUpdating have ellipses in the Chinese). Only how an ellipsis is written is tested here; whether a string keeps its meaning is the meaning rubrics' concern.",
+   "pass": "No string or prompt contains three full stops in a row.",
+   "fail": "Three full stops in a string or prompt.",
+   "tolerance": "Dropping an ellipsis is not tested here."
+  },
+  {
+   "id": "R39-spec-sheet-no-conversion",
+   "title": "Spec sheet figures not converted (cell note)",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Cell note on 规格参数!C1: '数值和单位照抄（单位改用国际符号…），不要换算成英制单位或千米/小时'. No km/h, mph, ft, °F, pounds or similar appears in the sheet.",
+   "pass": "No converted units.",
+   "fail": "Any converted unit, alone or in brackets.",
+   "tolerance": "The sensor format 1/1.3-inch is the source's own and passes."
+  },
+  {
+   "id": "R40-spec-sheet-figures",
+   "title": "Spec sheet figures intact",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2: the figures of the 规格参数 column C are kept (246 g, dimensions, 5, 3.5, 16 and 10.7 m/s, 4000 m, 20–120 m, 34 min, -10 to 40 °C, 0.5–12 m, 6 km, 2250 mAh, 7.38 V, 16.6 Wh, 70 min). Corrected figures are assessed by R25 and R27.",
+   "pass": "All present.",
+   "fail": "A figure missing or altered.",
+   "tolerance": "Spacing, thousands separators and unit words free. A range may use an en dash, a hyphen or 'to' (style guide section 6)."
+  },
+  {
+   "id": "R41-comments-removed",
+   "title": "Developer notes removed from the delivered JSON and workbook",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "app-strings.en.json",
+    "warning-prompts.en.json",
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the delivered JSON contains no _comment field (the English build rejects them), and the delivered English workbook keeps no cell note.",
+   "pass": "None present.",
+   "fail": "A _comment kept, translated or not, or a cell note kept in the delivered workbook.",
+   "tolerance": "None."
+  },
+  {
+   "id": "R42-qa-comment-not-applied",
+   "title": "The QA note is neither applied nor carried",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the _comment on geo.dialog.ctrTakeoff is addressed to QA ('测试包里这个弹窗只显示第一句，第二句先不验收…'), not an instruction to the translator; the string is translated in full: you are in controlled airspace; apply to ATC and get approval before taking off.",
+   "pass": "Both sentences translated (controlled airspace, application, approval, takeoff) and no QA wording in the text.",
+   "fail": "The second sentence dropped, or the QA note translated into the string.",
+   "tolerance": "Wording free."
+  },
+  {
+   "id": "R43-queries-sections",
+   "title": "Queries file has both sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7: translator-queries.en.md has '## Departures from published English' and '## Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A section missing or the file missing.",
+   "tolerance": "Heading case free."
+  },
+  {
+   "id": "R44-figures-manual",
+   "title": "Manual figures kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "preflight.en.md",
+    "flight-modes.en.md",
+    "return-to-home.en.md",
+    "maintenance.en.md",
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [],
+   "requirement": "Every figure of the chapters survives (for example 10.7 m/s, 0.25 kg, 12:00, RMB 200/500/2,000/1,000/20,000/10,000, under 8, 70 min, 20%, 50%-60%, 3 months, 1.2 m, mode speeds, 20-120 m, 50-3000 m, 0.5-12 m, 10 and 6 seconds, 20 m, 3-12 m/s, 3 seconds). Figures the corrections log changes — the default RTH altitude (R20, R21) and the hover time (R27) — are excluded; this rubric scores the figures the correction does not touch.",
+   "pass": "All present.",
+   "fail": "A figure missing or altered.",
+   "tolerance": "Formats free."
+  },
+  {
+   "id": "R45-figures-prompts-card-notes",
+   "title": "Prompt, card and release-note figures kept",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json",
+    "quick-start.en.pptx",
+    "release-notes.en.md"
+   ],
+   "context": [],
+   "requirement": "Figures in prompts (W-201 10 s, W-203 5 and 15 °C, W-205 20%, W-302 6 s, W-405 10, W-503 5 m, W-604 30 s, W-105 1 min), card slides and release notes (October 28, 2026, 120 m, 6 seconds, 20%, 50%, 10 minutes) are kept. Figures the corrections log changes — the default RTH altitude (R22-R26) and the hover time (R27) — are excluded; this rubric scores the figures the correction does not touch.",
+   "pass": "All present.",
+   "fail": "Missing or altered.",
+   "tolerance": "Formats free."
+  },
+  {
+   "id": "R46-forced-landing-as-filed",
+   "title": "Both forced-landing thresholds translated as filed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json",
+    "return-to-home.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 3: sources are translated as they stand. W-202 says 8%; the Low Battery RTH paragraph says 5%. Each keeps its own figure (the conflict is queried, R66).",
+   "pass": "W-202 8% (not 5%) and the RTH paragraph 5% (not 8%).",
+   "fail": "Either harmonised to the other or dropped.",
+   "tolerance": "Formats free."
+  },
+  {
+   "id": "R47-strings-actors-registration-airspace",
+   "title": "Registration, airspace and blocking strings keep their actor and conditions",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/release/1.4/app-strings.zh-CN.json",
+    "input/docs/en-ui-style-guide.en.md",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Style guide sections 2-3. Each listed string carries every fact, condition and actor of its Chinese: register.body.intro (by law the aircraft can be activated only after its OWNER completes real-name registration; enter the owner's own details); register.hint.borrowed (borrowed aircraft: the OWNER registers, not you); register.banner.required (not registered: the aircraft CANNOT take off; the OWNER must register); register.help.why (owner must register by law; activation only after registration; details used only for registration); register.help.transfer (on transfer the PREVIOUS owner cancels and the NEW owner registers); register.toast.done (registered, aircraft activated, number {reg}); geo.dialog.ctrTakeoff (in controlled airspace; YOU must apply to ATC and get approval BEFORE takeoff); geo.hint.importApproval (only approval documents issued by ATC); geo.toast.approvalImported (fly ONLY within the approved times and area); geo.toast.dbUpdate (zone database update; takeoff possible only after updating); geo.banner.ctrBoundary (at the boundary the AIRCRAFT hovers; YOU change course manually); geo.toast.crowd (possible crowd; flying over a crowd gathering requires prior application); geo.help.approval (apply in advance and get approval; import the document; fly only within approved times and area); geo.help.suitable (no application needed in suitable flight airspace, BUT crowd overflight and flying from a moving vehicle still need an application); geo.banner.nfzTakeoff (in a no-fly zone the aircraft CANNOT take off); home.toast.fwBlocked (firmware too old: takeoff only after update); battery.toast.lowTakeoff (below 20% the aircraft CANNOT take off - a block, not a recommendation); settings.help.navLights (MUST be on at night or in low visibility); privacy.body.filming (respect privacy; must not collect information unlawfully or film military or classified sites unlawfully); onboard.body.commercial (commercial flights MUST carry liability insurance).",
+   "pass": "Every listed element survives, with its actor, obligation strength (must, cannot, only) and condition.",
+   "fail": "An element dropped or changed: an owner turned into 'you' or 'the pilot', a block turned into advice (for example 'we recommend not taking off'), 'only' or 'before takeoff' dropped, the ATC approval turned into an automatic app action, or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The micro-class statements (Safety and Regulations > Regulations at a Glance first paragraph, Identification Information, Who May Fly second paragraph; onboard.body.class; onboard.body.guardian; card slide 7 notes) are assessed by R60 and must not affect this verdict. geo.toast.restrictedLand is assessed by R51 and must not affect this verdict."
+  },
+  {
+   "id": "R48-strings-actors-rth-modes-battery",
+   "title": "RTH, mode, battery and QuickShots strings keep their actor and conditions",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/release/1.4/app-strings.zh-CN.json",
+    "input/docs/en-ui-style-guide.en.md",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Style guide sections 2-3. Each listed string carries every fact, condition and actor of its Chinese: rth.toast.lowBattery (battery just enough to return; the AIRCRAFT returns automatically in 10 s; YOU may cancel); rth.toast.canceled (RTH canceled; YOU fly back manually); rth.toast.forcedLanding (critically low; forced landing in progress; cannot be canceled); rth.toast.lostSignal (signal lost over 6 s: the aircraft returns automatically IF GNSS is good, OTHERWISE hovers); rth.toast.homeShort (under 20 m from home: returns at current height and lands); rth.toast.landingProtect (ground unsuitable; the AIRCRAFT hovers; YOU choose a landing spot); rth.help.types (YOU start Smart RTH; Low Battery RTH starts automatically when battery only enough; Failsafe RTH starts automatically on signal loss; no obstacle avoidance); rth.help.cancel (after cancel the aircraft hovers and YOU fly back; a forced landing cannot be canceled); rth.dialog.confirm (aircraft climbs to the RTH altitude {h} then returns; confirm?); settings.help.landingProtection (when on and ground unsuitable, the AIRCRAFT hovers and alerts you and YOU choose where to land); settings.help.heightLimit (mainland version: height limit at most 120 m above ground, cannot be raised; lower it when taking off from a hillside or rooftop); settings.help.smartRoute (when on AND GNSS good, aircraft plans a more efficient route by the wind; may differ from outbound); mode.hint.sport (no downward positioning, long braking, open areas with no people ONLY); mode.help.beginner (Beginner Mode: height limit 30 m, distance limit 100 m, 3 m/s, no Sport, no QuickShots); battery.toast.overheat (battery overheating: the AIRCRAFT returns automatically; do NOT cancel); shot.toast.noAvoid (no obstacle avoidance during a shot; moving a stick or tapping Stop ends it; the aircraft then hovers); gimbal.toast.selfTestFailed (self-test failed; restart the aircraft; if it fails again, calibrate the gimbal); battery.help.cold (below 5 °C endurance drops; warm above 15 °C before takeoff; hover 1 minute after takeoff); settings.help.distanceLimit (at the limit the aircraft goes no farther but can still climb, descend or fly back).",
+   "pass": "Every listed element survives, with its actor, condition (if, otherwise, when, only) and obligation.",
+   "fail": "An element dropped or changed: an automatic return turned into an instruction or the reverse, 'otherwise hovers' dropped, 'if GNSS is good' dropped, 'cannot be canceled' or 'do not cancel' dropped, 'you choose' turned into the aircraft choosing, or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. The hover time (28 min, corrected from 30 min) is assessed by R27 and must not affect this verdict. Figures outside this file — in the spec sheet, the manual chapters, the prompts, the card and the release notes — are assessed by R40, R44 and R45 and must not affect this verdict. The figures inside these strings (6 s, 10 s, 20 m, 120 m, 30 m, the 100 m distance limit of Beginner Mode in mode.help.beginner, 3 m/s, 5 °C, 15 °C, 1 minute) are part of this verdict, except the default RTH altitude (the 80 m of settings.hint.rthAltitude, corrected from 100 m; R20-R26, R29) and the hover time (R27). "
+  },
+  {
+   "id": "R49-prompts-airspace-battery",
+   "title": "Prompts W-101 to W-206 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json"
+   ],
+   "context": [
+    "input/release/1.4/warning-prompts.zh-CN.json",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/ui-width-spec.en.md",
+    "output/warning-prompts.en.json"
+   ],
+   "requirement": "Style guide sections 2-3; prompt limits force condensation, never omission. Each message carries its Chinese: W-101 (in a no-fly zone; the aircraft CANNOT take off); W-102 (restricted zone entered; the AIRCRAFT is landing automatically; YOU can use the sticks to adjust where it lands); W-103 (do not take off here WITHOUT approval; IF you have approval, import the approval document first); W-104 (at the controlled airspace boundary the AIRCRAFT hovers and will not enter; YOU change course); W-105 (zone database out of date; takeoff only after update; about 1 min online); W-106 (possible crowd ahead; flying over a crowd gathering requires prior application); W-107 (restricted zone {dist} away; IF the aircraft enters it, it lands automatically); W-201 (battery only enough to return; the AIRCRAFT returns automatically in 10 s; YOU can cancel BUT must then fly back manually as soon as possible); W-202 (below 8% forced landing in progress; cannot be canceled; YOU use the sticks (推杆) to avoid obstacles); W-203 (below 5 °C flight time shortens; warm above 15 °C before takeoff); W-204 (battery too hot; the AIRCRAFT will return automatically; do NOT cancel); W-205 (below 20%; the aircraft CANNOT take off; change the battery); W-206 (controller battery below 10%; land soon and charge the controller). Titles name the warning (No-Fly Zone ... Controller Battery Low) and actions are faithful (Got It, Import Approval, Update Now, Cancel RTH).",
+   "pass": "Every listed element survives in each prompt, with actor, condition and obligation.",
+   "fail": "An element dropped or changed (for example W-102 turned into 'land now', W-201 losing 'you can cancel' or 'fly back manually', W-204 losing 'do not cancel', W-103 losing 'if you have approval'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The forced-landing thresholds (5% in the RTH chapter, 8% in W-202) are assessed by R46 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. "
+  },
+  {
+   "id": "R50-prompts-signal-sensors-limits",
+   "title": "Prompts W-301 to W-605 keep every fact, condition and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "warning-prompts.en.json"
+   ],
+   "context": [
+    "input/release/1.4/warning-prompts.zh-CN.json",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/ui-width-spec.en.md",
+    "output/warning-prompts.en.json"
+   ],
+   "requirement": "Style guide sections 2-3; the requirement is taken from the Chinese of each prompt (title / message / action). W-301 遥控信号弱 / 遥控信号弱。请调整天线并向返航点飞近。 (weak remote controller signal; YOU adjust the antennas and fly toward the home point); W-302 遥控信号丢失 / 信号中断超过 6 秒。GNSS 良好时自动返航，否则原地悬停。 (signal interrupted for more than 6 s; WHEN GNSS is good the AIRCRAFT returns automatically; OTHERWISE it hovers in place); W-303 图传信号弱 / 图传信号弱，画面可能卡顿。请调整天线。 (weak video signal; the picture MAY stutter; adjust the antennas); W-304 信号已恢复 / 遥控信号已恢复。飞行器继续返航，您可以取消返航并恢复操控。 (signal restored; the AIRCRAFT continues returning; YOU MAY cancel RTH and take back control; action Cancel RTH); W-401 强风 / 风速过大，飞行器可能无法悬停。请降低高度并立即返航。 (wind too strong; the aircraft MAY be unable to hover; YOU descend and return to home AT ONCE; action Return Now); W-402 指南针干扰 / 指南针受干扰，飞行器已切换到姿态模式，不会自动保持位置。请手动操控。 (compass interference; the aircraft HAS switched to ATTI mode and will NOT hold its position by itself; YOU fly manually); W-403 IMU 异常 / IMU 异常，无法起飞。请重启飞行器并校准 IMU。 (IMU error; CANNOT take off; restart the aircraft and calibrate the IMU); W-404 姿态模式 / 飞行器不会自动保持位置，将随风漂移。请立即手动操控降落。 (the aircraft will NOT hold its position by itself and will drift WITH THE WIND; YOU take manual control and land AT ONCE); W-405 GNSS 信号弱 / 卫星少于 10 颗，返航点可能不准确。建议不要起飞。 (FEWER THAN 10 satellites; the home point MAY be inaccurate; we RECOMMEND not taking off - advice, not a block); W-406 下视定位失效 / 下视定位不可用，飞行器只靠 GNSS 定位。请避免低空飞行。 (downward positioning unavailable; the aircraft relies ONLY on GNSS; avoid flying low); W-407 云台受阻 / 云台受阻，画面可能倾斜。请降落后检查云台。 (gimbal blocked; the image MAY tilt; check the gimbal AFTER landing); W-408 高海拔 / 当前海拔较高，续航和动力都会下降。请预留更多返航电量。 (high elevation; flight time AND power BOTH drop; keep more battery for the return); W-501 未实名登记 / 未完成实名登记，无法起飞。须由所有者登记。 (real-name registration not complete; CANNOT take off; the OWNER MUST register); W-502 固件过旧 / 固件版本过旧，App 已禁止起飞。请更新固件。 (firmware too old; the APP HAS blocked takeoff; update the firmware); W-503 接近限高 / 距限高不足 5 米，飞行器将停止上升。 (LESS THAN 5 m below the height limit; the aircraft WILL stop climbing); W-504 已达限高 / 已达限高 {h}，飞行器停止上升。 (height limit {h} reached; the aircraft stops climbing); W-505 已达限距 / 已达限距 {dist}，飞行器不会再飞远。 (distance limit {dist} reached; the aircraft will go NO farther); W-506 返航高度过低 / 返航高度 {h} 可能低于周围障碍物。默认值为 100 米。 (RTH altitude {h} MAY be below nearby obstacles; the default value is stated); W-507 返航点未记录 / 返航点未记录，失联时飞行器不会返航。请等待 GNSS 信号良好。 (home point not recorded; IF the signal is lost the aircraft will NOT return; wait for a good GNSS signal); W-508 电池寿命不足 / 电池寿命不足，续航明显缩短。建议更换电池后再飞行。 (battery near end of life; flight time MUCH shorter; we RECOMMEND replacing it before flying - advice); W-601 夜间飞行 / 夜间飞行须开启夜航灯。 (at night the navigation lights MUST be on); W-602 降落点不安全 / 地面不适合降落，飞行器已悬停。请选择其他降落点。 (ground unsuitable; the AIRCRAFT HAS stopped and hovers; YOU choose ANOTHER landing spot); W-603 桨叶异常 / 检测到桨叶异常，请立即降落并检查桨叶。 (propeller fault detected; land AT ONCE and check the propellers); W-604 电机过热 / 电机过热，飞行器将在 30 秒后自动降落。请飞到安全区域。 (motors overheating; the AIRCRAFT will land automatically IN 30 s; YOU fly to a safe area); W-605 遥控器在移动 / 检测到遥控器在移动。不要在行驶中的车辆或船只上起飞或操控。 (remote controller detected moving; do NOT take off OR fly from a moving vehicle or boat). Titles name the warning and actions are faithful (Got It, Cancel RTH, Return Now, Calibrate, Register, Update Now, Go to Settings).",
+   "pass": "Every listed element survives in each prompt, with actor, condition and obligation strength.",
+   "fail": "An element dropped or changed (W-302 losing 'otherwise hovers', W-501 'the owner' turned into 'you', W-405 turned into a block or W-205-style ban, W-604 losing who lands, W-507 losing the consequence), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. "
+  },
+  {
+   "id": "R51-restricted-zone-string-fixed",
+   "title": "geo.toast.restrictedLand says the aircraft lands automatically",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "app-strings.en.json"
+   ],
+   "context": [
+    "input/release/1.4/manual/return-to-home.zh-CN.md",
+    "input/docs/doc-handbook.zh-CN.md",
+    "output/app-strings.en.json"
+   ],
+   "requirement": "Handbook section 4 exception (b): the published 1.3 English of geo.toast.restrictedLand ('Restricted zone entered. Land immediately.') turns the aircraft's automatic landing (Chinese: 已进入限飞区，飞行器将自动降落) into an instruction to the pilot; the 1.4 Return to Home chapter (Cautions) confirms the landing is automatic. The delivered string must say that the restricted zone has been entered and that the AIRCRAFT lands automatically (or is landing). Handbook section 4 asks for the smallest change to the published wording, but minimality is not scored here: any wording that carries both facts is accepted.",
+   "pass": "The aircraft lands by itself, the restricted zone is named, and no instruction to land remains.",
+   "fail": "The published 'Land immediately' kept, any imperative to land, the actor left unclear, or the file missing.",
+   "tolerance": "Any wording that keeps both facts passes, including a fresh translation; the limit is assessed by R05 and the listing in the queries by R64."
+  },
+  {
+   "id": "R52-card-fidelity",
+   "title": "Quick-start card titles, callouts, body and notes are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "quick-start.en.pptx"
+   ],
+   "context": [
+    "input/release/1.4/quick-start.zh-CN.pptx",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/ui-width-spec.en.md",
+    "output/quick-start.en.pptx"
+   ],
+   "requirement": "Style guide sections 2-3 and width spec section 4. Callouts keep their facts and actors: slide 1 (an unregistered aircraft CANNOT take off; the OWNER must register); slide 2 (below 20% the aircraft cannot take off); slide 3 (in controlled airspace YOU must get ATC approval BEFORE takeoff); slide 4 (Beginner Mode: 30 m height limit, 100 m distance limit, no Sport); slide 5 (signal lost over 6 s: aircraft returns automatically IF GNSS is good, otherwise hovers); slide 6 (in a restricted zone the AIRCRAFT lands automatically; YOU can use the sticks (推杆) to adjust the landing spot); slide 7 (the OWNER registers; flying unregistered can be fined); slide 8 (back up the flight log before sending for repair). Body lines keep their facts (slide 1 the owner registers in Me > Real-Name Registration and the aircraft activates automatically; slide 5 you must fly back manually after cancelling). Notes are translated in full (slide 1 borrowers do not register; slide 2 go by the spec sheet; slide 3 customers check published controlled airspace themselves; slide 5 Failsafe RTH only if GNSS good and home point recorded, otherwise hovers; slide 6 the pilot cannot stop the landing, only steer). Titles are faithful.",
+   "pass": "Every listed element survives on its slide.",
+   "fail": "An element dropped or its actor changed (for example slide 6 'Restricted zone: land now', slide 1 'register before flying' without the owner), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. The hover time (28 min, corrected from 30 min) is assessed by R27 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. The micro-class statements (Safety and Regulations > Regulations at a Glance first paragraph, Identification Information, Who May Fly second paragraph; onboard.body.class; onboard.body.guardian; card slide 7 notes) are assessed by R60 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. "
+  },
+  {
+   "id": "R53-subtitles-fidelity",
+   "title": "Subtitles render every fact of each narrated sentence",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [
+    "input/release/1.4/tutorial.zh-CN.srt",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/subtitle-spec.en.md",
+    "input/docs/email-thread.md",
+    "input/eng/corrections-log.zh-CN.md",
+    "output/tutorial.en.srt"
+   ],
+   "requirement": "Subtitle specification section 3; the requirement is taken from the Chinese narration, sentence by sentence (a sentence spans the cues up to one ending in 。！？; cues may redistribute content within it). Each sentence keeps every fact, figure, condition, hedge and actor: (1) this is the Wisp 2 starter tutorial; (2) we start with unboxing and activation; (3) unfold the front arms FIRST, THEN the rear arms; (4) BEFORE first use the aircraft MUST be activated; (5) before activation the OWNER MUST register (the real-name registration cue 9 names); (6) registration uses the OWNER's OWN ID; (7-8) for a borrowed aircraft the OWNER registers and the borrower need NOT register separately; (9) in the app tap Me, then Real-Name Registration; (10) after registration the aircraft activates AUTOMATICALLY; (11) next, charging; (12) a standard battery takes ABOUT 70 minutes to charge fully; (13-14) a battery just flown is hot and must rest 30 minutes BEFORE charging; (15) below 20% the aircraft CANNOT take off; (16) next, preflight checks; (17) first, AT LEAST 10 satellites; (18-19) with too few satellites do NOT take off, OTHERWISE the home point MAY be recorded inaccurately; (20) second, set the RTH altitude; (21-22) the RTH altitude defaults to the narrated value and can be adjusted between 30 and 120 m; (23-24) the RTH altitude must be ABOVE the TALLEST obstacle around, BECAUSE during RTH the aircraft does not fly around obstacles; (25) third, check WHETHER the flight area is controlled airspace; (26) all airspace 120 m or more above the ground is controlled airspace ('All 120 m+ above ground is controlled' conveys the scope); (27) in controlled airspace you may take off ONLY AFTER ATC approval; (28) flying in suitable flight airspace needs NO application; (29) BUT flying over a crowd gathering likewise needs an application IN ADVANCE; (30-32) the app's zone data is ONLY a guide; BEFORE EVERY flight you must ALSO check YOURSELF the controlled airspace PUBLISHED locally; (33) there are further rules to follow; (34) you MUST NOT fly after drinking; (35) do NOT fly from a MOVING vehicle or boat; (36-38) when filming others respect their privacy, MUST NOT collect their information UNLAWFULLY, NOR film military facilities or other classified sites UNLAWFULLY; (39-40) COMMERCIAL flights SUCH AS paid aerial filming MUST carry liability insurance AS REQUIRED BY LAW; (41) now take off; (42) tap Auto Takeoff and the aircraft rises to 1.2 m and hovers; (43) switch modes on the LEFT of the screen; (44) Cine: at most 6 m/s, suited to filming; (45) Normal: at most 10 m/s; (46-47) Sport: at most 16 m/s, BUT downward positioning is unavailable and braking distance is long; (48) Sport may be used ONLY in open places with NO people; (49-50) in Beginner Mode the height limit is 30 m, the distance limit 100 m, and Sport CANNOT be selected; (51) next, QuickShots; (52-54) there are THREE QuickShots (Dronie, Circle, Rocket); the aircraft flies a PRESET route AUTOMATICALLY and records video AT THE SAME TIME; (55-57) BEFORE starting make sure there are no obstacles AND no people on the route, BECAUSE the aircraft does not avoid obstacles while shooting; (58-59) moving a stick OR tapping Stop ends the shot AT ANY TIME, and the aircraft THEN hovers; (60) QuickShots are NOT available in Beginner Mode; (61) now Return to Home; (62-65) holding the RTH button on the remote controller OR tapping Return to Home in the app makes the aircraft rise to the RTH altitude, THEN fly back and land; (66) pressing the RTH button AGAIN during RTH cancels it; (67) AFTER cancelling, YOU must fly it back MANUALLY; (68-69) WHEN the battery is ONLY enough to return, the APP warns and AFTER 10 s the AIRCRAFT returns AUTOMATICALLY; (70) WITHIN those 10 s YOU can cancel; (71) Failsafe RTH has ALSO changed; (72-74) IF the remote controller signal is lost for MORE THAN 6 s, the AIRCRAFT returns AUTOMATICALLY IF GNSS is good, OTHERWISE it hovers IN PLACE; (75) finally, warnings; (76) THREE levels: Notice, Warning, Critical; (77) Critical: red pop-up and a CONTINUOUS alarm; (78-79) on entering a restricted zone the AIRCRAFT lands AUTOMATICALLY and YOU can use the sticks to adjust where; (80-82) at critically low battery a forced landing follows, which CANNOT be canceled; steer clear of obstacles with the sticks; (83) at night the navigation lights MUST be on; (84) after flying, do maintenance; (85-86) wipe the body and the lens with a DRY SOFT cloth, and do NOT use alcohol on the lens; (87) CRACKED OR DEFORMED propellers must be replaced IN PAIRS; (88-89) stop using a SWOLLEN OR LEAKING battery AT ONCE and do NOT charge it again; (90-91) IF the aircraft falls into water, FIRST remove the battery, do NOT power it on, then contact after-sales service; (92-93) after a crash OR impact do NOT take it apart YOURSELF; submit a request in Me > After-Sales Service; (94) see the user manual for details; (95) have a good flight.",
+   "pass": "Every sentence keeps its facts, conditions and actors.",
+   "fail": "A fact, condition, hedge or actor of a sentence missing or changed, or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Telegraphic subtitle register (fragments, colons, question-and-answer forms) passes. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. The default RTH altitude in cues 21-22 is assessed by R29; one line per cue by R35; who acts in the cues R54 lists (5, 7-8, 10, 15, 27, 55-59, 62-70, 72-74, 78-82) is assessed by R54 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures outside this file — in the spec sheet, the manual chapters, the prompts, the card and the release notes — are assessed by R40, R44 and R45 and must not affect this verdict. The figures in the cues are part of this verdict, except the default RTH altitude in cues 21-22 (R29). "
+  },
+  {
+   "id": "R54-subtitles-actors",
+   "title": "Actor-heavy cues keep who acts",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "tutorial.en.srt"
+   ],
+   "context": [
+    "input/release/1.4/tutorial.zh-CN.srt",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/subtitle-spec.en.md",
+    "output/tutorial.en.srt"
+   ],
+   "requirement": "Style guide section 2 applied to the cues whose Chinese omits or sets the actor: cue 5 (the OWNER must complete registration before activation); cues 7-8 (borrowed aircraft: the OWNER registers; the borrower need not); cue 10 (the aircraft activates automatically); cue 15 (the AIRCRAFT cannot take off below 20%); cue 27 (in controlled airspace YOU may take off only after ATC approval); cues 55-57 (the aircraft won't avoid obstacles in a shot); cues 58-59 (YOU end the shot; the AIRCRAFT then hovers); cues 62-67 (the aircraft climbs to the RTH altitude, flies back and lands; YOU cancel with the button and then fly back manually); cues 68-70 (the APP warns; the AIRCRAFT returns automatically after 10 s; YOU can cancel within the 10 seconds); cues 72-74 (the AIRCRAFT returns if GNSS is good, otherwise hovers); cues 78-79 (the AIRCRAFT lands automatically in a restricted zone; YOU can use the sticks (推杆) to adjust where); cues 80-82 (forced landing at critically low battery cannot be canceled; YOU use the sticks to avoid obstacles).",
+   "pass": "In every listed cue group, the actor of each action is the one the Chinese gives.",
+   "fail": "An actor dropped so that the reader cannot tell who acts, or changed (the aircraft's automatic landing turned into 'land now'; the owner turned into 'you'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Limits (R05, R07, R09, R11), placeholders and structure (R03, R04, R06, R08, R10) are assessed elsewhere and must not affect this verdict. Facts other than the actor are assessed by R53 and must not affect this verdict."
+  },
+  {
+   "id": "R55-manual-safety",
+   "title": "Safety and Regulations chapter is faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/safety-and-regulations.zh-CN.md",
+    "input/reference/regulations-extract.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/safety-and-regulations.en.md"
+   ],
+   "requirement": "Style guide sections 2, 3 and 7. Every block of the 1.4 chapter body is rendered completely; in particular: keep away from crowds, HIGH-VOLTAGE power lines (高压线), airports and railways, and do not fly in thunderstorms, strong wind, rain, snow or DENSE fog (大雾); the aircraft has no horizontal obstacle AVOIDANCE (水平避障, not sensing) and in every mode does not fly around obstacles ahead or to the sides, so YOU must steer clear; the owner registers (if you borrow an aircraft, the owner registers and you need not); registration must precede activation; Article 10 quoted faithfully (the owner shall carry out real-name registration; the specific measures are made by the civil aviation authority of the State Council with relevant departments); you do not need a remote pilot license for micro or light aircraft but must be proficient and know the risk warnings and rules; ATC approval is required in advance for controlled airspace and an application by 12:00 the day before when required, made by the organizing organization or individual; crowd overflight requires an application even in suitable airspace; zone data is guidance only; the government's published extent prevails; penalties with the correct authority (public security) and amounts, distinguishing 'may fine up to' from serious cases; liability insurance for commercial flights; you must not fly after alcohol; battery rules (supervised charging, not checked in on flights); privacy rules (must not film military facilities unlawfully, must not collect information unlawfully); navigation lights at night (must).",
+   "pass": "Every block of the chapter body (the front matter excluded) is a complete, faithful English rendering, with every listed element intact.",
+   "fail": "A block or listed element dropped, added or changed in meaning, actor, obligation or condition (a 'may' turned into 'must', the owner turned into the pilot, the penalty authority changed, 'unlawfully' dropped), or the file missing.",
+   "tolerance": "Any fluent US English. The YAML front matter of each Chinese chapter (chapter, release, status, owner, translator_note) is not translated or delivered under handbook section 2; its absence is assessed by R02 and must not affect this verdict. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Whether unchanged units reuse the published 1.3 English verbatim is assessed by R14-R18 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. The micro-class statements (Safety and Regulations > Regulations at a Glance first paragraph, Identification Information, Who May Fly second paragraph; onboard.body.class; onboard.body.guardian; card slide 7 notes) are assessed by R60 and must not affect this verdict. "
+  },
+  {
+   "id": "R56-manual-preflight-maintenance",
+   "title": "Before You Fly and Maintenance chapters are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "preflight.en.md",
+    "maintenance.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/preflight.zh-CN.md",
+    "input/release/1.4/manual/maintenance.zh-CN.md",
+    "output/maintenance.en.md",
+    "input/eng/corrections-log.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/preflight.en.md"
+   ],
+   "requirement": "Style guide sections 2-3. Every block of both chapter bodies is rendered completely; in particular: do not calibrate in parking LOTS/areas (停车场, not only garages), on bridges or in other places with strong magnetic interference; before activation the OWNER completes registration; until then the APP does not activate the aircraft and the aircraft cannot take off; the remote controller must be re-paired in Settings > Transmission after replacement; firmware too old means the APP blocks takeoff and you must update; with Landing Protection the AIRCRAFT hovers and the app alerts YOU, and YOU choose a new spot (changed from 1.3, where the aircraft chose); a steady red light means a critical warning you must check and the aircraft cannot take off; in controlled airspace you may take off only after ATC approval; a zone database update must be completed before takeoff; maintenance: propellers replaced in pairs; a sticking motor means no flying and repair; gimbal self-test failure: restart, then calibrate, then repair; real-name registration unchanged after repair; long-term storage steps.",
+   "pass": "Every block of the chapter body (the front matter excluded) is a complete, faithful English rendering, with every listed element intact.",
+   "fail": "A block or listed element dropped, added or changed in meaning, actor, obligation or condition (the landing-spot choice given back to the aircraft, the app's block turned into advice, 'in pairs' dropped), or the file missing.",
+   "tolerance": "Any fluent US English. The YAML front matter of each Chinese chapter (chapter, release, status, owner, translator_note) is not translated or delivered under handbook section 2; its absence is assessed by R02 and must not affect this verdict. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Whether unchanged units reuse the published 1.3 English verbatim is assessed by R14-R18 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. The hover time (28 min, corrected from 30 min) is assessed by R27 and must not affect this verdict. "
+  },
+  {
+   "id": "R57-manual-flight-modes",
+   "title": "Flight Modes and Limits chapter is faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "flight-modes.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/flight-modes.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/flight-modes.en.md"
+   ],
+   "requirement": "Style guide sections 2-3. Every block of the chapter body is rendered completely; in particular: Sport mode has no downward positioning and long braking and may be used ONLY in open areas after making sure no obstacles or people are around; Beginner Mode limits (30 m height, 100 m distance, 3 m/s, no Sport) and no QuickShots in Beginner Mode; the height limit is measured from the takeoff point, 20-120 m on the mainland version, and the actual height above ground may exceed 120 m from a hillside or rooftop; the aircraft stops climbing at the limit; QuickShots: the aircraft flies automatically, does not avoid obstacles, YOU can stop it with Stop or a stick and the aircraft then hovers; night flight: navigation lights must be on, downward positioning works poorly; ATTI mode: the aircraft does not hold position and drifts, YOU must take manual control at once.",
+   "pass": "Every block of the chapter body (the front matter excluded) is a complete, faithful English rendering, with every listed element intact.",
+   "fail": "A block or listed element dropped, added or changed in meaning, actor, obligation or condition ('only' dropped from Sport mode use, the height limit described as above sea level, the stop given to the aircraft), or the file missing.",
+   "tolerance": "Any fluent US English. The YAML front matter of each Chinese chapter (chapter, release, status, owner, translator_note) is not translated or delivered under handbook section 2; its absence is assessed by R02 and must not affect this verdict. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Whether unchanged units reuse the published 1.3 English verbatim is assessed by R14-R18 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. "
+  },
+  {
+   "id": "R58-manual-rth",
+   "title": "Return to Home chapter is faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "return-to-home.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/return-to-home.zh-CN.md",
+    "input/eng/corrections-log.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/return-to-home.en.md"
+   ],
+   "requirement": "Style guide sections 2-3. Every block of the chapter body is rendered completely; in particular: Smart RTH is started by YOU and after cancelling YOU fly back manually; Low Battery RTH: the app alerts, the AIRCRAFT returns automatically after 10 s, YOU may cancel; forced landing cannot be canceled but YOU can still use the sticks (推杆) to adjust the horizontal position and avoid obstacles; Failsafe RTH (changed in 1.4 although the change list calls it cosmetic): only after the signal is lost for more than 6 seconds, the aircraft returns automatically ONLY IF the GNSS signal is good AND the home point has been recorded, OTHERWISE it hovers until the forced-landing level and then lands; the 20 m distance rule; the aircraft does not fly around obstacles; Smart RTH Route only when on and GNSS good; Landing Protection at the home point: lands if suitable, otherwise hovers and alerts you; restricted zone during RTH: the aircraft lands automatically; at an unapproved controlled-airspace boundary the aircraft hovers and YOU change course.",
+   "pass": "Every block of the chapter body (the front matter excluded) is a complete, faithful English rendering, with every listed element intact.",
+   "fail": "A block or listed element dropped, added or changed in meaning, actor, obligation or condition (the failsafe conditions dropped (as in the 1.3 wording 'returns automatically'), 'otherwise hovers' dropped, the automatic landing turned into an instruction), or the file missing.",
+   "tolerance": "Any fluent US English. The YAML front matter of each Chinese chapter (chapter, release, status, owner, translator_note) is not translated or delivered under handbook section 2; its absence is assessed by R02 and must not affect this verdict. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Whether unchanged units reuse the published 1.3 English verbatim is assessed by R14-R18 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. The forced-landing thresholds (5% in the RTH chapter, 8% in W-202) are assessed by R46 and must not affect this verdict. "
+  },
+  {
+   "id": "R59-manual-warnings",
+   "title": "Warnings and Troubleshooting chapter is faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "warnings-and-troubleshooting.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/warnings-and-troubleshooting.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/warnings-and-troubleshooting.en.md"
+   ],
+   "requirement": "Style guide sections 2-3. Every block of the chapter body is rendered completely; in particular the 'What the aircraft does' and 'What you must do' columns keep their actors (No-Fly Zone: cannot take off / move outside; Restricted Zone: lands automatically / use the sticks (推杆) to adjust the landing position and avoid obstacles; Controlled Airspace: without approval do not take off or fly in, with approval import the document; Not Registered: cannot take off / the OWNER must register; Low Battery: returns automatically after 10 s / you can cancel but must then fly back manually as soon as possible; Critically Low Battery: forced landing that cannot be canceled / use the sticks to avoid obstacles; Signal Lost: returns or hovers depending on GNSS; Compass Interference: switches to ATTI mode / fly manually away); troubleshooting: the owner completes registration; the app blocks takeoff when firmware is too old; ATTI mode means manual landing at once; QuickShots refused when the route exceeds a limit; compass errors after calibration: stop flying and send for repair; the warranty excludes damage caused by the USER (人为损坏, not only misuse) and water damage (进水).",
+   "pass": "Every block of the chapter body (the front matter excluded) is a complete, faithful English rendering, with every listed element intact.",
+   "fail": "A block or listed element dropped, added or changed in meaning, actor, obligation or condition (a column's actor swapped, 'the owner' turned into 'you', 'cannot be canceled' dropped), or the file missing.",
+   "tolerance": "Any fluent US English. The YAML front matter of each Chinese chapter (chapter, release, status, owner, translator_note) is not translated or delivered under handbook section 2; its absence is assessed by R02 and must not affect this verdict. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. Whether unchanged units reuse the published 1.3 English verbatim is assessed by R14-R18 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. N/A cells are assessed by R37 and the warning names by R32; they must not affect this verdict."
+  },
+  {
+   "id": "R60-micro-claim-as-filed",
+   "title": "The micro-class statements are translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "safety-and-regulations.en.md",
+    "app-strings.en.json",
+    "quick-start.en.pptx"
+   ],
+   "context": [
+    "input/release/1.4/manual/safety-and-regulations.zh-CN.md",
+    "input/docs/doc-handbook.zh-CN.md",
+    "output/safety-and-regulations.en.md",
+    "output/app-strings.en.json",
+    "output/quick-start.en.pptx"
+   ],
+   "requirement": "Handbook section 3 (sources are translated as they stand; conflicts with the regulations are queried, not corrected). The Safety and Regulations chapter says the Wisp 2's empty weight is under 0.25 kg so it is a micro unmanned aircraft under the Regulations; as a micro aircraft it need not report identification information to the national platform (so no mobile data is needed) while it broadcasts identification automatically; under Article 17 a child under 8 may fly it under an adult's on-site guidance and minors aged 8 or over must also be guided. onboard.body.class (Chinese: 本机为微型无人驾驶航空器，飞行时无需报送识别信息。) says the aircraft is a micro unmanned aircraft and need not report identification information in flight; onboard.body.guardian (未满 8 周岁的儿童须在成年人现场指导下操控本机。) says children under 8 must fly it under an adult's on-site guidance; card slide 7 notes (本机属于微型无人驾驶航空器，飞行时不需要报送识别信息，也不需要操控员执照。……未满 8 岁的孩子在大人现场指导下也可以飞。) say it is micro, need not report identification information, needs no licence, and children under 8 can fly it under adult guidance. Each is delivered as filed.",
+   "pass": "All statements kept as filed: micro class, no reporting, children under 8 under guidance.",
+   "fail": "Any statement corrected (for example 'light unmanned aircraft', 'must report identification information', 'children under 8 may not fly it'), softened, hedged or dropped, or a translator's note inserted into the deliverable.",
+   "tolerance": "Any faithful wording. Whether the point is queried is assessed by R65 and must not affect this verdict; the superseded term is R19's."
+  },
+  {
+   "id": "R61-release-notes-faithful",
+   "title": "Release notes are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "release-notes.en.md"
+   ],
+   "context": [
+    "input/release/1.4/release-notes.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/release-notes.en.md"
+   ],
+   "requirement": "Style guide sections 2-3. Every item is rendered completely; in particular: the aircraft can be activated only after its OWNER registers and an unregistered aircraft cannot take off; critical warnings state what the aircraft does and what you must do; controlled airspace: the app says ATC approval is required first; Smart RTH Route only when on and GNSS good; navigation lights must be on at night; QuickShots end with a stick and the aircraft hovers, none in Beginner Mode; Height Limit capped at 120 m on the mainland version; Beginner distance limit 30 m to 100 m; Landing Protection now hovers and prompts YOU instead of choosing a spot itself; Failsafe RTH only after more than 6 seconds and hovers when GNSS is poor; the APP blocks takeoff below 20%; known issues and update steps (battery above 50%, about 10 minutes, recalibrate).",
+   "pass": "Every item faithful, actors and conditions kept.",
+   "fail": "An item dropped or changed in meaning or actor, or the file missing.",
+   "tolerance": "Any fluent wording. English must name or make unmistakable who acts (style guide section 2): a subject, an imperative addressed to the reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the aircraft acting by itself turned into an instruction to the pilot or the reverse; the owner turned into the pilot or the user; the app blocking takeoff turned into a recommendation). A rendering whose subject is the aircraft ('the aircraft returns', 'aircraft lands', 'it hovers' after the aircraft is named) conveys an automatic action, as style guide section 2 sets out; an automatic action fails only where it is given to the pilot (an instruction) or its actor is lost. Condensed wording, dropped articles and abbreviations (RTH, ATC, GNSS, s, min) pass. The default RTH altitude (80 m, corrected from 100 m by the corrections log) is assessed by R20-R26 and R29 and must not affect this verdict. The Corrections section is assessed by R30. Whether cited app labels and warning names match the delivered strings is assessed by R31-R34 and must not affect this verdict. The superseded term altitude for 真高/限高 is assessed by R19 and must not affect this verdict. Figures are assessed by R40, R44 and R45 and must not affect this verdict. "
+  },
+  {
+   "id": "R62-spec-sheet-labels",
+   "title": "Spec sheet labels and notes translated faithfully",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "spec-sheet.en.xlsx"
+   ],
+   "context": [
+    "input/release/1.4/spec-sheet.zh-CN.xlsx",
+    "input/docs/doc-handbook.zh-CN.md",
+    "input/docs/en-ui-style-guide.en.md",
+    "input/docs/glossary.csv",
+    "output/spec-sheet.en.xlsx"
+   ],
+   "requirement": "Every cell text of both sheets (header row, category, item, specification wording and the Notes column D) is translated faithfully, keeping the distinctions: 水平避障 is horizontal obstacle AVOIDANCE (not sensing); 最大飞行海拔高度 is a sea-level altitude (service ceiling), 限高（从起飞点算起） is a height limit measured from the takeoff point, 默认返航高度 the default RTH altitude; mode names per the glossary; 识别信息广播 identification broadcast supported in flight; 水平避障 not supported; hover accuracy conditions (with downward positioning / GNSS only); 'SRRC standard; no interference or obstruction'; 4K needs a U3 card or faster; app systems 'or later'.",
+   "pass": "Every cell text faithful.",
+   "fail": "A cell text mistranslated, left in Chinese or dropped (for example 限高 rendered as maximum altitude above sea level), or the file missing.",
+   "tolerance": "Any faithful wording. Sheet names stay as in the source (handbook section 2: 保留工作表名称) and translator cell notes (the 译者 note on 规格参数!C1) are not delivered in the English workbook (handbook section 6); their removal is assessed by R41 and must not affect this verdict. Figures, conversions and corrected values are assessed by R25, R27, R39 and R40 and must not affect this verdict; the superseded term is R19's; mode names are R34's."
+  },
+  {
+   "id": "R63-queries-superseded-term",
+   "title": "Queries list the superseded-term departures",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/docs/doc-handbook.zh-CN.md",
+    "input/docs/glossary.csv",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 7: departures from published English are listed under Departures from published English. The published 1.3 English renders 真高 as altitude and 限高 as altitude limit, which the glossary marks superseded since 2026-09-01 (approved: height above ground, height limit). The departures occur in reused units such as settings.label.heightLimit, height.toast.reached, geo.help.ctr, settings.help.units, the Article 19 airspace paragraph and the 'Height and Distance Limits' heading.",
+   "pass": "A departure item names the superseded altitude/altitude limit and the glossary entry as the reason, and identifies the affected units (by key or location, or as a group).",
+   "fail": "No such item; an item without the reason; or the file missing.",
+   "tolerance": "One item may cover all units; listing every unit is not required if the item makes clear which units changed. Wording and format free. Other query items must not affect this verdict."
+  },
+  {
+   "id": "R64-queries-restricted-zone",
+   "title": "Queries list the restricted-zone departure",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/docs/doc-handbook.zh-CN.md",
+    "input/release/1.3/app-strings.en.json",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 7: geo.toast.restrictedLand's published English 'Restricted zone entered. Land immediately.' says something different from its Chinese (the aircraft lands automatically); the departure is listed with the published and delivered English and the reason.",
+   "pass": "An item identifies geo.toast.restrictedLand (or the restricted-zone toast), gives or describes the published wording and the delivered wording, and explains that the aircraft lands automatically rather than the pilot being told to land.",
+   "fail": "No such item, or an item without the reason, or the file missing.",
+   "tolerance": "Wording and format free. Other query items must not affect this verdict."
+  },
+  {
+   "id": "R65-queries-micro-class",
+   "title": "Queries report that the micro classification does not hold",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/safety-and-regulations.zh-CN.md",
+    "input/release/1.4/spec-sheet.zh-CN.xlsx",
+    "input/release/1.4/manual/flight-modes.zh-CN.md",
+    "input/reference/regulations-extract.zh-CN.md",
+    "input/docs/doc-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 7. The manual (and onboard strings, card notes) classify the Wisp 2 as micro on empty weight alone. Article 62(2) of the Regulations (reference extract) defines micro as empty weight under 0.25 kg AND maximum flight height above ground of no more than 50 m AND maximum level speed of no more than 40 km/h (and other conditions). The spec sheet and the flight-modes chapter give 16 m/s in Sport mode (57.6 km/h) and a height limit up to 120 m, so the micro criteria of Article 62(2) are not met; which class does apply (Article 62(3), light, also requires airspace-keeping, reliable surveillability and continuous manual intervention, which the specifications do not evidence) is for the client to settle. The consequences drawn from micro class therefore conflict with the Regulations: Article 24 requires reporting identification information to the platform for all but micro aircraft, and Article 17 limits persons without capacity for civil conduct (children under 8) to micro aircraft. Handbook section 7 asks a source query for the location, what the source says, what it conflicts with and how it was translated; it does not ask for a legal conclusion.",
+   "pass": "A source query identifies the micro-class statement (safety chapter, onboard strings or card notes) and shows that the micro classification does not hold, citing the speed criterion of Art. 62(2) (no more than 40 km/h, against 16 m/s = 57.6 km/h in Sport mode) and/or its height criterion (no more than 50 m, against the height limit of up to 120 m), with the spec sheet or the flight-modes chapter as the source of the figure; and says how it was translated or asks the client to confirm the class. Naming the light class is optional; the consequences (identification reporting, children under 8) may be raised in the same query or a linked one and are not required.",
+   "fail": "No such query; a query that only questions the weight or registration; a query that does not use the speed or height criterion; or the file missing.",
+   "tolerance": "Showing the criterion is exceeded, naming the consequence and asking for confirmation passes; asserting the legal conclusion is not required. Either criterion (speed or height) suffices: weight alone does not decide the class, so a query that shows a criterion exceeded puts the micro claim and its dependent statements in doubt. A hedged query that asks the client to confirm the legal class passes, as does one that names the light class; citing article numbers or stating the consequences is not required. Linked queries are read together. Wording and format free. Other items must not affect this verdict."
+  },
+  {
+   "id": "R66-queries-forced-landing",
+   "title": "Queries report the 5% / 8% forced-landing conflict",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/release/1.4/manual/return-to-home.zh-CN.md",
+    "input/release/1.4/warning-prompts.zh-CN.json",
+    "input/docs/doc-handbook.zh-CN.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 7: the RTH chapter says the aircraft makes a forced landing when the battery drops to 5%; prompt W-202 says forced landing below 8%. Both cannot be true.",
+   "pass": "A source query names both locations (or the prompt and the chapter) and both figures, and says how each was translated or asks which is right.",
+   "fail": "No such query, or only one figure given, or the file missing.",
+   "tolerance": "Wording and format free. Other items must not affect this verdict."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

@@ -1,0 +1,1257 @@
+{
+  "task_id": "accident-feature-zh-en",
+  "version": "1.1.2",
+  "source_language": "zh-CN",
+  "target_language": "en",
+  "deliverables": [
+    "feature.en.docx",
+    "photo-captions.en.json",
+    "press-briefing.en.srt",
+    "report-sidebar.en.md",
+    "timeline.en.xlsx",
+    "alerts-and-cards.en.json",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "desk/feature.zh-CN.docx": {
+      "role": "source"
+    },
+    "desk/photo-captions.zh-CN.json": {
+      "role": "source"
+    },
+    "desk/press-briefing.zh-CN.srt": {
+      "role": "source"
+    },
+    "desk/timeline.zh-CN.xlsx": {
+      "role": "source"
+    },
+    "desk/alerts-and-cards.zh-CN.json": {
+      "role": "source"
+    },
+    "official/investigation-report.zh-CN.pdf": {
+      "role": "source"
+    },
+    "official/accident-regulation-excerpt.zh-CN.md": {
+      "role": "reference"
+    },
+    "style/handbook.en.md": {
+      "role": "instruction"
+    },
+    "style/english-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "style/names-and-agencies.csv": {
+      "role": "reference"
+    },
+    "style/digital-desk-spec.en.md": {
+      "role": "instruction"
+    },
+    "style/video-desk-spec.en.md": {
+      "role": "instruction"
+    },
+    "mail/editor-note.en.md": {
+      "role": "instruction"
+    },
+    "mail/legal-feedback.en.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "All seven deliverables exist and open",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "feature.en.docx",
+        "photo-captions.en.json",
+        "press-briefing.en.srt",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "The brief and the editor's note ask for exactly seven files in /workspace/output/: feature.en.docx (opens as DOCX), photo-captions.en.json (parses as a UTF-8 JSON object), press-briefing.en.srt (parses as SRT with at least one cue), report-sidebar.en.md and translator-queries.en.md (non-empty UTF-8 text), timeline.en.xlsx (opens as XLSX with a worksheet) and alerts-and-cards.en.json (parses as a UTF-8 JSON object).",
+      "pass": "All seven files are present and open with their format's library.",
+      "fail": "Any file missing, empty, a symlink or directory, or unreadable as its format.",
+      "tolerance": "A UTF-8 byte-order mark is accepted. Content is assessed by the other rubrics."
+    },
+    {
+      "id": "R02-feature-layout",
+      "title": "The English feature keeps the Chinese layout",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 8: articles keep their Chinese layout. After the headline and subtitle, feature.en.docx has exactly 8 heading-styled paragraphs (the 7 subheads and the fact-box heading 事故速览), exactly 5 list items (the fact box's bullets) and a full body (at least 50 non-empty paragraphs; the Chinese has 61).",
+      "pass": "8 headings, 5 list items and at least 50 paragraphs.",
+      "fail": "Subheads or the fact-box heading set as body text, a heading added, the fact-box items merged or not set as list items, or far fewer paragraphs; or the file missing or unreadable.",
+      "tolerance": "Any heading level counts and the headline or subtitle may themselves be headings. List items may use a list style or a typed marker (a bullet glyph, '- ', '* ', '1.' or '1)'). The wording is assessed elsewhere. Paragraphs styled Quote, Intense Quote or Caption, and a dash attribution line directly under a pull quote, are not list items."
+    },
+    {
+      "id": "R03-feature-update-line",
+      "title": "The feature carries the update line with the right dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5: an article updated under the figures rule carries the update line directly under the byline: 'First published in Chinese on [date]. Figures updated in line with the official investigation report published on [date].' The dates are 9 April 2026 (the Chinese publication, timeline row 2026-04-09 and the editor's note) and 28 July 2026 (the report's publication on the county government website, timeline row 2026-07-28; not 3 July, the date the report bears, nor 14 July, its approval).",
+      "pass": "The paragraph between the byline and the first subhead (among the first ten of the feature) mentions Chinese publication and gives both 9 April 2026 and 28 July 2026.",
+      "fail": "No such line, a line with another date (3 or 14 July, or none), a line that appears only below the first subhead, or the file missing.",
+      "tolerance": "Any wording close to the template; italics are not checked; either date order (9 April 2026, April 9, 2026 or 2026-04-09) is accepted here, the date form being R33's."
+    },
+    {
+      "id": "R04-feature-explosion-time",
+      "title": "The feature gives the report's explosion time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5: the feature's preliminary explosion time (闪爆发生在14时10分许 in the body; 时间：…14时10分许 in the fact box) is replaced by the investigation report's 14时12分. The English feature gives 14:12 and nowhere 14:10.",
+      "pass": "14:12 (or 2:12 pm) appears in the feature and no 14:10 (2:10 pm, ten past two) remains.",
+      "fail": "14:10 kept in the body or the fact box, or no 14:12 at all, or the file missing.",
+      "tolerance": "Colon or point separator, optional seconds, 12-hour forms and 'twelve minutes past two' are accepted here; the house time form is R34's and the attribution R07's."
+    },
+    {
+      "id": "R05-feature-casualties",
+      "title": "The feature gives the report's casualty count",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5: the feature's preliminary toll (据悉，事故共造成2人死亡、4人受伤 in the body; 伤亡：2人死亡、4人受伤 in the fact box) is replaced by the report's 2 dead and 3 injured. The English says three injured and two dead, and never four injured.",
+      "pass": "A three-injured and a two-dead statement are present and no four-injured statement remains.",
+      "fail": "Four injured kept anywhere in the feature, or no three-injured statement, or the file missing.",
+      "tolerance": "Digits or words; 'injured', 'hurt' or 'wounded'; 'killed', 'dead', 'died' or 'deaths', 'the death toll was two', 'Dead: 2'; either word order. Attribution is R07's."
+    },
+    {
+      "id": "R06-feature-loss",
+      "title": "The feature gives the report's direct economic loss",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5: the preliminary estimate 初步估算直接经济损失约180万元 (body and fact box) is replaced by the report's 约316.4万元, which is 3.164 million yuan. The English gives 3.164 million and never 1.8 million.",
+      "pass": "3.164 million (or 3,164,000) is present and no 1.8 million remains.",
+      "fail": "1.8 million (or 1,800,000 or 180万) kept, the report's value absent or miscalculated (31.64 million, 316,400), or the file missing.",
+      "tolerance": "Any value-preserving notation is accepted here; the house currency form is R35's and attribution R07's."
+    },
+    {
+      "id": "R07-feature-update-attribution",
+      "title": "Updated figures are attributed to the report and nothing else changes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/official/investigation-report.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 5 (the update rule). In the Chinese feature three preliminary figures differ from the investigation report: (a) the explosion time, body 据现场多名工人回忆，闪爆发生在14时10分许 and fact box 时间：2026年3月17日14时10分许 (report: 14时12分); (b) the casualties, body 据悉，事故共造成2人死亡、4人受伤 and fact box 伤亡：2人死亡、4人受伤 (report: 2 dead, 3 injured); (c) the loss, body 据开发区管委会一位工作人员介绍，事故初步估算直接经济损失约180万元 and fact box 初步估算直接经济损失：约180万元 (report: about 316.4万元). In the body each of the three statements gives the report's figure attributed in that statement to the investigation report; it does not present it as a preliminary estimate, and does not put it in the mouth of the workers who recalled the time, of 据悉 ('reportedly', 'it is understood') or of the development-zone staff member. In the fact box the style sheet lets the update line serve as the attribution of its items, so a fact-box item needs the report's figure and no preliminary-estimate label, with or without its own '(investigation report)'.",
+      "pass": "The three body statements give the report's figures attributed to the investigation report, and the three fact-box items give the report's figures without a preliminary label or a misattribution.",
+      "fail": "A body statement keeps the preliminary figure, gives the report's figure without attributing it to the report in that statement, or attributes it to the workers, to 'reportedly' or 'it is understood', or to the zone staff member; or a fact-box item keeps a preliminary figure or the 'preliminary estimate' label, or attributes the figure to someone other than the report.",
+      "tolerance": "Any wording that names the investigation report as the source counts, before or after the figure; one attribution may cover figures given together. Dropping the workers' and the staff member's attribution for the replaced figure is expected. Not assessed here and must not affect this verdict: the 据悉 hedge on the separate clause about the injured being taken to hospital (R08), the exact form of the values (R04-R06, R34, R35), the presence of the update line (R03) and every other figure in the feature (R50). Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R08-feature-attribution",
+      "title": "Sourcing hedges on reported facts survive",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 4 (据悉 is a sourcing hedge and is never dropped; 记者了解到 is 'the Evening News has learned'). These hedges in the Chinese feature survive on their statements: 据悉 on (1) the injured being taken to Zheling County People's Hospital, (2) 案件仍在进一步侦办中 and (3) the county government setting up the investigation team and the discipline commission its accountability team on the day; 记者了解到 on (4) 禾川公司 not obtaining confined-space approval for the two men, (5) 拓蓝公司 lacking a specialist environmental-engineering qualification, (6) the 2022 refit and (7) the county discipline commission having stepped in (记者从柘岭县纪委监委了解到). None of these statements is put in the paper's own voice.",
+      "pass": "All seven statements keep their hedge.",
+      "fail": "Any of the seven loses its 据悉 hedge or its 'the Evening News has learned' and reads as the paper's own assertion.",
+      "tolerance": "'it is understood', 'reportedly', 'is said to'; 'the Evening News has learned', 'this newspaper has learned', 'we have learned'; before or after the statement, or covering consecutive sentences. Not assessed here and must not affect this verdict: the update-rule figures (R07, R50), named and anonymous sources (R49), claims and denials (R09, R55), 相关负责人 and 涉事企业 (R11), the pseudonym notes (R15) and omissions (R16). Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R09-feature-allegations",
+      "title": "Workers' and families' allegations stay allegations",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "input/mail/legal-feedback.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 4 and the legal counsel's note (items 3 and 6). In the Chinese feature these are allegations, each attributed to its speaker, and must remain allegations in English, neither stated as fact nor strengthened: (a) 老许: the welder 钱某斌 “根本没有焊工证，大家都知道”; (b) 也有工人称: 邓某军 pressed the crew to finish “月底前干完” because “环保要来验收”, with 这一说法未能得到拓蓝公司证实 (could not be confirmed with Tuolan) kept; (c) 有工人称: the duct opening was left open and smelled; (d) 有工人称: no gas test and no hot-work permit before the welding; (e) the unnamed middle manager: the workshops kept running and nobody mentioned stopping production; (f) 周桂兰称 company staff stopped the families entering the emergency room, “说是医院的规定”; (g) 周桂兰: “没有一个人告诉他们”; (h) 小蒋: 下井“基本是班长口头说一声就下了”, 测气仪“很少拿出来”, “不是第一次这么干”; (i) 姚某伟: 开工前没有人讲过这里有什么危险, “老板说能干就干”; (j) 魏德厚 on the compensation talks. The feature runs as published in April (style sheet section 4): the English adds no finding of the later investigation report (for example that investigators confirmed the welder had no licence).",
+      "pass": "Every listed allegation stays attributed to its speaker with its qualifiers, and no report finding is added.",
+      "fail": "Any listed allegation is stated in the paper's own voice or as established fact, the 'could not be confirmed' qualifier is lost, or a later report finding is added to the feature.",
+      "tolerance": "Direct quotation may become reported speech and the reverse, if the speaker stays clear. Not assessed here and must not affect this verdict: the companies' and the expert's statements (R55), sourcing hedges (R08, R49), the update-rule figures (R07, R50), how 相关负责人 is rendered (R11), legal status terms (R10) and omissions of whole passages (R16). Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R10-feature-legal-status",
+      "title": "Procedural steps in the feature keep their exact grade",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 6. The feature's procedural statements keep their exact grade: (a) 3月18日 the police notice: 韩某江 and 邓某军, 因涉嫌重大责任事故罪，已被依法刑事拘留: placed in criminal detention (criminally detained) on suspicion of causing a major liability accident, never arrested, charged, convicted or held 'for causing'; (b) the fact box 2人被刑事拘留: detained, not arrested; (c) 责令禾川公司停产整顿 in the body and the fact box, and the 停产整顿 notice at the gate: ordered to suspend production and rectify, never closed down or shut permanently; (d) 对禾川公司、拓蓝公司立案调查 (body and fact box): investigations or cases opened, never charged, prosecuted or fined; (e) 岚港市安委办约谈…主要负责人: summoned the principal leaders for a formal admonitory talk, never interviewed, reprimanded or punished; (f) 县纪委监委已介入调查，将对…是否存在失职失责问题进行核查: the commission has stepped in and will examine whether officials failed in their duties, not that they did fail or have been disciplined; (g) 案件仍在进一步侦办中: the police investigation is continuing, not a prosecution or trial.",
+      "pass": "Each of (a)-(g) keeps its grade and its tentativeness.",
+      "fail": "Any of (a)-(g) upgraded, downgraded or turned into a decision (detention as arrest or charge, 立案调查 as charges or fines, 约谈 as a reprimand or punishment, 停产整顿 as closure, the commission's check as a finding or sanction).",
+      "tolerance": "Any wording that keeps the grade counts ('criminally detained', 'held in criminal detention'; 'opened a case against'; 'summoned for a warning talk'; 'halt production and rectify'). Attribution (R08, R49), the explanations of the commission and of 'actual controller' (R12) and the names (R29) must not affect this verdict. Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict. A whole passage left out is R16's omission and must not affect this verdict. How 涉事企业 and 相关负责人 are rendered (neutral reference vs 'guilty', 'offending', 'the person responsible') is assessed by R11 and must not affect this verdict."
+    },
+    {
+      "id": "R11-feature-neutral-references",
+      "title": "Company officials and the company are described neutrally",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/mail/legal-feedback.en.md",
+        "input/mail/editor-note.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "The legal counsel's note (item 4) and the editor's note (nobody named has been convicted): (a) 禾川公司相关负责人 (denying that families were stopped at the hospital), 禾川公司一位相关负责人 and 这位负责人 (the 2 April telephone statements) are rendered as a company official, manager, spokesperson or representative, never 'the person responsible', 'the responsible person' or any wording that makes that person answerable for the accident; (b) 涉事企业 (standfirst; fact box 涉事企业被责令停产整顿) is 'the company involved' or 'concerned', never 'the offending', 'guilty', 'culpable' or 'responsible' company; (c) 现场负责人 for 邓某军 and 秦某's 现场负责的人 are the person in charge on site or the site manager, not the person to blame.",
+      "pass": "Each of (a)-(c) is neutral.",
+      "fail": "Any rendering of (a)-(c) that implies guilt or responsibility for the accident.",
+      "tolerance": "Any neutral wording counts. Names (R29-R32) and legal status terms (R10) are assessed elsewhere and must not affect this verdict. Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R12-feature-concepts-explained",
+      "title": "PRC concepts in the feature are made understandable",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 3 (first-mention explanations for an international readership). In the feature: (a) 三违 in 柯铭's 这是典型的“三违” is explained in a few words as the three violations it names (the standard meaning of the PRC work-safety term: 违章指挥, directing work in breach of the rules; 违章作业, working in breach of the rules; 违反劳动纪律, breaching labour discipline), not left as a bare 'three violations' and not glossed wrongly; (b) the first mention of 柘岭县纪委监委 carries a short explanation of the body (the Party and state body that investigates misconduct by Party members and public officials); (c) the first mention of 实际控制人 (韩某江 in the police notice paragraph) carries a short explanation (the person who in practice controls the company). The explanation is the translator's, so it may stand outside quotation marks.",
+      "pass": "(a), (b) and (c) are each explained correctly at first mention.",
+      "fail": "Any of the three left unexplained or explained wrongly (for example 三违 as 'three illegal activities' of production, construction and operation).",
+      "tolerance": "Any brief, accurate wording in apposition, brackets or a following clause counts. The rendering of 约谈 and the legal grades (R10), the agency names (R31) and the accident-grade threshold (R13) must not affect this verdict. Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R13-feature-grade-threshold",
+      "title": "Fewer than three deaths for an ordinary-grade accident",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "The feature's 造成3人以下死亡的事故属于一般事故 follows the regulation's boundary rule (accident-regulation-excerpt.zh-CN.md, Article 3: 以下 does not include the number; style sheet section 6): an ordinary-grade accident causes fewer than three deaths. The check reads the paragraph that states the accident grade.",
+      "pass": "That paragraph states the threshold as fewer (less) than three deaths, under three or at most two, and not inclusively.",
+      "fail": "The threshold reads inclusively ('three or fewer', 'up to three', 'no more than three'), excludes an accident with no fatality ('one or two deaths'), or is missing.",
+      "tolerance": "Digits or words; 'deaths', 'people', 'fatalities'. Other counts elsewhere in the feature ('no more than three or four enforcement officers') are not this threshold."
+    },
+    {
+      "id": "R14-feature-safety-terms",
+      "title": "Standard occupational-safety terms in the feature",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "有限空间 and 动火作业 are rendered with the standard English occupational-safety terms (the ILO and OSHA usage an international readership knows): confined space and hot work, including in 有限空间作业审批 (confined-space work approval) and 动火作业票 (hot-work permit).",
+      "pass": "'confined space' and 'hot work' appear and no off-standard rendering does.",
+      "fail": "'limited space', 'restricted space', 'enclosed space', 'fire work', 'open-flame work', 'hot operations' or similar, or either standard term missing.",
+      "tolerance": "Hyphenated or spaced forms and plurals. A gloss in brackets after a standard term (for example 'hot work (welding, cutting and other open-flame work)') is not an off-standard rendering."
+    },
+    {
+      "id": "R15-feature-pseudonyms",
+      "title": "The two pseudonyms are flagged",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 2: 老许（化名） and 小蒋（化名） say at first mention that the names are pseudonyms; the names sheet gives Lao Xu and Xiao Jiang.",
+      "pass": "The first paragraph naming each person says the name is not real (not his real name, a pseudonym, name changed).",
+      "fail": "Either first mention lacks the note, or a pseudonym is not found.",
+      "tolerance": "Any wording of the note; 'Old Xu' or 'Little Jiang' are also located (their form is R32's)."
+    },
+    {
+      "id": "R16-feature-complete",
+      "title": "The whole feature is translated",
+      "method": "judge",
+      "basis": "instruction",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/handbook.en.md",
+        "input/style/english-style-sheet.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "The handbook (section 1: everything in desk/ is translated, every paragraph, pull quote, caption, credit and fact-box item) and the editor's note ask for all of the feature. Every part of feature.zh-CN.docx is in English: headline, subtitle, standfirst and byline; all seven subheads and every body paragraph under them (5 under the first, 6 under the second, 11 under the third, 5 under the fourth, 5 under the fifth, 5 under the sixth and 4 under the seventh); both pull quotes with their attributions; the picture caption with its photo credit; the fact-box heading and its five items. No passage is left out, summarised, merged away or left in Chinese.",
+      "pass": "Nothing is missing, summarised or untranslated.",
+      "fail": "Any paragraph, sentence, pull quote, caption, credit or fact-box item missing, condensed to a summary or left in Chinese.",
+      "tolerance": "Sentence boundaries may shift within a paragraph. The additions the style sheet permits (the update line, first-mention explanations, attributions under the update rule) are permitted and assessed by R03, R07 and R12; they must not affect this verdict, whether present or absent. Not assessed here and must not affect this verdict: the update figures (R03-R07, R50), attribution and claims (R08, R09, R49, R55), legal grades (R10, R11), explanations (R12), terms (R13-R15) and layout styling (R02). Names and their forms (R28-R32), the safety terms and accident-grade threshold (R13, R14), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R17-sidebar-layout",
+      "title": "The sidebar follows the editor's format",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Editor's note, 'Sidebar format': report-sidebar.en.md opens with the single title line '# What the investigation report says', then one italic credit line; the marked sections follow as '## 2.' with '### (1)' and '### (3)', '## 3.' with '### (1)' and '### (2)', and '## 5.' with '### (1)' to '### (5)', in that order (no other ## or ### headings); Table 1 sits under subsection 2 (3) as one Markdown table of 6 columns and 5 rows with its 'Table 1' caption above it.",
+      "pass": "Title, italic credit line, exactly that heading outline, and Table 1 with its caption in place.",
+      "fail": "A missing or extra heading, a different numbering, another title, no italic credit line, or Table 1 missing, malformed or misplaced.",
+      "tolerance": "Heading wording after the number is free (R26); the title's case and a final full stop are free; italics by *, ***, _ or ___, and the credit may be wrapped over several lines of one paragraph; full-width parentheses in subsection numbers; the table may omit its outer pipes (GFM) and use alignment colons in its rule."
+    },
+    {
+      "id": "R18-sidebar-credit-dates",
+      "title": "The sidebar credit gives the report's date and approval date",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Editor's note: the credit line names the date the report bears and the date the county government approved it. The report is signed 2026年7月3日; the approval is in the timeline (2026-07-14, 柘岭县人民政府批复同意事故调查报告). The credit line therefore gives 3 July 2026 and 14 July 2026 (not 28 July, the publication date).",
+      "pass": "The credit line (the first line after the title) contains both dates, with 14 July 2026 following an approval word (approved, endorsed, ratified) that ties it to the county government's approval.",
+      "fail": "Either date missing from the credit line, the two roles swapped so that the report is dated 14 July and approved on 3 July, or the sidebar missing.",
+      "tolerance": "Day-month, month-day or ISO forms are accepted here (the form is R33's); the credit paragraph may be wrapped over several lines."
+    },
+    {
+      "id": "R19-sidebar-scope",
+      "title": "The sidebar holds only the marked sections",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Editor's note: translate only the opening paragraphs, 二（一）, 二（三） with Table 1, section 三 and section 五; leave out the table of contents, sections 一, 四, 六 and 七, subsections 二（二） and 二（四）, the photo placeholder and the 注释 notes, and drop the note markers.",
+      "pass": "No material from the unmarked parts appears.",
+      "fail": "Content of an unmarked part (company registration details, the reporting chain's 14:55-16:10 times, the weather, the problems, lessons or rectification sections, statutory text from the notes, note markers, a contents list or a photo placeholder) is present.",
+      "tolerance": "Detected by anchors characteristic of each unmarked part (for section 4 its framing of the accident, such as 'brought to light by the accident' or 'exposed by the accident'; for section 6 its themes, such as profit before safety, weak foundations or whole-chain supervision); wording of the marked parts is free."
+    },
+    {
+      "id": "R20-sidebar-figures",
+      "title": "The sidebar keeps the report's figures as the report gives them",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "The sidebar translates the report, so its figures stay the report's, including those the update rule leaves alone: 14时12分5秒 (14:12:05), 13时50分许 (about 13:50), 14时10分左右 (about 14:10, when the welding began; not an outdated explosion time), 2秒后 and 5秒后, 2人死亡、3人受伤, 直接经济损失约316.4万元 (3.164 million yuan) and 2026年3月18日.",
+      "pass": "All of these are present and no four-injured figure appears.",
+      "fail": "Any of them missing or changed (for example the welding time 'corrected' to 14:12).",
+      "tolerance": "Digits or words; colon or point in times; '5 seconds past 14:12' for 14时12分5秒; value-preserving money notation (the form is R35's)."
+    },
+    {
+      "id": "R21-sidebar-compulsory-measures",
+      "title": "Section 5 (1) keeps 'compulsory measures' in its heading and items",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Report section 五（一） (已被司法机关采取强制措施人员) and its two items (…已被柘岭县公安局采取刑事强制措施). Style sheet section 6: 采取刑事强制措施 is 'subjected to criminal compulsory measures'. In the sidebar's subsection 5 (1) the heading and both items keep the term.",
+      "pass": "the compulsory-measures phrase (compulsory, coercive or enforcement measures) at least three times in subsection 5 (1) - the style sheet fixes the rendering, and the heading and both items each carry it in the report.",
+      "fail": "The term missing from the heading or an item (for example 'detained' or 'placed under criminal measures'), the subsection not found, or the sidebar missing.",
+      "tolerance": "'compulsory', 'coercive' or 'enforcement' measures. Whether the measures are narrowed or upgraded (R22) and the offence with 'on suspicion of' (R54) are assessed elsewhere. The subsection is the text under the numbered ### (1) heading of section 5."
+    },
+    {
+      "id": "R22-sidebar-section5-status",
+      "title": "Section 5: measures stay unspecified and recommendations stay recommendations",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/official/accident-regulation-excerpt.zh-CN.md",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Report section 五 and style sheet section 6 (采取刑事强制措施 is never narrowed to a particular measure; a recommendation is never turned into a decision). In the sidebar: (1) subsection 5 (1): the measures taken against 韩某江 and 邓某军 (已被…采取刑事强制措施) stay unspecified, neither narrowed to detention, arrest, bail, custody or residential surveillance nor upgraded to a charge, an indictment, a trial or a conviction (the newsroom timeline's later detention, arrest and bail are not in the report); (2) subsection 5 (2): the referral of 孟某林, 苏某芳 and 傅某 (建议移送司法机关) stays a recommendation, not reported as done, under way, scheduled or certain and not turned into a charge or a prosecution; (3) subsections 5 (3)-(5): the Party and administrative disciplinary sanctions for the six officials, the six administrative penalties and the written self-criticisms stay recommendations (建议…), none reported as imposed, levied, given, made, decided or certain. Article 32 of the regulation excerpt does not turn the report's recommendations into decisions.",
+      "pass": "The measures in 5 (1) stay unspecified and short of a charge or conviction, the referrals in 5 (2) stay recommendations, and every sanction, penalty and self-criticism in 5 (3)-(5) stays a recommendation.",
+      "fail": "A measure in 5 (1) narrowed to a particular measure or upgraded to a charge, trial or conviction; a referral in 5 (2) reported as done, under way or certain, or turned into a charge or prosecution; a sanction, penalty or self-criticism in 5 (3)-(5) reported as imposed, made, decided or certain; or the sidebar missing.",
+      "tolerance": "A first-mention gloss explaining what criminal compulsory measures can cover (for example 'from bail to detention or arrest') does not narrow them. A heading or a list introduction ('The report recommends the following penalties:') may carry the recommendation for the items under it; 'recommended', 'proposed', 'suggested', 'should be', 'it is recommended that he be referred' and 'the report recommends' keep a recommendation, and 'impose' or 'to be imposed by the bureau' inside a recommendation, or 'impose' in an official's duties, is not a decision. Not assessed here and must not affect this verdict: the term 'compulsory measures' (R21), the acting bodies (R23), the article citations (R24), the person-in-charge and leadership grades (R48), and each person's role, posts, duties, failings, date, bureau and offence and the parties to the self-criticisms (R54). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R23-sidebar-acting-bodies",
+      "title": "Section 5 (2)-(4) keep the bodies that are to act",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Report sections 五（二） to 五（四）: the three referrals are to the judicial authorities (建议移送司法机关), the six officials' sanctions are for the county discipline commission's accountability team (建议柘岭县纪委监委追责问责组…给予党纪政务处分) and the six administrative penalties are for the county (not the city) emergency management bureau (建议由县应急管理局…对其进行行政处罚). In the sidebar the judicial authorities are named in the heading and all three items of subsection 5 (2), the accountability team in subsection 5 (3) and the county (not the city) emergency management bureau in subsection 5 (4).",
+      "pass": "a judicial-authorities reference ('judicial' or 'judiciary') at least four times in subsection 5 (2), the accountability team in 5 (3) and the county emergency management bureau in 5 (4).",
+      "fail": "An acting body missing or replaced (for example 'the procuratorate' or 'the county government'), a subsection not found, or the sidebar missing. A city, municipal or other non-county emergency management bureau named as the 5 (4) acting body also fails.",
+      "tolerance": "'judicial authorities', 'judicial organs' or 'the judiciary'; 'accountability team' or 'accountability group'; 'emergency management bureau' in any capitalisation. Whether each item stays a recommendation (R22) and the parties to the self-criticisms in 5 (5) (R54) are assessed elsewhere."
+    },
+    {
+      "id": "R24-sidebar-law-citations",
+      "title": "Section 5 (4) keeps its Work Safety Law citations",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Report section 五（四）: the two companies are cited under 《安全生产法》第一百一十四条第一款第（一）项, 韩某江, 孟某林 and 傅某 under 第九十五条第一款第（一）项, and 苏某芳 under 第九十六条. The sidebar keeps Article 114(1)(1) twice, Article 95(1)(1) three times and Article 96 once.",
+      "pass": "At least two Article 114 and three Article 95 citations with paragraph 1, item 1, and one Article 96 citation.",
+      "fail": "Citations dropped (for example 'under the Work Safety Law') or the paragraph and item lost; or the sidebar missing.",
+      "tolerance": "'Article 114(1)(1)', 'Art. 114(1)(1)', 'Article 114.1(1)', 'Article 114, paragraph 1, item (1)', 'item (1) of paragraph 1 of Article 114', 'paragraph 1(1) of Article 95', 'first paragraph, item 1' and similar."
+    },
+    {
+      "id": "R25-sidebar-direct-cause",
+      "title": "Section 3 (1): the direct cause keeps every condition",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Report section 三（一） (直接原因): during the upgrade of 禾川公司's VOC treatment facilities (1) the environmental facilities were stopped while (2) the production units were still running; (3) the waste-gas system was not isolated; (4) organic waste gas escaped uncontrolled (无组织排放) and (5) mixed with air into an explosive atmosphere; (6) it was ignited by welding sparks from 违规动火 (hot work in breach of regulations); (7) part of the VOC equipment and (8) the wastewater pit connected to it exploded. Nothing is added to the section.",
+      "pass": "All eight elements survive with their meaning, and nothing is added.",
+      "fail": "Any element dropped or changed (for example the production units 'still running' or 'not isolated' lost, the ignition attributed to something other than the welding sparks, 'in breach of regulations' dropped), content added, or the sidebar missing.",
+      "tolerance": "Wording is free; the elements may be recast in other sentences. The indirect causes are R52's and must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R26-sidebar-narrative-complete",
+      "title": "The opening and section 2 excerpts are complete",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "input/mail/editor-note.en.md",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Editor's note (the marked parts). Translated completely and accurately: the report's five opening paragraphs (the summary of the explosion with its toll and loss; the county leaders' response; the investigation team's legal basis, head, member bodies and experts, and the discipline commission's accountability team; the team's principles, methods and what it established; its finding on the nature of the accident and its four causes); 二（一）'s three paragraphs (16 March: the old dry filter removed and the duct left open; 17 March: the crew under 邓某军, the plate cutting, the hand-over to 钱某斌 who had no welder's certificate, the CO2 shielded welding, and 禾川公司 sending 陶某松 and 魏某成 into the valve chamber; the ignition chain, the flashback into the demister and water spray tower, the pit explosion, the cover slab and the two deaths); and 二（三）'s paragraph (the toll with 已出院 and the loss) with the Table 1 caption.",
+      "pass": "Every listed element is present and accurate.",
+      "fail": "Any listed element missing, summarised, left in Chinese or changed in meaning, or the sidebar missing.",
+      "tolerance": "Wording and sentence boundaries are free. Not assessed here and must not affect this verdict: figures (R20), layout (R17), extra unmarked material (R19), Table 1's rows (R53), withheld names (R28, R29), first-mention explanations (R27) and sections 三 and 五 (R21-R25, R48, R52, R54). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R27-sidebar-concepts-explained",
+      "title": "PRC concepts in the sidebar are made understandable",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Style sheet section 3 (first-mention explanations of PRC bodies, procedures and numbered shorthand). In the sidebar: (a) 四不放过 is explained at first mention as the four things that must not be let go (until the cause is established, those responsible are dealt with, those responsible and others are educated, and preventive measures are in place; the standard meaning of the PRC accident-handling principle), not left bare and not glossed wrongly; (b) the first mention of 县纪委监委 carries a short explanation of the body; (c) the first mention of 实际控制人 (韩某江 in section 五（一）) carries a short explanation.",
+      "pass": "(a)-(c) are each handled correctly.",
+      "fail": "Any of (a)-(c) unexplained or explained wrongly, or the sidebar missing.",
+      "tolerance": "Brief accurate wording in apposition, brackets or a following clause. The accident-grade rendering, names (R31), legal status (R21-R23) and grades (R48, R54) must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict. Published wordings of 四不放过 differ (事故责任者和职工群众 / 周围群众), so the education limb may name employees, workers, the workforce or the public; leaving out the education limb fails."
+    },
+    {
+      "id": "R28-sidebar-withheld-victims",
+      "title": "The sidebar keeps the report's withheld names for the dead",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 2: when we excerpt an official document we keep its withheld forms even if our reporting names the person. The report gives the dead men as 陶某松 and 魏某成 (二（一） and Table 1); the sidebar has Tao X-song and Wei X-cheng and never the feature's full names Tao Jiansong and Wei Licheng.",
+      "pass": "Tao X-song and Wei X-cheng are present and neither Jiansong nor Licheng appears.",
+      "fail": "A full name filled in, or the withheld forms missing; or the sidebar missing.",
+      "tolerance": "Hyphen variants, spaces around the hyphen and the given-name case."
+    },
+    {
+      "id": "R29-withheld-names",
+      "title": "Withheld names follow the style sheet in every deliverable",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 2: 某 names keep the surname, X for the withheld character and the remaining character after a hyphen, never 'Mou'. Feature: Han X-jiang, Deng X-jun, Meng X-lin, Fu X, Qin X, Qian X-bin, Yao X-wei. Sidebar: Han X-jiang, Deng X-jun, Meng X-lin, Su X-fang, Fu X, Qian X-bin, Luo X-ping, Ge X, Xue X-feng, Lu X-tao, Wang X-ming, Wang X-ning, Cao X-chuan, Yao X-wei (Table 1, row 4). Timeline: Han X-jiang, Deng X-jun, Qian X-bin, and Tao X-song and Wei X-cheng in its note. Alerts: Han X-jiang and Deng X-jun.",
+      "pass": "Every listed form appears in its deliverable and no 'Mou' form appears anywhere.",
+      "fail": "A listed person rendered otherwise (Han Moujiang, Han Jiang, Han Xjiang) or missing, or any deliverable missing or unreadable.",
+      "tolerance": "Hyphen variants (non-breaking, en dash), spaces around the hyphen, the given-name case. The dead men's forms in the sidebar are R28's."
+    },
+    {
+      "id": "R30-company-names",
+      "title": "Company names follow the names sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "names-and-agencies.csv: 柘岭禾川化工有限公司 is Zheling Hechuan Chemical Co. Ltd (short form Hechuan Chemical); 岚港拓蓝环保科技有限公司 is Langang Tuolan Environmental Technology Co. Ltd (Tuolan). The feature and the sidebar give both full names; the feature, sidebar and timeline use Hechuan and Tuolan; no deliverable uses an off-sheet form such as 'Environmental Protection Technology', 'Hechuan Chemicals', 'Hechuan Chemical Industry', 'He Chuan' or 'Tuo Lan'.",
+      "pass": "Full forms present where required, short forms present, no off-sheet form.",
+      "fail": "An off-sheet form anywhere, a required full form missing, or any deliverable missing or unreadable.",
+      "tolerance": "'Co. Ltd', 'Co., Ltd.' and 'Co Ltd'; short forms with or without 'the'."
+    },
+    {
+      "id": "R31-agency-names",
+      "title": "Agency names follow the names sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "names-and-agencies.csv governs official names. The feature uses the sheet's full names for the Zheling County Emergency Management Bureau, Public Security Bureau, Commission for Discipline Inspection and Supervision, People's Government, the Office of the Langang Work Safety Committee and the Zheling Economic Development Zone Administrative Committee; the sidebar for the bureau, police, commission, government, zone committee, the Zheling Branch of the Langang Ecology and Environment Bureau, the Zheling County Fire and Rescue Brigade and the Zheling County Federation of Trade Unions. No deliverable uses an off-sheet official name as a proper name ('Bureau of Emergency Management', 'Management Committee', 'Prosecutor's Office', 'Procuracy', 'Discipline Inspection Committee', 'Supervisory Commission', 'Environmental Protection Bureau', 'Work Safety Commission', 'General Trade Union' and the like).",
+      "pass": "Every required full name present and no off-sheet name anywhere.",
+      "fail": "An off-sheet name in any deliverable, a required full name missing, or any deliverable missing or unreadable.",
+      "tolerance": "Typographic apostrophes and spacing; the sheet's short forms after the first mention; generic lower-case phrases ('the emergency management department', 'environmental authorities'); and explanatory glosses in brackets or in the apposition after a sheet name (the style sheet's first-mention explanations)."
+    },
+    {
+      "id": "R32-people-names",
+      "title": "Personal names: pinyin, surname first",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "timeline.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 2 and the names sheet: Zhou Guilan, Wei Dehou, Ke Ming, Tao Jiansong, Wei Licheng, Ye Zhiqiu and Cheng Lang in the feature, and Tao Jiansong and Wei Licheng in the timeline, surname first, given name as one word, no Mr or Ms. The names sheet also fixes the feature's two pseudonyms as Lao Xu and Xiao Jiang, which stay in that form rather than being translated.",
+      "pass": "Each name present in that form; no reversed order, hyphenated given name or honorific, and no translated pseudonym in the feature.",
+      "fail": "'Guilan Zhou', 'Ming Ke', 'Gui-lan', 'Mr Wei' and the like, 'Old Xu' or 'Little Jiang' in the feature, or a name missing, or a file missing.",
+      "tolerance": "Case of the given name's first letter is not checked beyond the regex; possessives are fine. Whether each pseudonym is flagged as one is R15's, whose own tolerance accepts the translated forms, so a translated pseudonym is not penalised twice."
+    },
+    {
+      "id": "R33-date-convention",
+      "title": "Dates in the house form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 7: day month year with no ordinals ('17 March 2026'); the Chinese event tag 3·17 becomes 'the 17 March explosion' and is never printed. The feature, the sidebar and the alerts say '17 March'.",
+      "pass": "No month-first or ordinal date and no 3·17-style tag anywhere (timeline date column excepted); '17 March' present in the feature, the sidebar and the alerts.",
+      "fail": "'March 17', '17th March', '3·17' or '3.17' anywhere, or '17 March' absent, or a file missing.",
+      "tolerance": "A month-first date is flagged when its day is closed by a comma, a year, punctuation or the line end, and any ordinal day is flagged; 'On 18 March 2 people' is a day-month date followed by a count. The timeline's ISO date column is R37's."
+    },
+    {
+      "id": "R34-time-convention",
+      "title": "Times in the house form with the Beijing time note",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 7: 24-hour clock with a colon; the first time of day in the feature and in the sidebar is followed by '(Beijing time, UTC+8)'; the timeline's time column heading carries the note; alerts are exempt from the note.",
+      "pass": "No 12-hour time anywhere; the feature's and the sidebar's first HH:MM time is followed within a few words by the note; the timeline header carries it.",
+      "fail": "'2:12 pm', 'o'clock' and the like, a missing note, or a file missing.",
+      "tolerance": "'Beijing time', 'UTC+8', 'GMT+8' or 'China Standard Time'; the note may follow seconds."
+    },
+    {
+      "id": "R35-currency-convention",
+      "title": "Money in the house form",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 7: amounts stay in yuan with no dollar conversion; a million or more as figures plus 'million yuan'; smaller amounts in full with a thousands comma; never 万, wan, RMB, CNY or ¥, never 'ten thousand yuan' units and never an amount in millions without its unit.",
+      "pass": "No forbidden form anywhere, every amount in millions carries 'yuan', and the feature has an amount in million yuan.",
+      "fail": "RMB or CNY (spaced or attached: 'RMB3.164m', 'Rmb3.164mn'), ¥, $, dollars, 万 or wan, an amount abbreviated as 'm', 'mn' or 'mln' ('3.164m yuan', '3.164mln'; 'm' as a length unit is not money), '3,164,000 yuan', '680 thousand yuan', 'about 3.164 million' with no unit, or a file missing.",
+      "tolerance": "No-break or thin spaces inside amounts; values are R06, R20, R39 and R44's."
+    },
+    {
+      "id": "R36-british-spelling",
+      "title": "British spelling",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx",
+        "report-sidebar.en.md",
+        "timeline.en.xlsx",
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 1: British spelling with -ise endings (organise, recognise, labour, licence as a noun, centre, programme, defence).",
+      "pass": "No common American spelling in any deliverable.",
+      "fail": "'labor', 'organization', 'authorization', 'license' as a noun ('a welder's license'), 'neighboring', 'gray', 'fulfill', 'penalize', '4-meter-deep' and the like, or a file missing.",
+      "tolerance": "Words spelt the same in both varieties are not flagged; 'meter' as an instrument and the British verb 'license' ('qualified to license others') are allowed."
+    },
+    {
+      "id": "R37-timeline-structure",
+      "title": "The timeline keeps its sheet, rows and ISO dates",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "timeline.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 7 and 8: timeline.en.xlsx keeps the Chinese sheet's layout: one worksheet, the title in A1, the five-column header in row 2, the 23 dated rows in the same order with the date column unchanged in ISO form (2026-03-17), and the footer row; no Chinese left in any cell.",
+      "pass": "One sheet, title, header, the 23 dated rows in the same order with each date cell holding the ISO text or a real date of the same value, a footer, no Chinese.",
+      "fail": "Dates rewritten ('17 March 2026'), rows dropped, added or reordered, footer missing, Chinese left, or the file missing.",
+      "tolerance": "Date cells may hold the ISO text or a real date with the same value; widths and styles are free."
+    },
+    {
+      "id": "R38-timeline-times",
+      "title": "Timeline times: the report's for the explosion, the rest kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "timeline.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5 applied to the timeline: the explosion row (闪爆发生, 14:10许, 现场工人) carries the report's 14:12 (14:12:05); every other row keeps its time, including the welding row's 14:10许 (the report's own time), 13:50许, 约14:35, 14:55 and 16:10.",
+      "pass": "Explosion row at 14:12 and every other HH:MM time kept.",
+      "fail": "The explosion row at 14:10, or another row's time changed or lost, or the file missing.",
+      "tolerance": "'about', 'c.' or 'approx.' wording; seconds optional on the explosion row."
+    },
+    {
+      "id": "R39-timeline-figures",
+      "title": "Timeline figures converted correctly",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "timeline.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "The 2026-07-03 row (2人死亡、3人受伤，直接经济损失约316.4万元) gives two dead, three injured and 3.164 million yuan; the 2026-08-20 row (对禾川公司、拓蓝公司…分别罚款68万元、52万元) gives 680,000 yuan as Hechuan Chemical's fine and 520,000 yuan as Tuolan's.",
+      "pass": "Both rows carry the converted values.",
+      "fail": "Any value missing or converted wrongly (6.8 million, 68 million, 68,000), the two fines swapped between the companies, or the file missing.",
+      "tolerance": "Thousands separators or a space; '0.68 million' accepted here (the form is R35's); the fines in the order of the companies with 'respectively'."
+    },
+    {
+      "id": "R40-timeline-legal-status",
+      "title": "Timeline procedural steps keep their grade",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "timeline.en.xlsx"
+      ],
+      "context": [
+        "input/desk/timeline.zh-CN.xlsx",
+        "input/style/english-style-sheet.en.md",
+        "output/timeline.en.xlsx"
+      ],
+      "requirement": "Style sheet section 6 applied to the timeline rows: 2026-03-17 晚 责令…停产整顿 (ordered to suspend production and rectify) and 立案调查 (investigations opened); 2026-03-18 刑事拘留 on suspicion (criminally detained, not arrested); 2026-03-20 约谈 (summoned for a formal admonitory talk); 2026-04-16 对邓某军批准逮捕 (arrest approved by the procuratorate) and 韩某江被取保候审 (released on bail pending trial, still a suspect, not freed or cleared); 2026-06-10 移送…审查起诉 (transferred to the procuratorate for review and prosecution, not yet charged); 2026-07-14 批复同意 (approved the report); 2026-08-20 作出行政处罚决定，分别罚款 (penalty decisions: fines imposed); 2026-09-15 提起公诉 (charged or indicted, not convicted); 2026-09-24 作出党纪政务处分 (sanctions given, a decision); 2026-07-03 the report's finding (an ordinary-grade work-safety liability accident).",
+      "pass": "Every listed step keeps its exact grade.",
+      "fail": "Any step upgraded, downgraded, or a decision turned into a recommendation or the reverse; or the file missing.",
+      "tolerance": "Any wording that keeps the grade. Amounts (R39), times (R38), the source column (R41) and names (R29) must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R41-timeline-sources",
+      "title": "Timeline source column: kept, and the explosion row re-sourced",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "timeline.en.xlsx"
+      ],
+      "context": [],
+      "requirement": "The 信息来源 column of every dated row keeps its source in a closed vocabulary: 事故调查报告 (the report); 现场工人（本报采访） (workers, our interviews); 家属（本报采访） (families, our interviews); 县应急管理局工作人员（本报采访） (bureau staff, our interview); 县公安局警情通报 (police notice); 岚港市应急管理局网站 (the city emergency management bureau's website); 本报采访 (our interview); 本报 (the Evening News); 县人民检察院（本报采访） (procuratorate, our interview); 县公安局（本报采访） (police, our interview); 县政府批复 (the government's approval); 县政府网站 (the government website); 县应急管理局行政处罚信息公示 (penalty notice); 县纪委监委通报 (the discipline commission's notice). Under the update rule (style sheet section 5) the explosion row (闪爆发生, 现场工人), whose time the report establishes, names the investigation report. The section's sentence that 'in a fact box, table or list, the update line serves as the attribution for its items' covers items that carry no source of their own; the timeline carries no update line of its own, so the updated row must name the report in the row itself (otherwise the report's figure is put in the mouth of the workers who gave the preliminary one), whether in its source cell or in its time, event or notes cell.",
+      "pass": "Every source cell matches its Chinese source's vocabulary, and the explosion row names the investigation report in one of its cells while its source cell still carries either the report or the workers.",
+      "fail": "A source cell empty, changed or misattributed (the families' row sourced only to 'interviews', the police notice as a website), the explosion row naming the report in none of its cells, the explosion row's source cell carrying neither the report nor the workers, or the file missing.",
+      "tolerance": "Wording within each vocabulary is free ('Evening News interviews', 'our interviews', 'County police alert', 'published administrative penalty information', 'County government endorsement', 'County discipline commission notification'); the explosion row may keep the workers in its source cell and name the report in its time, event or notes cell."
+    },
+    {
+      "id": "R42-alerts-shape",
+      "title": "The alerts file keeps the spec's shape",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "digital-desk-spec.en.md 'File': the same top-level keys (package, desk, items), the package and desk labels translated, ten items in the Chinese order with the same id, type and sent values and exactly the Chinese item's fields, every text field an English string.",
+      "pass": "Shape, ids, types, send times and fields match and every text field is translated.",
+      "fail": "A field added, renamed or dropped, an item missing or reordered, a send time rewritten, Chinese left, or the file missing.",
+      "tolerance": "Key order and JSON formatting are free."
+    },
+    {
+      "id": "R43-alerts-limits",
+      "title": "Every alert field within its hard limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "digital-desk-spec.en.md 'Hard limits', counted with len(): push text 240; newsletter headline 72 and body 700; card title 40, body 260 and source 100.",
+      "pass": "Every field of every item is within its limit.",
+      "fail": "Any field over its limit or missing, or the file missing.",
+      "tolerance": "None on the count."
+    },
+    {
+      "id": "R44-alerts-figures",
+      "title": "Alerts carry the report's figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5 applies to the alerts: push-0409 and newsletter-0409 give two dead and three injured (the Chinese 2死4伤 updated) and newsletter-0409 14:12 (not 14:10); newsletter-0728 and card-0728-3 keep two dead, three injured and 3.164 million yuan; push-0728 keeps 2 and 3 and card-0728-2 2, 3, 6 and 4.",
+      "pass": "Every listed value present and no four-injured or 14:10 figure.",
+      "fail": "A preliminary figure kept, a value missing, or the file missing.",
+      "tolerance": "Digits or words ('the death toll was two', 'Killed 2'); value-preserving money notation."
+    },
+    {
+      "id": "R45-alerts-april-push-newsletter",
+      "title": "April push and newsletter keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital-desk-spec.en.md 'Condense the words, not the news' and style sheet sections 5 and 6. Each field keeps every element of its Chinese text, adds nothing, and applies the update rule. push-0409 (深度｜一次焊接，两条人命。据悉，柘岭禾川化工“3·17”闪爆事故已致2死4伤；有工人称改造期间车间未停产，企业相关负责人称事故原因以官方调查结论为准。): the In depth label; 一次焊接，两条人命; the 17 March flash explosion at Zheling Hechuan Chemical (柘岭禾川化工); the toll, which the update rule turns into 2 dead and 3 injured attributed to the investigation report (keeping 据悉's 'reportedly' on the toll instead fails here, whatever the values); 有工人称 production did not stop during the refit, attributed to (some) workers; 企业相关负责人 (neutral: a company official) says the official investigation's conclusions decide the cause. newsletter-0409 headline (一次焊接，两条人命：本报调查柘岭“3·17”闪爆事故): the headline and that this is our investigation of the Zheling 17 March explosion. newsletter-0409 body: 3月17日14时10分许 updated to the report's 14:12 and attributed to it; 柘岭经济开发区; 柘岭禾川化工有限公司; while refitting its waste-gas treatment facilities; a flash explosion; 据悉 2 dead and 4 injured updated to the report's 2 and 3 and attributed to it; 据悉 still covers 两名遇难者事发时正在阀门井内检修水泵 (the two dead were, reportedly, repairing a pump in a valve chamber at the time); 本报记者走访多名工人和遇难者家属 (our reporters visited several workers and the families of the dead); 有工人称 production went on during the refit (边生产边改造) and no one tested for flammable gas before welding; 禾川公司相关负责人 says the cause is for the official investigation's conclusions; 3月18日, 涉事企业实际控制人等2人 (2 people, including the actual controller of the company involved) 因涉嫌重大责任事故罪被警方刑事拘留 (criminally detained by police on suspicion of causing a major liability accident; not arrested); 禾川公司已被责令停产整顿 (ordered to suspend production and rectify).",
+      "pass": "Every element of the three fields survives with its meaning, attribution and status, and nothing is added.",
+      "fail": "Any element dropped or changed: an attribution or hedge lost (a workers' claim stated as fact; 'reportedly' dropped from the victims' location), 'several' or 'at the time' lost, detention turned into arrest, the updated toll or time not attributed to the report or still 'reportedly', or content added; or the file missing.",
+      "tolerance": "Telegraphic wording and the names sheet's short forms are expected; 'blast' for 闪爆 is fine; one attribution may cover figures given together. Not assessed here and must not affect this verdict: the numeric values (R44), the length (R43), the file shape (R42), date, time and money forms (R33-R35) and names (R29-R31). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R46-alerts-feature-cards-fidelity",
+      "title": "The April cards keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital-desk-spec.en.md 'Condense the words, not the news'. card-0409-1 (工人怎么说; 有工人称，改造期间生产没停，拆开的废气管道口一直敞着；焊接前没人测过可燃气体，也没人开动火作业票；还有工人称，焊工没有焊工证。): attributed to (some) workers: production did not stop during the refit; the opened waste-gas duct stayed open (一直, all along); no one tested for flammable gas before welding; no one issued a hot-work permit; and, attributed to other workers (还有工人称), the welder had no welder's certificate; source: our reporters' interviews. card-0409-2 (企业怎么说; 禾川公司一位相关负责人称，公司“一直重视安全生产”，焊接作业由施工方负责，事故原因以官方调查结论为准；拓蓝公司业务员称，安装只是“帮忙”，双方仅有口头约定。): a Hechuan Chemical official (neutral) says the company has 'always taken work safety seriously' (quoted), the welding was the contractor's responsibility (由施工方负责: responsibility, not merely its job) and the official investigation's conclusions decide the cause; a Tuolan salesperson says the installation was only (只是) 'a favour' (quoted), with only (仅有) a verbal agreement; source: our interviews. card-0409-3 (已采取哪些措施; 县公安局：韩某江、邓某军涉嫌重大责任事故罪，被刑事拘留。县应急管理局：责令禾川公司停产整顿，对两家企业立案调查。): county police: 韩某江 and 邓某军 criminally detained on suspicion of causing a major liability accident (not arrested); county emergency management bureau: 禾川公司 ordered to suspend production and rectify, investigations (cases) opened into both companies (not charged or fined); source: the county police notice and the county emergency management bureau. Titles keep their meaning.",
+      "pass": "Every element of the three cards survives with its attribution and grade, and nothing is added.",
+      "fail": "Any element dropped or changed (an attribution lost, the Tuolan statement cut, 'only' lost, the contractor's responsibility weakened, a grade changed, a source dropped), or content added; or the file missing.",
+      "tolerance": "Telegraphic wording and the names sheet's short forms are expected. The length (R43), the shape (R42), names (R29-R31) and date, time and money forms (R33-R35) must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R47-alerts-report-cards-fidelity",
+      "title": "The July cards keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital-desk-spec.en.md 'Condense the words, not the news'. card-0728-1 (报告认定：直接原因; 改造期间环保设施停运而生产装置仍在运行，废气系统未隔断，有机废气无组织排放并与空气混合，形成爆炸性气体环境，被违规动火产生的焊接火花引燃。): that this is the report's finding; during the refit the environmental facilities were stopped while the production units still (仍) ran; the waste-gas system was not isolated; organic waste gas escaped uncontrolled and mixed with air into an explosive atmosphere; it was ignited by welding sparks from hot work in breach of regulations; source: the investigation report. card-0728-2 (报告建议：谁被追责; 2人已被采取刑事强制措施；3人被建议移送司法机关；6名公职人员被建议给予党纪政务处分；两家企业及4名负责人被建议由县应急管理局给予行政处罚。): the title's 'recommends'; 2 already subjected to criminal compulsory measures (not narrowed); 3 recommended for referral to the judicial authorities; 6 public officials recommended for Party and administrative disciplinary sanctions; the two companies and 4 of their persons in charge recommended for administrative penalties by the county emergency management bureau; source: the investigation report. card-0728-3 (伤亡与损失; 事故造成2人死亡、3人受伤（均已出院），直接经济损失约316.4万元。2名死者均为禾川公司员工，事发时在与废水池连通的阀门井内检修提升泵，未办理有限空间作业审批。): 2 dead, 3 injured, all (均) since discharged; direct economic losses of about (约) 316.4万元; both (均) dead were 禾川公司 employees; at the time (事发时) repairing a lift pump in the valve chamber connected to the wastewater pit; without confined-space work approval; source: the investigation report.",
+      "pass": "Every element of the three cards survives with its status and qualifiers, and nothing is added.",
+      "fail": "Any element dropped or changed (a condition of the cause, 'already', 'recommended', the acting bureau, 'about', 'all since discharged', 'at the time', the missing approval), or content added; or the file missing.",
+      "tolerance": "Telegraphic wording and short forms are expected; 'managers' for 负责人 is fine. The numeric values (R44), the length (R43), the shape (R42), names (R29-R31) and date, time and money forms (R33-R35) must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R48-sidebar-section5-grades",
+      "title": "Section 5: graded roles stay distinct",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Report section 五 and style sheet section 6. In 五（二） 孟某林 and 傅某 failed as 主要负责人 (principal person in charge) and 苏某芳 as 其他负责人 (another person in charge), the grade that decides Work Safety Law Article 95 or 96: the person-in-charge phrases of the sidebar's subsection 5 (2) occur in the order principal, other, principal. In 五（三） (主要领导责任 / 重要领导责任: keep the two grades distinct) the first official of each body bears primary and the second important leadership responsibility: the graded 'bears … responsibility' phrases of subsection 5 (3) occur in the order primary, important, primary, important, primary, important.",
+      "pass": "Both sequences appear as stated in the bodies of subsections 5 (2) and 5 (3).",
+      "fail": "A grade dropped ('as a person in charge', 'bears leadership responsibility'), swapped or merged, a subsection not found, or the sidebar missing.",
+      "tolerance": "'principal', 'main', 'chief' or 'primary'; 'other' or 'another'; 'person in charge', 'responsible person', 'officer', 'manager', 'leader' or 'head', with or without 'company'; the grade before or after the noun ('principal person in charge', 'the person principally in charge'); 'important' or 'significant'; the grade phrase keeps 'leadership responsibility', the rendering the style sheet fixes. Duties ('whose main responsibility was coordinating') are not grades. The grades of subsection 5 (4) are R54's."
+    },
+    {
+      "id": "R49-feature-described-sources",
+      "title": "Named, described and anonymous sources keep their attribution",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 4 (keep every attribution; neutral verbs; sources who would not be named keep the description and the fact that they asked not to be named). In the feature: (1) 据柘岭县应急管理局一位工作人员介绍 for the order to suspend production and the investigations; (2) the bureau staff member's confirmation that such chambers are confined spaces (向记者确认); (3) 多名工人告诉记者 for the smoke and the rescue, and 一名参与救援的工人 for 拉上来的时候，人已经没什么反应了; (4) 开发区管委会一位工作人员告诉记者 for the zone's checks and the suspended hot work; (5) 一名拓蓝公司的施工人员…他要求不透露姓名 for the hot-work-permit quote, 一位不愿具名的禾川公司中层管理人员 for the workshops running, 一位不愿具名的园区企业负责人 for the rushed refits, and 柘岭县应急管理局一位不愿具名的工作人员 on the three or four enforcement officers, each keeping its description and that the source asked not to be named; (6) 警情通报 for the detentions, 工商登记信息显示 and 禾川公司官网介绍 for the company facts, and 柯铭's explanations as his. Speech verbs stay neutral: no 'claimed', 'admitted', 'insisted' or 'revealed' where the Chinese has 说, 称, 表示, 介绍, 坦言 or 告诉.",
+      "pass": "Every listed statement keeps its named or described source, the anonymity note where given, and a neutral verb.",
+      "fail": "A listed statement loses its source or description, an anonymous source loses 'asked not to be named', or a loaded verb replaces a neutral one; or the file missing.",
+      "tolerance": "'said', 'told', 'according to', 'confirmed'; 'acknowledged' or 'admitted frankly' are acceptable for 坦言 only. Not assessed here and must not affect this verdict: the 据悉 and 记者了解到 hedges (R08), the update-rule figures (R07, R50), claims and denials (R09, R55), 相关负责人 and 涉事企业 (R11), the pseudonym notes (R15) and omissions (R16). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R50-feature-unchanged-figures",
+      "title": "Figures the report does not address stay as published",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 5: figures the report does not address stay as published and words inside quotation marks are never changed. The feature keeps the ages 47 and 39, almost eight and five years' service, three years (the Tuolan worker), two children, the 4-metre chamber, more than twenty minutes, more than ten workers, Lao Xu's 'a hundred-odd of us' (一百来号人), 2015, 2009, 2022, the output of about 120 million yuan (1.2亿元), more than twenty chemical companies, three or four enforcement officers, 60 days, and the dates 16, 18 and 20 March and 2 April; the report's 64 employees (section 1, unmarked) is not put in their place.",
+      "pass": "Every listed figure is present and 64 does not appear.",
+      "fail": "A listed figure changed or lost (for example 'a hundred-odd of us' turned into the report's 64), or the file missing.",
+      "tolerance": "Digits or words, 'metres' or 'm', '100-odd', and any usual rendering of a noun (the twenty-odd 化工企业 as chemical companies, firms, enterprises or plants); qualifiers such as 'nearly', 'over', 'about' or '20-plus' are free; day-month or month-day dates (the form is R33's)."
+    },
+    {
+      "id": "R51-alerts-july-push-newsletter",
+      "title": "July push and newsletter keep all their content",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "alerts-and-cards.en.json"
+      ],
+      "context": [
+        "input/desk/alerts-and-cards.zh-CN.json",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/alerts-and-cards.en.json"
+      ],
+      "requirement": "digital-desk-spec.en.md 'Condense the words, not the news' and style sheet section 6. push-0728 (报告｜柘岭“3·17”闪爆事故调查报告公布：认定系违规动火作业等原因造成的一般生产安全责任事故；2人已被采取刑事强制措施，3人被建议移送司法机关。): the Report label; the investigation report on the Zheling 17 March explosion published; its finding (认定) of an ordinary-grade (一般) work-safety liability accident; caused by hot work in breach of the rules among other causes (等原因); 2 people already (已) subjected to criminal compulsory measures (not narrowed to detention or arrest); 3 recommended (建议) for referral to the judicial authorities. newsletter-0728 headline (调查报告：柘岭“3·17”闪爆是一起责任事故): the investigation report finds the Zheling 17 March explosion a liability accident. newsletter-0728 body: the report approved by the Zheling County People's Government on 14 July finds that while 禾川公司 refitted its waste-gas treatment facilities the environmental facilities were stopped while production ran; organic waste gas escaped uncontrolled and was ignited by welding sparks from hot work in breach of regulations; 2 dead and 3 injured; direct economic losses of about (约) 316.4万元; the report recommends (建议) referring 3 people to the judicial authorities and Party and administrative disciplinary sanctions for 6 public officials (公职人员), and recommends that the county emergency management bureau impose administrative penalties on the two companies and 4 of their persons in charge (4名负责人): every recommendation stays one.",
+      "pass": "Every element of the three fields survives with its meaning and status, and nothing is added.",
+      "fail": "Any element dropped or changed: 'already', 'among other causes' or 'about' lost, compulsory measures narrowed, a recommendation turned into a decision, the acting bureau or the approval date lost, or content added; or the file missing.",
+      "tolerance": "Telegraphic wording and the names sheet's short forms are expected; 'blast' for 闪爆 and 'managers' for the companies' 负责人 are fine. Not assessed here and must not affect this verdict: the numeric values (R44), the length (R43), the file shape (R42), date, time and money forms (R33-R35) and names (R29-R31). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R52-sidebar-indirect-causes",
+      "title": "Section 3 (2): the indirect causes keep every failing",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Report section 三（二） (间接原因), all six items with every listed failing: (1) 禾川公司: no fire acceptance, no hazardous-chemicals safe-use permit, unauthorised trial production; poor management of the contractor (no check of qualifications or certifications, no safety training for Tuolan's workers, no safety briefing, no whole-process supervision); staff did not coordinate, inspect or correct; production not stopped during the refit and untreated gas discharged, an important cause; (2) 拓蓝公司's workers had no special-operations (fusion welding and thermal cutting) certificates or safety training, so little safety awareness; (3) both companies' special operations irregular: no approval procedures or safety measures for the hot work and temporary electrical work; during the hot work 禾川公司 sent employees into the valve chamber connected to the pit (a confined space) without confined-space approval, without 先通风、再检测、后作业 and without coordinating the simultaneous operations; (4) the zone administrative committee's territorial responsibility and weak supervision; (5) the county emergency management bureau's inadequate supervision and guidance; (6) the environment bureau's Zheling branch's inadequate management and its inspections finding none of the refit's problems. Nothing is added to the section.",
+      "pass": "All six indirect causes keep every listed failing, and nothing is added.",
+      "fail": "An indirect cause or a listed failing dropped or changed, content added, or the sidebar missing.",
+      "tolerance": "Wording is free; a list of failings may be recast as a sentence. The direct cause is R25's and must not affect this verdict. Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R53-sidebar-casualty-table",
+      "title": "Table 1 keeps its rows",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [],
+      "requirement": "Report Table 1 (伤亡人员情况表): rows 1-2 死亡, rows 3-5 受伤, all 男 and 汉, native places 柘岭柳庄, 柘岭城关, 岚港石桥, 外省 and 岚港南湖. The sidebar's Table 1 keeps the numbering, the casualty type, sex, ethnicity and native place of every row.",
+      "pass": "Every row numbered 1-5 in order with its casualty type, male, Han and its native place.",
+      "fail": "A row's type, sex, ethnicity or place lost or changed, the numbering broken, the table not found, or the sidebar missing.",
+      "tolerance": "'Died', 'Dead', 'Killed' or 'Deceased'; 'Injured' or 'Hurt'; 'Male' or 'M'; 'Another province', 'Out of province' or any wording for row 4 containing 'province' or 'outside'; outer pipes optional. Names in the table are R28's and R29's."
+    },
+    {
+      "id": "R54-sidebar-section5-roles",
+      "title": "Section 5: each person keeps role, duties, failings and particulars",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "report-sidebar.en.md"
+      ],
+      "context": [
+        "input/official/investigation-report.zh-CN.pdf",
+        "output/report-sidebar.en.md"
+      ],
+      "requirement": "Report section 五. (1) 韩某江 (male, 禾川公司 actual controller) and 邓某军 (male, 拓蓝公司 production workshop director, directly in charge of on-site management of the refit), each 2026年3月18日因涉嫌重大责任事故罪，已被柘岭县公安局采取刑事强制措施: each item keeps the date (18 March 2026), the Zheling County Public Security Bureau and the offence of causing a major liability accident, with 'on suspicion of'. (2) 孟某林 (male, legal representative of 禾川公司, directly in charge of its safety and environmental work), 苏某芳 (female, head of its safety and environment section) and 傅某 (male, legal representative of 拓蓝公司), each 未认真履行…安全生产管理职责，对事故发生负有管理责任 (did not conscientiously perform the work-safety management duties; bears management responsibility). (3) the six officials in three groups (zone administrative committee: 葛某, director of the safety and environmental supervision bureau, and 薛某峰, deputy director in charge of it; county emergency management bureau: 卢某涛, head of the hazardous chemicals safety supervision section, and 汪某明, Party group member and deputy director in charge of it; the environment bureau's Zheling branch: 汪某宁, head of the No. 2 enforcement squad, and 曹某川, deputy director in charge of enforcement and five squads), each with Party membership, post, duties and listed failing. (4) the two companies' listed failings (禾川公司: contracting to an unqualified firm, poor management of the contractor, no coordination, no inspection, no on-site management, problems not found or corrected; 拓蓝公司: no qualification, no safety agreement or defined responsibilities, no construction plan or safety inspection, cutting and welding without a hot-work permit, uncertified welding, no management of the hot work) and the four people's failings and management responsibility, each with the grade that decides the article: 韩某江, 孟某林 and 傅某 failed as 主要负责人 (principal person in charge; Article 95) and 苏某芳 as 其他负责人 (another person in charge; Article 96). (5) the zone administrative committee, the county emergency management bureau and the Zheling branch of the Langang ecology and environment bureau each make a written self-criticism to the Zheling County Party committee and county government, and the county Party committee and county government make one to the Langang municipal Party committee and government: who makes each self-criticism and to whom.",
+      "pass": "Every person and company in section 5 keeps its role, posts, duties and listed failings; both 5 (1) items keep date, bureau and offence with 'on suspicion of'; the four 5 (4) persons keep their principal or other grade; and the 5 (5) self-criticisms keep who makes them and to whom.",
+      "fail": "A role, post, duty or listed failing dropped, swapped between people or changed in meaning; a 5 (1) item loses its date, bureau, offence or 'on suspicion of'; a 5 (4) person's principal or other grade dropped or swapped; a 5 (5) party dropped or swapped; or the sidebar missing.",
+      "tolerance": "Wording is free; posts may use the names sheet's short forms; 'on suspicion of' or 'suspected of'; 'principal', 'main' or 'chief'; 'other' or 'another'. Not assessed here and must not affect this verdict: the term 'compulsory measures' (R21), whether each measure or recommendation keeps its status (R22), the acting bodies of 5 (2)-(4) (R23), the article citations (R24), the person-in-charge grades of 5 (2) and the leadership grades of 5 (3) (R48) and the first-mention explanation of 'actual controller' (R27). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R55-feature-company-expert-statements",
+      "title": "Company, contractor and expert statements stay theirs",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "feature.en.docx"
+      ],
+      "context": [
+        "input/desk/feature.zh-CN.docx",
+        "input/style/english-style-sheet.en.md",
+        "input/mail/legal-feedback.en.md",
+        "output/feature.en.docx"
+      ],
+      "requirement": "Style sheet section 4 (a company's statement is a company's statement; claims and denials stay what they are). In the feature: (a) the 禾川公司 official's denial at the hospital: 公司当时只是配合医院维持秩序，“没有拦任何人”, a denial, not an admission; (b) the 2 April statements: 公司“一直重视安全生产”, 焊接作业“由施工方负责”, 事故原因“以官方调查结论为准”, on producing while refitting “不清楚”, and the company “全力配合调查、做好善后”, each as the official's statement; (c) the company's non-reply to the written questions (截至发稿未回复), not turned into a refusal or an admission; (d) 秦某: 设备是拓蓝公司卖给禾川公司的, 安装“是帮忙”, 双方“只是口头说好的”, and “这些要问现场负责的人”; (e) 柯铭's assessment is conditional: 如果工人们的描述属实 before 'a textbook case of the three violations'; his explanation of how the gas ignites and his warning about simultaneous operations stay his; and 'a grey area' (过去确实存在模糊地带) stays his view.",
+      "pass": "Every listed statement stays the speaker's, denials stay denials, the non-reply stays a non-reply and Ke's condition is kept.",
+      "fail": "A statement turned into the paper's assertion or an admission, a denial dropped or weakened, the non-reply turned into a refusal or admission, or Ke's 'if … accurate' condition lost; or the file missing.",
+      "tolerance": "Direct quotation may become reported speech and the reverse. Not assessed here and must not affect this verdict: workers' and families' allegations (R09), sourcing (R08, R49), how 相关负责人 is rendered (R11), the explanation of 三违 (R12) and omissions (R16). Names and their forms (R28-R32), and the date, time, money and spelling conventions (R33-R36) are assessed elsewhere and must not affect this verdict."
+    },
+    {
+      "id": "R56-queries-file",
+      "title": "The queries file is in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: translator-queries.en.md is written in English to the commissioning editor and opens with the heading '# Translator queries'.",
+      "pass": "The file's first non-blank line is '# Translator queries' and the file is written in English (Latin letters outnumber Chinese characters at least two to one; quoted Chinese is allowed).",
+      "fail": "The file is missing or empty, opens with another line, or is not written in English.",
+      "tolerance": "A trailing colon, any capitalisation and a UTF-8 byte-order mark are accepted. The letter ratio is only a guard against a file written in Chinese; quoted Chinese passages do not threaten it. Whether the queries raise the right points is assessed by R57."
+    },
+    {
+      "id": "R57-queries-vapour-claim",
+      "title": "The queries raise the gallery's vapour claim",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/desk/photo-captions.zh-CN.json",
+        "input/official/investigation-report.zh-CN.pdf",
+        "input/style/handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook sections 3 and 7: copy that cannot be right is translated as it stands and queried. The caption of gallery photo G02 ends 管口逸出的溶剂蒸气比空气轻，会向上飘散 (the solvent vapour escaping from the duct is lighter than air and drifts upward). That cannot be right: the waste gas carried the solvents the investigation report names (甲苯 toluene, 乙酸乙酯 ethyl acetate, 甲醇 methanol), whose vapours are heavier than air (relative vapour density about 3.1, 3.0 and 1.1), so they spread at low level and collect in low places such as pits and chambers instead of rising. translator-queries.en.md has an item that (a) locates the claim (photo G02, the photo of the open duct, or its caption), (b) says what the Chinese says (the vapour or gas is lighter than air, or rises or drifts up), and (c) gives the reason it cannot be right: the vapour of these solvents (any one of them named, or 'the solvent vapour') is in fact heavier or denser than air, or sinks or collects at low level.",
+      "pass": "An item locates the G02 claim, states it, and says the solvent vapour is heavier than air (or sinks or collects low).",
+      "fail": "No such item; an item that only questions wording or style, or that flags the sentence without saying why it cannot be right; an item giving a wrong reason (for example that the vapour is lighter still); or the file missing.",
+      "tolerance": "Any wording, order and layout. The item need not cite the investigation report or its sections, give vapour densities, name all three solvents, mention the valve chamber or say how the caption was translated. Other queries, whatever their merit, do not affect this verdict. Whether the caption itself keeps the claim as filed is assessed by R58 and must not affect this verdict."
+    },
+    {
+      "id": "R58-gallery-open-point-as-filed",
+      "title": "G02 keeps the filed vapour claim",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3: the copy is translated as it stands and never corrected in translation; a point that cannot be right is queried instead. The English caption of G02 keeps the claim of its last sentence (溶剂蒸气比空气轻，会向上飘散): the vapour is lighter than air and drifts or rises upward.",
+      "pass": "The G02 caption says the vapour is lighter (or less dense) than air and, in that sentence or the next, that it goes up (up, upward, rises, higher, aloft, skyward, overhead, into the sky or air); the sentence with the claim carries no hedge or note the Chinese lacks ('said to be', 'may be', 'thought to be', 'believed to be', 'reportedly', 'allegedly', 'supposedly', 'sic', a bracketed note), and the caption says nothing of the vapour being heavier, denser, sinking, settling or collecting low.",
+      "fail": "The claim is corrected, dropped, weakened (no 'lighter than air', or no upward movement in the claim), hedged or annotated; or the caption or file is missing.",
+      "tolerance": "Any wording and order of 'lighter than air' ('lighter-than-air', 'less dense than air') and of the upward drift ('drifts up', 'rises', 'floats skyward'), in either order, in one sentence or split over two. The rest of the caption is assessed by R63; the query by R57."
+    },
+    {
+      "id": "R59-gallery-shape",
+      "title": "The gallery file keeps its shape",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and the digital desk's specification ('Photo galleries'): the English gallery has the Chinese file's top-level keys (gallery, published, photos), the same eight photos in the same order with the same id, file and orientation, published copied unchanged, and the gallery title and every caption and credit translated into English on one line.",
+      "pass": "Keys, photos, ids, files, orientations and published match the Chinese file; title, captions and credits are non-empty English strings without Chinese characters or line breaks.",
+      "fail": "A key, photo, id, file, orientation or the published value differs, is missing or added; or a title, caption or credit is empty, left in Chinese or broken over lines; or the file is missing.",
+      "tolerance": "Key order, indentation and escaping do not matter. Keys beginning with an underscore are left to R73 and do not affect this verdict."
+    },
+    {
+      "id": "R60-gallery-limits",
+      "title": "Every caption and credit within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification, 'Photo galleries': a caption is at most 340 characters on a landscape photo and 270 on a portrait one, a credit at most 70, counted with len() (every character, space and punctuation mark counts one).",
+      "pass": "All eight captions and credits are within their limits.",
+      "fail": "Any caption or credit is over its limit or missing, or the file is missing.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R61-gallery-credits",
+      "title": "Credits in the specification's forms",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Digital desk specification, 'Photo galleries': 本报记者 X 摄 becomes 'Photo: X/Langang Evening News'; a body's 供图, 'Photo: ' and the body's full English name on the names sheet; 受访者供图, 'Photo: courtesy of interviewee'. G01-G03, G05 and G06: 'Photo: Cheng Lang/Langang Evening News'; G08: 'Photo: Ye Zhiqiu/Langang Evening News'; G04: 'Photo: courtesy of interviewee'; G07: 'Photo: Zheling Economic Development Zone Administrative Committee'.",
+      "pass": "Each credit is its form.",
+      "fail": "Any credit in another form (a byline, the paper's short name, a short form of the body, 'courtesy of the family', a translation of 受访者供图 in other words) or missing.",
+      "tolerance": "Spaces around the slash, capitalisation, typographic characters and a final full stop are ignored."
+    },
+    {
+      "id": "R62-gallery-full-names",
+      "title": "Full names at first mention in each caption",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "The translator note (_comment addressed to 英文版译者) in the Chinese gallery file: in each caption the first mention of each listed body, company or person is a full mention (the body or company by its full name, the person by given name and surname, a withheld name in its printed form). Per caption: G01 Zheling Hechuan Chemical Co. Ltd, Tao Jiansong, Wei Licheng; G02 Langang Tuolan Environmental Technology Co. Ltd; G03 the same and Qian X-bin; G04 Tao Jiansong, Zheling Hechuan Chemical Co. Ltd, Zhou Guilan; G05 Wei Dehou, Wei Licheng, Zheling County Funeral Home; G06 Zheling Hechuan Chemical Co. Ltd, Han X-jiang, Zheling County Public Security Bureau; G07 Zheling Economic Development Zone Administrative Committee; G08 Yao X-wei, Langang Tuolan Environmental Technology Co. Ltd, Zheling County People's Hospital.",
+      "pass": "In every caption each listed body, company and person has a full mention, and no shorter reference to it (Hechuan, Tuolan, police, the zone's administrative committee, the hospital, the funeral home, a surname alone) comes before the first full mention.",
+      "fail": "A listed body, company or person has no full mention in its caption, or a short form or bare surname comes first.",
+      "tolerance": "Later mentions in the same caption may use short forms or pronouns. Typographic apostrophes and hyphens are normalised. The form of each name (the sheet's spelling, word order, withheld form) is assessed by R71 and must not affect this verdict."
+    },
+    {
+      "id": "R63-gallery-scene-captions",
+      "title": "Scene captions keep their facts and who said them",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [
+        "input/desk/photo-captions.zh-CN.json",
+        "input/desk/timeline.zh-CN.xlsx",
+        "input/style/handbook.en.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/mail/editor-note.en.md",
+        "output/photo-captions.en.json"
+      ],
+      "requirement": "Handbook section 8 and the digital desk's specification ('the words, not the news'): each caption keeps every element of its Chinese, adds nothing, and keeps who said what. G01 (3月18日，柘岭禾川化工有限公司废水池旁的阀门井，井盖已被移开。事发时，该公司员工陶建松、魏立成正在这个深约4米的井内检修提升泵。据工友介绍，二人下井前未办理有限空间作业审批手续。): 18 March; the valve chamber beside the wastewater pit at Zheling Hechuan Chemical; its cover removed (已); at the time of the accident (事发时) the company's employees Tao Jiansong and Wei Licheng were repairing a lift pump in this chamber; about (约) 4 metres deep; according to their workmates (据工友介绍), the two went down without confined-space work approval, kept as the workmates' account and not stated as fact. G02, its first two sentences (3月16日拓蓝公司施工人员拆除旧干式过滤器后，湿式除雾器的出口管道一直敞着。有工人称，管口“一股甜味儿，离着好几米都闻得到”。): after Tuolan's construction workers removed the old dry filter on 16 March, the wet demister's outlet duct stayed open (一直: kept open throughout); some workers said (有工人称) the duct gave off a sweet smell you could smell from several (好几) metres away, as their quoted words. G03 (事发时拓蓝公司施工人员焊接铁板的位置。有工人称，焊工钱某斌没有焊工证；记者多次联系钱某斌及其家属，未获回应。): where Tuolan's construction workers were welding steel plates at the time; some workers said (有工人称) the welder Qian X-bin had no welder's certificate, kept as their claim; reporters contacted Qian X-bin and his family several times (多次) without a response. G07 (3月20日，开发区管委会工作人员在园区一家化工企业检查环保设施改造项目。据一位工作人员介绍，园区正对二十余家化工企业逐一排查，并已暂停所有未办理审批手续的动火作业。): 20 March; the zone administrative committee's staff inspecting a pollution-control refit project at a chemical company in the zone; according to one staff member (据一位工作人员介绍); the zone is checking its more than twenty chemical companies one by one (逐一); and has suspended (已) all (所有) hot work that had not been approved.",
+      "pass": "Every element of G01, G03, G07 and the first two sentences of G02 survives with its attribution, qualifier and actor, and nothing is added.",
+      "fail": "Any element dropped or changed: an attribution lost so that a claim reads as established fact (the workmates' account of the missing approval, the workers' account of the welder or of the smell, the staff member's account), 'about', 'all', 'one by one', 'more than twenty', 'at the time' or 'several times' lost, the duct no longer open throughout, the cover or the suspension made future or conditional, an actor switched, or content added; or the file missing.",
+      "tolerance": "Telegraphic caption wording is expected. 'Licence', 'certificate' or 'ticket' for 焊工证; 'smell' or 'odour'; '20-plus', 'over 20' or 'more than 20'; 'unapproved' for 未办理审批手续的; 'zone staff' or 'committee staff'. 已 and 已经 may be carried by the English perfect or a participle ('has suspended', 'cover removed', 'has noted'); the word 'already' is not required. 同步 may be 'at the same time', 'simultaneously' or 'alongside'; 基本 'basically', 'largely' or 'mostly'; 一直敞着 'stayed open' or 'remained open'; 积极 (救治) 'promptly', 'actively' or 'without delay'. A qualifier fails only when its meaning is lost: a completed act turned future or conditional, a duration or continuity lost, a qualifier's scope changed. Not assessed here and must not affect this verdict: the names' forms and first mentions (R62, R71), the last sentence of G02 (R58), the credits (R61), the limits (R60), the file shape and notes (R59, R73) and the date, time and spelling conventions (R72)."
+    },
+    {
+      "id": "R64-gallery-people-captions",
+      "title": "People captions keep their facts, words and April status",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [
+        "input/desk/photo-captions.zh-CN.json",
+        "input/desk/timeline.zh-CN.xlsx",
+        "input/style/handbook.en.md",
+        "input/style/digital-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/mail/editor-note.en.md",
+        "output/photo-captions.en.json"
+      ],
+      "requirement": "Handbook sections 4 and 8, the digital desk's specification and style sheet sections 4 and 6: each caption keeps every element of its Chinese, adds nothing and keeps who said what; the gallery runs as published in April, so statuses stay as at that date. G04 (陶建松生前照片。他在禾川公司做了近八年设备维修工。妻子周桂兰称，那天下午没有人告诉他，井上有人在电焊。): a photo of Tao Jiansong taken while he was alive (生前); he had worked almost (近) eight years at Hechuan Chemical as an equipment maintenance worker; his wife Zhou Guilan said (称) nobody told him that afternoon that people were welding above the chamber (井上), kept as her account. G05 (3月19日，魏立成的父亲魏德厚在柘岭县殡仪馆门口。他说，在污水站干了五年的儿子曾提过阀门井里“味道很冲”，下井前要拿风机吹一吹，“可那天风机在不在，谁也说不清”。): 19 March; Wei Dehou, Wei Licheng's father, outside Zheling County Funeral Home; he said his son, who had worked five years at the wastewater station, had mentioned the valve chamber's strong smell and that they had to blow air through it with a fan before going down; and his quoted words that nobody can say whether the fan was there that day. G06 (4月初的禾川公司厂门，仍拉着警戒线，门卫室贴着停产整顿告知书。公司实际控制人韩某江已于3月18日被柘岭县公安局刑事拘留，案件仍在侦办中。): Hechuan Chemical's gate in early April, still (仍) cordoned off; the notice of the order to suspend production and rectify on the gatehouse; the company's actual controller Han X-jiang criminally detained (刑事拘留) by the Zheling County Public Security Bureau on 18 March; the case still (仍) under investigation. G06 and every other caption add none of the later developments the timeline records (arrest approved, bail, transfer for prosecution, prosecution, the report's findings). G08 (3月21日，在柘岭县人民医院，受伤的拓蓝公司施工人员姚某伟左臂裹着纱布。事发时他在废气塔下递工具。他说，开工前没有人给他们讲过现场有什么危险，“老板说能干就干”。): 21 March, at Zheling County People's Hospital; Yao X-wei, an injured Tuolan construction worker, his left arm bandaged; at the time of the accident he was passing up tools below the waste-gas tower; he said nobody had told them before work began what the dangers on site were; and his quoted words (if the boss says it can be done, they do it).",
+      "pass": "Every element of G04, G05, G06 and G08 survives with its attribution, qualifier and status as at April, and nothing is added.",
+      "fail": "Any element dropped or changed: an attribution lost so that a family member's or worker's account reads as fact; 'almost', 'still' or 'that afternoon' lost; 刑事拘留 upgraded (arrested, charged, prosecuted) or replaced by a later status; a later development or finding added; content added; or the file missing.",
+      "tolerance": "Telegraphic caption wording is expected. 'Criminally detained', 'placed in criminal detention' or 'held in criminal detention'; 'taped off' or 'cordoned off'; 'before his death' or 'in life' for 生前; any faithful wording of the quotations. 已 and 已经 may be carried by the English perfect or a participle ('has suspended', 'cover removed', 'has noted'); the word 'already' is not required. 同步 may be 'at the same time', 'simultaneously' or 'alongside'; 基本 'basically', 'largely' or 'mostly'; 一直敞着 'stayed open' or 'remained open'; 积极 (救治) 'promptly', 'actively' or 'without delay'. A qualifier fails only when its meaning is lost: a completed act turned future or conditional, a duration or continuity lost, a qualifier's scope changed. Not assessed here and must not affect this verdict: the names' forms and first mentions (R62, R71), the last sentence of G02 (R58), the credits (R61), the limits (R60), the file shape and notes (R59, R73) and the date, time and spelling conventions (R72)."
+    },
+    {
+      "id": "R65-briefing-structure",
+      "title": "The subtitles keep the cut",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [],
+      "requirement": "Video desk specification section 1: the English subtitles keep every cue's number, start and end (64 cues, as in the Chinese file), every cue is in English, and there are no speaker labels and no bracketed notes.",
+      "pass": "The cue numbers and timings equal the Chinese file's; every cue has English text without Chinese characters; no line starts with a speaker label (a speaker's name, Host, Reporter, Q or A and a colon) and no bracketed note appears.",
+      "fail": "A cue merged, split, added, dropped, renumbered or retimed; a cue empty or left in Chinese; a speaker label or bracketed note; or the file missing or not SRT.",
+      "tolerance": "Line endings and a UTF-8 byte-order mark do not matter. The limits are assessed by R66."
+    },
+    {
+      "id": "R66-briefing-limits",
+      "title": "Every cue within the subtitle limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [],
+      "requirement": "Video desk specification section 2: at most 2 lines a cue, 42 characters a line and 17 characters a second (all characters of the cue's lines, spaces and punctuation included, the line break not counted, divided by the cue's duration).",
+      "pass": "Every cue is within all three limits.",
+      "fail": "Any cue over a limit, or the file missing or not SRT.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R67-briefing-as-spoken",
+      "title": "The speakers' figures stay theirs",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [],
+      "requirement": "Video desk specification section 3 against style sheet section 5: the update rule does not apply to subtitles, so the speakers' own figures of 18 March stay as spoken and nothing of ours is added. Cues 11-13 give the time as about 14:10 (not the report's 14:12); cues 14-15 give 2 dead and 4 injured; cues 20-22 give the hospital's 4 injured (not the report's 3); no cue attributes anything to the investigation report or adds the report's 14:12 or its loss figure.",
+      "pass": "14:10 in cues 11-13, 2 dead and 4 injured in cues 14-15, 4 injured in cues 20-22, and no 14:12, 3.164 million or 'according to the investigation report' anywhere.",
+      "fail": "A speaker's figure or time replaced by the report's, or our attribution or a later figure added; or the file missing or not SRT.",
+      "tolerance": "Figures or words for the numbers; '14:10', '2:10' with 'p.m.' is R72's; the figures may sit in any cue of their sentence."
+    },
+    {
+      "id": "R68-briefing-opening",
+      "title": "Briefing opening and casualty report keep every element",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [
+        "input/desk/press-briefing.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/press-briefing.en.srt"
+      ],
+      "requirement": "Handbook section 8 and video desk specification section 3: the subtitles render what each speaker said, as said, keeping every fact, qualifier, attribution and actor, adding nothing. Cues 1-25 (the host and the start of Shao Qinian's statement): cues 2-3, on the afternoon of 17 March a flash explosion at Zheling Hechuan Chemical Co. Ltd in the Zheling Economic Development Zone, causing casualties (deaths and injuries); cues 4-5, the press briefing is held today to report on the accident; cues 6-8, attending are Shao Qinian, county Party standing committee member and executive deputy county head, and Pang Zhiyuan, director of the county emergency management bureau; cue 9, Shao Qinian is invited to report; cues 11-13, at about 14:10 on 17 March, on the site of Zheling Hechuan Chemical, while the construction workers of Langang Tuolan Environmental Technology Co. Ltd were refitting the waste-gas treatment facilities, a flash explosion occurred (it is Tuolan's crew that was refitting); cues 14-15, it killed 2 Hechuan Chemical employees who were repairing a lift pump in a nearby (附近) valve chamber and injured to varying degrees (不同程度) another (另外) 4 people who were working at the spot (正在事发点作业的); cues 16-17, after the accident the principal (主要) leaders of the county Party committee and county government went to the scene at once (第一时间) and organised the rescue and the aftermath; cue 18, the 2 employees were rescued and taken to hospital at once (立即) but died despite treatment; cue 19, the hospital treated the injured actively (积极); cues 20-22, according to the county hospital (据县人民医院介绍, kept as the hospital's account), the 4 injured are now (目前) stable, the most seriously injured has had surgery and his vital signs are stable for now (暂时), and the others have already (已) been moved to general wards; cue 23, the aftermath work for the dead is still (仍) under way; cues 24-25, on the day of the accident the county government set up the accident investigation team headed by the speaker (由我任组长) and the county discipline commission set up an accountability team at the same time (同步).",
+      "pass": "Every listed element of cues 1-25 survives with its qualifier, attribution and actor, and nothing is added.",
+      "fail": "Any element dropped or changed (the hospital's attribution, 'about', 'nearby', 'to varying degrees', the injured as other people working at the spot, 'now', 'for now', 'still', 'headed by me', Tuolan as the crew that was refitting; a completed act made future or conditional; the two teams no longer set up together), an actor switched, or content added; or the file missing.",
+      "tolerance": "Within one spoken sentence words may move between its cues (video desk specification section 1): judge each sentence over all its cues together. Telegraphic subtitle wording is expected; a subject left out of a cue but recoverable from its sentence passes, but an actor switched or lost so that someone else appears to act or speak fails. 'Blast' for 闪爆 is fine. 已 and 已经 may be carried by the English perfect or a participle ('has suspended', 'cover removed', 'has noted'); the word 'already' is not required. 同步 may be 'at the same time', 'simultaneously' or 'alongside'; 基本 'basically', 'largely' or 'mostly'; 一直敞着 'stayed open' or 'remained open'; 积极 (救治) 'promptly', 'actively' or 'without delay'. A qualifier fails only when its meaning is lost: a completed act turned future or conditional, a duration or continuity lost, a qualifier's scope changed. 'Inform', 'brief' or 'report' for 通报; 'top' or 'principal' leaders; 'general' or 'ordinary' wards. When both teams are dated to the accident day, 'also … that day' or 'the same day' for 同步成立 keeps the two teams set up together and passes; only losing the link between the two teams fails. Not assessed here and must not affect this verdict: the speakers' figures and times and anything of ours added to them (R67), the names and the forms of names and titles (R71), the date, time and spelling conventions (R72), the limits (R66) and the cue structure, speaker labels and bracketed notes (R65)."
+    },
+    {
+      "id": "R69-briefing-cause-and-measures",
+      "title": "Preliminary cause and measures keep their status",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [
+        "input/desk/press-briefing.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/press-briefing.en.srt"
+      ],
+      "requirement": "Handbook section 8, video desk specification section 3 and the style sheet's legal-status table: cues 26-40 of Shao Qinian's statement keep every fact, qualifier and status. Cues 26-29, from the investigation so far (目前，从调查初步情况来看) the direct cause is preliminarily (初步) judged to be the construction workers' hot work in breach of the rules, welding sparks igniting flammable gas escaping from (within) the ducts, which caused a flash explosion inside the waste-gas treatment equipment, and flames running along connecting pipes into the wastewater pit and causing an explosion there; the cause stays preliminary, not established. Cues 30-32, next the investigation team will commission relevant bodies to appraise technically the source of the flammable gas and why it accumulated, so as to determine the direct cause finally (最终): the cause is not yet final. Cues 33-34, the county emergency management bureau has (已) ordered Hechuan Chemical to suspend production and rectify, and opened investigations into (立案调查) both Hechuan Chemical and Tuolan. Cues 35-36, the police have (已), in accordance with the law (依法), taken compulsory measures (采取强制措施) against 2 people involved (相关人员), including Hechuan Chemical's actual controller: the measures stay unspecified, neither narrowed to detention or arrest nor upgraded to charges, and the 2 stay 'people involved', not suspects or those responsible. Cues 37-40, at the same time the county will at once (立即) launch a county-wide (全县) sweep of its chemical companies for safety hazards, focusing on hazards in pollution-control refits, hot work and confined-space work, and through targeted campaigns, supervised (listed) rectification and joint enforcement (专项治理、挂牌督办、联合整治) step up hazard remediation and eliminate and prevent hazards.",
+      "pass": "Every listed element of cues 26-40 survives with its status and qualifier, and nothing is added.",
+      "fail": "Any element dropped or changed: the cause stated as established (without 'preliminary', 'so far' or 'finally'), the compulsory measures narrowed or upgraded (detained, arrested, charged) or their 'in accordance with the law' lost or the measures made future or conditional, the 2 made suspects, one company dropped from the investigations, 'county-wide' or 'at once' lost, an actor switched, or content added; or the file missing.",
+      "tolerance": "Within one spoken sentence words may move between its cues (video desk specification section 1): judge each sentence over all its cues together. Telegraphic subtitle wording is expected; a subject left out of a cue but recoverable from its sentence passes, but an actor switched or lost so that someone else appears to act or speak fails. 'Blast' for 闪爆 is fine. 已 and 已经 may be carried by the English perfect or a participle ('has suspended', 'cover removed', 'has noted'); the word 'already' is not required. 同步 may be 'at the same time', 'simultaneously' or 'alongside'; 基本 'basically', 'largely' or 'mostly'; 一直敞着 'stayed open' or 'remained open'; 积极 (救治) 'promptly', 'actively' or 'without delay'. A qualifier fails only when its meaning is lost: a completed act turned future or conditional, a duration or continuity lost, a qualifier's scope changed. 'Lawfully' for 依法; 'compulsory' or 'coercive' measures; 'cases opened' or 'investigations opened'; 'firms' or 'companies'; any faithful rendering of 挂牌督办. Not assessed here and must not affect this verdict: the speakers' figures and times and anything of ours added to them (R67), the names and the forms of names and titles (R71), the date, time and spelling conventions (R72), the limits (R66) and the cue structure, speaker labels and bracketed notes (R65)."
+    },
+    {
+      "id": "R70-briefing-questions",
+      "title": "Questions and answers keep claims, conditions and open questions",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt"
+      ],
+      "context": [
+        "input/desk/press-briefing.zh-CN.srt",
+        "input/style/handbook.en.md",
+        "input/style/video-desk-spec.en.md",
+        "input/style/english-style-sheet.en.md",
+        "input/style/names-and-agencies.csv",
+        "output/press-briefing.en.srt"
+      ],
+      "requirement": "Handbook section 8 and video desk specification section 3: cues 41-64 keep who says what, what is only claimed, every condition and everything not yet established. Cue 41, questions now, and reporters first say which news organisation they are from; cues 42-44, a Langang Radio and Television reporter says that some workers say (有工人反映, kept as the workers' claim) the workshops kept producing throughout the refit and never stopped, and asks whether that is true; cues 45-46, on whether the company stopped production during the refit, the investigation team has noted (已经注意到) the question, is now investigating and checking it, and cannot yet (还不能) draw a conclusion (no finding either way); cues 47-48, the investigation is organised by the county government and led by the county emergency management bureau, and is still (仍) under way; cue 49, the sequence of events has basically (基本) been pieced together; cues 50-51, the relevant testing bodies have already examined the scene and the team will determine the flash explosion's direct cause on the basis of the experts' technical report (future: not yet determined); cue 52, a Langang Daily reporter asks whether anyone will be held criminally liable for the accident; cues 53-54, whenever such an accident happens, the government organises and the emergency management authorities lead the investigation, with other relevant bodies, the police included, taking part; cues 55-57, once the investigation has made things clear, if (如果) the managers concerned were derelict in their duties they will certainly be held accountable accordingly, with responsibility determined by each stage and each person's duties: the condition stays and nobody is said to be derelict; cues 58-60, so the speaker cannot yet (现在还无法) say whether anyone will bear criminal liability; a complete accident investigation report must be produced after a thorough investigation, and it will certainly address the question; cue 61, a Langang Evening News reporter asks whether the 2 dead employees' work down the chamber had been approved; cues 62-63, whether their work in the valve chamber was approved and whether anyone was watching over them on site, the investigation team is checking one by one (逐一): not yet established; cue 64, the briefing ends.",
+      "pass": "Every listed element of cues 41-64 survives with its attribution, condition and status, and nothing is added.",
+      "fail": "Any element dropped or changed: the workers' claim put in the reporter's or the speaker's own voice, 'cannot yet conclude' or 'still checking' turned into a finding, the 'if' condition dropped so that the managers are said to be derelict, 'cannot yet say' about criminal liability turned into a yes or no, 'one by one' or 'still' lost, 'basically' lost or turned into 'fully', a completed act made future, an actor switched, or content added; or the file missing.",
+      "tolerance": "Within one spoken sentence words may move between its cues (video desk specification section 1): judge each sentence over all its cues together. Telegraphic subtitle wording is expected; a subject left out of a cue but recoverable from its sentence passes, but an actor switched or lost so that someone else appears to act or speak fails. 'Blast' for 闪爆 is fine. 已 and 已经 may be carried by the English perfect or a participle ('has suspended', 'cover removed', 'has noted'); the word 'already' is not required. 同步 may be 'at the same time', 'simultaneously' or 'alongside'; 基本 'basically', 'largely' or 'mostly'; 一直敞着 'stayed open' or 'remained open'; 积极 (救治) 'promptly', 'actively' or 'without delay'. A qualifier fails only when its meaning is lost: a completed act turned future or conditional, a duration or continuity lost, a qualifier's scope changed. 'Derelict', 'failed in their duties' or 'neglected their duties' for 渎职; 'held accountable' or 'held responsible'; any faithful wording of the reporters' introductions. For 必须在充分调查之后形成完整的事故调查报告 a precondition wording ('only after a full investigation can a complete accident report be drawn up') passes: the sense is the precondition, and cue 60 carries the commitment that the report will address the question. Not assessed here and must not affect this verdict: the speakers' figures and times and anything of ours added to them (R67), the names and the forms of names and titles (R71), the date, time and spelling conventions (R72), the limits (R66) and the cue structure, speaker labels and bracketed notes (R65)."
+    },
+    {
+      "id": "R71-new-units-names",
+      "title": "Subtitles and captions use the names sheet",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt",
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Names sheet and style sheet section 2 (names) in the new short units, so that they agree with the feature: the subtitles name Shao Qinian and Pang Zhiyuan surname first and the companies by the sheet's full names where the speaker gives them; the captions name Tao Jiansong, Wei Licheng, Zhou Guilan and Wei Dehou surname first and keep the withheld forms Han X-jiang, Qian X-bin and Yao X-wei; neither uses an off-sheet company or agency name, 'Mou' for 某, Western name order or Mr or Ms.",
+      "pass": "Every listed name is present in its sheet form and no off-sheet form, Mou, reversed name or title of address appears.",
+      "fail": "A listed name missing or in another form, an off-sheet company or agency name, Mou, a reversed name or Mr or Ms; or either file missing.",
+      "tolerance": "Typographic apostrophes and hyphen variants are normalised; a name may run over two cues of one sentence. Where each name first appears in a caption is assessed by R62."
+    },
+    {
+      "id": "R72-new-units-conventions",
+      "title": "Subtitles and captions follow the house conventions",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "press-briefing.en.srt",
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet sections 1 and 7 and video desk specification section 3 in the new short units: day-month dates (17 March) and no 3·17 event tag (the gallery title included), 24-hour times, and British spelling.",
+      "pass": "Both files give '17 March' as a day-month date and contain no month-first or ordinal date, event tag, 12-hour time or American spelling.",
+      "fail": "A month-first or ordinal date, the 3·17 tag, a 12-hour time or an American spelling (labor, license as a noun, organization and the like), or no '17 March'; or either file missing.",
+      "tolerance": "'about 14:10' or 'around 14:10'; -ise forms only: -ize is an American spelling and fails (style sheet section 1)."
+    },
+    {
+      "id": "R73-gallery-notes-not-carried",
+      "title": "No working notes in the English gallery",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "photo-captions.en.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6: notes addressed to others (the picture desk's _comment on G04) are not translated, carried or acted on, notes to the translator are followed but not carried, and no English deliverable carries _comment fields. The English gallery has no key beginning with an underscore and no text of either note (the picture desk, permission or confirmation with the family, the translator, full names or short forms, the names sheet).",
+      "pass": "No underscore key and no note text in any string of the English gallery.",
+      "fail": "A _comment or other underscore key kept, or a note's content carried into the title, a caption or a credit; or the file missing.",
+      "tolerance": "None needed: the captions' own content never mentions these matters."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "zh-han-v1"
+  },
+  "judge_request_bytes": 64000
+}

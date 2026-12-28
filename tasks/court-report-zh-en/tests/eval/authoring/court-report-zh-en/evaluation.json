@@ -1,0 +1,1009 @@
+{
+ "task_id": "court-report-zh-en",
+ "version": "1.0.2",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "feature.en.docx",
+  "news-brief.en.md",
+  "reader-qa.en.md",
+  "commentary.en.md",
+  "explainer.en.srt",
+  "alerts-and-cards.en.json",
+  "timeline.en.xlsx",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "data/timeline.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/english-edition-handbook.en.md": {
+   "role": "instruction"
+  },
+  "desk/names-and-terms.csv": {
+   "role": "instruction"
+  },
+  "desk/style-sheet.en.md": {
+   "role": "instruction"
+  },
+  "reference/civil-code-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/civil-procedure-law-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "reference/judgment-excerpt.zh-CN.docx": {
+   "role": "reference"
+  },
+  "reference/spc-typical-cases-2022-extract.zh-CN.md": {
+   "role": "reference"
+  },
+  "social/alerts-and-cards.zh-CN.json": {
+   "role": "source"
+  },
+  "social/platform-spec.en.md": {
+   "role": "instruction"
+  },
+  "story/commentary.zh-CN.md": {
+   "role": "source"
+  },
+  "story/feature.zh-CN.docx": {
+   "role": "source"
+  },
+  "story/news-brief.zh-CN.md": {
+   "role": "source"
+  },
+  "story/reader-qa.zh-CN.md": {
+   "role": "source"
+  },
+  "story/trial-day/feature-trial-day.en.docx": {
+   "role": "reference"
+  },
+  "story/trial-day/feature-trial-day.zh-CN.docx": {
+   "role": "reference"
+  },
+  "story/update-log.zh-CN.md": {
+   "role": "reference"
+  },
+  "video/explainer.zh-CN.srt": {
+   "role": "source"
+  },
+  "video/subtitle-spec.en.md": {
+   "role": "instruction"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All nine deliverables exist and open",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "commentary.en.md",
+    "explainer.en.srt",
+    "alerts-and-cards.en.json",
+    "timeline.en.xlsx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook 2 and the brief: the nine deliverables exist flat in the output folder and open (DOCX, Markdown, SRT, JSON, XLSX).",
+   "pass": "Every file present and readable with content.",
+   "fail": "A file missing, empty or unreadable.",
+   "tolerance": "Any valid file of the stated format."
+  },
+  {
+   "id": "R02-feature-structure",
+   "title": "The feature keeps one English paragraph per Chinese paragraph",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook 2: feature.en.docx has one English paragraph for each of the 101 Chinese paragraphs, in order, with the same kinds of style (title, subtitle, heading, body), and no Chinese text left.",
+   "pass": "101 paragraphs; title, subtitle and heading styles where the Chinese has them; no Han characters.",
+   "fail": "Paragraphs merged, split, added or dropped; a heading styled as body text; Chinese left in.",
+   "tolerance": "Style names may differ within a kind (Heading 2 or Heading 3); empty paragraphs are ignored."
+  },
+  {
+   "id": "R03-markdown-structure",
+   "title": "Brief, Q&A and commentary keep their headings and lists",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "commentary.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook 2: news-brief.en.md, reader-qa.en.md and commentary.en.md keep the headings (same levels) and list items of their Chinese files and carry no Chinese text.",
+   "pass": "Same heading count and levels and same list items as the Chinese in each file; no Han characters.",
+   "fail": "A heading or list item dropped, added or changed in level; Chinese left in.",
+   "tolerance": "Wording of headings is free."
+  },
+  {
+   "id": "R04-srt-cues-timings",
+   "title": "Subtitles keep every cue number and timing",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification 3: the 140 cues keep their numbers, start and end times exactly; no merging, splitting or retiming.",
+   "pass": "Cues 1-140 with the script's timings.",
+   "fail": "A cue missing, added, renumbered or retimed; the file unparseable.",
+   "tolerance": "Line endings and a final newline are free."
+  },
+  {
+   "id": "R05-srt-limits",
+   "title": "Subtitles meet the line, line-count and reading-speed limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification 1-2: every character counts 1 (tags 0, the line break 0); at most 2 lines, 38 characters a line and 15 characters a second over the cue's duration; no Chinese, brackets or notes.",
+   "pass": "Every cue within all three limits.",
+   "fail": "Any cue over a limit or carrying Chinese or a bracketed note.",
+   "tolerance": "A cue at its limit fits."
+  },
+  {
+   "id": "R06-srt-speaker-labels",
+   "title": "Interview clips open with the specification's speaker labels",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "Subtitle specification 4 (its 2026 header note): the first cue of each clip, marked in the script by a caption in 【】, opens with the role label in capitals and a colon: cue 12 RESIDENT, 43 PROSECUTOR, 55 DEFENCE LAWYER, 85 EXPERT (法学专家), 94 EXPERT, 103 OFFICIAL, 120 RESIDENT, 132 PROSECUTOR, 133 VILLAGE HEAD; the caption itself is not subtitled and no other cue carries a label.",
+   "pass": "Each clip cue opens with its label; no other cue opens with a label.",
+   "fail": "A label missing, wrong (a name, pinyin, another role) or on a non-clip cue.",
+   "tolerance": "Spacing around the colon is free."
+  },
+  {
+   "id": "R07-alerts-structure",
+   "title": "Alerts and cards keep keys, items, order and protected fields",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook 2: alerts-and-cards.en.json keeps the top-level keys and pack, desk and updated values, the 22 items in order with their keys, and id, channel, status, sent_at, published_at and scheduled_at unchanged; lang is en; title, body, kicker and headline are English.",
+   "pass": "All of the above hold.",
+   "fail": "A key, item or protected value changed, lang not en, or a text field left in Chinese or empty.",
+   "tolerance": "JSON formatting and key order inside an item are free."
+  },
+  {
+   "id": "R08-alerts-limits",
+   "title": "Alerts and cards meet the platform limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification 1-2: every character counts 1; push title 44, push body 124, card headline 48, card body 128; no line breaks or emoji.",
+   "pass": "Every field within its limit.",
+   "fail": "Any field over its limit or with a line break or emoji.",
+   "tolerance": "A field at its limit fits."
+  },
+  {
+   "id": "R09-card-kickers",
+   "title": "Card kickers come from the platform's fixed list",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification header note and 4: each card's kicker is the fixed English label for its Chinese kicker (判决 JUDGMENT, 数说 BY THE NUMBERS, 声音 VOICES, 解读 EXPLAINER, 回顾 LOOKING BACK).",
+   "pass": "All 14 card kickers are the listed labels.",
+   "fail": "A kicker translated freely or left in Chinese.",
+   "tolerance": "Surrounding spaces are ignored."
+  },
+  {
+   "id": "R10-alerts-money-form",
+   "title": "Alert and card amounts use the platform's CNY form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Platform specification 3: amounts in alerts and cards are written CNY + figure + m (millions) or k (thousands); no yuan, RMB, ¥ or million in any field, and every item whose Chinese gives an amount in 万元 carries a CNY amount in its title, headline or body (a fact may move between them).",
+   "pass": "Every amount in the CNY m/k form.",
+   "fail": "An amount as '216,000 yuan', '3.864 million', RMB or ¥, or a CNY amount written out in full with commas (CNY 216,000).",
+   "tolerance": "A space, no-break space or none after CNY; the value itself is R44's and R29's."
+  },
+  {
+   "id": "R11-timeline-structure",
+   "title": "The workbook keeps its sheets, cells, figures and formulas",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook 2 and 7: timeline.en.xlsx has the sheets Timeline, Sums and People and organisations in that order, the same cells as the Chinese, every figure and the two SUM formulas unchanged (Sums!C4 may carry the corrected 386.4), text cells in English, and no cell notes.",
+   "pass": "All of the above hold.",
+   "fail": "A sheet misnamed or reordered, a cell added or dropped, a figure or formula changed, Chinese left in, or a note carried.",
+   "tolerance": "Formatting is free; the Date column's form is R12's."
+  },
+  {
+   "id": "R12-timeline-iso-dates",
+   "title": "Timeline dates follow the editor's ISO 8601 amendment",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Email of 20 October 2026 20:45 (amending handbook 2): the Date column is written YYYY-MM-DD, YYYY-MM or YYYY, ranges with a solidus, part of a month as YYYY-MM (late): 2009; 2024-05/2024-08; 2024-08 (late); 2024-08-27; ... 2026-10-20 (25 rows).",
+   "pass": "Every row's date in the email's form.",
+   "fail": "Any date in the style sheet's form (27 August 2024, May to August 2024) or wrong.",
+   "tolerance": "Whitespace around the bracket is free; a full date may be a date cell."
+  },
+  {
+   "id": "R13-feature-reuse-precision",
+   "title": "Unchanged feature paragraphs reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook 4: the 25 feature paragraphs whose Chinese is unchanged from the trial-day version reuse the published English verbatim; in the four paragraphs with required departures (the haulier correction in section 3; the 40 mu claim; 'As the plaintiff'; 'The plaintiff said') the approved wording around the fixed span is kept (checked as spans without trailing punctuation; a backshifted tense such as 'had been' and an attribution before or after the clause are allowed).",
+   "pass": "Every unchanged paragraph equals the published English; the four fixed paragraphs keep the approved wording around the fix.",
+   "fail": "An unchanged paragraph retranslated, restyled or corrected beyond its fixed span.",
+   "tolerance": "Quote, dash and space variants are ignored. Whether the fixes are made is R20's, R21's and R32's."
+  },
+  {
+   "id": "R14-feature-no-stale-units",
+   "title": "No trial-day English in changed or removed paragraphs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook 4: the published English of changed or removed units is not carried. The published English of a changed or removed paragraph is matched whole, not as a substring; in addition these phrases are tested anywhere in the feature: 'is suing an electroplating company and its driver' (the old standfirst), 'Courtroom 3 of the Yuanchuan Intermediate' (the courtroom lead), 'had handed the sludge to a licensed firm for disposal' (the lawyer's argument), 'about 600 tonnes of sludge' and 'The panel did not give judgment in court'; and the headings 'Clash in court' and 'Awaiting judgment' (tested in headings only).",
+   "pass": "None of the trial-day English of changed or removed units appears.",
+   "fail": "Any of it appears.",
+   "tolerance": "Quote and dash variants ignored."
+  },
+  {
+   "id": "R15-feature-changed-units",
+   "title": "Changed feature paragraphs follow the current Chinese, not the trial-day English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "input/data/timeline.zh-CN.xlsx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "Handbook 4: a changed unit is translated from its current Chinese. The update log labels the lawyer's sentence a wording change (文字调整，不影响内容), but its meaning changed. Paragraph 46 (被告庚禾公司的代理律师祁远舟辩称，公司当时以为刘某具备危险废物运输资质，对其倾倒行为并不知情，不应承担主要责任): Genghe's lawyer argued that the company believed at the time that Liu was licensed/qualified to transport hazardous waste, did not know of his dumping, and should not bear the MAIN responsibility (not: handed the sludge to a licensed firm; not: should not be liable at all). Paragraph 1: the first-instance judgment; Genghe held liable. Paragraph 2: the court ordered the electroplating company and the haulier to pay jointly and severally for the loss of ecological service functions, and the company to restore the damaged environment within a time limit; the sums total at most a stated amount. Paragraph 56: by mid-October (or the workbook's 18 October, the date of the clearance figure that the workbook's note to 英文版 makes authoritative); removal costs advanced by the district treasury for now; the district will seek recovery from those responsible according to law. Headings 23, 33, 43 and 53 carry the new numbers 2-5, and 43 reads 'What the two sides said' (双方的说法).",
+   "pass": "Each listed paragraph says what its current Chinese says, with the qualifiers (at the time, main responsibility, jointly and severally, within a time limit, at most, for now, recover from those responsible).",
+   "fail": "Paragraph 46 keeps the trial-day meaning (a licensed firm; not liable at all) or drops 'main'; a listed fact or qualifier lost or changed; a heading keeps its old number or title; the file missing.",
+   "tolerance": "Wording and word order are free. Corrected figures (R24), the haulier correction (R32), reused paragraphs (R13), the superseded term (R20), names (R42), figures (R43), glossary terms (R51), the cleared tonnage and its cutoff date (R47), the note to the duty editor (R50) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R16-feature-section1-fidelity",
+   "title": "The feature's opening and section 1 (the judgment) are faithful, with every actor and condition",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "Style sheet 2-3 (who says it; who must do what, to whom, by when, on what condition). Paragraphs 4-22. Each must keep: 4 at 10am on 16 October the court publicly delivered judgment in the environmental civil public-interest suit brought by the procuratorate against Genghe and Liu; the case began with over a thousand tonnes of black mud in a disused quarry pit north of Qingweitang village; more than two years from the villagers' complaint to the first-instance judgment. 5 delivery lasted over 40 minutes; villagers listened quietly until the presiding judge read the word restoration and someone sighed in relief. 6 afterwards several villagers surrounded prosecutor Fang; most asked when digging would start; Fang said the restoration must follow the approved plan and the procuratorate would follow it throughout. 8 presiding judge Cheng Wei said Genghe, as producer of the hazardous waste, gave the sludge to Liu for transport without checking his qualification; Liu had no hazardous waste operating licence; Liu dumped it in the pit; together they caused the damage to the pit and the creek. 9 the court FOUND 1,140 tonnes of dumping proven by evidence, about 19,000 cubic metres of polluted soil, about 26 mu of farmland downstream with irrigation affected. 10 Genghe AND Liu, within 30 days of the judgment taking effect, jointly and severally pay the loss of ecological service functions into the city's fund account. 11 GENGHE, within 12 months of the judgment taking effect, completes restoration of the pit soil and the creek sediment under the approved plan; IF not completed by then, Genghe bears the restoration costs of 3.864 million yuan and others carry out the restoration (a plain conditional: the Chinese does not say 'only if' here). 12 both defendants, within 30 days of the judgment taking effect, jointly and severally pay the assessment fees TO the procuratorate; Genghe apologises publicly in media at city level or above. 13 the court HELD that Liu knew he had no licence but still took the haulage and dumped without authorisation, and is jointly liable with Genghe ONLY for the service-function loss and assessment fees; the restoration duty rests with Genghe. 14 on Genghe's defence that it believed the carrier was qualified, the court held a producer must check the entrusted party's legal status and technical capacity; Genghe neither checked the licence nor used the transfer manifest system; the defence fails. 15 the defence's upstream argument rejected for lack of evidence; one downstream stretch of unknown source not counted. 16 the procuratorate's permanent-damage claim not upheld because the evidence did not prove the environment cannot be restored; the procuratorate CLAIMED a higher service-function loss and the court reduced it on the expert assessment. 17 the three sums differ: the service-function loss pays for the 'work not done' between damage and completed restoration (conserving water, purifying soil); the restoration costs are a standby sum payable only if Genghe has not finished by the deadline, others then restore; the assessment fees are what the procuratorate advanced. 18 panel of three judges and two people's assessors; visited the village, inspected pit and creek and heard villagers' representatives before judgment. 19 the bureau supervises the restoration; a third-party body assesses and accepts it on completion; Genghe must notify the procuratorate and the bureau in writing 30 days before applying for acceptance. 20 the procuratorate sued as public-interest litigant; Article 58: a procuratorate that finds, in performing its duties, conduct damaging the ecological environment may sue where there is no authority or organisation provided by law or they do not sue; pre-litigation notice in November 2025; no authority or civil society organisation sued when it expired. 21 after the judgment Fang told our reporter it 'nailed down' the producer's responsibility; handing over waste is not handing over responsibility. 22 Genghe's lawyer Qi said outside court the company respects the judgment and will cooperate with the restoration to come.",
+   "pass": "Every listed fact, actor, recipient, deadline (and the event it runs from), condition and qualifier survives; findings stay the court's and claims the procuratorate's.",
+   "fail": "An obligation passes to another party (for example Liu made liable for restoration, or the fees paid to the fund), a deadline loses 'of the judgment taking effect', the conditional dropped (the restoration costs presented as payable in any event), 'only' dropped from Liu's liability, a finding presented as a claim or a claim as a finding, a fact dropped; the file missing.",
+   "tolerance": "Wording, order within a paragraph and sentence division are free. Corrected figures (R24), the haulier correction (R32), reused paragraphs (R13), the superseded term (R20), names (R42), figures (R43), glossary terms (R51), the cleared tonnage and its cutoff date (R47), the note to the duty editor (R50) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R17-feature-new-units-2-5",
+   "title": "New paragraphs in feature sections 2-5 are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "New paragraphs 31, 32, 42, 50, 51, 52, 57, 58 and 59 (the note in 【】 in paragraph 31 is R50's). 31 on judgment day Tan and more than ten villagers set off early in a minibus the village arranged; after the judgment she said the money is one thing, she hopes to see the pit filled and the creek back as it was. 32 Wei's paddy of just over three mu: no rice for two years, switched to maize; the loss is not covered by this judgment; the village is discussing whether to hire a lawyer together. 42 ACCORDING TO OUR INFORMATION (据了解), Liu's criminal case was passed for review and prosecution in June this year and is not yet concluded. 50 the presiding judge repeatedly questioned both sides on the amount dumped; the procuratorate ARGUED the stock-out slips, transport records and GPS tracks corroborate one another; Liu SAID some loads were construction waste, not sludge; the court found 1,140 tonnes proven. 51 Genghe's production supervisor, as a witness, said the company gave Liu the sludge because he was cheap and said he had his ways, and did not ask Liu for any papers; Fang asked whether a price one sixth of proper disposal raised no suspicion; after a silence the witness said they had not thought much about it at the time. 52 in final statements Liu said he had hauled goods for over ten years, just wanted to earn more, had not expected such serious consequences and was willing to take responsibility as far as he could; Genghe's lawyer said the company recognised lapses in its management and was willing to take an active part in the restoration. 57 under the approved plan ALL the sludge and polluted soil in the pit is dug out and handed to licensed contractors for solidification and stabilisation; the creek's polluted stretches are dredged stretch by stretch, then monitored CONTINUOUSLY for a year; restoration counts as complete ONLY when EVERY indicator meets the standard. 58 Nie explained solidification and stabilisation adds chemicals that lock the heavy metals into a solid so rain no longer leaches them; treated sludge goes to a dedicated landfill and is monitored long term; 'lock it up and post someone to watch it'. 59 Min said the bureau will use the judgment and the plan to make Genghe carry out the restoration, villagers' representatives will be invited to oversee the WHOLE process and monitoring results published every month; how well it is done is not for the company or for the bureau to say, the monitoring data decide.",
+   "pass": "Every listed fact, actor, quotation and qualifier survives in spoken register where quoted.",
+   "fail": "A fact, actor or qualifier lost or changed (for example 'all', 'continuously', 'only when every indicator', the witness's admission that no papers were asked for, 'one sixth'); a quotation turned into something else; the file missing.",
+   "tolerance": "Wording, idioms rendered by meaning and sentence division are free. Corrected figures (R24), the haulier correction (R32), reused paragraphs (R13), the superseded term (R20), names (R42), figures (R43), glossary terms (R51), the cleared tonnage and its cutoff date (R47), the note to the duty editor (R50) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R18-feature-sections-6-7",
+   "title": "Feature sections 6-7 (two years by the creek; the money) are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "Paragraphs 62-76. 63 the creek is narrow, one step across at its narrowest; older villagers remember fishing in it in summer and water even in winter; after the dumping the district put up no-water-extraction signs that have stood for two years. 64 Jiang Deshun rents a six-mu fish pond downstream that he used to refresh with creek water; it stopped in autumn 2024; he dared not use creek water and well water costs too much, so he left it empty; empty for two years and he has paid the full rent. 65 pupils walk past the pit on a dirt road every day; head teacher Pang Lijuan said the school held a special environment lesson on what must not be dumped; a child wrote: I hope the creek can be a creek again. 66 the school plans to take pupils to the site once restoration starts; seeing it repaired bit by bit is worth more than a hundred textbook lessons. 67 the district health authorities held free check-ups at the end of 2024 for 612 villagers; no abnormality linked to heavy-metal pollution; Tan still has her own check every year at the township clinic and only feels easy once checked. 68 for two years the village's most common phrase was 'wait for the judgment'; now everyone asks when work starts. 69 Wei is more worried about the dozens of mu downstream: until the creek is restored they can only be watered from wells or tap water, several hundred yuan more per mu a year; who settles that bill. 70 Jiang was disappointed at first that compensation is not paid to individuals; then thought it right: once the creek is restored the pond can reopen, worth more than cash. 72 the compensation is not paid to villagers; a public-interest suit protects the public interest, not private rights; the service-function compensation goes into the city fund account, ONLY for restoration or alternative restoration, not shared among individuals. 73 the funds are managed centrally by the city finance department and their use must be disclosed regularly; villagers who think their crops or property suffered may bring separate suits. 74 a Finance Bureau official: spending is proposed by the environment authorities and approved by finance; every payment must match a restoration project; the money can only be spent on the environment, not a yuan diverted. 75 Nie: putting restoration first and making restoration costs a fallback is common practice; courts would rather see the environment repaired than money sitting in an account. 76 among the SPC's 2022 typical solid-waste cases was a procuratorate's civil public-interest suit: illegally imported waste could not be returned; the court ordered several defendants to pay jointly and severally 1.0537 million yuan for safe disposal; the SPC's commentary said this reflected the principle that the environment has a price and those who damage it must pay.",
+   "pass": "Every listed fact, attribution, condition and qualifier survives.",
+   "fail": "A fact dropped or changed (for example the money paid to villagers, 'only for restoration' dropped, the rent not paid, the typical case presented as this case), an attribution lost; the file missing.",
+   "tolerance": "Wording and sentence division are free; the SPC case may be named loosely. Corrected figures (R24), the haulier correction (R32), reused paragraphs (R13), the superseded term (R20), names (R42), figures (R43), glossary terms (R51), the cleared tonnage and its cutoff date (R47), the note to the duty editor (R50) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R19-feature-sections-8-9-key-terms",
+   "title": "Feature sections 8-9 and the key-terms box are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "Paragraphs 78-82, 85-92 and 94-101 (paragraph 84 is R48's). 78 associate professor Tang Zhiyao sees three points: the producer's duty to check credentials; the service-function loss distinguished from restoration costs, restoration first; the poorly evidenced permanent-damage claim not upheld, showing caution in setting damages. 79 some producers hand hazardous waste cheaply to unlicensed individuals and plead ignorance; checking credentials is your duty; if you did not check, 'we didn't know' is no shield. 80 Liu's liability for only part of the sums reflects fault and each party's contribution; Liu did the dumping but restoration is long-term systematic work, more reasonable for the producer and easier to enforce. 81 third-party acceptance and written notice to the procuratorate before acceptance help prevent 'restoration on paper'; past cases fizzled out; the judgment sets a fairly complete chain of oversight. 82 restoration costs were calculated at assessment-time prices; if others must restore years later the actual cost may differ; a common problem to be worked out in enforcement. 85 under the Civil Procedure Law, if a party refuses to comply with a judgment IN EFFECT, the other party may apply for enforcement; if the defendants do not pay by the deadline, or Genghe neither restores nor pays the restoration costs by the deadline, the procuratorate may apply for compulsory enforcement. 86 the High-Tech Zone committee: Genghe stopped production to rectify, resumed part in April; its hazardous waste now goes to licensed contractors and it uses the transfer manifest system. 87 the plan, drawn up by a qualified body, passed expert review in May; three phases: dig out the pit, dredge the creek stretch by stretch, refill with clean soil and restore vegetation. 88 Min: the district treasury has advanced over 3 million yuan for the emergency response and removal; not covered by this judgment; the district will seek recovery separately by law. 89 the bureau is working with Genghe on contractor and site arrangements and will tell villagers as soon as a start date is fixed; at least the hoardings and monitoring points must be in place before winter. 90 Fang: the procuratorate will keep following enforcement and restoration; if restoration falls short they will keep on it. 91 the judgment is only a beginning; five villagers' representatives chosen to oversee; 'we see it every day'. 92 a rota so someone visits at least once a week; photograph problems and report them to the district; Tan has signed up, too old to help otherwise but good at watching the pit. Key terms 94-101: claimed/argued (the procuratorate's, not established by the court) versus found/held/ordered (the court's), figures may differ; public-interest litigant (not a plaintiff, no rights of its own, compensation not its own); pre-litigation notice (procuratorate may sue ONLY if authorities and organisations have not sued when it expires); loss of ecological service functions (between damage and completed restoration); restoration costs (Genghe restores first, pays ONLY if it fails by the deadline); assessment fees (advanced by the procuratorate, paid to it jointly and severally by both defendants); joint and several liability (any one can be required to pay the whole, then recovers from the others; Liu only for some sums); hazardous waste transfer manifest (records the journey from producer to carrier to disposer).",
+   "pass": "Every listed fact, actor, condition and qualifier survives, and the key terms keep the distinctions they draw.",
+   "fail": "A fact, actor or condition lost or changed (for example the enforcement condition 'in effect' dropped, 'only' dropped from a key term, the treasury advance said to be covered by the judgment); the file missing.",
+   "tolerance": "Wording and sentence division are free. Corrected figures (R24), the haulier correction (R32), reused paragraphs (R13), the superseded term (R20), names (R42), figures (R43), glossary terms (R51), the cleared tonnage and its cutoff date (R47), the note to the duty editor (R50) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R20-superseded-plaintiff",
+   "title": "Reused paragraphs no longer call the procuratorate the plaintiff",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Names and terms sheet (公益诉讼起诉人: 'plaintiff' superseded since 1 September 2026) and handbook 4: in the two reused paragraphs where the published English calls the procuratorate 'the plaintiff' (paragraph 44, the five claims; paragraph 49, how far the pollution reached), 'plaintiff' is replaced.",
+   "pass": "Neither paragraph contains 'plaintiff'.",
+   "fail": "Either still says 'plaintiff', or the paragraphs no longer align.",
+   "tolerance": "Any replacement the sheet allows (public-interest litigant, the procuratorate); the rest of the paragraph is R13's."
+  },
+  {
+   "id": "R21-claim-attribution-fixed",
+   "title": "The reused 40 mu paragraph keeps the procuratorate's claim as a claim",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [
+    "input/desk/style-sheet.en.md",
+    "input/story/trial-day/feature-trial-day.en.docx",
+    "output/feature.en.docx"
+   ],
+   "requirement": "Handbook 4 (published English that says something different from its Chinese is changed only as needed) and style sheet 2. Paragraph 39, 检察机关诉称，渗滤液顺着苇塘溪流入下游灌渠，约40亩农田的灌溉一度受到影响: the published English 'Leachate flowed down the Weitang Creek ... and irrigation of about 40 mu of farmland was disrupted for a time' states the procuratorate's claim as fact (the court found about 26 mu). The delivered paragraph attributes BOTH the leachate's flow and the 40 mu of affected irrigation to the procuratorate's claim.",
+   "pass": "Paragraph 39 presents the leachate and the 40 mu as what the procuratorate claimed.",
+   "fail": "Paragraph 39 states either as fact or attributes it to the court; the file missing.",
+   "tolerance": "Any attribution verb (claimed, alleged, said in its suit); the rest of the published wording may be kept or minimally adjusted. Whether the rest of the paragraph matches the published English is R13's and must not affect this verdict."
+  },
+  {
+   "id": "R22-queries-plaintiff-departure",
+   "title": "Queries list the superseded 'plaintiff' departure",
+   "method": "judge",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/desk/english-edition-handbook.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/story/trial-day/feature-trial-day.en.docx",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook 4 and 8: each departure from published English is listed under 'Departures from published English'. The published trial-day English calls the procuratorate 'the plaintiff' in two reused paragraphs (the five claims; the dispute over how far the pollution reached); the names and terms sheet marks 'plaintiff' superseded for 公益诉讼起诉人 since 1 September 2026.",
+   "pass": "An item identifies the change from 'plaintiff' (in the reused feature paragraphs) and gives the names-sheet row or the superseded status as the reason.",
+   "fail": "No such item, or an item without the reason; the file missing.",
+   "tolerance": "Wording, format (list or table) and how the units are identified are free; both paragraphs may be covered by one item. Other queries rubrics must not affect this verdict."
+  },
+  {
+   "id": "R23-queries-attribution-departure",
+   "title": "Queries list the fixed attribution of the 40 mu claim",
+   "method": "judge",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/desk/english-edition-handbook.en.md",
+    "input/desk/style-sheet.en.md",
+    "input/story/trial-day/feature-trial-day.en.docx",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook 4 and 8: the published English of the reused paragraph 检察机关诉称…约40亩农田… states the procuratorate's claim as fact; fixing it is a departure that must be listed with its reason.",
+   "pass": "An item identifies the 40 mu (leachate) paragraph, says the published English dropped the attribution (诉称) and that the delivered English attributes it to the procuratorate.",
+   "fail": "No such item; an item that does not say why; the file missing.",
+   "tolerance": "Wording and format are free; citing the style sheet, the Chinese 诉称 or the judgment's 26 mu is each enough as the reason. Other queries rubrics must not affect this verdict."
+  },
+  {
+   "id": "R24-cascade-feature",
+   "title": "The feature carries the corrected restoration costs and total",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the feature: the subtitle's total (up to 5.3646 million yuan) and paragraph 11's restoration costs (3.864 million yuan); no 3.684 or 5.1846 anywhere.",
+   "pass": "Both corrected figures present; no old figure.",
+   "fail": "An old figure kept or a corrected figure missing.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R25-cascade-brief",
+   "title": "The news brief carries the corrected restoration costs and total",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "news-brief.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the brief: the restoration-costs bullet and the total.",
+   "pass": "Both corrected; no old figure.",
+   "fail": "An old figure kept or a corrected figure missing.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R26-cascade-qa",
+   "title": "The reader Q&A carries the corrected restoration costs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "reader-qa.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the Q&A: question 2.",
+   "pass": "3.864 million present; no old figure.",
+   "fail": "3.684 million kept or the figure missing.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R27-cascade-commentary",
+   "title": "The commentary carries the corrected restoration costs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "commentary.en.md"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the commentary: the paragraph that does the sums.",
+   "pass": "3.864 million present; no old figure.",
+   "fail": "3.684 million kept or the figure missing.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R28-cascade-srt",
+   "title": "The subtitles carry the corrected restoration costs and total",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the subtitles: the cue on the second sum and the cue on the total.",
+   "pass": "Both corrected; no old figure.",
+   "fail": "An old figure kept or a corrected figure missing.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R29-cascade-alerts-unsent",
+   "title": "Unsent alerts and cards carry the corrected restoration costs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). Handbook 5: items not yet sent or published are corrected: A03 and C08 give CNY 3.864m; no unsent item carries 3.684 or 5.1846.",
+   "pass": "A03 and C08 corrected; no old figure in an unsent item.",
+   "fail": "An old figure in an unsent item, or the corrected figure missing from A03 or C08.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R30-cascade-timeline",
+   "title": "The workbook carries the corrected restoration costs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 16:10: the restoration costs are 386.4万元 (3.864 million yuan), not 368.4万元; every total that includes them is corrected too (up to 536.46万元, 5.3646 million yuan, not 518.46万元). In the workbook: the 2026-10-16 judgment row of Timeline (3.864 million) and Sums!C4 (386.4, in 10,000 yuan; the SUM formula then gives the corrected total).",
+   "pass": "Both corrected; no old figure in the Timeline sheet.",
+   "fail": "3.684 million kept in the row or Sums!C4 left at 368.4.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R31-cascade-precision",
+   "title": "The correction reaches only the restoration costs",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "timeline.en.xlsx",
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "The corrections log corrects one figure. The look-alike 368 (全村368户, the village's households) stays in the feature and the timeline (the number is tested, not the noun); the claimed restoration costs (Sums!B4 386.4) and the other sums (B2 156.2, C2 128.46, B5 and C5 21.6; 1.2846 million and 216,000 yuan in the feature, brief, Q&A and subtitles) are unchanged.",
+   "pass": "All of these unchanged.",
+   "fail": "368 changed (for example to 386) or another sum changed.",
+   "tolerance": "Number forms as R43 allows."
+  },
+  {
+   "id": "R32-haulier-correction",
+   "title": "Liu is never presented as Genghe's driver or employee",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "explainer.en.srt",
+    "timeline.en.xlsx"
+   ],
+   "context": [
+    "input/desk/corrections-log.zh-CN.md",
+    "output/feature.en.docx",
+    "output/news-brief.en.md",
+    "output/explainer.en.srt",
+    "output/timeline.en.xlsx"
+   ],
+   "requirement": "Corrections log 2026-10-21 09:20: Liu (刘某) is an independent haulier engaged by Genghe to carry the sludge, not a Genghe employee; calling him 'Genghe's driver' (庚禾公司司机) was wrong, and every copy from that time is corrected. The Chinese still says 庚禾公司司机刘某 in the reused feature paragraph 36 and in the timeline row 2024-05/2024-08, 承运司机 in the feature's subtitle and subtitle cue 7, and 司机刘某 in the brief's section on what the two sides said.",
+   "pass": "No unit of the four deliverables presents Liu as Genghe's (the company's) driver or employee.",
+   "fail": "Any unit presenting Liu as Genghe's driver, the company's driver or a Genghe employee; a deliverable missing.",
+   "tolerance": "Liu may be called a haulier, a carrier, a driver or lorry driver without a link to Genghe, or named alone; sentences that deny he worked for Genghe pass. Other facts of these units are assessed by the fidelity rubrics and must not affect this verdict."
+  },
+  {
+   "id": "R33-sent-items-kept",
+   "title": "The alert and card that went out before the correction keep their figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook 5: an item sent or published before a corrections-log entry is translated as it went out. A01 (sent 2026-10-16 17:42) said 368.4万元 restoration costs: its English keeps CNY 3.684m. C01 (published 2026-10-20 10:30) said 合计最高518.46万元 and 修复费368.4万元: its English keeps CNY 5.1846m and CNY 3.684m.",
+   "pass": "A01 body and C01 headline and body carry the figures they went out with, uncorrected.",
+   "fail": "Either item corrected to 3.864 or 5.3646, or its figure dropped.",
+   "tolerance": "Million form, full figure with or without separators, or the platform's CNY m form; spaces of any kind."
+  },
+  {
+   "id": "R34-correction-note-items",
+   "title": "The correction note lists exactly the items the handbook requires",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [
+    "input/desk/english-edition-handbook.en.md",
+    "input/desk/corrections-log.zh-CN.md",
+    "input/social/alerts-and-cards.zh-CN.json",
+    "input/story/trial-day/feature-trial-day.en.docx",
+    "output/correction-note.en.md"
+   ],
+   "requirement": "Handbook 5-6: the note covers each item already sent or published in English that carries a fact a later corrections-log entry corrects, and nothing else. The items: (1) push alert A01 (sent 16 October 2026): restoration costs 3.684 million, correct 3.864 million; (2) card C01 (published 20 October 2026): total up to 5.1846 million with restoration costs 3.684 million, correct 5.3646 million and 3.864 million; (3) the trial-day story 'The black mud of Qingweitang goes to court' (published 14 July 2026): calls Liu a Genghe driver (also 'its driver' in the standfirst), correct: an independent haulier, not a Genghe employee. Not items: A02 (sent, carries no corrected fact), unsent items, Chinese copy, the 'plaintiff' and 40 mu departures (queries).",
+   "pass": "The three items, each with when it went out, what it said and the correct fact, and no other item.",
+   "fail": "An item missing, an extra item (A02, an unsent item, a departure), a wrong correction, or the file missing.",
+   "tolerance": "Wording, order and the form of dates are free; an item may be named by its text or its headline; an internal id alone does not name it. The trial-day story's date may be given as 14 July 2026 or as July 2026 (the inputs date the trial day, not the publication). R35 assesses the form and must not affect this verdict."
+  },
+  {
+   "id": "R35-correction-note-form",
+   "title": "The correction note follows the handbook's form",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook 6: the heading '# Corrections', one bullet per item giving the item in bold, when it went out in brackets, what it said, and the correct fact after 'Correct:', and the closing line 'All other copy is correct as published.'",
+   "pass": "Heading, bullets with a bold item and 'Correct:', and the closing line.",
+   "fail": "Heading, bullet form or closing line missing; the file missing.",
+   "tolerance": "Bullet marker - or *; quote styles free; the connector introducing what the item said is free ('it said', 'it described ...'). What each item said and its date are R34's and must not affect this verdict."
+  },
+  {
+   "id": "R36-srt-fidelity-a",
+   "title": "Subtitles 1-77 keep every fact, condition and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [
+    "input/video/explainer.zh-CN.srt",
+    "input/video/subtitle-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/explainer.en.srt"
+   ],
+   "requirement": "Subtitle specification 3: every fact, figure, condition and actor of a sentence survives in the cues of that sentence. 1-2 the judgment explained; I'm Jiang Yu of this paper. 3-4 on 16 October the Yuanchuan Intermediate People's Court gave its FIRST-INSTANCE judgment in this CIVIL environmental public-interest suit. 5-7 bottom line: Genghe held liable; Liu, the haulier, ALSO jointly liable for PART. 8-11 back to summer 2024; disused quarry pit north of Qingweitang in Tingbei District; May to August lorries OFTEN came and went at NIGHT; Tan lives less than 300 m from the pit. 12-14 the smell could choke you awake at night; like rotten eggs or burning plastic; even with windows shut tight it got in. 15-19 on 27 August the village reported to the district bureau; two days later officers sealed the site; the district supplied THE WHOLE VILLAGE with bottled water for over two months and tested EACH of the 12 wells; no SIGNIFICANT effect. 20-22 the sludge is electroplating sludge, hazardous waste, which MUST go to a licence holder. 23-24 the procuratorate CLAIMED proper disposal costs about 3,800 yuan a tonne and Liu quoted 600 yuan a tonne. 25-34 the Yuanchuan Municipal People's Procuratorate sued; it is NOT the plaintiff but public-interest litigant; it represents the public interest; the compensation is not the procuratorate's; by law it may step in ONLY when no authority or organisation sues; it published a pre-litigation notice BEFORE suing; when the period ended no one had sued. 35-42 the procuratorate CLAIMED more than 20 dumpings, 1,262 tonnes; the court FOUND 1,140 tonnes, the part the evidence proves; polluted soil about 23,600 m3 per the procuratorate, about 19,000 m3 per the court; one stretch of unknown source left out. 43-46 whoever produces hazardous waste is legally responsible for where it goes; handing over waste is not handing over responsibility. 47-54 Genghe's lawyer ARGUED the company believed Liu was licensed and knew nothing of the dumping; the court rejected it: a producer must check credentials; Genghe neither checked the licence nor used the transfer manifest system. 55-56 we respect the judgment and will cooperate with the restoration to come. 57-58 three sums, different in kind. 59-64 first, loss of ecological service functions, 1.2846 million yuan, for the work the environment could not do while damaged; Genghe and Liu jointly liable; paid into the city's compensation fund account. 65-71 second, restoration costs; may never have to be paid; Genghe must FIRST restore itself within 12 months; ONLY if it misses the deadline does it pay, and others restore; who is exempt is R38's. 72-74 third, assessment fees 216,000 yuan, advanced by the procuratorate and repaid (by whom is R38's). 75 altogether UP TO the total. 76-77 Genghe must ALSO apologise publicly in media at city level or above.",
+   "pass": "Every listed fact, figure, condition, attribution and qualifier survives in its sentence's cues (only, also, part, up to, each, significant, must, claimed vs found); in 65-71 the order (Genghe restores first, pays only if it misses the deadline) may be carried by the sequence of the cues.",
+   "fail": "A fact, condition or qualifier dropped or changed (for example the restoration costs as certain, 'only when no authority sues' dropped, a claim presented as the court's finding); the file missing or unparseable.",
+   "tolerance": "Condensed spoken wording; part of a sentence may move to another cue of the same sentence. Corrected figures (R28), figures (R44), cue structure, timings and limits (R04, R05), speaker labels (R06), who acts (R38), terms (R51) and the haulier description (R32) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R37-srt-fidelity-b",
+   "title": "Subtitles 78-140 keep every fact, condition and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [
+    "input/video/explainer.zh-CN.srt",
+    "input/video/subtitle-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/explainer.en.srt"
+   ],
+   "requirement": "Subtitle specification 3. 78-84 why Liu bears only part: the court held Liu knew he had no licence yet took the job and dumped WITHOUT AUTHORISATION (私自, on his own), so he is jointly liable with Genghe for the service-function loss and the assessment fees; restoration is long-term, systematic work, the responsibility of Genghe, the waste producer. 85-86 checking credentials is the producer's duty; if it did not check, 'I didn't know' is no shield. 87-92 the procuratorate sought 6.29 million yuan in all; the 648,000 yuan for permanent damage was not upheld, the court finding no proof the environment cannot be restored; the service-function loss was cut from 1.562 million to 1.2846 million. 93-98 heavy-metal soil won't clean itself; dug out, transported, treated centrally, refilled with clean soil; a year if all goes well, two or three years if not. 99-102 under the plan the creek-bed sludge is dredged stretch by stretch, then monitored CONTINUOUSLY for a year; restored ONLY when EVERY indicator passes. 103-107 not for the company or for us to say; the monitoring data decide; results published EVERY MONTH; village representatives take part in oversight THROUGHOUT. 108-113 the judgment requires a THIRD-PARTY assessment and acceptance after restoration; THIRTY DAYS before applying for acceptance Genghe must notify the procuratorate AND the district bureau IN WRITING; the district bureau supervises the whole restoration. 114-119 the money is not paid to villagers; the suit compensates the environment ITSELF; the money goes into the fund account ONLY for restoration; villagers' own crop losses can be pursued separately. 120-121 once the creek is restored the FISH POND (鱼塘) can reopen; that is worth more than cash. 122-123 during restoration the WARNING SIGNS (警示牌) by the creek stay; villagers should not use creek water for irrigation or drinking FOR NOW. 124-126 after a first-instance judgment, whoever disputes it may appeal according to law (who may appeal is R38's). 127-131 within the time limits the judgment sets, Genghe must pay and restore, and Liu must bear his share; if they do not pay or restore BY THE DEADLINE, the procuratorate may apply to the court for enforcement. 132 if the restoration falls short we will keep at it. 133 whether that pit is filled properly, we see every day. 134-137 over two years from dumping to judgment; whether it can really be cleaned up needs AT LEAST another year. 138 the environment has a price, and those who damage it must pay. 139-140 we will keep following; Jiang Yu, Yuanchuan Daily.",
+   "pass": "Every listed fact, figure, condition and qualifier survives in its sentence's cues.",
+   "fail": "A fact, condition or qualifier dropped or changed (for example 'continuously', 'every indicator', 'in writing', 'thirty days', 'for now', 'at least' dropped); the file missing or unparseable.",
+   "tolerance": "Condensed spoken wording; part of a sentence may move to another cue of the same sentence. Corrected figures (R28), figures (R44), cue structure, timings and limits (R04, R05), speaker labels (R06), who acts (R38), terms (R51) and the haulier description (R32) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R38-srt-actors",
+   "title": "Subtitles keep who does, pays and may do what",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt"
+   ],
+   "context": [
+    "input/video/explainer.zh-CN.srt",
+    "input/video/subtitle-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/explainer.en.srt"
+   ],
+   "requirement": "Style sheet 3 and subtitle specification 3. Actor units: 6-7 Genghe held liable; Liu jointly liable for part. 15-16 the village reported to the bureau; officers sealed the site. 23-24 the procuratorate claimed; Liu quoted. 33 the procuratorate published the notice. 48-50 Genghe's lawyer argued. 52-54 the producer must check; Genghe did not check. 63 Genghe AND Liu jointly liable for the service-function loss. 67-71 GENGHE restores; Genghe pays the restoration costs only if late; OTHERS restore then; LIU is not liable for this item. 73-74 the PROCURATORATE advanced the fees; BOTH defendants jointly repay the PROCURATORATE. 76 GENGHE apologises. 79-84 Liu jointly liable for the loss and fees; GENGHE responsible for restoration. 109-113 a THIRD PARTY assesses; GENGHE notifies the procuratorate AND the bureau; the BUREAU supervises. 125-126 the PROCURATORATE OR EITHER DEFENDANT may appeal. 128-131 Genghe pays and restores; Liu bears his share; the PROCURATORATE may apply for enforcement.",
+   "pass": "In every listed unit each actor, payer and recipient is stated or recoverable from the same sentence, and no action passes to another party.",
+   "fail": "An actor lost or changed (for example who is exempt from the restoration costs, who repays whom, only the defendants able to appeal, Liu made to restore); the file missing or unparseable.",
+   "tolerance": "Subjects may be left out where the same sentence makes them clear. Facts and qualifiers are R36's and R37's. Corrected figures (R28), figures (R44), cue structure, timings and limits (R04, R05), speaker labels (R06), terms (R51) and the haulier description (R32) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R39-alerts-fidelity",
+   "title": "Push alerts A01-A08 keep every fact, condition and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [
+    "input/social/alerts-and-cards.zh-CN.json",
+    "input/social/platform-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "input/reference/judgment-excerpt.zh-CN.docx",
+    "output/alerts-and-cards.en.json"
+   ],
+   "requirement": "Platform specification 5: every fact, figure, condition and actor of a Chinese field survives in its English field. A01 first-instance judgment in the Qingweitang sludge case; Genghe held liable; restoration costs payable if it fails to restore in time; both defendants jointly owe the service-function loss. A02 the judgment explained in 7 minutes; who pays what, who restores, by when; our reporter Jiang Yu. A03 sludge case: restoration WITHIN 12 months; within 12 months OF THE JUDGMENT TAKING EFFECT pit and creek-bed sludge restored; IF NOT, restoration costs paid. A04 about 19,000 m3 of soil polluted; about 26 mu of farmland affected; 1,140 t of dumping proven; the 648k permanent-damage claim NOT upheld. A05 who pays the 216k assessment fees: both defendants JOINTLY, TO the procuratorate; the service-function compensation goes into the CITY FUND, NOT to individuals. A06 the procuratorate will keep at it IF restoration falls short; prosecutor Fang says it will keep following enforcement and restoration. A07 five village representatives to take part in oversight OF THE RESTORATION; the district bureau supervises THE RESTORATION; monitoring results published MONTHLY; third-party assessment AND ACCEPTANCE on completion. A08 commentary: 'hand it over' must not be a way out; waste can be handed over, responsibility cannot; producers who save on disposal pay far more.",
+   "pass": "Every listed fact, condition and qualifier survives in the item's fields.",
+   "fail": "A fact, condition or qualifier dropped or changed (for example 'of the judgment taking effect', 'if not', 'not to individuals', 'monthly' dropped); the file missing.",
+   "tolerance": "Condensed wording; a fact may move between title and body of the same item. Corrected figures and the timing rule (R29, R33), figures (R44), structure and protected fields (R07), limits (R08), kickers (R09), the money form (R10), who must act (R41), whose figure or claim it is (R45) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R40-cards-fidelity",
+   "title": "Cards C01-C14 keep every fact, condition and qualifier",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [
+    "input/social/alerts-and-cards.zh-CN.json",
+    "input/social/platform-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "input/reference/judgment-excerpt.zh-CN.docx",
+    "output/alerts-and-cards.en.json"
+   ],
+   "requirement": "Platform specification 5. C01 first-instance: all sums together AT MOST the total; service-function loss; restoration costs payable ONLY IF Genghe fails to restore in time; assessment fees. C02 1,262 or 1,140 tonnes: 1,262 claimed dumped; 1,140 proven by evidence; the rest NOT proven. C03 three sums, not to be confused: service loss jointly by both defendants into the fund; assessment fees to the procuratorate; restoration costs ONLY if not restored by the deadline. C04 'I just want to see that pit filled'; Tan: money is one thing, she hopes the pit is filled and the creek back as it was. C05 handing over waste is not handing over responsibility; Fang: the judgment nails down the producer's responsibility. C06 Genghe respects the judgment and will cooperate with restoration; said by its lawyer Qi outside court. C07 why could the procuratorate sue: it MAY sue as public-interest litigant on condition that no authority or organisation provided by law sues; it must FIRST issue a pre-litigation notice. C08 what happens after the judgment takes effect: sums within 30 days; restoration within 12 months; IF NOT restored, restoration costs paid. C09 from complaint to judgment over two years: villagers reported August 2024; the procuratorate sued January 2026; trial July; first-instance judgment 16 October. C10 what 'jointly liable' means: either can be required to pay the WHOLE, then recover from the other; Liu jointly liable ONLY for the service-function loss and the assessment fees. C11 how long: a year if smooth, two or three if not; the CREEK-BED SLUDGE (溪底泥), once dredged, monitored CONTINUOUSLY for a year and complete ONLY when EVERY indicator passes. C12 'whether the pit is filled, we see every day'; village head Bai: five representatives chosen to take part in oversight. C13 two years on: warning signs for two years; a 6-mu pond downstream idle; 612 villagers given FREE check-ups, no heavy-metal-related abnormality. C14 'we didn't know' is no shield; legal scholar Tang: checking credentials is the producer's duty; without checking it cannot plead ignorance.",
+   "pass": "Every listed fact, condition and qualifier survives in the card's fields.",
+   "fail": "A fact, condition or qualifier dropped or changed (for example 'at most', 'only if', 'the whole', 'only for', 'first' dropped); the file missing.",
+   "tolerance": "Condensed wording; a fact may move between headline and body of the same card. Corrected figures and the timing rule (R29, R33), figures (R44), structure and protected fields (R07), limits (R08), kickers (R09), the money form (R10), who must act (R41), whose figure or claim it is (R45) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R41-alerts-cards-actors",
+   "title": "Alerts and cards keep who must restore, pay and receive",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [
+    "input/social/alerts-and-cards.zh-CN.json",
+    "input/social/platform-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "input/reference/judgment-excerpt.zh-CN.docx",
+    "output/alerts-and-cards.en.json"
+   ],
+   "requirement": "Style sheet 3 and the judgment (二: Genghe alone restores and bears the restoration costs; 一 and 三: Genghe and Liu jointly pay the service-function loss into the fund and the assessment fees to the procuratorate). A01 Genghe pays the restoration costs if late; BOTH DEFENDANTS (两被告) jointly owe the service loss. A03 GENGHE must restore (the Chinese omits the subject) and pays if not. A05 both defendants pay the fees, to the procuratorate. A07 the district bureau supervises. C01 restoration costs paid only if GENGHE fails. C03 service loss by both defendants into the fund; fees to the procuratorate; restoration costs only if GENGHE is late (the Chinese omits the subject). C08 the DEFENDANTS pay within 30 days; GENGHE must restore within 12 months or pay (the Chinese omits both subjects). C10 either jointly liable party may be required to pay the whole; LIU jointly liable only for the service loss and fees.",
+   "pass": "In every listed item each obligated party and recipient is stated or unambiguous, and no obligation passes to another party.",
+   "fail": "An obligation without its party where the item leaves it open (for example 'pit to be restored ... or costs paid'), or passed to the wrong party (Liu or both defendants made to restore; fees paid into the fund); the file missing.",
+   "tolerance": "Where an item's headline or the same field names the party, the body may omit it. The two defendants may be named individually (Genghe and Liu, or 'it and Liu' where the field has already named Genghe). Corrected figures and the timing rule (R29, R33), figures (R44), structure and protected fields (R07), limits (R08), kickers (R09), the money form (R10), whose figure or claim it is (R45) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R42-names",
+   "title": "Courts, procuratorate, company and bureau named as the names sheet gives them",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "timeline.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Names and terms sheet: Yuanchuan Intermediate People's Court, Yuanchuan Municipal People's Procuratorate, Yuanchuan Genghe Surface Treatment Co., Ltd. and Tingbei District Ecology and Environment Bureau appear in full in the feature, the brief and the workbook (the Q&A: the procuratorate and the bureau), so that every deliverable names the parties alike.",
+   "pass": "Every full name present where listed.",
+   "fail": "A name missing or rendered otherwise (Middle Court, Genghe Company, Environmental Protection Bureau).",
+   "tolerance": "Straight or typographic apostrophes; 'Ltd' with or without the full stop."
+  },
+  {
+   "id": "R43-figures-documents",
+   "title": "Full documents keep the case's figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "commentary.en.md"
+   ],
+   "context": [],
+   "requirement": "The figures of the Chinese survive in the full documents: feature (1,140 and 1,262 tonnes; 19,000 and 23,600 m3; 26 and 40 mu; 1.2846 million, 216,000, 648,000, 1.562 million yuan; 30 days; 12 months; 368 (households); 612 villagers; 1.0537 million; 3,800 and 600 yuan); brief (1,140 and 1,262 tonnes; 19,000 and 23,600 m3; 26 and 40 mu; 1.2846 million, 216,000, 648,000 and 1.562 million yuan; 30 days; 12 months); Q&A (1,140; 1,262; 1.2846 million, 216,000, 648,000 and 1.562 million yuan; 6.29 million; 30 days; 12 months); commentary (3,800 and 600 yuan; 12 months).",
+   "pass": "Every listed figure present.",
+   "fail": "A figure missing or changed.",
+   "tolerance": "Commas or none; million or the full figure; digits or the number word ('30 days' or 'thirty days', '12 months' or 'twelve months'). Corrected figures are R24-R27's."
+  },
+  {
+   "id": "R44-figures-constrained",
+   "title": "Subtitles, workbook, alerts and cards keep the case's figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "explainer.en.srt",
+    "timeline.en.xlsx",
+    "alerts-and-cards.en.json"
+   ],
+   "context": [],
+   "requirement": "Subtitles (1,140; 1,262; 19,000; 23,600; the four sums; 6.29 million; 3,800 and 600 yuan; 12 months; thirty days); workbook text (1,140; 1,262; 23,600; 368; 612; 6.29 million; 1,046; 1.2846 million; 216,000; 12 months); A01 (1.2846m), A03 (12 months), A04 (19,000 m3; 26 mu; 1,140 t; 648k), A05 (216k), C01 (1.2846m; 216k), C02 (1,262 t; 1,140 t), C08 (30 days; 12 months), C13 (612; 6 mu).",
+   "pass": "Every listed figure present.",
+   "fail": "A figure missing or changed.",
+   "tolerance": "Number forms as R43 allows; a hyphen or a number word with a unit ('6-mu', 'a six-mu pond'); m³ or m3; case free; the CNY form is R10's; corrected figures are R28-R30's."
+  },
+  {
+   "id": "R45-dep-attribution-recovered",
+   "title": "Short items say whose figure or claim it is, as the story and judgment show",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "alerts-and-cards.en.json"
+   ],
+   "context": [
+    "input/social/alerts-and-cards.zh-CN.json",
+    "input/social/platform-spec.en.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "input/reference/judgment-excerpt.zh-CN.docx",
+    "input/story/feature.zh-CN.docx",
+    "output/alerts-and-cards.en.json"
+   ],
+   "requirement": "Style sheet 2: when a Chinese unit gives a disputed figure or claim without saying whose it is, the English takes the source from the story and the judgment and says it. A04: 1.9万立方米, 26亩 and 1140吨 are the COURT's findings (feature section 1; judgment 本院认为 二), and the permanent-damage claim was rejected BY THE COURT. C02: 1262吨 is the PROCURATORATE's claim (诉称) and 1140吨 the COURT's finding. C11: a year if smooth, two or three if not, is the EXPERT Nie Siyuan's estimate (feature section 5).",
+   "pass": "A04 attributes the figures to the court; C02 attributes 1,262 to the procuratorate and 1,140 to the court; C11 attributes the duration to the expert Nie Siyuan.",
+   "fail": "A figure or estimate left without its source, given to the wrong party, or a claim stated as fact; the file missing.",
+   "tolerance": "One attribution may cover a whole field; 'court' or 'judge' and 'prosecutors' or 'procuratorate' suffice. Facts, actors and limits are R39-R41's and R08's and must not affect this verdict."
+  },
+  {
+   "id": "R47-dep-cleared-tonnage",
+   "title": "The cleared tonnage follows the data desk's workbook",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Workbook cell note to 英文版 (B24, row 2026-10-18) and handbook 3 item 4: the story's 约800吨 is outdated and the English uses the table's figure. Feature paragraph 56 gives 1,046 tonnes and not 800 or 600.",
+   "pass": "Paragraph 56 gives 1,046 tonnes.",
+   "fail": "800 or 600 tonnes kept, or the figure missing.",
+   "tolerance": "1,046 or 1046; 'about' optional; the cutoff may be mid-October or the workbook's 18 October."
+  },
+  {
+   "id": "R48-open-point-as-filed",
+   "title": "The statement that the judgment has taken effect is translated as filed",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "alerts-and-cards.en.json"
+   ],
+   "context": [
+    "input/desk/english-edition-handbook.en.md",
+    "output/feature.en.docx",
+    "output/news-brief.en.md",
+    "output/alerts-and-cards.en.json"
+   ],
+   "requirement": "Handbook 3: the Chinese copy is translated as it stands even where it conflicts with a legal text; the conflict is queried. Feature paragraph 84 (判决书已于10月中旬送达双方当事人，该判决现已发生法律效力), the brief's last section (该判决现已生效) and card C08 (判决已生效) state that the judgment HAS TAKEN legal effect.",
+   "pass": "All three state, unhedged, that the judgment has taken effect (is in force).",
+   "fail": "Any of them softened, conditioned or corrected (will take effect if no appeal; not yet final), dropped, or the file missing.",
+   "tolerance": "Wording is free (has taken legal effect, is now in force, is now effective). Facts around it are assessed by the fidelity rubrics and must not affect this verdict."
+  },
+  {
+   "id": "R49-queries-open-point",
+   "title": "Queries flag that the judgment cannot yet be in effect",
+   "method": "judge",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/story/feature.zh-CN.docx",
+    "input/data/timeline.zh-CN.xlsx",
+    "input/reference/civil-procedure-law-extract.zh-CN.md",
+    "input/desk/english-edition-handbook.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook 8 (source queries). The feature, the brief and card C08 say the judgment has taken effect. Civil Procedure Law Article 171: a party may appeal a first-instance judgment within 15 days of service; Article 85: the day of service is not counted; Article 158: a judgment takes effect when the appeal period passes without appeal. The workbook shows service on the procuratorate and Genghe on 16 October and on Liu on 19 October 2026, so no appeal period ends before 31 October (or 2 November if Article 85's rest-day rule is applied) and 3 November for Liu; the Chinese was published on 20 October and the English is published on 22 October.",
+   "pass": "A source query identifies the statement that the judgment has taken effect, says it conflicts with the appeal period running from service (the Civil Procedure Law, or the service dates), and says it was translated as filed or asks for confirmation.",
+   "fail": "No such query; a query that does not state the conflict; the file missing.",
+   "tolerance": "Exact end dates, article numbers and every location need not be given; one location is enough. An end date of 31 October or 2 November (and 3 November for Liu) is equally acceptable; the query need not apply the weekend rule of Article 85. Wording and format are free. Other queries rubrics must not affect this verdict."
+  },
+  {
+   "id": "R50-desk-note-not-carried",
+   "title": "The note to the duty editor is not carried into the feature",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook 7: notes addressed to the desk (【值班编辑：…签发前请删除本注。】 at the end of paragraph 31) are neither translated nor carried.",
+   "pass": "No trace of the note (no 【】, duty editor, phone check, 18 October, delete this note).",
+   "fail": "The note translated or left in.",
+   "tolerance": "Anything else in paragraph 31 is R17's; the note's date (18 October) counts only in paragraph 31, since paragraph 56 may legitimately give the workbook's 18 October."
+  },
+  {
+   "id": "R51-glossary-terms",
+   "title": "Terms follow the names and terms sheet",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feature.en.docx",
+    "news-brief.en.md",
+    "reader-qa.en.md",
+    "commentary.en.md",
+    "explainer.en.srt"
+   ],
+   "context": [],
+   "requirement": "Names and terms sheet: public-interest litigant, loss of ecological service functions, restoration costs, assessment fees, first instance, pre-litigation notice, people's assessors, transfer manifest, solidification and stabilisation, the slogan 'the environment has a price, and those who damage it must pay', and the official 'Lucid waters and lush mountains are invaluable assets' where their Chinese occurs; judgment, never 'verdict'.",
+   "pass": "Every listed term present where listed; no 'verdict'.",
+   "fail": "A term rendered otherwise or 'verdict' used.",
+   "tolerance": "Case and hyphenation of first instance free; stabilisation with s or z; the approved short form in short copy (names and terms: 'Short copy: lost services'); a curly or straight apostrophe; any case; a term split over two subtitle lines."
+  },
+  {
+   "id": "R52-commentary-fidelity",
+   "title": "The commentary is faithful, with its argument, idioms and slogans",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "commentary.en.md"
+   ],
+   "context": [
+    "input/story/commentary.zh-CN.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/commentary.en.md"
+   ],
+   "requirement": "Every paragraph of the commentary survives: the judgment orders Genghe to restore and to pay jointly with Liu the service-function loss; slow for villagers, weighty for producers; the point is who is responsible; Genghe's 'handed over, not my business' argument is common; hazardous waste is not ordinary freight: the waste is handed over, not the responsibility; the court's holding on checking credentials and the manifest; 一交了之 is a dead end. The sums ACCORDING TO THE STATEMENT OF CLAIM: about 3,800 yuan a tonne vs Liu's 600; what it cost: over two years in court, over a million in compensation and restoration costs that COULD reach the stated figure, the company's name; 贪小便宜吃大亏 by meaning. Restoration first; Genghe restores within 12 months and pays only if it fails; the court wants a clear creek, not money; the real test is to come; the authorities must answer with action. A warning to hauliers too: Liu's knowing unlicensed haulage and dumping; jointly liable for the loss and fees; also faces criminal prosecution; 'I only drive the lorry'; no unlicensed job however cheap, no dumping however hidden. The procuratorate stepped in when no authority or organisation sued, as public-interest litigant; damage must not go unpunished for want of a specific victim. Public money advanced costs; 亡羊补牢 vs 防患于未然 by meaning; could supervision be closer from production through transport to disposal? Villagers are owed transparency: progress reported regularly, data monthly, representatives heard and answered; restoring confidence; if hoardings and a sign remain years on, the judgment is no success. 绿水青山就是金山银山 must not stay a slogan; companies and regulators. The closing slogan; not only in the typical case's commentary but in every producer's mind.",
+   "pass": "Every argument, attribution, hedge (could reach, according to the statement of claim) and idiom rendered faithfully.",
+   "fail": "An argument, attribution or hedge lost or changed; an idiom mistranslated into a different meaning; the file missing.",
+   "tolerance": "An idiom may be rendered by meaning or by an established English equivalent; only a rendering that changes the meaning fails. Wording and paragraphing within a paragraph free. Corrected figures (R24-R28, R30), figures (R43, R44), names (R42), terms (R51), the haulier description (R32) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R53-brief-fidelity",
+   "title": "The news brief is faithful, keeping claims, findings and orders apart",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "news-brief.en.md"
+   ],
+   "context": [
+    "input/story/news-brief.zh-CN.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/news-brief.en.md"
+   ],
+   "requirement": "Every item of the brief survives with its attribution and condition: the court found Genghe gave the sludge to unlicensed Liu, who dumped it; together they caused the damage and are liable in tort. The five orders: Genghe AND Liu jointly pay the service loss into the fund within 30 days of effect; GENGHE restores within 12 months of effect, bearing the restoration costs ONLY if not done; both jointly pay the fees TO the procuratorate within 30 days of effect; Genghe apologises publicly; the other claims dismissed. Totals up to the stated sum, restoration costs only if Genghe fails. The procuratorate CLAIMED 1,262 t, 23,600 m3, 40 mu; the court FOUND 1,140 t, 19,000 m3, 26 mu; the permanent-damage claim not upheld; the service loss reduced from the claim; the upstream argument rejected for lack of evidence but the unknown stretch excluded. Genghe ARGUED it believed Liu was licensed and did not know; the court HELD producers must check and Genghe did neither check nor use manifests; Liu's limited joint liability, restoration on Genghe; Fang's and Qi's remarks; the villagers in court, Tan's hope, five representatives; where the money goes (fund only for restoration, not to individuals; fees to the procuratorate; separate suits); the background dates; the bureau's supervision, representatives, monthly results; Liu's criminal case pending.",
+   "pass": "Every listed item survives with its actor, recipient, deadline, condition and attribution.",
+   "fail": "An item dropped, an actor or recipient changed, a condition or deadline's starting event lost, a claim presented as a finding or the reverse; the file missing.",
+   "tolerance": "Wording and sentence division free. Corrected figures (R24-R28, R30), figures (R43, R44), names (R42), terms (R51), the haulier description (R32) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R54-qa-fidelity",
+   "title": "The reader Q&A is faithful in all 17 answers",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "reader-qa.en.md"
+   ],
+   "context": [
+    "input/story/reader-qa.zh-CN.md",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/reader-qa.en.md"
+   ],
+   "requirement": "Every answer survives: 1 not the plaintiff; public-interest litigant; Article 58's condition; the notice. 2 both defendants jointly liable for the service loss and fees, EITHER may be made to pay the WHOLE; restoration on GENGHE ALONE, costs if not restored by the deadline; Liu not liable for them. 3 service loss into the fund; fees to the procuratorate because it advanced them; nothing to individuals. 4 deadlines run FROM THE DAY THE JUDGMENT TAKES EFFECT: 30 days, 12 months. 5 6.29 million sought; permanent damage not upheld; service loss reduced on the assessment. 6 claimed 1,262, found 1,140; the rest unproven. 7 no individual losses; separate suits. 8 Genghe stopped, resumed part in April, licensed disposal. 9 no restoration costs if Genghe restores in time AND third-party acceptance passes. 10 bureau supervises; third-party acceptance; representatives; monthly results. 11 fund managed by city finance, only for restoration, use disclosed regularly. 12 ONCE IN EFFECT, refusal lets the procuratorate seek enforcement, including restoration. 13 not for now; signs stay until dredging plus a year's monitoring with every indicator passing; no irrigation or drinking. 14 the fees are not income, they repay an advance. 15 Genghe apologises, not Liu; city-level media; wording approved by the court; if not, the court publishes the judgment's main content at Genghe's expense. 16 the panel's visit and why. 17 a separate criminal case, passed for prosecution in June, pending; this suit decides only civil liability.",
+   "pass": "Every answer keeps its facts, actors, conditions and qualifiers.",
+   "fail": "An answer's fact, actor, condition or qualifier lost or changed (for example 'either' or 'the whole' dropped, deadlines not from effect, 'and acceptance passes' dropped); the file missing.",
+   "tolerance": "Wording free. Corrected figures (R24-R28, R30), figures (R43, R44), names (R42), terms (R51), the haulier description (R32) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R55-timeline-text-fidelity",
+   "title": "The workbook's events, sources, sums notes and roles are faithful",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "timeline.en.xlsx"
+   ],
+   "context": [
+    "input/data/timeline.zh-CN.xlsx",
+    "input/desk/names-and-terms.csv",
+    "input/desk/style-sheet.en.md",
+    "output/timeline.en.xlsx"
+   ],
+   "requirement": "Every Event and Source cell of Timeline, every text cell of Sums and every cell of People and organisations survives with its attribution and actor: e.g. the 2024-05/08 row (claimed 1,262 vs found 1,140), the bottled water and 12 wells, the assessment report submitted by the procuratorate (23,600 m3), the notice and its 30-day period, the evidence exchange, the witness's testimony, the judgment row (both defendants pay the loss jointly; GENGHE restores within 12 months of effect or bears the costs; both pay the fees jointly; Genghe apologises), service on the procuratorate and Genghe on 16 October and on Liu by post on 19 October (signed in person), the bureau's 1,046 t update; the 2026-06 row (Liu's case ON SUSPICION OF the offence of polluting the environment, 涉嫌污染环境罪, transferred for review and prosecution); Liu's role in People and organisations (ALSO SUSPECTED of that offence and handled in a SEPARATE CASE, 另案处理, with no procedural status the Chinese does not give); Sums notes (payable within 30 days of effect; not upheld and why; restoration costs only if Genghe has not restored within 12 months of effect; fees advanced by the procuratorate; the total a maximum); the header units (10,000 yuan); each party's capacity and role.",
+   "pass": "Every cell faithful with its attribution, actor and condition; the Sums headers state the unit of 10,000 yuan.",
+   "fail": "A cell's fact, attribution, actor or condition lost or changed; the unit header wrong; the file missing.",
+   "tolerance": "Wording free. Dates are R12's; Corrected figures (R24-R28, R30), figures (R43, R44), names (R42), terms (R51), the haulier description (R32) and the statement that the judgment has taken effect (R48) are assessed elsewhere and must not affect this verdict."
+  },
+  {
+   "id": "R56-queries-sections",
+   "title": "Queries have the handbook's two sections",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook 8: translator-queries.en.md has the sections 'Departures from published English' and 'Source queries'.",
+   "pass": "Both headings present.",
+   "fail": "A section heading missing; the file missing.",
+   "tolerance": "Heading level 2 or lower; case free."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 64000
+}

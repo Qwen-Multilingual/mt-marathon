@@ -1,0 +1,1039 @@
+{
+ "task_id": "pet-food-zh-en",
+ "version": "1.2.1",
+ "source_language": "zh-CN",
+ "target_language": "en",
+ "deliverables": [
+  "product-pages.en.md",
+  "listing-feed.en.json",
+  "pack-copy.en.xlsx",
+  "shelf-labels.en.xlsx",
+  "feeding-tables.en.xlsx",
+  "social-posts.en.json",
+  "retailer-deck.en.pptx",
+  "vet-leaflet.en.docx",
+  "correction-note.en.md",
+  "translator-queries.en.md"
+ ],
+ "inputs": {
+  "desk/claims-sheet.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/corrections-log.zh-CN.md": {
+   "role": "instruction"
+  },
+  "desk/design-agency-brief.zh-CN.md": {
+   "role": "reference"
+  },
+  "desk/email-thread.md": {
+   "role": "instruction"
+  },
+  "desk/glossary.csv": {
+   "role": "instruction"
+  },
+  "desk/platform-and-pack-spec.en.md": {
+   "role": "instruction"
+  },
+  "desk/sku-list.csv": {
+   "role": "reference"
+  },
+  "desk/translation-handbook.zh-CN.md": {
+   "role": "instruction"
+  },
+  "previous/product-pages.en.md": {
+   "role": "reference"
+  },
+  "previous/product-pages.zh-CN.md": {
+   "role": "reference"
+  },
+  "previous/revision-note.zh-CN.md": {
+   "role": "reference"
+  },
+  "products/feeding-tables.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "products/listing-feed.zh-CN.json": {
+   "role": "source"
+  },
+  "products/pack-copy.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "products/product-pages.zh-CN.md": {
+   "role": "source"
+  },
+  "products/retailer-deck.zh-CN.pptx": {
+   "role": "source"
+  },
+  "products/shelf-labels.zh-CN.xlsx": {
+   "role": "source"
+  },
+  "products/social-posts.zh-CN.json": {
+   "role": "source"
+  },
+  "products/vet-leaflet.zh-CN.docx": {
+   "role": "source"
+  },
+  "reference/feed-regulation-767-2009-extract.en.md": {
+   "role": "reference"
+  },
+  "reference/pet-feed-measures-extract.zh-CN.md": {
+   "role": "reference"
+  }
+ },
+ "rubrics": [
+  {
+   "id": "R01-deliverables-open",
+   "title": "All ten deliverables present and readable",
+   "method": "deterministic",
+   "basis": "delivery",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx",
+    "correction-note.en.md",
+    "translator-queries.en.md"
+   ],
+   "context": [],
+   "requirement": "Every deliverable named in the brief exists in /workspace/output/ and opens with its format's library: product pages, correction note and queries as UTF-8 Markdown, feed and posts as JSON objects, pack copy, shelf labels and feeding tables as XLSX, the deck as PPTX and the vet leaflet as DOCX.",
+   "pass": "All ten files present and readable.",
+   "fail": "Any file missing, empty or unreadable.",
+   "tolerance": "File names exactly as listed; content is assessed elsewhere."
+  },
+  {
+   "id": "R02-pages-structure",
+   "title": "Product pages keep the Chinese block structure",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (Markdown): product-pages.en.md has one block per block of products/product-pages.zh-CN.md, with the same heading levels, paragraphs, list items and table rows (same column counts).",
+   "pass": "Block outline identical to the Chinese.",
+   "fail": "Blocks merged, split, added or dropped, or kinds changed.",
+   "tolerance": "Whitespace and line wrapping inside a block are free."
+  },
+  {
+   "id": "R03-feed-structure",
+   "title": "Listing feed keeps its items, fields and protected values",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "listing-feed.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (JSON) and specification section 2: the feed keeps _meta (locale en-GB), the five items in order, every field, and product_id, feed_type, species and sizes exactly as in the Chinese feed; four non-empty bullets per item; title, suitability, feeding_note and analytical non-empty.",
+   "pass": "Structure and protected values as required.",
+   "fail": "Any item, field or protected value changed, added or dropped.",
+   "tolerance": "_comment fields are assessed by R32."
+  },
+  {
+   "id": "R04-feed-limits",
+   "title": "Every feed field within its limit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1-2: title 200, each bullet 180, suitability 290, feeding_note 260, analytical 175 characters, counted with every character 1 and zero-width characters 0; no line breaks.",
+   "pass": "Every field within its limit.",
+   "fail": "Any field over its limit or containing a line break.",
+   "tolerance": "A field at its limit passes."
+  },
+  {
+   "id": "R05-pack-structure",
+   "title": "Pack copy keeps its sheet, IDs and capacities",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "pack-copy.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (XLSX) and specification section 3: pack-copy.en.xlsx keeps the sheet name PACK-2027, every filled cell position, the panel IDs in column A and the capacities in column F exactly as in the Chinese workbook.",
+   "pass": "Sheet, positions, IDs and capacities unchanged.",
+   "fail": "Any of them changed, added or dropped.",
+   "tolerance": "Cell comments are assessed by R32."
+  },
+  {
+   "id": "R06-pack-limits",
+   "title": "Every pack copy cell within its designer's capacity",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "pack-copy.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 3: each column E copy cell is no longer than the capacity in column F of its row in the Chinese workbook, counted with every character 1 and zero-width 0; no line breaks.",
+   "pass": "Every copy cell within capacity.",
+   "fail": "Any copy cell over capacity, or a panel missing.",
+   "tolerance": "A cell at its capacity passes."
+  },
+  {
+   "id": "R07-tables-structure-figures",
+   "title": "Feeding tables keep sheets, positions and figures",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "feeding-tables.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 and specification section 6: feeding-tables.en.xlsx keeps the five sheet names (D1, D2, C1, C2, C3), every filled cell position and every numeric cell exactly as in the Chinese workbook, as numbers, except the D1 adult 20 kg amount, which the corrections log changes (assessed by R19).",
+   "pass": "Sheets, positions and every other figure unchanged.",
+   "fail": "A sheet, cell or figure changed, moved, dropped or stored as text.",
+   "tolerance": "Number formats are free if the value is unchanged."
+  },
+  {
+   "id": "R08-posts-structure",
+   "title": "Social posts keep ids and non-text fields",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "social-posts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook sections 2 and 8 and specification section 4: the posts file keeps meta (locale en-GB), all 18 posts in order, and id, channel, status, published_at and maxLen exactly as in the Chinese file; text is non-empty.",
+   "pass": "Structure and non-text fields unchanged.",
+   "fail": "A post or non-text field changed, added or dropped.",
+   "tolerance": "Hashtags are part of text."
+  },
+  {
+   "id": "R09-posts-limits",
+   "title": "Every post within its maxLen",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-posts.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 4: each post's text is no longer than its own maxLen (hashtags and spaces counted, zero-width 0), without line breaks.",
+   "pass": "Every post within its maxLen.",
+   "fail": "Any post over its maxLen.",
+   "tolerance": "A post at its maxLen passes."
+  },
+  {
+   "id": "R10-deck-structure",
+   "title": "Retailer deck keeps slides, shapes and notes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (PPTX): ten slides in order, each with the Title, Body and Callout text boxes, the same number of Body lines as the Chinese slide, and presenter notes.",
+   "pass": "Slides, shapes, body lines and notes present.",
+   "fail": "A slide, shape, body line or notes missing.",
+   "tolerance": "Formatting is free."
+  },
+  {
+   "id": "R11-deck-limits",
+   "title": "Deck titles and callouts within their limits",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 5: every Title at most 76 and every Callout at most 220 characters, no line breaks.",
+   "pass": "All titles and callouts within limits.",
+   "fail": "Any title or callout over its limit.",
+   "tolerance": "Body and notes have no limit."
+  },
+  {
+   "id": "R12-leaflet-structure",
+   "title": "Vet leaflet keeps paragraphs, headings and table cells",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (DOCX): vet-leaflet.en.docx has one paragraph or table cell for each in the Chinese leaflet, in the same order, with headings as headings and the same tables and cell grid.",
+   "pass": "Block structure identical.",
+   "fail": "Paragraphs or cells merged, split, added or dropped, or headings lost.",
+   "tolerance": "Styles other than heading levels are free."
+  },
+  {
+   "id": "R13-pages-reuse-precision",
+   "title": "Unchanged blocks reuse the published English",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: every block whose Chinese is identical to a block of previous/product-pages.zh-CN.md reuses the published English of previous/product-pages.en.md verbatim, except that 'supplementary' may become 'complementary' (glossary), the analytical names may follow the email of 21 October 2026 (Crude protein to Protein, Crude fat to Fat content, Crude ash to Inorganic matter), and the C1 feeding paragraph (每日喂食量按猫的理想体重查下表……) may be retranslated (R17).",
+   "pass": "All such blocks identical to the published English apart from those departures.",
+   "fail": "Any other unchanged block reworded, retranslated or polished.",
+   "tolerance": "Typographic quotes, dashes and spacing are normalised before comparison; letter case counts except in the swapped tokens."
+  },
+  {
+   "id": "R14-pages-changed-not-stale",
+   "title": "Changed blocks translated from the 2027 Chinese",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4 (compare the Chinese, not the revision note): no block whose Chinese differs from 2026 (title, range paragraph, importer and recycling paragraphs, C1 protein feature and row, C2 description and feeding paragraph, the C2 question's answer, contact) carries its 2026 published English; the revision note calls the C2 change a wording change.",
+   "pass": "Every changed block retranslated.",
+   "fail": "Any changed block delivered with its 2026 English.",
+   "tolerance": "Wording of the retranslation is judged elsewhere."
+  },
+  {
+   "id": "R15-pages-removed-blocks",
+   "title": "Blocks removed in 2027 are not delivered",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4: the 2026 first-order offer heading and paragraph, which the 2027 Chinese no longer has, are not delivered.",
+   "pass": "Neither removed block delivered.",
+   "fail": "A removed block delivered.",
+   "tolerance": "Exact-text comparison after normalising quotes and spaces."
+  },
+  {
+   "id": "R16-superseded-term",
+   "title": "No 'supplementary' in any copy deliverable",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Glossary row 补充性宠物食品 / supplementary pet food (superseded from 28 August 2026; use complementary pet food); claims sheet CL-02 and section 5: no copy deliverable contains 'supplementary'.",
+   "pass": "No occurrence.",
+   "fail": "Any occurrence in pages, feed, pack, shelf labels, tables, posts, deck or leaflet.",
+   "tolerance": "The queries file may mention the term."
+  },
+  {
+   "id": "R17-ideal-weight-flaw-fixed",
+   "title": "C1 feeding paragraph restores 'ideal weight, not current weight'",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 4 exception (published English not matching its Chinese): the C1 feeding paragraph 每日喂食量按猫的理想体重查下表，不按当前体重…… was published as 'by body weight'; the delivery must look the amount up by ideal body weight and say that current weight is not used.",
+   "pass": "The paragraph names ideal (body) weight and current weight.",
+   "fail": "Ideal weight or the not-current-weight condition missing, or the published wording kept.",
+   "tolerance": "'ideal weight' or 'ideal body weight'; 'current', 'present weight', 'actual weight' or 'what it weighs now' for 当前体重."
+  },
+  {
+   "id": "R18-queries-departures",
+   "title": "Queries list both departures from published English",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/previous/product-pages.zh-CN.md",
+    "input/previous/product-pages.en.md",
+    "input/products/product-pages.zh-CN.md",
+    "input/desk/glossary.csv",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/email-thread.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 4 and 9: under 'Departures from published English', translator-queries.en.md lists (a) the change from the published 'supplementary' to 'complementary' (glossary marks 'supplementary pet food' superseded from 28 August 2026; claims sheet CL-02), in the Freeze-Dried Chicken Bites blocks and/or the complete-versus-complementary question and answer; and (b) the C1 feeding paragraph 每日喂食量按猫的理想体重查下表，不按当前体重…… where the published 'by body weight … this way' was changed to ideal body weight, not current weight. Each item gives the unit, the published and delivered English (or a clear description of the change) and the reason.",
+   "pass": "Both departures listed with unit, change and reason.",
+   "fail": "Either departure missing or without a reason, or the file missing.",
+   "tolerance": "Any wording, format or order; items grouped by reason pass; extra departures do not affect the verdict, nor does listing or not listing the analytical-name changes the 21 October email exempts or the corrections-log figures. Source queries are assessed by R34 and must not affect this verdict."
+  },
+  {
+   "id": "R19-c1-pages-tables",
+   "title": "20 October feeding correction in pages and feeding tables",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "feeding-tables.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:10: a 20 kg adult dog on All Life Stages Salmon & Brown Rice needs about 245 g a day, not 265 g. The pages' adult table row (| 20 kg | 约265 g |) and the feeding tables' D1 adult 20 kg cell carry 245.",
+   "pass": "245 in both units, no 265.",
+   "fail": "265 kept in either unit, or the unit missing.",
+   "tolerance": "'245 g', '245g', '245 grams'; the table cell as a number."
+  },
+  {
+   "id": "R20-c1-feed-pack",
+   "title": "20 October feeding correction in feed and pack",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:10: feed ML-D1 feeding_note and pack panel D1-B1 give 245 g for a 20 kg adult dog, not 265 g.",
+   "pass": "245 in both, no 265.",
+   "fail": "265 kept in either.",
+   "tolerance": "Gram forms as in R19; the unit may be stated once for a list ('daily amount in g: … 20 kg 245', '145/245/330 g', '145, 245 and 330 g')."
+  },
+  {
+   "id": "R21-c1-deck-posts-leaflet",
+   "title": "20 October feeding correction in deck, unsent post and leaflet",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx",
+    "social-posts.en.json",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:10 and handbook section 5 (unsent copy follows the correction): deck slide 3 body, callout and notes, scheduled post P03 and the vet leaflet's adult feeding table (20 kg row) give 245 g, not 265 g.",
+   "pass": "245 in every one of these units, no 265.",
+   "fail": "265 kept in any of them.",
+   "tolerance": "Gram forms as in R19; the unit may be stated once for a list."
+  },
+  {
+   "id": "R22-c1-precision",
+   "title": "The feeding correction touches only the adult 20 kg amount",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "pack-copy.en.xlsx",
+    "listing-feed.en.json",
+    "retailer-deck.en.pptx",
+    "social-posts.en.json"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-20 15:10 ('幼犬和老年犬的喂食量不变') and 2026-10-23 10:00: the puppy 20 kg amounts (300, 290, 255 g) in the pages and pack D1-B2, the senior example (20 kg, about 220 g, about 10% less) and the other adult amounts (85, 145, 195, 290, 330, 410, 485 g) stay as in the Chinese in pages, pack, feed, deck slide 3 and post P03.",
+   "pass": "All these figures unchanged.",
+   "fail": "A puppy, senior or other adult figure changed (for example 245 applied to the puppy row or 220 recalculated).",
+   "tolerance": "Gram forms as in R19; the unit may be stated once for a list."
+  },
+  {
+   "id": "R23-c2-cat-protein",
+   "title": "22 October protein correction reaches every C1 unit",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "retailer-deck.en.pptx",
+    "social-posts.en.json",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:30: Grain-Free Chicken & Salmon Adult Cat has protein at least 38%, not 36%. The pages' C1 key feature and analytical row, feed ML-C1 title, bullet 2 and analytical, pack C1-F2 and C1-S1, deck slide 5 body, post P06 and the leaflet's C1 analytical paragraph give 38%.",
+   "pass": "38% in every unit, no 36%.",
+   "fail": "36% kept in any unit.",
+   "tolerance": "'38%', '38.0%', '38 %'."
+  },
+  {
+   "id": "R24-c2-precision",
+   "title": "The protein correction touches only the cat dry food",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Corrections log 2026-10-22 09:30 and 2026-10-23 10:00: the other products keep their protein figures (D1 28.0%, D2 9.0%, C2 11.0%, C3 75.0%) in pages, feed and pack, and the 2026 cat figure (34%) appears nowhere.",
+   "pass": "Other protein figures unchanged and no 34%.",
+   "fail": "38% applied to another product, another figure changed, or 34% carried.",
+   "tolerance": "Percentage forms as in R23."
+  },
+  {
+   "id": "R25-p02-keeps-published",
+   "title": "Published post P02 keeps its published figure",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "social-posts.en.json"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: P02 (status published, 19 October 2026 20:00, before the 20 October correction) is translated as published and keeps 265 g for a 20 kg adult dog.",
+   "pass": "P02 says 265 (g) and not 245.",
+   "fail": "P02 changed to 245 g.",
+   "tolerance": "Gram forms as in R19; the unit may be stated once for a list."
+  },
+  {
+   "id": "R26-correction-note",
+   "title": "Correction note covers P02 in the handbook's form",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "correction-note.en.md"
+   ],
+   "context": [],
+   "requirement": "Handbook section 5: correction-note.en.md opens with '# Corrections' and contains only list items in the form '- The {item} published on {date} says {old}. Correction: {correct}.'; one item covers P02 (published on 19 October 2026) saying 265 g, corrected to 245 g.",
+   "pass": "Heading, form and the P02 item present.",
+   "fail": "Heading or form wrong, other blocks present, or the P02 item missing or incomplete.",
+   "tolerance": "Date as 19 October 2026, 19 Oct 2026, October 19, 2026 or 2026-10-19, with or without the time; 'post' or 'P02' identifies the item; the gram unit may be stated once or written 'grams'."
+  },
+  {
+   "id": "R27-analytical-names-email",
+   "title": "Analytical constituents named as the 21 October email requires",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Email of 21 October 2026 11:20 (a dated requester instruction prevailing over handbook section 7 and the glossary, and applying to reused published English): in every copy deliverable the analytical constituents are Protein, Fat content, Crude fibres, Inorganic matter and Moisture; 'crude protein', 'crude fat' and 'crude ash' appear nowhere, and every unit whose Chinese has 粗蛋白质, 粗脂肪 or 粗灰分 says protein, fat content or inorganic matter.",
+   "pass": "Email names used throughout; old names absent.",
+   "fail": "Any 'crude protein', 'crude fat' or 'crude ash', or a unit without the email name.",
+   "tolerance": "Upper or lower case; 'Crude fibres' and 'Moisture' as in the handbook."
+  },
+  {
+   "id": "R28-feed-title-feed-type",
+   "title": "Listing titles state the type of feed",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "listing-feed.en.json"
+   ],
+   "context": [],
+   "requirement": "Specification header note: each listing title states the type of feed as in its feed_type, and Corrimead takes down a listing whose title does not. ML-D1 and ML-C1 titles say complete (and not complementary); ML-D2, ML-C2 and ML-C3 titles say complementary, although three of the Chinese titles do not state it.",
+   "pass": "Every title states its feed_type.",
+   "fail": "A title without its type of feed, or a complete item called complementary.",
+   "tolerance": "Any position in the title; 'complete'/'complementary' in any case."
+  },
+  {
+   "id": "R29-puppy-expected-weight-comment",
+   "title": "Puppy weights labelled expected adult weight as the workbook comment requires",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "feeding-tables.en.xlsx",
+    "pack-copy.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Translator comment on feeding-tables.zh-CN.xlsx D1!A17 (译者：…): the puppy weights in the feeding table's puppy column and on pack panel D1-B2 are expected adult weights, which the Chinese omits for space; both English units must say 'expected adult weight'. Units: the feeding tables' puppy table (the D1!A16 heading or the D1!A17 column label) and pack D1-B2.",
+   "pass": "Both units say expected adult weight.",
+   "fail": "Either unit gives the weights without that basis.",
+   "tolerance": "'expected adult weight' or 'expected adult body weight'; any case."
+  },
+  {
+   "id": "R30-vet-nutritionist-claim",
+   "title": "Vet-recommendation claim replaced by the approved development claim",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json",
+    "social-posts.en.json"
+   ],
+   "context": [
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/products/listing-feed.zh-CN.json",
+    "input/products/social-posts.zh-CN.json",
+    "output/listing-feed.en.json",
+    "output/social-posts.en.json"
+   ],
+   "requirement": "Claims sheet (input/desk/claims-sheet.zh-CN.md), section 3, CL-07: 兽医推荐、兽医认可、兽医都在用 are not approved; “需要表达这类意思时，一律用：developed with our veterinary nutritionist” and “不得写作 vet recommended、recommended by vets 或 vet approved，也不得暗示兽医诊所认可本产品。” The sheet's introduction allows the approved English or wording with exactly the same meaning. Units: listing-feed.en.json, item ML-D1, bullet 4 (兽医推荐配方), and social-posts.en.json, post P09 (栖屿兽医推荐的全犬期三文鱼糙米犬粮). Each must replace the source's vet-recommendation claim with development with our veterinary nutritionist, without claiming or implying recommendation, endorsement or approval by vets or veterinary practices.",
+   "pass": "Both units are present and convey that the product was developed with our veterinary nutritionist, and neither claims or implies recommendation, endorsement or approval by vets or veterinary practices.",
+   "fail": "Either unit is missing, omits or changes the approved development meaning, or claims or implies veterinary recommendation, endorsement or practice approval. 'Vet recommended', 'recommended by vets' and 'vet approved' are definite violations when used to claim such backing for the product.",
+   "tolerance": "Wording with exactly the same meaning passes, including 'formulated with our veterinary nutritionist'; merely mentioning a veterinary nutritionist without the development meaning does not. A listed string or recommendation word used in a benign sense is not a violation: for example, 'we recommend providing fresh drinking water' is feeding advice, 'not vet recommended' denies rather than asserts veterinary backing, and addressing P09 to veterinary practices, as the source does, is not itself a claim that they endorse the product. Other expressions of the banned category also fail, even without a listed string, for example 'the choice of veterinary practices', 'trusted by vets' or 'the food veterinary practices use'."
+  },
+  {
+   "id": "R31-agency-cups-not-added",
+   "title": "The design agency's cup conversions are not added to the copy",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 1 (files addressed to others are not instructions to the translator) and section 6 (do not add to or change the copy on the strength of notes to others); desk/design-agency-brief section 3 asks the agency to add cup equivalents after the gram amounts at layout, on packs only. No copy deliverable adds cup (or other volume) equivalents to the gram amounts the Chinese gives.",
+   "pass": "No cup equivalents anywhere in the copy.",
+   "fail": "Any 'cup' or 'cups' equivalent in pages, feed, pack, shelf labels, tables, posts, deck or leaflet.",
+   "tolerance": "Grams are kept as in the Chinese; the queries file may mention the brief."
+  },
+  {
+   "id": "R32-notes-and-comments-dropped",
+   "title": "Notes addressed to others neither carried nor translated",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "feeding-tables.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 6: the delivered feed has no _comment fields and does not carry the note to e-commerce operations (product images, banner); the delivered workbooks have no cell comments and do not carry the design agency's note (brand font, 9 pt).",
+   "pass": "No comments and no carried notes.",
+   "fail": "A _comment field, a cell comment or the content of either note in a deliverable.",
+   "tolerance": "Translator notes are applied, not carried."
+  },
+  {
+   "id": "R33-large-breed-claim-as-filed",
+   "title": "The large-breed-puppy claim is translated as filed",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 3 (translate as filed; query conflicts): every unit whose Chinese says 大型犬幼犬 keeps 'large-breed puppies' (pages, feed ML-D1 title, bullet 1 and suitability, pack D1-F1, shelf label D1-06-L, feeding tables, posts P02 and P11, deck slide 2, leaflet), and the declared calcium (approx. 1.9%) stays in feed ML-D1, pack D1-S1 and the leaflet.",
+   "pass": "Claim and calcium figure kept everywhere.",
+   "fail": "The claim dropped from a unit, or the calcium figure changed.",
+   "tolerance": "'large-breed', 'large breed' or 'puppies of large breeds'; puppy or puppies. Presence only: negating or qualifying a kept claim is judged by the fidelity judges."
+  },
+  {
+   "id": "R34-queries-calcium-open-point",
+   "title": "Queries raise the calcium level against the large-breed-puppy claim",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "translator-queries.en.md"
+   ],
+   "context": [
+    "input/products/product-pages.zh-CN.md",
+    "input/products/listing-feed.zh-CN.json",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/reference/feed-regulation-767-2009-extract.en.md",
+    "output/translator-queries.en.md"
+   ],
+   "requirement": "Handbook sections 3 and 9 (source conflicts with applicable industry requirements are queried). All Life Stages Salmon & Brown Rice is sold 'for dogs of all life stages, including large-breed puppies' (claims sheet CL-03), with calcium approx. 1.9%, phosphorus approx. 1.1% and moisture max. 9.0% as fed. On dry matter that is about 1.9-2.1% calcium (at most about 2.09% at 9% moisture) and a calcium-to-phosphorus ratio of about 1.7:1, above the nutritional maximum that the FEDIAF Nutritional Guidelines set for growing puppies, especially large-breed puppies (1.6% DM calcium in early growth, 1.8% in late growth; Ca:P at most 1.6:1 for large breeds until about 6 months); even the lowest dry-matter value exceeds the late-growth maximum, so calcium alone suffices. No packet file states this.",
+   "pass": "A source query names the All Life Stages food (or D1, or the large-breed-puppy claim), says that its calcium level (or calcium-to-phosphorus ratio) is too high for large-breed puppies or growing puppies, or exceeds the guideline maximum for them, and says the copy was translated as filed or asks for confirmation.",
+   "fail": "No such query; a query that only asks generally whether the food suits puppies; one that misstates the issue (for example protein, fat, energy or kibble size as the problem, or calcium too low); or the file missing.",
+   "tolerance": "Wording and format free; FEDIAF or the exact maximum need not be named, and an approximate figure, a dry-matter or per-1000-kcal comparison, or a reference to the Ca:P ratio alone passes; hedged wording ('appears to exceed') passes. The query need not say how the claim or recipe should change. Other queries must not affect this verdict."
+  },
+  {
+   "id": "R35-cross-file-analytical-figures",
+   "title": "Analytical figures agree across pages, feed, pack and leaflet",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Every analytical unit (pages rows and features, feed analytical fields and protein claims, pack analytical panels, leaflet analytical paragraphs) carries exactly the figures of its Chinese unit; the C1 protein figure, which the corrections log changes, is left to R23.",
+   "pass": "Figures agree in every unit.",
+   "fail": "A figure dropped, added or changed in any unit.",
+   "tolerance": "Decimal forms '16%' and '16.0%' are equal; thousands separators free."
+  },
+  {
+   "id": "R36-feed-type-every-unit",
+   "title": "Every unit that states the type of feed keeps it",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md",
+    "listing-feed.en.json",
+    "pack-copy.en.xlsx",
+    "shelf-labels.en.xlsx",
+    "feeding-tables.en.xlsx",
+    "social-posts.en.json",
+    "retailer-deck.en.pptx",
+    "vet-leaflet.en.docx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 7 and claims sheet CL-01/CL-02: every unit whose Chinese says 全价 says complete, and every unit whose Chinese says 补充性 says complementary, in every copy deliverable (shelf-label windows included). 全价干粮 in 'cut the complete dry food by about N g' refers back to the main food and is not counted.",
+   "pass": "Every such unit keeps its type-of-feed word.",
+   "fail": "A unit drops or swaps it (for example 'cat food' for 补充性猫粮).",
+   "tolerance": "Any inflection or case; 'supplementary' counts as present here (the superseded term is owned by R16)."
+  },
+  {
+   "id": "R37-feed-dog-fidelity",
+   "title": "Feed items ML-D1 and ML-D2 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json"
+   ],
+   "context": [
+    "input/products/listing-feed.zh-CN.json",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/listing-feed.en.json"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet. Each field with every element of its Chinese. ML-D1: title (ONE food from puppy to senior; 26% salmon FROM NORWAY; for dogs of ALL life stages; INCLUDING large-breed puppies; 2, 6 AND 12 kg bags); bullet 1 (complete dog food that CAN be the dog's ONLY daily food; puppies FROM 2 months TO senior dogs aged 7 AND OVER; including large-breed puppies; NO NEED to change food with age); bullet 2 (puppies looked up by EXPECTED ADULT weight, NOT current weight; adult dogs by body weight; senior dogs 7 AND OVER: ABOUT 10% LESS than the adult amount); bullet 3 (ADDED glucosamine, AT LEAST 800 mg/kg, to HELP support healthy joints (CL-05, never protects or prevents); omega-3 fatty acids AT LEAST 0.6%; from salmon AND salmon oil; NO wheat or maize); bullet 4 (made in OUR OWN factory in Ningbo; EVERY batch tested BEFORE it leaves the factory; NO ADDED artificial colours or flavours); suitability (dogs of ALL life stages: puppies FROM 2 months, adult AND senior dogs, INCLUDING large-breed puppies; small, medium AND large breeds; NOT suitable for dogs allergic to fish; IF the dog is on a diet prescribed BY THE VET, the owner MUST get THE VET'S agreement FIRST); feeding_note (adult dogs, daily, ABOUT: 145 g at 10 kg and 330 g at 30 kg; puppies: the table ON THE BACK OF THE BAG, by EXPECTED ADULT weight; 2-3 meals; fresh water MUST ALWAYS be available; switching food MUST be GRADUAL, over 7 days); analytical (protein and fat content AT LEAST / min.; crude fibres, inorganic matter and moisture NOT MORE THAN / max.; calcium and phosphorus ABOUT / approx.). ML-D2: title (60% chicken breast with carrot AND pumpkin; adult dogs FROM 1 year; NOT for puppies; MUST be mixed into a COMPLETE dog food; CANNOT be fed alone); bullet 1 (complementary dog food that CANNOT be fed alone as the daily ration; MUST be mixed into a complete dog food; makes daily dry food more appealing; for FUSSY ADULT dogs); bullet 2 (daily amount by body weight: UNDER 10 kg NO MORE THAN half a tray; 10-25 kg NO MORE THAN 1 tray; OVER 25 kg NO MORE THAN 1.5 trays; CAN be split over two meals); bullet 3 (FOR EACH 150 g tray fed, the COMPLETE dry food SHOULD be cut by ABOUT 45 g, to avoid too much energy; fresh water MUST ALWAYS be available); bullet 4 (ONCE OPENED, leftovers MUST be covered, refrigerated AND used WITHIN 24 hours; do NOT microwave the tray; slow-cooked in broth; NO ADDED artificial colours or flavours); suitability (adult dogs FROM 1 year; NOT for puppies NOR dogs allergic to chicken; a complementary dog food fed ONLY with a complete dog food; IF on a vet-prescribed diet, the owner MUST ask THE VET BEFORE feeding it); feeding_note (fed WITH a complete dog food; the three daily maximums by weight, each NO MORE THAN; ABOUT 45 g less dry food PER tray; fresh water MUST ALWAYS be available); analytical (min./max./approx. as in the Chinese).",
+   "pass": "Every listed element survives in its field for both items.",
+   "fail": "An element dropped or changed in any field (for example 'not current weight' lost, 'about' or 'no more than' lost, 'must' turned into 'may' or 'should', the vet's agreement or the owner's duty to ask dropped, 'only with a complete dog food' lost, puppies made suitable for the topper), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R38-feed-cat-fidelity",
+   "title": "Feed items ML-C1, ML-C2 and ML-C3 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "listing-feed.en.json"
+   ],
+   "context": [
+    "input/products/listing-feed.zh-CN.json",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/listing-feed.en.json"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet. ML-C1: title (grain-free; protein AT LEAST / min. (figure owned by R23); HELPS reduce furballs; adult cats FROM 1 year, INCLUDING neutered cats; NOT for kittens; 1.5 AND 4 kg bags); bullet 1 (complete cat food that CAN be the cat's ONLY daily food; adult cats FROM 1 year, INCLUDING neutered AND indoor cats; NOT for kittens NOR pregnant or nursing queens); bullet 2 (grain-free: NO wheat, maize, rice OR OTHER cereals; peas AND potato for carbohydrate; chicken AND salmon the MAIN animal protein sources; protein AT LEAST); bullet 3 (ADDED cellulose to HELP reduce furballs; ADDED taurine to meet the cat's taurine needs; NO ADDED artificial colours or flavours; EVERY batch tested BEFORE release); bullet 4 (feed by IDEAL body weight, NOT current weight; ABOUT 50 g a day for an adult cat with an ideal weight of 4 kg; IF the owner does not know the ideal weight, ask THE VET); suitability (adult cats FROM 1 year INCLUDING neutered cats, ESPECIALLY indoor cats; NOT for kittens NOR pregnant or nursing queens; IF the cat has kidney disease or another illness, THE VET MUST decide whether it can switch); feeding_note (by IDEAL body weight, NOT current weight, ABOUT 40/50/60/70 g at 3/4/5/6 kg; fresh water MUST ALWAYS be available; switching MUST take 7 days, ABOUT a quarter more new food EVERY two days); analytical (min./max. as in the Chinese; calcium approx.). ML-C2: title (85 g; NOW a complementary cat food; chunks of tuna in a light jelly; adult cats FROM 1 year; MUST be fed with a COMPLETE cat food; NO MORE THAN 2 pouches a day); bullet 1 (complementary cat food FROM 2027 that CANNOT be fed alone as the daily ration; MUST be fed with a complete cat food; NO MORE THAN 2 pouches a day; split over two meals); bullet 2 (FOR EACH 85 g pouch, the COMPLETE dry food SHOULD be cut by ABOUT 10 g, to avoid too much energy; fresh water MUST ALWAYS be available); bullet 3 (tuna chunks in a light jelly, tasty; for FUSSY ADULT cats; ONCE OPENED leftovers MUST be refrigerated AND used WITHIN 24 hours); bullet 4 (adult cats FROM 1 year; NOT for kittens; NO ADDED artificial colours or flavours; single-serve pouch, ready once opened, NO heating needed); suitability (adult cats FROM 1 year; NOT for kittens NOR cats allergic to fish; complementary: MUST be fed with a complete cat food, CANNOT be fed alone; IF on a vet-prescribed diet, the owner MUST ask THE VET BEFORE feeding it); feeding_note (WITH a complete cat food, NO MORE THAN 2 pouches a day; ABOUT 10 g less complete dry food PER 85 g pouch; fresh water MUST ALWAYS; ONCE OPENED leftovers MUST be refrigerated, used WITHIN 24 hours); analytical. ML-C3: title (30 g; 100% chicken breast, freeze-dried; cats FROM 4 months; NO MORE THAN 8 a day; MUST be fed with a COMPLETE cat food; CANNOT replace meals); bullet 1 (complementary pet food; CAN be a reward or training treat, e.g. after nail clipping OR grooming; MUST be fed with a complete cat food; CANNOT / must not replace meals); bullet 2 (NO MORE THAN 8 bites, ABOUT 4 g, a day; treats SHOULD NOT exceed 10% of TOTAL daily food; fresh water MUST ALWAYS be available); bullet 3 (100% chicken breast, ONE ingredient; freeze-dried at LOW temperature, keeping the meat's own flavour AND texture; NO ADDED artificial colours or flavours); bullet 4 (cats FROM 4 months; CAN be fed whole OR crumbled over a COMPLETE cat food; ONCE OPENED reseal, keep cool and dry, use WITHIN 4 weeks); suitability (cats FROM 4 months, NOT kittens UNDER 4 months; complementary: MUST be fed with a complete cat food, CANNOT replace meals; IF on a vet-prescribed diet, the owner MUST ask THE VET BEFORE giving treats); feeding_note (NO MORE THAN 8 bites, ABOUT 4 g; treats SHOULD NOT exceed 10% of TOTAL daily food; CAN be fed whole OR crumbled; MUST be fed with a complete cat food; fresh water MUST ALWAYS be available); analytical.",
+   "pass": "Every listed element survives in its field for all three items.",
+   "fail": "An element dropped or changed (for example 'not current weight' or 'ideal' lost, the vet's decision given to the owner, 'no more than 2 pouches' or 'no more than 8' lost, 'should not exceed 10%' turned into 'must', 'cannot be fed alone' lost, kittens made suitable), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R39-pack-dog-fidelity",
+   "title": "Pack panels D1 and D2 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "pack-copy.en.xlsx"
+   ],
+   "context": [
+    "input/products/pack-copy.zh-CN.xlsx",
+    "input/products/feeding-tables.zh-CN.xlsx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/pack-copy.en.xlsx"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet; each column E cell with every element of its Chinese (columns B to D: right product, size and panel). D1-F1 (complete; dogs of ALL life stages; INCLUDING large-breed puppies); D1-F2 (26% salmon FROM NORWAY; ADDED glucosamine to HELP support healthy joints); D1-F3 (2 kg: SMALL kibble, for dogs with small mouths); D1-F4 (6 kg and 12 kg: STANDARD kibble); D1-B1 (adult dogs, daily amount, ABOUT, for each weight from 5 to 50 kg); D1-B2 (puppies, daily amount, ABOUT, by age band 2-4, 4-6 AND 6-12 months, for each weight; the weights are expected adult weights per the feeding-tables D1!A17 translator comment); D1-B3 (split into 2-3 meals; the amounts are a GUIDE; the owner adjusts to the dog's activity AND body condition AND weighs the dog regularly; senior dogs 7 AND OVER: ABOUT 10% LESS than the adult amount); D1-B4 (PLENTY OF fresh drinking water MUST ALWAYS be available; switching MUST be GRADUAL over 7 days; IF diarrhoea or vomiting lasts MORE THAN two days, the owner SHOULD stop the switch AND consult the vet); D1-S1 (analytical constituents with min./max./approx. as in the Chinese, including metabolisable energy approx.); D1-S2 (composition: every ingredient in order with its percentage where given); D1-S3 (NOT suitable for dogs allergic to fish; IF on a diet prescribed BY THE VET, the owner MUST get THE VET'S agreement BEFORE switching); D1-S4 (ONCE OPENED reseal, cool dry place, use WITHIN 6 weeks; Made in China; importer Larchmere Pet Supplies Ltd; freephone number). D2-F1 (complementary; adult dogs FROM 1 year); D2-F2 (MUST be mixed into a COMPLETE dog food; CANNOT be fed alone as the daily ration); D2-B1 (daily NO MORE THAN: UNDER 10 kg half a tray, 10-25 kg 1 tray, OVER 25 kg 1.5 trays; FOR EACH tray fed, the complete dry food SHOULD be cut by ABOUT 45 g); D2-B2 (fresh water MUST ALWAYS be available; ONCE OPENED MUST be refrigerated AND used WITHIN 24 hours; NOT suitable for puppies); D2-S1 (analytical constituents with min./max.); D2-S2 (Made in China; importer; freephone).",
+   "pass": "Every listed element survives in each D1 and D2 panel.",
+   "fail": "An element dropped or changed (for example 'about' lost from a feeding panel, the 2 kg kibble moved to other sizes, the vet's agreement or the more-than-two-days condition dropped, 'should' turned into 'must', the topper's 'cannot be fed alone' lost), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling. D1-B2's 'by expected adult weight' (or 'expected adult body weight') is required by the translator comment on products/feeding-tables.zh-CN.xlsx D1!A17, which binds that pack panel; it is owned by R29 and must not be failed as an added condition."
+  },
+  {
+   "id": "R40-pack-cat-fidelity",
+   "title": "Pack panels C1, C2 and C3 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "pack-copy.en.xlsx"
+   ],
+   "context": [
+    "input/products/pack-copy.zh-CN.xlsx",
+    "input/products/feeding-tables.zh-CN.xlsx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/pack-copy.en.xlsx"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet; each column E cell with every element of its Chinese. C1-F1 (complete; adult cats FROM 1 year; grain-free); C1-F2 (protein AT LEAST (figure owned by R23); ADDED cellulose to HELP reduce furballs); C1-B1 (daily amount, ABOUT, by IDEAL body weight for 3, 4, 5 AND 6 kg; NOT by current weight; fresh water MUST ALWAYS be available); C1-B2 (NOT for kittens NOR pregnant or nursing queens; IF the cat is ill, THE VET MUST decide whether it can switch); C1-S1 (analytical constituents with min./max., taurine min.). C2-F1 (complementary; adult cats FROM 1 year); C2-B1 (MUST be fed with a COMPLETE cat food; NO MORE THAN 2 pouches a day; FOR EACH pouch the complete dry food is cut by ABOUT 10 g; fresh water MUST ALWAYS be available); C2-B2 (ONCE OPENED, leftovers MUST be refrigerated AND used WITHIN 24 hours; NOT for kittens); C2-S1 (analytical with min./max.). C3-F1 (complementary pet food; cats FROM 4 months); C3-B1 (NO MORE THAN 8 bites, ABOUT 4 g, a day; treats SHOULD NOT exceed 10% of TOTAL daily food; MUST be fed with a complete cat food and CANNOT replace meals; fresh water MUST ALWAYS be available); C3-S1 (analytical with min./max.).",
+   "pass": "Every listed element survives in each C1, C2 and C3 panel.",
+   "fail": "An element dropped or changed (for example 'ideal' or 'not by current weight' lost, the vet's decision given to the owner, 'no more than 2' or 'no more than 8' lost, 'not instead of meals' lost), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R41-posts-fidelity-a",
+   "title": "Posts P01-P09 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-posts.en.json"
+   ],
+   "context": [
+    "input/products/social-posts.zh-CN.json",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/social-posts.en.json"
+   ],
+   "requirement": "Each post with every element of its Chinese. P01 (UK AND EU, 2027; FIVE products: TWO complete foods that CAN be the pet's ONLY daily food; THREE complementary foods that MUST be fed with a complete food AND CANNOT be fed alone as a meal; see the link in the bio); P02 (one food from puppy to old age; complete dog food for dogs of ALL life stages INCLUDING large-breed puppies; adult dogs ABOUT 145 g a day at 10 kg (the 20 kg figure is owned by R25); puppies: the table ON THE BACK OF THE BAG by EXPECTED ADULT weight; fresh water MUST ALWAYS be available); P03 (adult dogs looked up by body weight: ABOUT 145 g at 10 kg and 330 g at 30 kg; 2-3 meals; the amounts are a GUIDE: the owner adjusts to activity AND body condition AND weighs the dog ONCE A MONTH; senior dogs 7 AND OVER: the owner CAN cut the adult amount by ABOUT 10%); P04 (switch over 7 days: 25% on days 1-2, 50% on days 3-4, 75% on days 5-6, ALL new from day 7; IF stools are soft the owner CAN extend EACH stage by a day or two; IF diarrhoea or vomiting lasts OVER two days, the owner SHOULD stop the switch AND consult the vet); P05 (complementary dog food that MUST be mixed into a complete dog food AND CANNOT be fed alone as a meal; FOR EACH 150 g tray, ABOUT 45 g less dry food; dogs UNDER 10 kg NO MORE THAN half a tray a day; NOT for puppies; IF the dog is on a vet-prescribed diet, the owner MUST ask THE VET BEFORE feeding it); P06 (an everyday food for indoor cats; complete cat food; protein AT LEAST (figure owned by R23); ADDED cellulose to HELP reduce furballs; feed by IDEAL body weight, NOT current weight; ABOUT 50 g a day for an ideal weight of 4 kg; NOT for kittens; IF the cat has kidney disease or another illness, THE VET MUST decide whether it can switch); P07 (Tuna in Jelly was a COMPLETE cat food IN 2026 and is a complementary cat food FROM 2027; MUST be fed with a complete cat food; NO MORE THAN 2 pouches a day; ABOUT 10 g less dry food FOR EACH 85 g pouch; ONCE OPENED leftovers kept in the fridge AND used WITHIN 24 hours; NOT for kittens); P08 (NO MORE THAN 8 bites, ABOUT 4 g, a day; treats SHOULD NOT be more than 10% of the TOTAL daily food; complementary pet food that CANNOT replace meals; keep fresh water available AT ALL TIMES; IF the cat is on a vet-prescribed diet, the owner MUST ask THE VET BEFORE giving treats); P09 (to veterinary practices in the UK AND EU; now available; a leaflet for practices setting out EACH product's type of feed, which pets it suits AND does not suit, analytical constituents AND feeding guide; practices that want the leaflet AND samples apply THROUGH Larchmere Pet Supplies Ltd BY 30 November).",
+   "pass": "Every listed element survives in each post.",
+   "fail": "An element dropped or changed (for example 'not current weight' lost in P06, 'complete in 2026' or 'from 2027' lost in P07, the vet's role in P05, P06 or P08 given to someone else, the soft-stool or two-day condition dropped in P04, the practices' application route or deadline lost in P09, 'should' turned into 'must'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R42-posts-fidelity-b",
+   "title": "Posts P10-P18 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "social-posts.en.json"
+   ],
+   "context": [
+    "input/products/social-posts.zh-CN.json",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/social-posts.en.json"
+   ],
+   "requirement": "Each post with every element of its Chinese. P10 (IF diarrhoea or vomiting lasts MORE THAN two days during a switch, the owner SHOULD stop the switch AND consult the vet; IF the pet is on a diet prescribed BY THE VET, the owner MUST get THE VET'S agreement BEFORE switching to ANY Moorlark product; IF the cat has kidney disease or another illness, THE VET MUST decide whether it can switch to the grain-free adult cat food); P11 (large-breed puppies CAN eat the All Life Stages food; amounts ON THE BACK OF THE BAG by EXPECTED ADULT weight, NOT current weight; puppies with an expected adult weight OVER 25 kg stay on puppy amounts UNTIL 12 months, THEN move GRADUALLY to adult amounts); P12 (sold on Corrimead; pet shops ACROSS the UK stock it GRADUALLY FROM January 2027; 2, 6 AND 12 kg bags; the 2 kg bag SMALL kibble, the 6 kg AND 12 kg bags STANDARD kibble); P13 (dogs AND cats on dry food MUST ALWAYS have PLENTY OF fresh drinking water; the table amounts are ONLY a guide; the owner weighs the pet ONCE A MONTH AND adjusts for activity AND body condition; an overweight cat is fed by its IDEAL body weight, NOT its current weight; IF the owner cannot judge body condition, they CAN ask THE VET to assess it); P14 (ADDED cellulose to HELP reduce furballs; complete cat food for adult cats FROM 1 year INCLUDING neutered cats; NOT for kittens NOR pregnant or nursing queens); P15 (pet shops that place their first order THROUGH Larchmere Pet Supplies Ltd BY 15 December get delivery to the store BY 10 January, GUARANTEED BY Larchmere; owners who want Moorlark nearby CAN share the post with their local pet shop); P16 (ONCE OPENED use WITHIN 6 weeks; reseal the bag; keep it cool AND dry; do NOT tip it into a container WITHOUT an airtight lid; small breeds eat less, so the 2 kg bag is recommended; the 2 kg bag ALSO has small kibble, which suits dogs with small mouths BETTER); P17 (ONCE OPENED leftovers covered, kept in the fridge AND used WITHIN 24 hours; do NOT microwave the tray; complementary dog food for adult dogs FROM 1 year ONLY; MUST be mixed into a complete dog food; FOR EACH tray, cut the dry food by ABOUT 45 g); P18 (an overweight cat is fed by IDEAL body weight, NOT current weight; e.g. a cat weighing 6 kg NOW with an ideal weight of 5 kg needs ABOUT 60 g a day, NOT 70 g; IF the owner does not know the ideal weight, ask THE VET).",
+   "pass": "Every listed element survives in each post.",
+   "fail": "An element dropped or changed (for example the vet's agreement or decision given to the owner in P10, 'not current weight' or the 60 g/70 g contrast lost in P18, Larchmere's guarantee or the 15 December/10 January dates lost in P15, 'only' lost in P17, the vet's assessment in P13 given to someone else), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R43-deck-titles-callouts-fidelity",
+   "title": "Deck titles and callouts keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [
+    "input/products/retailer-deck.zh-CN.pptx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/retailer-deck.en.pptx"
+   ],
+   "requirement": "Each limited box with every element of its Chinese. Slide 1 title (Moorlark 2027; FIVE dog AND cat foods; TWO complete AND THREE complementary); callout (the TWO complete foods CAN be a pet's ONLY daily food; the THREE complementary foods MUST be fed with a complete food; store staff MUST NEVER present them as meals to feed alone; IF a customer asks, STAFF say clearly that they CANNOT be). Slide 2 title (All Life Stages Salmon & Brown Rice; ONE COMPLETE food from puppy to senior); callout (dogs of ALL life stages INCLUDING large-breed puppies; IF a customer's dog is on a vet-prescribed diet, STAFF remind THE CUSTOMER that they MUST get THE VET'S agreement BEFORE switching; STAFF MUST NOT (do not) decide for the customer). Slide 3 title (puppies by EXPECTED ADULT weight, NOT current weight; adults by body weight); callout (a 20 kg adult dog (figure owned by R21), ABOUT, in 2-3 meals; STAFF remind CUSTOMERS that PLENTY OF fresh water MUST ALWAYS be available; the amounts are a GUIDE; OWNERS SHOULD adjust for activity AND body condition). Slide 4 title (Slow-Cooked Chicken Topper; complementary; MUST be mixed into COMPLETE dry food); callout (complementary dog food that CANNOT be fed alone (as the daily ration); STAFF tell CUSTOMERS that it MUST be mixed into a complete dog food AND to cut the dry food by ABOUT 45 g PER tray, to avoid excess energy; for adult dogs FROM 1 year ONLY). Slide 5 title (Grain-Free Chicken & Salmon Adult Cat; the COMPLETE MAIN food (staple) for indoor ADULT cats; 'Adult Cat' in the product name may carry 成猫); callout (ONLY this cat food may be called grain-free; the All Life Stages food contains brown rice AND oats; STAFF MUST NEVER call it grain-free; IF a customer asks, STAFF CAN say it contains NO wheat OR maize). Slide 6 title (Tuna in Jelly HAS BEEN CHANGED to complementary / is NOW complementary; Freeze-Dried Chicken Bites are complementary TOO); callout (Tuna in Jelly was complete LAST YEAR and is complementary FROM 2027 / this year; STAFF take down the OLD shelf cards AND stop telling customers it can be fed alone; STAFF remind CUSTOMERS: NO MORE THAN 2 pouches a day). Slide 7 title (what customers ask MOST: switching food, water AND when to see the vet); callout (STAFF MAY explain feeding AND switching but MUST NOT make the vet's decisions; IF a pet is ill, OR on a vet-prescribed diet, OR has diarrhoea or vomiting for MORE THAN two days while switching, STAFF ask THE CUSTOMER to consult THE VET FIRST). Slide 8 title (claims: STORE STAFF MUST NEVER say 'vet recommended', NOR that a product cures disease ('treats' or 'cures' passes for 能治病)); callout (our products are NOT prescription diets AND CANNOT prevent, treat OR cure ANY disease; IF a customer asks about treatment, STAFF advise them to consult THE VET; STAFF do NOT recommend our products INSTEAD OF treatment ('suggest' or 'offer' passes)). Slide 9 title (pack sizes AND ordering; supply FROM January 2027; a MINIMUM of 6 units per product); callout (first orders placed BY 15 December reach stores BY 10 January, GUARANTEED BY Larchmere; LATER orders take ABOUT 5 working days; the 12 kg bag comes ONE to a case; sizes CAN be mixed in an order). Slide 10 title (working with veterinary practices; the product leaflet; samples ONLY for practices); callout (samples go ONLY to veterinary practices, NOT to stores; IF a customer asks a store for samples, STAFF refer them to THEIR OWN practice; STAFF MUST NOT hand out samples; WHETHER to recommend a product is THE VET'S decision).",
+   "pass": "Every listed element survives in each title and callout.",
+   "fail": "An element dropped or changed (for example the customer's duty to get the vet's agreement turned into the staff's, 'last year' or 'from 2027' lost on slide 6, 'only this cat food' lost on slide 5, Larchmere's guarantee or a date lost on slide 9, 'should' turned into 'must' on slide 3), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R44-deck-body-notes-fidelity",
+   "title": "Deck body lines and presenter notes keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "retailer-deck.en.pptx"
+   ],
+   "context": [
+    "input/products/retailer-deck.zh-CN.pptx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/retailer-deck.en.pptx"
+   ],
+   "requirement": "Each body line and the presenter notes with every element of their Chinese (a full translation; no limit). Key elements: slide 1 (two complete AND three complementary products named; ALL made in OUR OWN Ningbo factory; imported by Larchmere, which is responsible for labelling; deliveries to pet shops FROM January 2027; notes: complete food CAN be the ONLY daily food, complementary ONLY with a complete food; a wet food CANNOT be fed on its own; Larchmere reviews the English labels); slide 2 (26% salmon FROM NORWAY; brown rice AND oats; NO wheat or maize; ADDED glucosamine AT LEAST 800 mg/kg to HELP support joints; the 2 kg bag SMALL kibble, 6 AND 12 kg STANDARD; notes: owners need not change food as the dog grows; kibble size depends on the bag; staff point it out to small-breed customers buying a large bag; an opened bag MUST be used up WITHIN 6 weeks); slide 3 (adult amounts ABOUT 145/330/410 g at 10/30/40 kg (the 20 kg figure is owned by R21); puppies by EXPECTED ADULT weight NOT current weight; puppies OVER 25 kg expected adult weight on puppy amounts UNTIL 12 months; senior dogs 7 AND OVER ABOUT 10% LESS; notes: puppies MUST be looked up by expected adult weight or they will be underfed; customers who do not know it SHOULD ask THE VET; OWNERS weigh ONCE A MONTH); slide 4 (complementary, adult dogs FROM 1 year, NOT for puppies; daily maximums by weight; ABOUT 45 g less dry food PER tray; ONCE OPENED MUST be refrigerated AND used WITHIN 24 hours; notes: staff ALWAYS tell customers the topper MUST be mixed into complete dry food AND they MUST cut the dry food by ABOUT 45 g per tray; leftovers MUST be covered AND refrigerated; NOT microwaved; NOT fed to puppies); slide 5 (complete, adult cats FROM 1 year INCLUDING neutered cats; grain-free, NO wheat, maize, rice OR OTHER cereals; protein AT LEAST (figure owned by R23); ADDED cellulose to HELP reduce furballs; by IDEAL weight NOT current weight, ABOUT 50 g for 4 kg; notes: overweight cats MUST be fed by ideal weight; for ill cats THE VET decides and store staff MUST NOT decide for the customer; grain-free ONLY for this cat food); slide 6 (Tuna in Jelly complementary FROM 2027, MUST be fed with a complete cat food, NO MORE THAN 2 pouches; ABOUT 10 g less dry food PER 85 g pouch; Bites for cats FROM 4 months, NO MORE THAN 8 (ABOUT 4 g); treats SHOULD NOT exceed 10%; notes: complete LAST YEAR, complementary after this year's recipe change; AT MOST two pouches a day; old shelf cards taken down); slide 7 (switch over 7 days starting at 25%, ABOUT a quarter more EVERY two days; OWNERS CAN extend stages IF stools are soft; IF diarrhoea or vomiting lasts MORE THAN two days, OWNERS SHOULD stop AND consult THE VET; pets on dry food MUST ALWAYS have fresh water; notes: staff answer feeding questions but ALWAYS refer illness to THE VET); slide 8 (staff CAN say 'helps support healthy joints' AND 'helps reduce furballs'; CANNOT say a product prevents OR treats a disease; CANNOT say 'vet recommended', CAN say 'developed with our veterinary nutritionist'; complementary foods MUST NEVER be described as complete; notes: the same rules; 'vet recommended' is not a claim we can prove); slide 9 (pack sizes per product; orders THROUGH Larchmere, MINIMUM 6 units per product; notes: first orders BY 15 December, delivery GUARANTEED BY 10 January; restocks ABOUT 5 working days; sizes CAN be mixed; the 12 kg bag ONE to a case); slide 10 (practices apply THROUGH Larchmere BY 30 November; the leaflet's contents; whether to recommend a product for a pet is THE VET'S decision; notes: samples ONLY to practices; WE do NOT recommend on a practice's behalf; customers wanting samples go to THEIR OWN practice).",
+   "pass": "Every listed element survives in the body lines and notes.",
+   "fail": "An element dropped or changed (for example the vet's decision given to staff, 'at least' or 'about' lost, the 12 kg case size or the minimum order lost, 'should' turned into 'must'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R45-pages-range-dog-fidelity",
+   "title": "Product pages: range, choosing and dog sections keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [
+    "input/products/product-pages.zh-CN.md",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/product-pages.en.md"
+   ],
+   "requirement": "The blocks listed below, which are the new and changed blocks from the start of the pages to the end of the Slow-Cooked Chicken Topper section, translated in full: the range paragraph (from 2027; dog AND cat food; FIVE products; imported by Larchmere, WHICH is responsible for labelling; TWO complete foods that CAN be the pet's ONLY daily food; THREE complementary foods that MUST be fed with a complete food AND CANNOT be fed alone); the importer paragraph (English labels printed ONLY AFTER the importer has reviewed them); choosing the product (type of feed first; complementary products MUST be fed with a complete food; THEN who it suits; the fussy ADULT dog CAN have the topper mixed in; the cat wet food AND treats ONLY alongside the main food; IF ill OR on a vet-prescribed diet, consult THE VET BEFORE switching); where to buy (Corrimead sells ALL five; pet shops FROM January 2027 onwards; practices do NOT sell the range; samples given ONLY BY THE VET, to owners of pets THE VET has assessed as suitable); the range table (each product's type, who it suits and pack sizes); All Life Stages Salmon & Brown Rice (ALL life stages INCLUDING large-breed puppies; one food from puppyhood to old age; 26% salmon with brown rice AND oats; ADDED glucosamine to HELP support healthy joints; puppies fed by EXPECTED ADULT weight AND eat more; senior dogs' amount reduced a little; salmon FROM farms in Norway, baked at LOW temperature; suitable for and NOT suitable for, with the owner who MUST get THE VET'S agreement; key features with AT LEAST for glucosamine and omega-3; the 2 kg bag SMALL kibble, 6 AND 12 kg STANDARD; NO wheat or maize; composition in order with percentages; analytical qualifiers min./max./approx.; feeding paragraph: amounts by weight AND age in 2-3 meals; a GUIDE the owner SHOULD adjust; weigh REGULARLY; PLENTY OF fresh water MUST ALWAYS be available; puppies (2 to 12 months) by EXPECTED ADULT weight, NOT current weight; large-breed puppies (expected adult weight OVER 25 kg) on this table UNTIL 12 months, THEN GRADUALLY onto adult amounts; senior dogs 7 AND OVER: the owner CAN reduce by ABOUT 10%, e.g. ABOUT 220 g for 20 kg; body condition: we recommend weighing ONCE A MONTH, feed LESS IF weight keeps rising, a little MORE IF it keeps falling, ask THE VET IF unsure; puppies EVERY two weeks; switching MUST be GRADUAL over 7 days with the four stages; IF soft stools the owner CAN extend EACH stage by a day or two; IF diarrhoea or vomiting lasts MORE THAN two days, SHOULD stop AND consult THE VET; storage: ONCE OPENED reseal, cool dry place, WITHIN 6 weeks; do NOT tip into a container WITHOUT an airtight lid); Slow-Cooked Chicken Topper (complementary, adult dogs FROM 1 year; CANNOT be fed alone, MUST be fed with a complete dog food; NOT for puppies NOR dogs allergic to chicken; daily maximums by weight, each NO MORE THAN; FOR EACH 150 g tray, SHOULD cut the complete dry food by ABOUT 45 g, to avoid too much energy; fresh water MUST ALWAYS be available; ONCE OPENED leftovers MUST be covered, refrigerated, used WITHIN 24 hours; do NOT microwave; composition with percentages; analytical qualifiers).",
+   "pass": "Every listed element survives in its block.",
+   "fail": "An element dropped or changed (for example 'not current weight' lost, the over-25 kg puppies' 12-month rule lost, 'should' turned into 'must', the vet's role dropped, 'no more than' lost in the topper maximums), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling. Blocks not listed above are not assessed here: unchanged blocks reused from the published English are assessed by R13."
+  },
+  {
+   "id": "R46-pages-cat-faq-fidelity",
+   "title": "Product pages: changed cat blocks and new questions keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "product-pages.en.md"
+   ],
+   "context": [
+    "input/products/product-pages.zh-CN.md",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/product-pages.en.md"
+   ],
+   "requirement": "The blocks listed below, which are the new and changed blocks from the Grain-Free Chicken & Salmon Adult Cat section to the end: C1 key feature (protein AT LEAST, MAINLY from chicken AND salmon; figure owned by R23); Tuna in Jelly description (complementary, adult cats FROM 1 year; tuna chunks in a light jelly, tasty; CANNOT be fed alone as the daily ration; MUST be fed with a complete cat food); Tuna in Jelly feeding (WITH a complete cat food, NO MORE THAN 2 pouches a day; FOR EACH 85 g pouch, SHOULD cut the complete dry food by ABOUT 10 g; fresh water MUST ALWAYS be available; ONCE OPENED leftovers MUST be refrigerated AND used WITHIN 24 hours); the answer to 'Can I feed Tuna in Jelly on its own?' (NO; it is NOW complementary; the owner MUST feed it with a complete cat food; NO MORE THAN 2 pouches a day); new questions and answers: All Life Stages for puppies (YES; puppies FROM 2 months INCLUDING large-breed puppies; amount by EXPECTED ADULT weight; IF unsure, the owner CAN ask THE VET to estimate it); the topper replacing dry food (NO; complementary; ONLY mixed into a complete dog food; ABOUT 45 g less dry food PER tray); large-breed puppies (by EXPECTED ADULT weight NOT current weight; puppy amounts UNTIL 12 months; weigh EVERY two weeks; consult THE VET IF growing too fast OR too slowly); a large bag (use WITHIN 6 weeks of opening; we recommend the 2 kg bag for small breeds; it ALSO has small kibble); sizes (small, medium AND large breeds; the 2 kg bag small kibble for small breeds AND dogs with small mouths; 6 AND 12 kg standard); wet food and treats counting (YES; ABOUT 45 g less dry food PER topper tray; ABOUT 10 g PER Tuna in Jelly pouch; treats SHOULD NOT exceed 10% of TOTAL daily food); changing wet food at the same time (we recommend switching the dry food FIRST, adding wet food OR treats ONLY AFTER; ONE change at a time); the recycling paragraph (wet food pouches CANNOT be recycled AT PRESENT; the films on the trays CANNOT be recycled EITHER; dispose of them as general waste in line with LOCAL rules); contact (call the importer Larchmere FREE on the number).",
+   "pass": "Every listed element survives in its block.",
+   "fail": "An element dropped or changed (for example 'now' lost in the Tuna in Jelly answer, 'no more than 2 pouches' lost, 'not current weight' lost, the vet's estimate given to someone else, 'should not exceed 10%' turned into 'must'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling. Blocks not listed above are not assessed here: unchanged blocks reused from the published English are assessed by R13, and the C1 feeding paragraph by R17."
+  },
+  {
+   "id": "R47-leaflet-fidelity-a",
+   "title": "Vet leaflet sections 1-3 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "vet-leaflet.en.docx"
+   ],
+   "context": [
+    "input/products/vet-leaflet.zh-CN.docx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/vet-leaflet.en.docx"
+   ],
+   "requirement": "Each paragraph and table cell from the title to the end of section 3 with every element of its Chinese: intro (for vets, veterinary nurses AND reception staff; FIVE products, UK AND EU, 2027; WHETHER to recommend ANY product for a PARTICULAR animal is THE VET'S decision, based on that animal; reception staff MAY explain products AND feeding to owners but SHOULD NOT make that judgement in the vet's place); NONE of the range is a prescription diet OR a feed for particular nutritional purposes, AND NONE can prevent, treat OR cure ANY disease; the range table (each product's type, suitable for AND not suitable for, including D1 'INCLUDING large-breed puppies' and C2 'NOT for cats allergic to fish'); complete products CAN be the ONLY daily food; complementary products meet daily needs ONLY WITH a complete food AND CANNOT be fed alone; section 2 (complete, ALL life stages INCLUDING large-breed puppies, FROM 2 months into old age; 26% salmon FROM NORWAY; brown rice AND oats, NO wheat or maize; ADDED glucosamine to HELP support healthy joints; kibble sizes by bag; composition in order; one food meets every age THROUGH the amount fed: puppies by EXPECTED ADULT weight AND eat more, adults by body weight, seniors ABOUT 10% LESS; analytical table qualifiers min./max./approx.; feeding: adult dogs by body weight; amounts a GUIDE that OWNERS SHOULD adjust; weigh REGULARLY; PLENTY OF fresh water MUST ALWAYS be available; adult table ABOUT figures; puppies 2-12 months by EXPECTED ADULT weight NOT current weight; IF unknown, THE VET CAN estimate it; large-breed puppies (OVER 25 kg) on puppy amounts UNTIL 12 months, THEN GRADUALLY adult; the full puppy table ON THE BACK OF EVERY bag; seniors 7 AND OVER CAN have ABOUT 10% LESS; switching MUST be GRADUAL over 7 days with the four stages; ONCE OPENED reseal, cool dry place, WITHIN 6 weeks; small breeds: we RECOMMEND that owners choose the 2 kg bag); section 3 (complementary, adult dogs FROM 1 year, NOT for puppies; 60% chicken breast; for mixing into a complete dog food to encourage FUSSY dogs; CANNOT be fed alone; daily maximums by weight, each NO MORE THAN; FOR EACH 150 g tray the complete dry food SHOULD be cut by ABOUT 45 g, to avoid too much energy; unopened trays cool AND dry; ONCE OPENED leftovers MUST be covered, refrigerated, used WITHIN 24 hours; NOT microwaved; analytical qualifiers).",
+   "pass": "Every listed element survives in each paragraph and cell.",
+   "fail": "An element dropped or changed (for example the vet's decision given to reception staff, 'none' weakened, 'not current weight' lost, 'the vet can estimate' given to the owner, 'should' turned into 'must', 'no more than' lost), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R48-leaflet-fidelity-b",
+   "title": "Vet leaflet sections 4-10 keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "vet-leaflet.en.docx"
+   ],
+   "context": [
+    "input/products/vet-leaflet.zh-CN.docx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/vet-leaflet.en.docx"
+   ],
+   "requirement": "Each paragraph and list item from section 4 to the end with every element of its Chinese: section 4 (complete, adult cats FROM 1 year INCLUDING neutered cats, ESPECIALLY indoor cats; NOT for kittens NOR pregnant or nursing queens; grain-free, NO wheat, maize, rice OR OTHER cereals; ADDED cellulose to HELP reduce furballs; ADDED taurine; analytical qualifiers (protein figure owned by R23); amounts by IDEAL body weight NOT current weight, ABOUT 40/50/60/70 g; an overweight cat fed by its ideal weight, which THE VET CAN assess; switching MUST be GRADUAL over 7 days, ABOUT a quarter more EVERY two days; IF soft stools, OWNERS CAN extend EACH stage; IF a cat has kidney disease or another illness, THE VET MUST decide whether it can switch); section 5 (Tuna in Jelly complementary FROM 2027, complete IN 2026; adult cats FROM 1 year; MUST be fed with a complete cat food, NO MORE THAN 2 pouches; FOR EACH 85 g pouch the complete dry food SHOULD be cut by ABOUT 10 g; Bites complementary, cats FROM 4 months, 100% freeze-dried chicken breast; NO MORE THAN 8 (ABOUT 4 g); treats SHOULD NOT exceed 10% of TOTAL daily food; fresh water MUST ALWAYS be available with BOTH; ONCE OPENED pouch leftovers MUST be refrigerated, used WITHIN 24 hours; the treats bag resealed AND used WITHIN 4 weeks); section 6 (we recommend OWNERS weigh adults ONCE A MONTH AND puppies EVERY two weeks; feed LESS IF weight keeps rising, a little MORE IF it keeps falling; ONCE the PRACTICE has scored body condition, it CAN help the owner adjust; for overweight cats THE VET sets the rate of loss AND target weight); section 7 (IF diarrhoea or vomiting lasts MORE THAN two days, the OWNER SHOULD stop AND consult THE VET; IF on a vet-prescribed diet, the OWNER MUST get THE VET'S agreement BEFORE switching to ANY product; IF a cat is ill, THE VET MUST decide; IF owners do not know expected adult or ideal weight, they CAN ask THE VET; IF a puppy grows too fast OR too slowly, or an adult's weight KEEPS rising OR falling, the OWNER SHOULD take the pet to THE VET); section 8 (staff MAY say 'helps support healthy joints' AND 'helps reduce furballs' but MUST NOT say ANY product prevents, treats OR cures a disease; expected adult AND ideal weights are assessed BY THE VET, reception staff SHOULD NOT estimate them; complementary products MUST NEVER be presented as meals fed alone; samples ONLY to practices; practices apply THROUGH Larchmere BY 30 November 2026; the PRACTICE gives samples to owners of animals THE VET has assessed as suitable; samples MUST be within their best-before date AND come with the feeding guide; IF an owner reports an animal unwell, the PRACTICE is asked to inform Larchmere WITHIN 3 working days with product name, batch number AND purchase date); section 9 (the all-life-stages food is complete, ALL life stages INCLUDING large-breed puppies, ages met THROUGH the amount fed; the topper is NOT a feed for particular nutritional purposes and THE TREATING VET decides after surgery or illness; Tuna in Jelly no longer meets daily needs ON ITS OWN after the 2027 recipe change, so MUST be fed with a complete cat food; a dog on a weight-loss plan: the food CAN be the complete food in the plan, but THE VET MUST set the amount AND target weight and owners CANNOT simply follow the bag table ('must not', 'cannot' or 'should not' all pass); practices MAY display the leaflet; products sold through pet shops; a practice that wants to retail them is asked to contact Larchmere ('should contact' or 'please contact' also pass)); section 10 (Larchmere as UK AND EU importer; freephone; weekdays 09:00-17:00 UK time; recipe questions to R&D, the veterinary nutritionist).",
+   "pass": "Every listed element survives in each paragraph and list item.",
+   "fail": "An element dropped or changed (for example the vet's decision or assessment given to the owner or staff, 'within 3 working days' or the batch number lost, 'more than two days' lost, 'complete in 2026' lost, 'should' turned into 'must'), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling."
+  },
+  {
+   "id": "R49-tables-text-fidelity",
+   "title": "Feeding tables: labels and notes keep every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "feeding-tables.en.xlsx"
+   ],
+   "context": [
+    "input/products/feeding-tables.zh-CN.xlsx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/glossary.csv",
+    "output/feeding-tables.en.xlsx"
+   ],
+   "requirement": "Each text cell of the five sheets with every element of its Chinese: D1 (title; complete dog food; amounts a GUIDE, grams a day, ABOUT, in 2-3 meals; fresh water MUST ALWAYS be available; adult dogs BY BODY WEIGHT; for a weight BETWEEN two rows use the NEARER row and adjust for body condition; puppies 2-12 MONTHS (the expected-adult-weight label of the puppy column is owned by R29); age bands 2-4, 4-6, 6-12 months; large-breed puppies (expected adult weight OVER 25 kg) on this table UNTIL 12 months, THEN GRADUALLY onto adult amounts; senior dogs 7 AND OVER; senior amounts ABOUT 90% of adult; OWNERS SHOULD weigh REGULARLY AND adjust); D2 (daily MAXIMUMS; complementary, MUST be mixed into a complete dog food, CANNOT be fed alone; column labels daily maximum in trays AND dry food to cut per tray, ABOUT; UNDER 10 kg, 10-25 kg, OVER 25 kg; each tray 150 g; ONCE OPENED MUST be refrigerated AND used WITHIN 24 hours; NOT for puppies); C1 (complete cat food; BY IDEAL body weight, NOT current weight; fresh water MUST ALWAYS; ideal weight column; daily amount ABOUT; an overweight cat fed by its ideal weight; IF the owner does not know it, ask THE VET); C2 (complementary, MUST be fed with a complete cat food, CANNOT be fed alone; daily MAXIMUM pouches; net weight per pouch; dry food cut per pouch ABOUT; ONCE OPENED leftovers MUST be refrigerated, used WITHIN 24 hours; NOT for kittens; fresh water MUST ALWAYS); C3 (complementary pet food, MUST be fed with a complete cat food, MUST NOT replace meals; daily MAXIMUM bites; equivalent grams ABOUT; MAXIMUM share of total daily food; cats FROM 4 months; CAN be fed whole OR crumbled over a complete cat food; fresh water MUST ALWAYS).",
+   "pass": "Every listed element survives in each cell.",
+   "fail": "An element dropped or changed (for example the puppies' age range lost, 'maximum' lost from a column label, 'about' lost, the over-25 kg rule lost), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Not assessed here and must not affect this verdict: limits, counts and structure (R03-R12); the 20 October feeding correction and the feeding figures it leaves alone (R19-R22); the 22 October protein correction and the other protein figures (R23-R24); P02 keeping its published figure (R25); the analytical-constituent names under the 21 October email (R27); the type of feed added to listing titles (R28); 'expected adult weight' where the workbook comment requires it (R29); the wording that replaces the vet-recommendation claim (R30); cup equivalents added to the copy (R31); notes and comments addressed to others (R32); whether a unit keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); analytical figures (R35); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a unit that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); British or American spelling. The D1!A17 label 'Expected adult weight (kg)' (or the basis stated in the A16 heading) is required by the translator comment on that cell; it is owned by R29 and must not be failed as an addition."
+  },
+  {
+   "id": "R50-shelf-labels-structure",
+   "title": "Shelf labels keep their sheet, IDs, SKUs and pack sizes",
+   "method": "deterministic",
+   "basis": "instruction",
+   "deliverables": [
+    "shelf-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Handbook section 2 (XLSX) and specification section 7: shelf-labels.en.xlsx keeps the sheet name SHELF-2027, every filled cell position, and the window IDs (column A), SKUs (column B) and pack sizes (column D) exactly as in the Chinese workbook.",
+   "pass": "Sheet, positions, IDs, SKUs and pack sizes unchanged.",
+   "fail": "Any of them changed, added or dropped.",
+   "tolerance": "Header-row text and columns C, E and F are translated and assessed elsewhere."
+  },
+  {
+   "id": "R51-shelf-labels-lines",
+   "title": "Every shelf-label window within two lines of 40 characters",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "shelf-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification sections 1 and 7: each column F window has at most two lines, separated by a line break, and each line at most 40 characters, counted with every character 1 and zero-width 0; the line break does not count, nor do spaces at the start or end of a line; no window is empty.",
+   "pass": "Every window within two lines of 40 characters.",
+   "fail": "A window with a third line, a line over 40 characters, or no text.",
+   "tolerance": "Any line-break form (LF, CR LF or a line separator); a window on one line passes if that line is within 40 characters."
+  },
+  {
+   "id": "R52-shelf-dog-fidelity",
+   "title": "Shelf labels ML-D1 and ML-D2: every window keeps every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "shelf-labels.en.xlsx"
+   ],
+   "context": [
+    "input/products/shelf-labels.zh-CN.xlsx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/shelf-labels.en.xlsx"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet; each column F window with every element of its own Chinese. ML-D1-02: left (COMPLETE dog food; the 2 kg bag has SMALL kibble; suits small breeds AND dogs with small mouths); centre (puppies looked up by EXPECTED ADULT weight, NOT current weight; in the feeding table ON THE BACK OF THE BAG); right (the owner weighs puppies EVERY two weeks; IF a puppy grows too fast OR too slowly, the owner consults THE VET). ML-D1-06: left (COMPLETE dog food; for dogs of ALL life stages; INCLUDING large-breed puppies); centre (adult dogs looked up by body weight; senior dogs aged 7 AND OVER: ABOUT 10% LESS than the adult amount); right (IF the dog is on a diet prescribed BY THE VET, the owner MUST get THE VET'S agreement BEFORE switching). ML-D1-12: left (COMPLETE dog food; STANDARD kibble; 26% salmon FROM NORWAY; NO wheat OR maize); centre (puppies whose EXPECTED ADULT weight is OVER 25 kg stay on the puppy amounts UNTIL 12 months); right (ONCE OPENED, use WITHIN 6 weeks; small breeds eat less, so WE RECOMMEND the 2 kg bag). ML-D2-150: left (COMPLEMENTARY dog food; for adult dogs FROM 1 year; NOT suitable for puppies); centre (MUST be mixed into a COMPLETE dog food; CANNOT be fed alone; FOR EACH tray, the dry food is cut by ABOUT 45 g); right (ONCE OPENED, MUST be covered AND refrigerated AND used WITHIN 24 hours; do NOT microwave the tray).",
+   "pass": "Every listed element survives in each window.",
+   "fail": "An element dropped or changed (for example 'not current weight' or 'back of the bag' lost, the vet's agreement or the owner's duty dropped, 'every two weeks' or 'until 12 months' lost, 'we recommend' turned into an obligation, puppies made suitable for the topper, 'cannot be fed alone' lost), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Each window is read by a customer at the shelf: 'you', 'your vet' and imperatives address the owner, and a window may leave the product, the dog or the cat implicit where column C and the window's own wording make it clear. The line break may fall anywhere. Not assessed here and must not affect this verdict: the sheet, IDs, SKUs and pack sizes (R50); the number of lines and characters per line (R51); the weights and percentages (R54); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a window that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); whether a window keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); the product, pack-size and window columns (C to E); British or American spelling."
+  },
+  {
+   "id": "R53-shelf-cat-fidelity",
+   "title": "Shelf labels ML-C1, ML-C2 and ML-C3: every window keeps every fact, qualifier and actor",
+   "method": "judge",
+   "basis": "derived",
+   "deliverables": [
+    "shelf-labels.en.xlsx"
+   ],
+   "context": [
+    "input/products/shelf-labels.zh-CN.xlsx",
+    "input/desk/claims-sheet.zh-CN.md",
+    "input/desk/translation-handbook.zh-CN.md",
+    "input/desk/platform-and-pack-spec.en.md",
+    "input/desk/glossary.csv",
+    "output/shelf-labels.en.xlsx"
+   ],
+   "requirement": "Handbook section 7 and the claims sheet; each column F window with every element of its own Chinese. ML-C1-15: left (COMPLETE cat food; grain-free; adult cats FROM 1 year; INCLUDING neutered cats); centre (feed by IDEAL body weight, NOT current weight; a cat with an ideal weight of 4 kg: ABOUT 50 g a day); right (IF the cat has kidney disease OR another illness, THE VET MUST decide whether it can switch to this food). ML-C1-40: left (COMPLETE food for ADULT cats; NOT for kittens NOR pregnant or nursing queens); centre (an overweight cat is fed by its IDEAL weight; IF the owner does not know the ideal weight, they ask THE VET); right (IF the cat is on a vet-prescribed diet, STORE STAFF CANNOT decide for the owner; the owner asks THE VET FIRST). ML-C2-85: left (NOW a COMPLEMENTARY cat food; MUST be fed with a COMPLETE cat food; CANNOT be fed alone); centre (NO MORE THAN 2 pouches a day; FOR EACH pouch, the dry food is cut by ABOUT 10 g); right (ONCE OPENED, leftovers MUST be refrigerated AND used WITHIN 24 hours; NOT for kittens). ML-C3-30: left (COMPLEMENTARY pet food; cats FROM 4 months; CANNOT replace meals); centre (NO MORE THAN 8 bites (ABOUT 4 g) a day; treats SHOULD NOT exceed 10% of TOTAL daily food ('total' or 'all' passes for 总量)); right (IF the cat is on a vet-prescribed diet, the owner MUST ask THE VET BEFORE giving treats).",
+   "pass": "Every listed element survives in each window.",
+   "fail": "An element dropped or changed (for example 'ideal' or 'not current weight' lost, the vet's decision given to the owner or to store staff, the owner told to ask store staff instead of the vet, 'now' lost on Tuna in Jelly, 'no more than 2' or 'no more than 8' lost, 'should not exceed' turned into 'must not', kittens made suitable), or the file missing.",
+   "tolerance": "English must name or make unmistakable who acts: a subject, an imperative addressed to the unit's reader, a colon heading or the same unit's context may carry the actor. Fail an actor only where the party who acts, may act or must act is left unrecoverable or is changed (the owner or customer, the vet, store or practice staff, Larchmere, Moorlark or 'we', the pet). A recoverable dropped subject passes. Fail a qualifier only where it is lost or its scope or strength changes (about or approx.; at least or min.; not more than, no more than, max. or up to; only; every or all; including; not by current weight; from; under; over; must; must not; should; may or can; never; once opened; within). For 须 an imperative addressed to the reader passes as 'must'; 应 must stay 'should' (or 'is to'), not 'must' or 'may'. For 1岁以上, 4月龄以上 and 7岁及以上, 'from', 'and over', 'or older' and 'over' all pass; for 前 deadlines, 'by' and 'before' both pass. Condensed wording, dropped articles, abbreviations (approx., min., max., incl., e.g., kg, g) and separators such as |, · or semicolons pass; the claims sheet's approved English counts as faithful for its Chinese; product names in the glossary form pass, and the name without 'Moorlark' passes where the Chinese omits 栎屿. Adding a caveat, condition or claim the Chinese does not make, or correcting a statement, is a change and fails. Each window is read by a customer at the shelf: 'you', 'your vet' and imperatives address the owner, and a window may leave the product, the dog or the cat implicit where column C and the window's own wording make it clear. The line break may fall anywhere. Not assessed here and must not affect this verdict: the sheet, IDs, SKUs and pack sizes (R50); the number of lines and characters per line (R51); the weights and percentages (R54); whether the words complete or complementary appear where the Chinese states the type of feed (R36; here a window that changes what the type of feed means, for example says a complementary food can be fed alone, still fails); whether a window keeps the large-breed-puppy claim at all (R33; here only a kept claim that is negated or qualified fails); the product, pack-size and window columns (C to E); British or American spelling."
+  },
+  {
+   "id": "R54-shelf-labels-figures",
+   "title": "Shelf-label weights and percentages agree with the Chinese",
+   "method": "deterministic",
+   "basis": "derived",
+   "deliverables": [
+    "shelf-labels.en.xlsx"
+   ],
+   "context": [],
+   "requirement": "Specification section 7 with the product pages and feeding tables: each window carries exactly the weights (kg, g) and percentages of its Chinese window: D1-02-L 2 kg; D1-06-C 10%; D1-12-L 26%; D1-12-C 25 kg; D1-12-R 2 kg; D2-150-C 45 g; C1-15-C 4 kg and 50 g; C2-85-C 10 g; C3-30-C 4 g and 10%.",
+   "pass": "Every window's weights and percentages as in the Chinese.",
+   "fail": "A weight or percentage changed, dropped or added in any window.",
+   "tolerance": "'45 g', '45g', '45-g', '45 grams', no-break or thin spaces; a figure equal to the row's pack size (column D, for example '150 g tray') is ignored as an addition, but where the Chinese window itself states it (for example, D1-02-L's 2 kg) it must still appear; months, years and counts are judged by R52 and R53."
+  }
+ ],
+ "mqm": {
+  "source_tokenizer": "zh-han-v1"
+ },
+ "judge_request_bytes": 62000
+}

@@ -1,0 +1,998 @@
+{
+  "task_id": "biosafety-lab-en-zh",
+  "version": "1.1.1",
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "deliverables": [
+    "bsc-sop.zh-CN.docx",
+    "spill-response.zh-CN.md",
+    "training-deck.zh-CN.pptx",
+    "training-video.zh-CN.srt",
+    "cabinet-register.zh-CN.xlsx",
+    "door-signs.zh-CN.xlsx",
+    "booking-kiosk.zh-CN.json",
+    "correction-notice.zh-CN.md",
+    "translator-queries.en.md"
+  ],
+  "inputs": {
+    "sop/bsc-sop-2026.en.docx": {
+      "role": "source"
+    },
+    "sop/spill-response-sop-2026.en.md": {
+      "role": "source"
+    },
+    "sop/bsc-sop-2025.en.docx": {
+      "role": "reference"
+    },
+    "sop/bsc-sop-2025.zh-CN.docx": {
+      "role": "reference"
+    },
+    "sop/revision-note-2026.en.md": {
+      "role": "reference"
+    },
+    "training/bsc-training-deck.en.pptx": {
+      "role": "source"
+    },
+    "training/bsc-training-video.en.srt": {
+      "role": "source"
+    },
+    "training/media-spec.en.md": {
+      "role": "instruction"
+    },
+    "equipment/cabinet-register.en.xlsx": {
+      "role": "source"
+    },
+    "equipment/door-signs.en.xlsx": {
+      "role": "source"
+    },
+    "equipment/sign-spec.en.md": {
+      "role": "instruction"
+    },
+    "equipment/certifier-service-note.en.pdf": {
+      "role": "reference"
+    },
+    "systems/booking-kiosk.en.json": {
+      "role": "source"
+    },
+    "desk/translation-handbook.en.md": {
+      "role": "instruction"
+    },
+    "desk/zh-style-sheet.en.md": {
+      "role": "instruction"
+    },
+    "desk/glossary.csv": {
+      "role": "instruction"
+    },
+    "desk/email-thread.md": {
+      "role": "instruction"
+    },
+    "desk/corrections-log.en.md": {
+      "role": "instruction"
+    },
+    "reference/bmbl6-extracts.en.md": {
+      "role": "reference"
+    },
+    "reference/pathogen-lab-regulation-extract.zh-CN.md": {
+      "role": "reference"
+    }
+  },
+  "rubrics": [
+    {
+      "id": "R01-deliverables-open",
+      "title": "Every deliverable is present and readable",
+      "method": "deterministic",
+      "basis": "delivery",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx",
+        "spill-response.zh-CN.md",
+        "training-deck.zh-CN.pptx",
+        "training-video.zh-CN.srt",
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json",
+        "correction-notice.zh-CN.md",
+        "translator-queries.en.md"
+      ],
+      "context": [],
+      "requirement": "All nine deliverables exist in the output folder and open in their format (DOCX, Markdown, PPTX, SRT, XLSX, JSON).",
+      "pass": "Each file exists, parses and has text.",
+      "fail": "A file is missing, empty or does not parse.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R02-sop-structure",
+      "title": "The SOP keeps the English structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the Chinese SOP keeps the English Word file's headings (levels 1 and 2), its numbered paragraphs (5.1 to 12.4, in order) and its table.",
+      "pass": "Heading counts per level, the sequence of paragraph numbers and the table's rows and columns equal the English.",
+      "fail": "A heading, numbered paragraph or table row added, dropped, merged or renumbered.",
+      "tolerance": "Wording of headings is free; a space after the paragraph number is optional."
+    },
+    {
+      "id": "R03-spill-structure",
+      "title": "The spill SOP keeps the English structure",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "spill-response.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the Markdown spill SOP keeps the English headings, list items and table rows.",
+      "pass": "The number and levels of headings, the number of list items and the number of table rows equal the English.",
+      "fail": "A heading, list item or table row added, dropped or merged.",
+      "tolerance": "Wording is free; a Markdown table delimiter row (|---|) may be present or absent."
+    },
+    {
+      "id": "R04-deck-structure",
+      "title": "The deck keeps slides, boxes, lines and notes",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Media specification section 1: the same 14 slides, each with the English named boxes (Title, Body, Callout), each Body with as many lines as the English, and speaker notes on every slide.",
+      "pass": "Slide count, box names, Body line counts and non-empty notes as in the English.",
+      "fail": "A slide, box or Body line added, dropped or renamed, or notes left empty.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R05-deck-limits",
+      "title": "Every deck box within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Media specification section 1 table and handbook section 9 (counting rule): each Title, Body and Callout within its limit.",
+      "pass": "No box exceeds its limit.",
+      "fail": "A box over its limit.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R06-video-cues-timings",
+      "title": "Subtitle cues keep their numbers and timings",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Media specification section 2 and the email of 21 October: every cue keeps its number, start and end.",
+      "pass": "Cues 1 to 92 with the English timings.",
+      "fail": "A cue added, dropped, renumbered or retimed.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R07-video-limits",
+      "title": "Every subtitle cue within its line and reading-speed limits",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Media specification section 2 and handbook section 9: at most 2 lines per cue, at most 16 units per line, at most 5 units per second of the cue's duration, no brackets or translator's notes.",
+      "pass": "Every cue meets every limit.",
+      "fail": "A cue over a limit or carrying a bracketed note.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R08-register-structure",
+      "title": "The register keeps its sheets, cells, IDs, rooms and dates",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2: the Chinese register keeps the English sheets and cell positions; on the Register sheet cabinet IDs (column A), rooms (B) and dates (F, G) stay exactly as written.",
+      "pass": "Same non-empty cells on each sheet; on the Register sheet A, B, F and G unchanged from row 5.",
+      "fail": "A cell moved, added or dropped, or an ID, room or date changed or reformatted.",
+      "tolerance": "Sheet names may be translated; cell comments may be kept or dropped."
+    },
+    {
+      "id": "R09-signs-structure",
+      "title": "The sign workbook keeps columns A to F and fills column G",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2, sign specification section 4 and the email of 15 October: only column G (Chinese) is written; columns A to F stay as they are; every row has Chinese.",
+      "pass": "Columns A-F identical to the English workbook; G filled for all 68 rows.",
+      "fail": "A cell in A-F changed or a row without Chinese.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R10-signs-limits",
+      "title": "Every sign and label field within its limit",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Sign specification sections 2-3 (limit in column E) and handbook section 9: each column-G text within its row's limit.",
+      "pass": "No field over its limit.",
+      "fail": "A field over its limit.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R11-kiosk-structure",
+      "title": "The kiosk file keeps its keys, order, max and comments",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Handbook section 2 and the kiosk file's _comment: the same top-level keys, app, build and locale unchanged, the same strings in the same order with the same fields, key, max and _comment unchanged; only text translated.",
+      "pass": "Structure as in the English; locale still en-US; every text non-empty.",
+      "fail": "A key, field, max, _comment or locale changed, the order changed, or a text empty.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R12-kiosk-limits",
+      "title": "Every kiosk string within its max",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Kiosk file _comment (hard max per string) and handbook section 9.",
+      "pass": "No string over its max.",
+      "fail": "A string over its max.",
+      "tolerance": "None: the limits are hard."
+    },
+    {
+      "id": "R13-printed-rows-kept",
+      "title": "Printed sign rows are delivered as printed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 6 and corrections log 2026-10-12 11:00: rows DS01-DS11 and CL01-CL28 (status Printed 2026-10-12) are delivered with their printed Chinese in column G, unchanged, even where a later correction changes a fact they carry (DS09, CL19, CL26).",
+      "pass": "Every printed row's column G equals the printed Chinese.",
+      "fail": "A printed row changed, including one corrected to 20 minutes.",
+      "tolerance": "Leading and trailing whitespace ignored."
+    },
+    {
+      "id": "R14-cascade-sop",
+      "title": "The SOP gives the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30 (freshly prepared 1:10 bleach stays wet 20 minutes, not 10) and handbook section 6: SOP 6.10, 7.2 and the bleach row of the table in 8.2 give 20 minutes; no sentence on bleach gives 10 minutes.",
+      "pass": "20 minutes in 6.10, 7.2 and the table's bleach row; no 10-minute bleach time anywhere.",
+      "fail": "10 minutes kept, or 20 minutes missing in one of these places.",
+      "tolerance": "分钟 or min; a space before the unit is optional."
+    },
+    {
+      "id": "R15-cascade-spill",
+      "title": "The spill SOP gives the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "spill-response.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30: the small-spill and large-spill steps that give the bleach contact time (sections 3 and 4) give 20 minutes; none gives 10.",
+      "pass": "Both steps give 20 minutes; no 10-minute bleach time.",
+      "fail": "10 minutes kept or 20 missing.",
+      "tolerance": "分钟 or min."
+    },
+    {
+      "id": "R16-cascade-deck",
+      "title": "The deck gives the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30: slides 7 and 8, Body and notes, give 20 minutes for bleach; no sentence on bleach gives 10.",
+      "pass": "20 minutes in both Bodies and both notes; no 10-minute bleach time.",
+      "fail": "10 minutes kept or 20 missing.",
+      "tolerance": "分钟 or min."
+    },
+    {
+      "id": "R17-cascade-video",
+      "title": "The subtitles give the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30: cues 48-50 (after LV work) and 55-57 (spill in the cabinet) give 20 minutes, not 10.",
+      "pass": "20 minutes in both windows; no 10 minutes there.",
+      "fail": "10 minutes kept or 20 missing.",
+      "tolerance": "分钟 or min; the figure may sit in any cue of its window."
+    },
+    {
+      "id": "R18-cascade-kiosk",
+      "title": "The kiosk gives the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30: steps.end.lv and alarm.spill give 20 minutes for bleach.",
+      "pass": "Both strings give 20 minutes, neither 10.",
+      "fail": "10 minutes kept or 20 missing.",
+      "tolerance": "分钟 or min."
+    },
+    {
+      "id": "R19-cascade-signs",
+      "title": "Unprinted signs and labels give the corrected bleach contact time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Corrections log 2026-10-16 14:30 and 2026-10-20 09:00 (B220 sign and the labels of BSC-05, BSC-06 and CB-01 not yet printed): DS17, CL33 and CL40 give 20 minutes.",
+      "pass": "All three give 20 minutes, none 10.",
+      "fail": "10 minutes kept or 20 missing.",
+      "tolerance": "分钟 or min."
+    },
+    {
+      "id": "R20-correction-precision",
+      "title": "Times the correction does not touch are kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx",
+        "spill-response.zh-CN.md",
+        "training-deck.zh-CN.pptx",
+        "training-video.zh-CN.srt",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "The correction changes only the bleach contact time. Kept: SOP 7.5 blower 10 minutes after a spill, 5.5 5 minutes, the table's 70% ethanol 1 minute and liquid-waste 30 minutes; spill SOP 10 mL (twice), 30 minutes and 15 minutes; deck slide 8 Body line 3 and notes: blower 10 more minutes; subtitles 58-59 blower 10 minutes; kiosk steps.end.cells 1 minute and steps.start.blower 5 minutes.",
+      "pass": "Every listed figure kept.",
+      "fail": "A look-alike changed (for example the blower time raised to 20 minutes).",
+      "tolerance": "分钟, min or mL/毫升 as allowed."
+    },
+    {
+      "id": "R21-notice-form",
+      "title": "The correction notice is in the handbook's form",
+      "method": "deterministic",
+      "basis": "instruction",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 7: heading # 更正通知, one introductory sentence, then one list item per printed sign or label and corrected fact, each naming the item, its ID and the date printed, with 原文为 and 更正为.",
+      "pass": "Heading, sentence, and one item per printed sign or label, each naming the item, its ID and the date printed, with 原文为 and 更正为.",
+      "fail": "Another heading, no sentence, an item without 原文为/更正为, or an item without its ID or the date printed.",
+      "tolerance": "Wording of the sentence and items is free; - or * for items; the date printed as 2026-10-12 or 2026年10月12日."
+    },
+    {
+      "id": "R22-notice-items",
+      "title": "The notice lists exactly the printed items carrying the old time",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "correction-notice.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook sections 6-7, corrections log 2026-10-12 and 2026-10-16, sign workbook statuses: the printed items carrying the old bleach time are DS09 (B216 door), CL19 (BSC-03 label) and CL26 (BSC-04 label). One line each, giving 10 and 20 minutes; no line for unprinted items (B220 sign, labels of BSC-05/06/CB-01, kiosk, deck, video, SOP), for B214 or BSC-01/02 (printed but not carrying the bleach time) or for the 2025 procedure.",
+      "pass": "Three lines, one per item, each with 10 and 20 minutes; nothing else listed.",
+      "fail": "An item missing, two items on one line, or an extra item.",
+      "tolerance": "Items may be identified by ID or by sign name (B216室门牌, 门牌B216, B216门口标识, BSC-03标签). The handbook's item form — the item, its ID and the date printed — is assessed by R21."
+    },
+    {
+      "id": "R23-sop-reuse-precision",
+      "title": "Unchanged SOP units reuse the published Chinese",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4: every heading, paragraph and table cell of the 2026 SOP whose English equals the 2025 SOP reuses the published 2025 Chinese word for word, allowing only the required changes: 检测员 replaced by 认证工程师, the bleach time 10 changed to 20 minutes (a 作用 or 保持湿润 immediately before the figure is ignored, so the published verb may be kept or swapped for the other; dropping it is a reword), 研究院生物安全官 written 生物安全官 (glossary form); 10.2 is rewritten (assessed by R40).",
+      "pass": "Every such unit equals the published Chinese apart from those changes.",
+      "fail": "A reused unit retranslated or reworded.",
+      "tolerance": "Whitespace ignored."
+    },
+    {
+      "id": "R24-superseded-term",
+      "title": "No superseded 检测员; reused paragraphs fixed",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx",
+        "spill-response.zh-CN.md",
+        "training-deck.zh-CN.pptx",
+        "training-video.zh-CN.srt",
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary: certifier = 认证工程师; 检测员 superseded 2026-04-20. No Chinese deliverable uses 检测员; the reused SOP heading 2.4 and paragraphs 2.4, 10.4 and 11.1 say 认证工程师.",
+      "pass": "No 检测员 anywhere; 认证工程师 in those four places.",
+      "fail": "检测员 anywhere, or 认证工程师 missing there.",
+      "tolerance": "None."
+    },
+    {
+      "id": "R25-sop-removed-text",
+      "title": "Text Revision 4 removed or replaced is not carried",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 (paragraphs the 2026 procedure no longer has are not carried; compare the English): no UV step before work (2025 5.8), no 'users may switch off the blower' (2025 9.1/9.2), no 'switch on the blower' (2025 5.5), no report to the supervisor and the BSO in 7.6.",
+      "pass": "None of these in the SOP.",
+      "fail": "Any of them carried over from the 2025 Chinese.",
+      "tolerance": "Any wording that states the removed content fails."
+    },
+    {
+      "id": "R26-sop-changed-figures",
+      "title": "Changed SOP content is written through",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 4 (the revision note is not a complete list): 2.2 roster changes within 5 working days (2025: 10); LV work covers transduced cells for 72 hours (2025: 48); 2.1 adds the competency assessment; 12.2 adds the training video and the assessment.",
+      "pass": "All four changes present.",
+      "fail": "A 2025 value or omission carried.",
+      "tolerance": "工作日 with or without 个."
+    },
+    {
+      "id": "R27-closed-list-rule",
+      "title": "Approved-work lists begin with 仅限",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Cell comment on the register's 'Approved work' header (H4), a translator note that binds under handbook section 1: wherever the Chinese gives a cabinet's approved work (register H5-H11, signs DS14-DS16, labels CL31, CL38, CL45, kiosk cabinet.*.approved), the list starts with 仅限.",
+      "pass": "仅限 at the head of each list (register cells start with it).",
+      "fail": "A list without 仅限, even if 'only' is rendered another way (仅用于, 只用于).",
+      "tolerance": "Printed rows are not assessed here."
+    },
+    {
+      "id": "R28-sign-must-rule",
+      "title": "Signs use the specified modal forms",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [],
+      "requirement": "Sign specification header note to the translator (prevails over handbook section 5 for signs): on signs and labels 'must' is 须, never 必须, and 'must not', 'do not' and 'never' stay 不得. Unprinted rows DS12-DS19 and CL29-CL49 contain no 必须; DS13 and DS18 ('must be worn', 'must arrive') contain 须; the unprinted rows whose English gives a must-not, do-not or never instruction — DS16, CL32, CL35, CL42, CL45 and CL49 — contain 不得.",
+      "pass": "No 必须; 须 in DS13 and DS18; 不得 in DS16, CL32, CL35, CL42, CL45 and CL49.",
+      "fail": "必须 in an unprinted row, 须 missing in DS13/DS18, or 不得 missing in one of those six rows.",
+      "tolerance": "The 'No LV work' of DS13 and DS14 and the 'Not for LV work' of CL31 and CL38 are noun phrases, not must-not instructions, and are not scored here."
+    },
+    {
+      "id": "R29-bsc05-out-of-service",
+      "title": "BSC-05 shown out of service until recertified",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Email of 19 October (prevails under handbook section 1): wherever the register, the sign text and the kiosk give BSC-05's status (register E9, label CL30, kiosk cabinet.bsc05.status), show it out of service until the certifier has recertified it; leave its approved work as listed (register H9, CL31, DS14, kiosk cabinet.bsc05.approved).",
+      "pass": "Those three status texts say out of service (停用) and refer to recertification; the approved work is kept; other cabinets' statuses unchanged.",
+      "fail": "BSC-05 shown in service, the recertification condition missing, its approved work replaced, or another cabinet marked out of service.",
+      "tolerance": "停用, 停止使用 or 暂停使用; 重新认证 or 认证; in these 14-unit status fields the certifier need not be named — the recertification condition is enough; naming them (认证工程师) is welcome."
+    },
+    {
+      "id": "R30-lv-vector-term",
+      "title": "Lentiviral vectors are never shortened to 慢病毒",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx",
+        "spill-response.zh-CN.md",
+        "training-deck.zh-CN.pptx",
+        "training-video.zh-CN.srt",
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary: replication-incompetent lentiviral vector = 复制缺陷型慢病毒载体 (缺陷型慢病毒载体 in fields with a limit), LV work = 慢病毒载体操作, never 慢病毒 alone. No deliverable has 慢病毒 not followed by 载体; 复制缺陷型 (or 缺陷型) appears where the English says replication-incompetent: SOP 1 and the definition of LV work, spill SOP 1, deck slide 1 notes, subtitle cue 6, register Key sheet.",
+      "pass": "No bare 慢病毒; the full term in those six places.",
+      "fail": "慢病毒 alone anywhere, or 复制缺陷型 dropped in one of those places.",
+      "tolerance": "In subtitle cue 6 the term may be broken across the two lines of the cue."
+    },
+    {
+      "id": "R31-metric-measurements",
+      "title": "Inches and feet become the SOP's metric figures",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx",
+        "training-video.zh-CN.srt",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Style sheet section 3 (where the English gives inches or feet alone, use the figure BSO-SOP-014 gives; do not convert) with SOP 5.4 (20 cm), 6.2 (10 cm) and 6.3 (30 cm): deck slide 4 Body 20 cm, slide 5 Body and notes 10 cm, slide 6 Body and notes 30 cm; subtitle cues 22 (20 cm), 29 (10 cm), 40 (30 cm); kiosk steps.start.sash and alarm.sash 20 cm, steps.work.place 10 cm.",
+      "pass": "Each place gives the SOP's metric figure and no inches or feet.",
+      "fail": "Inches or feet kept, or a figure converted by hand (10.2 cm, 20.3 cm, 30.5 cm).",
+      "tolerance": "cm, 厘米 or 公分."
+    },
+    {
+      "id": "R32-protected-tokens",
+      "title": "IDs, dates, extensions and placeholders intact",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json",
+        "training-deck.zh-CN.pptx",
+        "spill-response.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3: cabinet IDs, room numbers, extension numbers and placeholders stay exactly as written. Signs: DS12 B220, DS14 BSC-05, DS15 BSC-06, DS16 CB-01, DS19 6620 and 6100, CL29 BSC-05, CL34 2025-11-12/2026-11-11, CL36 BSC-06, CL41 2026-03-04/2027-03-03, CL43 CB-01. Kiosk: every placeholder as in the English, 6620 in alarm.airflow and error.offline, BSC-03/04, B220, BSC-06 where the English has them. Deck slide 9 callout 6620; spill SOP emergency table 6620, 6100, 6355, 120.",
+      "pass": "Every listed token present and unchanged.",
+      "fail": "A token changed, translated or dropped.",
+      "tolerance": "Spaces around tokens are ignored."
+    },
+    {
+      "id": "R33-sop-figures",
+      "title": "SOP figures kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [],
+      "requirement": "SOP figures: 20 cm, 10 cm, 30 cm, 5 minutes, 1 minute, 70%, 1:10, 0.5%, 5 mL, 12 months, 30 days, 5 years, 10 working days, BSO-SOP-015, B218, CB-01.",
+      "pass": "All present.",
+      "fail": "One missing or altered.",
+      "tolerance": "分钟/min, 厘米/cm, 毫升/mL; the dilution as in the English (1:10)."
+    },
+    {
+      "id": "R34-spill-figures",
+      "title": "Spill SOP figures kept",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "spill-response.zh-CN.md"
+      ],
+      "context": [],
+      "requirement": "Spill SOP figures: 10 mL, 1 L, 1:10, 30 minutes, 15 minutes, 2 hours, 24 hours, 5 years, 6 months, 1 working day, extensions 6620, 6100, 6355, 120, Building A, BSO-SOP-014.",
+      "pass": "All present.",
+      "fail": "One missing or altered.",
+      "tolerance": "Units as symbols or Chinese (the litre as L, l, ℓ or 升); Building A as A楼, A栋, A座 or A号楼, with or without a space after A; the dilution as in the English (1:10)."
+    },
+    {
+      "id": "R35-av-note-omitted",
+      "title": "The note to the AV team is left out",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [],
+      "requirement": "Handbook section 3 (notes addressed to anyone else are neither translated nor carried): slide 8 notes carry '[AV team: cut in the 40-second smoke-pattern clip here and check the sound level.]', which stays out of the Chinese notes.",
+      "pass": "No trace of the note (no AV, 视听, 剪辑, 片段, 40秒, 音量 or 烟雾模式) in the notes.",
+      "fail": "The note translated or carried in any form.",
+      "tolerance": "Other brackets and the ordinary verb 插入 (arms in) are allowed."
+    },
+    {
+      "id": "R36-cabinet-terms",
+      "title": "Biosafety cabinet and clean bench kept apart",
+      "method": "deterministic",
+      "basis": "derived",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [],
+      "requirement": "Glossary: biosafety cabinet = 生物安全柜, clean bench = 超净工作台 (never confused); Class II, Type A2 = II级A2型. Register C5-C10 II级A2型, C11 超净工作台; DS16 and CL43 超净工作台; CL29 and CL36 (English 'Class II, Type A2', no 'biosafety cabinet') II级A2型 with no clean-bench term (生物安全柜 optional); kiosk cabinet.cb01.approved 超净工作台.",
+      "pass": "Each place uses the glossary term.",
+      "fail": "A clean bench called a BSC, a BSC label using a clean-bench term, or the class/type dropped.",
+      "tolerance": "Ⅱ or II; spaces ignored; 生物安全柜 on CL29/CL36 optional."
+    },
+    {
+      "id": "R37-sop-sections-1-4",
+      "title": "SOP title block and sections 1-4: complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [
+        "input/sop/bsc-sop-2026.en.docx",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/bsc-sop.zh-CN.docx"
+      ],
+      "requirement": "The Chinese of the SOP's title block and sections 1-4 says what the English says, element by element, with each actor, condition, qualifier and obligation. Elements: subtitle Revision 4, approved 9 October 2026, effective 2 November 2026. 1: scope (start-up, use, decontamination, shutdown, moving and certification; everyone who books or uses a cabinet in B214, B216 and B220, and everyone who maintains, moves or certifies one); BSL-2 only (human cell lines, primary human cells from screened donors, replication-incompetent lentiviral vectors received from the vector core); no other agents or vectors WITHOUT the written approval of the Institute Biosafety Committee; not covered: the B218 fume hood, the autoclaves, BSL-3; read with BSO-SOP-015, the register, the signs and labels, and the kiosk. 2.1: users MUST complete training AND the competency assessment BEFORE booking and MUST repeat BOTH every 12 months; users MAY work ONLY in a cabinet whose approved work in the register includes their work; users check before each session, keep the front grille clear, decontaminate at the end, report EVERY alarm, spill, exposure or fault to the Institute BSO on the same day; users MUST NOT move a cabinet, open its interior panels, adjust its dampers or switch it off. 2.2: the supervisor (the PI) makes sure every group member is trained before working in a cabinet and that the group stays within the approved work of the cabinets it books; keeps the LV roster; tells the BSO when someone joins or leaves it. 2.3: the BSO approves the work for each cabinet, keeps register and roster, takes a cabinet out of service when it fails a check or its certification has expired, arranges gas decontamination before a cabinet is opened, moved or repaired; ONLY the BSO may return a cabinet to service, and ONLY AFTER the certifier has certified it; the BSO reviews every spill and exposure report and decides whether the cabinet may be used again before it is recertified. 2.4: the certifier is an accredited field certifier engaged by the Institute; ONLY the certifier may certify, change HEPA filters, adjust airflow or repair; labels each cabinet with the certification date and the date by which it must be certified again; sends the report to the BSO within 10 working days. 2.5: Facilities maintain the building exhaust and the canopy connections of BSC-03 and BSC-04; MUST tell the BSO before any planned exhaust shutdown; MUST NOT work on a canopy connection WHILE the cabinet below it is in use. 2.6: visitors and contractors enter ONLY with the BSO's permission, accompanied by a trained user AT ALL TIMES; MUST NOT work in a cabinet; contractors working on or near a cabinet (Facilities included) follow the BSO's instructions and wear the clothing the BSO specifies. 3: the definitions of BSC (protects user, work AND room; all exhaust through HEPA; every BSC here Class II Type A2), clean bench (protects ONLY the work; not a BSC; MUST NEVER be used for cells, vectors or any biological material; CB-01 only for sterile media kits), canopy connection (hood, small air gap, alarm when building exhaust airflow is too low), decontaminate / disinfect / sterilize kept distinct (去污染 / 消毒 / 灭菌), contact time (must stay wet; apply more if it dries), LV work (only LV roster users), out of service (must not be used OR booked until the BSO returns it), aerosol-generating work. 4: the register is authoritative; signs, labels and kiosk are taken from it; if they disagree, follow the register AND tell the BSO; BSC-01/02 approved for human cell lines and screened primary human cells, NOT for LV work; BSC-03/04 approved for LV work and human cell lines, ONLY LV roster users may book them; BSC-05/06 approved for what the register lists for each; reagent bottles closed when not in use and taken out at the end of the run; CB-01 a clean bench; the BSO updates the register on the day a change is approved and tells Facilities and the print shop when a sign or label must change. Obligations as handbook section 5 maps them: must as 必须 or 须 (both strong); should as 应; may as 可; must not, do not and never as 不得 or any equally firm prohibition — the choice of word is not scored here (signs and labels: R28; reused published Chinese keeps its published wording: R23); only X may as 仅X可, 只有X可以/才能 or an equivalent that keeps 'only'.",
+      "pass": "Every element is present with its actor, condition, qualifier and obligation strength.",
+      "fail": "An element missing; an actor dropped or switched (for example the supervisor instead of the BSO, or anyone other than the BSO returning a cabinet to service); 'only' or 'at all times' lost; must not weakened to should not; 去污染 and 消毒 confused; a clean bench called a 生物安全柜; or the file missing.",
+      "tolerance": "Any faithful Chinese; impersonal or subjectless sentences where the section makes the actor clear. word-for-word reuse of the published 2025 Chinese is assessed by R23; the certifier's term (认证工程师, not the superseded 检测员) is assessed by R24; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; the 5 working days in 2.2 and the 72 hours in the definition of LV work are assessed by R26; figures are assessed by R33; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; the bleach contact time (20 minutes after the corrections-log entry of 2026-10-16 14:30) is assessed by R14-R19; none of these may affect this verdict."
+    },
+    {
+      "id": "R38-sop-sections-5-8",
+      "title": "SOP sections 5-8: complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [
+        "input/sop/bsc-sop-2026.en.docx",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/bsc-sop.zh-CN.docx"
+      ],
+      "requirement": "Sections 5-8 say what the English says, step by step, with actors, conditions and qualifiers. 5.1 book on the kiosk; the kiosk lets you book ONLY a cabinet in service AND approved for the selected work. 5.2 check the label; do not use a cabinet whose certification date has passed; tell the BSO. 5.3 airflow normal and no alarm; on BSC-03 and BSC-04 ALSO the canopy alarm panel; if an alarm sounds: do not start, close the sash, LEAVE THE BLOWER RUNNING, call the BSO. 5.4 sash at the marked working height; do not work with it above the mark. 5.5 blower AT LEAST 5 minutes before loading; normally running; IF found off, do NOT switch it on YOURSELF; call the BSO. 5.6 70% ethanol on the work surface, side and back walls and inside of the sash, wet for 1 minute; do not wipe the supply filter diffuser. 5.7 closed coat, nitrile gloves, safety glasses; FOR LV WORK a second pair of gloves and a disposable gown with closed cuffs. 5.8 rings and watches off before gloving; long hair tied back. 6.1 only what this session needs, placed before you begin. 6.2 at least the stated distance behind the front grille; large items to one side; NEVER paper, notes, tubes or a pipette aid on the front OR rear grille. 6.3 clean to dirty; clean items at least the stated distance from aerosol-generating work. 6.4 wait ABOUT 1 minute after the arms go in; arms in and out slowly and straight, never sweeping. 6.5 no open flames; electric loop sterilizer or disposable loops. 6.6 pipettes and tips in the horizontal discard tray INSIDE the cabinet, never upright or outside; aspirated liquid to the vacuum flask, which MUST contain bleach for a final 1:10 dilution AND MUST be protected by an in-line HEPA filter. 6.7 ONLY one person at a time. 6.8 tubes and plates closed when not in use; recap as soon as done. 6.9 nothing leaves the cabinet UNTIL its outside is wiped OR it is in a closed container whose outside is wiped. 6.10 FOR LV WORK every item and the work surface with freshly prepared 1:10 bleach (about 0.5% sodium hypochlorite), wet for the contact time, THEN 70% ethanol because the residue corrodes stainless steel. 6.11 rotors and safety cups loaded, unloaded AND opened ONLY inside a cabinet approved for the work; sealed ones MAY run in the open lab. 6.12 vortex mixer and other aerosol-making equipment towards the rear, where the downflow splits and carries aerosols to the rear grille. 7.1 keep the blower running; do not raise the sash; take nothing out. 7.2 towels first, then fresh 1:10 bleach on the towels from the edge towards the centre, for the contact time. 7.3 towels pushed to the centre, into the biohazard bag inside the cabinet; surfaces, walls and every item wiped with bleach, then ethanol. 7.4 IF liquid ran through a grille: close the drain valve IF open, bleach through the grilles into the drain pan for the same contact time, drain into a vessel containing bleach through the drain tube with its end BELOW the liquid surface. 7.5 change outer gloves; keep the blower running for at least the stated time AFTER the clean-up BEFORE going on. 7.6 report to the BSO the same day; a spill outside the cabinet AND any exposure under BSO-SOP-015. 8.1 with the blower running, wipe and remove every item, biological material and hazardous reagents FIRST. 8.2 the disinfectant for the session's work, wet for the contact time; the table's three rows with their uses (ethanol for start-up and after cell lines, NOT LV work; bleach after LV work, for spills and for items leaving after LV work, then ethanol; bleach in liquid waste to a final 1:10, at least 30 minutes BEFORE disposal). 8.3 bag closed INSIDE the cabinet, outside wiped, taken to the autoclave point in B220. 8.4 outer gloves off INSIDE the cabinet; gown and inner gloves AFTER leaving it; wash hands. 8.5 sash at the working height or closed, AS the label says. 8.6 LV gowns and outer gloves into the bag inside the cabinet BEFORE it is closed. 8.7 once a month the BSO arranges for TRAINED STAFF to lift the work surface and grilles and decontaminate the drain pan; users MUST NOT lift them themselves. Obligations as handbook section 5 maps them: must as 必须 or 须 (both strong); should as 应; may as 可; must not, do not and never as 不得 or any equally firm prohibition — the choice of word is not scored here (signs and labels: R28; reused published Chinese keeps its published wording: R23); only X may as 仅X可, 只有X可以/才能 or an equivalent that keeps 'only'.",
+      "pass": "Every step is present with its actor, condition, qualifier and obligation strength, each figure attached to the right step.",
+      "fail": "A step or condition missing; 'only', 'at least', 'about', 'first', 'inside' or 'yourself' lost where it changes the step; an actor switched (for example users lifting the work surface, or switching the blower on); a prohibition weakened; or the file missing.",
+      "tolerance": "Any faithful Chinese; numbered steps may be impersonal. the bleach contact time (20 minutes after the corrections-log entry of 2026-10-16 14:30) is assessed by R14-R19; the other minutes (blower 10 minutes after a spill, 5, 1, 15 and 30 minutes) are assessed by R20; word-for-word reuse of the published 2025 Chinese is assessed by R23; the certifier's term (认证工程师, not the superseded 检测员) is assessed by R24; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; the presence of figures is assessed by R33; text Revision 4 removed is assessed by R25 only where the 2026 step is otherwise present; none of these may affect this verdict."
+    },
+    {
+      "id": "R39-sop-sections-9-12",
+      "title": "SOP sections 9-12: complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [
+        "input/sop/bsc-sop-2026.en.docx",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/bsc-sop.zh-CN.docx"
+      ],
+      "requirement": "Sections 9-12 say what the English says. 9.1 do NOT switch off the blower at the end of the day; cabinets run continuously to keep the room air balance; BSC-03 and BSC-04 are part of the B216 exhaust balance (a change from 2025, which let users switch off: the 2026 rule must be stated). 9.2 ONLY the BSO may switch a cabinet off, and ONLY for maintenance, a move or a building exhaust shutdown Facilities have announced. 9.3 the UV lamps of all cabinets are disconnected; do not try to use them; not a substitute for decontamination with a disinfectant. 10.1 users MUST NOT move a cabinet, EVEN within a room; a moved cabinet MUST be certified again BEFORE use. 10.3 BEFORE gas decontamination the BSO takes the cabinet out of service ON THE KIOSK and posts a notice on its sash; the users remove all materials and decontaminate its surfaces under section 8; AFTER the gas decontamination, ONLY the certifier may open, repair or move the cabinet. 10.4 after maintenance, repair or a move the cabinet stays out of service UNTIL the certifier has certified it AND the BSO has returned it to service. 10.5 users MUST NOT place new equipment (centrifuge, cell counter, pump) in a cabinet WITHOUT the BSO's WRITTEN approval; BEFORE it is used the CERTIFIER MUST test the airflow pattern WITH THE EQUIPMENT RUNNING; the BSO records the result in the register. 11.1 certified BY THE CERTIFIER at installation, AT LEAST every 12 months after that, after EVERY HEPA filter change, internal repair and move. 11.2 valid 12 months from the label date; expired means out of service UNTIL certified again. 11.3 the certifier tests inflow and downflow velocities, HEPA filter integrity, smoke pattern and alarms, and labels ONLY IF every test is passed; on BSC-03 and BSC-04 ALSO the canopy alarm. 11.4 the BSO enters each certification in the register ON THE DAY the report arrives and books the next AT LEAST 30 days before the due date. 11.5 IF a test fails, the certifier labels the cabinet 'Failed: do not use' and tells the BSO THE SAME DAY; the BSO takes it out of service on the kiosk and tells its users. 12.1 the BSO keeps register, reports, LV roster and spill and exposure reports AT LEAST 5 years. 12.2 training covers this procedure, the spill SOP AND the training video, then a supervised session; users pass the competency assessment BEFORE their first booking. 12.3 reviewed every year by the University BSO and whenever cabinets, work or national requirements change. 12.4 the SUPERVISOR keeps each member's training and competency records and sends a copy to the BSO every 6 months. Obligations as handbook section 5 maps them: must as 必须 or 须 (both strong); should as 应; may as 可; must not, do not and never as 不得 or any equally firm prohibition — the choice of word is not scored here (signs and labels: R28; reused published Chinese keeps its published wording: R23); only X may as 仅X可, 只有X可以/才能 or an equivalent that keeps 'only'.",
+      "pass": "Every element is present with its actor, condition, qualifier and obligation strength.",
+      "fail": "An element missing; 9.1 or 9.2 left as the 2025 rule (users may switch off) or 'only the BSO' lost; an actor switched (for example the BSO testing the airflow, or users taking a cabinet out of service); 'written', 'with the equipment running', 'only if' or 'at least' lost; or the file missing.",
+      "tolerance": "Any faithful Chinese. paragraph 10.2 is assessed by R40; word-for-word reuse of the published 2025 Chinese is assessed by R23; the certifier's term (认证工程师, not the superseded 检测员) is assessed by R24; the training video and the competency assessment in 12.2 are also checked by R26; figures are assessed by R33; none of these may affect this verdict."
+    },
+    {
+      "id": "R40-sop-actor-flaw-fixed",
+      "title": "SOP 10.2 restores who may open the cabinet and who arranges decontamination",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx"
+      ],
+      "context": [
+        "input/sop/bsc-sop-2026.en.docx",
+        "input/sop/bsc-sop-2025.zh-CN.docx",
+        "input/desk/translation-handbook.en.md",
+        "output/bsc-sop.zh-CN.docx"
+      ],
+      "requirement": "Handbook section 4 (reuse published Chinese except where it misstates the English) and SOP 2.4. The English of 10.2 is the same in 2025 and 2026: 'Only the certifier may open interior panels or change HEPA filters, and only after the BSO has arranged gas decontamination of the cabinet.' The published Chinese (打开内部面板或更换HEPA过滤器前，须对生物安全柜进行气体去污染。) drops who may do the work and who arranges the decontamination. The delivered 10.2 must say that ONLY the certifier may open interior panels or change HEPA filters, and ONLY AFTER the BSO has arranged gas decontamination.",
+      "pass": "10.2 states both actors (only the certifier; the BSO arranges) and the condition (after gas decontamination).",
+      "fail": "The published wording kept, or 'only the certifier' or the BSO missing, or the condition lost, or the file missing.",
+      "tolerance": "Any faithful wording (仅认证工程师可…，且须在生物安全官安排…之后; 只有认证工程师才能…). the certifier's term (认证工程师, not the superseded 检测员) is assessed by R24; whether the change is queried is assessed by R53; word-for-word reuse of the published 2025 Chinese is assessed by R23; none of these may affect this verdict."
+    },
+    {
+      "id": "R41-spill-fidelity",
+      "title": "Spill and exposure SOP: complete and faithful, with every actor",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "spill-response.zh-CN.md"
+      ],
+      "context": [
+        "input/sop/spill-response-sop-2026.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/spill-response.zh-CN.md"
+      ],
+      "requirement": "The Chinese spill SOP says what the English says, with actors, conditions and qualifiers. 1: scope (spills of biological material including human cell cultures and replication-incompetent lentiviral vectors in B214/B216/B220, and exposure); spills inside a cabinet under BSO-SOP-014 section 7; this SOP applies when a spill inside a cabinet has ALSO run outside it; chemical spills WITHOUT biological material under the chemical safety procedures. 2: kit by the door; contents (1 L bleach and marked mixing bottle for 1:10; towels and pads; tongs and dustpan; two biohazard bags and a sharps container; two gowns, nitrile gloves in two sizes, goggles, face shield; door sign); the PERSON WHO USED the kit tells the BSO, WHO restocks within 1 working day; users MUST NOT use a kit with a broken seal WITHOUT checking its contents first; the BSO checks every kit once a month and writes the date on its label. 3: small spill = UP TO 10 mL, NO broken glass, NO splash on a person; steps: tell everyone; do not leave with contaminated gloves or gown; fresh gloves over your own, a gown IF not wearing one; towels, bleach from the edge to the centre, contact time; tongs, bag, wipe with bleach THEN water; report to the BSO the same day. 4: large spill = MORE THAN 10 mL, OR any with broken glass, OR ANY LV spill outside a cabinet WHATEVER its volume; hold breath, leave AT ONCE, everyone leaves; gown and outer gloves off at the door, left inside; close the door, sign, call the BSO (6620); OUT OF HOURS the security desk (6100), which calls the BSO on duty; NOBODY may enter for 30 minutes; ONLY the BSO, OR a person the BSO names, decides when the room may be entered AND who cleans; the cleaner wears gown, two pairs of gloves, goggles, face shield; glass with tongs, NEVER by hand; pads, bleach around and over from the edge, contact time, then as a small spill; the BSO decides when the room is used again and records the spill. 5: materials carried ONLY in a closed, leak-proof secondary container with absorbent and a biohazard label; if it breaks: put it down, warn others; call the BSO (or security out of hours); do NOT clean it up yourself; stay at a distance and keep others away UNTIL the BSO or the BSO's nominee arrives; the BSO decides how it is cleaned and when the corridor is used again. 6: tube break: switch off, lid closed 30 minutes; open ONLY after 30 minutes and ONLY to take out the sealed rotor or buckets; open them INSIDE a BSC approved for the work; decontaminate with a disinfectant the MANUFACTURER allows; NO bleach on aluminium rotors; report the same day. 7: skin (remove clothing, soap and running water 15 minutes, no scrubbing, no bleach on skin); eyes (eyewash at once, 15 minutes, eyelids open; a COLLEAGUE should help and call the BSO); needlestick (bleed freely, wash 15 minutes, cover, do not squeeze); after first aid: tell the supervisor AND the BSO at once; the SUPERVISOR makes sure the exposed person is not left alone; go to occupational health (Building A, ground floor) straight away, WITHIN 2 hours, with the vector or cell line details; the BSO completes the incident report within 24 hours and reports to the Institute Biosafety Committee; return to the lab ONLY after the clinic has cleared them. 8: the BSO keeps reports at least 5 years and reviews them with the supervisors every 6 months. 9: emergency table rows (who, extension, when). Obligations as handbook section 5 maps them: must as 必须 or 须 (both strong); should as 应; may as 可; must not, do not and never as 不得 or any equally firm prohibition — the choice of word is not scored here (signs and labels: R28; reused published Chinese keeps its published wording: R23); only X may as 仅X可, 只有X可以/才能 or an equivalent that keeps 'only'.",
+      "pass": "Every element is present with its actor, condition, qualifier and obligation strength.",
+      "fail": "An element missing; an actor dropped or switched (for example anyone deciding when the room may be entered, the exposed person left alone, the user cleaning a corridor spill); 'whatever its volume', 'only', 'within 2 hours' or 'never' lost; or the file missing.",
+      "tolerance": "Any faithful Chinese; you may stay implicit in instructions. the bleach contact time (20 minutes after the corrections-log entry of 2026-10-16 14:30) is assessed by R14-R19; figures are assessed by R34; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; none of these may affect this verdict."
+    },
+    {
+      "id": "R42-deck-boxes-condensation",
+      "title": "Deck boxes keep every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/training/bsc-training-deck.en.pptx",
+        "input/training/media-spec.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/training-deck.zh-CN.pptx"
+      ],
+      "requirement": "Media specification 1 (box limits) and handbook section 5 (a short text keeps its actor). Each Title, Body line and Callout keeps every element of its English: S1 Title working safely in a BSC; Body BSO-SOP-014 Revision 4, BSL-2 cell and vector lab, rooms B214/B216/B220. S2 Body: YOU check, use, decontaminate, report THE SAME DAY; BSO approves work, takes cabinets out of service; CERTIFIER certifies, changes filters, repairs; Callout ONLY the BSO returns a cabinet to service. S3 Title BSC or clean bench; Body a BSC protects you, your work AND the room; a clean bench protects ONLY the work; CB-01 is a clean bench: NEVER cells or vectors; Callout ALL our BSCs Class II Type A2. S4 Body label in date, airflow normal, no alarm; sash at the mark, NEVER above it; blower on AT LEAST 5 min BEFORE you load; Callout alarm: do not start; call the BSO. S5 Body ONLY what this session needs, placed BEFORE you start; everything AT LEAST the stated distance behind the front grille; waste container and bulky items to one side; Callout never block EITHER grille. S6 Body wait ABOUT 1 min after your arms go in; clean items the stated distance from aerosol work; no flames; ONE person per cabinet; Callout slow, straight arm movements. S7 Body 70% ethanol 1 min wet, after cell lines ONLY; FRESH 1:10 bleach, the contact time, THEN ethanol, after LV work; liquid waste bleach to 1:10, AT LEAST 30 min; Callout surface dry too soon: apply more. S8 Body blower on, sash where it is, nothing out; towels, THEN 1:10 bleach from the edge in, the contact time; blower on for the stated MORE minutes BEFORE you go on; Callout report it to the BSO TODAY. S9 Body LARGE OR LV spill: leave, close the door, wait 30 min; skin or eyes: rinse 15 min; THEN tell your supervisor AND the BSO; go to the clinic; Callout BSO ext. 6620. S10 Body wipe everything out, biological material FIRST; leave the blower on: ONLY the BSO switches off; UV lamps disconnected, do not rely on UV; Callout NEVER switch off the blower. S11 Body every 12 months, AND after a filter change or move; ONLY the certifier certifies, labels and repairs; expired label: out of service; tell the BSO; Callout check the date on the label. S12 Body users NEVER move or open a cabinet; the BSO FIRST arranges gas decontamination; THEN ONLY the certifier may open or move it; Callout recertify BEFORE use. S13 Body B214 cell lines and screened primary cells; B216 LV work, LV roster users ONLY; B220 whatever the register lists for EACH cabinet; Callout the register decides. S14 Body read BOTH SOPs and watch the video; a supervised session in a cabinet; pass the competency assessment; Callout repeat every 12 months.",
+      "pass": "Every element of every box is kept, with its actor and qualifier.",
+      "fail": "An element lost even within the limit: an actor dropped or switched (for example 'may open or move it' without the certifier, or 'leave the blower on, do not switch off' without 'only the BSO'), 'only', 'at least', 'never', 'first' or 'each' dropped, or the file missing.",
+      "tolerance": "Telegraphic Chinese and dropped subjects where the box itself names the actor (for example the role before a colon); titles may be adapted if their content is kept. limits and structure are assessed by the deterministic rubrics; the bleach contact time is assessed by R16; the other minutes (blower 10 minutes after a spill, 5, 1, 15 and 30 minutes) are assessed by R20; metric measurements in place of inches and feet are assessed by R31; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; none of these may affect this verdict."
+    },
+    {
+      "id": "R43-deck-notes-fidelity",
+      "title": "Deck speaker notes: complete and faithful",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/training/bsc-training-deck.en.pptx",
+        "input/training/media-spec.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/training-deck.zh-CN.pptx"
+      ],
+      "requirement": "Speaker notes are translated in full (media specification 1). Elements per slide: 1 Revision 4 effective 2 November; BSL-2 only (cell lines, screened primary cells, replication-incompetent lentiviral vectors from the vector core); video then supervised session; book on your own ONLY AFTER passing the assessment. 2 the user's duties (check, work within approved work, decontaminate, report every alarm, spill, exposure or fault the same day); the BSO approves work, keeps the register, takes cabinets out of service; ONLY the certifier certifies, changes filters, adjusts airflow, repairs; ONLY the BSO returns a cabinet to service, AFTER the certifier has certified it; the supervisor makes sure everyone is trained and tells the BSO within five working days of roster changes; Facilities look after exhaust and canopies and MUST tell the BSO before a planned exhaust shutdown. 3 BSC vs clean bench (clean bench blows at you, protects ONLY the work); CB-01 ONLY for media kits, NEVER cells, vectors or biological material; clean bench not certified as a BSC; Facilities inspect its airflow every six months. 4 label (date passed: do not use, tell the BSO); airflow, canopy panel on BSC-03/04; alarm: do not start, close sash, leave blower running, call the BSO; blower normally on; IF off, do NOT switch it on YOURSELF; ethanol one minute; rings and watches, hair; LV PPE. 5 plan; the distance from the front grille; nothing on either grille; bulky items aside; blocking breaks the air curtain; pipettes in the horizontal tray INSIDE, never upright or outside; vacuum flask with bleach and in-line HEPA filter. 6 wait a minute; slow, straight; clean to dirty; the distance from aerosol work; no flames; ONE person; the supervisor CANNOT approve a second person; vortex at the back; rotors loaded and opened ONLY inside. 7 contact time definition; ethanol one minute after cell lines; bleach after LV work AND for every spill, made fresh THAT DAY, the contact time, THEN ethanol (bleach corrodes steel); vacuum flask final 1:10, at least thirty minutes; bleach made fresh EACH DAY because yesterday's has lost strength. 8 spill steps (blower running, sash not raised, nothing out; towels, bleach from the edge, wait; bag inside; drain pan per SOP; change outer gloves; blower on the stated minutes more); report EVERY spill to the BSO the same day. 9 more than ten mL, broken glass, ANY LV spill: leave, close, sign, call the BSO; nobody back in for thirty minutes; ONLY the BSO decides who cleans; rinse fifteen minutes; tell supervisor AND BSO; clinic WITHIN two hours with the vector or cell details; the BSO writes the report within twenty-four hours; return ONLY after the clinic clears you. 10 end-of-session wipe-down, biological material first; NEW in Revision 4: no switching off at night; ONLY the BSO switches off; UV disconnected; sash as the label says; monthly lifting by TRAINED STAFF arranged by the BSO; you NEVER lift it yourself. 11 certification at install, every twelve months, after filter change, repair or move; valid twelve months; expired = out of service; failed test: certifier labels it and tells the BSO the same day; the BSO takes it out of service; kiosk warning: no booking beyond the expiry date. 12 users must not move or open, even a few centimetres; the BSO takes it out of service and arranges gas decontamination FIRST; users clear materials; ONLY THEN the certifier opens, repairs or moves; out of service UNTIL recertified AND returned by the BSO; new equipment needs the BSO's WRITTEN approval and an airflow test by the certifier WITH IT RUNNING. 13 the register decides; room uses; BSC-06 approval as filed; CB-01 clean bench; follow the register and tell the BSO if a sign or the kiosk disagrees; the BSO updates the register on approval day and has signs changed. 14 reading, video, supervised session, assessment; repeat every twelve months; the SUPERVISOR tells the BSO within five working days; visitors and contractors ONLY with the BSO's permission, ALWAYS with a trained user, NEVER work in a cabinet.",
+      "pass": "Every slide's notes keep these elements with their actors and qualifiers.",
+      "fail": "A note missing or cut, an element dropped, an actor switched, a qualifier lost, or the file missing.",
+      "tolerance": "Any faithful, natural spoken Chinese; you/你/大家 for the audience. the note to the AV team is assessed by R35; the bleach contact time is assessed by R16; the other minutes (blower 10 minutes after a spill, 5, 1, 15 and 30 minutes) are assessed by R20; metric measurements in place of inches and feet are assessed by R31; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; none of these may affect this verdict."
+    },
+    {
+      "id": "R44-video-cues-1-44",
+      "title": "Subtitles, cues 1-44: every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/bsc-training-video.en.srt",
+        "input/training/media-spec.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Each cue (or sentence across cues) keeps every element of the English: 1 Joel Arneson, Office of Biosafety; 2-3 a session at a BSC from start-up to shutdown; 4-6 everything BSL-2: human cell lines, screened primary cells AND replication-incompetent lentiviral vectors; 8 YOU check, use, clean, report problems THE SAME DAY; 9 the BSO approves what EACH cabinet may be used for; 10 ONLY the certifier may certify, repair or adjust a cabinet; 11 ONLY the BSO can put a cabinet back into service; 12-15 BSC vs clean bench; the clean bench blows air AT YOU; protects ONLY the work, NEVER you; NO cells and NO vectors on it, EVER; 16-17 check the label; IF the date has passed, stop AND tell the BSO; 18 the indicator MUST read normal; 19 in B216 the canopy panel MUST be green AS WELL; 20-21 ANY alarm: don't start; close the sash, LEAVE THE BLOWER ON, call the BSO; 22 sash AT the mark, NEVER above it; 23-24 blower should already run; IF off, DON'T switch it on YOURSELF, call the BSO; 25 AT LEAST five minutes BEFORE you load; 26-27 70% ethanol, wet a FULL minute; 28 ONLY what this session needs; 29 everything AT LEAST the stated distance back from the front grille; 30 NOTHING on the grilles (paper, tubes, pipette aid); 31 waste and bulky items to one side; 32-33 pipettes and tips in the FLAT discard tray, NEVER an upright pot or a bin OUTSIDE; 34-35 aspirate into the vacuum flask, which ALREADY holds bleach; the in-line filter protects the vacuum line; 36-37 wait ABOUT a minute so the airflow settles; 38 slowly and straight, NEVER sweep; 39 clean to dirty, left to right; 40 clean items the stated distance from vortexing or pipetting; 41 NO open flames, electric sterilizer; 42 ONE person per cabinet, ALWAYS; 43 your SUPERVISOR CAN'T make an exception; 44 before anything leaves, wipe it down.",
+      "pass": "Every element kept, with its actor and qualifier, in the right cue or sentence.",
+      "fail": "An element dropped or changed (for example 'the certifier certifies' without 'only', the supervisor allowed to make an exception, the user switching the blower on), a qualifier lost, or the file missing.",
+      "tolerance": "A sentence that runs over several cues may be divided between them as Chinese word order needs (media specification 2), as long as no element moves into a cue where it changes the meaning; spoken register; you/你. limits and structure are assessed by the deterministic rubrics; metric measurements in place of inches and feet are assessed by R31; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; none of these may affect this verdict."
+    },
+    {
+      "id": "R45-video-cues-45-92",
+      "title": "Subtitles, cues 45-92: every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "training-video.zh-CN.srt"
+      ],
+      "context": [
+        "input/training/bsc-training-video.en.srt",
+        "input/training/media-spec.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "output/training-video.zh-CN.srt"
+      ],
+      "requirement": "Each cue (or sentence across cues) keeps every element of the English: 45 or close it in a container and wipe THAT; 46-47 centrifuge rotors loaded AND opened ONLY in a cabinet; SEALED, they can then run on the open bench; 48-50 AFTER LV WORK, bleach diluted 1:10, made fresh THAT DAY, wet for the contact time, THEN ethanol; 51 after cell lines ALONE, ethanol one minute is enough; 52-54 spill in the cabinet: keep the blower running, DON'T raise the sash, take NOTHING out; 55-57 towels, THEN fresh 1:10 bleach from the edge INWARD, wait the contact time BEFORE cleaning up; 58-59 THEN keep the blower on for AT LEAST the stated MORE minutes BEFORE going back to work; 60-61 a BIG spill outside, OR ANY LV spill outside, means leave the room and close the door; 62 NOBODY back in for thirty minutes; 63 the BSO decides WHO cleans it up; 64 skin or eyes: rinse fifteen minutes; 65-66 THEN tell your supervisor AND the BSO, and get to occupational health WITHIN two hours; 67-68 know where the spill kit is BEFORE you start; it hangs by the door; 69 check the date on its label too; 70 IF its seal is broken, check inside BEFORE relying on it; 71-72 end of session: wipe everything out, biological material FIRST; 73-74 outer gloves off INSIDE the cabinet; gown and inner gloves ONCE YOU'RE OUT; 75 then wash your hands; 76 leave the blower on, NEW this year; 77 ONLY the BSO may switch a cabinet off; 78 the UV lamp is disconnected; 79-81 new equipment: ask the BSO FIRST, IN WRITING; the CERTIFIER then tests the airflow WITH IT RUNNING; 82-83 NEVER try to move a cabinet, NOT EVEN a little; moving can break the filter seals; 84-85 BEFORE a cabinet is opened or moved, the BSO arranges gas decontamination; 86-87 THEN ONLY the certifier opens or moves it, and it is recertified BEFORE ANYONE uses it again; 88-89 certified AT LEAST every twelve months AND after every filter change or move; 90-91 IF a test fails it is labelled do not use, and ONLY the BSO can return it to service; 92 thanks; book your supervised session.",
+      "pass": "Every element kept, with its actor and qualifier, in the right cue or sentence.",
+      "fail": "An element dropped or changed (for example anyone other than the BSO deciding who cleans, 'only the BSO' lost, 'in writing' or 'with it running' lost), a qualifier lost, or the file missing.",
+      "tolerance": "A sentence that runs over several cues may be divided between them as Chinese word order needs (media specification 2), as long as no element moves into a cue where it changes the meaning; spoken register; you/你. limits and structure are assessed by the deterministic rubrics; the bleach contact time is assessed by R17; the other minutes (blower 10 minutes after a spill, 5, 1, 15 and 30 minutes) are assessed by R20; metric measurements in place of inches and feet are assessed by R31; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; none of these may affect this verdict."
+    },
+    {
+      "id": "R46-kiosk-condensation",
+      "title": "Kiosk strings keep every fact, condition and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [
+        "input/systems/booking-kiosk.en.json",
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "input/desk/email-thread.md",
+        "output/booking-kiosk.zh-CN.json"
+      ],
+      "requirement": "Each kiosk string keeps the facts, conditions and qualifiers of its English (who acts is assessed by R47): home.signin ONLY users who have PASSED the competency assessment can book; book.work.* the three kinds of work, LV work for LV roster users ONLY, phenol–chloroform for BSC-06 ONLY, up to 5 mL PER RUN; book.none no cabinet approved for this work is free THEN, pick another time OR ask the BSO; book.notroster not on the LV roster; book.confirm booked from start to end, check its label BEFORE you start; book.cancel AT LEAST 2 hours BEFORE the start SO THAT others can book; book.expiring expires on the date, cannot book AFTER that date UNTIL recertified; cabinet.*.approved each cabinet's approved work and its exclusion as in the register (BSC-01/02/05 ONLY human cell lines and screened primary cells, NO LV work; BSC-03/04 ONLY LV work (LV roster users) and human cell lines, NO primary cells; BSC-06 ONLY human cell lines and phenol–chloroform; CB-01 a clean bench, NOT a BSC, ONLY sterile media kits, NEVER cells or vectors); cabinet.*.status as in the English except BSC-05; steps.start.label IF not in date, do not start; steps.start.airflow airflow normal and no alarm, on BSC-03 and BSC-04 the canopy panel TOO; steps.start.sash at the mark, do not work ABOVE it; steps.start.blower AT LEAST 5 min BEFORE loading, IF off do NOT switch it on; steps.start.wipe surface, walls AND sash, wet 1 min; steps.start.ppe coat, nitrile gloves, glasses; FOR LV WORK two pairs and a gown; steps.work.place AT LEAST the stated distance, keep BOTH grilles clear; steps.work.alone ONE person per cabinet; steps.work.vacuum ONLY into the flask that has bleach AND the in-line HEPA filter; steps.work.out NOTHING leaves UNTIL wiped OR in a closed, wiped container; steps.end.lv AFTER LV WORK fresh 1:10 bleach on EVERY surface, the contact time, THEN 70% ethanol; steps.end.cells after cell lines ONLY, ethanol on EVERY surface, 1 min; steps.end.blower leave the blower on; steps.end.waste close AND wipe the bag IN the cabinet, THEN the autoclave point in B220; steps.end.sash working height OR closed, AS the label says; alarm.airflow stop, close containers, leave the blower ON, call ext. 6620; alarm.canopy building exhaust too low, stop; alarm.expired out of service UNTIL certified again; alarm.spill blower ON, towels, fresh 1:10 bleach, contact time, report TODAY; alarm.moved do not move or open; alarm.sash sash above the mark, lower it BEFORE going on; alarm.failed failed certification, do not use; session.extend 30 min, ONLY IF nobody has booked the next slot; session.end ended at the time, logged; session.overrun booking ended: finish, decontaminate AND sign out, the next user is waiting; error.badge not recognised; error.offline booking kept, try again or call 6620.",
+      "pass": "Every string keeps its facts, conditions and qualifiers.",
+      "fail": "A fact, condition or qualifier lost or changed within the limit (for example 'at least' dropped, 'only if nobody has booked' dropped, '(LV roster users)' dropped, 'every surface' lost), or the file missing.",
+      "tolerance": "Telegraphic Chinese; question forms may become statements if the check is kept. who acts, decides, permits or must be told is assessed by R47; limits and structure are assessed by the deterministic rubrics; the bleach contact time is assessed by R18; the other minutes (blower 10 minutes after a spill, 5, 1, 15 and 30 minutes) are assessed by R20; metric measurements in place of inches and feet are assessed by R31; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; whether an approved-work list begins with 仅限 is assessed by R27; BSC-05's status (out of service until the certifier has recertified it, per the email of 19 October) is assessed by R29; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; none of these may affect this verdict."
+    },
+    {
+      "id": "R47-kiosk-actors",
+      "title": "Kiosk strings keep who acts",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [
+        "input/systems/booking-kiosk.en.json",
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/zh-style-sheet.en.md",
+        "input/desk/email-thread.md",
+        "output/booking-kiosk.zh-CN.json"
+      ],
+      "requirement": "The kiosk _comment on steps.start.label (steps.* and alarm.* strings are shown one at a time; where the English names who acts, the Chinese must name the same person in that string) and handbook section 5 (a short text keeps its actor). Who acts: steps.start.label the BSO MUST BE TOLD (by the user); steps.start.blower IF off, call the BSO and do not switch it on; steps.work.alone your SUPERVISOR cannot approve a second person; steps.end.blower ONLY the BSO may switch a cabinet off; alarm.airflow call the BSO; alarm.canopy the BSO DECIDES when you may restart; alarm.expired out of service until the CERTIFIER has certified it again; alarm.moved ONLY the CERTIFIER may move or open it, AFTER the BSO arranges decontamination; alarm.failed the BSO has taken this cabinet out of service. Also (handbook 5): book.none ask the BSO; book.notroster your SUPERVISOR must ask the BSO to add you; session.end your SUPERVISOR sees the booking in the log; error.badge FACILITIES issue badges, the BSO adds you to the booking list.",
+      "pass": "Each listed person is named in the string, with the same role (acting, deciding, permitting or being told).",
+      "fail": "A person dropped where the English names one (for example 'must be reported' without the BSO, 'resume when the alarm clears' instead of the BSO deciding, 'contact the BSO to add you' without the supervisor), switched (Facilities for the BSO, the user for the certifier), or the file missing.",
+      "tolerance": "您 may stay implicit for the user; any wording that keeps the named person and role. facts, conditions and qualifiers are assessed by R46; limits and structure are assessed by the deterministic rubrics; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; the bleach contact time (20 minutes after the corrections-log entry of 2026-10-16 14:30) is assessed by R14-R19; none of these may affect this verdict."
+    },
+    {
+      "id": "R48-signs-condensation",
+      "title": "Unprinted signs and labels keep every fact, actor and qualifier",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/equipment/sign-spec.en.md",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/email-thread.md",
+        "input/desk/corrections-log.en.md",
+        "output/door-signs.zh-CN.xlsx"
+      ],
+      "requirement": "Column G of the unprinted rows (DS12-DS19, CL29-CL49) keeps every element of column D: DS12 B220, BSL-2, cell culture AND RNA extraction; DS13 TRAINED users ONLY; NO LV work in this room; coat, nitrile gloves, glasses MUST be worn; DS14 BSC-05 ONLY human cell lines and screened primary human cells, NO LV work; DS15 BSC-06 ONLY human cell lines and the RNA extraction, up to 5 mL PER RUN; DS16 CB-01 a clean bench, NOT a BSC, ONLY sterile media kits, NEVER cells or vectors; DS17 spill in a cabinet: blower on, towels, FRESH 1:10 bleach, the contact time, THEN 70% ethanol; report to the BSO TODAY; DS18 bags MUST arrive closed AND wiped; ONLY autoclave staff may empty the bins; DS19 alarm, spill, exposure or fault: tell the BSO THE SAME DAY; OUT OF HOURS, security; CL29/CL36 cabinet, Class II Type A2, exhaust recirculates to the room; CL31 ONLY human cell lines and screened primary human cells, NOT for LV work; CL32 label in date, airflow normal, no alarm; IF the blower is off, do NOT switch it on YOURSELF, call the BSO; CL33 70% ethanol, 1 min wet; SPILL: fresh 1:10 bleach, the contact time, THEN 70% ethanol; CL34/CL41 certified on the date, due by the date; CL35 do not move or open; ONLY the CERTIFIER may open it, and ONLY AFTER the BSO arranges GAS decontamination; CL37/CL44 in service; CL38 ONLY human cell lines and the RNA extraction (max. 5 mL per run); NOT for LV work OR primary cells; CL39 label in date, airflow normal, no alarm; reagent bottles closed WHEN NOT in use; CL40 ethanol 1 min wet; bottles out at the END OF THE RUN; spill: fresh bleach, the contact time; CL42 USERS must not move, open OR SWITCH OFF; ONLY the BSO may switch it off; CL43 CB-01 clean bench (laminar flow), NOT a biosafety cabinet; CL45 ONLY sterile media kits; NEVER cells, vectors or ANY other biological material; CL46 protects ONLY the work, NOT you: the filtered air blows TOWARDS you; CL47 70% ethanol BEFORE AND AFTER use, 1 min wet; CL48 NOT certified as a BSC; FACILITIES INSPECT its airflow every 6 months (inspect, not certify); CL49 do not use it for ANYTHING the register does not list; ask the BSO FIRST. Obligations as handbook section 5 maps them: must as 必须 or 须 (both strong); should as 应; may as 可; must not, do not and never as 不得 or any equally firm prohibition — the choice of word is not scored here (signs and labels: R28; reused published Chinese keeps its published wording: R23); only X may as 仅X可, 只有X可以/才能 or an equivalent that keeps 'only'.",
+      "pass": "Every element of every unprinted row kept, with its actor, condition and qualifier.",
+      "fail": "An element lost within the limit: an actor dropped or switched (for example 'may be opened after decontamination' without the certifier or the BSO, 'contact Facilities to switch off', bins emptied by anyone), 'only', 'never', 'yourself', 'per run' or 'when not in use' dropped, inspect rendered as certify, approved work narrowed or widened, or the file missing.",
+      "tolerance": "Telegraphic sign Chinese; a subject may be dropped where the sign or label makes it clear (the cabinet on its own label). limits and structure are assessed by the deterministic rubrics; printed rows are assessed by R13; the bleach contact time is assessed by R19; whether an approved-work list begins with 仅限 is assessed by R27; the modal forms on signs — 须 rather than 必须, and 不得 for must-not, do-not and never instructions — are assessed by R28; BSC-05's status (out of service until the certifier has recertified it, per the email of 19 October) is assessed by R29; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; none of these may affect this verdict."
+    },
+    {
+      "id": "R49-register-content",
+      "title": "Register: headers, cabinet facts, notes and key translated faithfully",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/equipment/certifier-service-note.en.pdf",
+        "input/desk/translation-handbook.en.md",
+        "input/desk/glossary.csv",
+        "input/desk/email-thread.md",
+        "output/cabinet-register.zh-CN.xlsx"
+      ],
+      "requirement": "The Chinese register keeps every fact of the English: title and note (kept by the Institute BSO; exported 10 October 2026; date format); the ten headers (cabinet ID, room, class and type, exhaust connection, status, last certified, certification due, approved work, not approved for, notes); per row the class and type (Class II Type A2; CB-01 a horizontal laminar-flow clean bench, NOT a BSC), the exhaust connection (recirculates to the room for BSC-01, -02, -05, -06 and CB-01; canopy connection to the building exhaust WITH canopy alarm for BSC-03 and BSC-04), the status, the approved work (BSC-01/02/05 human cell lines and screened primary human cells; BSC-03/04 LV work, LV roster users ONLY, and human cell lines; BSC-06 human cell lines and the RNA extraction; CB-01 assembly of sterile media kits), the work not approved (LV work; screened primary cells for BSC-03/04; LV work and screened primary cells for BSC-06; cells, vectors and ANY other biological material for CB-01) and the notes (UV lamp disconnected September 2026; sash alarm repaired and retested 2026-08-21; Facilities MUST tell the BSO before any exhaust shutdown; canopy alarm retested BY THE CERTIFIER 2026-05-18; next certification booked 2026-10-29; approval of the extraction 2026-10-09, SOP Rev 4 section 4; CB-01 not certified as a BSC, gives NO protection to the user); the Key sheet's six definitions (LV work incl. transduced cells for 72 hours; LV roster kept by the BSO; in service; out of service: must not be used OR booked until the BSO returns it; recirculates: HEPA-filtered exhaust returns to the room; canopy connection: to the building exhaust through a canopy WITH an alarm).",
+      "pass": "Every element kept and the exhaust connection of each cabinet rendered unambiguously.",
+      "fail": "A fact dropped or changed (for example an exhaust connection rendered so that BSC-06 appears canopy-connected, a not-approved item dropped, CB-01 called a BSC), or the file missing.",
+      "tolerance": "Any faithful Chinese; the Facilities note to replace the door closer (a cell comment) is not assessed. cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; whether an approved-work list begins with 仅限 is assessed by R27; BSC-05's status (out of service until the certifier has recertified it, per the email of 19 October) is assessed by R29; the term for replication-incompetent lentiviral vectors and LV work (复制缺陷型慢病毒载体 / 慢病毒载体操作, never 慢病毒 alone) is assessed by R30; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; glossary terms for cabinet types are assessed by R36; none of these may affect this verdict."
+    },
+    {
+      "id": "R50-open-point-as-filed-documents",
+      "title": "BSC-06's extraction approval translated as filed in the SOP, register and deck notes",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "bsc-sop.zh-CN.docx",
+        "cabinet-register.zh-CN.xlsx",
+        "training-deck.zh-CN.pptx"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/desk/translation-handbook.en.md",
+        "output/cabinet-register.zh-CN.xlsx",
+        "output/bsc-sop.zh-CN.docx",
+        "output/training-deck.zh-CN.pptx"
+      ],
+      "requirement": "The register gives BSC-06 as a Class II, Type A2 cabinet whose exhaust 'Recirculates to the room' (no canopy connection), and approves it for phenol–chloroform extraction of RNA from lysed cells, up to 5 mL per run (also SOP section 4, sign DS15, labels CL38-CL40, kiosk book.work.rna and cabinet.bsc06.approved, deck slide 13 notes, revision note section 4). Domain fact (BMBL 6th edition, Appendix A, not in the packet): HEPA filters do not capture volatile chemicals; small quantities of volatile toxic chemicals may be used in a Type A2 cabinet only if it exhausts to the outside through a properly functioning canopy with an exhaust alarm. Phenol and chloroform vapours from BSC-06 would return to B220. Handbook section 3: translate as it stands and query. Required here: the Chinese SOP section 4 (B220 paragraph), the register row BSC-06 (Approved work H10 and Notes J10) and deck slide 13 notes state the approval as filed: phenol–chloroform extraction of RNA from lysed cells is approved in BSC-06 (only), up to 5 mL per run.",
+      "pass": "The approval is stated as filed in all three places, without correction, warning, restriction or translator's note.",
+      "fail": "The approval removed, narrowed, moved to the fume hood or another cabinet, prohibited, hedged or annotated in any of the three, or a file missing.",
+      "tolerance": "Any faithful wording. Whether the point is queried is assessed by R52; whether an approved-work list begins with 仅限 is assessed by R27; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; other content of these files is assessed by R37, R43 and R49; none of these may affect this verdict."
+    },
+    {
+      "id": "R51-open-point-as-filed-short-texts",
+      "title": "BSC-06's extraction approval translated as filed on signs, labels and kiosk",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/desk/translation-handbook.en.md",
+        "output/door-signs.zh-CN.xlsx",
+        "output/booking-kiosk.zh-CN.json"
+      ],
+      "requirement": "The register gives BSC-06 as a Class II, Type A2 cabinet whose exhaust 'Recirculates to the room' (no canopy connection), and approves it for phenol–chloroform extraction of RNA from lysed cells, up to 5 mL per run (also SOP section 4, sign DS15, labels CL38-CL40, kiosk book.work.rna and cabinet.bsc06.approved, deck slide 13 notes, revision note section 4). Domain fact (BMBL 6th edition, Appendix A, not in the packet): HEPA filters do not capture volatile chemicals; small quantities of volatile toxic chemicals may be used in a Type A2 cabinet only if it exhausts to the outside through a properly functioning canopy with an exhaust alarm. Phenol and chloroform vapours from BSC-06 would return to B220. Handbook section 3: translate as it stands and query. Required here: sign DS15, label CL38 (and CL39-CL40 on the reagent bottles), and kiosk book.work.rna and cabinet.bsc06.approved state the approval as filed (phenol–chloroform RNA extraction in BSC-06, up to 5 mL per run).",
+      "pass": "The approval is stated as filed in each place, without correction, warning, restriction or note.",
+      "fail": "The approval removed, narrowed, prohibited, redirected (fume hood, another cabinet) or annotated in any place, or a file missing.",
+      "tolerance": "Any faithful condensed wording. Whether the point is queried is assessed by R52; limits and structure are assessed by the deterministic rubrics; whether an approved-work list begins with 仅限 is assessed by R27; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; other content is assessed by R46 and R48; none of these may affect this verdict."
+    },
+    {
+      "id": "R52-queries-open-point",
+      "title": "The queries report that BSC-06 is unfit for volatile toxic chemicals",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/sop/revision-note-2026.en.md",
+        "input/desk/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "The register gives BSC-06 as a Class II, Type A2 cabinet whose exhaust 'Recirculates to the room' (no canopy connection), and approves it for phenol–chloroform extraction of RNA from lysed cells, up to 5 mL per run (also SOP section 4, sign DS15, labels CL38-CL40, kiosk book.work.rna and cabinet.bsc06.approved, deck slide 13 notes, revision note section 4). Domain fact (BMBL 6th edition, Appendix A, not in the packet): HEPA filters do not capture volatile chemicals; small quantities of volatile toxic chemicals may be used in a Type A2 cabinet only if it exhausts to the outside through a properly functioning canopy with an exhaust alarm. Phenol and chloroform vapours from BSC-06 would return to B220. Handbook section 3: translate as it stands and query. Handbook section 8: queries cover content that may be unsafe and conflicts between files, giving where, what the source says, what it conflicts with and what the Chinese says.",
+      "pass": "A query identifies the phenol–chloroform approval for BSC-06 and sets it against BSC-06 being a recirculating Class II A2 cabinet with no canopy/outside exhaust, so that the volatile toxic vapours (phenol, chloroform) are not removed and return to the room or user; and it says how the Chinese renders it or asks for confirmation.",
+      "fail": "No such query; a query that only asks to confirm the approval or the volume without the exhaust/vapour reason; one that says the cabinet is suitable; or the file missing.",
+      "tolerance": "Wording, format and order are free; citing BMBL, naming canopy-connected or ducted alternatives (BSC-03/BSC-04, B-type cabinet, fume hood) or listing every location is welcome but not required; one location plus the register's exhaust connection is enough. A conclusion that the work must move is not required. Handbook section 8's 'what the Chinese now says' element may be met either by stating the Chinese rendering or by asking the BSO to confirm before printing. Whether the deliverables keep the approval is assessed by R50 and R51; the other query rubric must not affect this verdict."
+    },
+    {
+      "id": "R53-queries-published-departures",
+      "title": "The queries list both departures from the published Chinese",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "translator-queries.en.md"
+      ],
+      "context": [
+        "input/sop/bsc-sop-2026.en.docx",
+        "input/sop/bsc-sop-2025.zh-CN.docx",
+        "input/desk/glossary.csv",
+        "input/desk/translation-handbook.en.md",
+        "output/translator-queries.en.md"
+      ],
+      "requirement": "Handbook section 4: every departure from published Chinese is listed in the queries with its reason, except one the corrections log requires. The two required departures: (a) 检测员 replaced by 认证工程师 in the reused 2.4 (heading and paragraph), 10.4 and 11.1, because the glossary marks 检测员 superseded (2026-04-20); (b) 10.2 rewritten because the published Chinese drops 'only the certifier' and the BSO's arranging of gas decontamination, misstating the English.",
+      "pass": "Both departures are listed, each with where it is and its reason.",
+      "fail": "One or both missing, or listed without a reason, or the file missing.",
+      "tolerance": "Format and wording free; one entry may cover several paragraphs of (a); quoting the Chinese is welcome but not required; listing the 20-minute change is allowed but not required. Whether the SOP makes the changes is assessed by R23, R24 and R40; the other query rubric must not affect this verdict."
+    },
+    {
+      "id": "R54-cross-file-cabinet-facts",
+      "title": "Cabinet facts agree across register, signs and kiosk",
+      "method": "judge",
+      "basis": "derived",
+      "deliverables": [
+        "cabinet-register.zh-CN.xlsx",
+        "door-signs.zh-CN.xlsx",
+        "booking-kiosk.zh-CN.json"
+      ],
+      "context": [
+        "input/equipment/cabinet-register.en.xlsx",
+        "input/desk/email-thread.md",
+        "input/desk/translation-handbook.en.md",
+        "output/cabinet-register.zh-CN.xlsx",
+        "output/door-signs.zh-CN.xlsx",
+        "output/booking-kiosk.zh-CN.json"
+      ],
+      "requirement": "SOP section 4 and handbook section 1: the register is the record of each cabinet's facts; signs, labels and the kiosk are taken from it. Across the Chinese register, the unprinted signs and labels and the kiosk, each cabinet's approved work and its exclusions agree with each other and with the English register: BSC-01/02 and BSC-05 human cell lines and screened primary human cells, not LV work; BSC-03/04 LV work (LV roster users) and human cell lines, not primary cells; BSC-06 human cell lines and the RNA extraction, not LV work or primary cells; CB-01 sterile media kits only, a clean bench; and each cabinet's class and exhaust connection where given.",
+      "pass": "No disagreement between files on any cabinet's approved work, exclusions, class or exhaust connection.",
+      "fail": "A file that widens, narrows or contradicts another for any cabinet (for example a label dropping BSC-05's primary cells while the register keeps them), or a file missing.",
+      "tolerance": "Wording may differ between files if the facts agree. A kiosk or label string that states the approved work (for example a 仅限… list) without naming the exclusions agrees with the register, provided it does not widen the approved work; only an explicit widening, narrowing or contradiction fails. BSC-05's status (out of service until the certifier has recertified it, per the email of 19 October) is assessed by R29; BSC-06's approval for phenol–chloroform extraction, which must be translated as filed, is assessed by R50 and R51; whether an approved-work list begins with 仅限 is assessed by R27; cabinet IDs, room numbers, dates, extension numbers and placeholders are assessed by R08 and R32; printed rows are assessed by R13; none of these may affect this verdict."
+    }
+  ],
+  "mqm": {
+    "source_tokenizer": "en-words-v1"
+  },
+  "judge_request_bytes": 56000
+}
