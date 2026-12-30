@@ -12,9 +12,13 @@ press `Ctrl+C`, rerun the command, and reload the page.
 To copy the same five files without starting a server, run
 `bash website/site.sh /absolute/path/to/new-directory`. The parent directory must exist.
 
-## Manual publication
+## GitHub Pages
 
-Once the workflow is on the default branch, select **GitHub Actions** under
-**Settings → Pages → Source**. To publish, open **Actions → Publish MT-Marathon
-to GitHub Pages → Run workflow**, choose the reviewed branch, and confirm.
-Pushes alone do not publish the site.
+Select **GitHub Actions** under **Settings → Pages → Build and deployment → Source** once.
+The [Pages workflow](../.github/workflows/pages.yml) automatically publishes the
+[website](https://qwen-multilingual.github.io/mt-marathon/) when a push to `main` changes
+the HTML, CSS, JavaScript, banner, results CSV, `website/site.sh` or the workflow itself.
+Changes only to documentation or benchmark tasks do not trigger a deployment.
+
+To redeploy manually, open **Actions → Publish MT-Marathon to GitHub Pages → Run workflow**,
+select `main` and confirm.
