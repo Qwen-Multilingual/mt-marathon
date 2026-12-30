@@ -9,7 +9,7 @@ the full set of files an agent delivers. The agent works from a client brief and
 from real documents. When sources disagree, it must decide which one takes precedence and apply that
 decision consistently, even if that means revising earlier drafts.
 
-[Benchmark overview](#benchmark-overview) · [Scoring](#scoring) · [Results](#results) · [Run the benchmark](#run-the-benchmark) · [Data and licenses](#data-and-licenses)
+[Paper](https://arxiv.org/abs/2612.44844) · [Benchmark overview](#benchmark-overview) · [Scoring](#scoring) · [Results](#results) · [Run the benchmark](#run-the-benchmark) · [Data and licenses](#data-and-licenses) · [Citation](#citation)
 
 ## Benchmark overview
 
@@ -136,3 +136,21 @@ downloaded materials or `prepared/`. Keep run outputs private because they may c
 See `LICENSE` for project code, `LICENSE-DATA` for original benchmark content only and `NOTICE` for third-party
 credits and terms. These licenses do not grant rights in third-party materials included here or fetched
 during preparation. Some tasks retain excerpts, adaptations and fictionalized official documents.
+
+## Citation
+
+If you use MT-Marathon in your research, please cite [our paper](https://arxiv.org/abs/2612.44844):
+
+```bibtex
+@misc{wu2026mtmarathon,
+  title = {{MT-Marathon}: Towards Benchmarking Long-Horizon Agentic Translation},
+  author = {Minghao Wu and Weixuan Wang and Yuchun Fan and
+            Jiangnan Li and Ruize Gao and Jialong Tang and
+            Haoran Wei and Alexandra Birch and Baosong Yang},
+  year = {2026},
+  eprint = {2612.44844},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2612.44844}
+}
+```
